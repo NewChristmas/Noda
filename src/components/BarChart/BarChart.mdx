@@ -1,0 +1,118 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './BarChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Bar Chart"
+  description="Compares amounts across months or categories: single, grouped or stacked."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Series colors are assigned by position.">
+
+<TokenTable rows={[
+  ['Series 1 to 6', 'chart/series-1', 'Bars and legend squares, by position'],
+  ['Inactive bars', '—', '40% opacity while another bar is active'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Bar sizes depend on `layout` and `orientation`.">
+
+<MeasureTable rows={[
+  ['Grouped bar', '—', '10 px wide, 2 px between bars'],
+  ['Stacked bar', '—', '20 px wide, 2 px gaps between segments'],
+  ['Stacked radius', '—', 'radius 4 on the top segment only'],
+  ['Horizontal row', '—', '32 px rows, right-aligned labels 88 px wide'],
+]} />
+
+</Section>
+
+<Section title="States" description="`activeIndex` shows the hover state: the other bars drop to 40% opacity and the Chart Tooltip appears. Without it the chart reacts to the pointer.">
+
+<Frame of={Stories.Hover} />
+
+</Section>
+
+<Section title="Props" description="Data is `data` and `series`, as in Line Chart.">
+
+Figma Type → `layout`, Orientation → `orientation`, State → `activeIndex`, Legend → `legend`, Grid → `grid`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Spending per month or category.">
+
+- Spending per month or category. For continuous trends use Line Chart; for parts of one total use Pie Chart.
+- Parts of a total over time: stacked. Stack at most three series and put the rest into Other.
+- Long category names: horizontal, instead of rotated axis labels. Sort categories by value.
+- Bars always start at zero.
+
+</Section>
+
+<Section title="Type" description="`layout` sets how series combine: `single` (first series only), `grouped` (side by side) or `stacked`.">
+
+<Frame of={Stories.Stacked} />
+
+</Section>
+
+<Section title="Orientation" description="`orientation` set to `horizontal` gives rows with right-aligned labels. Use it for long category names.">
+
+<Frame of={Stories.Horizontal} />
+
+</Section>
+
+<Section title="Legend and grid" description="`legend` and `grid` are on by default.">
+
+<Frame of={Stories.NoLegendNoGrid} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Tab focuses the plot.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the plot'],
+  ['← / →', 'Move between categories and show the tooltip'],
+]} />
+
+
+</Section>
+
+<Section title="Screen readers" description="The data is available as text.">
+
+- The chart is a labelled `role="figure"`; the `label` names the largest and smallest bar.
+- A visually hidden table lists the same values.
+- The legend names every series, so color is never the only carrier.
+- Draw-in animation is off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Bars need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

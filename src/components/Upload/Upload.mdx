@@ -1,0 +1,162 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Upload.stories';
+import { Dropzone } from './Upload';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Upload"
+  description="Upload lets users add files: by dropping, by picking, or as photos."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Upload has no network code. The app uploads the files and passes each file’s `status` (`uploading`, `complete`, `error`) and `progress` back through `files`.">
+
+<TokenTable rows={[
+  ['Dropzone', ['bg/primary', 'border/strong'], 'Dashed border; default'],
+  ['Dropzone, drag over', ['bg/status/info-subtle', 'border/focus'], 'Reads “Drop to upload”; 1 px inset ring'],
+  ['Dropzone, invalid', ['border/status/danger', 'text/status/danger'], '`errorMessage` in danger color'],
+  ['Dropzone, disabled', ['border/disabled', 'bg/state/disabled', 'text/disabled'], '`isDisabled`'],
+  ['File item', ['bg/primary', 'border/secondary'], 'Preview on `bg/secondary`'],
+  ['File item, error', ['bg/status/danger-subtle', 'border/status/danger'], 'Meta line shows `error` text in `text/status/danger`'],
+  ['File name', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['File meta', 'text/secondary', 'Paragraph/P3'],
+  ['Picture add tile', ['bg/secondary', 'border/strong'], 'Dashed border'],
+  ['Picture uploading', 'bg/scrim', 'Scrim with a progress bar'],
+  ['Picture error', ['bg/status/danger-subtle', 'border/status/danger'], '“Failed”'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Dropzone padding', ['spacing/24', 'spacing/32'], 'Horizontal · vertical, default size'],
+  ['Compact dropzone', ['spacing/16', 'spacing/12'], 'Horizontal · vertical, `size="sm"`'],
+  ['Dropzone icon', '—', '48 px circle · 36 px in `sm`'],
+  ['Dropzone radius', 'shape/dropzone/container', 'radius/16 in the default shape mode'],
+  ['File item preview', '—', '40 px · 28 px in `sm`'],
+  ['File item radius', ['shape/file-item/container', 'shape/file-item/preview'], 'radius/16 · radius/12'],
+  ['Picture card', '—', '96 × 96 px tile'],
+  ['Picture card radius', 'shape/picture-card/container', 'radius/16'],
+  ['Picture progress bar', '—', '64 px wide'],
+]} />
+
+</Section>
+
+<Section title="Dropzone states" description="Default, drag over, invalid and disabled.">
+
+<Frame of={Stories.DropzoneStates} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `type`, Label → `label`, Size → `size`, Dropzone State → `isInvalid`, `isDisabled` (drag over is automatic), File Item Status/Preview/Name → `files[]` (`status`, `previewSrc`, `name`), Picture Card Status → `files[].status` and the add tile. Extras: `hint`, `title`, `buttonLabel`, `accept`, `allowsMultiple`, `errorMessage`, and the events `onSelect`, `onCancel`, `onRetry`, `onRemove`.
+
+<Controls />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick the type by the device and the number of files.">
+
+| Type | When |
+|---|---|
+| `dropzone` | Desktop forms where several files are expected |
+| `button` | One file, or tight space; always on mobile |
+| `pictures` | Photos of documents, avatars, product images |
+
+- State the limits before the user picks a file: “PDF, JPG or PNG, up to 10 MB”.
+- Validate on the client before upload and explain errors in the item.
+- Let users cancel uploads and retry failed ones.
+- Keep the list in the order files were added.
+
+<Frame of={Stories.Interactive} />
+
+</Section>
+
+<Section title="Files" description="A file item shows a preview (icon, or image when `previewSrc` is set), name and meta line, with actions per status.">
+
+| Status | Meta | Actions |
+|---|---|---|
+| `uploading` | “1.2 of 2.4 MB · 50 %” and a progress bar | Cancel |
+| `complete` | File size | Remove |
+| `error` | `error` text, danger surface | Retry, Remove |
+
+<Frame of={Stories.FileItems} />
+
+</Section>
+
+<Section title="Photos" description="Picture cards are 96 × 96 px tiles.">
+
+The add tile opens the picker; uploading shows a scrim with a 64 px wide progress bar; complete shows only the remove button (Figma has a spinner layer there, but it is hidden in every variant, so none is drawn); errors show “Failed”, which retries when `onRetry` is set.
+
+<Frame of={Stories.PictureCards} />
+
+</Section>
+
+<Section title="Compact" description="`size` `sm` makes the dropzone a horizontal bar.">
+
+The file items get denser too.
+
+<Frame of={Stories.Compact} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-280"><Dropzone size="sm" aria-label="Do" hint="PDF, JPG or PNG, up to 10 MB" /></div>}
+  doText="State the file types and the size limit in the hint."
+  dontExample={<div className="w-280"><Dropzone size="sm" aria-label="Dont" /></div>}
+  dontText="Don’t leave the limits for an error after the upload."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The dropzone is a React Aria `DropZone` with a real button inside (“browse”) that opens the file picker. Dropping is a shortcut, so everything works from the keyboard.">
+
+<KeyTable rows={[
+  ['Tab', 'Move to the browse button, then to the item actions'],
+  ['Enter / Space', 'Open the file picker or press an action'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Status is written as text, never by color alone.">
+
+- The picker restricts types with `accept`, which must also be stated in the hint.
+- Progress is a `progressbar` with `aria-valuenow`.
+- Each item has a polite status region (“Contract 2026.pdf uploaded”), and the actions are named buttons such as “Remove Statement March.pdf”.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

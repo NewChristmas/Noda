@@ -1,0 +1,134 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AlertDialog.stories';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Alert Dialog"
+  description="A modal that asks to confirm an action with consequences."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Status sets the icon badge and the action button.">
+
+<TokenTable rows={[
+  ['default', ['bg/status/info-subtle', 'text/status/info'], 'Icon badge; action button is primary'],
+  ['warning', ['bg/status/warning-subtle', 'text/status/warning'], 'Icon badge; action button is primary'],
+  ['danger', ['bg/status/danger-subtle', 'text/status/danger'], 'Icon badge; action button is danger'],
+  ['Surface', ['bg/primary', 'Elevation/Level 4'], 'The dialog container'],
+  ['Title', 'text/primary', 'Header/H5'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="An icon badge, title, description, and two buttons: Cancel and the action. There is no close icon and no body slot.">
+
+<MeasureTable rows={[
+  ['Icon badge', '—', '40 px circle, 20 px icon; `icon={false}` removes it, or pass your own node'],
+  ['Corner radius', 'shape/alert-dialog/container', 'radius/36 in the default shape mode'],
+  ['Width', '—', '400 px; full width minus 32 px on mobile'],
+]} />
+
+</Section>
+
+<Section title="States" description="Without the icon badge.">
+
+<Frame of={Stories.WithoutIcon} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Status → `status`; Title · Description → `title` · `children`; Icon → `icon`; Cancel · Action → `onCancel` · `onConfirm` (labels `cancelLabel`, `confirmLabel`). `role="alertdialog"` is fixed. Open with `ModalTrigger` or `isOpen`/`onOpenChange`. Also accepts the other [React Aria ModalOverlay](https://react-spectrum.adobe.com/react-aria/Modal.html) props.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Ask only when the action is costly or cannot be undone.">
+
+| Component | When |
+|---|---|
+| Alert Dialog | Irreversible or costly actions; blocks the page |
+| Popconfirm | Low-risk confirm next to the button |
+| Toast with Undo | Reversible actions: prefer undo to asking |
+| Modal | A decision or form with more content |
+
+- Title is the question; the description says what will happen.
+- The action button repeats the verb: “Delete card”.
+- Ask only when the action is costly or cannot be undone.
+
+</Section>
+
+<Section title="Status" description="Pick the status by the weight of the consequence.">
+
+| Status | Use | Action button |
+|---|---|---|
+| `default` | A neutral confirmation | Primary |
+| `warning` | A limit or risk the user may accept | Primary |
+| `danger` | Destructive actions | Danger |
+
+<Frame of={Stories.Warning} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Button variant="secondary">Cancel</Button><Button variant="danger">Delete card</Button></>}
+  doText="Repeat the verb on the action button."
+  dontExample={<><Button variant="secondary">No</Button><Button variant="danger">Yes</Button></>}
+  dontText="Don’t use “Yes” and “No”."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The page behind the dialog is inert.">
+
+<KeyTable rows={[
+  ['Tab', 'Cycles inside the dialog; the page is inert'],
+  ['Esc', 'Closes, same as Cancel'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The container is announced at once.">
+
+- The container is `role="alertdialog"` with `aria-modal`, named by the title and described by the description.
+- Focus starts on Cancel for `danger` and on the action otherwise.
+- Click on the scrim does nothing. Focus returns to the trigger after close.
+- Motion is reduced under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Title, description and the icon badge text. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/info', bg: 'bg/status/info-subtle' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

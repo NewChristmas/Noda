@@ -1,0 +1,147 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ItemCard.stories';
+import { ItemCard, ItemCardGroup } from './ItemCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Item Card"
+  description="A row-shaped card: icon, title, description and a trailing action."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Pick the variant by the surface it sits on.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'border/secondary'], 'Default; a subtle page'],
+  ['secondary', 'bg/secondary', 'No border'],
+  ['tertiary', 'bg/tertiary', 'No border'],
+  ['outline', 'border/primary', 'No fill'],
+  ['transparent', '—', 'Nothing; inside a group'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/C2'],
+  ['Icon', 'icon/primary', 'In a 40 px box, `bg/secondary` on `default` and `transparent`, `bg/primary` otherwise'],
+  ['Trailing content', 'text/secondary', 'Paragraph/P2'],
+  ['Group divider', 'border/secondary', 'Between cards in a `list` group'],
+  ['Disabled', '—', '50% opacity'],
+]} />
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing and shape values. Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/item-card/container', 'radius/20 in the default shape mode'],
+  ['Icon box radius', 'shape/item-card/icon-box', 'radius/12 in the default shape mode'],
+  ['Group radius', 'shape/item-card/group-container', 'radius/20 in the default shape mode'],
+  ['Padding', ['spacing/16', 'spacing/12'], 'Horizontal · vertical'],
+  ['Gap', 'spacing/12', 'Between icon, text and trailing content'],
+  ['Icon box', '—', '40 px, icon 20 px'],
+  ['Grid gap', 'spacing/8', '`layout="grid"`, two columns'],
+]} />
+
+</Section>
+
+<Section title="States" description="Pressable cards add hover and pressed layers.">
+
+`isPressable` makes the whole card a button (`onPress`) or, with `href`, a link; hover and pressed layers sit on top of the surface. `endContent` takes a value, chevron, Switch or Button. Interactive trailing content is its own focus stop, not nested in the card button.
+
+<Frame of={Stories.TrailingSwitch} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`, State → `isPressable` and `isDisabled`, Title · Description → `title` · `description`, Icon → `icon`, Trailing · Slot → `endContent`, Group Variant → `ItemCardGroup` `variant`, Group Layout → `layout`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One setting or object per row.">
+
+- Settings, linked accounts and devices as tappable rows; one setting or object per card, one trailing action.
+- Use [List Item](?path=/docs/data-display-list-item--docs) for long scrolling lists, [Card](?path=/docs/data-display-card--docs) for media and longer content, and Item Card Group for rows inside one panel.
+- Use one variant across a screen; `transparent` inside a group, `default` on a subtle page.
+
+</Section>
+
+<Section title="Variants" description="Pick one variant per screen.">
+
+| Variant | Surface |
+|---|---|
+| `default` | `bg/primary` + `border/secondary` |
+| `secondary` · `tertiary` | `bg/secondary` · `bg/tertiary` |
+| `outline` | `border/primary` |
+| `transparent` | Nothing |
+
+</Section>
+
+<Section title="Item Card Group" description="Cards in one surface with dividers, or as separate cards.">
+
+`ItemCardGroup` puts Item Cards in one surface with dividers (`layout="list"`), or lays them out as separate cards (`layout="grid"`). `variant` is the shared surface in a list and the variant of every card in a grid.
+
+<Frame of={Stories.Group} />
+
+<Frame of={Stories.GroupGrid} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-280"><ItemCard title="Language" description="English" /></div>}
+  doText="One setting per card, with one trailing action."
+  dontExample={<div className="w-280"><ItemCard title="Language" description="English, Russian, German, French and more" endContent="Change · Remove" /></div>}
+  dontText="Don’t pack several actions or long text into one row."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A pressable card is one focus stop; trailing controls are separate stops.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the card, then to the trailing control'],
+  ['Enter / Space', 'Presses the card (a link follows on Enter)'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and labels.">
+
+- A pressable card is a `<button>` or `<a>` wrapping the title and description. The icon is `aria-hidden`.
+- The group is `role="list"` and the cards `role="listitem"`; give the group an `aria-label`.
+
+</Section>
+
+<Section title="Contrast" description="Contrast passes WCAG AA; the outline is decorative. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

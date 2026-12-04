@@ -1,0 +1,142 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Task.stories';
+import { Task, TaskStep } from './Task';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Task"
+  description="The steps an agent takes as it takes them. A Trace Collapsible with a status icon, and icon-less Trace Lines for the steps."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A title line with a status icon and caret, and a step list.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Title', text: '`title` with the status icon, in a Trace Collapsible trigger.', side: 'top' },
+    { part: '[data-slot=trace-line]:not(button *)', name: 'Step', text: '`TaskStep`: a Trace Line without an icon.', side: 'bottom' },
+  ]}
+>
+  <Task title="Updated the page metadata" defaultOpen>
+    <TaskStep>Edited app/layout.tsx</TaskStep>
+    <TaskStep>Edited app/page.tsx</TaskStep>
+  </Task>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Everything comes from Trace.">
+
+<TokenTable rows={[
+  ['Task', '—', 'Trace Collapsible in a Trace: column, gap spacing/8, full width'],
+  ['Title', ['text/secondary', 'icon/secondary'], 'Trace Line: status icon 16, Paragraph/P2'],
+  ['Steps', 'border/secondary', 'Top spacing/8, bottom spacing/4, 1 px rule, padding 16 · 4'],
+  ['Step', ['text/secondary', 'text/status/danger'], 'Trace Line without icon; running shimmer, error red'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'Full width (480 in Figma)'],
+  ['Row gap', 'spacing/8', 'Between steps'],
+  ['Title gap', 'spacing/8', 'Icon to title; caret 4'],
+]} />
+
+</Section>
+
+<Section title="States" description="`status` is done (default), `running` or `error`.">
+
+<Frame of={Stories.Playground} />
+
+<Frame of={Stories.Running} />
+
+<Frame of={Stories.WithError} />
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `status`. Expanded → `open` (plus `defaultOpen`, `onOpenChange`). Task title → `title`. Steps → `TaskStep` (`status`). Code only → `keepMounted` (default true: steps keep their open state when the task closes).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Task when the steps are not known up front; use Plan when they are.">
+
+- Present tense while running (“Updating the page metadata”), past once done (“Updated …”).
+- One task per piece of work; several tasks can share a Trace.
+- Keep the running task open and close each task once it is done.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Task title="Updated the page metadata" />}
+  doText="Change the title’s tense when the task finishes."
+  dontExample={<Task title="Updating the page metadata" />}
+  dontText="Don’t keep the present tense after the work is done."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Touch target" description="The title is a button that is 20 px high.">
+
+<TouchTarget size={24}>
+  <Task title="Updated the page metadata" />
+</TouchTarget>
+
+</Section>
+
+<Section title="Keyboard" description="The title is a button.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens or closes the steps'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+| Part | Implementation |
+|---|---|
+| Title | `button` with `aria-expanded` |
+| Steps | `div` rows read in order |
+| Status icon | `aria-hidden`; the title is the accessible name |
+| Running | The title shimmer stops under `prefers-reduced-motion` |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

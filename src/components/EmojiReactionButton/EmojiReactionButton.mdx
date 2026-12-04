@@ -1,0 +1,103 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './EmojiReactionButton.stories';
+import { EmojiReactionButton } from './EmojiReactionButton';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Emoji Reaction Button"
+  description="A toggle button with an emoji and a count, for reactions on messages, comments and posts."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Selected marks the current user’s own reaction.">
+
+<TokenTable rows={[
+  ['Default', ['bg/secondary', 'border/secondary'], 'Count uses text/secondary'],
+  ['Hover, pressed', 'bg/tertiary', 'Not in read-only'],
+  ['Selected', ['bg/status/info-subtle', 'border/status/info', 'text/status/info'], 'Subtle fill, border and count'],
+  ['Selected hover', 'bg/status/info-muted', 'Not in read-only'],
+  ['Disabled', '—', '50% opacity'],
+  ['Read-only', '—', 'No hover or press feedback'],
+  ['Count', 'Caption/C2 · Semibold', 'Hidden when `count` is undefined'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Three sizes.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 24 px · md 28 px · lg 32 px'],
+  ['Padding x', ['spacing/8', 'spacing/12'], 'sm and md 8 px · lg 12 px'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'sm 4 px · md and lg 8 px'],
+  ['Emoji size', '—', 'sm 14 px · md 16 px · lg 18 px'],
+  ['Corner radius', 'shape/emoji-reaction-button/container', 'radius/80 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.AllSizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Selected → `isSelected` (and `defaultSelected`, `onChange`), State → `isReadOnly` and `isDisabled`, .Emoji → `emoji`, .Count → `count` (hidden when undefined). EmojiReactionButton also accepts every [React Aria ToggleButton](https://react-spectrum.adobe.com/react-aria/ToggleButton.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Reactions below messages and posts.">
+
+- Use reaction buttons below messages and posts: a row of up to 6 reactions plus an add button. For a single like use Toggle Button.
+- Selected marks the current user’s own reaction. Pressing toggles it.
+- Read-only for archived threads. For content people can’t react to, hide the button instead of disabling it.
+- Hide the count at 0; show the button only after the first reaction. Order by count, then by first use. A tooltip can list who reacted.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><EmojiReactionButton emoji="👍" count={12} aria-label="Thumbs up, 12 reactions" /><EmojiReactionButton emoji="🎉" count={3} defaultSelected aria-label="Party, 3 reactions" /></>}
+  doText="Mark the user’s own reaction as selected."
+  dontExample={<><EmojiReactionButton emoji="👍" count={12} isDisabled aria-label="Thumbs up, 12 reactions" /></>}
+  dontText="Don’t disable it for content people can’t react to: hide it."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A toggle button (`aria-pressed`) whose label includes the count.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the button'],
+  ['Space / Enter', 'Toggles the reaction'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The label carries the count; the emoji is hidden from assistive technology.">
+
+- **Label.** `aria-label` is required, for example “Thumbs up, 12 reactions”.
+- **Read-only.** The button stays focusable, presses change nothing. `aria-readonly` is not allowed on a button, so it is not set; say so in the `aria-label` if it matters.
+- **Selected border.** `border/status/info` meets 3:1; the default border is decorative.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

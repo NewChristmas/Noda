@@ -1,0 +1,133 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Popover.stories';
+import { Popover, PopoverTrigger } from './Popover';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Popover"
+  description="A floating panel with interactive content anchored to a trigger."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Bottom}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The surface is shared with Menu, Hover Card and Popconfirm through `PopoverSurface`.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 3'], 'The panel'],
+  ['Title', 'text/primary', 'Header/H5'],
+  ['Body', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing and width. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Padding', 'spacing/16', '16 px on all sides'],
+  ['Gap', 'spacing/12', 'Between header, body and footer'],
+  ['Footer gap', 'spacing/8', 'Between buttons'],
+  ['Width', '—', '280 px by default, up to 360 px'],
+  ['Corner radius', 'shape/popover/body', 'radius/24 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="Without a footer.">
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Placement → `placement`; Header, Title, Close → `Popover.Header` (`hideCloseButton`); Slot → `Popover.Body`; Footer → `Popover.Footer`. Wrap the trigger and the popover in `PopoverTrigger`. `PopoverSurface` is the same surface without dialog semantics, for Menu and similar overlays. Also accepts every [React Aria Popover](https://react-spectrum.adobe.com/react-aria/Popover.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Interactive content tied to an element.">
+
+| Component | When |
+|---|---|
+| Tooltip | A short, non-interactive hint |
+| Popover | Interactive content tied to an element: an offer, a quick setting, details |
+| Modal | A task that blocks the page or needs full attention |
+
+- Open on click or tap, not hover.
+- Keep content short; one primary action at most.
+- Close on outside click, Esc, or the close button.
+
+</Section>
+
+<Section title="Anatomy" description="Compose `Popover.Header` (title and close button), `Popover.Body` and `Popover.Footer`; each part is optional.">
+
+The surface uses `bg/primary`, `border/secondary`, the popover shape token and Elevation/Level 3. Padding is `spacing/16`, gap `spacing/12`, width 280 by default and up to 360.
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Placement" description="`placement` is `bottom`, `top`, `left` or `right`.">
+
+The popover flips to the opposite side when there is no room. `none` removes the arrow and keeps the popover below the trigger. Enter and exit motion grows from the side facing the trigger and is turned off under reduced motion.
+
+<Frame of={Stories.Top} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Popover.Body>You get 5 % back on cafés until the end of the month.</Popover.Body>}
+  doText="Keep the content short and tied to the trigger."
+  dontExample={<Popover.Body>Long forms, tables and multi-step flows do not fit a popover. Use a Modal or Drawer.</Popover.Body>}
+  dontText="Don’t put long tasks in a popover."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves into the popover on open and returns to the trigger on close.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens the popover from the trigger'],
+  ['Esc', 'Closes it and returns focus to the trigger'],
+  ['Tab', 'Moves through the content, then on to the next element'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A non-modal dialog.">
+
+The panel is a non-modal `role="dialog"` named by its title (`Popover.Header`) or by `aria-label`. The trigger gets `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`.
+
+</Section>
+
+<Section title="Contrast" description="Title and body on the popover surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

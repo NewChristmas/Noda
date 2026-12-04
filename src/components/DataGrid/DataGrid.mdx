@@ -1,0 +1,180 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './DataGrid.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Data Grid"
+  description="An interactive table for large data: selection, sorting, resizing, pinned columns, expandable rows, inline editing and bulk actions."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Data Grid is built on Table and shares its surface tokens.">
+
+<TokenTable rows={[
+  ['Pinned edge', 'border/strong', 'Line on the last pinned column'],
+  ['Empty state', 'bg/primary', 'Empty State `no-data` on the grid body'],
+  ['Bulk actions', 'Action Bar', 'Selected count, clear button and your actions'],
+  ['Footer', 'Pagination', 'Selected count and page label, with pagination `sm`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/data-grid/container', 'radius/20 in the default shape mode'],
+  ['Body radius', 'shape/data-grid/body', 'radius/16 in the default shape mode'],
+  ['Selection column', '—', '48 px'],
+  ['Expand column', '—', '48 px'],
+  ['Child row indent', '—', '40 px per level'],
+  ['Resize handle', '—', '2 × 16 px'],
+  ['Skeleton rows', '—', '5 rows while `isLoading`'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to the props below.">
+
+Figma Feature → the props in the Guidelines tab, Table Cell › Type → `columns[].cell`, Sort → `allowsSorting`, Resize handle → `allowsResizing`, Pinned edge → `pinned="start"`, Table Row › State → `defaultSelectedKeys` and `disabledKeys`, Header checkbox → `selectionMode`. The grid also takes `variant` (plain, striped), `size` and `header` from Table.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Data Grid is for working with many records.">
+
+- Use Data Grid when people **work with many records**: compare, sort, edit and act in bulk.
+- For a short read-only list use [Table](?path=/docs/data-display-table--docs) or [List View](?path=/docs/data-display-list-view--docs). Data Grid is built on Table and keeps its `variant`, `size` and `header` props.
+- Data Grid does not virtualize rows: page the data with the footer pagination.
+
+</Section>
+
+<Section title="Columns and rows" description="Describe the grid with data.">
+
+Each column has an `id`, a `header` and a `cell` render function (Figma “Table Cell › Type”); `rows` are objects with an `id`. `align="end"` right-aligns numbers and their header. Keep row height constant and truncate long text.
+
+</Section>
+
+<Section title="Features" description="Each Figma feature has a code counterpart.">
+
+| Figma feature | Code |
+|---|---|
+| default | `sortDescriptor` and `onSortChange` with `allowsSorting` columns, `pagination`, `toolbar` |
+| pinned | `pinned="start"` on a column (with a `width`) |
+| resizing | `allowsResizing` on a column |
+| expandable | rows with `children`, `defaultExpandedKeys` |
+| editable | `editable` on a column, `onCellEdit` |
+| bulk actions | `selectionMode="multiple"` with `bulkActions` |
+| sticky header | `maxHeight` |
+| empty | `rows={[]}` with `emptyState` |
+| loading | `isLoading` |
+
+</Section>
+
+<Section title="Pinned columns" level={3} description="The pinned column stays in view while the grid scrolls sideways.">
+
+A `border/strong` line marks the edge. Pin only the identifying column; pinning many columns leaves no room to scroll. Pinned offsets use the declared `width`, not a resized width.
+
+<Frame of={Stories.Pinned} />
+
+</Section>
+
+<Section title="Column resizing" level={3} description="Hovering a header shows a 2 × 16 handle.">
+
+Drag it, or focus it and use the arrow keys.
+
+<Frame of={Stories.Resizing} />
+
+</Section>
+
+<Section title="Expandable rows" level={3} description="Rows with `children` get a toggle column.">
+
+Child rows are indented 40 px and carry `aria-level`.
+
+<Frame of={Stories.Expandable} />
+
+</Section>
+
+<Section title="Inline editing" level={3} description="Double-click a cell, or focus it and press F2 or Enter.">
+
+Enter (or leaving the field) saves, Esc cancels. Use it for quick single values, not long forms. The text editor uses an Input, the select editor a Native Select.
+
+<Frame of={Stories.Editable} />
+
+</Section>
+
+<Section title="Bulk actions" level={3} description="With `bulkActions` an Action Bar appears when rows are selected.">
+
+The bar shows the selected count, a way to clear the selection and your actions.
+
+<Frame of={Stories.BulkActions} />
+
+</Section>
+
+<Section title="Sticky header" level={3} description="Set `maxHeight` to keep the header in view while the body scrolls.">
+
+<Frame of={Stories.StickyHeader} />
+
+</Section>
+
+<Section title="Empty and loading" level={3} description="Give the empty state an action.">
+
+While loading the grid shows skeleton rows and sets `aria-busy`.
+
+<Frame of={Stories.Empty} />
+
+<Frame of={Stories.Loading} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Data Grid is a React Aria `Table` (ARIA grid). Give it an `aria-label`.">
+
+<KeyTable rows={[
+  ['↑ / ↓ / ← / →', 'Move between cells'],
+  ['Space', 'Selects or clears the focused row'],
+  ['Shift + Space', 'Extends the selection'],
+  ['Shift + arrows', 'Extends the selection'],
+  ['Enter', 'Sorts by the focused column header'],
+  ['F2 / Enter', 'Edits an editable cell'],
+  ['Esc', 'Cancels an edit'],
+  ['Arrow keys on a resize handle', 'Resize the column'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="State is exposed with ARIA attributes.">
+
+- Sorted headers expose `aria-sort`; selected rows `aria-selected`; the toggle of an expandable row `aria-expanded`.
+- The grid sets `aria-busy` while loading.
+- The footer count is a polite live region.
+
+</Section>
+
+<Section title="Contrast" description="Cell text uses the primary and secondary text tokens. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

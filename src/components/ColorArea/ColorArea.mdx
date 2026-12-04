@@ -1,0 +1,90 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ColorArea.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Area"
+  description="A 2D field for saturation and brightness of one hue."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Layers" description="The area is built from stacked gradients.">
+
+| Layer | Value |
+|---|---|
+| Base | Solid hue, 100 % saturation |
+| Saturation | White to transparent, left to right |
+| Brightness | Transparent to black, top to bottom |
+| Corner and edge | `--shape-color-area-container`, black 10 % inner line |
+
+</Section>
+
+<Section title="Measurements" description="The default size is 240 px; set the size with `className`.">
+
+<MeasureTable rows={[
+  ['Size', '—', '240 × 240 px by default'],
+  ['Corner radius', 'shape/color-area/container', 'radius/16 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="With a hue slider" description="The area shows the current hue, the thumb marks the color.">
+
+Share one color state between the area and the slider.
+
+<Frame of={Stories.WithHueSlider} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Hue → `value` (the base hue; the area follows it), Thumb → `xChannel` and `yChannel`. `colorSpace` defaults to `hsb`, `xChannel` to saturation and `yChannel` to brightness. Accepts every [React Aria ColorArea](https://react-spectrum.adobe.com/react-aria/ColorArea.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it inside a color picker, not alone.">
+
+- Use it inside a color picker, not alone, and always pair it with a hue [Color Slider](?path=/docs/color-color-slider--docs).
+- Keep it square, 200–280 px on desktop, full width on mobile. The default is 240 px; set the size with `className`.
+- Offer a [Color Field](?path=/docs/color-color-field--docs) for exact values and for keyboard-only users.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Pointer: click or drag anywhere in the area.">
+
+<KeyTable rows={[
+  ['← / →', 'Change the X channel'],
+  ['↑ / ↓', 'Change the Y channel'],
+  ['Shift + arrows', 'Change by ×10'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Two hidden range inputs, one per axis.">
+
+- Each input has `aria-valuetext`. Name the area with `aria-label`.
+- **Contrast.** The thumb has a white ring and a dark outline, so one reaches 3:1 on any area color.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

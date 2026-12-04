@@ -1,0 +1,161 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Badge.stories';
+import { Badge } from './Badge';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Badge"
+  description="A badge is a static label that shows the status or category of an item."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Each variant comes in five colors. Soft is shown first; solid and outline use the same status families.">
+
+<TokenTable rows={[
+  ['soft default', ['bg/secondary', 'text/secondary'], 'Neutral'],
+  ['soft accent', ['bg/status/info-subtle', 'text/status/info'], 'In progress, informational'],
+  ['soft success', ['bg/status/success-subtle', 'text/status/success'], 'Done, positive'],
+  ['soft warning', ['bg/status/warning-subtle', 'text/status/warning'], 'Needs attention soon'],
+  ['soft danger', ['bg/status/danger-subtle', 'text/status/danger'], 'Failed, blocked, negative'],
+  ['solid', ['bg/status/info', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses bg/status/warning with text/on-warning, default uses bg/inverse with text/inverse'],
+  ['outline', ['border/status/info', 'text/status/info'], 'Accent; other colors use the matching status tokens, default uses border/primary and text/secondary'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Height is fixed and the width hugs the label. A dot or icon sits before the label.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 20 px · md 24 px'],
+  ['Padding x', ['spacing/4', 'spacing/8'], 'sm · md'],
+  ['Gap', 'spacing/4', 'Between dot or icon and label'],
+  ['Icon size', '—', 'sm 12 px · md 16 px'],
+  ['Dot', '—', '6 × 6 px, takes the label color'],
+  ['Text style', 'Caption/C2', 'sm and md'],
+  ['Corner radius', 'shape/badge/container', 'radius/8 in the default shape mode; follows `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="States" description="A badge has no interaction states. The dot variant:">
+
+<Frame of={Stories.WithDot} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Color → `color`, Size → `size`, Label → `children`, Dot → `dot`, Start icon → `startContent`. Badge also accepts any `<span>` attribute.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A badge labels an item with its status or category.">
+
+- Use a badge to label an item with its status or category. It is **never clickable**.
+- Keep the label to one or two words: “Paid”, “Pending”, “Overdue”.
+- Use the same color for the same meaning across the product.
+- Add a `dot` in tables and lists where many statuses sit in one column.
+- Need a click, a filter or a remove action? Use a chip. Need a count on an icon? Use a notification. The shape tells them apart: badges use a small corner radius, chips a fully rounded one.
+
+</Section>
+
+<Section title="Choosing a variant" description="`soft` is the default. `solid` is for the one status that must stand out. `outline` is the quietest.">
+
+| Variant | Container | Use for |
+|---|---|---|
+| `soft` | Subtle tinted fill, colored text | Lists and tables, where content must stay readable |
+| `solid` | Strong fill, light text (dark `text/on-warning` on warning) | The single status that must stand out |
+| `outline` | 1 px inside border, no fill | Quiet labels on busy backgrounds |
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Color meaning" description="Map statuses to colors once and reuse the map. Don’t rely on color alone: the label must say the status.">
+
+| Color | Meaning | Examples |
+|---|---|---|
+| `default` | Neutral or not started | Draft, Archived |
+| `accent` | In progress, informational | In review, Scheduled |
+| `success` | Done, positive | Paid, Approved |
+| `warning` | Needs attention soon | Pending, Expiring |
+| `danger` | Failed, blocked, negative | Overdue, Declined |
+
+</Section>
+
+<Section title="Sizes" description="Height is fixed and the width hugs the label.">
+
+| Size | Height | Padding x | Icon | Text style |
+|---|---|---|---|---|
+| `sm` | 20 px | `spacing/4` | 12 px | Caption/C2 |
+| `md` | 24 px | `spacing/8` | 16 px | Caption/C2 |
+
+The dot is 6 × 6 px and takes the label color. Pass any icon as `startContent`; use either a dot or an icon, not both.
+
+<Frame of={Stories.WithDot} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Badge color="success" dot>Paid</Badge><Badge color="warning" dot>Pending</Badge><Badge color="danger" dot>Overdue</Badge></>}
+  doText="Keep labels short and use soft badges in lists."
+  dontExample={<Badge color="success">Payment was received yesterday</Badge>}
+  dontText="Don’t write sentences in a badge."
+/>
+
+<DoDont
+  doExample={<><Badge color="success" dot>Paid</Badge><Badge color="danger" dot>Overdue</Badge></>}
+  doText="Write the status in the label."
+  dontExample={<><Badge color="success" dot aria-label="Paid">{' '}</Badge><Badge color="danger" dot aria-label="Overdue">{' '}</Badge></>}
+  dontText="Don’t use an empty colored badge or a dot alone to show a status."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Badge renders a plain `<span>`. It has no role, no focus and no keyboard interaction; screen readers read the label in place.">
+
+- **Meaning.** The label carries the meaning. The dot is `aria-hidden`; hide decorative icons the same way.
+- **Color.** Color is never the only cue: red and green look alike to people with color blindness.
+- **Live changes.** If a status updates live, wrap the region in `aria-live="polite"`.
+- **Inside links or rows.** Don’t add `role="button"` or `tabindex` to a badge.
+
+</Section>
+
+<Section title="Contrast" description="Labels are 12 px and pass WCAG 4.5 : 1 for every soft and outline pair on the page background. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/status/info', bg: 'bg/status/info-subtle' },
+  { fg: 'text/status/success', bg: 'bg/status/success-subtle' },
+  { fg: 'text/status/warning', bg: 'bg/status/warning-subtle' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/on-warning', bg: 'bg/status/warning' },
+]} />
+
+<Callout tone="warning" title="Solid warning">For `solid`, the warning color scores a lower APCA value (Lc 43) with dark text: use it for one short word, or prefer `soft` warning.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

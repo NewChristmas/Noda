@@ -1,0 +1,99 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { RichTextEditor, defaultSuggestionItems } from './RichTextEditor';
+
+const sample =
+  '<h2>Features</h2><blockquote><p>A composable rich text editor with toolbar controls, contextual menus, JSON persistence and common writing shortcuts.</p></blockquote>' +
+  '<p>Select the phrase <strong>contextual selection actions</strong> and use the bubble menu to apply bold, italic, underline, strike or a link.</p>' +
+  '<h3>What to try</h3><ul><li><p>Use the toolbar to switch headings, lists, quotes and code blocks.</p></li><li><p>Add a link or remove formatting with the clear actions.</p></li><li><p>Type / to open the command menu.</p></li></ul>' +
+  '<pre><code>editor.chain().focus().toggleHeading({ level: 2 }).run()</code></pre>';
+
+const meta = {
+  title: 'Forms/Rich Text Editor',
+  component: RichTextEditor,
+  tags: ['autodocs'],
+  args: {
+    variant: 'primary',
+    defaultValue: sample,
+    label: 'Description',
+    placeholder: 'Start writing…',
+    footerText: 'Saved 2 minutes ago',
+    toolbar: true,
+    showHistory: true,
+    showClear: true,
+    footer: true,
+    bubbleMenu: true,
+    floatingMenu: false,
+    isDisabled: false,
+    isReadOnly: false,
+    isInvalid: false,
+    minHeight: 120,
+  },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['primary', 'secondary'] },
+    maxLength: { control: 'number' },
+    suggestions: { control: false },
+    onChange: { control: false },
+  },
+  parameters: { layout: 'padded' },
+  decorators: [(Story) => <div className="w-640 max-w-full"><Story /></div>],
+} satisfies Meta<typeof RichTextEditor>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+/** Compact, fully visible version for the docs Hero. */
+export const Preview: Story = { args: { defaultValue: '<h3>Features</h3><p>A composable editor with a toolbar, menus and shortcuts.</p>', minHeight: 64 } };
+export const Secondary: Story = { args: { variant: 'secondary' } };
+export const Empty: Story = { args: { defaultValue: '' } };
+export const Disabled: Story = { args: { isDisabled: true } };
+export const ReadOnly: Story = { args: { isReadOnly: true, footerText: undefined } };
+export const OverLimit: Story = { args: { maxLength: 100, defaultValue: sample } };
+export const Invalid: Story = {
+  args: { isInvalid: true, isRequired: true, defaultValue: '', errorMessage: 'Write a description before saving.', description: 'Shown on the public page.' },
+};
+export const Compact: Story = {
+  args: { toolbar: false, footer: false, minHeight: 80, label: undefined, 'aria-label': 'Comment', placeholder: 'Write a comment… select text to format', defaultValue: '' },
+};
+export const WithFloatingMenu: Story = { args: { floatingMenu: true, defaultValue: '<p>Start a new line to see the insert menu.</p><p></p>' } };
+
+/** `value` and `onChange` carry HTML, ready to store or render. */
+export const Controlled: Story = {
+  render: (args) => {
+    const [html, setHtml] = useState('<p>Edit me: <strong>bold</strong> and <em>italic</em>.</p>');
+    return (
+      <div className="flex flex-col gap-12">
+        <RichTextEditor {...args} value={html} onChange={setHtml} />
+        <pre className="overflow-auto rounded-12 bg-secondary p-12 font-code text-c1 text-secondary" aria-label="HTML output">{html}</pre>
+      </div>
+    );
+  },
+};
+
+function StaticMenus() {
+  const editor = useEditor({ extensions: [StarterKit], content: '<p>Selected text</p>' });
+  return (
+    <div className="flex flex-col items-start gap-24">
+      <RichTextEditor.BubbleMenu editor={editor} isStatic />
+      <RichTextEditor.FloatingMenu editor={editor} isStatic />
+      <div className="border border-secondary bg-overlay shadow-3 rounded-(--shape-rich-text-editor-link-popover-container)">
+        <RichTextEditor.LinkPopover defaultUrl="https://tiptap.dev" onApply={() => {}} onRemove={() => {}} />
+      </div>
+    </div>
+  );
+}
+
+/** Bubble menu, floating menu and link popover, shown in place. In the editor the first follows a selection, the second an empty line. */
+export const Menus: Story = { render: () => <StaticMenus /> };
+
+export const SuggestionMenu: Story = {
+  render: () => (
+    <div className="flex items-start gap-24">
+      <RichTextEditor.SuggestionMenu items={defaultSuggestionItems.slice(0, 5)} selectedIndex={1} />
+      <RichTextEditor.SuggestionMenu items={[]} />
+    </div>
+  ),
+};

@@ -1,0 +1,142 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Timeline.stories';
+import { Timeline, TimelineItem } from './Timeline';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Timeline"
+  description="A timeline is a vertical list of events in time order. It shows what happened and when."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The `color` sets the status. The dot uses the status foreground; the badge uses the subtle status fill with a status glyph.">
+
+<TokenTable rows={[
+  ['default', ['border/strong', 'bg/secondary', 'icon/secondary'], 'Dot · badge fill · badge glyph'],
+  ['current', ['icon/status/info', 'bg/status/info-subtle'], 'Dot and glyph · badge fill'],
+  ['success', ['icon/status/success', 'bg/status/success-subtle'], 'Dot and glyph · badge fill'],
+  ['warning', ['icon/status/warning', 'bg/status/warning-subtle'], 'Dot and glyph · badge fill'],
+  ['danger', ['icon/status/danger', 'bg/status/danger-subtle'], 'Dot and glyph · badge fill'],
+  ['muted', ['icon/tertiary', 'bg/secondary'], 'Dot and glyph · badge fill'],
+  ['Connector', 'border/primary', '2 px rail between markers'],
+  ['Title', 'text/primary', 'Medium'],
+  ['Time, description', 'text/secondary', 'See sizes'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Marker, dot, icon and text styles follow `size`.">
+
+<MeasureTable rows={[
+  ['sm', ['Paragraph/P3 · Medium', 'Caption/C2'], 'Marker 16 px · dot 8 px · icon 10 px · title · time'],
+  ['md', ['Paragraph/P2 · Medium', 'Paragraph/P3'], 'Marker 24 px · dot 10 px · icon 14 px · title · time'],
+  ['lg', ['Paragraph/P1 · Medium', 'Paragraph/P2'], 'Marker 32 px · dot 12 px · icon 18 px · title · time'],
+  ['Density', '—', '`comfortable` 24 px between events · `compact` 8 px'],
+  ['Column gap', 'spacing/12', 'Between the rail and the text'],
+]} />
+
+</Section>
+
+<Section title="Sizes and density" description="`size` is `sm`, `md` or `lg`; `density` is `comfortable` or `compact`.">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+`TimelineItem` props map to Figma: Marker → `marker`, Status → `color`, Title · Time → `title` · `time`, Description → `description`, Content → `children`, Connector → `isLast`, Icon → `icon`, Item Side → `side`. `Timeline` props: Size → `size`, Density → `density`, Axis → `axis`, Placement → `placement`.
+
+<Controls />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Past events in time order.">
+
+| Component | When |
+|---|---|
+| Timeline | Past events: transaction history, order tracking, audit log |
+| Stepper | Steps the user still has to complete |
+| List | Items where time does not matter |
+
+- Newest first for activity feeds; oldest first for tracking.
+- Use status color only for events that need attention.
+- Use relative time for recent events: “Yesterday”, “2 h ago”.
+- Group long timelines by day with a date header.
+
+</Section>
+
+<Section title="Markers" description="A marker is a dot or an icon badge.">
+
+The `color` sets the status: `default`, `current`, `success`, `warning`, `danger` or `muted`. Pass any glyph as `icon`; the default is a check.
+
+<Frame of={Stories.IconMarkers} />
+
+</Section>
+
+<Section title="Axis and placement" description="`axis` places the rail: `start` puts it on the left.">
+
+`axis="center"` puts it in the middle, and `placement` (`end`, `start`, `alternate`) chooses which side the events sit on. A single item can override it with `side`.
+
+<Frame of={Stories.Alternate} />
+
+</Section>
+
+<Section title="Content slot" description="Children of a `TimelineItem` sit under the description.">
+
+Use cards, buttons or attachments.
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-240"><Timeline aria-label="Do"><TimelineItem color="danger" title="Payment declined" time="10 Mar" description="Not enough money on •• 7310" /><TimelineItem title="Account opened" time="1 Mar" /></Timeline></div>}
+  doText="Say the status in the title: “Payment declined”."
+  dontExample={<div className="w-240"><Timeline aria-label="Dont"><TimelineItem color="danger" title="Payment" time="10 Mar" /><TimelineItem title="Account" time="1 Mar" /></Timeline></div>}
+  dontText="Don’t rely on the red marker alone to say what happened."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Timeline renders an ordered list (`<ol>`) of `<li>` items.">
+
+- Give it an `aria-label` such as “Payment history”.
+- The time is a `<time>` element: pass `dateTime` for a machine-readable value.
+- Markers and connectors are `aria-hidden`, so the status must be in the text.
+- There is no keyboard interaction; put links or buttons in the content slot and they follow the normal tab order.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA; markers are graphics and need 3 : 1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'border/strong', bg: 'bg/primary', min: 3 },
+  { fg: 'icon/status/danger', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,117 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ColorSwatchPicker.stories';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Swatch Picker"
+  description="A set of color swatches; the user picks one."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Selection is shown by a ring, focus by the focus ring.">
+
+<TokenTable rows={[
+  ['Selected', ['border/selected', 'bg/primary'], '2 px `border/selected` ring outside a 2 px `bg/primary` gap'],
+  ['Focus', 'border/focus', 'Focus ring replaces the selected ring while keyboard focus is on the item'],
+  ['Disabled', '—', 'Item is washed out and cannot be picked'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Gap depends on layout and size.">
+
+<MeasureTable rows={[
+  ['Size', '—', 'sm 16 px · md 24 px · lg 32 px'],
+  ['Stack gap', ['spacing/4', 'spacing/8'], 'sm 4 px · md and lg 8 px'],
+  ['Grid gap', ['spacing/8', 'spacing/12'], 'sm 8 px · md and lg 12 px; 6 per row'],
+  ['Square radius', ['shape/color-swatch/container-sm', 'shape/color-swatch/container-md', 'shape/color-swatch/container-lg'], 'sm · md · lg'],
+]} />
+
+</Section>
+
+<Section title="Selected, focus and disabled" description="A disabled item is washed out and cannot be picked.">
+
+<Frame of={Stories.DisabledItem} />
+
+<Frame of={Stories.Squares} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Layout → `layout`, Shape → `shape`, Size → `size`, Swatch → `ColorSwatchPicker.Item` (with `color`, `isDisabled`, `colorName`), Colour → `color` of each item. The selected color is `value` / `defaultValue` / `onChange`. Accepts every [React Aria ColorSwatchPicker](https://react-spectrum.adobe.com/react-aria/ColorSwatchPicker.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A small brand palette with a single choice.">
+
+- A small brand palette: tags, categories, card covers. Up to 12 preset colors.
+- For any color, use the [Color Picker](?path=/docs/color-color-picker--docs).
+- One choice at a time: the picker is single choice.
+- Show the color name in a tooltip or a label next to the picker, and keep the order stable between screens.
+
+</Section>
+
+<Section title="Layout, shape and size" description="Choose a layout, a shape and a size.">
+
+| Prop | Values |
+|---|---|
+| `layout` | `stack` (one row, gap 8; 4 for `sm`) or `grid` (6 per row, gap 12; 8 for `sm`) |
+| `shape` | `circle`, `square` |
+| `size` | `sm` 16, `md` 24, `lg` 32 |
+
+<Frame of={Stories.Grid} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ColorSwatchPicker aria-label="Tag" defaultValue="#0071c3"><ColorSwatchPicker.Item color="#0071c3" colorName="Blue" /><ColorSwatchPicker.Item color="#cb173c" colorName="Red" /></ColorSwatchPicker>}
+  doText="Mark the current color with the ring."
+  dontExample={<ColorSwatchPicker aria-label="Tag" size="sm"><ColorSwatchPicker.Item color="#0071c3" colorName="Blue" /><ColorSwatchPicker.Item color="#cb173c" colorName="Red" /></ColorSwatchPicker>}
+  dontText="Don’t leave the picker without a selection."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="One tab stop; arrows move between swatches.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into and out of the group'],
+  ['← / → / ↑ / ↓', 'Move between swatches (↑ ↓ in a grid)'],
+  ['Enter / Space', 'Select the focused swatch'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="React Aria renders a `listbox` named by `aria-label`.">
+
+- Each item is an `option` with `aria-selected` and a name. Pass `colorName` for a human name (“Ocean blue”), otherwise React Aria derives one from the color.
+- Selection is the ring plus `aria-selected`, never color alone.
+- **Contrast.** Outline and rings reach 3:1.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

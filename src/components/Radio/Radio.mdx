@@ -1,0 +1,157 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Radio.stories';
+import { Radio, RadioGroup } from './Radio';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Radio"
+  description="Radios let people pick exactly one option from a short list."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Selected uses the brand fill with a white dot; invalid turns the border or the fill red.">
+
+<TokenTable rows={[
+  ['Unselected', ['bg/primary', 'border/strong'], 'Hover border/strong-hover'],
+  ['Selected', ['bg/status/info', 'icon/on-color'], 'Hover bg/state/info-hover; the dot is icon/on-color'],
+  ['Invalid', 'border/status/danger', 'Unselected border; selected fill is bg/status/danger'],
+  ['Disabled', ['bg/state/disabled', 'border/disabled', 'text/disabled'], 'Selected fill bg/tertiary, dot icon/disabled'],
+  ['Label', 'text/primary', 'Paragraph/P2 in sm, Paragraph/P1 in md'],
+  ['Description', 'text/secondary', 'Paragraph/P3 in sm, Paragraph/P2 in md'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The circle centers on the first line of the label, on the same grid as Checkbox.">
+
+<MeasureTable rows={[
+  ['Circle', '—', 'sm 16 px · md 20 px; fully round with a 1 px inside border'],
+  ['Dot', '—', 'sm 8 px · md 10 px'],
+  ['Gap to label', 'spacing/8', 'Between circle and label'],
+  ['Group gap', ['spacing/12', 'spacing/24'], 'Between radios: vertical 12 px · horizontal 24 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Selection lives on the group: `value` on `RadioGroup` is compared with `value` on each `Radio`.">
+
+<Frame of={Stories.AllStates} />
+
+</Section>
+
+<Section title="Motion" description="Radio animates like HeroUI.">
+
+A full-size disc shrinks into the dot (8 px for `sm`, 10 px for `md`, a third larger while pressed), and the circle shrinks to 95 % while it is pressed. All of it is switched off when the system asks for reduced motion.
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Selected → `RadioGroup` `value` / `defaultValue` equal to the `Radio` `value`, State → `isDisabled` and `isInvalid` (on the group or on a single radio), Size → `size` on `Radio`, Label → `children`, Description → `description`. In `RadioGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`. The group also accepts every [React Aria RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) prop, such as `onChange`, `name` and `isRequired`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick exactly one option from a short list.">
+
+- Use radios when people must choose **one** option and should see all options at once.
+- Keep the list to two to five options. For more, use a Select.
+- Pre-select the safest or the most common option when there is one.
+- Order options logically: by frequency, size or time.
+- A single on/off choice is a [Checkbox](?path=/docs/forms-checkbox--docs) or a [Switch](?path=/docs/forms-switch--docs), not one radio.
+
+</Section>
+
+<Section title="Sizes" description="Two sizes. Pick `md` by default and `sm` in dense UI.">
+
+| Size | Circle | Label | Description |
+|---|---|---|---|
+| `sm` | 16 px | Paragraph/P2 | Paragraph/P3 |
+| `md` | 20 px | Paragraph/P1 | Paragraph/P2 |
+
+</Section>
+
+<Section title="Groups and layout" description="`RadioGroup` adds a label, an optional helper or error text and the layout.">
+
+Vertical is the default; use `orientation="horizontal"` for two or three short options.
+
+<Frame of={Stories.Horizontal} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<RadioGroup aria-label="Billing period" defaultValue="m"><Radio value="m">Monthly</Radio><Radio value="y">Yearly</Radio></RadioGroup>}
+  doText="Use radios for one choice from a few options."
+  dontExample={<RadioGroup aria-label="Terms"><Radio value="a">I agree to the terms</Radio></RadioGroup>}
+  dontText="Don’t use a single radio. Use a Checkbox."
+/>
+
+<DoDont
+  doExample={
+    <RadioGroup aria-label="Delivery" defaultValue="std">
+      <Radio value="std" description="Free, 3–5 business days">Standard</Radio>
+      <Radio value="exp" description="$9, next business day">Express</Radio>
+    </RadioGroup>
+  }
+  doText="Add a description when options need comparison."
+  dontExample={
+    <RadioGroup aria-label="Options" defaultValue="m">
+      <Radio value="m">Monthly</Radio><Radio value="y">Yearly</Radio><Radio value="g">Gift wrap</Radio>
+    </RadioGroup>
+  }
+  dontText="Don’t mix unrelated options in one group. Use a Checkbox for the extra."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="`RadioGroup` renders a `radiogroup` with native radio inputs through React Aria. The radios form one tab stop.">
+
+<KeyTable rows={[
+  ['Tab', 'Enters the group on the selected radio; with nothing selected, on the first radio'],
+  ['↑ / ↓ / ← / →', 'Moves to the next or previous radio and selects it'],
+  ['Space', 'Selects the focused radio'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the group and report errors.">
+
+- **Group label.** Name the group with `label`, or with `aria-label` when the label is hidden.
+- **Invalid.** `isInvalid` on the group sets `aria-invalid`. Show the reason in the group `errorMessage`.
+- **Focus.** The focus ring (2 px `border/focus` with a 2 px gap) appears on keyboard focus only.
+- **Touch target.** The whole label is clickable. Keep rows at least 44 px tall on touch screens and never hide the label.
+
+</Section>
+
+<Section title="Contrast" description="The unselected border passes 3:1 (WCAG 1.4.11, 4.39 on `bg/primary`); the dot passes 3:1 on the fill. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'border/strong', bg: 'bg/primary', min: 3 },
+  { fg: 'icon/on-color', bg: 'bg/status/info', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

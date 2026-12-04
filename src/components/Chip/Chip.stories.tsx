@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Chip, type ChipColor, type ChipSize, type ChipVariant } from './Chip';
+import { Tag } from 'lucevias';
+
+const colors: ChipColor[] = ['default', 'blue', 'teal', 'green', 'lime', 'yellow', 'orange', 'red', 'magenta', 'purple', 'indigo'];
+
+const meta = {
+  title: 'Data Display/Chip',
+  component: Chip,
+  args: { children: 'Design', variant: 'soft', color: 'default', size: 'md', isDisabled: false },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['soft', 'outline', 'solid'] },
+    color: { control: 'select', options: colors },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    startContent: { control: false },
+    onRemove: { action: 'remove' },
+    onPress: { action: 'press' },
+  },
+} satisfies Meta<typeof Chip>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const AllColors: Story = {
+  render: () => (
+    <div className="grid grid-cols-[repeat(3,auto)] justify-start gap-12">
+      {colors.flatMap((color) =>
+        (['soft', 'outline', 'solid'] as ChipVariant[]).map((variant) => (
+          <Chip key={color + variant} color={color} variant={variant}>{color}</Chip>
+        )),
+      )}
+    </div>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-12">
+      {(['sm', 'md', 'lg'] as ChipSize[]).map((size) => (
+        <Chip key={size} size={size} startContent={<Tag aria-hidden />} onRemove={() => {}}>{size}</Chip>
+      ))}
+    </div>
+  ),
+};
+
+export const Removable: Story = { args: { children: 'anna@mail.com', onRemove: () => {} } };
+export const Pressable: Story = { args: { children: 'Last 30 days', onPress: () => {} } };
+export const Disabled: Story = { args: { children: 'Disabled', onPress: () => {}, onRemove: () => {}, isDisabled: true } };

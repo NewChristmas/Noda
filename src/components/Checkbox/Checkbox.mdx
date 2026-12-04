@@ -1,0 +1,156 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Checkbox.stories';
+import { Checkbox, CheckboxGroup } from './Checkbox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Checkbox"
+  description="Checkboxes let people turn an option on or off, or pick several options from a list."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three values (unchecked, checked, indeterminate) in five states (default, hover, focus, disabled, invalid).">
+
+<TokenTable rows={[
+  ['Unchecked', ['bg/primary', 'border/strong'], 'Hover border/strong-hover'],
+  ['Checked, indeterminate', ['bg/status/info', 'icon/on-color'], 'Hover bg/state/info-hover'],
+  ['Invalid', 'border/status/danger', 'Unchecked border; checked fill is bg/status/danger'],
+  ['Disabled', ['bg/state/disabled', 'border/disabled', 'text/disabled'], 'Checked fill bg/tertiary, mark icon/disabled'],
+  ['Label', 'text/primary', 'Paragraph/P2 in sm, Paragraph/P1 in md'],
+  ['Description', 'text/secondary', 'Paragraph/P3 in sm, Paragraph/P2 in md'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The box sits centered on the first line of the label. Long labels wrap under the label, not under the box.">
+
+<MeasureTable rows={[
+  ['Box', '—', 'sm 16 px · md 20 px'],
+  ['Corner radius', 'shape/checkbox/box', '6 px in the default shape mode; follows `data-shape`'],
+  ['Border', '—', '1 px inside border'],
+  ['Gap to label', 'spacing/8', 'Between box and label'],
+  ['Check mark', '—', 'About 7 px wide in sm and 8.8 px in md; a check and a minus with a 2 px round stroke'],
+  ['Group gap', ['spacing/8', 'spacing/12', 'spacing/24'], 'Label to checkboxes to helper text 8 px · between checkboxes 12 px vertical, 24 px horizontal'],
+]} />
+
+</Section>
+
+<Section title="States" description="Checked and indeterminate use the brand fill; invalid turns the border or the fill red.">
+
+Set indeterminate with `isIndeterminate`: it overrides `isSelected` visually and the control reports `aria-checked="mixed"`.
+
+<Frame of={Stories.AllStates} />
+
+</Section>
+
+<Section title="Motion" description="Checkbox animates like HeroUI.">
+
+The fill grows in from 70 %, the check draws itself as a stroke, and the box shrinks to 95 % while it is pressed. All of it is switched off when the system asks for reduced motion.
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Value → `isSelected` / `defaultSelected` and `isIndeterminate`, State → `isDisabled` and `isInvalid` (hover, focus and pressed come from interaction), Size → `size`, Label → `children`, Description → `description`. In `CheckboxGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`, and the group value is `value` / `defaultValue` with a `value` on each checkbox. Checkbox also accepts every [React Aria Checkbox](https://react-spectrum.adobe.com/react-aria/Checkbox.html) prop, such as `onChange`, `name` and `isRequired`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use a checkbox when each option is independent.">
+
+- Use a checkbox when each option is **independent**. Several can be on at once.
+- Only one option can be on: use [Radio](?path=/docs/forms-radio--docs).
+- A setting that applies **right away**, with no Save button: use [Switch](?path=/docs/forms-switch--docs). A choice that is saved with a form button: use a checkbox.
+- Use **indeterminate** only for a parent checkbox whose children are partly selected.
+- Stack options vertically. Go horizontal only for two or three short options.
+- Write labels as positive statements: “Send me product updates”, not “Don’t send me product updates”.
+
+</Section>
+
+<Section title="Sizes" description="Two sizes. Pick `md` by default and `sm` in dense UI.">
+
+| Size | Box | Label | Description |
+|---|---|---|---|
+| `sm` | 16 px | Paragraph/P2 | Paragraph/P3 |
+| `md` | 20 px | Paragraph/P1 | Paragraph/P2 |
+
+</Section>
+
+<Section title="Groups and layout" description="`CheckboxGroup` adds a label, an optional helper or error text and manages the values of the checkboxes inside it.">
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Checkbox defaultSelected>Send me product updates</Checkbox>}
+  doText="Write labels as clear, positive statements."
+  dontExample={<Checkbox>Don’t send me product updates</Checkbox>}
+  dontText="Don’t use negative labels. Unchecking a negative is confusing."
+/>
+
+<DoDont
+  doExample={
+    <div className="flex flex-col gap-8">
+      <Checkbox isIndeterminate>All accounts</Checkbox>
+      <div className="flex flex-col gap-8 pl-24"><Checkbox defaultSelected>Current account</Checkbox><Checkbox>Savings</Checkbox></div>
+    </div>
+  }
+  doText="Use indeterminate for a partly selected parent."
+  dontExample={<CheckboxGroup aria-label="Billing period"><Checkbox value="m">Monthly</Checkbox><Checkbox value="y">Yearly</Checkbox></CheckboxGroup>}
+  dontText="Don’t use checkboxes for one exclusive choice. Use Radio."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Checkbox renders a native checkbox input through React Aria, with the label as part of the target.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the checkbox'],
+  ['Space', 'Toggles the checkbox'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the checkbox and report its state.">
+
+- **Label.** Always show a label. Without one (in tables and trees) set `aria-label`.
+- **Group.** `CheckboxGroup` exposes `role="group"` and names it with its label. Keep a group label for related options.
+- **Invalid.** `isInvalid` sets `aria-invalid`. In a group, show the reason with `errorMessage`.
+- **Focus.** The focus ring (2 px `border/focus` with a 2 px gap) appears on keyboard focus only.
+- **Touch target.** The box is 16 or 20 px, but the whole label is clickable. Keep rows at least 44 px tall on touch screens.
+
+</Section>
+
+<Section title="Contrast" description="The unchecked border passes 3:1 (WCAG 1.4.11, 4.39 on `bg/primary`); the check passes 3:1 on the fill. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'border/strong', bg: 'bg/primary', min: 3 },
+  { fg: 'icon/on-color', bg: 'bg/status/info', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

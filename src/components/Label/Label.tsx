@@ -1,0 +1,54 @@
+import type { ReactNode } from 'react';
+import { Label as AriaLabel, type LabelProps as AriaLabelProps } from 'react-aria-components';
+import { Info } from 'lucevias';
+import { Tooltip } from '../Tooltip/Tooltip';
+
+export type LabelSize = 'sm' | 'md' | 'inside';
+
+export interface LabelProps extends AriaLabelProps {
+  /** `inside` is the small secondary label used inside a field (Text Field "Label placement = inside"). */
+  size?: LabelSize;
+  isRequired?: boolean;
+  isOptional?: boolean;
+  /** Figma "Info": adds an info icon button after the label that opens a tooltip with this content. */
+  info?: ReactNode;
+}
+
+const sizes: Record<LabelSize, { root: string; optional: string }> = {
+  sm: { root: 'text-c2 text-primary', optional: 'text-p3' },
+  md: { root: 'text-p2 font-medium text-primary', optional: 'text-p2 font-normal' },
+  inside: { root: 'text-p3 text-secondary group-focus-within:text-status-info', optional: 'text-p3' },
+};
+
+/** Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */
+export function Label({ size = 'md', isRequired, isOptional, info, className, children, ...props }: LabelProps) {
+  const label = (
+    <AriaLabel
+      {...props}
+      className={[
+        'inline-flex items-center gap-4 group-data-disabled:text-disabled',
+        sizes[size].root,
+        className,
+      ].join(' ')}
+    >
+      {children}
+      {isRequired && <span aria-hidden className="text-status-danger group-data-disabled:text-disabled">*</span>}
+      {isOptional && <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>(optional)</span>}
+    </AriaLabel>
+  );
+  if (!info) return label;
+  return (
+    <span className="inline-flex items-center gap-4">
+      {label}
+      <Tooltip content={info}>
+        <button
+          type="button"
+          aria-label="More info"
+          className="inline-flex size-16 shrink-0 items-center justify-center rounded-full text-icon-secondary outline-none focus-visible:focus-ring group-data-disabled:text-icon-disabled"
+        >
+          <Info aria-hidden className="size-16" />
+        </button>
+      </Tooltip>
+    </span>
+  );
+}

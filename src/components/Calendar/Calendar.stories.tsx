@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { parseDate, type CalendarDate } from '@internationalized/date';
+import { I18nProvider, type DateValue } from 'react-aria-components';
+import { Calendar, RangeCalendar } from './Calendar';
+
+const TODAY = parseDate('2026-03-05');
+
+const meta = {
+  title: 'Date & Time/Calendar',
+  component: Calendar,
+  args: { today: TODAY, defaultFocusedValue: parseDate('2026-03-18'), firstDayOfWeek: 'mon', numberOfMonths: 1, 'aria-label': 'Date' },
+  argTypes: {
+    numberOfMonths: { control: { type: 'number', min: 1, max: 3 } },
+    firstDayOfWeek: { control: 'inline-radio', options: ['sun', 'mon'] },
+    today: { control: false },
+    value: { control: false },
+    defaultValue: { control: false },
+    focusedValue: { control: false },
+    defaultFocusedValue: { control: false },
+  },
+  decorators: [(Story) => <I18nProvider locale="en-US"><Story /></I18nProvider>],
+} satisfies Meta<typeof Calendar>;
+export default meta;
+
+// Shared Calendar args minus the single-date value props, for RangeCalendar stories.
+const rangeArgs = ({ value: _v, defaultValue: _d, onChange: _c, ...rest }: React.ComponentProps<typeof Calendar>) => rest as Omit<React.ComponentProps<typeof RangeCalendar>, 'value' | 'defaultValue' | 'onChange'>;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = { args: { defaultValue: parseDate('2026-03-14') } };
+
+export const Single: Story = {
+  render: (args) => {
+    const [v, setV] = useState<DateValue | null>(parseDate('2026-03-14'));
+    return <Calendar {...args} value={v} onChange={setV} />;
+  },
+};
+
+/** Test-only: runs the interaction of Single; hidden from the sidebar and docs. */
+export const SingleInteraction: Story = {
+  ...Single,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: /Wednesday, March 18, 2026/ }));
+    await expect(c.getByRole('gridcell', { selected: true })).toHaveTextContent('18');
+  },
+};
+
+export const Range: Story = {
+  render: (args) => <RangeCalendar {...rangeArgs(args)} defaultValue={{ start: parseDate('2026-03-10'), end: parseDate('2026-03-17') }} />,
+};
+
+export const TwoMonths: Story = {
+  render: (args) => <RangeCalendar {...rangeArgs(args)} numberOfMonths={2} defaultValue={{ start: parseDate('2026-03-26'), end: parseDate('2026-04-04') }} />,
+};
+
+export const UnavailableDates: Story = {
+  args: { minValue: parseDate('2026-03-03'), maxValue: parseDate('2026-03-27'), defaultValue: parseDate('2026-03-14') },
+  render: (args) => (
+    <Calendar {...args} isDateUnavailable={(d) => d.compare(parseDate('2026-03-11')) >= 0 && d.compare(parseDate('2026-03-13')) <= 0} />
+  ),
+};
+
+export const SundayStart: Story = { args: { firstDayOfWeek: 'sun', defaultValue: parseDate('2026-03-14') } };
+
+export const Russian: Story = {
+  render: (args) => <I18nProvider locale="ru-RU"><Calendar {...args} firstDayOfWeek={undefined} defaultValue={parseDate('2026-03-14')} /></I18nProvider>,
+};
+
+export const Disabled: Story = { args: { isDisabled: true, defaultValue: parseDate('2026-03-14') } };
+
+export const RangeController: Story = {
+  render: (args) => {
+    const [v, setV] = useState<{ start: CalendarDate; end: CalendarDate } | null>(null);
+    return <RangeCalendar {...rangeArgs(args)} value={v} onChange={setV} />;
+  },
+};

@@ -1,0 +1,140 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Spinner.stories';
+import { Spinner } from './Spinner';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Spinner"
+  description="An indeterminate loading indicator for short waits."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The indicator takes the color; the track is always `border/secondary`.">
+
+<TokenTable rows={[
+  ['Track', 'border/secondary', 'Always'],
+  ['current', '—', 'Inherits the text color: inside buttons and colored surfaces'],
+  ['accent', 'bg/status/info', 'Indicator'],
+  ['success', 'bg/status/success', 'Indicator'],
+  ['warning', 'bg/status/warning', 'Indicator'],
+  ['danger', 'bg/status/danger', 'Indicator'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The stroke grows with the size. `size` also accepts a pixel number, which Button and Icon Button use to match their icon size.">
+
+<MeasureTable rows={[
+  ['sm', '—', '16 px box · 2 px stroke'],
+  ['md', '—', '24 px box · 3 px stroke'],
+  ['lg', '—', '32 px box · 3 px stroke'],
+  ['xl', '—', '40 px box · 4 px stroke'],
+  ['Turn', '—', 'One full turn every 800 ms, linear'],
+]} />
+
+</Section>
+
+<Section title="States" description="Colors.">
+
+<Frame of={Stories.Colors} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Color → `color`, Accessible name → `aria-label` (the element has `role="status"`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick the indicator by how long the wait is and what you know about it.">
+
+| Wait | Use |
+|---|---|
+| Under 300 ms | Nothing. Avoid flicker |
+| 300 ms to 10 s, unknown progress | Spinner |
+| Known progress | [Progress](?path=/docs/feedback-progress--docs) |
+| Content with a known layout | [Skeleton](?path=/docs/feedback-skeleton--docs) |
+
+- Keep loading local: show one spinner per loading area, not several at once.
+- Inside a button use `isPending` on [Button](?path=/docs/buttons-button--docs) instead of placing a spinner next to it.
+
+</Section>
+
+<Section title="Sizes" description="The stroke grows with the size.">
+
+| Size | Box | Stroke | Use |
+|---|---|---|---|
+| `sm` | 16 px | 2 px | Inside buttons, inputs and inline text |
+| `md` | 24 px | 3 px | Default. Cards, list items, small panels |
+| `lg` | 32 px | 3 px | Panels and dialogs |
+| `xl` | 40 px | 4 px | Full sections and empty areas |
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Colors" description="`current` inherits the text color, so use it inside buttons and colored surfaces.">
+
+<Frame of={Stories.Colors} />
+
+</Section>
+
+<Section title="Motion" description="One full turn every 800 ms with linear easing.">
+
+With reduced motion the rotation stops and the indicator stays visible.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="flex items-center gap-8"><Spinner size="sm" aria-label="Loading invoices" />Loading invoices</div>}
+  doText="Show what is loading next to the spinner."
+  dontExample={<Spinner size="xl" aria-label="Loading" />}
+  dontText="Don’t leave a spinner alone, and don’t block the whole screen when only one block is loading."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The spinner has the status role and an `aria-label`, so the loading state is announced.">
+
+Mark the busy region with `aria-busy="true"` while loading and move focus or update an `aria-live="polite"` region when the content arrives.
+
+- **Name.** Set `aria-label` to the specific state: “Loading invoices”, not “Loading”.
+- **Reduced motion.** The rotation stops under `prefers-reduced-motion`; the label stays.
+
+</Section>
+
+<Section title="Contrast" description="The indicator is a meaningful graphic: 3:1 against the background in every color. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/status/success', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/status/warning', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/status/danger', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

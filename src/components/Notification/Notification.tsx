@@ -1,0 +1,87 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+
+export type NotificationVariant = 'primary' | 'secondary' | 'soft';
+export type NotificationColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+export type NotificationSize = 'sm' | 'md' | 'lg';
+export type NotificationPlacement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+
+export interface NotificationProps extends HTMLAttributes<HTMLSpanElement> {
+  variant?: NotificationVariant;
+  color?: NotificationColor;
+  size?: NotificationSize;
+  /** Figma "Label": a number, text or `99+`. Empty renders a dot. */
+  children?: ReactNode;
+}
+
+const colors: Record<NotificationVariant, Record<NotificationColor, string>> = {
+  primary: {
+    default: 'bg-inverse text-inverse',
+    accent: 'bg-status-info text-on-color',
+    success: 'bg-status-success text-on-color',
+    // Same strong warning fill as Badge solid: white on the light yellow status fill fails contrast.
+    warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
+    danger: 'bg-status-danger text-on-color',
+  },
+  secondary: {
+    default: 'bg-tertiary text-primary',
+    accent: 'bg-tertiary text-status-info',
+    success: 'bg-tertiary text-status-success',
+    warning: 'bg-tertiary text-status-warning',
+    danger: 'bg-tertiary text-status-danger',
+  },
+  soft: {
+    default: 'bg-secondary text-secondary',
+    accent: 'bg-status-info-subtle text-status-info',
+    success: 'bg-status-success-subtle text-status-success',
+    warning: 'bg-status-warning-subtle text-status-warning',
+    danger: 'bg-status-danger-subtle text-status-danger',
+  },
+};
+
+// Label: fixed height, width grows, never narrower than the height. Dot: 8 / 10 / 12.
+const sizes: Record<NotificationSize, { label: string; dot: string }> = {
+  sm: { label: 'h-16 min-w-16 px-4 text-c2', dot: 'size-8' },
+  md: { label: 'h-20 min-w-20 px-4 text-c2', dot: 'size-10' },
+  lg: { label: 'h-24 min-w-24 px-8 text-c1', dot: 'size-12' },
+};
+
+export function Notification({ variant = 'primary', color = 'default', size = 'md', className = '', children, ...props }: NotificationProps) {
+  const dot = children === undefined || children === null || children === '' || children === false;
+  return (
+    <span
+      // Visual only: the element it sits on carries the meaning (put the count in its aria-label).
+      aria-hidden
+      {...props}
+      className={`inline-flex shrink-0 items-center justify-center rounded-(--shape-notification-container) font-semibold whitespace-nowrap ${colors[variant][color]} ${dot ? sizes[size].dot : sizes[size].label} ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export interface NotificationAnchorProps extends HTMLAttributes<HTMLSpanElement> {
+  placement?: NotificationPlacement;
+  /** The Notification, usually `<Notification>5</Notification>`. */
+  notification: ReactNode;
+  /** Figma "Slot": an Avatar, Icon Button, icon or any element. */
+  children: ReactNode;
+}
+
+const placements: Record<NotificationPlacement, string> = {
+  'top-right': 'top-0 right-0 translate-x-1/2 -translate-y-1/2',
+  'top-left': 'top-0 left-0 -translate-x-1/2 -translate-y-1/2',
+  'bottom-right': 'right-0 bottom-0 translate-x-1/2 translate-y-1/2',
+  'bottom-left': 'bottom-0 left-0 -translate-x-1/2 translate-y-1/2',
+};
+
+/** Puts a Notification centered on a corner of its child. */
+export function NotificationAnchor({ placement = 'top-right', notification, children, className = '', ...props }: NotificationAnchorProps) {
+  return (
+    <span {...props} className={`relative inline-flex shrink-0 ${className}`}>
+      {children}
+      <span className={`absolute flex ${placements[placement]}`}>{notification}</span>
+    </span>
+  );
+}
+
+Notification.Anchor = NotificationAnchor;

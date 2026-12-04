@@ -1,0 +1,148 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ListItem.stories';
+import { List, ListItem } from './ListItem';
+
+<Meta of={Stories} />
+
+<Hero
+  title="List Item"
+  description="One row of a list: leading content, title, subtitle, meta and trailing content."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A row is static until it gets `href` or `onPress`.">
+
+<TokenTable rows={[
+  ['Row', 'bg/primary', 'Default'],
+  ['Selected', 'bg/status/info-subtle', 'Sets `aria-current`'],
+  ['Title', 'text/primary', 'Paragraph/P1'],
+  ['Subtitle', 'text/secondary', 'Paragraph/P2'],
+  ['Meta', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Disabled', ['text/disabled', 'icon/disabled'], 'Title, subtitle, meta and leading icon'],
+  ['Divider', 'border/secondary', '1 px, inset past the leading slot'],
+  ['Focus ring', 'border/focus', '2 px inset, keyboard focus only'],
+  ['inset list', 'bg/secondary', 'Tinted page behind a rounded group'],
+  ['List header', 'text/secondary', 'Paragraph/P2 · Medium'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the number of lines.">
+
+<MeasureTable rows={[
+  ['Row height', '—', '1 line 56 px · 2 lines 72 px · 3 lines 88 px (minimum)'],
+  ['Padding', ['spacing/16', 'spacing/8'], 'Horizontal · vertical'],
+  ['Gap', 'spacing/16', 'Between leading, text and meta'],
+  ['Divider inset', 'spacing/16', '16 px, or 72 px when there is leading content'],
+  ['Inset list padding', 'spacing/16', 'Around the group'],
+  ['Group radius', 'shape/list/group', 'radius/20 in the default shape mode, `inset` only'],
+]} />
+
+</Section>
+
+<Section title="States" description="Interactive rows have hover, pressed, focus and disabled states.">
+
+`isSelected` tints the row with `bg/status/info-subtle` and sets `aria-current`.
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Lines → `lines`, State → `isSelected` and `isDisabled`, Title and Subtitle → `title` and `description`, Meta → `endContent`, Leading and Trailing → `startContent` and `endContent`, Divider → `showDivider`. `List` has `variant` (plain, inset) and `header`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One record per row.">
+
+- Use a list item for **one record per row**: mobile lists, settings, contacts, transactions.
+- For many fields to compare across rows use [Table](?path=/docs/data-display-table--docs). For rich content with media and actions use a card.
+- Pick the selectable, multi-column list ([List View](?path=/docs/data-display-list-view--docs)) when people choose rows.
+
+</Section>
+
+<Section title="Lines" description="`lines` sets the row height and how much text shows.">
+
+| `lines` | Row height | Content |
+|---|---|---|
+| `1` | 56 px | Title only |
+| `2` | 72 px | Title and one line of description |
+| `3` | 88 px | Title and a description clamped to two lines |
+
+<Frame of={Stories.Lines} />
+
+</Section>
+
+<Section title="Lists" description="`List` groups rows.">
+
+`plain` is for feeds, `inset` puts the rounded group on a tinted page and suits settings; `header` adds a small heading that also names the list.
+
+<Frame of={Stories.InsetList} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<List aria-label="Do" className="w-full"><ListItem title="Coffee Lab" description="Cafe · 14 March" endContent="−450 ₽" /></List>}
+  doText="Put the most important text in the title and keep the subtitle short."
+  dontExample={<List aria-label="Don’t" className="w-full"><ListItem lines={3} title="Coffee Lab" description="Cafe on the corner of the main street, card payment, 14 March at 09:45, with the loyalty card" endContent="−450 ₽" /></List>}
+  dontText="Don’t pack the whole record into the subtitle: use a table or a detail view."
+/>
+
+- Use a chevron only when the row opens a new screen.
+- Hide the divider on the last row.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="`List` renders a `<ul>` and each item an `<li>`. A row with `href` renders a real link covering the row, a row with `onPress` a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the next interactive row'],
+  ['Enter', 'Opens a link row or presses a button row'],
+  ['Space', 'Presses a button row'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Rows expose their state and keep icons out of the reading order.">
+
+- **Selected.** `isSelected` sets `aria-current`.
+- **Icons.** Decorative leading icons and chevrons must be `aria-hidden`; the text says it.
+- **Target size.** The row is at least 56 px high.
+- **Switch rows.** Put the switch in `endContent` of a static row: the switch is the control and the title is its label.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/secondary', bg: 'bg/status/info-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

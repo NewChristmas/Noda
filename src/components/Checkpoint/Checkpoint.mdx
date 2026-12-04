@@ -1,0 +1,127 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Checkpoint.stories';
+import { Checkpoint } from './Checkpoint';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Checkpoint"
+  description="A point in the conversation the user can restore: a Marker separator with a label and a Restore button."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Marker.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=marker]', name: 'Separator', text: 'Marker with two 1 px lines.' },
+    { part: '[data-slot=marker-content]', name: 'Label', text: 'Text, optionally with an icon.', side: 'bottom' },
+    { part: 'button', name: 'Restore', text: 'Button outline sm.' },
+  ]}
+>
+  <div className="w-420 p-24 pb-32"><Checkpoint label="Checkpoint 3" onRestore={() => {}} /></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours.">
+
+<TokenTable rows={[
+  ['Lines', 'border/secondary', '1 px'],
+  ['Label', 'text/secondary', 'Paragraph/P2'],
+  ['Restore', 'border/strong', 'Button outline, size sm'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Restore height', '—', '32 px (Button sm)'],
+  ['Label to button gap', 'spacing/8', ''],
+  ['Line to content gap', 'spacing/4', ''],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Label → `label`, Icon → `CheckpointIcon` (inside `label`), Restore → `CheckpointTrigger` / `onRestore`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="After a turn the user may want to return to.">
+
+- Place one after each turn that changed state.
+- Restoring should keep everything up to the checkpoint and drop what follows; say so in the surrounding UI.
+
+</Section>
+
+<Section title="With icon" description="`CheckpointIcon` before the label.">
+
+<Frame of={Stories.WithIcon} />
+
+</Section>
+
+<Section title="Label only" description="Without `onRestore` there is no button.">
+
+<Frame of={Stories.LabelOnly} />
+
+</Section>
+
+<Section title="In a conversation" description="Restore drops later turns.">
+
+<Frame of={Stories.InConversation} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Restore is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to Restore'],
+  ['Enter / Space', 'Restores the checkpoint'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Restore is 32 px tall.">
+
+<TouchTarget size={24}><Checkpoint label="Checkpoint 3" onRestore={() => {}} /></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Name the action.">
+
+- Use a specific `restoreLabel` when several checkpoints are on screen, for example “Restore checkpoint 3”.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'border/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,147 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Tabs.stories';
+import { Tab, TabList, Tabs } from './Tabs';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Tabs"
+  description="Tabs switch between sections of a page."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three variants: underline, pill and segmented.">
+
+<TokenTable rows={[
+  ['underline', ['border/secondary', 'bg/status/info'], 'Track with a 2 px indicator; tab shape `shape/tab/container/underline`'],
+  ['pill', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Track with 4 px padding and a raised selected tab'],
+  ['segmented', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Same track; shapes `shape/tabs/container/segmented`, `shape/tab/container/segmented`'],
+  ['Tab text', ['text/secondary', 'text/primary'], 'Default · selected'],
+  ['Hover', 'bg/state/hover', 'State layer'],
+  ['Focus', 'border/focus', 'Keyboard focus only'],
+  ['Count', 'bg/tertiary', 'Caption/C2 in a pill'],
+  ['Disabled', ['text/disabled', 'border/disabled'], 'Tab label · underline indicator'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Height, padding, icon and text style follow `size`.">
+
+| Size | Height | Padding x | Icon | Text style |
+|---|---|---|---|---|
+| `sm` | 32 px | `spacing/8` | 16 px | Paragraph/P2 · Medium |
+| `md` | 40 px | `spacing/12` | 20 px | Paragraph/P2 · Medium |
+| `lg` | 48 px | `spacing/16` | 20 px | Paragraph/P1 · Medium |
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Size → `size`, Slot → `children` (`TabList` with `Tab`s, then `TabPanel`s; also `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`), Selected → `selectedKey` (and `defaultSelectedKey`), Label → `title`, Icon → `icon`, Count → `count`, State → `isDisabled`. Tabs accepts every [React Aria Tabs](https://react-spectrum.adobe.com/react-aria/Tabs.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Organize content into sections with different content.">
+
+- Use tabs to organize content into **sections with different content**: Accounts, Cards, Deposits.
+- To switch **views of the same data** (list / map, day / week / month) use [Segmented Control](?path=/docs/navigation-segmented-control--docs). To set combinable options use Toggle Button Group.
+- Keep labels to one or two words and 2–6 tabs. On narrow screens the tab list scrolls horizontally instead of wrapping.
+- Don’t use tabs for steps in a process; use Stepper.
+
+</Section>
+
+<Section title="Variants" description="Pick the variant by the context.">
+
+| Variant | When |
+|---|---|
+| `underline` | Page sections and content views |
+| `pill` | Filters inside a card or toolbar |
+| `segmented` | Switching views of the same data, 2–5 options |
+
+The underline track is `border/secondary` with a 2 px `bg/status/info` indicator. Pill and segmented use a `bg/secondary` track with 4 px padding and a raised `bg/primary` selected tab (Elevation/Level 1). The selected indicator slides between tabs; it does not animate with reduced motion.
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Sizes" description="Use `sm`, `md` or `lg` by density.">
+
+The heights, padding, icon sizes and text styles are in the Specs tab.
+
+</Section>
+
+<Section title="Icons and counts" description="A tab takes a `title`, an optional `icon` and an optional `count` (a notification number).">
+
+If the count matters, include it in the accessible name: “Cards, 3 new”.
+
+<Frame of={Stories.WithIcons} />
+
+</Section>
+
+<Section title="Scrolling" description="Tabs never wrap. When the list is wider than its container it scrolls horizontally.">
+
+<Frame of={Stories.Scrolling} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Tabs defaultSelectedKey="a"><TabList aria-label="Do"><Tab id="a" title="Accounts" /><Tab id="b" title="Cards" /></TabList></Tabs>}
+  doText="Use short labels of one or two words."
+  dontExample={<Tabs defaultSelectedKey="a"><TabList aria-label="Don’t"><Tab id="a" title="All of my accounts" /><Tab id="b" title="Every card I own" /></TabList></Tabs>}
+  dontText="Don’t use long labels: they make the list scroll."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Tabs activate on focus by default.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into the selected tab, then into the panel'],
+  ['← / →', 'Moves between tabs (↑ / ↓ when `orientation="vertical"`)'],
+  ['Home / End', 'First / last tab'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Built on React Aria Tabs.">
+
+- `role="tablist"` (give it an `aria-label`), `role="tab"` with `aria-selected` and `aria-controls`, `role="tabpanel"` with `aria-labelledby`.
+- **Focus.** The focus ring appears on keyboard focus only.
+- **Activation.** Tabs activate on focus; set `keyboardActivation="manual"` for Enter / Space.
+- **Disabled.** Set `isDisabled` on a `Tab` or on `Tabs`; disabled tabs are skipped.
+
+</Section>
+
+<Section title="Contrast" description="Tab labels pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

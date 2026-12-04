@@ -1,0 +1,113 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './InputOtp.stories';
+import { InputOtp } from './InputOtp';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Input OTP"
+  description="Input OTP enters a one-time code from SMS, email or an authenticator app."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A slot is empty, focus, filled, invalid or disabled.">
+
+<TokenTable rows={[
+  ['Slot', ['bg/primary', 'border/strong'], 'Empty and filled; digit uses text/primary'],
+  ['Focus', 'border/focus', '2 px border with a blinking caret in bg/status/info'],
+  ['Invalid', 'border/status/danger', 'All slots'],
+  ['Disabled', ['bg/state/disabled', 'border/disabled', 'text/disabled'], 'All slots'],
+  ['Separator', 'border/strong', '2 px line between the groups of 3 in a 6-digit code'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Slots are square. `maxLength` is 4 or 6; 6 digits split 3 + 3 with a separator.">
+
+<MeasureTable rows={[
+  ['Slot size', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Digit text style', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium', 'Header/H5'], 'sm · md · lg'],
+  ['Gap', 'spacing/8', 'Between slots'],
+  ['Separator width', 'spacing/8', '8 px'],
+  ['Corner radius', 'shape/otp-slot/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.FourDigits} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="States" description="Keep the digits on error and mark all slots invalid.">
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Length → `maxLength`, Size → `size`, State → `isInvalid` (and `isDisabled`), Helper Text → `description` and `errorMessage`. OTP Slot State and Digit follow the value and focus. Extra: `value`, `defaultValue`, `onChange`, `onComplete`, `label`, `name`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A short numeric code that was sent to the user.">
+
+- Use it to enter a short numeric code that was sent to the user.
+- Allow autofill from SMS and paste of the whole code.
+- Submit automatically when the last digit is entered (`onComplete`).
+- Show where the code was sent (`description`) and a resend link with a timer.
+- On error keep the digits, mark all slots invalid (`isInvalid`) and say what to do.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<InputOtp maxLength={4} description="Code sent to +7 ••• 12 34" />}
+  doText="Say where the code was sent."
+  dontExample={<InputOtp maxLength={4} aria-label="Code" />}
+  dontText="Don’t leave people guessing where to find the code."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="One visually hidden `<input>` draws the slots, so typing, arrows and paste are native.">
+
+<KeyTable rows={[
+  ['Digits', 'Type into the active slot'],
+  ['Backspace', 'Deletes the previous digit'],
+  ['← / →', 'Moves the active slot'],
+  ['Ctrl / Cmd + V', 'Pastes the whole code; non-digits are dropped'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Assistive technology sees a single field named “Verification code, 6 digits” (override with `label` or `aria-label`). The slots are decorative.">
+
+- `autocomplete="one-time-code"` and `inputmode="numeric"` are set.
+- An invalid field gets `aria-invalid`; the error is linked with `aria-describedby`.
+- Do not announce a timer every second; announce when resend becomes available.
+- Digits only. Codes with letters are not supported.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

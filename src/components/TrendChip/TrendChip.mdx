@@ -1,0 +1,145 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TrendChip.stories';
+import { TrendChip } from './TrendChip';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Trend Chip"
+  description="Shows a change against a previous period: direction, color and value."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`trend` sets the icon and the color family; `variant` sets the emphasis. Shown for `up` (success); `down` uses the danger tokens and `neutral` the gray ones.">
+
+<TokenTable rows={[
+  ['primary', ['bg/status/success', 'text/on-color'], 'down: bg/status/danger · neutral: bg/inverse with text/inverse'],
+  ['secondary', ['bg/tertiary', 'text/status/success'], 'down: text/status/danger · neutral: text/secondary'],
+  ['soft', ['bg/status/success-subtle', 'text/status/success'], 'down: bg/status/danger-subtle · neutral: bg/secondary with text/secondary'],
+  ['tertiary', 'text/status/success', 'No fill; down: text/status/danger · neutral: text/secondary'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Height, padding and type per size. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 20 px · md 24 px · lg 28 px'],
+  ['Padding x', ['spacing/4', 'spacing/8', 'spacing/12'], 'sm · md · lg; none for tertiary'],
+  ['Gap', '—', 'sm 2 px · md and lg 4 px'],
+  ['Text style', ['Caption/C2', 'Caption/C1', 'Paragraph/P2 · Medium'], 'sm · md · lg'],
+  ['Icon size', '—', 'sm 12 px · md 14 px · lg 16 px'],
+  ['Corner radius', 'shape/trend-chip/container', 'radius/80 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="All variants.">
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Trend → `trend`, Variant → `variant`, Size → `size`, Value → `children`, Icon → `hideIcon`, Prefix and Suffix → `prefix` and `suffix` (also `TrendChip.Prefix` and `TrendChip.Suffix`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Put it next to the number it describes.">
+
+- Put it next to the number it describes: KPI and widget headers, table cells with a period change, price and rate changes.
+- Say what the change compares to: “vs last month”.
+- Up is not always good: Figma colors an increase in spending as danger. Color is tied to `trend` in code, so that inversion is not available yet.
+- Use `tertiary` inside dense tables, `soft` in cards, `primary` only for emphasis.
+- For labels and filters use a Chip; for a long sentence use text.
+
+</Section>
+
+<Section title="Trend and variant" description="`trend` sets the icon and color; `variant` sets the emphasis.">
+
+`up` is success with an up-right arrow, `down` is danger with a down-right arrow, `neutral` is gray with a dash.
+
+| Variant | Fill | Text |
+|---|---|---|
+| `primary` | `bg/status/*` | `text/on-color` |
+| `secondary` | `bg/tertiary` | `text/status/*` |
+| `soft` | `bg/status/*-subtle` | `text/status/*` |
+| `tertiary` | none | `text/status/*` |
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Sizes" description="Three sizes.">
+
+| Size | Height | Padding x | Type | Icon |
+|---|---|---|---|---|
+| `sm` | 20 px | `spacing/4` | Caption/C2 | 12 px |
+| `md` | 24 px | `spacing/8` | Caption/C1 | 14 px |
+| `lg` | 28 px | `spacing/12` | Paragraph/P2 · Medium | 16 px |
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Prefix, suffix and icon" description="`prefix` and `suffix` add text around the value (“+”, “MoM”); `hideIcon` removes the arrow.">
+
+`TrendChip.Prefix` and `TrendChip.Suffix` are the same parts as components.
+
+<Frame of={Stories.PrefixAndSuffix} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<TrendChip trend="up" suffix="vs last month">3.3%</TrendChip>}
+  doText="Say what the change is compared to."
+  dontExample={<span className="text-status-success">+3.3%</span>}
+  dontText="Don’t show a change with a colored number alone."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Never rely on color alone.">
+
+| Part | Implementation |
+|---|---|
+| Text | The direction is spoken before the value (“Up 3.3%”) through visually hidden text |
+| Icon | `aria-hidden`: the arrow repeats the text |
+| Context | Link it to its period label with `aria-describedby` |
+
+</Section>
+
+<Section title="Contrast" description="Soft, primary and tertiary pairs pass WCAG 4.5:1 in the light theme. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/on-color', bg: 'bg/status/success' },
+  { fg: 'text/on-color', bg: 'bg/status/danger' },
+  { fg: 'text/status/success', bg: 'bg/status/success-subtle' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,112 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './NumberStepper.stories';
+import { NumberStepper } from './NumberStepper';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Number Stepper"
+  description="Number Stepper is a compact − value + control for small whole numbers like quantity."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`secondary` has round buttons; `bordered` wraps them in a pill.">
+
+<TokenTable rows={[
+  ['secondary', ['bg/tertiary', 'text/primary'], 'Round buttons; state layer on hover and pressed'],
+  ['bordered', ['bg/primary', 'border/strong'], 'Pill around the buttons; border/disabled when disabled'],
+  ['Value', 'text/primary', 'Tabular figures; text/disabled when disabled'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="`isReversed` swaps the buttons.">
+
+<MeasureTable rows={[
+  ['Buttons', '—', 'sm 24 px · md 32 px · lg 40 px'],
+  ['Value text style', ['Paragraph/P3 · Medium', 'Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm · md · lg'],
+  ['Bordered padding', 'spacing/4', '4 px'],
+  ['Corner radius', 'shape/number-stepper/control', 'radius/80 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.VariantsAndSizes} />
+
+</Section>
+
+<Section title="States" description="Default, minimum (the minus button is disabled) and disabled.">
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Label" description="Use `label` and `description` for a visible caption, or `aria-label` naming what is counted.">
+
+<Frame of={Stories.WithLabel} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Size → `size`, State → `minValue` and `isDisabled`, Value → `value` and `defaultValue`, Layout → `isReversed`, Label and Description → `label` and `description`. Number Stepper also accepts every [React Aria NumberField](https://react-spectrum.adobe.com/react-aria/NumberField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Small ranges where tapping is faster than typing.">
+
+- Use it for small ranges where tapping is faster than typing: quantity in a cart, guests, cards to order.
+- Use [Number Field](?path=/docs/forms-number-field--docs) when people type exact amounts, and Slider for long or continuous ranges.
+- Use `bordered` inside forms and `secondary` in lists and cards.
+- Disable minus at the minimum (`minValue`) and plus at the maximum (`maxValue`). Never hide the value behind the buttons.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<NumberStepper aria-label="Items" defaultValue={1} minValue={1} maxValue={9} />}
+  doText="Set the bounds so the buttons disable."
+  dontExample={<NumberStepper aria-label="Price" defaultValue={12500} />}
+  dontText="Don’t use it for large values: use Number Field."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Built on React Aria NumberField: a group with a `spinbutton` input.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Change the value'],
+  ['Home / End', 'Jump to the bounds'],
+  ['Tab', 'Moves to the value; buttons are skipped'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name what is counted.">
+
+- Buttons have `aria-label` “Decrease” and “Increase” and `tabindex="-1"`.
+- The hit area of each button is at least 44 × 44 px, also for `sm`.
+- Give the group an `aria-label` that says what is counted, or a visible `label`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

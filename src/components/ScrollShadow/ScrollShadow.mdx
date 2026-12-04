@@ -1,0 +1,90 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ScrollShadow.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Scroll Shadow"
+  description="Fades the edges of a scroll area to show there is more content."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The fade is a CSS mask on the scroll area, so it matches any background in light and dark and needs no color of its own.">
+
+<MeasureTable rows={[
+  ['Fade length, vertical', '—', '48 px'],
+  ['Fade length, horizontal', '—', '40 px'],
+  ['Focusable', '—', '`tabIndex` 0 by default'],
+]} />
+
+Give the component its size with `className` (a height for vertical, a width for horizontal).
+
+</Section>
+
+<Section title="Orientation and visibility" description="`orientation` is `vertical` or `horizontal`. `visibility` is `both`, `start`, `end` or `none`.">
+
+Each fade also hides at its scroll end: the start fade is hidden at the start position and the end fade at the end. `size` is the fade length: 48 px vertical, 40 px horizontal.
+
+<Frame of={Stories.Horizontal} />
+
+<Frame of={Stories.EndOnly} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Orientation → `orientation`, Visibility → `visibility`, Slot → `children`, Fade size → `size`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Show that an area has more content than fits.">
+
+| Use on | Instead of |
+|---|---|
+| Chip rows and carousels that scroll sideways | Wrapping, when one row matters |
+| Fixed-height lists in cards and popovers | A visible scrollbar alone |
+| Long menus | Pagination for short lists |
+
+- Use it where the area cuts content mid-item.
+- Don’t fade text people must read in place; scroll it into view.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The fade is decoration; the scroll area needs a name.">
+
+<KeyTable rows={[
+  ['Tab', 'Focuses the scroll area (`tabIndex=0`)'],
+  ['↑ / ↓ / ← / →', 'Scroll the area'],
+  ['Page Up / Page Down', 'Scroll by a page'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the area and keep motion in mind.">
+
+- Pass `aria-label`: the area becomes a `region` with that name. If it holds focusable items, pass `tabIndex={-1}` instead.
+- No animation, so nothing changes with reduced motion.
+- Content under the fade reaches full contrast once scrolled into view.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

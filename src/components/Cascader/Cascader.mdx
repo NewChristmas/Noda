@@ -1,0 +1,145 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Cascader.stories';
+import { Cascader } from './Cascader';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Cascader"
+  description="Picks one value from nested levels, column by column."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The field is the same as Select; the popover holds one column per level.">
+
+<TokenTable rows={[
+  ['Field', 'shape/select/field', 'Same field as Select'],
+  ['Popover', 'shape/cascader/popover', 'radius/20 in the default shape mode'],
+  ['Option', 'shape/cascader/option-container', 'radius/12 in the default shape mode'],
+  ['Active path', ['bg/status/info-subtle', 'icon/status/info'], 'Highlights the chosen option in each column'],
+  ['Option hover', 'bg/state/hover', 'Pointer or keyboard hover'],
+  ['Focus', 'border/focus', 'Keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Same heights as Select; the popover grows by one column per level.">
+
+<MeasureTable rows={[
+  ['Field height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Column width', '—', '216 px'],
+  ['Option height', '—', '36 px'],
+  ['Padding x', 'spacing/12', 'Option'],
+  ['Disabled', '—', 'Skipped by the keyboard; can’t be opened or picked'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; Open → `isOpen` (`defaultOpen`, `onOpenChange`); Select value → `value` / `defaultValue` / `onChange` (path of ids); Menu → `options`; Option → `options[].children` · `options[].isDisabled`. Also `variant`, `label`, `description`, `errorMessage`, `placeholder`, `separator`, `expandTrigger`, `isRequired`, `isDisabled`, `isInvalid`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it when each level narrows the next.">
+
+| Component | When |
+|---|---|
+| Cascader | Use for 2–4 levels where each level narrows the next: region → city → branch, category → subcategory |
+| Select | One flat list |
+| Tree | Browsing and multi-select across levels |
+| Combo Box | Users know the name: let them type it |
+
+- Open the next column on hover on desktop, on tap on mobile (`expandTrigger`).
+- Show the full path in the field; the start is truncated, not the end.
+- Add search when a level has more than 15 options.
+- On mobile, show one level per screen with a back button.
+
+</Section>
+
+<Section title="Sizes" description="Same field as Select: `size` is `sm` (32), `md` (40) or `lg` (48).">
+
+The popover holds one 216-wide column per level; options are 36 high, and the active path is highlighted.
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Selected path" description="The field shows the labels of the whole path joined with `separator` (default “ / ”).">
+
+<Frame of={Stories.Selected} />
+
+</Section>
+
+<Section title="Click to expand" description="`expandTrigger` set to `click` opens the next column only on click; `hover` (default) also opens it on mouse hover.">
+
+<Frame of={Stories.ClickToExpand} />
+
+</Section>
+
+<Section title="Disabled options" description="Options with `isDisabled` are skipped by the keyboard and can’t be opened or picked.">
+
+Show why an option is unavailable in the surrounding text, not only by dimming it.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Cascader aria-label="Do" label="Branch" size="sm" className="w-240" defaultValue={['a', 'b']} options={[{ id: 'a', label: 'Moscow', children: [{ id: 'b', label: 'Tverskaya st., 12' }] }]} />}
+  doText="Use it when each level narrows the next."
+  dontExample={<Cascader aria-label="Don’t" label="Color" size="sm" className="w-240" defaultValue={['r']} options={[{ id: 'r', label: 'Red' }, { id: 'g', label: 'Green' }]} />}
+  dontText="Don’t use it for a flat list: use Select."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Columns are navigated like a tree.">
+
+<KeyTable rows={[
+  ['↓', 'On the field: opens the popover'],
+  ['↑ / ↓', 'Move within a column'],
+  ['→ / Enter', 'Open the next column (a leaf is picked with Enter)'],
+  ['←', 'Back to the previous column'],
+  ['Esc', 'Closes and returns focus to the field'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A button that opens a set of listboxes.">
+
+- The field is a button with `aria-haspopup="tree"` and `aria-expanded`, labelled by the visible label.
+- Each column is a `role="listbox"` of options; parents open the next column.
+- The chosen path is the field’s text, so it is read on change.
+
+</Section>
+
+<Section title="Contrast" description="Field and option text pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

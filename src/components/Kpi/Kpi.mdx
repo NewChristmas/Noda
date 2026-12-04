@@ -1,0 +1,140 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Kpi.stories';
+import { Kpi, KpiGroup } from './Kpi';
+import { TrendChip } from '../TrendChip/TrendChip';
+
+<Meta of={Stories} />
+
+<Hero
+  title="KPI"
+  description="A KPI shows one key metric: title, value, trend and an optional chart."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The status colors the chart only; the text stays neutral.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'border/secondary'], 'A card'],
+  ['plain', '—', 'No surface; the default inside a `KpiGroup`'],
+  ['Title', 'text/secondary', 'Paragraph/P3'],
+  ['Value', '—', 'Number Value `lg`'],
+  ['Trend and period', 'text/secondary', 'Paragraph/P3, with a Trend Chip'],
+  ['Icon', ['bg/secondary', 'icon/primary'], '32 px box, 16 px icon'],
+  ['Footer', 'border/secondary', '1 px divider above, Paragraph/P2'],
+  ['neutral', 'chart/series-1', 'Chart color'],
+  ['success', 'bg/status/success', 'Chart color'],
+  ['warning', 'bg/status/warning', 'Chart color'],
+  ['danger', 'bg/status/danger', 'Chart color'],
+  ['Progress track', 'bg/secondary', 'Behind the progress fill'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Width', '—', '280 px for a card, up to the container width'],
+  ['Padding', 'spacing/16', '`default` variant'],
+  ['Gap', 'spacing/8', 'Between title, value, chart and trend'],
+  ['Corner radius', 'shape/kpi/container', 'radius/20 in the default shape mode'],
+  ['Icon box radius', 'shape/kpi/icon-box', 'radius/8'],
+  ['Progress radius', ['shape/kpi/progress', 'shape/kpi/progress-fill'], 'radius/4, track · fill'],
+  ['Progress height', '—', '4 px'],
+  ['Sparkline', '—', '60 × 28 px'],
+  ['Area chart', '—', '44 px high, full width'],
+  ['Group radius', 'shape/kpi/group-container', 'radius/24'],
+  ['Group padding and gap', 'spacing/24', 'Dividers are 1 px `border/secondary`'],
+]} />
+
+</Section>
+
+<Section title="Charts and status" description="`chart` is `none`, `sparkline`, `area` or `progress`.">
+
+`sparkline` and `area` are drawn from `chartData`, `progress` from `progressValue`. `status` colors the chart: `neutral`, `success`, `warning` or `danger`. The value is formatted by [Number Value](?path=/docs/data-display-number-value--docs) (`locale`, `formatOptions`, `minimumFractionDigits`).
+
+<Frame of={Stories.Charts} />
+
+<Frame of={Stories.Statuses} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`, Chart → `chart`, Title → `title`, Value → `value`, Trend · Period → `trend` · `period`, Status → `status`, Icon, Actions → `Kpi.Icon`, `Kpi.Actions`, Footer action → `Kpi.Footer`, Group → `KpiGroup`, Group Orientation → `orientation`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Headline numbers at a glance.">
+
+- Headline numbers at the top of a dashboard, three to five per row, the same variant across the row.
+- Use [Widget](?path=/docs/data-display-widget--docs) for a chart with context and a Table for many metrics.
+- The title says what, the period says when. Use a sparkline only when the shape of the trend matters.
+
+</Section>
+
+<Section title="Icon, actions, footer" description="Optional slots around the metric.">
+
+`icon`, `actions` and `footer` take `Kpi.Icon`, `Kpi.Actions` and `Kpi.Footer` (a Link or a menu button). `variant="plain"` drops the card surface for use inside a group.
+
+<Frame of={Stories.IconActionsFooter} />
+
+</Section>
+
+<Section title="KPI Group" description="Several KPIs in one surface.">
+
+`KpiGroup` puts several KPIs in one surface with 1 px dividers; `orientation` is `horizontal` or `vertical`.
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Kpi title="Cashback" value={4210} chart="none" trend={<TrendChip trend="up" size="sm">3.3%</TrendChip>} period="vs last month" />}
+  doText="A clear title, the period and one trend."
+  dontExample={<Kpi title="Number" value={4210} chart="none" />}
+  dontText="Don’t leave out what is measured or when."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Each KPI is read as one group.">
+
+- Each KPI is a `role="group"` named by its title and read with its unit and trend in words (the Trend Chip text).
+- Charts are `aria-hidden`, so never rely on them alone.
+- A group is `role="list"` of KPIs: give it an `aria-label`. Dividers are decorative.
+
+</Section>
+
+<Section title="Contrast" description="Contrast passes WCAG AA. Chart colors are graphics and need 3 : 1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/success', bg: 'bg/primary', min: 3 },
+  { fg: 'text/status/danger', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

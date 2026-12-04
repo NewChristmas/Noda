@@ -1,0 +1,114 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatLoader.stories';
+import { ChatLoader } from './ChatLoader';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Loader"
+  description="Placeholders while an assistant reply or a thread loads."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Loader colors.">
+
+<TokenTable rows={[
+  ['Dots', 'icon/tertiary', '100, 60 and 30 % opacity'],
+  ['Pulse', ['icon/secondary', 'icon/tertiary'], 'Core and ring (25 %)'],
+  ['Spinner label', 'text/secondary', 'Paragraph/P2 (`md`), Paragraph/P3 (`sm`)'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="`sm` and `md`.">
+
+<MeasureTable rows={[
+  ['Dot', '—', '8 px (`sm` 6 px)'],
+  ['Dot gap', 'spacing/4', 'Between dots'],
+  ['Dot animation', '—', 'Bounce for 1.2 s, staggered by 150 ms'],
+  ['Skeleton avatar', '—', '32 px circle (`sm` 24 px)'],
+  ['Skeleton lines', '—', '280, 240 and 160 px (`sm` 75 %)'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `type` (or the parts `ChatLoader.Dots`, `.Pulse`, `.Spinner`, `.Skeleton`), Size → `size`. The spinner label is `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Put Chat Loader in the assistant message slot until the first token arrives.">
+
+Replace it with the streamed text and keep it in the same position. For a labelled step (“Searching the docs”) use Text Shimmer.
+
+| Type | Use for |
+|---|---|
+| `dots` | Short waits, under 2 s |
+| `pulse` | A calm “working” mark in compact spaces |
+| `spinner` | Tool work, with a label |
+| `skeleton` | Loading a past thread: avatar and three lines |
+
+<Frame of={Stories.AllTypes} />
+
+</Section>
+
+<Section title="Sizes" description="`sm` and `md`. The exact sizes are in the Specs tab.">
+
+Dots are 8 px (`sm` 6 px) in `icon/tertiary`; the skeleton is a 32 px circle and lines of 280, 240 and 160 px.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatLoader type="dots" />}
+  doText="Use dots for short waits before the first token."
+  dontExample={<ChatLoader type="dots" aria-label="Typing for a long job" />}
+  dontText="Don’t leave bare dots for a long job: add a label or progress."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Each loader announces itself.">
+
+- Each loader is `role="status"` with a name (`aria-label="Assistant is typing"` by default); change it with `aria-label`.
+- Set `aria-busy="true"` on the message list while loading (Chat Message does this for its own content).
+
+</Section>
+
+<Section title="Reduced motion" description="Motion is removed, the loader stays visible.">
+
+Dots and pulse are static; the skeleton shimmer is hidden.
+
+</Section>
+
+<Section title="Contrast" description="Dots need 3:1; the spinner label needs 4.5:1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'icon/tertiary', bg: 'bg/primary', min: 3 },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

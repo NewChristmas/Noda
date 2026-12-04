@@ -1,0 +1,151 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ListView.stories';
+import { ListView } from './ListView';
+
+<Meta of={Stories} />
+
+<Hero
+  title="List View"
+  description="A selectable list of rich rows: selection control, icon, title with description and a row action."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Pick the variant by the surface the list sits on.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'border/secondary'], 'Sits on the page'],
+  ['secondary', 'bg/secondary', 'No border; sits on a tinted surface'],
+  ['Row hover', 'bg/state/hover', 'Not applied to disabled rows'],
+  ['Row pressed', 'bg/state/pressed', 'Not applied to disabled rows'],
+  ['Row selected', 'bg/state/selected', 'Keeps its color on hover'],
+  ['Divider', 'border/secondary', '1 px between rows, hidden on the last'],
+  ['Focus ring', 'border/focus', '2 px inset, keyboard focus only'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/P3'],
+  ['Icon', 'icon/secondary', '20 px'],
+  ['Disabled', 'text/disabled', 'Title and description'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/list-view/container', 'radius/16 in the default shape mode'],
+  ['Row radius', 'shape/list-view/item-container', 'radius/12 in the default shape mode'],
+  ['List padding', 'spacing/4', 'Around the rows'],
+  ['Row padding', ['spacing/12', 'spacing/8'], 'Horizontal · vertical'],
+  ['Column gap', 'spacing/12', 'Between control, icon, text and action'],
+  ['Row action', '—', 'Icon button, ghost, `sm`'],
+]} />
+
+</Section>
+
+<Section title="Selection" description="`selectionMode` sets how rows are picked.">
+
+`none` shows no control, `single` shows a radio and `multiple` a checkbox. `selectedKeys` (or `defaultSelectedKeys`) holds the selected rows and `disabledKeys` the rows that cannot be picked. Selected rows keep their colour on hover.
+
+<Frame of={Stories.SingleSelection} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and subcomponents.">
+
+Figma Variant → `variant`, Selection → `selectionMode`, Selected → `selectedKeys`, State → `disabledKeys`, Title, Description, Icon and Action → `ListView.Title`, `ListView.Description`, `ListView.Icon` and `ListView.Action` inside `ListView.Item`. `ListView` accepts every [React Aria GridList](https://react-spectrum.adobe.com/react-aria/GridList.html) prop, such as `onAction` and `onSelectionChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Collections people browse and pick from.">
+
+- Use List View for collections people **browse and pick from**: files, contacts, settings.
+- For hierarchy use [Tree](?path=/docs/data-display-tree--docs); for many columns use [Table](?path=/docs/data-display-table--docs); for plain read-only rows use [List Item](?path=/docs/data-display-list-item--docs).
+- Pair multiple selection with an Action Bar for bulk actions.
+
+</Section>
+
+<Section title="Variants" description="Two surfaces.">
+
+| `variant` | Surface |
+|---|---|
+| `default` | `bg/primary`, `border/secondary`, radius 16, padding 4. Sits on the page. |
+| `secondary` | `bg/secondary`, no border. Sits on a tinted surface. |
+
+<Frame of={Stories.Secondary} />
+
+</Section>
+
+<Section title="Row action" description="`ListView.Action` adds one icon button (ghost, sm) at the end of the row.">
+
+It needs an `aria-label` that names the row.
+
+<Frame of={Stories.WithRowAction} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ListView aria-label="Do" selectionMode="multiple" defaultSelectedKeys={['a']} className="w-full"><ListView.Item id="a" textValue="Photos"><ListView.Title>Photos</ListView.Title></ListView.Item><ListView.Item id="b" textValue="Notes"><ListView.Title>Notes</ListView.Title></ListView.Item></ListView>}
+  doText="Use checkboxes when people can pick several rows."
+  dontExample={<ListView aria-label="Don’t" selectionMode="single" defaultSelectedKeys={['a']} className="w-full"><ListView.Item id="a" textValue="Photos"><ListView.Title>Photos</ListView.Title></ListView.Item><ListView.Item id="b" textValue="Notes"><ListView.Title>Notes</ListView.Title></ListView.Item></ListView>}
+  dontText="Don’t use radios for a multiple choice: use them for exactly one."
+/>
+
+- Keep titles to one line; they truncate with an ellipsis.
+- Keep disabled rows in place instead of hiding rows that can’t be picked.
+- One row action in a menu, not several icon buttons per row.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="List View is a React Aria `GridList`: a grid with rows.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Moves focus between rows'],
+  ['Space', 'Selects or clears the focused row'],
+  ['Shift + ↑', 'Extends the selection up'],
+  ['Shift + ↓', 'Extends the selection down'],
+  ['→', 'Moves focus into the row action'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Rows expose their state.">
+
+- The list has `role="grid"` with `role="row"` rows. Rows carry `aria-selected`, the list `aria-multiselectable` for multiple selection and disabled rows `aria-disabled`.
+- The checkbox or radio is part of the row and out of the tab order.
+- The row action needs a label such as “More actions for Documents”.
+- Give the list an `aria-label`.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

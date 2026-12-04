@@ -1,0 +1,166 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, Callout, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Bubble.stories';
+import { Bubble, BubbleContent, BubbleReactions } from './Bubble';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Bubble"
+  description="A chat message bubble with seven variants, start or end alignment, a group and a reactions pill."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Measurements are read from the rendered bubble.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=bubble-content]', name: 'Content', text: 'The text container; a button or link with `render`.' },
+    { part: '[data-slot=bubble-reactions]', name: 'Reactions', text: 'Optional pill on the bottom or top edge.', side: 'bottom' },
+  ]}
+  redlines={[
+    { part: '[data-slot=bubble-content]', kind: 'padding-left', token: 'spacing/12' },
+    { part: '[data-slot=bubble-content]', kind: 'padding-top', token: 'spacing/8' },
+  ]}
+>
+  <div className="p-24 pb-32">
+    <Bubble variant="secondary">
+      <BubbleContent>Message text goes here.</BubbleContent>
+      <BubbleReactions><span>👍</span></BubbleReactions>
+    </Bubble>
+  </div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours per variant.">
+
+<TokenTable rows={[
+  ['default', ['bg/status/info', 'text/on-color'], 'Own messages, primary emphasis'],
+  ['secondary', ['bg/secondary', 'text/primary'], 'Neutral message'],
+  ['muted', ['bg/tertiary', 'text/primary'], 'Quiet message'],
+  ['tinted', ['bg/status/info-subtle', 'text/primary'], 'Soft accent'],
+  ['outline', ['bg/primary', 'border/secondary'], '1 px border'],
+  ['ghost', '—', 'No fill, no padding, full width'],
+  ['destructive', ['bg/status/danger-subtle', 'text/status/danger'], 'Failed or blocked message'],
+  ['Reactions', ['bg/tertiary', 'bg/primary'], 'Pill with a 3 px ring in the page colour'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes and spacing.">
+
+<MeasureTable rows={[
+  ['Content padding', ['spacing/12', 'spacing/8'], '12 px horizontal, 8 px vertical'],
+  ['Content radius', '--shape-bubble-container', 'Default shape mode: 14 px'],
+  ['Max width', '—', '80% of the row (ghost: 100%)'],
+  ['Reactions radius', '--shape-bubble-reactions', 'Pill'],
+  ['Reactions offset', '—', '12 px from the aligned edge, 75% outside the bubble'],
+  ['Group gap', 'spacing/8', 'Between bubbles of one sender'],
+  ['Text', '—', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Align → `align`, Text → `BubbleContent` (`render` for a button or link), Reactions → `BubbleReactions` (`side`, `align`), Bubble Group → `BubbleGroup`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Short messages in a chat-like stream.">
+
+- Use a bubble for a single message from one sender; use `align="end"` for the person using the app.
+- For long assistant answers prefer plain text or `ghost`.
+- Group consecutive messages of one sender with `BubbleGroup`.
+
+</Section>
+
+<Section title="Variants" description="Pick one variant per sender and keep it.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Alignment" description="`start` (default) and `end`.">
+
+<Frame of={Stories.Alignment} />
+
+</Section>
+
+<Section title="Group" description="Bubbles of one sender, 8 px apart.">
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="Links and buttons" description="`render` turns the content into a real button or link with hover, press and focus states.">
+
+<Frame of={Stories.LinksAndButtons} />
+
+</Section>
+
+<Section title="Reactions" description="`side` top or bottom, `align` start or end. Leave room for the 75% overhang.">
+
+<Frame of={Stories.Reactions} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A plain bubble is text. A pressable bubble is a button or link.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to a pressable bubble or reaction'],
+  ['Enter / Space', 'Presses a button bubble or reaction'],
+  ['Enter', 'Follows a link bubble'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Semantics come from the element you render.">
+
+- Read-only reactions need `role="img"` and an `aria-label` that summarises them.
+- Interactive reactions are buttons with their own `aria-label`.
+- Sender and time belong to the surrounding message, not the bubble.
+
+</Section>
+
+<Section title="Touch target" description="Pressable bubbles are 36 px tall or more; keep rows 8 px apart.">
+
+<TouchTarget size={24}>
+  <Bubble variant="muted"><BubbleContent render={<button type="button" />}>I forgot my password</BubbleContent></Bubble>
+</TouchTarget>
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA, measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/tertiary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,165 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PromptInput.stories';
+import { PromptInput } from './PromptInput';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Prompt Input"
+  description="The chat composer: text area, attachments, toolbar actions, send and stop states, queued prompts and inline tokens."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`variant` sets the shell surface.">
+
+<TokenTable rows={[
+  ['primary', ['bg/primary', 'border/secondary', 'Elevation/Level 2'], 'Default shell'],
+  ['secondary', 'bg/secondary', 'No border'],
+  ['error', 'border/status/danger', 'Danger border and `errorMessage` footer when `status` is `error`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Shell radius and padding by layout.">
+
+<MeasureTable rows={[
+  ['stacked radius', 'shape/prompt-input/shell-stacked', 'Attachments, text area, then a toolbar with the send button at the end'],
+  ['stacked padding', 'spacing/12', 'All sides'],
+  ['compact radius', 'shape/prompt-input/shell-compact', 'One pill row: actions, text area, send'],
+  ['compact padding', 'spacing/8', 'All sides'],
+  ['inline radius', 'shape/prompt-input/shell-inline', 'One row with the radius of stacked'],
+  ['inline padding', 'spacing/12', 'All sides'],
+]} />
+
+</Section>
+
+<Section title="States" description="`status` drives the send button. Leave it out and the status follows the text (`empty` or `filled`).">
+
+| Status | Send button |
+|---|---|
+| `empty` | Disabled |
+| `filled` | Send, Enter does the same |
+| `submitted` | Pending spinner, shell gets `aria-busy` |
+| `streaming` | Stop (`onStop`) |
+| `error` | Retry, danger border and `errorMessage` footer |
+
+<Frame of={Stories.Statuses} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Layout → `layout`, Status → `status`, Attachments → `PromptInput.Attachments`, Search / Model / Voice → `PromptInput.Action`, Footer → `PromptInput.Footer`. Queue → `PromptInput.Queue` and `PromptInput.Queue.Item`, Token → `PromptInput.Token` (`type`, `isSelected`). Extras: `onSubmit`, `onStop`, `errorMessage`, `maxHeight`, and every React Aria TextField prop (`value`, `defaultValue`, `onChange`, `isDisabled`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The single composer at the bottom of a chat, or a landing-page prompt.">
+
+| Use | Instead of |
+|---|---|
+| Stop button while streaming | Disabling the composer silently |
+| Compact on narrow or embedded surfaces | Stacked in a 320 px sidebar |
+| Queue follow-ups while running | Blocking input until the reply ends |
+| Tokens for @mentions and /commands | Plain text that looks like a token |
+
+- Enter sends, Shift+Enter adds a line.
+- Keep the placeholder short and specific.
+- Show the disclaimer footer on first use.
+
+</Section>
+
+<Section title="Layouts" description="`layout` is `stacked`, `compact` or `inline`.">
+
+<Frame of={Stories.Layouts} />
+
+`variant="primary"` is `bg/primary` with `border/secondary` and Elevation/Level 2; `secondary` is `bg/secondary` without a border.
+
+<Frame of={Stories.Secondary} />
+
+</Section>
+
+<Section title="Attachments, actions and footer" description="Slots around the text area.">
+
+`PromptInput.Attachments` sits above the text area. `PromptInput.Action` is a toolbar action: an icon button, or with `label` a ghost button with a caret (Figma “Model”); `end` moves it next to the send button (Figma “Voice”). `PromptInput.Footer` is the disclaimer under the shell.
+
+<Frame of={Stories.WithAttachments} />
+
+<Frame of={Stories.ModelAndTools} />
+
+</Section>
+
+<Section title="Queue and tokens" description="Follow-ups and inline chips.">
+
+`PromptInput.Queue` lists follow-ups above the composer. Each `PromptInput.Queue.Item` has a handle (drag it with the pointer, or use Alt + ↑ / ↓), the prompt and edit and remove actions. `PromptInput.Token` is an inline `mention`, `command` or `file` chip.
+
+<Frame of={Stories.WithQueue} />
+
+<Frame of={Stories.Tokens} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div style={{ width: 280 }}><PromptInput layout="compact" status="streaming" /></div>}
+  doText="Show a stop button while the reply streams."
+  dontExample={<div style={{ width: 280 }}><PromptInput layout="compact" isDisabled /></div>}
+  dontText="Don’t disable the composer silently."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Enter sends, Shift + Enter adds a line.">
+
+<KeyTable rows={[
+  ['Enter', 'Sends (not while streaming or submitted)'],
+  ['Shift + Enter', 'New line'],
+  ['Tab', 'Moves through the text area, toolbar and send button'],
+  ['Alt + ↑ / ↓', 'Reorders a queued prompt (`onMove`)'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+| Part | Implementation |
+|---|---|
+| Text area | `<textarea>` with `aria-label="Message"` (override with `aria-label`) |
+| Send | Button `aria-label="Send"`, `"Stop generating"` while streaming, `"Retry"` on error |
+| Busy | `aria-busy` on the shell while `submitted` |
+| Error | Footer text in a polite live region |
+| Queue | List with an item handle; reorder by dragging it or with Alt + ↑ / ↓ (`onMove`) |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,186 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import { RichTextEditor } from './RichTextEditor';
+import * as Stories from './RichTextEditor.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Rich Text Editor"
+  description="A composable editor with a formatting toolbar, contextual menus, slash commands and a character count."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Variant, state and menu surfaces. `value` and `onChange` carry HTML.">
+
+Built on [Tiptap](https://tiptap.dev).
+
+<TokenTable rows={[
+  ['primary', ['bg/primary', 'border/secondary', 'Elevation/Level 1'], 'On page backgrounds'],
+  ['secondary', 'bg/secondary', 'Inside Modal, Sheet or Drawer; no border or shadow'],
+  ['Focus', 'border/focus', '1 px border and outline'],
+  ['Invalid', 'border/status/danger', 'With `errorMessage` as Helper Text'],
+  ['Text', 'text/primary', 'Paragraph/P2'],
+  ['Placeholder', 'text/placeholder', 'Empty editor'],
+  ['Disabled', 'text/disabled', 'Text and placeholder; no shadow'],
+  ['Quote', ['border/primary', 'text/secondary'], '3 px rule at the start'],
+  ['Code block', ['bg/tertiary', 'text/secondary'], 'Paragraph/C1, code font'],
+  ['Link', 'text/status/info', 'Underlined'],
+  ['Menus', ['bg/overlay', 'border/secondary', 'Elevation/Level 3'], 'Bubble menu, floating menu, suggestion menu'],
+  ['Character count', 'text/secondary', 'Paragraph/C2; `text/status/danger` over the limit'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Min height', '—', '120 px by default (`minHeight`)'],
+  ['Content padding', ['spacing/16', 'spacing/12'], 'Horizontal · vertical'],
+  ['Block gap', ['spacing/8', 'spacing/4'], 'Between blocks · between list items'],
+  ['Corner radius', 'shape/rich-text-editor/container', 'radius/20 in the default shape mode'],
+  ['Code block radius', 'shape/rich-text-editor/code-block', 'radius/12'],
+  ['Bubble menu radius', 'shape/rich-text-editor/bubble-menu-container', 'radius/12'],
+  ['Floating menu radius', 'shape/rich-text-editor/floating-menu-container', 'radius/12'],
+  ['Suggestion menu radius', 'shape/rich-text-editor/suggestion-menu-container', 'radius/16'],
+  ['Link popover radius', 'shape/rich-text-editor/link-popover-container', 'radius/16'],
+  ['Suggestion menu width', '—', '280 px, up to 280 px high'],
+  ['Link popover width', '—', '320 px'],
+]} />
+
+</Section>
+
+<Section title="Parts" description="Compose the editor from these parts.">
+
+| Part | What it is |
+|---|---|
+| `RichTextEditor.Toolbar` | History, marks, headings, blocks, lists, link and clear groups with separators |
+| `RichTextEditor.BubbleMenu` | Floating toolbar over a text selection: bold, italic, underline, strike, link |
+| `RichTextEditor.FloatingMenu` | Insert toolbar on an empty line (`floatingMenu`) |
+| `RichTextEditor.SuggestionMenu` | Slash command list with descriptions and an empty state |
+| `RichTextEditor.LinkPopover` | URL field with Apply and Remove link |
+
+<Frame of={Stories.Menus} />
+
+<Frame of={Stories.SuggestionMenu} />
+
+Type `/` on a line to open the command menu: Heading 1–3, lists, quote and code block. Pass your own commands with `suggestions`, or `suggestions={false}` to turn it off.
+
+</Section>
+
+<Section title="States" description="default, focus, empty, disabled, read-only and over limit.">
+
+Typing is never blocked at `maxLength`: the count turns red instead.
+
+<Frame of={Stories.Empty} />
+
+<Frame of={Stories.Disabled} />
+
+<Frame of={Stories.ReadOnly} />
+
+<Frame of={Stories.OverLimit} />
+
+</Section>
+
+<Section title="Validation" description="`isInvalid` draws the danger border; `errorMessage` renders as Helper Text.">
+
+Pair it with `description` for hints.
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code.">
+
+Variant → `variant`; State → `isDisabled`, `isReadOnly`, `maxLength` (empty is an empty `value`; focus is automatic); Toolbar → `toolbar` and `RichTextEditor.Toolbar`; Footer → `footer` (character count); History, Clear → `showHistory`, `showClear`; Suggestion State → `RichTextEditor.SuggestionMenu`. Extras: `isInvalid`, `isRequired`, `label`, `description`, `errorMessage`, `placeholder`, `footerText`, `bubbleMenu`, `floatingMenu`, `suggestions`, `minHeight`, `autoFocus`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use the editor for long-form text with formatting: notes, descriptions, messages. For plain text use Text Area.">
+
+| Variant | When |
+|---|---|
+| `primary` | On page backgrounds (`bg/primary`, Elevation/Level 1) |
+| `secondary` | Inside Modal, Sheet or Drawer, on a surface (`bg/secondary`, no shadow) |
+
+<Frame of={Stories.Secondary} />
+
+</Section>
+
+<Section title="Compact and controlled" description="`toolbar` and `footer` can be hidden.">
+
+`value` / `onChange` give the HTML; an empty document is `''`.
+
+<Frame of={Stories.Compact} />
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<RichTextEditor variant="secondary" aria-label="Note" toolbar={false} footer={false} minHeight={48} defaultValue="<p>Primary on pages, secondary on surfaces</p>" />}
+  doText="Use the bubble menu for quick marks in narrow comment boxes."
+  dontExample={<RichTextEditor aria-label="Note" showHistory showClear minHeight={48} defaultValue="<p>Full toolbar</p>" />}
+  dontText="Don’t put a full toolbar into a narrow comment box."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Markdown shortcuts (`#`, `-`, `1.`, `>`, backticks) work alongside the toolbar.">
+
+<KeyTable rows={[
+  ['Tab', 'Toolbar, then the text'],
+  ['← / →', 'Move inside the toolbar'],
+  ['Cmd + B / Ctrl + B', 'Bold'],
+  ['Cmd + I / Ctrl + I', 'Italic'],
+  ['Cmd + U / Ctrl + U', 'Underline'],
+  ['Cmd + K / Ctrl + K', 'Link'],
+  ['/', 'Opens the command menu'],
+  ['↑ / ↓', 'Move in the command menu'],
+  ['Enter', 'Picks the command'],
+  ['Esc', 'Close the link popover or command menu'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and live regions.">
+
+- The editor is a labelled multi-line textbox (`role="textbox"`, `aria-multiline`, named by `label` or `aria-label`) inside a toolbar of toggle buttons (`role="toolbar"`, arrow keys, `aria-pressed`).
+- The slash menu is a `listbox` driven through `aria-activedescendant`.
+- The character count becomes `aria-live="polite"` near the limit.
+- Read-only keeps text selectable and copyable.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/info', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

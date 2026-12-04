@@ -1,0 +1,126 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PromptSuggestion.stories';
+import { PromptSuggestion } from './PromptSuggestion';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Prompt Suggestion"
+  description="Starter prompts for empty chats and composers, as pills or rich cards."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Chips and cards.">
+
+<TokenTable rows={[
+  ['Chip', ['bg/primary', 'border/secondary', 'shape/prompt-suggestion/item-container-chip'], 'A wrap of pills; an optional icon goes before the label'],
+  ['Card', 'shape/prompt-suggestion/item-container-card', 'A grid of cards'],
+  ['Card icon box', ['bg/secondary', 'shape/prompt-suggestion/item-icon-box'], 'Holds the icon'],
+  ['Disabled label', 'text/disabled', '`isDisabled`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Card spacing.">
+
+<MeasureTable rows={[
+  ['Card min width', '—', '260 px'],
+  ['Card padding', 'spacing/16', 'All sides'],
+  ['Card gap', 'spacing/12', 'Between icon box and text'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Layout (`chips` or `cards`) → `layout` (on `PromptSuggestion`, shared by its items), State → `isDisabled`, Title → `title`, Description → `description`, Icon → `icon`, Tags → `tags`, Meta → `meta`, Header → `PromptSuggestion.Header`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Starters for an empty chat.">
+
+| Use | Instead of |
+|---|---|
+| 3–6 specific starters | Generic “Ask me anything” |
+| Cards when each starter needs a description | Cards with only a title |
+| Fill the composer on click | Sending immediately with no chance to edit |
+
+- Write starters as actions people would type.
+- Hide suggestions once the conversation starts.
+- Rotate suggestions by context, not randomly.
+
+</Section>
+
+<Section title="Chips" description="`PromptSuggestion.Header` adds a title and a line of help.">
+
+<Frame of={Stories.Chips} />
+
+<Frame of={Stories.ChipsWithIcons} />
+
+</Section>
+
+<Section title="Cards" description="The icon sits in an icon box; `tags` takes small Chips and `meta` a short note.">
+
+<Frame of={Stories.Cards} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<PromptSuggestion><PromptSuggestion.Item title="Summarize this document" /></PromptSuggestion>}
+  doText="Write starters as actions people would type."
+  dontExample={<PromptSuggestion><PromptSuggestion.Item title="Ask me anything" /></PromptSuggestion>}
+  dontText="Don’t use a generic starter."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Items are buttons.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between items'],
+  ['Enter / Space', 'Activates the item'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+| Part | Implementation |
+|---|---|
+| Group | `role="list"` with `aria-label="Suggested prompts"` (`aria-label` prop) |
+| Item | `<button>` in a `role="listitem"`; `onPress` inserts the text into the composer |
+| Disabled | Disabled button, label in `text/disabled` |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

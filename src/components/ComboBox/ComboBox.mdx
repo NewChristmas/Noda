@@ -1,0 +1,138 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ComboBox.stories';
+import { ComboBox } from './ComboBox';
+import { ListBoxItem } from '../ListBox/ListBox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Combo Box"
+  description="A text field that filters a list as the user types."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The same field, label, description and error as Text Field, plus a Clear button and a list toggle.">
+
+<TokenTable rows={[
+  ['Field', 'shape/combo-box/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['List toggle', 'icon/primary', '`caret-down`, `caret-up` while open'],
+  ['Clear button', '—', 'Shown while the field has text; `aria-label="Clear"`'],
+  ['Focus', 'border/focus', '2 px border on keyboard focus; underlined variant uses a 2 px bottom border'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Gap', 'spacing/8', 'Between field parts'],
+  ['Popover width', '—', 'Same as the trigger'],
+]} />
+
+</Section>
+
+<Section title="States" description="Start icon, invalid and the other field states.">
+
+<Frame of={Stories.StartIcon} />
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; State → `isOpen` · `isDisabled` · `isInvalid`; Filled → `inputValue` (Clear shows while it is not empty; `showClear`); Value · Placeholder → `inputValue` · `placeholder`; Start icon → `startContent`; Label · Required · Helper Text → `label`, `isRequired`, `description`. Also accepts every [React Aria ComboBox](https://react-spectrum.adobe.com/react-aria/ComboBox.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it for long lists that people can search.">
+
+| Component | When |
+|---|---|
+| Combo Box | More than 15 options: banks, cities, merchants, countries |
+| Select | 5–15 options, no search needed |
+| Autocomplete | Free text with suggestions |
+
+- Filter from the first character; show “No results” with a hint when nothing matches.
+- Keep recent or popular items at the top when the field is empty.
+- Allow free text (`allowsCustomValue`) only when the value does not have to be in the list.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`; use one per form.">
+
+`size` is `sm` (32), `md` (40) or `lg` (48). It has the same field, label, description and error as Text Field, plus a Clear button while the field has text and a list toggle (`caret-down`, `caret-up` while open).
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Empty and loading" description="Pass `listBoxProps` to set the empty message or show a spinner while options load.">
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ComboBox aria-label="Do" label="Bank" className="w-240" placeholder="Search banks"><ListBoxItem id="a">Alfa-Bank</ListBoxItem></ComboBox>}
+  doText="Use it for long lists that people can search."
+  dontExample={<ComboBox aria-label="Don’t" label="Priority" className="w-240" placeholder="Choose"><ListBoxItem id="a">Low</ListBoxItem></ComboBox>}
+  dontText="Don’t use it for a few options; use Select or Radio group."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus stays in the input; the active option is announced.">
+
+<KeyTable rows={[
+  ['↓', 'Opens the list and moves to the next option'],
+  ['↑', 'Moves to the previous option'],
+  ['Enter', 'Selects the active option'],
+  ['Esc', 'Closes the list; pressed again, clears the field'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The pattern is a combobox over a listbox.">
+
+- The input is `role="combobox"` with `aria-expanded`, `aria-controls` and `aria-autocomplete="list"`.
+- The popup is a `role="listbox"` of `role="option"` rows, and the active option is announced with `aria-activedescendant`.
+- The number of results is announced politely.
+- The Clear button has `aria-label="Clear"` and is not in the tab order.
+
+</Section>
+
+<Section title="Contrast" description="Field text passes WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

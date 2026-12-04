@@ -1,0 +1,202 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Selection as Keys, SortDescriptor } from 'react-aria-components';
+import { Avatar } from '../Avatar/Avatar';
+import { Badge, type BadgeColor } from '../Badge/Badge';
+import { Pagination } from '../Pagination/Pagination';
+import { Skeleton } from '../Skeleton/Skeleton';
+import { Table, type TableProps } from './Table';
+
+interface Tx { id: string; merchant: string; sub: string; date: string; status: 'Completed' | 'Pending' | 'Declined' | 'Income'; amount: number; amountText: string; color: 'default' | 'blue' | 'teal' | 'orange' | 'magenta' | 'purple' }
+
+export const transactions: Tx[] = [
+  { id: 'coffee', merchant: 'Coffee Lab', sub: 'Cafe · •• 4821', date: '14 Mar 2026', status: 'Completed', amount: -450, amountText: '−450 ₽', color: 'blue' },
+  { id: 'yandex', merchant: 'Yandex Go', sub: 'Taxi · •• 4821', date: '13 Mar 2026', status: 'Completed', amount: -612, amountText: '−612 ₽', color: 'orange' },
+  { id: 'salary', merchant: 'Salary', sub: 'Transfer from LLC Romashka', date: '10 Mar 2026', status: 'Income', amount: 120000, amountText: '+120 000 ₽', color: 'teal' },
+  { id: 'ozon', merchant: 'Ozon', sub: 'Online store · •• 7310', date: '9 Mar 2026', status: 'Pending', amount: -3290, amountText: '−3 290 ₽', color: 'purple' },
+  { id: 'netflix', merchant: 'Netflix', sub: 'Subscription · •• 4821', date: '8 Mar 2026', status: 'Declined', amount: -799, amountText: '−799 ₽', color: 'magenta' },
+];
+
+export const statusColor: Record<Tx['status'], BadgeColor> = { Completed: 'success', Income: 'accent', Pending: 'warning', Declined: 'danger' };
+
+function Footer({ selected }: { selected?: string }) {
+  return (
+    <Table.Footer pagination={<Pagination size="sm" pageCount={10} defaultPage={1} aria-label="Table pagination" />}>
+      {selected ? `${selected} · ` : ''}1–5 of 48
+    </Table.Footer>
+  );
+}
+
+function Merchant({ t }: { t: Tx }) {
+  return (
+    <div className="flex items-center gap-12 py-4">
+      <Avatar name={t.merchant} color={t.color} size={32} />
+      <div className="flex min-w-0 flex-col">
+        <span className="truncate text-p2 font-medium">{t.merchant}</span>
+        <span className="truncate text-p3 text-secondary">{t.sub}</span>
+      </div>
+    </div>
+  );
+}
+
+function Demo({ rows = transactions, sortable, sort, onSort, ...props }: TableProps & { rows?: Tx[]; sortable?: boolean; sort?: SortDescriptor; onSort?: (d: SortDescriptor) => void }) {
+  return (
+    <Table aria-label="Transactions" sortDescriptor={sort} onSortChange={onSort} {...props}>
+      <Table.Header>
+        <Table.Column id="merchant" isRowHeader allowsSorting={sortable}>Merchant</Table.Column>
+        <Table.Column id="date" allowsSorting={sortable}>Date</Table.Column>
+        <Table.Column id="status">Status</Table.Column>
+        <Table.Column id="amount" align="end" allowsSorting={sortable}>Amount</Table.Column>
+      </Table.Header>
+      <Table.Body items={rows}>
+        {(t) => (
+          <Table.Row id={t.id}>
+            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>{t.date}</Table.Cell>
+            <Table.Cell><Badge color={statusColor[t.status]} size="sm">{t.status}</Badge></Table.Cell>
+            <Table.Cell align="end" className="tabular-nums">{t.amountText}</Table.Cell>
+          </Table.Row>
+        )}
+      </Table.Body>
+    </Table>
+  );
+}
+
+const meta = {
+  title: 'Data Display/Table',
+  component: Table,
+  args: { variant: 'plain', size: 'md', header: 'default', selectionMode: 'multiple', defaultSelectedKeys: ['salary'], 'aria-label': 'Transactions' },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['plain', 'striped', 'grouped'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    header: { control: 'inline-radio', options: ['default', 'compact'] },
+    selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
+    footer: { control: false },
+  },
+  parameters: { layout: 'padded' },
+  decorators: [(Story) => <div className="w-[760px] max-w-full"><Story /></div>],
+  render: (args) => <Demo {...args} sortable footer={<Footer selected="1 selected" />} />,
+} satisfies Meta<typeof Table>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+/** Compact, fully visible version for the docs Hero. */
+export const Preview: Story = {
+  args: { selectionMode: 'none', size: 'sm' },
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
+        <Table.Column id="merchant" isRowHeader>Merchant</Table.Column>
+        <Table.Column id="status">Status</Table.Column>
+        <Table.Column id="amount" align="end">Amount</Table.Column>
+      </Table.Header>
+      <Table.Body items={transactions.slice(0, 3)}>
+        {(t) => (
+          <Table.Row id={t.id}>
+            <Table.Cell>{t.merchant}</Table.Cell>
+            <Table.Cell><Badge color={statusColor[t.status]} size="sm">{t.status}</Badge></Table.Cell>
+            <Table.Cell align="end" className="tabular-nums">{t.amountText}</Table.Cell>
+          </Table.Row>
+        )}
+      </Table.Body>
+    </Table>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-col gap-24">
+      {(['sm', 'md', 'lg'] as const).map((size) => <Demo key={size} size={size} rows={transactions.slice(0, 2)} aria-label={`Size ${size}`} />)}
+    </div>
+  ),
+};
+
+export const Striped: Story = { args: { variant: 'striped', selectionMode: 'none' } };
+export const CompactHeader: Story = { args: { header: 'compact', selectionMode: 'none' } };
+
+export const Grouped: Story = {
+  render: (args) => (
+    <Table {...args} variant="grouped" selectionMode="multiple" disabledKeys={['g1', 'g2']} footer={<Footer />}>
+      <Table.Header>
+        <Table.Column id="merchant" isRowHeader>Merchant</Table.Column>
+        <Table.Column id="date">Date</Table.Column>
+        <Table.Column id="amount" align="end">Amount</Table.Column>
+      </Table.Header>
+      <Table.Body>
+        <Table.GroupRow id="g1" colSpan={3}>14 March 2026</Table.GroupRow>
+        {transactions.slice(0, 2).map((t) => (
+          <Table.Row key={t.id} id={t.id}>
+            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>{t.date}</Table.Cell>
+            <Table.Cell align="end">{t.amountText}</Table.Cell>
+          </Table.Row>
+        ))}
+        <Table.GroupRow id="g2" colSpan={3}>10 March 2026</Table.GroupRow>
+        {transactions.slice(2).map((t) => (
+          <Table.Row key={t.id} id={t.id}>
+            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>{t.date}</Table.Cell>
+            <Table.Cell align="end">{t.amountText}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  ),
+};
+
+export const Sorting: Story = {
+  args: { selectionMode: 'none' },
+  render: (args) => {
+    const [sort, setSort] = useState<SortDescriptor>({ column: 'amount', direction: 'ascending' });
+    const rows = [...transactions].sort((a, b) => (sort.column === 'merchant' ? a.merchant.localeCompare(b.merchant) : sort.column === 'date' ? 0 : a.amount - b.amount) * (sort.direction === 'descending' ? -1 : 1));
+    return <Demo {...args} sortable sort={sort} onSort={setSort} rows={rows} />;
+  },
+};
+
+export const RowSelection: Story = {
+  render: (args) => {
+    const [keys, setKeys] = useState<Keys>(new Set(['coffee', 'salary']));
+    const n = keys === 'all' ? transactions.length : keys.size;
+    return <Demo {...args} selectionMode="multiple" selectedKeys={keys} onSelectionChange={setKeys} footer={<Footer selected={`${n} selected`} />} />;
+  },
+};
+
+export const StickyHeader: Story = {
+  args: { selectionMode: 'none' },
+  render: (args) => <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: t.id + '2' }))]} maxHeight={220} />,
+};
+
+export const Empty: Story = {
+  render: (args) => (
+    <Table {...args} selectionMode="none">
+      <Table.Header>
+        <Table.Column isRowHeader>Merchant</Table.Column>
+        <Table.Column>Date</Table.Column>
+      </Table.Header>
+      <Table.Body renderEmptyState={() => <div className="rounded-(--shape-table-body) bg-primary p-24 text-center text-p2 text-secondary">No payments yet</div>}>{[]}</Table.Body>
+    </Table>
+  ),
+};
+
+export const Loading: Story = {
+  render: (args) => (
+    <Table {...args} selectionMode="none" aria-busy="true">
+      <Table.Header>
+        <Table.Column isRowHeader>Merchant</Table.Column>
+        <Table.Column>Date</Table.Column>
+        <Table.Column align="end">Amount</Table.Column>
+      </Table.Header>
+      <Table.Body>
+        {[0, 1, 2, 3].map((i) => (
+          <Table.Row key={i} id={String(i)}>
+            <Table.Cell><Skeleton width={140} aria-hidden /></Table.Cell>
+            <Table.Cell><Skeleton width={90} aria-hidden /></Table.Cell>
+            <Table.Cell align="end"><Skeleton width={60} aria-hidden /></Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  ),
+};

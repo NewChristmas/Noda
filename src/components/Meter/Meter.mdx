@@ -1,0 +1,135 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Meter.stories';
+import { Meter } from './Meter';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Meter"
+  description="Shows a measurement within a known range, such as storage used or a spending limit."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The fill color is set from your own thresholds.">
+
+<TokenTable rows={[
+  ['default', 'bg/status/info', 'Fill'],
+  ['warning', 'bg/status/warning', 'Fill'],
+  ['danger', 'bg/status/danger', 'Fill'],
+  ['Track', 'bg/tertiary', 'Behind the fill'],
+  ['Label', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Value text', 'text/secondary', 'Paragraph/P2'],
+  ['Scale', 'text/secondary', 'Paragraph/P3'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The track and fill radius follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Track height', '—', 'sm 4 px · md 8 px'],
+  ['Gap', 'spacing/8', 'Between label row, track and scale'],
+  ['Track radius', 'shape/meter/track', 'radius/80 in the default shape mode'],
+  ['Fill radius', 'shape/meter/fill', 'radius/80 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="`showScale` shows the minimum and maximum under the track.">
+
+<Frame of={Stories.WithScale} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Value → `value`, `minValue` and `maxValue`, Status → `color`, Size → `size`, Label → `label`, Value text → `valueLabel`, Scale → `showScale`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Meter or Progress?" description="Same look, different meaning and role.">
+
+Progress shows a task moving toward done. Meter shows a static amount within a range: storage, a limit, a score.
+
+</Section>
+
+<Section title="When to use" description="Show how much is used or left.">
+
+- Use a meter when people need to see how much is used or left.
+- Write the value in units people understand: GB, ₽, points.
+- Say what happens at the limit in Helper Text near the meter.
+- Use `warning` and `danger` only for real thresholds, not as decoration.
+
+</Section>
+
+<Section title="Status by threshold" description="`color` changes with the value, and the thresholds belong to the product.">
+
+For example 80 % and 95 % for a spending limit. Compute the color from the value and pass it in.
+
+<Frame of={Stories.Thresholds} />
+
+</Section>
+
+<Section title="Sizes and scale" description="`showScale` shows the minimum and maximum under the track.">
+
+| Size | Track height |
+|---|---|
+| `sm` | 4 px |
+| `md` | 8 px |
+
+<Frame of={Stories.WithScale} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Meter value={7.5} maxValue={10} label="Storage" valueLabel="7.5 of 10 GB" />}
+  doText="Show the amount with units."
+  dontExample={<Meter value={40} label="Uploading…" />}
+  dontText="Don’t use a meter for a running task: use Progress."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Built on React Aria `Meter`: the meter role and its value attributes.">
+
+- **Role.** `role="meter"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+- **Name.** The visible `label` is linked with `aria-labelledby`; without one, pass `aria-label`.
+- **Text value.** `valueLabel` also sets `aria-valuetext`, for example “7.5 of 10 GB”.
+
+<Callout tone="warning" title="Not by color alone">Say it in text too, for example “Almost full”.</Callout>
+
+</Section>
+
+<Section title="Contrast" description="3:1 for the fill against the track and the page. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'bg/status/info', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/warning', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/danger', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

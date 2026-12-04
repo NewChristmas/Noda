@@ -1,0 +1,117 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Skeleton.stories';
+import { Skeleton } from './Skeleton';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Skeleton"
+  description="A placeholder that shows the shape of content while it loads."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="One primitive with a quiet fill.">
+
+<TokenTable rows={[
+  ['Fill', 'bg/secondary', 'The placeholder'],
+  ['Shimmer', 'bg/primary', 'A light band that slides across the fill; hidden under reduced motion'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Default size and radius per shape. The radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['text', 'shape/skeleton/container-text', '240 × 12 px · radius/4'],
+  ['circle', '—', '40 × 40 px · full radius'],
+  ['rect', 'shape/skeleton/container-rect', '320 × 180 px · radius/20'],
+]} />
+
+</Section>
+
+<Section title="States" description="Without animation.">
+
+<Frame of={Stories.NoAnimation} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Shape → `shape`, Animation → `animationType`, Size → `width` and `height`. Any other prop goes to the `div`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Content that takes more than about 300 ms and has a known layout.">
+
+- Use skeletons for content that takes more than about 300 ms and has a known layout.
+- Mirror the real layout: same sizes, spacing and number of lines. Make the last text line shorter.
+- For actions such as Save use `isPending` on the button instead.
+- Replace the skeleton in one step when the data arrives.
+
+</Section>
+
+<Section title="Shapes" description="One primitive. Resize it with `width` and `height` (or className utilities) to match the content it stands in for.">
+
+| Shape | Default size | Radius | Stands in for |
+|---|---|---|---|
+| `text` | 240 × 12 | `radius/4` | A line of body text |
+| `circle` | 40 × 40 | full | Avatar, icon |
+| `rect` | 320 × 180 | `radius/20` | Image, card, chart |
+
+<Frame of={Stories.Shapes} />
+
+</Section>
+
+<Section title="Animation" description="Shimmer is the default `animationType`.">
+
+It slides a light band across the fill. Use `none` for a static placeholder. The shimmer is hidden when the system asks for reduced motion.
+
+<Frame of={Stories.NoAnimation} />
+
+</Section>
+
+<Section title="Compositions" description="Build loading states from the primitive so they match the real layout.">
+
+<Frame of={Stories.ListItem} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="flex items-center gap-8"><Skeleton shape="circle" /><div className="flex flex-col gap-8"><Skeleton width={120} /><Skeleton width={80} /></div></div>}
+  doText="Mirror the final layout."
+  dontExample={<Skeleton shape="rect" width={200} height={80} />}
+  dontText="Don’t use one big block for everything."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Skeletons are decoration and render `aria-hidden`. The loading state is announced on the region.">
+
+- Set `aria-busy="true"` on the container while loading.
+- Add visually hidden text such as “Loading accounts” in an `aria-live="polite"` region.
+- Skeletons carry no information, so they are exempt from non-text contrast; keep them quiet.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

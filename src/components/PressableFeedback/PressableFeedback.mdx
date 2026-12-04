@@ -1,0 +1,115 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PressableFeedback.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Pressable Feedback"
+  description="Visual response to a press: ripple, highlight, hold to confirm and the Hold to publish button. Apply to any pressable surface."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="One feedback layer per effect, drawn over `bg/secondary`.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/secondary', 'text/primary'], 'Clips its content'],
+  ['ripple', 'bg/state/pressed', 'Grows from the press point (or the center for the keyboard), scale 0 → 2.5 over 450 ms, then fades'],
+  ['highlight', ['bg/state/pressed', 'bg/state/hover'], 'Overlay while pressed · on hover; fades out in 150 ms'],
+  ['hold-to-confirm', 'bg/status/danger-muted', 'Fill grows linearly over `holdDuration` (default 1200 ms); `onComplete` runs at 100%'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="`children` can be a function of the phase (`idle`, `pressed`, `complete`) to swap the label and icon. The phase is also on the element as `data-phase`.">
+
+<MeasureTable rows={[
+  ['Height', '—', '40 px'],
+  ['Padding x', 'spacing/16', '16 px'],
+  ['Gap', 'spacing/8', 'Between label and icon'],
+  ['Icon size', '—', '20 px'],
+  ['Text style', 'Paragraph/P2 · Medium', 'Label'],
+  ['Corner radius', 'shape/pressable-feedback/container', 'radius/12 in the default shape mode; follows `data-shape`'],
+  ['Disabled', '—', '50% opacity'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Effect → `variant`, Phase → `data-pressed` and `data-phase`, Hold duration → `holdDuration`. Ripple origin is the pointer position. Extras: `onComplete`, `hint`, `announcement`. PressableFeedback also accepts every [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use feedback that matches the risk and duration of the action.">
+
+| Use | Instead of |
+|---|---|
+| Ripple or highlight for instant taps | No feedback on custom pressables |
+| Hold to confirm for destructive actions | A modal for every delete |
+| `HoldButton` for irreversible payments and publishing | A modal for every confirmation |
+
+- One effect per surface. Keep the label readable over the feedback layer.
+- Releasing before 100% cancels hold to confirm; never run the action on a partial hold. It still needs an undo.
+
+</Section>
+
+<Section title="Effects" description="Each `variant` is one effect.">
+
+| `variant` | Behavior |
+|---|---|
+| `ripple` | Grows from the press point (or the center for the keyboard), scale 0 → 2.5 over 450 ms, then fades |
+| `highlight` | `bg/state/pressed` overlay while pressed, `bg/state/hover` on hover, fades out in 150 ms |
+| `hold-to-confirm` | `bg/status/danger-muted` fill grows linearly over `holdDuration` (default 1200 ms); `onComplete` runs at 100% |
+
+<Frame of={Stories.Highlight} />
+
+<Frame of={Stories.HoldToConfirm} />
+
+`HoldButton` is a standalone pill: hold it (pointer, Space or Enter) for `holdDuration` (default 1200 ms) and the fill sweeps in under an inverted label. Release early and the fill springs back and the pill shakes; hold to the end and it morphs into a green circle with a drawn check, then resets. Springs: release 260/14, morph 320/20, press 520/20, shake 700/9 (stiffness/damping).
+
+<Frame of={Stories.HoldToPublish} />
+
+API: `label`, `doneLabel`, `holdDuration`, `doneDuration`, `onComplete`, `isDisabled`.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Feedback is visual, so state must also reach assistive technology.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the surface'],
+  ['Space / Enter', 'Press; hold them for hold to confirm'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="State changes are announced.">
+
+- Ripple and highlight are decorative (`aria-hidden`).
+- `hint` is wired to `aria-describedby`, for example “Press and hold to delete”.
+- `HoldButton` exposes a stepped `role="progressbar"` and announces `doneLabel` in a polite live region. With reduced motion the springs are critically damped and the shake is off; the hold time is unchanged.
+- `announcement` is read in a polite live region when the phase becomes complete (“Deleted”, “Saved”).
+- With `prefers-reduced-motion` the ripple does not scale; it only fades.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

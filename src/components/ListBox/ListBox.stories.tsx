@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Selection } from 'react-aria-components';
+import { CreditCard, Bank } from 'lucevias';
+import { ListBox, ListBoxItem, ListBoxSection } from './ListBox';
+
+const meta = {
+  title: 'Selection/List Box',
+  component: ListBox,
+  args: { variant: 'bordered', size: 'md', selectionMode: 'single', 'aria-label': 'Cards' },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['plain', 'bordered'] },
+    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
+    children: { control: false },
+  },
+  decorators: [(Story) => <div className="w-320"><Story /></div>],
+} satisfies Meta<typeof ListBox>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const cards = (
+  <>
+    <ListBoxItem id="visa" description="Main card" startContent={<CreditCard />}>Visa ·· 4821</ListBoxItem>
+    <ListBoxItem id="mc" description="Travel" startContent={<CreditCard />}>Mastercard ·· 1190</ListBoxItem>
+    <ListBoxItem id="mir" description="Salary" startContent={<CreditCard />}>Mir ·· 0042</ListBoxItem>
+    <ListBoxItem id="credit" isDisabled description="Limit 150 000 ₽" startContent={<CreditCard />}>Credit card ·· 7712</ListBoxItem>
+  </>
+);
+
+export const Playground: Story = {
+  args: { defaultSelectedKeys: ['visa'] },
+  render: (args) => <ListBox {...args}>{cards}</ListBox>,
+};
+
+export const Multiple: Story = {
+  args: { selectionMode: 'multiple', defaultSelectedKeys: ['visa', 'mir'] },
+  render: (args) => <ListBox {...args}>{cards}</ListBox>,
+};
+
+export const Small: Story = {
+  args: { size: 'sm', defaultSelectedKeys: ['mc'] },
+  render: (args) => <ListBox {...args}>{cards}</ListBox>,
+};
+
+export const Plain: Story = {
+  args: { variant: 'plain', defaultSelectedKeys: ['visa'] },
+  render: (args) => <ListBox {...args}>{cards}</ListBox>,
+};
+
+export const Sections: Story = {
+  args: { defaultSelectedKeys: ['savings'] },
+  render: (args) => (
+    <ListBox {...args}>
+      <ListBoxSection title="Cards">
+        <ListBoxItem id="visa">Visa ·· 4821</ListBoxItem>
+        <ListBoxItem id="mir">Mir ·· 0042</ListBoxItem>
+      </ListBoxSection>
+      <ListBoxSection title="Accounts">
+        <ListBoxItem id="savings" startContent={<Bank />}>Savings account</ListBoxItem>
+      </ListBoxSection>
+    </ListBox>
+  ),
+};
+
+export const Empty: Story = { render: (args) => <ListBox {...args}>{[]}</ListBox> };
+export const Loading: Story = { render: (args) => <ListBox {...args} isLoading>{[]}</ListBox> };
+
+export const Controlled: Story = {
+  args: { selectionMode: 'multiple' },
+  render: (args) => {
+    const [keys, setKeys] = useState<Selection>(new Set(['mc']));
+    return (
+      <div className="flex flex-col gap-8">
+        <ListBox {...args} selectedKeys={keys} onSelectionChange={setKeys}>{cards}</ListBox>
+        <span className="text-p3 text-secondary">Selected: {keys === 'all' ? 'all' : [...keys].join(', ')}</span>
+      </div>
+    );
+  },
+};

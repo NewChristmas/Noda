@@ -1,0 +1,142 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Confirmation.stories';
+import { Terminal } from 'lucevias';
+import { Confirmation, ConfirmationAction, ConfirmationActions, ConfirmationContent, ConfirmationDescription, ConfirmationIcon, ConfirmationRequest, ConfirmationTitle } from './Confirmation';
+
+export const Demo = () => (
+  <Confirmation>
+    <ConfirmationRequest>
+      <ConfirmationIcon><Terminal /></ConfirmationIcon>
+      <ConfirmationContent>
+        <ConfirmationTitle>Run npm install?</ConfirmationTitle>
+        <ConfirmationDescription>The command runs in this project.</ConfirmationDescription>
+      </ConfirmationContent>
+      <ConfirmationActions>
+        <ConfirmationAction variant="outline">Deny</ConfirmationAction>
+        <ConfirmationAction>Approve</ConfirmationAction>
+      </ConfirmationActions>
+    </ConfirmationRequest>
+  </Confirmation>
+);
+
+<Meta of={Stories} />
+
+<Hero
+  title="Confirmation"
+  description="Asks the user to approve an action the assistant wants to take; once answered it collapses to a Trace line."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="The requested state.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=confirmation]', name: 'Container', text: '1 px border, radius `--shape-confirmation-container`.' },
+    { part: '[data-slot=confirmation-icon]', name: 'Icon', text: '16 px, nudged 2 px down.', side: 'left' },
+    { part: '[data-slot=confirmation-title]', name: 'Title', text: 'P2 medium.', side: 'top' },
+    { part: '[data-slot=confirmation-actions]', name: 'Actions', text: 'Deny (outline) and Approve (primary), Button sm.', side: 'bottom' },
+  ]}
+>
+  <div className="w-480 p-32"><Demo /></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours.">
+
+<TokenTable rows={[
+  ['Container', 'border/secondary', '1 px outline, no fill'],
+  ['Icon', 'icon/primary', '16 px'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Answered line', ['text/secondary', 'icon/secondary'], 'Trace line with the request icon: “Ran …” (accepted), “Denied …” (rejected)'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes and spacing.">
+
+<MeasureTable rows={[
+  ['Radius', '--shape-confirmation-container', 'Default shape mode: 10 px'],
+  ['Padding', 'spacing/12', '12 px vertical; 14 px horizontal (no token, raw value)'],
+  ['Gap', '—', '14 px between icon, text and actions (raw value)'],
+  ['Title–description gap', 'spacing/4', ''],
+  ['Actions gap', 'spacing/8', ''],
+  ['Buttons', '—', 'Button size sm, 32 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="`requested` shows the card, `accepted` and `rejected` show a Trace line with the request’s own icon (pass `icon` to `Confirmation`; falls back to check-circle / prohibit), e.g. “Ran npm install” or “Denied npm install”.">
+
+<Frame of={Stories.Requested} caption="requested" />
+<Frame of={Stories.Accepted} caption="accepted" />
+<Frame of={Stories.Rejected} caption="rejected" />
+
+</Section>
+
+<Section title="Props" description="Figma State → `state`.">
+
+Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `ConfirmationIcon`, `ConfirmationContent`, `ConfirmationTitle`, `ConfirmationDescription`, `ConfirmationActions`, `ConfirmationAction`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Before an action with side effects.">
+
+- Ask before running commands, writing files or spending money.
+- Say what will happen in the title and where in the description.
+- Keep the answered line: it is the record of the decision.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Actions are buttons.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between Deny and Approve'],
+  ['Enter / Space', 'Presses the focused action'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Changes are announced.">
+
+- The container is a polite live region: the answered line is announced when the state changes.
+- Name actions by what they do (“Approve npm install”) when several requests are on screen.
+
+</Section>
+
+<Section title="Touch target" description="Buttons are 32 px tall.">
+
+<TouchTarget size={24}><Demo /></TouchTarget>
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

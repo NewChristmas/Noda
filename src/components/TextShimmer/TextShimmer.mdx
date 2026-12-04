@@ -1,0 +1,119 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TextShimmer.stories';
+import { TextShimmer } from './TextShimmer';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Text Shimmer"
+  description="An animated label for active work: thinking, searching, generating."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`tone` sets the base and the highlight color.">
+
+<TokenTable rows={[
+  ['default', ['text/tertiary', 'text/primary'], 'Base and highlight'],
+  ['muted', ['text/placeholder', 'text/secondary'], 'Base and highlight'],
+  ['sm', '—', 'Paragraph/P3'],
+  ['md', '—', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sweep values.">
+
+<MeasureTable rows={[
+  ['Highlight width', '—', '40% of the label width'],
+  ['Duration', '—', '2 s, linear, infinite'],
+]} />
+
+</Section>
+
+<Section title="States" description="`phase` (`start`, `middle`, `end`) freezes the sweep at one frame; stories and screenshots use it so they are deterministic. Unset means animated.">
+
+The sweep travels over the dimmed text using background position only.
+
+<Frame of={Stories.Phases} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Tone → `tone`, Size → `size`, Phase → `phase` (unset = animated), Label → `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Short status labels while the assistant works.">
+
+- Use Text Shimmer for **short status labels** while the assistant works: “Thinking…”, “Searching the docs”.
+- For long waits with measurable progress use Progress. For a placeholder of the answer itself use Chat Loader.
+- Pair it with a loader (Chat Loader dots) only when the label is not enough.
+- Show **one shimmer per view** and stop it as soon as content arrives.
+
+</Section>
+
+<Section title="Tones and sizes" description="Two tones and two sizes.">
+
+| Prop | Values | Notes |
+|---|---|---|
+| `tone` | `default`, `muted` | `default`: base `text/tertiary`, highlight `text/primary`. `muted`: base `text/placeholder`, highlight `text/secondary` |
+| `size` | `sm`, `md` | Paragraph/P3 and Paragraph/P2 |
+
+<Frame of={Stories.TonesAndSizes} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<TextShimmer phase="middle">Searching the docs</TextShimmer>}
+  doText="Keep labels to a few words."
+  dontExample={<span className="max-w-200 text-p2 text-tertiary">Please wait while we search all of the documentation for you</span>}
+  dontText="Don’t shimmer full sentences or paragraphs."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="A polite status region.">
+
+- The container is `role="status"` with `aria-live="polite"`: a changed label is announced once, not on every frame.
+- The text is plain text; the animation is a CSS background, so nothing extra is read.
+
+</Section>
+
+<Section title="Reduced motion" description="The label must still read when motion is off.">
+
+The sweep stops and the text shows in the solid highlight colour.
+
+</Section>
+
+<Section title="Contrast" description="Base text passes 4.5:1; the highlight is darker still. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'text/placeholder', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,219 @@
+/* Storybook docs pages (Figma "Documentation kit"), colored by Noda tokens so they follow data-theme (light/dark). */
+.sbdocs.sbdocs-wrapper {
+  background: var(--background-color-primary);
+}
+.sbdocs.sbdocs-wrapper h1:not(.sb-unstyled),
+.sbdocs.sbdocs-wrapper h3:not(.sb-unstyled) {
+  color: var(--text-color-primary);
+}
+.sbdocs.sbdocs-wrapper h2:not(.sb-unstyled),
+.sbdocs.sbdocs-wrapper p:not(.sb-unstyled) {
+  color: var(--text-color-secondary);
+}
+.sbdocs .sbdocs-preview {
+  background: var(--background-color-secondary);
+  border: 0;
+  border-radius: var(--radius-24);
+  box-shadow: none;
+  overflow: hidden;
+}
+/* The preview toolbar (zoom, reload, open in new tab). */
+.sbdocs .sbdocs-preview > div:first-child {
+  background: transparent;
+  border-color: var(--border-color-secondary);
+  box-shadow: none;
+  color: var(--color-icon-secondary);
+}
+.docs-story {
+  background: var(--background-color-secondary);
+}
+.doc-frame[data-surface='plain'] .sbdocs-preview,
+.doc-frame[data-surface='plain'] .docs-story {
+  background: var(--background-color-primary);
+}
+.doc-frame[data-surface='plain'] .sbdocs-preview {
+  border: 1px solid var(--border-color-secondary);
+}
+.doc-frame[data-surface='inverse'] .sbdocs-preview,
+.doc-frame[data-surface='inverse'] .docs-story {
+  background: var(--background-color-inverse);
+}
+.doc-frame[data-surface='plain'] .doc-frame-content {
+  background: var(--background-color-primary);
+  border: 1px solid var(--border-color-secondary);
+}
+.doc-frame[data-surface='subtle'] .doc-frame-content {
+  background: var(--background-color-secondary);
+}
+.doc-frame[data-surface='inverse'] .doc-frame-content {
+  background: var(--background-color-inverse);
+}
+.doc-frame .sbdocs-preview {
+  margin: 0;
+}
+.doc-frame .sbdocs-preview-actions {
+  margin-bottom: 0;
+}
+
+/* Figma "Table": grey frame, light body, hairline rows. Markdown tables and the table blocks look the same. */
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *),
+.doc-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--background-color-secondary);
+  border: 0;
+  border-radius: var(--radius-20);
+  padding: 4px;
+  margin: 0;
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) th,
+.doc-table th {
+  background: transparent;
+  border: 0;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-color-secondary);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tr,
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tr:nth-child(2n),
+.doc-table tr {
+  background: transparent;
+  border: 0;
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) td,
+.doc-table td {
+  background: var(--background-color-primary);
+  border: 0;
+  border-top: 1px solid var(--border-color-secondary);
+  padding: 12px 16px;
+  vertical-align: middle;
+  color: var(--text-color-primary);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) td:last-child:not(:first-child),
+.doc-table td:last-child:not(:first-child) {
+  color: var(--text-color-secondary);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tbody tr:first-child td,
+.doc-table tbody tr:first-child td {
+  border-top: 0;
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tbody tr:first-child td:first-child,
+.doc-table tbody tr:first-child td:first-child {
+  border-top-left-radius: var(--radius-16);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tbody tr:first-child td:last-child,
+.doc-table tbody tr:first-child td:last-child {
+  border-top-right-radius: var(--radius-16);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tbody tr:last-child td:first-child,
+.doc-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-16);
+}
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) tbody tr:last-child td:last-child,
+.doc-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-16);
+}
+/* Inline code in a cell is the Figma "Token" pill. */
+.sbdocs.sbdocs-wrapper table:not(.docblock-argstable, .sb-story *, .docs-story *) td code {
+  background: var(--background-color-secondary);
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--radius-8);
+  padding: 2px 8px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Page tabs (Figma "Tabs"): Noda underline tabs with the documentation spacing. */
+.doc-tabs [role='tablist'] {
+  gap: 32px;
+}
+.doc-tabs [role='tab'] {
+  height: 50px;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 24px;
+}
+/* Inactive panels stay mounted (their stories keep working) but are not shown. */
+.doc-tabs [data-inert] {
+  display: none;
+}
+.doc-tabs > :not([role='tablist']) {
+  margin-top: 32px;
+}
+/* Content between blocks is spaced by the section gap, not by Storybook's paragraph margins. */
+.sbdocs.sbdocs-wrapper .doc-section > :where(p, ul, ol, h3) {
+  margin-block: 0;
+}
+.sbdocs.sbdocs-wrapper .doc-section > :where(p, ul, ol) {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.sbdocs.sbdocs-wrapper .doc-section > p {
+  color: var(--text-color-primary);
+}
+.sbdocs.sbdocs-wrapper .doc-section > :where(ul, ol) {
+  padding-left: 24px;
+}
+.sbdocs.sbdocs-wrapper .doc-section li {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+  padding: 0;
+}
+.sbdocs.sbdocs-wrapper .doc-section li:last-child {
+  margin-bottom: 0;
+}
+.doc-hero-preview > * {
+  max-width: 100%;
+}
+/* Fixed-width story decorators (w-480 and the like) shrink to the preview instead of clipping. */
+.doc-hero-preview > .sb-story {
+  min-width: 0;
+}
+.doc-hero-preview > .sb-story > *,
+.doc-hero-preview > .sb-story > * > * {
+  max-width: 100%;
+}
+/* A story frame has no intrinsic width (iframe default 300px), so give it the whole preview; otherwise wide components clip. */
+.doc-hero-preview > .sb-story:has(iframe) {
+  width: 100%;
+}
+/* `previewHeight` wins over the story's iframeHeight. */
+.doc-hero-preview[style*='--hero-h'] > .sb-story > div {
+  height: var(--hero-h) !important;
+}
+
+/* Props table (Controls / ArgTypes): white card with a rounded border. `collapse` would square off the corners. */
+.sbdocs .docblock-argstable {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.sbdocs .docblock-argstable-body {
+  filter: none;
+}
+.sbdocs .docblock-argstable.docblock-argstable .docblock-argstable-body td {
+  background: var(--background-color-primary);
+  border: 0 solid var(--border-color-secondary);
+  border-top-width: 1px;
+}
+.sbdocs .docblock-argstable.docblock-argstable .docblock-argstable-body tr:last-child td {
+  border-bottom-width: 1px;
+}
+.sbdocs .docblock-argstable.docblock-argstable .docblock-argstable-body td:first-child {
+  border-left-width: 1px;
+}
+.sbdocs .docblock-argstable.docblock-argstable .docblock-argstable-body td:last-child {
+  border-right-width: 1px;
+}
+
+/* Inline code follows the theme too (Storybook gives it a fixed light background). */
+.sbdocs.sbdocs-wrapper :not(pre) > code {
+  background: var(--background-color-secondary);
+  border-color: var(--border-color-secondary);
+}

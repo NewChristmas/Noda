@@ -1,0 +1,93 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components';
+import { Button } from '../Button/Button';
+import { MAX_VISIBLE, toast, ToastRegion, type ToastContent, type ToastType, type ToastVariant } from './Toast';
+
+type Args = ToastContent & { timeout: number };
+
+const meta = {
+  title: 'Feedback/Toast',
+  args: { type: 'success', variant: 'surface', title: 'Payment sent', description: '12 500 ₽ to Anna K.', closeButton: true, icon: true, timeout: 4000 },
+  argTypes: {
+    type: { control: 'select', options: ['default', 'success', 'warning', 'danger', 'loading'] },
+    variant: { control: 'inline-radio', options: ['surface', 'inverse'] },
+    action: { control: false },
+    icon: { control: 'boolean' },
+    timeout: { control: 'number', description: 'Auto-close after this many ms; 0 keeps it open.' },
+  },
+  // Toast regions are fixed-position and announce as landmarks: give each docs story its own document, like the story view.
+  parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 380 } } },
+} satisfies Meta<Args>;
+export default meta;
+type Story = StoryObj<Args>;
+
+/** Playground: the region is mounted in the story; apps mount it once at the root. */
+export const Playground: Story = {
+  render: ({ timeout, ...content }) => (
+    <div className="p-16">
+      <Button onPress={() => toast(content.title, { ...content }, { timeout: timeout || undefined })}>Show toast</Button>
+      <ToastRegion />
+    </div>
+  ),
+};
+
+// Own queue per story with no timeout, so the toasts render open for tests.
+const open = (toasts: ToastContent[]) => {
+  const queue = new ToastQueue<ToastContent>({ maxVisibleToasts: MAX_VISIBLE });
+  toasts.forEach((t) => queue.add(t));
+  return queue;
+};
+
+function Static({ toasts, stacked = false }: { toasts: ToastContent[]; stacked?: boolean }) {
+  const [queue] = useState(() => open(toasts));
+  return (
+    <div className={stacked ? 'relative m-16 h-320' : 'p-16'}>
+      <ToastRegion queue={queue} stacked={stacked} className={stacked ? 'fixed! bottom-16! left-16! translate-x-0! md:w-360' : 'static! translate-x-0! max-w-full! md:w-360'} />
+    </div>
+  );
+}
+
+const types: ToastType[] = ['default', 'success', 'warning', 'danger', 'loading'];
+const copy: Record<ToastType, string> = { default: 'Card number copied', success: 'Payment sent', warning: 'Connection is unstable', danger: 'Could not send payment', loading: 'Sending payment…' };
+
+const all = (variant: ToastVariant): ToastContent[] => types.map((type) => ({ type, variant, title: copy[type] }));
+
+export const Statuses: Story = { render: () => <Static toasts={all('surface')} /> };
+export const Inverse: Story = { render: () => <Static toasts={all('inverse')} /> };
+
+export const WithAction: Story = {
+  render: () => (
+    <Static
+      toasts={[
+        { type: 'success', title: 'Payment sent', description: '12 500 ₽ to Anna K.', action: { label: 'Undo' } },
+        { type: 'danger', title: 'Could not send payment', action: { label: 'Retry' } },
+      ]}
+    />
+  ),
+};
+
+/** Hover or Tab into the stack to spread it out. */
+export const Stack: Story = { render: () => <Static stacked toasts={all('surface')} /> };
+
+export const Minimal: Story = { render: () => <Static toasts={[{ title: 'Link copied', icon: false, closeButton: false }]} /> };
+
+/** Loading, then the same message becomes the result. */
+export const LoadingToResult: Story = {
+  render: () => (
+    <>
+      <Button
+        onPress={() => {
+          const key = toast.loading('Sending payment…');
+          setTimeout(() => {
+            toast.close(key);
+            toast.success('Payment sent', { description: '12 500 ₽ to Anna K.' });
+          }, 1500);
+        }}
+      >
+        Send payment
+      </Button>
+      <ToastRegion />
+    </>
+  ),
+};

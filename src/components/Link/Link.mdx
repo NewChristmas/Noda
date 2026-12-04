@@ -1,0 +1,142 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Link.stories';
+import { Link } from './Link';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Link"
+  description="Navigates to another page or section. Underlines on hover."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Color changes by state.">
+
+<TokenTable rows={[
+  ['Default', 'text/link/default', 'Resting'],
+  ['Hover', 'text/link/hover', 'With an underline'],
+  ['Pressed', 'text/link/pressed', ''],
+  ['Visited', 'text/link/visited', 'The browser’s visited state; use it on content pages only'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
+  ['Disabled', 'text/link/default', '50% opacity'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="By default a link inherits the font size of its surroundings. Set `size` to match one explicitly.">
+
+<MeasureTable rows={[
+  ['Text style', ['Paragraph/P3', 'Paragraph/P2', 'Paragraph/P1'], 'sm · md · lg'],
+  ['Icon size', '—', 'sm 16 px · md 16 px · lg 20 px'],
+  ['Icon gap', 'spacing/4', '4 px'],
+  ['Corner radius', 'shape/link/container', 'radius/4 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="States" description="Disabled links are at 50 % opacity.">
+
+<Frame of={Stories.Disabled} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Label → `children`, Start icon and End icon → `Link.Icon`, Size → `size` (inherits the font size when omitted), State → `isDisabled` and the `data-*` attributes, Destination → `href`, `target`, `rel`. Link also accepts every [React Aria Link](https://react-spectrum.adobe.com/react-aria/Link.html) prop, such as `onPress`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Links navigate; buttons act.">
+
+- Use Link to go to another page, section or external site.
+- Use [Button](?path=/docs/buttons-button--docs) for actions such as Save, Send or Delete.
+- Add an end arrow icon for links that open a new tab or another site.
+
+</Section>
+
+<Section title="Sizes" description="By default a link inherits the font size of its surroundings. Set `size` to match one explicitly.">
+
+| Size | Text style | Icon | Gap |
+|---|---|---|---|
+| `sm` | Paragraph/P3 | 16 px | `spacing/4` |
+| `md` | Paragraph/P2 | 16 px | `spacing/4` |
+| `lg` | Paragraph/P1 | 20 px | `spacing/4` |
+
+</Section>
+
+<Section title="Icons" description="Put `Link.Icon` before or after the label for the start and end icons. Icons are decorative (`aria-hidden`).">
+
+<Frame of={Stories.WithIcons} />
+
+</Section>
+
+<Section title="Inline links" description="Inline links inside body text must be underlined or reach 3 : 1 against the surrounding text, so color is not the only cue.">
+
+Set `underline`.
+
+<Frame of={Stories.Inline} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<span className="text-p2">See the <Link href="#policy" underline>pricing policy</Link> for details.</span>}
+  doText="Describe the destination in the link text."
+  dontExample={<span className="text-p2">For details <Link href="#policy" underline>click here</Link>.</span>}
+  dontText="Don’t use vague text like “Click here” or “More”."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Link renders a native anchor through React Aria.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the link'],
+  ['Enter', 'Follows the link'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Describe the destination.">
+
+| Case | Requirement |
+|---|---|
+| New tab or external site | Say it in the text or `aria-label`, for example “Docs, opens in a new tab” |
+| Icon-only link | `aria-label` that names the destination |
+| Download | Mention the file type and size in the text |
+| Disabled | Avoid. Remove the link or explain why it is unavailable |
+
+</Section>
+
+<Section title="Contrast" description="Link text is body text and passes WCAG 4.5:1 (7.8 : 1 on `bg/primary`). The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/link/default', bg: 'bg/primary' },
+  { fg: 'text/link/hover', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

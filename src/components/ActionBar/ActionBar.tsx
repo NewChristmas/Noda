@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import { Toolbar, type ToolbarProps } from 'react-aria-components';
+import { CloseButton } from '../CloseButton/CloseButton';
+
+export type ActionBarVariant = 'default' | 'inverse';
+
+export interface ActionBarProps extends Omit<ToolbarProps, 'children'> {
+  variant?: ActionBarVariant;
+  /** Number of selected items, shown as "N selected". */
+  selectedCount: number;
+  /** Figma "Actions": Buttons sm with icons; Delete uses `danger-soft`. */
+  children?: ReactNode;
+  /** Called by the clear button; the button is hidden without it. */
+  onClear?: () => void;
+  /** Figma "Attached": false is a floating pill, true is a full-width bar that sits on an edge. */
+  isAttached?: boolean;
+}
+
+// Inverse: action labels switch to text/inverse; danger-soft buttons keep their own colors.
+const variants: Record<ActionBarVariant, string> = {
+  default: 'bg-primary text-primary border-secondary',
+  inverse: 'bg-inverse text-inverse [&_button:not(.bg-status-danger-subtle)]:text-inverse',
+};
+
+export function ActionBar({ variant = 'default', selectedCount, children, onClear, isAttached = false, className, ...props }: ActionBarProps) {
+  const isDefault = variant === 'default';
+  return (
+    <Toolbar
+      aria-label="Bulk actions"
+      aria-live="polite"
+      {...props}
+      className={[
+        'flex items-center gap-4 py-8 pr-8 pl-16',
+        variants[variant],
+        isAttached
+          ? `w-full rounded-b-(--shape-action-bar-container) ${isDefault ? 'border' : ''}`
+          : `inline-flex rounded-(--shape-action-bar-container) shadow-3 ${isDefault ? 'border' : ''}`,
+        typeof className === 'string' ? className : '',
+      ].join(' ')}
+    >
+      <span className="text-p2 font-medium">{selectedCount} selected</span>
+      {onClear && <CloseButton size="sm" aria-label="Clear selection" onPress={onClear} className={isDefault ? '' : 'text-icon-secondary'} />}
+      {isAttached && <span className="flex-1" aria-hidden />}
+      <span role="separator" aria-orientation="vertical" className={`h-20 w-1 ${isDefault ? 'bg-(--border-color-secondary)' : 'bg-current text-icon-secondary'}`} />
+      {children}
+    </Toolbar>
+  );
+}

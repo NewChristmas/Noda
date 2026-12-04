@@ -1,0 +1,127 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Rating.stories';
+import { Rating } from './Rating';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Rating"
+  description="Shows or collects a score out of five stars, with the value and the number of reviews."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The `icon` is a star or a heart.">
+
+<TokenTable rows={[
+  ['Filled icon', 'icon/rating', 'Clipped to the score; read-only ratings show 0.5 steps'],
+  ['Empty icon', 'bg/strong', 'The rest of the five icons'],
+  ['Value', 'text/primary', 'Medium weight; text/disabled when disabled'],
+  ['Count', 'text/secondary', 'Shown as “(128)”'],
+  ['Label', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Focus ring', 'border/focus', 'On the focused star, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The icon grows with the size.">
+
+<MeasureTable rows={[
+  ['Icon size', '—', 'sm 16 px · md 20 px · lg 28 px'],
+  ['Icon gap', ['spacing/2', 'spacing/4'], 'sm 2 px · md and lg 4 px'],
+  ['Value text style', ['Paragraph/P3 · Medium', 'Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm · md · lg'],
+  ['Count text style', ['Paragraph/P3', 'Paragraph/P2', 'Paragraph/P1'], 'sm · md · lg'],
+  ['Disabled', '—', '50% opacity'],
+]} />
+
+<Frame of={Stories.AllSizes} />
+
+</Section>
+
+<Section title="Props" description="Lucevias has no plain star icon, so the star is drawn inside the component.">
+
+Figma properties map to code props: Value → `value`, Size → `size`, Value label → `showValue`, Count → `count`, Icon → `icon`, State → `isDisabled`, Label → `label`, Half values → `isReadOnly`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Read-only to show a score, interactive to collect one.">
+
+- Use a **read-only** rating (`isReadOnly`) for merchant, product or support reviews.
+- Use an **interactive** rating to collect a quick score. For options that need text, use a radio group.
+- Always show the number next to the stars (`showValue`): the colour of a filled star is not enough on its own.
+- In forms, label what is being rated (`label`).
+
+</Section>
+
+<Section title="Read-only reviews" description="A read-only rating shows scores in 0.5 steps and takes the number of reviews in `count`.">
+
+<Frame of={Stories.Review} />
+
+</Section>
+
+<Section title="Interactive" description="Without `isReadOnly` the rating is a radio group of five options.">
+
+People pick whole stars; the rating is controlled with `value` and `onChange`, or uncontrolled with `defaultValue`.
+
+<Frame of={Stories.Interactive} />
+
+</Section>
+
+<Section title="Sizes and icons" description="Pick the size by the density of the surface.">
+
+| Size | Icon | Gap | Text |
+|---|---|---|---|
+| `sm` | 16 px | 2 px | Paragraph/P3 |
+| `md` | 20 px | 4 px | Paragraph/P2 |
+| `lg` | 28 px | 4 px | Paragraph/P1 |
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Rating isReadOnly defaultValue={4} showValue count={128} />}
+  doText="Show the number and the review count next to the stars."
+  dontExample={<Rating isReadOnly defaultValue={4} aria-label="4 stars" />}
+  dontText="Don’t rely on the stars alone: people need the exact score."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="An interactive rating is a radio group.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into the group'],
+  ['← / → / ↑ / ↓', 'Change the value'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Read-only and interactive ratings expose different roles.">
+
+- **Read-only.** `role="img"` with a label such as “4 out of 5 stars, 128 reviews”. Override it with `aria-label`.
+- **Interactive.** A React Aria radio group of five options, each named “1 star” … “5 stars”. Give the group a `label` or an `aria-label`.
+- **Colour.** The text repeats the score. The filled star has low contrast on its own and is exempt because the value is in text.
+- **Reduced motion.** The press animation is removed.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,112 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ColorField.stories';
+import { ColorField } from './ColorField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Field"
+  description="A text input for a hex color with a live swatch."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Priority of states is disabled, invalid, focus, hover.">
+
+<TokenTable rows={[
+  ['Empty swatch', 'bg/tertiary', 'An empty field shows this swatch and the `#RRGGBB` placeholder'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights and swatch sizes follow the size.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Swatch', '—', 'sm 16 px · md 20 px · lg 24 px'],
+  ['Field radius', 'shape/color-field/field', 'radius/16 in the default shape mode'],
+  ['Width', '—', '200 px by default; override with `className`'],
+]} />
+
+</Section>
+
+<Section title="States" description="Priority is disabled, invalid, focus, hover.">
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, State → `isInvalid` · `isDisabled`, Filled → `value`, Label · Required → `label` · `isRequired`, Value → `value`, Swatch → `startContent`, Helper Text → `description`. Extras: `variant`, `errorMessage`, `labelInfo`, `isOptional`, `placeholder`. Accepts every [React Aria ColorField](https://react-spectrum.adobe.com/react-aria/ColorField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Type an exact color as hex.">
+
+- Type an exact color as hex, alone in forms or next to a [Color Area](?path=/docs/color-color-area--docs) and sliders in a picker.
+- Be forgiving with what users type: `0a6cd6` and `#06c` become `#0A6CD6` and `#0066CC`.
+- Keep the text when invalid and show the error on blur. The swatch updates while typing once the value is valid.
+
+</Section>
+
+<Section title="Sizes and variants" description="Three styles share the same states and sizes: `outline` (default), `filled` (dense screens) and `underlined` (inline editing).">
+
+Use one style per form.
+
+| Size | Height | Swatch |
+|---|---|---|
+| `sm` | 32 px | 16 px |
+| `md` | 40 px | 20 px |
+| `lg` | 48 px | 24 px |
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Swatch" description="`startContent` defaults to a live square swatch.">
+
+Pass `null` to hide it or your own node to replace it (the Color Picker puts its trigger button there).
+
+<Frame of={Stories.NoSwatch} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ColorField label="Brand color" defaultValue="#0A6CD6" />}
+  doText="Show the swatch so users see the result of the hex they typed."
+  dontExample={<ColorField label="Brand color" defaultValue="#0A6CD6" startContent={null} />}
+  dontText="Don’t hide the swatch unless a nearby preview shows the color."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="A native input with a visible label.">
+
+- An `input` with a visible `label`, `aria-invalid` and `aria-describedby` for the helper text.
+- The swatch is decorative (`aria-hidden`).
+- **Contrast.** Text 4.5:1, borders 3:1.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

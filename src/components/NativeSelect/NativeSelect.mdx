@@ -1,0 +1,134 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './NativeSelect.stories';
+import { NativeSelect } from './NativeSelect';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Native Select"
+  description="A select that opens the system picker, in the same field as Select."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The same field as Select, with a native `select` inside.">
+
+<TokenTable rows={[
+  ['Field', 'shape/native-select/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Value', 'text/primary', 'Paragraph/P2'],
+  ['Helper text', 'text/secondary', 'Paragraph/P3'],
+  ['Error text', ['text/status/danger', 'icon/status/danger'], 'Invalid state'],
+  ['Chevron', 'icon/secondary', 'Up-down chevron: a system picker opens'],
+  ['Disabled', 'text/disabled', 'Value and label'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Icon size', '—', '16 px'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'Between field parts'],
+]} />
+
+</Section>
+
+<Section title="States" description="Default, hover, focus, invalid and disabled; priority is disabled > invalid > focus > hover.">
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`; Size → `size`; State → `isInvalid` · `isDisabled`; Label · Required → `label` · `isRequired`; Value → `value` / `defaultValue`; Start icon → `startContent`; Helper Text → `description`. Also accepts every native `select` attribute.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Plain text options, mainly in mobile forms.">
+
+| Component | When |
+|---|---|
+| Native Select | Mobile forms (country, region, month) and long flat lists with plain text |
+| Select | Options need icons or descriptions |
+| Combo Box / Autocomplete | People type to search |
+
+Keep the same `variant` as the rest of the form. There is no open state: the system picker draws itself.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `outline`, `filled` or `underlined`; `size` is `sm` (32), `md` (40) or `lg` (48).">
+
+The up-down chevron tells people a system picker opens.
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Start icon, required, helper text" description="Optional parts of the field.">
+
+<Frame of={Stories.StartIcon} />
+
+<Frame of={Stories.Required} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<NativeSelect aria-label="Do" label="Country" className="w-240"><option>Russia</option></NativeSelect>}
+  doText="Plain text options in a mobile form."
+  dontExample={<NativeSelect aria-label="Don’t" label="Account" className="w-240"><option>Visa •• 4421 (main card, with icon)</option></NativeSelect>}
+  dontText="Don’t use it when options need icons or descriptions; use Select."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Keyboard is the platform default.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Moves between options'],
+  ['Letters', 'Type-ahead'],
+  ['Enter', 'Confirms the option'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A native control with a real label.">
+
+- A native `<select>` with `<option>` elements and a `<label for>`.
+- Required adds `aria-required`; invalid adds `aria-invalid` and `aria-describedby` to the helper text.
+
+</Section>
+
+<Section title="Contrast" description="Value and error text pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

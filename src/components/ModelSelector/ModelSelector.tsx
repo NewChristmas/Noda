@@ -1,0 +1,169 @@
+import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Fragment } from 'react';
+import { TextArea, TextField } from 'react-aria-components';
+import { ArrowUp, CaretDown } from 'lucevias';
+import { Button } from '../Button/Button';
+import { Dropdown } from '../Dropdown/Dropdown';
+import { IconButton } from '../IconButton/IconButton';
+import { MenuItem, MenuSection, MenuSeparator } from '../Menu/Menu';
+
+/** shadcn trigger: soft border, white fill, secondary text that turns primary on hover and while open. */
+const trigger = 'border-secondary! bg-primary! text-secondary! data-hovered:text-primary! data-pressed:text-primary! aria-expanded:text-primary!';
+/** shadcn radio items: plain text and a plain check, no blue selected colour. */
+const radio = '[&_[slot=label]]:text-primary! [&_svg]:text-icon-primary!';
+
+export interface ModelOption { id: string; name: string }
+export interface ModelProvider { name: string; models: ModelOption[] }
+
+const defaultEfforts: ModelOption[] = [
+  { id: 'low', name: 'Low' },
+  { id: 'medium', name: 'Medium' },
+  { id: 'high', name: 'High' },
+];
+
+export type ModelSelectorMenu = 'model' | 'effort' | null;
+
+export interface ModelSelectorProps {
+  /** Figma "Model" menu: one group per provider. */
+  providers: ModelProvider[];
+  /** Figma "Effort" menu. Default Low, Medium, High. */
+  efforts?: ModelOption[];
+  model?: string;
+  defaultModel?: string;
+  onModelChange?: (id: string) => void;
+  effort?: string;
+  defaultEffort?: string;
+  onEffortChange?: (id: string) => void;
+  /** The message. */
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  placeholder?: string;
+  /** Figma "Filled": Send is enabled. Defaults to a non-empty message. */
+  canSend?: boolean;
+  /** Figma "Open": which menu is open. Controlled; use `defaultOpen` to start open. */
+  open?: ModelSelectorMenu;
+  defaultOpen?: ModelSelectorMenu;
+  onOpenChange?: (open: ModelSelectorMenu) => void;
+  onAttach?: () => void;
+  /** Enter or Send. The message is cleared afterwards unless `value` is controlled. */
+  onSubmit?: (message: string, options: { model: string; effort: string }) => void;
+  className?: string;
+}
+
+/** shadcn `+` (Lucide plus); the icon set has no plain plus. */
+const PlusGlyph = () => (
+  <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="size-16">
+    <path d="M5 12h14M12 5v14" />
+  </svg>
+);
+
+/** A message box with a model menu and an effort menu: an input group (textarea and a bottom row) with Attach, Model, Effort and Send. */
+export function ModelSelector({
+  providers, efforts = defaultEfforts, model, defaultModel, onModelChange, effort, defaultEffort, onEffortChange,
+  value, defaultValue = '', onValueChange, placeholder = 'Ask the agent to change your code...', canSend,
+  open, defaultOpen = null, onOpenChange, onAttach, onSubmit, className = '',
+}: ModelSelectorProps) {
+  const models = providers.flatMap((p) => p.models);
+  const [innerModel, setInnerModel] = useState(defaultModel ?? models[0]?.id);
+  const [innerEffort, setInnerEffort] = useState(defaultEffort ?? efforts[1]?.id ?? efforts[0]?.id);
+  const [text, setText] = useState(defaultValue);
+  const [innerOpen, setInnerOpen] = useState(defaultOpen);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const modelId = model ?? innerModel;
+  const effortId = effort ?? innerEffort;
+  const message = value ?? text;
+  const currentModel = models.find((m) => m.id === modelId) ?? models[0];
+  const currentEffort = efforts.find((e) => e.id === effortId) ?? efforts[0];
+  const sendable = canSend ?? message.trim().length > 0;
+  const openMenu = open === undefined ? innerOpen : open;
+  const setOpenMenu = (menu: ModelSelectorMenu) => { setInnerOpen(menu); onOpenChange?.(menu); };
+  const toggle = (menu: 'model' | 'effort') => (isOpen: boolean) => setOpenMenu(isOpen ? menu : openMenu === menu ? null : openMenu);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!sendable) return;
+    onSubmit?.(message, { model: modelId, effort: effortId });
+    if (value === undefined) setText('');
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      formRef.current?.requestSubmit();
+    }
+  };
+
+  return (
+    <form ref={formRef} onSubmit={submit} className={`w-full max-w-512 ${className}`}>
+      <div className="flex flex-col rounded-(--shape-model-selector-input-group) border border-transparent bg-secondary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus-visible]:border-focus has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--border-color-focus)]">
+        <TextField
+          aria-label="Message"
+          value={message}
+          onChange={(v) => { setText(v); onValueChange?.(v); }}
+          className="flex"
+        >
+          <TextArea
+            placeholder={placeholder}
+            onKeyDown={onKeyDown}
+            className="block min-h-64 w-full resize-none bg-transparent p-12 text-p2 text-primary outline-none placeholder:text-placeholder"
+          />
+        </TextField>
+        <div className="flex items-center gap-8 px-10 pb-10">
+          <IconButton variant="outline" size="sm" icon={<PlusGlyph />} aria-label="Attach files" className={`rounded-16! ${trigger}`} onPress={onAttach} />
+          <div className="ml-auto flex items-center gap-8">
+            <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
+              <Dropdown.Trigger>
+                <Button variant="outline" size="sm" aria-label={`Model: ${currentModel?.name}`} className={trigger}>
+                  {currentModel?.name}
+                  <CaretDown aria-hidden />
+                </Button>
+              </Dropdown.Trigger>
+              <Dropdown.Menu
+                size="sm"
+                aria-label="Model"
+                selectionMode="single"
+                disallowEmptySelection
+                selectedKeys={[modelId]}
+                onSelectionChange={(keys) => { const id = [...keys][0] as string; setInnerModel(id); onModelChange?.(id); }}
+                className="w-192 min-w-0! [&_header]:font-normal"
+              >
+                {providers.map((p, i) => (
+                  <Fragment key={p.name}>
+                    {i > 0 && <MenuSeparator />}
+                    <MenuSection title={p.name}>
+                      {p.models.map((m) => <MenuItem key={m.id} id={m.id} className={radio}>{m.name}</MenuItem>)}
+                    </MenuSection>
+                  </Fragment>
+                ))}
+              </Dropdown.Menu>
+            </Dropdown>
+            <Dropdown isOpen={openMenu === 'effort'} onOpenChange={toggle('effort')}>
+              <Dropdown.Trigger>
+                <Button variant="outline" size="sm" aria-label={`Effort: ${currentEffort?.name}`} className={trigger}>
+                  <span className="text-secondary">Effort</span>
+                  {currentEffort?.name}
+                  <CaretDown aria-hidden />
+                </Button>
+              </Dropdown.Trigger>
+              <Dropdown.Menu
+                size="sm"
+                aria-label="Effort"
+                selectionMode="single"
+                disallowEmptySelection
+                selectedKeys={[effortId]}
+                onSelectionChange={(keys) => { const id = [...keys][0] as string; setInnerEffort(id); onEffortChange?.(id); }}
+                className="w-144 min-w-0! [&_header]:font-normal"
+              >
+                <MenuSection title="Effort">
+                  {efforts.map((m) => <MenuItem key={m.id} id={m.id} className={radio}>{m.name}</MenuItem>)}
+                </MenuSection>
+              </Dropdown.Menu>
+            </Dropdown>
+            <IconButton type="submit" variant="primary" size="sm" icon={<ArrowUp aria-hidden />} aria-label="Send" className="rounded-16!" isDisabled={!sendable} />
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

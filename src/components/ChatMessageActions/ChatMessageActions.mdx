@@ -1,0 +1,127 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatMessageActions.stories';
+import { ChatMessageActions } from './ChatMessageActions';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Message Actions"
+  description="Inline actions under a message: copy, retry, rate, share and more."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="All buttons are Icon Buttons, ghost, `sm`.">
+
+<TokenTable rows={[
+  ['Action icon', 'icon/secondary', 'Copy, retry, share, more'],
+  ['Selected rating', ['icon/primary', 'bg/tertiary'], 'The chosen rating uses the `secondary` fill'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing between buttons.">
+
+<MeasureTable rows={[
+  ['Gap', '—', '2 px'],
+  ['Copied feedback', '—', 'Check icon and “Copied” tooltip for 2 s'],
+]} />
+
+</Section>
+
+<Section title="States" description="Pressing copy writes `copyText` to the clipboard, swaps the icon for a check and the tooltip for “Copied” for 2 s, and announces “Copied” in a live region. `copied` forces the state.">
+
+<Frame of={Stories.Copied} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant` (and `children` for extra actions), Rating → `rating` / `defaultRating` / `onRatingChange`, State → `copied`, Retry, Share, More → `showRetry`, `showShare`, `showMore` (+ `moreItems`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Finished assistant messages, and user messages on hover.">
+
+- Show the actions under **finished assistant messages**, and on hover or focus for user messages (Chat Message does this with its `actionsOnHover` prop).
+- Hide them while the reply is streaming.
+- Keep the order: copy, retry, rate, share, more.
+
+</Section>
+
+<Section title="Variants" description="`variant` sets which actions are shown.">
+
+| Variant | Actions |
+|---|---|
+| `full` | Copy, retry, good response, bad response, share, more |
+| `minimal` | Copy and retry |
+
+Retry, Share and More can be switched off with `showRetry`, `showShare` and `showMore`. The More menu shows when `moreItems` (`MenuItem`s) is passed.
+
+<Frame of={Stories.Minimal} />
+
+</Section>
+
+<Section title="Feedback" description="`rating` (`up`, `down`, `null`) is controlled; without it the component keeps the rating itself and calls `onRatingChange`.">
+
+Pressing the chosen rating again clears it. Ask for a rating once per reply, not in a modal after every message. There is no thumbs icon in the icon set yet: ratings use the smiley and sad smiley icons.
+
+<Frame of={Stories.Liked} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatMessageActions variant="minimal" />}
+  doText="Offer copy and retry on every assistant reply."
+  dontExample={<span className="text-p2 text-secondary">Copy… (hidden in More)</span>}
+  dontText="Don’t hide copy behind More."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The group is a `role=toolbar` named “Message actions”.">
+
+<KeyTable rows={[
+  ['Tab', 'Enters the toolbar'],
+  ['← / →', 'Move between buttons'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Every button is named.">
+
+- Every button has an `aria-label` and a tooltip; rating buttons use `aria-pressed`.
+- A live region announces “Copied”.
+
+</Section>
+
+<Section title="Contrast" description="Action icons need 3:1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+  { fg: 'icon/primary', bg: 'bg/tertiary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,133 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Autocomplete.stories';
+import { Autocomplete } from './Autocomplete';
+import { ListBoxItem } from '../ListBox/ListBox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Autocomplete"
+  description="Suggests matching options while the user types."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A Combo Box field over a List Box popover.">
+
+<TokenTable rows={[
+  ['Field', 'shape/combo-box/field', 'Same field as Combo Box'],
+  ['Popover', 'shape/autocomplete/popover', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Options', '—', 'List Box rows: `sm` in the `sm` field, `md` otherwise'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The popover keeps the width of the field.">
+
+<MeasureTable rows={[
+  ['Popover width', '—', 'Same as the field'],
+  ['Popover offset', '—', '4 px below the field'],
+  ['Visible options', '—', '5–8; the rest scroll'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma State → `isOpen` (closed, open; empty = no match); Size → `size`; ComboBox (nested) → `inputValue` and the field props (`label`, `startContent`, `description`); Popover → `children`; Empty → `emptyContent`. Also accepts every [Combo Box](?path=/docs/selection-combo-box--docs) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick by the size of the list and by what people type.">
+
+| Use | Instead of |
+|---|---|
+| Long lists: cities, merchants, recipients | Select, under about 10 options |
+| Free text with suggestions | Combo Box, when only listed values are allowed |
+| Search with a result list | Search Field, when results open a new page |
+
+- It opens after the first character, not on focus alone.
+- Keep 5–8 options visible; the rest scroll.
+- Show an empty message instead of closing the popover.
+
+</Section>
+
+<Section title="Sizes" description="Options are `sm` in the `sm` field, `md` otherwise.">
+
+<Frame of={Stories.Small} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Empty state" description="`emptyContent` is the message when nothing matches.">
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="Async suggestions" description="Control `items`, `inputValue` and `onInputChange`, and pass `isLoading` while the request runs.">
+
+Set `defaultFilter={() => true}` when the server already filtered.
+
+<Frame of={Stories.Async} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Autocomplete aria-label="Do" label="Card" className="w-240" placeholder="Start typing"><ListBoxItem id="a">Visa •• 4821</ListBoxItem></Autocomplete>}
+  doText="Use it when people know what they look for."
+  dontExample={<Autocomplete aria-label="Don’t" label="Country type" className="w-240" placeholder="Start typing"><ListBoxItem id="a">Domestic</ListBoxItem></Autocomplete>}
+  dontText="Don’t use it for two or three options; use Select."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus stays in the field; the active option is announced.">
+
+<KeyTable rows={[
+  ['↓', 'Opens the list and moves to the next option'],
+  ['↑', 'Moves to the previous option'],
+  ['Enter', 'Selects the active option'],
+  ['Esc', 'Closes the list'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The pattern is a combobox over a listbox.">
+
+- The field is `role="combobox"` with `aria-expanded`, `aria-controls` and `aria-autocomplete="list"` over a `role="listbox"`.
+- The active option is `aria-activedescendant`.
+
+</Section>
+
+<Section title="Contrast" description="Field text and placeholder-level text pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

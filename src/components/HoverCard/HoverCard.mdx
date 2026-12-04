@@ -1,0 +1,110 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './HoverCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Hover Card"
+  description="A preview card that opens on hover over a name or a link."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Profile}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The content sits on the popover surface with the hover card shape token.">
+
+<MeasureTable rows={[
+  ['Width', '—', '320 px'],
+  ['Padding', 'spacing/16', '16 px on all sides'],
+  ['Corner radius', 'shape/hover-card/container', 'radius/20 in the default shape mode'],
+  ['Open delay', '—', '600 ms of hover (`delay`)'],
+  ['Close delay', '—', '200 ms after leaving (`closeDelay`)'],
+]} />
+
+</Section>
+
+<Section title="States" description="Opens on hover and on keyboard focus.">
+
+<Frame of={Stories.LinkPreview} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Content → children of `HoverCard.Content`; Placement → `placement`; Arrow → `showArrow`. Also accepts the [React Aria PreviewTrigger](https://react-spectrum.adobe.com/react-aria/PreviewTrigger.html) props (`delay`, `closeDelay`, `isOpen`, `defaultOpen`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A short preview for pointer users.">
+
+| Component | When |
+|---|---|
+| Tooltip | Text only |
+| Hover Card | A short preview for pointer users: a profile, a link |
+| Popover | Interactive content opened on click, also on touch |
+
+- Use it on names and @mentions in feeds and tables, and on links to articles and documents.
+- It is a preview, never required information: everything in the card must be reachable another way.
+- One action at most.
+
+</Section>
+
+<Section title="Anatomy" description="Put a focusable trigger (Link or Button) and `HoverCard.Content` inside `HoverCard`.">
+
+The content is 320 wide with `spacing/16` padding, on the popover surface with the hover card shape token. It opens after 600 ms of hover and closes 200 ms after leaving (`delay`, `closeDelay`).
+
+<Frame of={Stories.LinkPreview} />
+
+</Section>
+
+<Section title="Placement" description="`placement` is `top`, `bottom`, `left` or `right`; `showArrow` toggles the arrow.">
+
+<Frame of={Stories.Top} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<span className="text-p2 text-primary">@anna.k: name, handle and a short bio in the card.</span>}
+  doText="Show a short preview and keep the real content on its own page."
+  dontExample={<span className="text-p2 text-primary">Payment limit shown only in the card.</span>}
+  dontText="Don’t put information in the card that people need to finish a task."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The card opens on keyboard focus as well as hover.">
+
+<KeyTable rows={[
+  ['Tab', 'Focus on the trigger shows the card'],
+  ['Esc', 'Hides the card'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The card is supplementary content, not a dialog.">
+
+- There is no focus trap.
+- On touch, a tap goes to the link and no card opens.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

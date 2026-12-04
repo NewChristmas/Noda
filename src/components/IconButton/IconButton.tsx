@@ -1,0 +1,49 @@
+import type { ReactNode } from 'react';
+import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
+import { Spinner } from '../Spinner/Spinner';
+
+export type IconButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
+export type IconButtonSize = 'sm' | 'md' | 'lg';
+
+export interface IconButtonProps extends Omit<AriaButtonProps, 'children'> {
+  variant?: IconButtonVariant;
+  size?: IconButtonSize;
+  icon: ReactNode;
+  'aria-label': string;
+}
+
+const variants: Record<IconButtonVariant, string> = {
+  primary: 'bg-status-info text-on-color data-hovered:bg-state-info-hover data-pressed:bg-state-info-pressed',
+  secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
+  tertiary: 'bg-secondary text-primary data-hovered:state-hover data-pressed:state-pressed',
+  outline: 'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
+  ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
+  danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
+  'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
+};
+
+const sizes: Record<IconButtonSize, { root: string; icon: number }> = {
+  sm: { root: 'size-32 [&_svg]:size-16', icon: 16 },
+  md: { root: 'size-40 [&_svg]:size-20', icon: 20 },
+  lg: { root: 'size-48 [&_svg]:size-24', icon: 24 },
+};
+
+export function IconButton({ variant = 'primary', size = 'md', icon, className, ...props }: IconButtonProps) {
+  return (
+    <AriaButton
+      {...props}
+      className={composeRenderProps(className, (cn) =>
+        [
+          'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
+          'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'data-focus-visible:focus-ring data-disabled:opacity-50',
+          variants[variant],
+          sizes[size].root,
+          cn,
+        ].join(' '),
+      )}
+    >
+      {({ isPending }) => (isPending ? <Spinner size={sizes[size].icon} aria-label="Pending" /> : icon)}
+    </AriaButton>
+  );
+}

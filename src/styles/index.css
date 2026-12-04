@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-primary font-body text-p2 text-primary;
+  }
+
+  /* Figma Scrollbar: 6px thumb bg/strong on no track; on hover a 10px bg/secondary track and an icon/tertiary thumb. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: var(--radius-80);
+  }
+  ::-webkit-scrollbar-track:hover {
+    background: var(--background-color-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--background-color-strong) padding-box;
+    border: 2px solid transparent;
+    border-radius: var(--radius-80);
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-icon-tertiary);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* Firefox: standard properties only there, since in Chrome they would switch off the styles above. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--background-color-strong) transparent;
+    }
+  }
+}
+
+/* State layers: Figma stacks bg/state/* on top of the component fill. */
+@utility state-hover {
+  background-image: linear-gradient(var(--background-color-state-hover), var(--background-color-state-hover));
+}
+@utility state-pressed {
+  background-image: linear-gradient(var(--background-color-state-pressed), var(--background-color-state-pressed));
+}
+/* Focus ring: 2px bg/primary gap + 2px border/focus, as in Figma focus states. */
+@utility focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background-color-primary), 0 0 0 4px var(--border-color-focus);
+}
+
+/* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */
+@utility nested-radius {
+  border-radius: max(0px, calc(var(--radius-outer) - var(--pad)));
+}

@@ -1,0 +1,105 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ColorPicker.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Picker"
+  description="A color field with area, sliders and presets in a popover."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The popover surface uses semantic tokens.">
+
+<TokenTable rows={[
+  ['Popover', ['bg/primary', 'border/secondary', 'Elevation/Level 3'], 'Surface of the open picker'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The popover holds an area, two sliders and presets.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Popover radius', 'shape/color-picker/popover', 'radius/20 in the default shape mode'],
+  ['Padding and gap', 'spacing/16', '16 px'],
+  ['Color Area', '—', '248 × 200 px'],
+  ['Presets', '—', 'Eight swatches in a Color Swatch Picker'],
+]} />
+
+</Section>
+
+<Section title="Open" description="The popover holds the area, two sliders and the presets.">
+
+It holds a [Color Area](?path=/docs/color-color-area--docs), a hue and an opacity [Color Slider](?path=/docs/color-color-slider--docs) at full width, and eight presets in a [Color Swatch Picker](?path=/docs/color-color-swatch-picker--docs).
+
+<Frame of={Stories.Open} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Open → `isOpen` (plus `defaultOpen`, `onOpenChange`), Color Field → `value` / `defaultValue` / `onChange` with `label`, `isRequired`, `isInvalid`, `isDisabled`, `description`, Color Area · sliders → `ColorArea` · `ColorSlider` inside the popover (`showAlpha` hides opacity), Swatches → `swatches` (a `ColorSwatchPicker`). Extras: `variant`, `errorMessage`, `children` (extra content at the end of the popover).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it for any color; offer presets first.">
+
+- Any color: themes, labels, charts. For a fixed palette only, use [Color Swatch Picker](?path=/docs/color-color-swatch-picker--docs).
+- Offer presets first and free picking second. Show the brand palette as presets.
+- Hide opacity (`showAlpha={false}`) when transparency is not supported.
+- The color applies live. `Esc` closes the popover and restores the color it opened with.
+
+</Section>
+
+<Section title="Sizes" description="`size` matches every form field: `sm` 32, `md` 40, `lg` 48 px.">
+
+<Frame of={Stories.OpenLarge} />
+
+</Section>
+
+<Section title="Presets and opacity" description="`swatches` takes `{ color, name }` objects or hex strings. Pass `false` for none.">
+
+<Frame of={Stories.WithoutOpacity} />
+
+<Frame of={Stories.WithoutPresets} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every visual control has a keyboard twin: type hex in the field, use the area (arrows for saturation and brightness), the sliders, and the presets.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'On the swatch: opens the popover'],
+  ['Tab', 'Moves through area, sliders and presets'],
+  ['Esc', 'Closes, restores the previous color and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The swatch in the field is the trigger button.">
+
+- The trigger is named “Pick color” and has `aria-expanded`.
+- The popover is a `dialog` named “Color”.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

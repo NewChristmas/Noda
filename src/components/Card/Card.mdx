@@ -1,0 +1,182 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Card.stories';
+import { Card } from './Card';
+import { Button } from '../Button/Button';
+import { Image } from '../Image/Image';
+import placeholder from '../../../.storybook/assets/placeholder.jpg';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Card"
+  description="A card presents one item and the actions for it: media, a title, content and buttons."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="The parts of a card. Markers and measurements are read from the rendered card, so they stay correct in code.">
+
+<Anatomy
+  parts={[
+    { part: 'article', name: 'Container', text: 'Clips the media with the card radius and carries the variant fill and border.', side: 'right' },
+    { part: 'img', name: 'Media', text: 'Optional image on top or at the start. Always has alt text.', side: 'left' },
+    { part: 'h3', name: 'Title', text: 'The heading of the card. It becomes the link when the card is pressable.', side: 'left' },
+    { part: 'p', name: 'Description', text: 'One or two lines of supporting text.', side: 'right' },
+    { part: 'button', name: 'Action', text: 'Footer buttons, end-aligned. One primary action at most.', side: 'bottom' },
+  ]}
+  redlines={[{ part: 'article > div:last-child', kind: 'padding-left', token: 'spacing/16' }]}
+>
+  <Card className="w-240">
+    <Card.Media><Image src={placeholder} alt="" aspectRatio="16/9" radius="0" /></Card.Media>
+    <Card.Body>
+      <Card.Header title="Travel card" description="No fees abroad." />
+      <Card.Footer><Button size="sm" variant="secondary">Details</Button></Card.Footer>
+    </Card.Body>
+  </Card>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Pick the variant by the page background.">
+
+<TokenTable rows={[
+  ['outline', ['bg/primary', 'border/secondary'], 'Default; lists and grids on a white page'],
+  ['filled', 'bg/secondary', 'Separates cards from a white page without lines'],
+  ['elevated', ['bg/primary', 'Elevation/Level 1'], 'Cards that float: draggable, over media'],
+  ['Selected', ['bg/status/info-subtle', 'border/status/info'], 'A card chosen in a set: brand border and tint'],
+  ['Title', 'text/primary', 'Paragraph/P1 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing and shape values. The corner radius follows the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/card/container', 'radius/20 in the default shape mode; clips the media'],
+  ['Body padding', 'spacing/16', '16 px on all sides'],
+  ['Body gap', 'spacing/8', 'Between header, content and footer'],
+  ['Header gap', 'spacing/4', 'Between title and description'],
+  ['Footer gap', 'spacing/8', 'Between actions; actions are end-aligned'],
+]} />
+
+</Section>
+
+<Section title="Layout" description="`orientation` places the media: on top (`vertical`) or at the start (`horizontal`).">
+
+Compose the card from `Card.Media`, `Card.Body` (the padded column), `Card.Header` (title and description) and `Card.Footer` (actions). The corner radius comes from `--shape-card-container`, and the media is clipped by it.
+
+<Frame of={Stories.Horizontal} />
+
+</Section>
+
+<Section title="States" description="Pressable and selected cards.">
+
+Set `isPressable` for hover and pressed layers and give `Card.Header` an `href` or `onPress`: the title becomes the link and its hit area covers the whole card. Buttons in `Card.Footer` stay separate focus stops above it. Use `isSelected` for a card chosen in a set: brand border and tint.
+
+<Frame of={Stories.Pressable} />
+
+<Frame of={Stories.Selected} />
+
+<Callout tone="note">Either the whole card is a link or it has buttons, not both.</Callout>
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and subcomponents.">
+
+Variant → `variant`, Layout → `orientation`, Title · Description → `Card.Header`, Media → `Card.Media`, Content → `Card.Body`, Actions → `Card.Footer`, State → `isPressable` and `isSelected` (hover and pressed are interaction states; focus is keyboard focus).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A card presents one object and what you can do with it.">
+
+- Use a card for **one object**: a product, an offer, an article. For metrics use [Widget](?path=/docs/data-display-widget--docs) or [KPI](?path=/docs/data-display-kpi--docs); for settings rows use [Item Card](?path=/docs/data-display-item-card--docs).
+- Keep one job per card and one primary action at most, placed last.
+- Use the horizontal layout in lists and the vertical layout in grids. Keep the same height for cards in one row.
+
+</Section>
+
+<Section title="Variants" description="Pick the variant by the page background: outline on a white page, filled to separate cards without lines, elevated for cards that float.">
+
+The tokens of each variant are in the Specs tab.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Card className="w-240"><Card.Body><Card.Header title="Premium" description="Lounge access." /><Card.Footer><Button size="sm">Order</Button></Card.Footer></Card.Body></Card>}
+  doText="One primary action, placed last."
+  dontExample={<Card className="w-240"><Card.Body><Card.Header title="Premium" description="Lounge access." /><Card.Footer><Button size="sm">Order</Button><Button size="sm">Buy</Button></Card.Footer></Card.Body></Card>}
+  dontText="Don’t put two primary actions in one card."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Use cases" description="A card is an `<article>` with a heading (`<h3>`) inside. Choose a heading level that fits the page.">
+
+- Navigate to a card and to every action inside it.
+- Understand the card content when it is read aloud.
+- Activate actions with keyboard, pointer or touch.
+
+</Section>
+
+<Section title="Keyboard" description="Focus moves through the card in reading order.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the title link, then to the buttons in the footer'],
+  ['Enter', 'Follows the link or presses the focused button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Whole card clickable, media and headings.">
+
+- **Whole card clickable.** Link on the title; `::after` covers the card. The focus ring appears on the card when the link has keyboard focus.
+- **Media.** Give the image `alt`, or `alt=""` when it is decorative.
+
+</Section>
+
+<Section title="Touch target" description="A pressable card is one large target. Its footer buttons are separate targets: 44 × 44 px on touch screens, 24 × 24 px at the minimum.">
+
+<TouchTarget>
+  <Button size="sm" variant="secondary">Details</Button>
+  <Button size="md" variant="secondary">Details</Button>
+</TouchTarget>
+
+</Section>
+
+<Section title="Contrast" description="Title and description pass WCAG AA on all variants. The outline is decorative and exempt. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/secondary', bg: 'bg/status/info-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

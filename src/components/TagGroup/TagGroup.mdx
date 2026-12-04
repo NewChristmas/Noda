@@ -1,0 +1,128 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './TagGroup.stories';
+import { Tag, TagGroup } from './TagGroup';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Tag Group"
+  description="A labelled, wrapping group of Chips."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="Tags wrap onto new lines and the group takes the full width of its container.">
+
+<MeasureTable rows={[
+  ['Tag spacing', 'spacing/8', 'Between tags, both ways'],
+  ['Tag height', '—', 'sm 24 px · md 32 px'],
+  ['Label text style', ['Caption/C2', 'Paragraph/P2 · Medium'], 'sm · md'],
+  ['Description', 'Helper Text', 'Below the tags'],
+]} />
+
+`size` is `sm` or `md` and matches the Chip size.
+
+</Section>
+
+<Section title="States" description="Tags can be removable or selectable.">
+
+<Frame of={Stories.Removable} caption="Removable: each tag shows a remove button when the group has onRemove." />
+
+<Frame of={Stories.Selectable} caption="Selectable: selected tags use the solid Chip look." />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Slot → `children` (`Tag` elements, or a render function with `items`), Label → `label`, Helper Text → `description`. `Tag` takes `variant`, `color` and `startContent` like Chip. TagGroup also accepts every [React Aria TagGroup](https://react-spectrum.adobe.com/react-aria/TagGroup.html) prop, such as `selectionMode`, `onRemove` and `disabledKeys`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Tags the user owns or applied.">
+
+- For tags the user owns or applied: categories on a transaction, interests, recipients.
+- For filters the user toggles on and off you can set `selectionMode`; selected tags turn solid. A Toggle Button Group fits a short, fixed set of options better.
+- Show up to two lines and collapse the rest into “+N more”.
+- Removing a tag should be undoable, for example with a Toast.
+
+</Section>
+
+<Section title="Layout" description="Tags wrap onto new lines with `spacing/8` between them both ways.">
+
+The group takes the full width of its container. The label uses Caption/C2 (`sm`) or Paragraph/P2 · Medium (`md`); the description is Helper Text.
+
+| Size | Tag height | Label |
+|---|---|---|
+| `sm` | 24 px | Caption/C2 |
+| `md` | 32 px | Paragraph/P2 · Medium |
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Removing tags" description="Give the group `onRemove` and each tag shows a remove button.">
+
+Delete and Backspace remove the focused tag, and React Aria moves focus to the next tag and announces the change.
+
+</Section>
+
+<Section title="Selection" description="`selectionMode` is `none` by default.">
+
+With `single` or `multiple`, tags are toggled with Space or Enter and selected tags use the solid Chip look.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<TagGroup aria-label="Tags"><Tag id="a">Groceries</Tag><Tag id="b">Transport</Tag></TagGroup>}
+  doText="Keep labels short and related."
+  dontExample={<TagGroup aria-label="Tags"><Tag id="a" color="red">Paid</Tag><Tag id="b" color="green">Overdue</Tag></TagGroup>}
+  dontText="Don’t use tags as status labels: that is the job of a Badge."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Built on React Aria TagGroup: a grid of tags with a label.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into and out of the group'],
+  ['← / →', 'Moves between tags'],
+  ['Delete / Backspace', 'Removes the focused tag (when `onRemove` is set)'],
+  ['Space / Enter', 'Toggles the focused tag (when selection is on)'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the group and the remove buttons.">
+
+- **Name.** The group is named by its `label`. Without a visible label set `aria-label`.
+- **Remove.** The button is named “Remove” together with the tag text.
+
+</Section>
+
+<Section title="Touch target" description="Small tags need a larger hit area on touch screens.">
+
+<Callout tone="warning" title="Small tags">Keep a 44 × 44 px hit area around small tags on touch screens.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

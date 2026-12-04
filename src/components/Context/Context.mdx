@@ -1,0 +1,140 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Context.stories';
+import { Context, ContextContent, ContextTrigger } from './Context';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Context"
+  description="How much of the model’s context window the conversation has used: a button that opens a Hover Card with a Progress bar."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A trigger and a card with a header and a progress bar.">
+
+<Anatomy
+  parts={[
+    { part: 'button', name: 'Trigger', text: '`ContextTrigger`: Button outline or ghost, size sm, “{percent}% context”.', side: 'top' },
+  ]}
+>
+  <Context usedTokens={16000} maxTokens={200000}>
+    <ContextTrigger />
+    <ContextContent />
+  </Context>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="The card is a Hover Card without an arrow.">
+
+<TokenTable rows={[
+  ['Card', ['bg/primary', 'border/secondary', 'shape/context/content'], 'Elevation/Level 3'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Used / limit', 'text/secondary', 'Paragraph/P2, tabular numbers'],
+  ['Progress track', 'bg/tertiary', '8 px (Progress default size)'],
+  ['Progress fill', 'bg/status/info', ''],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Card sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '256 px'],
+  ['Padding', 'spacing/16', '16 px'],
+  ['Header gap', 'spacing/12', 'Title row to progress'],
+  ['Offset', '—', '4 px below the trigger, centered'],
+]} />
+
+</Section>
+
+<Section title="States" description="Open shows the card; closed shows only the trigger. With `usage` and `modelId` the card adds a breakdown and a footer.">
+
+<Frame of={Stories.Open} />
+
+<Frame of={Stories.WithUsage} />
+
+<Frame of={Stories.Ghost} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTrigger` (`variant` outline or ghost). Used and limit → `usedTokens`, `maxTokens`. Breakdown → `usage` with `ContextContentBody`. Model → `modelId` with `ContextContentFooter`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Show context use near the prompt input.">
+
+- Put the trigger next to the prompt input or in the chat header.
+- `maxTokens` is the model’s context window; the AI SDK does not send it, so set it from the model you use.
+- Numbers are compact with a lowercase k (16k, 200k, 10.7k / 128k).
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Context usedTokens={16000} maxTokens={200000}><ContextTrigger /></Context>}
+  doText="Keep the trigger label short: the percent and the word context."
+  dontExample={<Context usedTokens={16000} maxTokens={200000}><ContextTrigger>16,000 of 200,000 tokens used in this conversation</ContextTrigger></Context>}
+  dontText="Don’t put the full breakdown in the trigger; it belongs in the card."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Touch target" description="The trigger is a 32 px Button. Hover Card content is not reachable on touch: show the same numbers elsewhere if they matter.">
+
+<TouchTarget size={24}>
+  <Context usedTokens={16000} maxTokens={200000}>
+    <ContextTrigger />
+  </Context>
+</TouchTarget>
+
+</Section>
+
+<Section title="Keyboard" description="The card opens on focus and closes on blur or Escape.">
+
+<KeyTable rows={[
+  ['Tab', 'Focuses the trigger and opens the card'],
+  ['Escape', 'Closes the card'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+- The progress bar has the label “Context used” and a value text such as “8% of the context window”.
+- The card is not a dialog and has no focus trap.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

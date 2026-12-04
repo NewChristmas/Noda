@@ -1,0 +1,131 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Pagination.stories';
+import { Pagination } from './Pagination';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Pagination"
+  description="Moves between pages of a long list."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The current page is filled; other items use state layers.">
+
+<TokenTable rows={[
+  ['Current page', ['bg/status/info', 'text/on-color'], 'Selected item'],
+  ['Page', 'text/primary', 'Hover `bg/state/hover`, pressed `bg/state/pressed`'],
+  ['Compact label', 'text/secondary', '“2 of 50” between the arrows'],
+  ['Arrow', 'icon/secondary', 'Disabled uses `text/disabled`'],
+  ['Item', 'shape/pagination/item-container', 'radius/16 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Item size follows `size`.">
+
+<MeasureTable rows={[
+  ['Item height', '—', 'md 40 px · sm 32 px'],
+  ['Item min width', '—', 'md 40 px · sm 32 px'],
+  ['Gap', 'spacing/4', 'Between items'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P3'], 'md · sm'],
+]} />
+
+</Section>
+
+<Section title="States" description="Previous is disabled on the first page and next on the last.">
+
+<Frame of={Stories.FirstAndLastPage} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `variant`, Size → `size`, Slot → `children`, Item · Type → `Pagination.Item` `type`, Item · Selected → `isSelected`, Item · Page → `page`. Added: `page`, `defaultPage`, `onPageChange`, `pageCount`, `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Page numbers on desktop, compact on mobile and in table footers.">
+
+- Page numbers on desktop, compact on mobile and in table footers.
+- Show first, last, current and its neighbours; the rest collapses into “…”.
+- For feeds and transaction history prefer “Load more” or infinite scroll.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `pages` or `compact`; `size` is `md` (40 px) or `sm` (32 px).">
+
+`pages` shows page numbers; `compact` shows “2 of 50” between the arrows. Items are 4 px apart.
+
+<Frame of={Stories.Compact} />
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Controlled and custom items" description="Pass `page` and `onPageChange` to control it.">
+
+Pass `Pagination.Item`s as `children` for a custom row.
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Pagination pageCount={20} defaultPage={10} aria-label="Do" />}
+  doText="Collapse distant pages into an ellipsis."
+  dontExample={<Pagination pageCount={20} defaultPage={10} variant="compact" aria-label="Don’t" />}
+  dontText="Don’t use compact on wide screens where numbers fit."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Disabled arrows are skipped.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between enabled items'],
+  ['Enter / Space', 'Goes to the page'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A navigation landmark with a list of buttons.">
+
+- A `nav` landmark named “Pagination” with a list of buttons.
+- The current page has `aria-current="page"`.
+- Page buttons are named “Page 3”, arrows “Previous page” and “Next page” and are disabled at the ends.
+- The ellipsis is `aria-hidden` and not focusable.
+
+</Section>
+
+<Section title="Contrast" description="Page numbers pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

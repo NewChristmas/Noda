@@ -1,0 +1,114 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './TimePicker.stories';
+import { TimePicker } from './TimePicker';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Time Picker"
+  description="A time field with hour and minute lists in a popover."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The field has the same frame as Time Field; the popover holds two lists.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Popover radius', 'shape/time-picker/popover', 'radius/20 in the default shape mode'],
+  ['Option', 'shape/time-option/container', '32 px tall, radius/12 in the default shape mode'],
+  ['Popover padding', 'spacing/8', '8 px; 4 px gap between the lists'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; Open → `isOpen` · `defaultOpen`; Time Field (state, label, value) → `isInvalid` · `isDisabled`, `label`, `value` / `defaultValue`; Time Option → `minuteStep`. Extras: `disabledHours`, `disabledMinutes`, `onOpenChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Time Picker when a list helps.">
+
+| Component | When |
+|---|---|
+| Time Picker | Booking slots and reminders, where a list helps |
+| Time Field | The user knows the exact time |
+| Select | A few fixed slots: 10:00, 12:00, 14:00 |
+
+- Set `minuteStep` to what the backend accepts: 5, 15 or 30.
+- Disable unavailable times (`disabledHours`, `disabledMinutes`); do not hide them.
+- The popover closes after the minute is picked; the field stays editable.
+
+</Section>
+
+<Section title="Sizes" description="`size` is `sm` (32), `md` (40) or `lg` (48), like every form field.">
+
+The field is 24-hour.
+
+<Frame of={Stories.Small} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Minute step" description="Offer only the minutes the backend accepts.">
+
+<Frame of={Stories.QuarterHours} />
+
+</Section>
+
+<Section title="Controlled" description="Keep the value in your own state.">
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<TimePicker aria-label="Do" label="Delivery time" defaultValue={undefined} className="w-160" />}
+  doText="Keep the field editable next to the list."
+  dontExample={<TimePicker aria-label="Don’t" label="Time" minuteStep={1} className="w-160" />}
+  dontText="Don’t offer 60 minute options when the backend accepts quarter hours."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus returns to the button on close.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Move within a list'],
+  ['← / →', 'Switch between hours and minutes'],
+  ['Enter', 'Picks the focused option'],
+  ['Esc', 'Closes and returns focus to the button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A button that opens a dialog with two listboxes.">
+
+- The clock button has `aria-label="Choose time"` and `aria-expanded`.
+- The popover is a dialog with two listboxes (“Hours”, “Minutes”) of `role="option"` rows; unavailable options are `aria-disabled`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

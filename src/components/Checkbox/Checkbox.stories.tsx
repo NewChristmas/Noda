@@ -1,0 +1,50 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Checkbox, CheckboxGroup, type CheckboxSize } from './Checkbox';
+
+const meta = {
+  title: 'Forms/Checkbox',
+  component: Checkbox,
+  args: { children: 'Label', description: 'Description', size: 'md' },
+  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] } },
+} satisfies Meta<typeof Checkbox>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid grid-cols-[repeat(5,auto)] items-start gap-24">
+      {(['sm', 'md'] as CheckboxSize[]).flatMap((size) =>
+        [{}, { defaultSelected: true }, { isIndeterminate: true }].flatMap((value, i) =>
+          [{}, { isInvalid: true }, { isDisabled: true }].map((state, j) => (
+            <Checkbox key={`${size}${i}${j}`} size={size} {...value} {...state}>Label</Checkbox>
+          )),
+        ),
+      )}
+    </div>
+  ),
+};
+
+export const GroupInvalid: StoryObj<typeof CheckboxGroup> = {
+  render: () => (
+    <CheckboxGroup label="Notifications" isInvalid errorMessage="Choose at least one channel.">
+      <Checkbox value="email">Email</Checkbox>
+      <Checkbox value="sms">SMS</Checkbox>
+    </CheckboxGroup>
+  ),
+};
+
+export const Group: StoryObj<typeof CheckboxGroup> = {
+  render: () => (
+    <div className="flex gap-48">
+      {(['vertical', 'horizontal'] as const).map((orientation) => (
+        <CheckboxGroup key={orientation} label="Notifications" description="Choose at least one channel." orientation={orientation} defaultValue={['email']}>
+          <Checkbox value="email">Email</Checkbox>
+          <Checkbox value="sms">SMS</Checkbox>
+          <Checkbox value="push">Push</Checkbox>
+        </CheckboxGroup>
+      ))}
+    </div>
+  ),
+};

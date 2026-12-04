@@ -1,0 +1,130 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Popconfirm.stories';
+import { Popconfirm } from './Popconfirm';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Popconfirm"
+  description="A small confirmation in a popover next to the button."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Top}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The popover uses the shared popover surface.">
+
+<TokenTable rows={[
+  ['Icon', 'icon/status/warning', 'Optional warning icon'],
+  ['Title', 'text/primary', 'Header/H5'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Cancel', 'ghost', 'Small button'],
+  ['Confirm', 'danger', 'Small button'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="A compact popover.">
+
+<MeasureTable rows={[
+  ['Width', '—', '240 px'],
+  ['Padding', 'spacing/16', '16 px on all sides'],
+  ['Gap', ['spacing/12', 'spacing/8', 'spacing/4'], 'Between content and buttons · icon and text · title and description'],
+  ['Icon size', '—', '20 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Title only.">
+
+<Frame of={Stories.TitleOnly} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Placement → `placement`; Title · Description → `title`, `description`; Icon → `icon` (`true` warning, `false` off, or a node); Cancel · Confirm → `onConfirm`, `onCancel`, `cancelText`, `confirmText`, `confirmVariant`. Also `isOpen`, `defaultOpen`, `onOpenChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A quick confirm of a low-risk action on one row.">
+
+| Component | When |
+|---|---|
+| Popconfirm | A quick confirm of a low-risk action on one row: delete a template, remove a member |
+| Alert Dialog | A costly action, or one that affects many items |
+
+- Keep the title a short question; skip the description if it is obvious.
+
+</Section>
+
+<Section title="Anatomy" description="The trigger is the child.">
+
+The popover is 240 wide with a gap of 12 and holds an optional warning icon (`text/status/warning`, 20), a title, an optional description, and two small buttons: Cancel (ghost) and Confirm (danger).
+
+<Frame of={Stories.TitleOnly} />
+
+</Section>
+
+<Section title="Placement" description="`placement` is `top` (default), `bottom`, `left` or `right`.">
+
+<Frame of={Stories.Bottom} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Popconfirm title="Delete this template?" defaultOpen={false}><Button variant="secondary">Delete</Button></Popconfirm>}
+  doText="Ask a short question about one item."
+  dontExample={<Popconfirm title="This will permanently remove all 128 payments, their receipts and every scheduled transfer." defaultOpen={false}><Button variant="secondary">Delete all</Button></Popconfirm>}
+  dontText="Don’t use it for costly or bulk actions. Use Alert Dialog."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus goes to the Cancel button on open.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens it from the trigger; presses the focused button'],
+  ['Tab', 'Moves between Cancel and Confirm'],
+  ['Esc', 'Cancels and closes'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A non-modal alert dialog tied to its trigger.">
+
+- A non-modal `role="alertdialog"` tied to its trigger (`aria-expanded`).
+- Escape or a click outside counts as Cancel, and focus returns to the trigger.
+
+</Section>
+
+<Section title="Contrast" description="Title and description on the popover surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

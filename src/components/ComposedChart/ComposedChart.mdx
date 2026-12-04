@@ -1,0 +1,105 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ComposedChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Composed Chart"
+  description="Bars and a line on one shared axis."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The legend shows a square for the bar and a short line for the line.">
+
+<TokenTable rows={[
+  ['Bar', 'chart/series-1', 'Series 1 (blue)'],
+  ['Line', 'chart/series-2', 'Series 2 (orange)'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Bar and line sizes.">
+
+<MeasureTable rows={[
+  ['Bar width', '—', '20 px'],
+  ['Bar radius', '—', 'radius 4 at the top'],
+  ['Line', '—', '2 px, through the bar centres'],
+  ['Hover marker', '—', '10 px on the line'],
+]} />
+
+</Section>
+
+<Section title="States" description="`activeIndex` shows the hover state: other bars at 40%, a marker on the line and the Chart Tooltip.">
+
+<Frame of={Stories.Hover} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma State → `activeIndex`, Bars → `bar`, Line → `line`, Legend → `legend`, Grid → `grid`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Two measures of the same unit.">
+
+- Two measures of the same unit: spending against income, actual against plan, a total with an average line.
+- Bars carry the main measure; the line is the comparison. Keep it to two series.
+- Never a second y-axis: when units differ, use two charts.
+
+</Section>
+
+<Section title="Legend and grid" description="Both are on by default.">
+
+<Frame of={Stories.NoLegendNoGrid} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Tab focuses the plot.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the plot'],
+  ['← / →', 'Move between months and show the tooltip'],
+]} />
+
+
+</Section>
+
+<Section title="Screen readers" description="The data is available as text.">
+
+- The chart is a labelled `role="figure"`; the `label` summarises both series.
+- A visually hidden table has both columns.
+- The legend shows bar and line markers; color is never the only carrier.
+- Draw-in animation is off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Bars and the line need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

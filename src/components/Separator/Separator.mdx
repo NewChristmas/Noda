@@ -1,0 +1,108 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Separator.stories';
+import { Separator } from './Separator';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Separator"
+  description="Divides content into groups. Horizontal or vertical, three levels of contrast."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three levels of contrast.">
+
+<TokenTable rows={[
+  ['default', 'border/primary', 'Between major groups and page regions'],
+  ['secondary', 'border/secondary', 'Between items in lists, menus and cards'],
+  ['tertiary', 'bg/secondary', 'Very light dividers on busy surfaces'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="All variants are 1 px thick.">
+
+<MeasureTable rows={[
+  ['Thickness', '—', '1 px'],
+  ['Horizontal length', '—', 'Full width of the container'],
+  ['Vertical length', '—', 'Stretches to the height of its flex row'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Orientation → `orientation`, Variant → `variant`, Length → `className` (`w-*` / `h-*`) or the container, Decorative → `isDecorative`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Try spacing first.">
+
+- Try spacing first. Add a separator when space alone does not show the grouping.
+- Separate groups, not every item.
+- Use vertical separators between inline items such as toolbar groups or footer links.
+- Let it span the full width of its container.
+
+</Section>
+
+<Section title="Variants" description="Pick the level by the surface and the importance of the boundary.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Orientation and spacing" description="A vertical separator stretches to the height of its flex row.">
+
+The space around a separator comes from the parent gap: 0 in lists, 4 in menu groups, 16 in card sections, 32 or more between page regions.
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="flex w-160 flex-col gap-8 text-p2">Profile<Separator variant="secondary" />Security</div>}
+  doText="Separate distinct groups."
+  dontExample={<div className="flex w-160 flex-col gap-8 text-p2">Profile<Separator />Security<Separator />Billing<Separator />Sign out</div>}
+  dontText="Don’t put a line under every row."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Built on React Aria `Separator`.">
+
+| Case | Implementation |
+|---|---|
+| Separates groups that matter, such as menu sections | `role="separator"` (default) |
+| Purely visual line | `isDecorative`: hidden from assistive technology |
+| Vertical separator | `aria-orientation="vertical"` is set from `orientation` |
+
+</Section>
+
+<Section title="Contrast" description="Separators are exempt from non-text contrast.">
+
+Never use one as the only cue for a boundary that matters, or to show a selected or error state.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

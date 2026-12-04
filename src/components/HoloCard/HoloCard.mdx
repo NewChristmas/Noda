@@ -1,0 +1,109 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './HoloCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Holo Card"
+  description="A collectible-style card with a holographic glare that follows the pointer."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The face is a dark surface by default; `gradient` replaces it.">
+
+<TokenTable rows={[
+  ['Face', 'color/neutral/900', 'Primitive. Default background; any CSS `background` through `gradient`'],
+  ['Text', 'color/neutral/50', 'Primitive. Default text color'],
+  ['Shadow', 'Elevation/Level 3', 'Around the card'],
+  ['Inset', 'color/neutral/700', 'Primitive. 1 px hairline, `HoloCard.Inset`'],
+  ['Pattern', '—', '`patternSrc` tile at 6 % opacity, 48 px, `HoloCard.Pattern`'],
+  ['Shine', '—', 'Rainbow and radial glare, up to 55 % opacity, `HoloCard.Shine`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Corner radius and inset follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Portrait size', '—', '302 × 453 px'],
+  ['Landscape size', '—', '453 × 286 px, credit proportions'],
+  ['Corner radius', 'shape/holo-card/container', 'radius/20 in the default shape mode'],
+  ['Inset radius', 'shape/holo-card/inset', '14 px in the default shape mode'],
+  ['Inset offset', '—', '8 px from the edge'],
+  ['Max tilt', '—', '14° (`maxTilt`)'],
+  ['Hover scale', '—', '1.05 (`hoverScale`)'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and subcomponents.">
+
+Figma Type → `gradient` and `patternSrc`, Shine → `HoloCard.Shine`, Pattern → `HoloCard.Pattern`, Inset → `HoloCard.Inset`, Size → `orientation` (and `className`), Motion → `maxTilt` and `hoverScale`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One hero card per view that rewards attention.">
+
+- One hero card per view that rewards attention: memberships, passes, payment cards. Not for lists of items.
+- Keep text at 4.5:1 against the dark surface regardless of the glare. Glare and tilt are decoration and never carry meaning.
+- Portrait 302 × 453 by default; `orientation="landscape"` gives the 453 × 286 credit proportions.
+
+</Section>
+
+<Section title="Faces" description="The face is yours to compose.">
+
+`gradient` sets the background, `patternSrc` a faint tile, and `HoloCard.Shine`, `HoloCard.Pattern` and `HoloCard.Inset` add the glare, the texture and the hairline.
+
+<Frame of={Stories.Credit} />
+
+<Frame of={Stories.Gradient} />
+
+<Frame of={Stories.Pattern} />
+
+</Section>
+
+<Section title="Motion" description="The pointer tilts the card and moves the glare.">
+
+On hover the card tilts up to `maxTilt` (14°), scales to `hoverScale` (1.05) and the glare follows the pointer. With `prefers-reduced-motion` the card stays static. Inside scrollers keep `tiltOnTouch` off so the tilt does not steal swipes.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The card is a decorative container; its content carries the meaning.">
+
+- Glare layers are `aria-hidden`.
+- Images use `alt`, or `alt=""` when decorative. For an interactive card wrap it in a link or button with a clear label.
+
+</Section>
+
+<Section title="Contrast" description="The glare must not lower text contrast.">
+
+<Callout tone="warning" title="Text on the face">Keep text at 4.5:1 against the dark surface, with the glare at its strongest.</Callout>
+
+</Section>
+
+<Section title="Motion" description="Tilt and glare are decoration.">
+
+Under `prefers-reduced-motion` the tilt, scale and glare are turned off.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

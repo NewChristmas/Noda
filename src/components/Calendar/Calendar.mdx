@@ -1,0 +1,146 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Calendar.stories';
+import { Calendar } from './Calendar';
+import { parseDate } from '@internationalized/date';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Calendar"
+  description="A month grid for picking a date or a range."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Day cells use semantic tokens for every state.">
+
+<TokenTable rows={[
+  ['Selected day', ['bg/status/info', 'text/on-color'], 'Single date, or the start and end of a range'],
+  ['Range band', 'bg/status/info-muted', 'Fills the days between start and end'],
+  ['Today', ['border/status/info', 'text/status/info'], '1 px ring; defaults to the real current day, pin it with `today`'],
+  ['Hover', 'bg/state/hover', 'Day that is not disabled'],
+  ['Unavailable, disabled', 'text/disabled', 'Plain disabled text'],
+  ['Neighbouring month', 'text/tertiary', 'Quiet, not struck through'],
+  ['Weekday header', 'text/secondary', 'Paragraph/C2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The grid uses 40 px cells on the 8 px grid.">
+
+<MeasureTable rows={[
+  ['Day cell', '—', '40 × 40 px; the day circle is 36 px'],
+  ['Header', '—', '32 px tall, with previous and next ghost Icon Buttons'],
+  ['Weekday header cell', '—', '40 px wide, 32 px tall'],
+  ['Padding', 'spacing/12', '12 px around the calendar'],
+  ['Gap', ['spacing/8', 'spacing/16'], 'Header and grid 8 px · between two months 16 px'],
+  ['Day number', 'Paragraph/P2', 'Selected days use Medium'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Selection → `Calendar` / `RangeCalendar`; Month → `focusedValue` (or `defaultFocusedValue`); Cell State → `isSelected`, `isToday`, hover, focus, outside, disabled via the day state. Extras: `today`, `numberOfMonths`, plus every [React Aria Calendar](https://react-spectrum.adobe.com/react-aria/Calendar.html) prop (`value`, `onChange`, `minValue`, `maxValue`, `isDateUnavailable`, `firstDayOfWeek`, `isDisabled`, `isReadOnly`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Calendar when the month grid should always be visible.">
+
+- Use Calendar when the month grid should always be visible: booking, scheduling.
+- To pick a date from a field that opens a calendar, use Date Picker, which reuses this Calendar inside a popover.
+- For a known date far from today, a Date Field is faster than paging through months.
+- Start the week on Monday for `ru-RU`; the locale decides, `firstDayOfWeek` overrides it.
+
+</Section>
+
+<Section title="Single date and range" description="`Calendar` selects one date, `RangeCalendar` selects a start and an end.">
+
+`RangeCalendar` is Figma Selection = range. Both take the same props; the range fills the days between with a band.
+
+<Frame of={Stories.Range} />
+
+</Section>
+
+<Section title="Two months" description="Set `numberOfMonths={2}` to show two months side by side.">
+
+This suits ranges on desktop; keep one month on mobile. Days of the neighbouring months are hidden in this mode.
+
+<Frame of={Stories.TwoMonths} />
+
+</Section>
+
+<Section title="Unavailable and disabled days" description="Pass `minValue`, `maxValue` or `isDateUnavailable` to disable days.">
+
+They show in `text/disabled` (no strikethrough). Explain why a day is unavailable on hover or below the calendar. Days of the neighbouring months stay quiet (`text/tertiary`) .
+
+<Frame of={Stories.UnavailableDates} />
+
+</Section>
+
+<Section title="Today marker" description="The current day is marked with a ring.">
+
+The current day has a 1 px `border/status/info` ring and `text/status/info`. It defaults to the real current day; pass `today` to pin it in tests and screenshots.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Calendar aria-label="Date" today={parseDate('2026-03-05')} defaultFocusedValue={parseDate('2026-03-18')} firstDayOfWeek="mon" isDateUnavailable={(d) => d.day > 24} />}
+  doText="Disable unavailable days and say why."
+  dontExample={<Calendar aria-label="Date" today={parseDate('2026-03-05')} defaultFocusedValue={parseDate('2026-03-18')} firstDayOfWeek="mon" />}
+  dontText="Don’t let people pick a day and reject it afterwards."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Calendar is a React Aria grid.">
+
+<KeyTable rows={[
+  ['← / →', 'Previous / next day'],
+  ['↑ / ↓', 'Previous / next week'],
+  ['PgUp / PgDn', 'Previous / next month'],
+  ['Shift + PgUp / PgDn', 'Previous / next year'],
+  ['Enter / Space', 'Select the focused day'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Days are buttons named with their full date.">
+
+- Each day is a button named with its full date, the month title is a live heading, and the selected day is `aria-selected` on its grid cell.
+- Always pass an `aria-label` (or `aria-labelledby`).
+
+</Section>
+
+<Section title="Contrast" description="Day numbers are 4.5:1 or better on the surface; disabled and outside days are exempt. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/status/info', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

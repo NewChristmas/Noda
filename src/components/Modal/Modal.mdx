@@ -1,0 +1,140 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Modal.stories';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Modal"
+  description="A dialog above the page that needs a decision or focused input."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Medium}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`ModalHeader`, `ModalBody` and `ModalFooter` compose the dialog.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'Elevation/Level 4'], 'The dialog container'],
+  ['Scrim', 'bg/scrim', 'Covers the page; a click on it closes the modal'],
+  ['Title', 'text/primary', 'Header/H5'],
+  ['Description and body', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Width per size. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'sm 400 px · md 560 px · lg 720 px'],
+  ['Padding', 'spacing/24', '24 px on all sides'],
+  ['Gap', 'spacing/16', 'Between header, body and footer'],
+  ['Footer gap', 'spacing/8', 'Between buttons'],
+  ['Corner radius', 'shape/modal/container', 'radius/36 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="Large size.">
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; Title · Description → `ModalHeader` (`description`); Slot → `ModalBody`; Close → `hideCloseButton` on `ModalHeader`; Footer, Extra action → `ModalFooter` (`extra`). Open with `ModalTrigger` or `isOpen`/`onOpenChange`. `ModalOverlay`, `ModalContainer`, `ModalDialog` and `modalMotion` are exported for Alert Dialog, Drawer, Sheet and Command. Also accepts every [React Aria Modal](https://react-spectrum.adobe.com/react-aria/Modal.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A decision or short form that blocks the flow.">
+
+| Component | When |
+|---|---|
+| Modal | A decision or short form that blocks the flow |
+| Alert Dialog | Confirm a destructive action; no close icon |
+| Drawer | Longer tasks or detail views; on mobile |
+| Popover | Light, non-blocking content next to a trigger |
+
+- Title is the question or the task, not “Attention”.
+- Name buttons by the action: “Close account”, not “OK”.
+- Primary action last; destructive actions use the danger button.
+- One modal at a time; never open a modal from a modal.
+
+</Section>
+
+<Section title="Sizes" description="Pick the width by the content.">
+
+| Size | Width |
+|---|---|
+| `sm` | 400 px |
+| `md` | 560 px |
+| `lg` | 720 px |
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Anatomy" description="Header, body and footer.">
+
+`ModalHeader` (title, optional `description`, close button; `hideCloseButton` turns it off), `ModalBody` (any content) and `ModalFooter` (two buttons, primary last; `extra` adds a ghost button on the left). Surface: `bg/primary`, modal shape token, Elevation/Level 4; padding `spacing/24`. The page is covered by `bg/scrim`.
+
+<Frame of={Stories.WithExtraAction} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Button variant="secondary">Cancel</Button><Button variant="danger">Close account</Button></>}
+  doText="Name buttons by the action, primary last."
+  dontExample={<><Button>OK</Button><Button variant="secondary">Cancel</Button></>}
+  dontText="Don’t use “OK” and put the primary action first."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus returns to the trigger after close.">
+
+<KeyTable rows={[
+  ['Tab', 'Cycles inside the modal; the page is inert'],
+  ['Esc', 'Closes (unless `isKeyboardDismissDisabled`)'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The container is a dialog.">
+
+- The container is `role="dialog"` with `aria-modal`, named by the title and described by the description.
+- Click on the scrim closes the modal (`isDismissable`, on by default).
+- Enter and exit animation is turned off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Title and body text on the dialog surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

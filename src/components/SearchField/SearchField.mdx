@@ -1,0 +1,112 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SearchField.stories';
+import { SearchField } from './SearchField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Search Field"
+  description="Search Field is a pill-shaped input for search with a clear button and an optional keyboard shortcut."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`filled` sits on headers and toolbars without a border; `outline` matches form fields.">
+
+<TokenTable rows={[
+  ['filled', 'bg/secondary', 'No border'],
+  ['outline', 'border/strong', 'Matches form fields'],
+  ['Focus', 'border/focus', '2 px outline and an info-colour caret (text/status/info)'],
+  ['Clear button', 'icon/secondary', 'Close Button; appears when there is a value'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights are 32, 40 and 48 px.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Padding x', ['spacing/12', 'spacing/16'], 'sm and md 12 px · lg 16 px'],
+  ['Icon size', '—', 'sm 16 px · md and lg 20 px'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
+  ['Corner radius', 'shape/search-field/container', 'radius/80 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.AllStates} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Size → `size`, State → `isDisabled`, Filled → `value`, `defaultValue` and `onClear`, Value and Placeholder → `value` and `placeholder`, Shortcut → `shortcut` (extra: `aria-keyshortcuts`). Search Field also accepts every [React Aria SearchField](https://react-spectrum.adobe.com/react-aria/SearchField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Search where people expect it.">
+
+- Search where people expect it: the top of a list or the app header.
+- Say what can be found in the placeholder: “Search transactions”.
+- Show results as the user types after 2–3 characters, or on Enter (`onSubmit`) for heavy queries.
+- Show the shortcut only on desktop.
+
+</Section>
+
+<Section title="Clear button and shortcut" description="The clear button appears when there is a value.">
+
+It calls `onClear` and returns focus to the field. `shortcut` shows a hint such as a Kbd while the field is empty; set `aria-keyshortcuts` as well.
+
+<Frame of={Stories.WithShortcut} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><SearchField aria-label="Search transactions" placeholder="Search transactions" /></div>}
+  doText="Describe what can be found."
+  dontExample={<div className="w-full max-w-240"><SearchField aria-label="Search" placeholder="Type here…" /></div>}
+  dontText="Don’t use a placeholder that says nothing."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A native search input inside a search landmark.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the field, then to the clear button'],
+  ['Esc', 'Clears the value'],
+  ['Enter', 'Submits (`onSubmit`)'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="There is no visible label, so pass `aria-label`.">
+
+- The `aria-label` also names the `role="search"` landmark; keep it unique on a page.
+- The clear button has `aria-label="Clear search"`.
+- Announce the number of results with `aria-live="polite"` in your results area.
+- Focus shows a 2 px `border/focus` outline and an info-colour caret.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

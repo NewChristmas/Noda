@@ -1,0 +1,179 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TextArea.stories';
+import { TextArea } from './TextArea';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Text Area"
+  description="Text Area lets people enter longer text over several lines."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three styles with the same states and sizes. Use one style per form.">
+
+<TokenTable rows={[
+  ['outline', 'border/strong', 'Default for forms on white pages'],
+  ['filled', 'bg/secondary', 'Border on focus'],
+  ['underlined', 'border/strong', 'Bottom line only'],
+  ['Focus', 'border/focus', '2 px outline'],
+  ['Counter', 'text/secondary', 'Paragraph/P3, tabular figures; text/disabled when disabled'],
+  ['Resize handle', ['icon/secondary', 'icon/disabled'], 'Resting · disabled'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The size sets the default height of the field.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 80 px · md 120 px · lg 144 px'],
+  ['Padding x', ['spacing/12', 'spacing/16'], 'sm and md 12 px · lg 16 px'],
+  ['Padding y', ['spacing/8', 'spacing/12'], 'sm and md 8 px · lg 12 px'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
+  ['Corner radius', 'shape/text-area/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Scrollbar', '—', 'Vertical, 4 px from the right edge'],
+  ['Auto grow max height', '—', '320 px by default (`maxHeight`)'],
+]} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Counter → `maxLength`, Resize handle → `resize`, Info → `labelInfo`, Size · min rows → `size` and `minRows` (`autoGrow` and `maxHeight` for a growing field), Description → `description`, FieldError → `errorMessage`. Text Area also accepts every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop, such as `onChange`, `name`, `validate` and `maxLength`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Text longer than one line.">
+
+- Use a text area for text longer than one line: comments, payment purpose, feedback, descriptions. For a short single-line value use [Text Field](?path=/docs/forms-text-field--docs).
+- Text Area has the same API as Text Field (label, description, error, variants, sizes) plus a counter, a resize handle and a scrollbar.
+- Size the height to the expected text: about 3 lines for a note, 5 to 6 for feedback.
+- Keep the label visible. A placeholder is an example, never the label.
+
+</Section>
+
+<Section title="Choosing a variant" description="Three styles with the same states and sizes. Use one style per form.">
+
+| Variant | Use for | Field |
+|---|---|---|
+| `outline` | Default for forms on white pages | `border/strong` |
+| `filled` | Dense screens and fields on white cards | `bg/secondary`, border on focus |
+| `underlined` | Minimal forms, settings, inline editing | Bottom line only |
+
+<Frame of={Stories.AllStates} />
+
+</Section>
+
+<Section title="Sizes" description="The size sets the default height of the field.">
+
+| Size | Height | Padding x · y | Text style |
+|---|---|---|---|
+| `sm` | 80 px | `spacing/12` · `spacing/8` | Paragraph/P2 |
+| `md` | 120 px | `spacing/12` · `spacing/8` | Paragraph/P2 |
+| `lg` | 144 px | `spacing/16` · `spacing/12` | Paragraph/P1 |
+
+</Section>
+
+<Section title="Label placement" description="The `outside` placement puts the label above the field and is the default. `inside` places a small label at the top of the field.">
+
+Use `inside` in `md` and `lg` in mobile flows with few fields.
+
+<Frame of={Stories.InsideLabel} />
+
+</Section>
+
+<Section title="Counter" description="Setting `maxLength` shows `length/maxLength` under the field, next to the helper text.">
+
+Use `maxLength` when there is a limit. The browser enforces `maxLength`, so text is never cut silently.
+
+</Section>
+
+<Section title="Scrolling and resizing" description="When the text is longer than the field, it scrolls inside it.">
+
+The scrollbar is vertical and sits 4 px from the right edge. By default the field has a **resize handle** in the bottom-right corner for vertical resizing. Set `resize={false}` when the layout needs a fixed height.
+
+<Frame of={Stories.WithScrollAndCounter} />
+
+<Frame of={Stories.WithoutResizeHandle} />
+
+</Section>
+
+<Section title="Auto grow" description="By default the height is fixed by `size`. With `autoGrow` the field grows with the text.">
+
+The field starts at the minimum height of its size and grows with the text up to `maxHeight` (320 px by default), then scrolls. The resize handle keeps working. Use it for comments and chat-like inputs where the length is not known in advance.
+
+<Frame of={Stories.AutoGrow} />
+
+</Section>
+
+<Section title="Label info" description="`labelInfo` adds an info icon after the label.">
+
+It is a focusable button that opens a tooltip on hover and on focus. Use it only for extra detail; put what everyone needs in the helper text.
+
+<Frame of={Stories.WithLabelInfo} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><TextArea label="Comment" placeholder="Write a comment" maxLength={200} defaultValue="Thanks for the quick transfer." /></div>}
+  doText="Show the counter when the text has a limit."
+  dontExample={<div className="w-full max-w-240"><TextArea aria-label="Comment" placeholder="Comment" /></div>}
+  dontText="Don’t rely on the placeholder alone: it disappears when people start typing."
+/>
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><TextArea label="Feedback" isInvalid errorMessage="Write at least 20 characters." /></div>}
+  doText="Say how to fix an error."
+  dontExample={<div className="w-full max-w-240"><TextArea label="Feedback" isInvalid errorMessage="Invalid value" /></div>}
+  dontText="Don’t just say that the value is wrong."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Text Area renders a native `<textarea>` through React Aria.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the field'],
+  ['Enter', 'Inserts a new line'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Label, description and error are wired to the field.">
+
+- **Label.** The label is wired through `aria-labelledby`, also with `labelPlacement="inside"`. Without a `label`, pass `aria-label`.
+- **Description and error.** Both are linked with `aria-describedby`; an invalid field gets `aria-invalid="true"`.
+- **Required.** `isRequired` sets `required` on the textarea; the asterisk is `aria-hidden`.
+- **Counter.** The counter is plain text next to the helper text. If people need to hear the remaining characters, announce them yourself in a `aria-live="polite"` region near the limit.
+- **Max length.** `maxLength` is passed to the native `maxlength`, so text is not cut silently.
+- **Label info.** The icon is a button with `aria-label="More info"` and a tooltip; it is reachable with Tab.
+- **Helper icons.** Error and success icons are `aria-hidden`; the text carries the meaning.
+- **Resize.** The handle is for pointer users. Keep the default height large enough for the expected text so keyboard users do not need to resize.
+- **Contrast.** Border, value and placeholder contrast match Text Field.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

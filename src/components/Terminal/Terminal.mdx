@@ -1,0 +1,139 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Terminal.stories';
+import { Terminal } from './Terminal';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Terminal"
+  description="A shell command the agent runs, with its output as it streams."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Trace.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Line', text: '`Terminal` is a Trace collapsible: terminal icon, command title and optional description.', side: 'top' },
+    { part: '[data-slot=trace-title]', name: 'Title', text: 'The command: Ran, Running, or exited with code.', side: 'top' },
+    { part: '[data-slot=trace-icon]', name: 'Icon', text: '16 px terminal glyph.', side: 'bottom' },
+    { part: 'pre', name: 'Output', text: 'Code Block without header; wraps, max height 256.', side: 'bottom' },
+  ]}
+>
+  <div className="w-384 max-w-full p-24"><Terminal title="Ran pnpm lint" output={'> eslint .\n\n✔ No problems found'} defaultOpen /></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours and type.">
+
+<TokenTable rows={[
+  ['Title', 'text/secondary', 'Paragraph/P2'],
+  ['Error title and icon', 'text/status/danger', ''],
+  ['Icon', 'icon/secondary', '16'],
+  ['Description', 'text/tertiary', 'Paragraph/P2'],
+  ['Output', 'text/primary on bg/secondary', 'Documentation/Code'],
+  ['Content rule', 'border/secondary', '1 px'],
+  ['Output radius', '--shape-code-block-container', ''],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '384 in examples'],
+  ['Trigger gap', 'spacing/4', ''],
+  ['Content', 'spacing/8 top, spacing/4 bottom, 7 left', 'padding spacing/16 left'],
+  ['Output padding', 'spacing/12', '12 px mono text, 20 px line height'],
+  ['Output max height', '—', '256'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `status` (complete, running, error), Expanded → `open`, Title → `title`, Icon → `icon`, Description → `description`, Output → `output`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A shell command the agent runs.">
+
+- Title is the command with its state: "Ran pnpm build", "Running pnpm build", "pnpm lint exited with code 1".
+- Open the line once output arrives while the command runs; do not close it when the command ends.
+- Use a Tool for a single file the agent read or edited, not Terminal.
+
+</Section>
+
+<Section title="Running" description="Output streams in.">
+
+<Frame of={Stories.Running} />
+
+</Section>
+
+<Section title="Failed" description="A non-zero exit code is an error.">
+
+<Frame of={Stories.Failed} />
+
+</Section>
+
+<Section title="Multiple commands" description="One line per command.">
+
+<Frame of={Stories.MultipleCommands} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every trigger is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the line, then into the output'],
+  ['Enter / Space', 'Opens or closes the output'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Lines are 20 px tall.">
+
+<TouchTarget size={24}><Terminal title="Ran pnpm lint" output="ok" /></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Names and state.">
+
+- The title is the accessible name and carries the state; icons are `aria-hidden`.
+- The output is a focusable `pre` so it can be scrolled with the keyboard.
+- The running shimmer stops under `prefers-reduced-motion`.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

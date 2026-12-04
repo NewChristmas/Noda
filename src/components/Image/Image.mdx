@@ -1,0 +1,130 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Image.stories';
+import { Image } from './Image';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Image"
+  description="An image with a fixed aspect ratio, loading and error states."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The frame is a neutral surface, so the picture, the skeleton and the fallback share one shape.">
+
+<TokenTable rows={[
+  ['Frame', 'bg/secondary', 'Behind the picture; visible while loading and on error'],
+  ['Loading', 'Skeleton', 'Shimmer over the whole frame, `aria-busy` on the container'],
+  ['Error', 'icon/secondary', '`image-broken` icon on `bg/secondary`'],
+  ['Overlay', 'bg/scrim', 'Gradient from the bottom, transparent from 65 % up'],
+  ['Overlay text', 'color/neutral/50', 'Primitive. Bottom start, 24 px padding'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The corner radius follows the shape mode (`data-shape`) unless `radius` is set.">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/image/container', 'radius/20 in the default shape mode; `radius` accepts any CSS length'],
+  ['Aspect ratio', '—', '`1/1`, `4/3` (default), `3/2`, `16/10`, `16/9`, `2/1`, `3/4`, `2/3`, `9/16`'],
+  ['Fit', '—', '`object-fit: cover`, the picture is cropped, never stretched'],
+  ['Overlay padding', 'spacing/24', 'Around the overlay content'],
+]} />
+
+</Section>
+
+<Section title="States" description="The image follows the load of `src`.">
+
+A Skeleton shimmer while loading, then the picture, or `image-broken` on `bg/secondary` if loading fails. Set `state` to force one, for docs and tests.
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Ratio → `aspectRatio`, State → `state` (also derived from `onLoad` and `onError`), Overlay → `overlay`, Radius → `radius`. Image also accepts every `<img>` attribute.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick the ratio from the layout.">
+
+- Pick the ratio from the layout, not from the photo, and keep one ratio per list or grid so rows line up.
+- The picture is cropped (`object-fit: cover`), never stretched.
+- Turn on `overlay` only when text sits on the image, and keep the text short.
+
+</Section>
+
+<Section title="Ratios" description="Match the ratio to where the image is used.">
+
+| Ratio | Use |
+|---|---|
+| `1/1` | Avatars, product tiles, thumbnails |
+| `4/3` · `3/2` | Cards, galleries |
+| `16/10` · `16/9` · `2/1` | Banners, video, card covers |
+| `3/4` · `2/3` · `9/16` | Portrait photos, stories |
+
+<Frame of={Stories.Ratios} />
+
+</Section>
+
+<Section title="Error state" description="Always design for the error state.">
+
+A broken image is common on slow networks.
+
+</Section>
+
+<Section title="Overlay" description="`overlay` adds a `bg/scrim` gradient for text on top.">
+
+Children are drawn on top at the bottom start, in `text/inverse`. Check white text against the lightest part of the photo and aim for 4.5:1.
+
+<Frame of={Stories.WithOverlay} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="flex gap-8"><div className="w-80"><Image src="" alt="" state="loaded" aspectRatio="4/3" /></div><div className="w-80"><Image src="" alt="" state="loaded" aspectRatio="4/3" /></div></div>}
+  doText="Use one ratio in a grid."
+  dontExample={<div className="flex items-start gap-8"><div className="w-80"><Image src="" alt="" state="loaded" aspectRatio="4/3" /></div><div className="w-80"><Image src="" alt="" state="loaded" aspectRatio="2/3" /></div></div>}
+  dontText="Don’t mix ratios in one row."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="`alt` is required.">
+
+- **Informative image:** `alt` describes the content in context (“Visa card ending 4421”). **Decorative:** `alt=""`.
+- **Error state:** the `alt` is kept and the fallback icon is decoration.
+- **Loading:** the container has `aria-busy` while the picture loads.
+- **Overlay text** is real text, not part of the picture.
+
+</Section>
+
+<Section title="Contrast" description="Text on the overlay must be checked against the photo.">
+
+<Callout tone="warning" title="Text on images">Check white text against the lightest part of the photo and aim for 4.5:1.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

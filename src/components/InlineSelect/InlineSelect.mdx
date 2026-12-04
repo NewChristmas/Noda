@@ -1,0 +1,136 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './InlineSelect.stories';
+import { InlineSelect } from './InlineSelect';
+import { ListBoxItem } from '../ListBox/ListBox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Inline Select"
+  description="A ghost select that sits inside text, headers and breadcrumbs."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A transparent trigger with state layers and an overlay popover.">
+
+<TokenTable rows={[
+  ['Trigger', ['text/primary', 'icon/tertiary'], 'Transparent background; indicator is caret-up-down by default'],
+  ['Hover', 'bg/state/hover', 'State layer on the trigger'],
+  ['Pressed / open', 'bg/state/pressed', 'State layer while pressed or while the popover is open'],
+  ['Popover', 'bg/overlay', 'Background of the list'],
+  ['Disabled', ['text/disabled', 'icon/disabled'], 'Text and icon'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Shape tokens follow `data-shape`; the popover sits 8 px from the trigger.">
+
+<MeasureTable rows={[
+  ['Trigger radius', 'shape/inline-select/trigger-container', 'radius/8 in the default shape mode'],
+  ['Popover radius', 'shape/inline-select/popover-container', 'radius/16 in the default shape mode'],
+  ['Max width', '—', '192 px; longer values truncate'],
+  ['Popover offset', '—', '8 px from the trigger'],
+  ['Gap', 'spacing/4', 'Between start content, value and indicator'],
+  ['Avatar / icon', '—', 'Avatar (square) 20 px'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Start → `startContent`; Indicator → `indicator` (default caret-up-down); Selection → `selectionMode`; Placement → `placement`; Open → `isOpen` / `defaultOpen`; State → `isDisabled` and `data-*` attributes on the trigger (hovered, focus-visible, pressed). Also accepts every [React Aria Select](https://react-spectrum.adobe.com/react-aria/Select.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it where a full select field would be too heavy.">
+
+Use Inline Select where a full select field would be too heavy: a team or workspace switcher in a header, a breadcrumb, a sentence. For a form field with a label use [Select](?path=/docs/selection-select--docs).
+
+- Short values that fit 192 px; longer ones truncate.
+- Show the current value, never a placeholder.
+- Use an avatar or icon only when it helps recognition.
+
+<Frame of={Stories.InSentence} />
+
+</Section>
+
+<Section title="Start content" description="`startContent` adds an avatar (square, 20) or an icon before the value.">
+
+<Frame of={Stories.WithAvatar} />
+
+<Frame of={Stories.WithIcon} />
+
+</Section>
+
+<Section title="Placement" description="`placement` is `bottom end` (default), `bottom start`, `top end` or `top start`.">
+
+Use a top placement near the bottom edge. The popover sits 8 px from the trigger.
+
+<Frame of={Stories.OpenBottomStart} />
+
+</Section>
+
+<Section title="Multiple selection" description="`selectionMode` set to `multiple` shows “First +N”, and the list stays open on select.">
+
+<Frame of={Stories.Multiple} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<InlineSelect aria-label="Do" defaultSelectedKey="a"><ListBoxItem id="a">Northwind Labs</ListBoxItem></InlineSelect>}
+  doText="Use it for quiet switching inside headers and sentences."
+  dontExample={<InlineSelect aria-label="Don’t" defaultSelectedKey="a"><ListBoxItem id="a">Northwind Labs</ListBoxItem></InlineSelect>}
+  dontText="Don’t use it as a labelled form field; use Select."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The same keys as Select.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens the list'],
+  ['↑ / ↓', 'Moves between options'],
+  ['Letters', 'Type-ahead'],
+  ['Esc', 'Closes and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Built on Select.">
+
+- A button with `aria-haspopup="listbox"` and `aria-expanded`, and a `role="listbox"` popup.
+- Give it an `aria-label` when there is no visible label.
+
+</Section>
+
+<Section title="Contrast" description="Trigger text passes WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/overlay' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

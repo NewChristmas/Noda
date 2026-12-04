@@ -1,0 +1,149 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './EmptyState.stories';
+import { EmptyState } from './EmptyState';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Empty State"
+  description="Explains why there is nothing to show and what to do next."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`variant` sets the icon, its color and the copy.">
+
+<TokenTable rows={[
+  ['no-data, no-results, no-access', ['bg/secondary', 'text/secondary'], 'Neutral icon badge'],
+  ['error', ['bg/status/danger-subtle', 'text/status/danger'], 'Icon badge'],
+  ['offline', ['bg/status/warning-subtle', 'text/status/warning'], 'Icon badge'],
+  ['first-use', ['bg/status/info-subtle', 'text/status/info'], 'Icon badge'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium (sm), Header/H5 (md), Header/H4 (lg)'],
+  ['Description', 'text/secondary', 'Paragraph/P3 (sm), Paragraph/P2 (md), Paragraph/P1 (lg)'],
+  ['outline', 'border/secondary', 'surface: 1 px border'],
+  ['background', 'bg/secondary', 'surface: filled'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Size sets the width, padding and icon badge. The surface radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'sm 280 px · md 360 px · lg 440 px'],
+  ['Padding', ['spacing/16', 'spacing/24', 'spacing/32'], 'sm · md · lg'],
+  ['Gap', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
+  ['Icon badge', '—', 'sm 40 px · md 56 px · lg 80 px'],
+  ['Actions gap', 'spacing/8', 'Between buttons'],
+  ['Corner radius', 'shape/empty-state/container', 'radius/24 in the default shape mode (outline and background surfaces)'],
+]} />
+
+</Section>
+
+<Section title="States" description="Types.">
+
+<Frame of={Stories.Types} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `variant`, Size → `size`, Description → `description`, Actions → `actions`, Surface → `surface`, Icon and Avatars → `media` with `EmptyState.Media`. The title is `title`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Say what happened and offer one way forward.">
+
+- Say what happened and offer one way forward.
+- One primary action at most; skip it if there is nothing to do.
+- Don’t blame the user; say what to do next.
+
+| Say | Action |
+|---|---|
+| What will appear here | Create the first item |
+| Nothing matches | Clear filters or search |
+| We could not load it | Try again |
+| Who can give access | Request access |
+| Why it is useful | Create, Learn more |
+
+</Section>
+
+<Section title="Types" description="`variant` sets the icon, its color and the copy: `no-data`, `no-results`, `error`, `offline`, `no-access`, `first-use`.">
+
+<Frame of={Stories.Types} />
+
+</Section>
+
+<Section title="Sizes and surface" description="Use `sm` inside tables and lists, `md` in cards and panels, `lg` on full pages.">
+
+| Size | Width | Icon badge | Title | Buttons |
+|---|---|---|---|---|
+| `sm` | 280 px | 40 px | Paragraph/P2 · Medium | `sm` |
+| `md` | 360 px | 56 px | Header/H5 | `md` |
+| `lg` | 440 px | 80 px | Header/H4 | `md` |
+
+`surface` is `none`, `outline` or `background`.
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Actions and media" description="One primary action, optionally one secondary.">
+
+`actions` takes your [Buttons](?path=/docs/buttons-button--docs): one primary, optionally one secondary. `media` replaces the icon badge; wrap avatars or an illustration in `EmptyState.Media`.
+
+<Frame of={Stories.TwoActions} />
+
+<Frame of={Stories.CustomMedia} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<EmptyState size="sm" title="Nothing found" description="Try another name or remove the filters." actions={<Button size="sm">Clear filters</Button>} />}
+  doText="Say what to do next."
+  dontExample={<EmptyState size="sm" variant="error" title="You did something wrong" />}
+  dontText="Don’t blame the user."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Plain content in the place of the missing list.">
+
+- The title is a heading: set `titleLevel` to fit the page (default 2).
+- The icon is `aria-hidden`.
+- For an error that replaces content after an action pass `role="alert"`; for “Nothing found” after a search, put the component in an `aria-live="polite"` region.
+
+</Section>
+
+<Section title="Contrast" description="Text and icon contrast pass WCAG AA on every surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/status/warning', bg: 'bg/status/warning-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

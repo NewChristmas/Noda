@@ -1,0 +1,138 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatListView.stories';
+import { ChatListView } from './ChatListView';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat List View"
+  description="Thread rows for chat sidebars and pickers, with title, preview and time, grouped by date."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Row colors by state.">
+
+<TokenTable rows={[
+  ['Row, hover', 'bg/state/hover', 'Pointer hover'],
+  ['Row, open thread', ['bg/state/selected', 'icon/status/info'], 'The row whose `id` equals `selectedKey`; `aria-current="page"`'],
+  ['Icon', 'icon/secondary', 'Row icon'],
+  ['Title', 'text/primary', 'Paragraph/P3 · Medium'],
+  ['Preview', 'text/secondary', 'Paragraph/P3'],
+  ['Time', 'text/tertiary', 'Caption/C2'],
+  ['Group title', 'text/secondary', 'Caption/C2 · Medium'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Row padding and radius by variant.">
+
+<MeasureTable rows={[
+  ['Default row padding', '—', '8 px vertical, 12 px horizontal'],
+  ['Default row radius', '—', '12 px'],
+  ['Compact row padding', 'spacing/8', 'All sides'],
+  ['Compact row radius', '—', '8 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Use `onSelectionChange` for threads that switch without navigation.">
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Row actions" description="`actions` on `ChatListView.Item` adds an icon button (rename, delete in a menu) that shows on hover and focus and replaces the time meanwhile.">
+
+It sits beside the link, never inside it. Give it a label that names the thread.
+
+<Frame of={Stories.WithRowActions} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, State → `selectedKey` (and `onSelectionChange`), Title and Preview → `ChatListView.Title` and `ChatListView.Preview`, Meta → `ChatListView.Meta`, Icon → `ChatListView.Icon`. Rows go in `ChatListView.Section` (`title`) as `ChatListView.Item` (`id`, `href`, `actions`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Switch between conversations.">
+
+- Use it in a sidebar to switch between conversations.
+- For files, contacts or settings use [List View](?path=/docs/data-display-list-view--docs).
+- Group threads by Today, Yesterday and Last 7 days.
+
+</Section>
+
+<Section title="Variants" description="`variant` sets the row layout.">
+
+| `variant` | Row |
+|---|---|
+| `default` | Icon, title, one-line preview and time. Padding 8 / 12, radius 12. |
+| `compact` | Icon, title and time on one line. Padding 8, radius 8. For narrow sidebars. |
+
+<Frame of={Stories.Compact} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatListView aria-label="Do" selectedKey="a" className="w-full"><ChatListView.Section title="Today"><ChatListView.Item id="a"><ChatListView.Icon /><ChatListView.Title>Streaming chat in React</ChatListView.Title><ChatListView.Meta>2h</ChatListView.Meta></ChatListView.Item></ChatListView.Section></ChatListView>}
+  doText="Mark the open thread with the active state."
+  dontExample={<ChatListView aria-label="Don’t" className="w-full"><ChatListView.Section title="Today"><ChatListView.Item id="a"><ChatListView.Icon /><ChatListView.Title>Streaming chat in React</ChatListView.Title><ChatListView.Meta>2h</ChatListView.Meta></ChatListView.Item></ChatListView.Section></ChatListView>}
+  dontText="Don’t leave the open thread looking like the others."
+/>
+
+- Truncate titles to one line.
+- Show relative time in `Meta`.
+- Use `compact` in sidebars narrower than about 200 px.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Threads are links.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between threads and row actions'],
+  ['Enter', 'Opens the thread'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Navigation landmark with date groups.">
+
+- A `nav` named “Chats” (change it with `aria-label`) holds one `ul` of links per date group; each group has an `h3` title.
+- The open thread has `aria-current="page"`. Pass `href` for real navigation.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'icon/status/info', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

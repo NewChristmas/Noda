@@ -1,0 +1,159 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Sheet.stories';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Sheet"
+  description="A panel that slides up from the bottom edge on mobile."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`Sheet.Header`, `Sheet.Body` and `Sheet.Footer` compose the panel.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'Elevation/Level 4'], 'The panel'],
+  ['Scrim', 'bg/scrim', 'Behind the panel'],
+  ['Handle', 'border/strong', '36 × 4 px grabber'],
+  ['Title', 'text/primary', 'Header/H5'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Detent heights and spacing. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'medium 440 px · large 760 px'],
+  ['Max width', '—', '768 px'],
+  ['Corner radius', 'shape/sheet/container', 'radius/36 in the default shape mode; attached rounds the top corners, inset all four'],
+  ['Inset gap', '—', '8 px from the edges'],
+  ['Handle', '—', '36 × 4 px, 8 px from the top'],
+  ['Body padding', 'spacing/24', 'Sides and bottom'],
+  ['Footer padding', ['spacing/24', 'spacing/36'], 'Sides · bottom, for the home indicator'],
+]} />
+
+</Section>
+
+<Section title="States" description="Inset variant at the large detent.">
+
+<Frame of={Stories.InsetLarge} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`; Detent → `detents`; Handle → `isDraggable`; Title · Close → `Sheet.Header` (`hideCloseButton`); Slot → `Sheet.Body`; Footer → `Sheet.Footer`. Open with `SheetTrigger` or `isOpen`/`onOpenChange`. Also accepts the [React Aria ModalOverlay](https://react-spectrum.adobe.com/react-aria/Modal.html) props.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Details, filters and quick actions on mobile.">
+
+| Use | Instead of |
+|---|---|
+| Details, filters, quick actions on mobile | Modal, which covers the page |
+| Content that grows from medium to large | Drawer on desktop and tablets |
+| Pickers and share targets | Popover, which is too small on touch screens |
+
+- Start at medium; let people drag to large.
+- Swipe down or tap the scrim to close, unless there are unsaved changes.
+- Keep one primary action in the footer.
+- Use `inset` on large phones and when the page behind should stay visible at the sides.
+
+</Section>
+
+<Section title="Modal on mobile" description="On small screens a Modal should become a bottom sheet.">
+
+On small screens a [Modal](?path=/docs/overlays-modal--docs) should become a bottom sheet. Render `Sheet` instead of `Modal` below your mobile breakpoint (for example with a `matchMedia` check) and reuse the same content; the Modal component itself does not switch.
+
+</Section>
+
+<Section title="Variant and detents" description="Attached or inset, medium or large.">
+
+| Variant | Look |
+|---|---|
+| `attached` | Edge to edge, top corners 36 |
+| `inset` | Floating, 8 from the edges, all corners 36 |
+
+| Detent | Height |
+|---|---|
+| `medium` | 440 px |
+| `large` | 760 px |
+
+<Frame of={Stories.InsetLarge} />
+
+</Section>
+
+<Section title="Detent switching" description="Pass `detents={['medium', 'large']}`: the sheet opens at the first one.">
+
+Dragging the handle up or down changes the height. Dragging down from the smallest detent closes the sheet. With two detents the handle is a button labelled “Expand” or “Collapse”.
+
+<Frame of={Stories.MediumAndLarge} />
+
+</Section>
+
+<Section title="Anatomy" description="Handle, header, body and footer.">
+
+Handle (36 × 4, `border/strong`, 8 from the top; `isDraggable={false}` removes it), `Sheet.Header` (H5 title, close button; padding 12/16/16/24), `Sheet.Body` (padding 0/24/24) and `Sheet.Footer` (one full-width primary button, 36 bottom for the home indicator). Surface: `bg/primary`, Elevation/Level 4.
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Button>Download receipt</Button>}
+  doText="One primary action in the footer."
+  dontExample={<><Button>Download</Button><Button variant="secondary">Share</Button></>}
+  dontText="Don’t stack several actions in the footer."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves into the sheet on open and returns to the trigger on close.">
+
+<KeyTable rows={[
+  ['Tab', 'Cycles inside the sheet; the page is inert'],
+  ['Esc', 'Closes'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The panel is a dialog.">
+
+- `role="dialog"`, `aria-modal`, named by the title.
+- The handle is never the only way to close: use the close button, Esc or the scrim.
+- Under reduced motion the sheet fades instead of sliding.
+
+</Section>
+
+<Section title="Contrast" description="Title and body text on the sheet surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,216 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Button.stories';
+import { Button } from './Button';
+import { PlusCircle } from 'lucevias';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Button"
+  description="Buttons let people take an action with a single press."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="The parts of a button. Markers and measurements are read from the rendered button, so they stay correct in code.">
+
+<Anatomy
+  parts={[
+    { part: 'button', name: 'Container', text: 'Holds the label and the icons. Sets the height, the fill and the corner radius.', side: 'right' },
+    { part: 'button > svg', name: 'Icon', text: 'Optional, before or after the label. Sized to the button size.', side: 'bottom' },
+    { part: 'button > span', name: 'Label', text: 'A verb of one to three words.', side: 'bottom' },
+  ]}
+  redlines={[
+    { part: 'button', kind: 'padding-left', token: 'spacing/16' },
+    { part: 'button', kind: 'gap', token: 'spacing/8' },
+  ]}
+>
+  <Button><PlusCircle /><span>Add item</span></Button>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Every visual property of a button maps to a semantic token, so the theme and the shape mode restyle all buttons at once.">
+
+<TokenTable rows={[
+  ['primary', ['bg/status/info', 'text/on-color'], 'Hover bg/state/info-hover, pressed bg/state/info-pressed'],
+  ['secondary', ['bg/tertiary', 'text/primary'], 'Hover and pressed add a state layer'],
+  ['tertiary', ['bg/secondary', 'text/primary'], 'Hover and pressed add a state layer'],
+  ['outline', ['border/strong', 'text/primary'], 'Hover border/strong-hover, state layer on hover and pressed'],
+  ['ghost', 'text/primary', 'State layer on hover and pressed'],
+  ['danger', ['bg/status/danger', 'text/on-color'], 'Hover bg/state/danger-hover, pressed bg/state/danger-pressed'],
+  ['danger-soft', ['bg/status/danger-subtle', 'text/status/danger'], 'State layer on hover and pressed'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px bg/primary gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid. Padding, gap and corner radius come from tokens.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Padding x', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'sm 4 px · md and lg 8 px'],
+  ['Icon size', '—', 'sm 16 px · md and lg 20 px'],
+  ['Text style', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm and md · lg'],
+  ['Corner radius', 'shape/button/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Disabled', '—', '50% opacity'],
+]} />
+
+</Section>
+
+<Section title="States" description="Hover, pressed and focus come from interaction. Disabled and pending are set with props.">
+
+<Frame of={Stories.Disabled} caption="Disabled: 50% opacity, skipped by keyboard focus." />
+
+</Section>
+
+<Section title="Props" description="All Figma properties map one to one to code props.">
+
+Variant → `variant`, Size → `size`, State → `isDisabled`, `isPending` and the `data-*` state attributes, Label, Start icon and End icon → `children`, Full width → `fullWidth`. Button also accepts every [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) prop, such as `onPress`, `type` and `form`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A button starts an action. A link goes somewhere.">
+
+- Use a button for an **action**: submit a form, open a dialog, start a process. For navigation to another page use a link.
+- Keep **one primary button** per view or section. It is the action you expect most people to take.
+- Order buttons by emphasis: primary, then secondary or outline, then ghost.
+- Start the label with a **verb** and keep it to one to three words: “Save changes”, “Delete project”.
+- For an icon without a label use [Icon Button](?path=/docs/buttons-icon-button--docs).
+
+</Section>
+
+<Section title="Choosing a variant" description="Seven variants, from the highest emphasis to the lowest, plus two destructive ones. Match the emphasis to the importance of the action.">
+
+| Variant | Use for |
+|---|---|
+| `primary` | The main action of the view: Save, Continue, Pay |
+| `secondary` | Alternative actions next to a primary one: Cancel, Back |
+| `tertiary` | Low-emphasis actions on busy screens |
+| `outline` | Secondary actions on colored or image backgrounds |
+| `ghost` | Toolbar actions, inline actions in cards and alerts |
+| `danger` | The final confirmation of a destructive action |
+| `danger-soft` | The entry point to a destructive action: “Delete…” that opens a confirmation |
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Sizes" description="Use md by default, sm in dense UI such as tables and toolbars, lg for the main call to action on marketing and onboarding screens.">
+
+Set `fullWidth` to stretch a button to its container, for example in a mobile form. The exact heights, padding and text styles are in the Specs tab.
+
+</Section>
+
+<Section title="Icons" description="Put any icon inside children, before or after the label; the button sizes it to the button size.">
+
+Icons come from [`lucevias`](https://luceviasicons.com), the design system’s own icon set (`import { PlusCircle } from 'lucevias'`): `<Button><PlusCircle />Add</Button>`. Put an icon at the start to clarify the action (plus for “Add”), at the end to show direction (arrow for “Next”, external link). Don’t use icons as decoration on every button in a group.
+
+<Frame of={Stories.WithIcons} />
+
+</Section>
+
+<Section title="Loading" description="Set isPending while the action runs.">
+
+The spinner replaces a leading icon, the label and the width stay the same, and repeated presses are blocked. Don’t disable the button instead of showing that it is pending: a disabled button does not tell the person that their press worked.
+
+<Frame of={Stories.Pending} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Button variant="secondary">Cancel</Button><Button>Save changes</Button></>}
+  doText="Pair one primary action with a secondary one."
+  dontExample={<><Button>Save</Button><Button>Publish</Button></>}
+  dontText="Don’t place two primary buttons side by side: people can’t tell which action matters."
+/>
+
+<DoDont
+  doExample={<><Button variant="secondary">Cancel</Button><Button variant="danger">Delete project</Button></>}
+  doText="Name the result of the action, especially when it is destructive."
+  dontExample={<><Button variant="secondary">No</Button><Button variant="danger">OK</Button></>}
+  dontText="Don’t use vague labels like OK or Yes for destructive actions."
+/>
+
+<Callout tone="warning" title="Destructive actions">Destructive actions need confirmation: use `danger-soft` to open the dialog and `danger` to confirm in it.</Callout>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Use cases" description="Button renders a native `<button>` through React Aria, with press, hover and focus handling that works the same for mouse, touch and keyboard.">
+
+- Reach every button with the keyboard and activate it without a mouse.
+- Hear the name and the state of a button read aloud, including when it is pending.
+- Press a button with a pointer or touch.
+
+</Section>
+
+<Section title="Keyboard" description="Every button is reachable with the keyboard.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the button'],
+  ['Enter / Space', 'Activates the button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Keep the accessible name stable while the state changes.">
+
+- **Pending.** Keep the accessible name while the spinner shows; the spinner is announced as “Pending”.
+- **Disabled.** A disabled button is skipped by keyboard focus. If people need to find out why an action is unavailable, keep the button enabled and explain the reason instead.
+- **Toggle.** For a button that switches a state on and off, use Toggle Button (`aria-pressed`), not Button.
+
+</Section>
+
+<Section title="Focus" description="The focus ring appears on keyboard focus only, not on click.">
+
+The ring is 2 px `border/focus` with a 2 px `bg/primary` gap.
+
+</Section>
+
+<Section title="Contrast" description="Label contrast passes WCAG 2.2 AA for every variant in both themes. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/primary', bg: 'bg/tertiary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/status/danger' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Interactive areas should be at least 44 × 44 px on touch screens (24 × 24 px is the WCAG 2.2 AA minimum). Dashed zones show the 44 px target over each size.">
+
+<TouchTarget>
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+</TouchTarget>
+
+<Callout tone="warning" title="Small buttons">`sm` buttons are 32 px tall: keep a 44 px touch area around them on touch screens.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

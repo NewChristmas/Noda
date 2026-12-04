@@ -1,0 +1,53 @@
+import type { Preview } from '@storybook/react-vite';
+import { Primary, Stories, Title } from '@storybook/addon-docs/blocks';
+import { light } from './theme';
+import '../src/styles/index.css';
+import './docs.css';
+import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
+
+// Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element | null)?.closest?.('a[href]')) e.preventDefault();
+  }, true);
+  document.addEventListener('submit', (e) => e.preventDefault(), true);
+}
+
+const preview: Preview = {
+  // Every component gets a docs page: title, main example, then all stories with their code.
+  tags: ['autodocs'],
+  globalTypes: {
+    theme: { description: 'Semantic mode', toolbar: { title: 'Theme', items: ['light', 'dark'], dynamicTitle: true } },
+    shape: { description: 'Shape mode', toolbar: { title: 'Shape', items: ['default', 'sharp', 'rounded', 'pill'], dynamicTitle: true } },
+  },
+  initialGlobals: { theme: 'light', shape: 'default' },
+  decorators: [
+    (Story, { globals }) => {
+      // Theme and shape live on <html> so portalled overlays (tooltips, popovers) follow them too.
+      document.documentElement.dataset.theme = globals.theme;
+      document.documentElement.dataset.shape = globals.shape;
+      return (
+        <TooltipProvider>
+          <Story />
+        </TooltipProvider>
+      );
+    },
+  ],
+  parameters: {
+    layout: 'centered',
+    // axe violations fail the story tests (npm test).
+    a11y: { test: 'error' },
+    docs: {
+      // Docs colors come from Noda tokens (docs.css) and follow the Theme switch, not the OS.
+      theme: light,
+      page: () => (
+        <>
+          <Title />
+          <Primary />
+          <Stories />
+        </>
+      ),
+    },
+  },
+};
+export default preview;

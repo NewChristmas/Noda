@@ -1,0 +1,97 @@
+import { useState, type ReactNode } from 'react';
+import { Dialog, type ModalOverlayProps } from 'react-aria-components';
+import { ModalBody, ModalContainer, ModalHeader, ModalOverlay, ModalTrigger, type ModalHeaderProps } from '../Modal/Modal';
+
+export { ModalTrigger as SheetTrigger };
+
+export type SheetVariant = 'attached' | 'inset';
+export type SheetDetent = 'medium' | 'large';
+
+const heights: Record<SheetDetent, string> = { medium: 'h-440', large: 'h-760' };
+const variants: Record<SheetVariant, { layout: string; shape: string }> = {
+  attached: { layout: 'items-end justify-center overflow-hidden bg-scrim', shape: 'rounded-t-(--shape-sheet-container)' },
+  inset: { layout: 'items-end justify-center overflow-hidden bg-scrim p-8', shape: 'rounded-(--shape-sheet-container)' },
+};
+
+export interface SheetProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
+  /** Figma "Variant": attached (edge to edge) or inset (floating, 8 from the edges). */
+  variant?: SheetVariant;
+  /** Figma "Detent": medium 440, large 760. The first one is the initial height; with two the user can move between them. */
+  detents?: SheetDetent[];
+  /** Figma "Handle": show the handle and allow dragging it (down closes). */
+  isDraggable?: boolean;
+  /** Accessible name when there is no `Sheet.Header`. */
+  'aria-label'?: string;
+  children?: ReactNode;
+}
+
+/** Figma Sheet: a bottom panel for mobile. Compose with `Sheet.Header`, `Sheet.Body`, `Sheet.Footer`; open via `SheetTrigger` or `isOpen`. */
+export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable = true, children, 'aria-label': ariaLabel, ...props }: SheetProps) {
+  const [step, setStep] = useState(0);
+  const [drag, setDrag] = useState<{ from: number; dy: number } | null>(null);
+  const v = variants[variant];
+  const last = detents.length - 1;
+  const dragging = drag && drag.dy > 0;
+  return (
+    <ModalOverlay isDismissable {...props} layout={v.layout}>
+      <ModalContainer
+        size="none"
+        shape={v.shape}
+        motion="transition-[opacity,translate,height] duration-(--duration-medium) ease-enter data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0 motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full motion-reduce:transition-[opacity]"
+        className={`max-w-768 ${heights[detents[step]]}`}
+        style={dragging ? { translate: `0 ${drag.dy}px`, transition: 'none' } : undefined}
+      >
+        <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
+          {({ close }) => (
+            <>
+              {isDraggable &&
+                (last > 0 ? (
+                  <button
+                    type="button"
+                    aria-label={step < last ? 'Expand' : 'Collapse'}
+                    onClick={() => setStep(step < last ? step + 1 : step - 1)}
+                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: e.clientY, dy: 0 }); }}
+                    onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
+                    onPointerUp={() => {
+                      if (drag && drag.dy > 60) step > 0 ? setStep(step - 1) : close();
+                      else if (drag && drag.dy < -60 && step < last) setStep(step + 1);
+                      setDrag(null);
+                    }}
+                    className="focus-visible:focus-ring touch-none mx-auto rounded-full flex shrink-0 items-center py-8 outline-none"
+                  >
+                    <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
+                  </button>
+                ) : (
+                  <span
+                    aria-hidden
+                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: e.clientY, dy: 0 }); }}
+                    onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
+                    onPointerUp={() => { if (drag && drag.dy > 60) close(); setDrag(null); }}
+                    className="touch-none mx-auto flex shrink-0 py-8"
+                  >
+                    <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
+                  </span>
+                ))}
+              {children}
+            </>
+          )}
+        </Dialog>
+      </ModalContainer>
+    </ModalOverlay>
+  );
+}
+
+/** Figma "Title" and close; padding 12 / 16 / 16 / 24. Same props as `ModalHeader` (`hideCloseButton` is Figma "Close"). */
+Sheet.Header = function SheetHeader(props: ModalHeaderProps) {
+  return <div className="pt-12 pr-16 pb-16 pl-24"><ModalHeader closeClassName="rounded-full bg-secondary data-hovered:bg-tertiary! data-pressed:bg-tertiary!" {...props} /></div>;
+};
+
+/** Figma "Slot". */
+Sheet.Body = function SheetBody({ children, className }: { children?: ReactNode; className?: string }) {
+  return <ModalBody className={`flex-1 px-24 pb-24 ${className ?? ''}`}>{children}</ModalBody>;
+};
+
+/** Figma "Footer": one full-width primary button; bottom 36 for the home indicator. */
+Sheet.Footer = function SheetFooter({ children }: { children?: ReactNode }) {
+  return <div className="flex flex-col px-24 pb-36 [&>*]:w-full">{children}</div>;
+};

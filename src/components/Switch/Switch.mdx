@@ -1,0 +1,156 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Switch.stories';
+import { Switch } from './Switch';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Switch"
+  description="Switches turn a setting on or off right away."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A capsule knob on a long track. Off uses a neutral track, on uses the brand fill.">
+
+<TokenTable rows={[
+  ['Off track', 'bg/strong', 'Hover and pressed add a state layer'],
+  ['On track', 'bg/status/info', 'Hover and pressed bg/state/info-hover'],
+  ['Disabled track', ['bg/tertiary', 'bg/status/info-muted'], 'Off · on'],
+  ['Knob', 'bg/primary', 'Shadow from `effect/shadow-key`, removed when disabled'],
+  ['Thumb icon', ['icon/status/info', 'icon/secondary'], 'Check (on) · cross (off)'],
+  ['Label', 'text/primary', 'Paragraph/P2 in sm, Paragraph/P1 in md and lg; text/disabled when disabled'],
+  ['Description', 'text/secondary', 'Paragraph/P3 in sm, Paragraph/P2 in md and lg'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Proportions follow iOS 26: the track is about 2.3× its height and the knob about 1.6× wider than tall, with a 2 px inset.">
+
+<MeasureTable rows={[
+  ['Track', '—', 'sm 44 × 20 px · md 54 × 24 px · lg 64 × 28 px'],
+  ['Knob', '—', 'sm 26 × 16 px · md 32 × 20 px · lg 38 × 24 px'],
+  ['Pressed knob width', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Gap to label', 'spacing/8', 'Between track and label'],
+  ['Corner radius', ['shape/switch/track', 'shape/switch/thumb'], 'radius/80 in the default shape mode; follows `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="States" description="When pressed, the knob stretches toward the travel direction and keeps its 2 px inset.">
+
+<Frame of={Stories.AllStates} />
+
+</Section>
+
+<Section title="Motion" description="The knob slides and the track color cross-fades together with `easing/standard`.">
+
+The knob slide uses `duration/medium`, the track color uses `duration/fast`. While pressed the knob grows wider (32, 40 and 48 px for `sm`, `md` and `lg`). Motion is switched off when the system asks for reduced motion.
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Selected → `isSelected` / `defaultSelected`, State → `isDisabled` (hover, pressed and focus come from interaction), Size → `size`, Label → `children`, Description → `description`, Thumb icon → `thumbIcon`, Label placement → `labelPlacement`. Switch also accepts every [React Aria Switch](https://react-spectrum.adobe.com/react-aria/Switch.html) prop, such as `onChange`, `name` and `value`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A switch acts immediately, like a light switch.">
+
+- A switch acts **immediately**, like a light switch. Use it for settings that apply without a Save button.
+- In a form that is submitted later, use a [Checkbox](?path=/docs/forms-checkbox--docs). To pick one of several options, use [Radio](?path=/docs/forms-radio--docs).
+- The label names the **setting**, not the action: “Face ID”, not “Turn on Face ID”.
+- In settings lists put the label on the left and the switch on the right edge with `labelPlacement="start"`.
+
+</Section>
+
+<Section title="Sizes" description="Pick `md` by default and `sm` in dense UI.">
+
+| Size | Track | Knob | Label |
+|---|---|---|---|
+| `sm` | 44 × 20 px | 26 × 16 px | Paragraph/P2 |
+| `md` | 54 × 24 px | 32 × 20 px | Paragraph/P1 |
+| `lg` | 64 × 28 px | 38 × 24 px | Paragraph/P1 |
+
+</Section>
+
+<Section title="Thumb icon and label position" description="`thumbIcon` adds a check (on) or a cross (off) inside the knob. `labelPlacement` puts the label before (`start`) or after (`end`, the default) the control.">
+
+Use the thumb icon when the state must read without color, or when the switch sits on a busy surface.
+
+<Frame of={Stories.WithThumbIcon} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Switch defaultSelected>Dark theme</Switch>}
+  doText="Name the setting."
+  dontExample={<Switch defaultSelected>Turn dark theme on/off</Switch>}
+  dontText="Don’t describe the action or the state in the label."
+/>
+
+<DoDont
+  doExample={<Switch defaultSelected description="Save the change from every card payment.">Round-ups</Switch>}
+  doText="Explain the effect in the description when it is not obvious."
+  dontExample={<Switch>I accept the terms</Switch>}
+  dontText="Don’t use a switch for choices that need a Save button. Use a Checkbox."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Switch renders a native checkbox input with the `switch` role through React Aria, with the label as part of the target.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the switch'],
+  ['Space', 'Toggles the switch'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the setting and announce slow changes.">
+
+- **Label.** Always show a label tied to the switch. Without one, set `aria-label`.
+- **Slow changes.** If the change takes time, show progress and announce the result with `aria-live`.
+- **Focus.** The focus ring (2 px `border/focus` with a 2 px gap) appears on keyboard focus only.
+
+</Section>
+
+<Section title="Contrast" description="The on track passes 3:1 on `bg/primary` (WCAG 1.4.11, 5.06). The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+  { fg: 'text/primary', bg: 'bg/primary' },
+]} />
+
+<Callout tone="warning" title="Off track">The off track is light, like on iOS: the knob position still shows the state, but the track alone is below 3:1. Always pair the switch with a visible label.</Callout>
+
+</Section>
+
+<Section title="Touch target" description="Even `lg` is 28 px tall.">
+
+Make the whole row clickable and at least 44 px tall, and keep two switches at least `spacing/8` apart.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

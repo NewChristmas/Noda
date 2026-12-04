@@ -1,0 +1,179 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Table.stories';
+import { Table } from './Table';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Table"
+  description="A data table: header, rows of typed cells, selection, sorting and a footer with pagination."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The header sits on a `bg/secondary` frame; the body is a `bg/primary` card.">
+
+<TokenTable rows={[
+  ['Frame and header', 'bg/secondary', 'Wraps the table with 4 px padding'],
+  ['Header label', 'text/secondary', 'Paragraph/P3 · Medium'],
+  ['Sort arrow', ['icon/primary', 'icon/tertiary'], 'Sorted column · other sortable columns'],
+  ['Row', ['bg/primary', 'border/secondary'], '1 px divider under each row, none under the last'],
+  ['Cell text', 'text/primary', 'Paragraph/P2'],
+  ['striped', 'bg/secondary', 'Every second row'],
+  ['Row hover', 'state-hover', 'State layer on the row'],
+  ['Row selected', 'bg/status/info-subtle', 'Row fill'],
+  ['Row disabled', '—', '50% opacity'],
+  ['Group row', ['bg/primary', 'text/secondary'], 'Paragraph/P3, 32 px high'],
+  ['Footer', 'text/secondary', 'Paragraph/P3'],
+  ['Focus ring', 'border/focus', '2 px inset, keyboard focus only'],
+  ['Resize handle', 'border/strong', '2 × 16 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Row height', '—', 'sm 40 px · md 48 px · lg 56 px'],
+  ['Header height', '—', 'default 44 px · compact 32 px'],
+  ['Cell padding', 'spacing/16', 'Horizontal'],
+  ['Selection column', '—', '48 px'],
+  ['Frame radius', 'shape/table/container', 'radius/20 in the default shape mode'],
+  ['Body radius', 'shape/table/body', 'radius/16 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Sizes" description="Row height follows `size`.">
+
+Pick `sm` for dense data and keep the height constant across the table.
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="States" description="Selected rows and the empty and loading states.">
+
+`selectionMode` adds a checkbox column: the header checkbox selects all and shows the indeterminate state. `selectedKeys` sets the selected rows and `disabledKeys` the disabled ones. Show the selected count in the footer.
+
+<Frame of={Stories.RowSelection} />
+
+Without rows the body shows an empty state; pass `renderEmptyState` to `Table.Body` for your own. While loading show skeleton rows and set `aria-busy` on the table.
+
+<Frame of={Stories.Empty} />
+
+<Frame of={Stories.Loading} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and parts.">
+
+Figma Variant → `variant`, Header → `header`, Size → `size`, Footer → `footer` (use `Table.Footer`), Type → the content of `Table.Cell`, Sort → `allowsSorting` on `Table.Column`, State → `selectedKeys` and `disabledKeys`. Parts: `Table.Header`, `Table.Column`, `Table.Body`, `Table.Row`, `Table.Cell`, `Table.GroupRow`, `Table.Footer`. `Table` accepts every [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A table compares records that share the same fields.">
+
+- Use a table to **compare records** that share the same fields, with sorting and selection.
+- For one record per line (mobile, one main line) use [List Item](?path=/docs/data-display-list-item--docs). For visual items use cards.
+- For column resizing, pinned columns, inline editing and bulk actions use [Data Grid](?path=/docs/data-display-data-grid--docs), which is built on this table.
+
+</Section>
+
+<Section title="Variants" description="Pick the variant by the width and the grouping of the data.">
+
+| `variant` | Use for |
+|---|---|
+| `plain` | Short tables where dividers are enough |
+| `striped` | Wide tables with many columns: the stripes help the eye follow a row |
+| `grouped` | Rows that share a date or category; a `Table.GroupRow` heads each set |
+
+`header="compact"` makes the header row 32 px high instead of 44, for dense dashboards.
+
+<Frame of={Stories.Striped} />
+
+<Frame of={Stories.Grouped} />
+
+<Frame of={Stories.CompactHeader} />
+
+</Section>
+
+<Section title="Sorting" description="Set `allowsSorting` on a column (Figma “Sort”).">
+
+Control the order with `sortDescriptor` and `onSortChange`. The header shows an arrow for the sorted column and the table exposes `aria-sort`. Sort on one column at a time.
+
+<Frame of={Stories.Sorting} />
+
+</Section>
+
+<Section title="Sticky header" description="Set `maxHeight` and the body scrolls under the header.">
+
+<Frame of={Stories.StickyHeader} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Table aria-label="Do" size="sm" className="w-full"><Table.Header><Table.Column isRowHeader>Name</Table.Column><Table.Column align="end">Amount</Table.Column></Table.Header><Table.Body><Table.Row id="a"><Table.Cell>Coffee Lab</Table.Cell><Table.Cell align="end">−450 ₽</Table.Cell></Table.Row></Table.Body></Table>}
+  doText="Right-align numbers and their headers."
+  dontExample={<Table aria-label="Don’t" size="sm" className="w-full"><Table.Header><Table.Column isRowHeader>Name</Table.Column><Table.Column>Amount</Table.Column></Table.Header><Table.Body><Table.Row id="a"><Table.Cell>Coffee Lab</Table.Cell><Table.Cell>−450 ₽</Table.Cell></Table.Row></Table.Body></Table>}
+  dontText="Don’t left-align numbers: the digits stop lining up."
+/>
+
+- Put the most important column first and actions last.
+- Show skeleton rows while loading and an empty state when there is no data.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Table is a React Aria `Table`: a real `<table>` with column headers. Give it an `aria-label`.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into and out of the table'],
+  ['↑ / ↓ / ← / →', 'Move between cells'],
+  ['Space', 'Selects or clears the focused row'],
+  ['Enter', 'Sorts by the focused column header'],
+]} />
+
+Rows are focusable with arrow keys when the table is selectable or sortable.
+
+</Section>
+
+<Section title="Screen readers" description="State is exposed with ARIA attributes.">
+
+- **Sorting.** The sorted header has `aria-sort`.
+- **Selection.** Rows have `aria-selected`; the header checkbox selects all.
+- **Row actions.** Icon buttons need a label such as “Edit Coffee Lab”.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

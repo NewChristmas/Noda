@@ -1,0 +1,113 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Marker.stories';
+import { Marker, MarkerContent } from './Marker';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Marker"
+  description="A line in a stream that is not a message: a date, a new-messages divider or a checkpoint."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Two rules around a centred label.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=marker]', name: 'Container', text: 'Full-width row, 16 px minimum height.' },
+    { part: '[data-slot=marker-content]', name: 'Content', text: 'Label, centred in the separator variant.', side: 'bottom' },
+  ]}
+>
+  <div className="w-300 p-24"><Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours.">
+
+<TokenTable rows={[
+  ['Label', 'text/secondary', 'Paragraph/P2'],
+  ['Line', 'border/secondary', '1 px, separator and border variants'],
+  ['Icon', 'icon/secondary', '16 px, via `MarkerIcon`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes and spacing.">
+
+<MeasureTable rows={[
+  ['Min height', '—', '16 px'],
+  ['Gap', 'spacing/8', 'Between icon and label'],
+  ['Line gap', 'spacing/4', 'Between label and line'],
+  ['Border variant', 'spacing/8', 'Padding below the label'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Same names as shadcn.">
+
+`variant` default | separator | border, parts `MarkerIcon` and `MarkerContent`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Structure in a stream.">
+
+- Date breaks, unread dividers, session starts and checkpoints.
+- Not for messages or alerts.
+
+</Section>
+
+<Section title="Variants" description="default, separator and border.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="With icon" description="`MarkerIcon` is decorative.">
+
+<Frame of={Stories.WithIcon} />
+
+</Section>
+
+<Section title="Link" description="A link inside the content is underlined.">
+
+<Frame of={Stories.Link} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="A marker is plain text.">
+
+- Icons are `aria-hidden`; the label carries the meaning.
+- Put `role="separator"` on a marker only when it has no interactive content.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'border/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

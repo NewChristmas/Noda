@@ -1,0 +1,114 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './RadioButton.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Radio Button"
+  description="A radio inside a selectable card: icon, label, description."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The card border carries the state.">
+
+<TokenTable rows={[
+  ['Card', ['bg/primary', 'border/secondary'], 'Resting'],
+  ['Hover', 'border/strong', 'Not selected, not disabled'],
+  ['Selected', 'border/focus', '2 px border (1 px plus a 1 px inset)'],
+  ['Invalid', 'border/status/danger', 'Replaces the border colour'],
+  ['Disabled', ['bg/secondary', 'text/disabled'], 'Icon uses icon/disabled'],
+  ['Label', 'text/primary', 'Paragraph/P1'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Icon', ['text/secondary', 'text/status/info'], 'Resting · selected'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Padding and gap are the same in both layouts.">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/radio-button/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Padding', 'spacing/16', '16 px on all sides'],
+  ['Gap', 'spacing/12', 'Between icon, text and control'],
+  ['Icon size', '—', '20 px'],
+  ['Group gap', 'spacing/8', 'Between cards in a group'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Selected → the group’s `value` (a card is selected when its `value` matches), State → `isDisabled`, Label and Description → `children` and `description`, Start icon → `icon`, Indicator → `indicator`, Layout → `layout` (and `className`), Group Orientation → `orientation`, Group Orientation grid → `layout="grid"` on the group, Slot → `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The choice matters and each option needs context.">
+
+- Use when the choice matters and each option needs context: card type, delivery, tariff. Pick 2–5 options.
+- For short labels use a radio list; for views use a segmented control.
+- Preselect the safest or most common option.
+
+</Section>
+
+<Section title="Layouts" description="`row` puts the icon, the text and the control in a row. `card` stacks the icon above the text for icon cards.">
+
+In the `card` layout the control moves to the top corner. Set `indicator={false}` to remove the control: the border still shows the selection.
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="States" description="The border goes from resting to hover to selected. Keyboard focus adds the focus ring.">
+
+Selection is shown by the border and the dot, never by colour alone.
+
+<Frame of={Stories.Selected} />
+
+</Section>
+
+<Section title="Groups" description="`RadioButtonGroup` stacks the cards and adds a label, a description and an error message.">
+
+Set `orientation` to vertical or horizontal. Use horizontal only for 2–3 short options. Use `layout="grid"` to wrap cards into a grid.
+
+<Frame of={Stories.GroupGrid} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The cards form one radio group.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus into the group'],
+  ['← / → / ↑ / ↓', 'Move and select'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Built on the React Aria Radio and RadioGroup.">
+
+- A native `input type="radio"` inside a label, so the whole card is the click target.
+- The group is a `radiogroup` with the label as its name. The description is part of the label text.
+- Keep descriptions to one line and parallel across cards.
+- Contrast of the selected border (`border/focus`) passes 3:1; the resting border is decorative.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

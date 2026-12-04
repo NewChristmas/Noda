@@ -1,0 +1,152 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './LineChart.stories';
+import { Sparkline } from './LineChart';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Line Chart"
+  description="Change over time for one to three series on one axis."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Colors are assigned by position from `chart/series-1…6` (sky, orange, teal, indigo, lime, pink) and a filter never repaints them: index series by the full list.">
+
+<TokenTable rows={[
+  ['Series 1 to 6', 'chart/series-1', 'Line and legend marker, by position'],
+  ['Crosshair', 'border/strong', 'Hover state'],
+  ['Marker ring', 'bg/primary', '2 px ring around the 10 px hover marker'],
+  ['Comparison line', '—', 'Dashed neutral line from `strokeDasharray` (`comparisonDash`) and `comparisonColor`'],
+  ['Sparkline up', '—', '`trend="up"`: success'],
+  ['Sparkline down', '—', '`trend="down"`: danger'],
+  ['Sparkline neutral', 'chart/series-1', '`trend="neutral"`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Hover marker size.">
+
+<MeasureTable rows={[
+  ['Hover marker', '—', '10 px with a 2 px ring'],
+]} />
+
+</Section>
+
+<Section title="States" description="`activeIndex` shows the hover state: crosshair, markers and a Chart Tooltip. Without it the chart shows the tooltip on pointer hover.">
+
+<Frame of={Stories.Hover} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`, comparison → `series[].strokeDasharray`, Sparkline → `Sparkline`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Lines show continuous change.">
+
+- Use lines for continuous change: trends over days and months. For discrete categories use Bar Chart.
+- Up to four series. For more, use small multiples.
+- Two measures of different scale go into two charts, never a second y-axis.
+- Start the y-axis at zero for amounts of money (the chart does).
+
+</Section>
+
+<Section title="Series" description="One series for a headline measure, up to three to compare.">
+
+<Frame of={Stories.ThreeSeries} />
+
+</Section>
+
+<Section title="Comparison" description="Give a series `strokeDasharray` (`comparisonDash`) and `comparisonColor` for a dashed neutral line, such as last month.">
+
+<Frame of={Stories.Comparison} />
+
+</Section>
+
+<Section title="Legend and grid" description="`legend` and `grid` are on by default. Keep the legend on for two or more series.">
+
+<Frame of={Stories.NoLegendNoGrid} />
+
+</Section>
+
+<Section title="Sparkline" description="A tiny line or area for KPIs and tables, with no axes or tooltip.">
+
+`type` is `line` or `area`; `trend` is `up` (success), `down` (danger) or `neutral` (series 1). Without `label` it is decoration (`aria-hidden`): the numbers next to it carry the meaning.
+
+<Frame of={Stories.Sparklines} />
+
+<DoDont
+  doExample={<Sparkline data={[20, 24, 22, 30, 27, 36, 33, 42, 40]} trend="up" label="Up over nine days" />}
+  doText="Let the sparkline color follow the trend, and put the number next to it."
+  dontExample={<Sparkline data={[20, 24, 22, 30, 27, 36, 33, 42, 40]} trend="down" label="Up over nine days" />}
+  dontText="Don’t color a rising line as a decline."
+/>
+
+</Section>
+
+<Section title="Building on the chart foundation" description="Every chart (`Line`, `Area`, `Bar`, `Composed`, `Pie`, `Radar`, `Radial`) is built from `Chart/Chart.tsx`.">
+
+| Export | Use |
+|---|---|
+| `Chart` | Container: responsive, labelled `role="figure"`, legend above, data table below |
+| `seriesColor(i)` | `var(--color-chart-series-N)` for series index `i` |
+| `ChartLegend`, `legendItems` | Legend as real text |
+| `ChartDataTable` | Hidden table fallback with the same values |
+| `xAxisProps`, `yAxisProps`, `gridProps`, `tooltipProps`, `activeDot`, `chartMargin` | Token-styled Recharts defaults to spread |
+| `useChartAnimation`, `usePrefersReducedMotion` | Turn animation off under reduced motion |
+| `CartesianChartProps` | Shared prop names: `data`, `series`, `activeIndex`, `legend`, `grid` |
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Tab focuses the plot (Recharts `accessibilityLayer`, on in every chart).">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the plot'],
+  ['← / →', 'Move the active point and show its Chart Tooltip'],
+]} />
+
+
+</Section>
+
+<Section title="Screen readers" description="The data is available as text.">
+
+- The chart is a `role="figure"` with an `aria-label` that states the trend; write it as a sentence, not “Line chart”.
+- A visually hidden table lists the same values, so screen reader users get the data.
+- The legend names every color; color is never the only carrier.
+- Draw-in animation is off under reduced motion.
+
+<Callout tone="warning" title="No role=img on the plot">Do not wrap the plot in `role="img"`: a focusable child inside it fails axe (nested-interactive).</Callout>
+
+</Section>
+
+<Section title="Contrast" description="Lines need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

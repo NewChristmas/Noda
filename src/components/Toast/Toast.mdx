@@ -1,0 +1,173 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Toast.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Toast"
+  description="A short, temporary message about the result of an action."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Stack}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`variant` sets the surface; `type` sets the icon color.">
+
+<TokenTable rows={[
+  ['surface', ['bg/primary', 'border/secondary', 'text/primary'], 'Description in text/secondary; Elevation/Level 3'],
+  ['inverse', ['bg/inverse', 'text/inverse'], 'Elevation/Level 3'],
+  ['Icon (surface)', ['icon/secondary', 'icon/status/success', 'icon/status/warning', 'icon/status/danger'], 'default · success · warning · danger'],
+  ['Icon (inverse)', ['icon/inverse', 'icon/status/inverse-success', 'icon/status/inverse-warning', 'icon/status/inverse-danger'], 'default · success · warning · danger'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing and shape values. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'Up to 360 px, viewport minus 32 px on small screens'],
+  ['Padding', ['spacing/16', 'spacing/12'], '16 px left · 12 px right, top and bottom'],
+  ['Gap', 'spacing/12', 'Between icon, text and action'],
+  ['Icon size', '—', '20 px'],
+  ['Action button', '—', '32 px high, `spacing/12` padding x, Paragraph/P2 · Medium'],
+  ['Corner radius', ['shape/toast/container', 'shape/toast/action'], 'radius/24 (capped at 34 px) · radius/12 in the default shape mode'],
+  ['Region offset', 'spacing/16', 'From the bottom edge (and the right edge from md)'],
+]} />
+
+</Section>
+
+<Section title="States" description="Statuses and the loading toast.">
+
+<Frame of={Stories.Stack} />
+
+<Frame of={Stories.LoadingToResult} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `type`, Variant → `variant`, Title and Description → `title` and `description`, Action → `action`, Close → `closeButton`, Icon → `icon`. Pass them to `toast(...)`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The result of an action the user just took; not critical.">
+
+| Component | Use for |
+|---|---|
+| Toast | The result of an action the user just took; not critical |
+| Alert | A lasting state of a page or form |
+| Dialog | A decision is required before going on |
+
+- One line when possible; say what happened, not “Success”.
+- At most one action, with a short verb such as Undo or Retry.
+- Never put the only way to do something in a toast.
+
+</Section>
+
+<Section title="Setup" description="Mount `<ToastRegion />` once at the app root, then call `toast` from anywhere.">
+
+```tsx
+toast.success('Payment sent', { description: '12 500 ₽ to Anna K.', action: { label: 'Undo', onPress: undo } });
+```
+
+`toast`, `toast.success`, `toast.warning`, `toast.danger` and `toast.loading` return a key; `toast.close(key)` closes it. To use your own queue, create a `ToastQueue` and pass it as `queue`.
+
+</Section>
+
+<Section title="Status and variant" description="`type` sets the icon: `default`, `success`, `warning`, `danger`, `loading` (a spinner). `variant` sets the surface: `surface` or `inverse`.">
+
+<Frame of={Stories.Statuses} />
+
+<Frame of={Stories.Inverse} />
+
+</Section>
+
+<Section title="Action" description="`action` adds one short-verb button.">
+
+Pressing it runs `onPress` and closes the toast.
+
+<Frame of={Stories.WithAction} />
+
+</Section>
+
+<Section title="Icon and close" description="`icon={false}` removes the icon (a node swaps it); `closeButton={false}` removes the close button.">
+
+<Frame of={Stories.Minimal} />
+
+</Section>
+
+<Section title="Timing and stacking" description="A loading toast has no result of its own: close it and show the result.">
+
+| Rule | Value |
+|---|---|
+| Duration | 4 s; 6 s with an action; `loading` stays until closed |
+| Pause | On hover and focus |
+| Position | Bottom center on small screens, bottom right from `md` |
+| Stack | Up to 5, collapsed with the newest in front; hover or keyboard focus spreads it out |
+
+<Frame of={Stories.LoadingToResult} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample="Payment sent"
+  doText="Say what happened."
+  dontExample="Success"
+  dontText="Don’t use a title that says nothing."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus never moves to a toast on its own.">
+
+<KeyTable rows={[
+  ['F6', 'Moves focus to the notifications region'],
+  ['Tab', 'Moves between the action and the close button of the focused toast'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Region, timing and close button.">
+
+| Case | Implementation |
+|---|---|
+| Region | A labelled region, “Notifications” |
+| Focus | Never moves to a toast; the region is reachable with F6 |
+| Timing | Pauses on hover and focus (WCAG 2.2.1) |
+| Close | Button with `aria-label="Close"` |
+
+</Section>
+
+<Section title="Contrast" description="Title and description on both surfaces. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/inverse', bg: 'bg/inverse' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

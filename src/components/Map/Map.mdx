@@ -1,0 +1,214 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import { Map } from './Map';
+import * as Stories from './Map.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Map"
+  description="An interactive map with themed markers, popups, tooltips and controls."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Setup" description="Map is built on MapLibre GL. Set MapLibre up once, before the first map renders.">
+
+Built on [MapLibre GL](https://maplibre.org). The default basemaps need no API key: [OpenFreeMap](https://openfreemap.org) "liberty" in light theme and [CARTO Dark Matter](https://github.com/CartoDB/basemap-styles) in dark theme (the attribution switches with it). Markers, popups, tooltips and controls are React components styled with Noda tokens, not MapLibre's default control CSS. Map stories need the network for tiles and WebGL, so they have no visual snapshot.
+
+The app imports MapLibre's stylesheet, and tells MapLibre where its web worker file is (the ES module build needs one). With Vite:
+
+```ts
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { setWorkerUrl } from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+
+setWorkerUrl(workerUrl);
+```
+
+Other bundlers: serve `maplibre-gl/dist/maplibre-gl-worker.mjs` as a static file and pass its URL.
+
+</Section>
+
+<Section title="Tokens & specs" description="Every overlay on the map uses semantic tokens, so the theme restyles them all.">
+
+<TokenTable rows={[
+  ['Map', ['bg/secondary', 'border/secondary'], 'Container behind the basemap'],
+  ['Marker fill', 'accent/<color>/500', 'blue, green, orange, red, purple'],
+  ['Marker halo', 'accent/<color>/200', '4 px ring on selected markers and clusters'],
+  ['Marker border', 'border/primary', '2 px'],
+  ['Marker label', ['bg/primary', 'border/secondary', 'text/primary'], 'Paragraph/C2 · Medium, below the marker'],
+  ['Price marker', ['bg/primary', 'border/secondary', 'text/primary'], 'Default; Elevation/Level 2'],
+  ['Price marker selected', ['bg/inverse', 'text/inverse'], 'Inverse'],
+  ['Popup', ['bg/overlay', 'border/secondary'], 'Elevation/Level 3; title `text/primary`, subtitle `text/secondary`, status line `text/status/success`'],
+  ['Tooltip', ['bg/inverse', 'text/inverse'], 'Elevation/Level 2, Paragraph/C2'],
+  ['Controls', ['bg/overlay', 'border/secondary'], 'Elevation/Level 2'],
+  ['Attribution', ['bg/overlay', 'text/secondary'], 'Paragraph/C2, 80% opacity background'],
+  ['Loading veil', 'bg/primary', '60% opacity with a spinner'],
+  ['Focus ring', 'border/focus', 'On markers and controls, keyboard focus only'],
+  ['Routes, zones, heatmaps, arcs', 'accent/<color>/500', 'Read at runtime, so light and dark both work'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Dot marker', '—', '12 px · selected 16 px'],
+  ['Pin marker', '—', '24 px · selected 28 px'],
+  ['Cluster marker', '—', '32 px · selected 40 px'],
+  ['Price marker height', '—', '24 px, horizontal padding 8 px'],
+  ['Popup width', '—', '220 px, padding 12 px'],
+  ['Default height', '—', '400 px (`className` overrides)'],
+  ['Map radius', ['shape/map/container', 'shape/map/overlay'], 'radius/16 · radius/16'],
+  ['Marker label radius', 'shape/map/marker-label', 'radius/80'],
+  ['Price marker radius', 'shape/map/price-marker-container', 'radius/80'],
+  ['Popup radius', 'shape/map/popup-container', 'radius/16'],
+  ['Tooltip radius', 'shape/map/tooltip-container', 'radius/8'],
+  ['Controls radius', ['shape/map/controls-zoom', 'shape/map/controls-locate', 'shape/map/controls-compass', 'shape/map/controls-fullscreen'], 'radius/12 each'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code.">
+
+Controls → `controls`; Controls Position → `controlsPosition`; Marker Type → `type` of `Map.Marker`; Marker Color → `color`; Selected → `isSelected`; Label → `label`; Price → `price` of `Map.PriceMarker`; Popup → `Map.MarkerPopup`; Tooltip → `Map.MarkerTooltip`. Extras: `center`, `zoom`, `bearing`, `pitch`, `mapStyle`, `darkMapStyle`, `isLoading`, `attribution`, `fallback`, `onMoveEnd`, `useMap()` for custom layers.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Map when location matters to the task: finding places, tracking deliveries, comparing areas.">
+
+- Dots for many places, pins for a few key ones.
+- Clusters above about 50 points instead of overlapping markers.
+- A popup for details of one place; tooltips only for short labels.
+- One accent per meaning (status or category), not random colors per marker.
+- Offer a list alternative to the map for the same data.
+
+</Section>
+
+<Section title="Markers" description="`Map.Marker` is a button.">
+
+It takes `type` (dot, pin, cluster), `color` (blue, green, orange, red, purple), `isSelected`, `label`, `count`. `aria-label` is required, for example "Pearl pickup, open".
+
+<Frame of={Stories.MarkerGallery} />
+
+<Frame of={Stories.Labels} />
+
+<Frame of={Stories.Clusters} />
+
+</Section>
+
+<Section title="Price markers" description="`Map.PriceMarker` is the price tag for listings.">
+
+Its Figma Code name is `Map.MarkerContent`, also available. The selected one turns inverse.
+
+<Frame of={Stories.Listings} />
+
+</Section>
+
+<Section title="Popup and tooltip" description="A popup holds details; a tooltip holds a short label.">
+
+`Map.MarkerPopup` shows title, subtitle and a status line with a close button. Render it inside the selected `Map.Marker`: focus moves into it, Esc closes it. `Map.MarkerTooltip` is a hover and focus label; its text is decorative, so repeat it in the marker's `aria-label`.
+
+<Frame of={Stories.WithPopup} />
+
+<Frame of={Stories.WithTooltip} />
+
+<Frame of={Stories.Parts} />
+
+</Section>
+
+<Section title="Layers" description="Routes, zones, heatmaps and arcs are children of `Map` that draw on the map canvas.">
+
+They are colored from `accent/<color>/500` tokens (read at runtime, so light and dark both work) and are added once the style has loaded, kept when the style changes, and removed on unmount. The canvas is invisible to assistive technology: give the same information as text or a list next to the map.
+
+`Map.Route` takes `coordinates` (`[lng, lat]` pairs), `color`, `width` and `isDashed`. `Map.Zone` takes `coordinates` (the ring closes itself), `color`, `fillOpacity` and `label`. `Map.Heatmap` takes `points` (`{ lngLat, weight }`), `color`, `radius` and `intensity`. `Map.Arc` takes `from`, `to`, `curve` (`quadratic` or `great-circle`), `bend`, plus the route's `color`, `width` and `isDashed`.
+
+<Frame of={Stories.Routes} />
+
+<Frame of={Stories.Zones} />
+
+<Frame of={Stories.Heatmap} />
+
+<Frame of={Stories.Arcs} />
+
+</Section>
+
+<Section title="Controls" description="`controls` shows zoom, locate, compass and fullscreen buttons.">
+
+They sit in the corner set by `controlsPosition`; `controlsProps` picks which buttons. Keep them bottom-right unless content is there. Attribution moves to the opposite side; always keep it.
+
+<Frame of={Stories.ControlsTopLeft} />
+
+</Section>
+
+<Section title="Loading, styles and fallback" description="`isLoading` adds a veil with a spinner.">
+
+`mapStyle` and `darkMapStyle` take a style URL or object. When WebGL is unavailable a text fallback is shown (`fallback` replaces it).
+
+<Frame of={Stories.Loading} />
+
+<Frame of={Stories.CustomStyle} />
+
+<Frame of={Stories.WebGLFallback} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Map.MarkerDot color="blue" /><Map.MarkerDot color="green" /><Map.MarkerDot color="blue" isSelected /></>}
+  doText="One color per meaning, selected shown with the halo."
+  dontExample={<><Map.MarkerDot type="pin" color="red" /><Map.MarkerDot type="pin" color="purple" /><Map.MarkerDot type="pin" color="orange" /></>}
+  dontText="Don’t use pins everywhere or random colors."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The map is a a labelled region.">
+
+<KeyTable rows={[
+  ['Arrow keys', 'Pan the map'],
+  ['+ / −', 'Zoom'],
+  ['Tab', 'Through markers and controls'],
+  ['Esc', 'Close the popup'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Everything on top of the map is labelled.">
+
+- Markers are buttons with names; the popup is a `dialog`; controls are labelled buttons (Zoom in, Zoom out, Locate, Reset bearing to north, fullscreen).
+- The map canvas is invisible to assistive technology: give the same information as text or a list next to it.
+
+</Section>
+
+<Section title="Contrast" description="Marker and route colors need 3:1 against the basemap. Text on overlays passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/overlay' },
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+  { fg: 'text/inverse', bg: 'bg/inverse' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

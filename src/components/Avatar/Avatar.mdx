@@ -1,0 +1,167 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Avatar.stories';
+import { Avatar, AvatarGroup } from './Avatar';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Avatar"
+  description="Represents a person or an organization with a photo, initials or an icon."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Initials and icons sit on a soft display color; photos have no color and get a 1 px border.">
+
+<TokenTable rows={[
+  ['default', ['bg/tertiary', 'text/primary'], 'Initials and icon'],
+  ['blue', ['accent/blue/100', 'accent/blue/600'], 'Soft display color'],
+  ['teal', ['accent/teal/100', 'accent/teal/600'], 'Soft display color'],
+  ['orange', ['accent/orange/100', 'accent/orange/500'], 'Soft display color'],
+  ['magenta', ['accent/magenta/100', 'accent/magenta/500'], 'Soft display color'],
+  ['purple', ['accent/purple/100', 'accent/purple/500'], 'Soft display color'],
+  ['Photo', 'border/secondary', '1 px border'],
+  ['Status online', 'bg/status/success', 'Presence dot'],
+  ['Status busy', 'bg/status/danger', 'Presence dot'],
+  ['Status away', 'bg/status/warning', 'Presence dot'],
+  ['Status offline', 'icon/disabled', 'Presence dot'],
+  ['Status ring', 'border/surface', '2 px ring around the dot'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Eight sizes. The square radius comes from `--shape-avatar-container-N`, so `data-shape` restyles it; circles stay round.">
+
+<MeasureTable rows={[
+  ['20', ['Caption/C4', 'shape/avatar/container/20'], 'Initials · radius/4'],
+  ['24', ['Caption/C3', 'shape/avatar/container/24'], 'Initials · radius/4'],
+  ['32', ['Caption/C2', 'shape/avatar/container/32'], 'Initials · radius/12'],
+  ['40', ['Caption/C1', 'shape/avatar/container/40'], 'Initials · radius/12'],
+  ['48', ['Paragraph/P1 · Medium', 'shape/avatar/container/48'], 'Initials · radius/16'],
+  ['56', ['Header/H4', 'shape/avatar/container/56'], 'Initials · radius/16'],
+  ['72', ['Header/H3', 'shape/avatar/container/72'], 'Initials · radius/20'],
+  ['96', ['Header/H1', 'shape/avatar/container/96'], 'Initials · radius/24'],
+  ['Status dot', '—', '8 px (20, 24) · 12 px (32, 40, 48) · 16 px (56, 72) · 20 px (96), with a 2 px ring in the page color'],
+  ['Group ring', 'border/surface', '2 px; overlap −4, −6, −8 px for sizes 24, 32, 40'],
+]} />
+
+</Section>
+
+<Section title="States" description="Photo with fallback, and status.">
+
+<Frame of={Stories.ImageFallback} />
+
+<Frame of={Stories.WithStatus} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `src`, `name`, `icon` (fallback order), Shape → `shape`, Color → `color`, Size → `size`, Initials → `name`, Icon → `icon`, Status → `status`. AvatarGroup: Size → `size`, Slot → `children`, Counter → `max` and `renderCount`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Help people recognize who or what an item belongs to.">
+
+- Use an avatar to help people recognize who or what an item belongs to.
+- The fallback order is photo (`src`), then initials (`name`), then the icon (`icon`, a user by default). A photo that fails to load falls back automatically.
+- Initials are the first letter of the first and last name; one letter for single names and companies.
+- Pick the initials `color` from a hash of the user id, so one person always gets the same color.
+- Show a count or status with a Notification Anchor, not inside the avatar.
+
+</Section>
+
+<Section title="Types, shapes and colors" description="`circle` is for people, `square` is for organizations, accounts and products.">
+
+Initials and icons sit on a soft display color (`default`, `blue`, `teal`, `orange`, `magenta`, `purple`); photos have no color and get a 1 px `border/secondary` border.
+
+<Frame of={Stories.Shapes} />
+
+<Frame of={Stories.Colors} />
+
+</Section>
+
+<Section title="Sizes" description="Eight sizes. `40` is the default for lists and cells.">
+
+The initials text style and the square radius per size are in the Specs tab.
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Photo and fallback" description="A photo that fails to load falls back to initials, then to the icon.">
+
+<Frame of={Stories.ImageFallback} />
+
+</Section>
+
+<Section title="Status" description="`status` adds a presence dot in the bottom corner with a 2 px ring in the page color.">
+
+`online`, `busy`, `away` or `offline`. Show `offline` only when presence matters.
+
+<Frame of={Stories.WithStatus} />
+
+</Section>
+
+<Section title="Avatar group" description="`AvatarGroup` overlaps avatars of size `24`, `32` or `40`.">
+
+Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses the rest into a “+N” counter; `renderCount` customizes its text. Show up to four avatars and a counter.
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<AvatarGroup size={40} max={3}>{['Anna Kim', 'Mark Smith', 'Jin Lee', 'Olga Petrova', 'Ravi Shah'].map((n) => <Avatar key={n} name={n} color="blue" />)}</AvatarGroup>}
+  doText="Show a few avatars and a counter."
+  dontExample={<><Avatar name="Anna Kim" /><Avatar name="Acme Inc" shape="square" /></>}
+  dontText="Don’t mix shapes for the same kind of entity."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The accessible name depends on the context.">
+
+| Case | Implementation |
+|---|---|
+| Avatar next to the name | Pass no `name`: it renders hidden from assistive technology |
+| Avatar alone | `name="Anna Kim"` or `aria-label` gives it `role="img"` with that name |
+| Status | Appended to the name: “Anna Kim, online” |
+| Group | `role="group"`; set `aria-label` such as “Shared with 15 people”; the counter reads “12 more” |
+| Clickable avatar | Wrap it in a button or link with its own accessible name |
+
+</Section>
+
+<Section title="Contrast" description="Initials sit on soft colors and pass WCAG 4.5:1 (Lc 66–77) for every display color.">
+
+The default color pairs `text/primary` with `bg/tertiary`; the display colors pair accent 600 or 500 text with accent 100 fill.
+
+</Section>
+
+<Section title="Touch target" description="Clickable avatars below 40 px need padding.">
+
+<Callout tone="warning" title="Small avatars">Clickable avatars below 40 px need padding to reach 44 × 44 px.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

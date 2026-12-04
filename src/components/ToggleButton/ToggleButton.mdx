@@ -1,0 +1,151 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ToggleButton.stories';
+import { ToggleButton } from './ToggleButton';
+import { ToggleButtonGroup } from './ToggleButtonGroup';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Toggle Button"
+  description="A button that stays pressed. Use it for on/off options such as formatting or view filters."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Selected uses a soft brand fill. Hover and pressed stack the `bg/state/*` layers on top, also on the selected fill.">
+
+<TokenTable rows={[
+  ['outline', ['border/strong', 'text/primary'], 'Selected border/status/info'],
+  ['ghost', 'text/primary', 'No border'],
+  ['Selected', ['bg/status/info-subtle', 'text/status/info'], 'Fill, label and icon'],
+  ['Hover, pressed', ['bg/state/hover', 'bg/state/pressed'], 'State layers'],
+  ['Disabled', ['border/disabled', 'text/disabled', 'bg/state/disabled'], 'Selected fill is bg/state/disabled'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Same heights as Button and Icon Button. Icon-only toggles (`isIconOnly`) are square.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Padding x', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'sm 4 px · md and lg 8 px'],
+  ['Icon size', '—', 'sm 16 px · md 20 px · lg 20 px (24 px icon only)'],
+  ['Text style', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm and md · lg'],
+  ['Corner radius', ['shape/toggle-button/container', 'shape/toggle-button-group/container'], 'radius/16 in the default shape mode; follows `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Selected → `isSelected` (and `defaultSelected`, `onChange`), Size → `size`, Content → `isIconOnly`, State → `isDisabled`, Label and Start icon → `children`. ToggleButtonGroup: Attached → `isAttached`, Slot → `children`, Selection → `selectionMode`. Extras: `orientation`, group-level `variant` and `size`. ToggleButton also accepts every [React Aria ToggleButton](https://react-spectrum.adobe.com/react-aria/ToggleButton.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="An option that is on or off, where the button itself shows it.">
+
+- Use a toggle button when an option is **on or off** and the button itself shows it: formatting, view options, show balances.
+- For a filter with a single choice or a few independent ones, use **ToggleButtonGroup**.
+- To switch between whole views or pages use Tabs or Segment Control. For a setting in a settings list use Switch.
+- For a one-off action such as Save use Button.
+
+</Section>
+
+<Section title="Variants" description="Two variants.">
+
+| Variant | Use for |
+|---|---|
+| `outline` | Spaced toggles, or a single toggle on its own |
+| `ghost` | Toggles attached inside one bordered group, and toolbars |
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Sizes" description="Same heights as Button and Icon Button.">
+
+| Size | Height | Padding x | Icon | Text style |
+|---|---|---|---|---|
+| `sm` | 32 px | `spacing/12` | 16 px | Paragraph/P2 · Medium |
+| `md` | 40 px | `spacing/16` | 20 px | Paragraph/P2 · Medium |
+| `lg` | 48 px | `spacing/20` | 20 px (24 px icon only) | Paragraph/P1 · Medium |
+
+</Section>
+
+<Section title="Icons" description="Put an icon before the label in `children`, or use `isIconOnly` with only the icon and an `aria-label`.">
+
+Give icon-only toggles a tooltip with their name.
+
+<Frame of={Stories.IconOnlyWithTooltip} />
+
+</Section>
+
+<Section title="Groups" description="`ToggleButtonGroup` sets `selectionMode` to `single` or `multiple`.">
+
+Attached (`isAttached`, default) puts `ghost` toggles inside one bordered container with square inner corners. Spaced puts `outline` toggles 8 px apart. Both support `orientation` set to `vertical`.
+
+<Frame of={Stories.GroupSingle} />
+
+<Frame of={Stories.GroupMultipleSpaced} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ToggleButtonGroup aria-label="Range" selectionMode="single" defaultSelectedKeys={['day']}><ToggleButton id="day">Day</ToggleButton><ToggleButton id="week">Week</ToggleButton></ToggleButtonGroup>}
+  doText="Group related toggles and keep labels short."
+  dontExample={<ToggleButton>Save</ToggleButton>}
+  dontText="Don’t use a toggle for a one-off action such as Save."
+/>
+
+<DoDont
+  doExample={<ToggleButton defaultSelected>Hide balances</ToggleButton>}
+  doText="Keep the label the same; the selected style already shows the state."
+  dontExample={<ToggleButton defaultSelected>Show balances</ToggleButton>}
+  dontText="Don’t change the label when the state changes (“Show” → “Hide”)."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A toggle button is a button with a pressed state (`aria-pressed`), built on React Aria.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the button'],
+  ['Space / Enter', 'Toggles the button'],
+  ['← / → / ↑ / ↓', 'Move between buttons in a group'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Groups and icon-only toggles need a name.">
+
+- **Group, single choice.** Rendered as `role="radiogroup"` with `role="radio"` buttons. Give the group an `aria-label`.
+- **Group, multiple.** `role="group"`; each button keeps `aria-pressed`.
+- **Icon only.** Needs `aria-label` with the action name.
+- **Selected is shown twice.** The soft fill alone is below 3:1 against the page, so the label and icon also switch to `text/status/info`.
+- **Focus.** `border/focus` ring, 2 px with a 2 px gap, on keyboard focus only.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

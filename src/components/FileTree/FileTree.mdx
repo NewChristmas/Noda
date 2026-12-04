@@ -1,0 +1,128 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './FileTree.stories';
+import { FileTree, FileTreeFile, FileTreeFolder } from './FileTree';
+
+<Meta of={Stories} />
+
+<Hero
+  title="File Tree"
+  description="The files the agent changed, as a folder tree."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Trace.">
+
+<Anatomy
+  parts={[
+    { part: 'button[aria-expanded]', name: 'Folder', text: 'Ghost sm Button; opens with the chevron.', side: 'top' },
+    { part: 'button[aria-current]', name: 'Selected file', text: 'Ghost sm Button, `bg/status/info-subtle`, `aria-current`.', side: 'bottom' },
+    { part: 'svg', name: 'Icons', text: '16 px, inherit the label colour (`text/primary`).', side: 'bottom' },
+  ]}
+>
+  <div className="w-320 max-w-full p-24"><FileTree aria-label="Changed files" selectedPath="app/page.tsx"><FileTreeFolder name="app" defaultOpen><FileTreeFile name="layout.tsx" path="app/layout.tsx" /><FileTreeFile name="page.tsx" path="app/page.tsx" /></FileTreeFolder></FileTree></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours and type.">
+
+<TokenTable rows={[
+  ['Label', 'text/primary', 'Paragraph/P2'],
+  ['Icons', 'text/primary', '16'],
+  ['Hover', 'bg/state/hover', ''],
+  ['Selected', 'bg/status/info-subtle', 'label stays regular'],
+  ['Radius', '--shape-tree-item-container', ''],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '320 in examples'],
+  ['Row height', '—', '32 (Button sm)'],
+  ['Row gap', 'spacing/4', ''],
+  ['Indent', 'spacing/16', 'per level'],
+  ['Row padding', 'spacing/8', ''],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `FileTreeFolder` (`open`, `defaultOpen`) or `FileTreeFile`, Label → `name`, Icon → `icon`, Selected → `selectedPath` on the tree plus `path` on the file (sets `aria-current`), Level → nesting. Selection reports through `onSelect`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Several changed files.">
+
+- Use File Tree for the files the agent changed; for a single file use a Trace line.
+- Open folders by default so changed files are visible.
+- Use Tree for general hierarchies.
+
+</Section>
+
+<Section title="Selectable" description="">
+
+<Frame of={Stories.Selectable} />
+
+</Section>
+
+<Section title="Collapsed" description="">
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every trigger is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between folders and files'],
+  ['Enter / Space', 'Opens or closes a folder, or selects a file'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Lines are 20 px tall.">
+
+<TouchTarget size={24}><FileTree><FileTreeFile name="a.ts" path="a.ts" /></FileTree></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Names and state.">
+
+- Folders are buttons with `aria-expanded`; files are buttons, the selected one has `aria-current="true"`.
+- Icons are decorative.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

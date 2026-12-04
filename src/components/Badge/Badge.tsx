@@ -1,0 +1,55 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+
+export type BadgeVariant = 'soft' | 'solid' | 'outline';
+export type BadgeColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+export type BadgeSize = 'sm' | 'md';
+
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  variant?: BadgeVariant;
+  color?: BadgeColor;
+  size?: BadgeSize;
+  dot?: boolean;
+  startContent?: ReactNode;
+}
+
+const colors: Record<BadgeVariant, Record<BadgeColor, string>> = {
+  soft: {
+    default: 'bg-secondary text-secondary',
+    accent: 'bg-status-info-subtle text-status-info',
+    success: 'bg-status-success-subtle text-status-success',
+    warning: 'bg-status-warning-subtle text-status-warning',
+    danger: 'bg-status-danger-subtle text-status-danger',
+  },
+  solid: {
+    default: 'bg-inverse text-inverse',
+    accent: 'bg-status-info text-on-color',
+    success: 'bg-status-success text-on-color',
+    warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
+    danger: 'bg-status-danger text-on-color',
+  },
+  outline: {
+    default: 'border border-primary text-secondary',
+    accent: 'border border-status-info text-status-info',
+    success: 'border border-status-success text-status-success',
+    warning: 'border border-status-warning text-status-warning',
+    danger: 'border border-status-danger text-status-danger',
+  },
+};
+
+const sizes: Record<BadgeSize, string> = {
+  sm: 'h-20 px-4 [&_svg]:size-12',
+  md: 'h-24 px-8 [&_svg]:size-16',
+};
+
+export function Badge({ variant = 'soft', color = 'default', size = 'md', dot, startContent, className, children, ...props }: BadgeProps) {
+  return (
+    <span
+      {...props}
+      className={['inline-flex shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2', colors[variant][color], sizes[size], className].filter(Boolean).join(' ')}
+    >
+      {dot && <span className="size-6 rounded-full bg-current" aria-hidden />}
+      {startContent}
+      {children}
+    </span>
+  );
+}

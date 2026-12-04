@@ -1,0 +1,165 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Alert.stories';
+import { Alert } from './Alert';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Alert"
+  description="An inline message about the state of a page, a form or an account."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`color` picks the surface and the icon; `variant` picks how strong the surface is. Shown for the soft variant, solid and outline use the same status tokens.">
+
+<TokenTable rows={[
+  ['default', ['bg/secondary', 'icon/secondary'], 'Neutral message'],
+  ['accent', ['bg/status/info-subtle', 'icon/status/info'], 'Informational'],
+  ['success', ['bg/status/success-subtle', 'icon/status/success'], 'Done, positive'],
+  ['warning', ['bg/status/warning-subtle', 'icon/status/warning'], 'Needs attention; `role="alert"`'],
+  ['danger', ['bg/status/danger-subtle', 'icon/status/danger'], 'Failed, blocked; `role="alert"`'],
+  ['Title', 'text/primary', 'Medium weight'],
+  ['Description', 'text/secondary', 'Regular weight'],
+  ['outline', ['bg/primary', 'border/primary'], 'Default color; other colors use border/status/*'],
+  ['solid', ['bg/status/info', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses text/on-warning, default uses bg/inverse and text/inverse'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing and shape values per size. The corner radius follows the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Padding', ['spacing/16', 'spacing/12'], 'md 16 px · sm 12 px at the sides, 8 px top and bottom'],
+  ['Gap', ['spacing/12', 'spacing/8'], 'md · sm'],
+  ['Corner radius', ['shape/alert/container-md', 'shape/alert/container-sm'], 'radius/16 · radius/12 in the default shape mode'],
+  ['Icon size', '—', 'md 20 px · sm 16 px'],
+  ['Title', ['Paragraph/P2 · Medium', 'Paragraph/P3 · Medium'], 'md · sm'],
+  ['Description', ['Paragraph/P2', 'Paragraph/P3'], 'md · sm'],
+  ['Actions gap', 'spacing/8', 'Between buttons; md puts them under the text, sm inline'],
+]} />
+
+</Section>
+
+<Section title="States" description="Statuses and the small size.">
+
+<Frame of={Stories.Small} caption="size sm is one line: title and description side by side, truncated." />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `color`, Variant → `variant`, Size → `size`, Title and Description → `title` and `description`, Actions → `endContent`, Close → `isClosable` and `onClose`, Icon → `hideIcon`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="An alert is a lasting message tied to a page or form.">
+
+| Component | Use for |
+|---|---|
+| Alert | A lasting message tied to a page or form; stays until fixed or dismissed |
+| Toast | Short feedback after an action; disappears on its own |
+| Notification | A count or dot on another element |
+
+- Lead with the outcome in the title; explain in the description.
+- Give an action when the user can fix the problem.
+- Don’t stack more than two alerts; combine them.
+
+</Section>
+
+<Section title="Statuses" description="`color` sets the color and the icon: `default`, `accent`, `success`, `warning`, `danger`.">
+
+<Frame of={Stories.Statuses} />
+
+</Section>
+
+<Section title="Variants and sizes" description="Pick the variant by the surface around the alert.">
+
+| Variant | When |
+|---|---|
+| `soft` | Default. A calm tint for most messages |
+| `outline` | On tinted or busy surfaces where soft blends in |
+| `solid` | Critical or time-sensitive messages that must stand out |
+
+<Frame of={Stories.Variants} />
+
+`size="sm"` is one line: title and description side by side, truncated.
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Actions and dismiss" description="Put buttons in `endContent`; use Button `size` sm.">
+
+Set `isClosable` and `onClose` for a dismiss button (a [Close Button](?path=/docs/buttons-close-button--docs) labelled “Dismiss”). `hideIcon` removes the status icon.
+
+<Frame of={Stories.WithActions} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Alert color="danger" size="sm" title="Payment declined" description="Contact support." />}
+  doText="Lead with the outcome and say what to do."
+  dontExample={<Alert color="danger" size="sm" title="Error" />}
+  dontText="Don’t show a status with no explanation."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The dismiss button is the only interactive part.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the dismiss button and to buttons in the actions'],
+  ['Enter / Space', 'Activates the focused button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The role decides how the message is announced.">
+
+| Case | Role |
+|---|---|
+| `danger`, `warning` | `role="alert"`: announced at once |
+| `default`, `accent`, `success` | `role="status"`: announced politely |
+| Present on page load | Pass `role="none"`: it is part of the page, not a live message |
+
+- The icon is `aria-hidden`; the title says the status.
+- The dismiss button has `aria-label="Dismiss"`.
+
+</Section>
+
+<Section title="Contrast" description="Description text passes WCAG AA on every soft surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/secondary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/secondary', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

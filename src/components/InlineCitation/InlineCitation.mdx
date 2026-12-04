@@ -1,0 +1,132 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './InlineCitation.stories';
+import { InlineCitation } from './InlineCitation';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Inline Citation"
+  description="A source link placed inside the sentence it supports: a Hover Card whose trigger is a Button, showing the source’s title, description and link."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A hostname button and a card.">
+
+<Anatomy
+  parts={[
+    { part: 'button', name: 'Trigger', text: 'Button secondary, size sm, the hostname.', side: 'top' },
+  ]}
+>
+  <InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Linking and Navigating', description: 'How the App Router streams a route to the browser.' }} />
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="The card is a Hover Card without an arrow.">
+
+<TokenTable rows={[
+  ['Card', ['bg/primary', 'border/secondary', 'shape/inline-citation/content'], 'Elevation/Level 3'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Source', 'text/secondary', 'Paragraph/P3; underline on hover'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Card sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '256 px'],
+  ['Padding', 'spacing/16', 'shadcn hover card p-4'],
+  ['Gap', 'spacing/4', 'Between title, description and source'],
+  ['Offset', 'spacing/4', 'Trigger to card'],
+  ['Delay', '—', 'Opens after 10 ms, closes after 100 ms'],
+]} />
+
+</Section>
+
+<Section title="States" description="Closed shows only the trigger.">
+
+<Frame of={Stories.Open} />
+
+<Frame of={Stories.InText} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, labelled by `label` or the hostname. Title, Description, Source → `source.title`, `source.description`, `source.url` (the link opens in a new tab). Code only → `delay` (10), `closeDelay` (100), `placement`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Put one citation after the sentence it supports.">
+
+- Use the hostname as the label.
+- Use the page title from the source, not the full URL.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Docs' }} />}
+  doText="Label the citation with the hostname."
+  dontExample={<InlineCitation label="[1]" source={{ url: 'https://nextjs.org/docs', title: 'Docs' }} />}
+  dontText="Don’t use a number with no context."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Touch target" description="The trigger is a 32 px Button. Hover Card content is not reachable on touch: the card is supplementary.">
+
+<TouchTarget size={24}>
+  <InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Docs' }} />
+</TouchTarget>
+
+</Section>
+
+<Section title="Keyboard" description="The card opens on focus and closes on blur or Escape.">
+
+<KeyTable rows={[
+  ['Tab', 'Focuses the trigger and opens the card'],
+  ['Escape', 'Closes the card'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+- The trigger is a button; the card is not a dialog.
+- The source link opens in a new tab and has a screen-reader-only “(opens in a new tab)”.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

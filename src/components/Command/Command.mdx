@@ -1,0 +1,164 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Command.stories';
+import { Kbd } from '../Kbd/Kbd';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Command"
+  description="A command palette: search, grouped actions with shortcuts, keyboard hints."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The palette is a modal dialog with its own shape token.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 4'], 'The dialog'],
+  ['opaque', 'bg/scrim', 'Default backdrop'],
+  ['blur', 'bg/scrim', 'With a small backdrop blur'],
+  ['Active item', 'bg/secondary', 'The item under the keyboard or pointer'],
+  ['Item', 'text/primary', 'Paragraph/P2'],
+  ['Group title', 'text/secondary', 'Caption/C2 · Medium'],
+  ['Footer', ['bg/secondary', 'border/secondary', 'text/secondary'], 'Keyboard hints, Paragraph/P3; top line'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Width per size, item height and shape. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'sm 440 px · md 560 px · lg 720 px'],
+  ['Item height', '—', '40 px'],
+  ['Item padding x', 'spacing/12', '12 px; gap 12 px'],
+  ['Input padding', 'spacing/16', '16 px'],
+  ['List height', '—', 'Up to 360 px, then scrolls'],
+  ['Corner radius', 'shape/command/container', 'radius/24 in the default shape mode'],
+  ['Item radius', 'shape/menu/item-container', 'radius/12 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="Default (suggestions), searching (the list filters as you type; `defaultInputValue` sets the start text) and empty (an Empty State with “Nothing found”).">
+
+<Frame of={Stories.Searching} />
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; Backdrop → `backdrop`; Query → `Command.Input` (`defaultInputValue` on `Command`); Slot → `Command.List`; Footer → `hideFooter`; State → follows the query. Open with `CommandTrigger` or `isOpen`/`onOpenChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Jump to any page or action with the keyboard.">
+
+| Use | Instead of |
+|---|---|
+| Jump to any page or action | Navigation alone, which takes several clicks |
+| Search across actions and settings | Search Field, which searches content |
+| Recent and suggested actions | A long dropdown menu |
+
+- Open with ⌘K / Ctrl K and a visible button; bind the key yourself (see the Playground).
+- Show suggestions before the user types.
+- Group results and keep the first one active so Enter works at once.
+- Every action must also be reachable without the palette.
+
+</Section>
+
+<Section title="Sizes" description="Pick the width by the density of the results.">
+
+| Size | Width |
+|---|---|
+| `sm` | 440 px |
+| `md` | 560 px |
+| `lg` | 720 px |
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="States" description="Default (suggestions), searching and empty.">
+
+Default shows suggestions, searching filters the list as you type (`defaultInputValue` sets the start text) and empty shows an Empty State with “Nothing found”.
+
+<Frame of={Stories.Searching} />
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="Backdrop" description="`backdrop` is `transparent`, `opaque` (default, `bg/scrim`) or `blur`.">
+
+<Frame of={Stories.BlurBackdrop} />
+
+</Section>
+
+<Section title="Anatomy" description="Input, grouped list and a footer with keyboard hints.">
+
+`Command.Input` (Search Field, 16 padding, Kbd “esc”), `Command.List` with `Command.Group` (title) and `Command.Item` (`icon`, `shortcut`; runs `onAction`, then closes), and a footer with keyboard hints (`hideFooter` removes it). Surface: `bg/primary`, `border/secondary`, command shape token, Elevation/Level 4. The active item uses `bg/secondary`.
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Kbd><Kbd.Abbr title="Command">⌘</Kbd.Abbr><Kbd.Content>K</Kbd.Content></Kbd></>}
+  doText="Show the shortcut next to the button that opens the palette."
+  dontExample={<span className="text-p2">Hidden shortcut only</span>}
+  dontText="Don’t make the palette the only way to reach an action."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The input keeps focus while the active item moves.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Move the active item'],
+  ['Enter', 'Run the active item and close'],
+  ['Esc', 'Closes; focus returns to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Dialog, combobox and listbox.">
+
+- The dialog is `role="dialog"` with `aria-modal` and the label “Command menu”.
+- The input is a combobox that controls the list and keeps focus; items are options in a labelled `listbox`, groups are labelled sections.
+
+</Section>
+
+<Section title="Contrast" description="Item text and group titles on the palette surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

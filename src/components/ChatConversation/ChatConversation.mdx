@@ -1,0 +1,132 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatConversation.stories';
+import { ChatConversation } from './ChatConversation';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Conversation"
+  description="The full chat surface: a scrolling viewport of messages, a jump-to-latest button and a pinned composer."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Every part maps to a token or a slot.">
+
+The viewport uses [Scroll](?path=/docs/layout-scroll--docs).
+
+<TokenTable rows={[
+  ['Viewport', ['bg/primary', 'border/secondary'], 'Clips content; radius `shape/chat/conversation/container`'],
+  ['Content', 'spacing/32', 'Gap between turns; sticks to the bottom'],
+  ['Scroll button', '—', 'Icon Button outline sm, 12 px above the composer'],
+  ['Composer', '—', '`composer` slot'],
+  ['Empty', '—', '`empty` slot, centred'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Content width and padding.">
+
+<MeasureTable rows={[
+  ['Max content width', '—', '760 px'],
+  ['Content padding', '—', '24 px vertical, 40 px horizontal'],
+  ['Composer padding', '—', '0 top, 40 px horizontal, 24 px bottom'],
+]} />
+
+</Section>
+
+<Section title="States" description="Scrolled, empty and streaming.">
+
+`isEmpty` replaces the turns with `empty`, usually a Prompt Suggestion with a header. Set `isStreaming` while a reply arrives: the log is marked `aria-busy`, so a screen reader announces the finished message once instead of every token. Render partial text with `ChatMessage isStreaming`.
+
+<Frame of={Stories.Scrolled} />
+
+<Frame of={Stories.Empty} />
+
+<Frame of={Stories.Streaming} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+State → `isEmpty` (default and scrolled follow the scroll position), Content → `children`, ScrollButton → `showScrollButton`. Extras: `empty`, `composer`, `isStreaming`, `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The main column of a chat app.">
+
+- Use it as the main column of a chat app. Compose it from Chat Message, Chain of Thought, Chat Tool, Prompt Suggestion and Prompt Input.
+- Keep the max content width at 760 px for readability.
+- Give it a height (a flex child or a fixed height): the viewport scrolls, the composer stays.
+
+</Section>
+
+<Section title="Sticking to the bottom" description="While the user is at the bottom (within 24 px), new content and streamed tokens keep the latest line in view.">
+
+Once they scroll up, the position is kept and a “Scroll to latest” button appears. Pressing it scrolls down smoothly (instantly under reduced motion) and resumes sticking. `showScrollButton` forces the button on or off.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<p className="m-0 text-p3">Stick to the bottom while the reply streams.</p>}
+  doText="Follow the stream only while the user is at the bottom."
+  dontExample={<p className="m-0 text-p3">Jump to the bottom on every token.</p>}
+  dontText="Don’t pull people down when they scrolled up to read."
+/>
+
+- Show suggestions in the empty state instead of a blank viewport.
+- Keep the composer pinned and let it keep focus after sending.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The viewport is a focusable scroll region.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Scroll the viewport'],
+  ['Page Up / Page Down', 'Scroll the viewport by a page'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The turns sit in a polite log.">
+
+The turns sit in `role="log"` with `aria-live="polite"` and `aria-relevant="additions"`; the log is named “Conversation” (`aria-label`). Each turn is an `article` labelled with its author.
+
+| Part | Semantics |
+|---|---|
+| Scroll button | `button` named “Scroll to latest” |
+| Viewport | A focusable scroll region |
+| Composer | Keeps focus after sending |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

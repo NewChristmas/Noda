@@ -1,0 +1,13 @@
+@keyframes noda-chat-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+@keyframes noda-chat-pulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.noda-chat-dot { animation: noda-chat-dot 1.2s ease-in-out infinite; }
+.noda-chat-pulse-ring { animation: noda-chat-pulse 1.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .noda-chat-dot, .noda-chat-pulse-ring { animation: none; }
+}

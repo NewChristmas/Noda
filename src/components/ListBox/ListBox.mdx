@@ -1,0 +1,151 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ListBox.stories';
+import { ListBox, ListBoxItem } from './ListBox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="List Box"
+  description="A visible list of options the user can select, alone or inside a popover."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`bordered` frames the list; `plain` has no frame and is used inside popovers.">
+
+<TokenTable rows={[
+  ['bordered', ['bg/primary', 'border/secondary', 'shape/list-box/container'], 'radius/16 in the default shape mode; padding 4'],
+  ['Selected row', ['bg/state/selected', 'icon/status/info'], 'Tint and a check at the end (single selection)'],
+  ['Hover', 'bg/state/hover', 'State layer on the row'],
+  ['Pressed', 'bg/state/pressed', 'State layer on the row'],
+  ['Label', 'text/primary', 'Paragraph/P2'],
+  ['Description', 'text/secondary', 'Paragraph/P3'],
+  ['Focus', 'border/focus', 'Keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Row height and radius follow `size`.">
+
+<MeasureTable rows={[
+  ['Row height', '—', 'sm 32 px · md 40 px (default)'],
+  ['Row radius', ['shape/list-box/item-container-sm', 'shape/list-box/item-container-md'], 'radius/8 · radius/12 in the default shape mode'],
+  ['Row padding x', 'spacing/12', 'Label and description'],
+  ['Gap', 'spacing/8', 'Between icon, text and check'],
+  ['Frame padding', 'spacing/4', '`bordered` only'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`; Selection → `selectionMode`; Slot → children; Selected → `selectedKeys`; State disabled → `disabledKeys` or `isDisabled` on the item; Size → `size`; Description → `description`; Start icon → `startContent`. Also accepts every [React Aria ListBox](https://react-spectrum.adobe.com/react-aria/ListBox.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Up to about 10 options that fit on screen, all visible.">
+
+| Component | When |
+|---|---|
+| List Box | Up to about 10 options that fit on screen, all visible |
+| Select | Options in a popover, when space is tight |
+| Menu | Rows are actions, not values |
+| Checkbox group | Several choices with descriptions or icons in a form |
+
+- Keep labels short; put details in the description.
+- Disable an option instead of hiding it when its absence would confuse.
+- Group long lists with `ListBoxSection` titles.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `bordered` or `plain`; `size` is `sm` (32) or `md` (40, default).">
+
+`variant="bordered"` frames the list (`bg/primary`, `border/secondary`, shape token, padding 4); `plain` has no frame and is used inside popovers.
+
+<Frame of={Stories.Plain} />
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Selection" description="Single selection shows a check; multiple selection shows checkboxes.">
+
+`selectionMode="single"` shows a check at the end of the selected row (`text/status/info`, tint `bg/state/selected`). `"multiple"` shows checkboxes at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`; disable rows with `isDisabled` or `disabledKeys`.
+
+<Frame of={Stories.Multiple} />
+
+</Section>
+
+<Section title="Sections, empty and loading" description="Group long lists with sections.">
+
+<Frame of={Stories.Sections} />
+
+With no items the list shows an Empty State (`emptyLabel` sets the text); `isLoading` shows a Spinner instead.
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="Building blocks" description="`ListBox`, `ListBoxItem` and `ListBoxSection` are the base of other components.">
+
+They are the base of Select, Combo Box, Autocomplete, Cascader and Transfer. Compose them; do not copy the row styles.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ListBox aria-label="Do" variant="bordered" className="w-240"><ListBoxItem id="a" description="Main card">Visa ·· 4821</ListBoxItem><ListBoxItem id="b">Mir ·· 0042</ListBoxItem></ListBox>}
+  doText="Short label, details in the description."
+  dontExample={<ListBox aria-label="Don’t" variant="bordered" className="w-240"><ListBoxItem id="a">Visa ·· 4821 — main card, issued in 2021</ListBoxItem><ListBoxItem id="b">Mir ·· 0042</ListBoxItem></ListBox>}
+  dontText="Don’t put details into the label."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="One tab stop with roving focus.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Moves between options (one tab stop, roving focus)'],
+  ['Space / Enter', 'Selects the option'],
+  ['Home / End', 'First / last option'],
+  ['Letters', 'Type-ahead'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Give the list an `aria-label`.">
+
+- `role="listbox"` (`aria-multiselectable` for multiple) with `role="option"`, `aria-selected` and `aria-disabled`.
+- Label and description are linked with `aria-labelledby` and `aria-describedby`.
+
+</Section>
+
+<Section title="Contrast" description="Labels and descriptions pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

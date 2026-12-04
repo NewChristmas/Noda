@@ -1,0 +1,104 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Toolbar.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Toolbar"
+  description="A container that groups controls for one area, with arrow-key navigation."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three variants by the surface they sit on.">
+
+<TokenTable rows={[
+  ['plain', '—', 'No fill; sits on an existing background'],
+  ['surface', 'bg/secondary', 'Attached to an editor or table'],
+  ['floating', ['bg/primary', 'border/secondary', 'Elevation/Level 2'], 'Over content: selection menus, canvas tools'],
+  ['Divider', 'border/secondary', '1 × 20 px React Aria `Separator`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Controls inside are `ghost`, `md`.">
+
+<MeasureTable rows={[
+  ['Padding', 'spacing/4', '4 px'],
+  ['Gap', 'spacing/4', '4 px'],
+  ['Corner radius', 'shape/toolbar/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Orientation → `orientation`, Slot → `children`. Toolbar also accepts every [React Aria Toolbar](https://react-spectrum.adobe.com/react-aria/Toolbar.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Group controls for one area.">
+
+| Variant | When |
+|---|---|
+| `plain` | Inside a header or card that already has a background |
+| `surface` | Attached to an editor or table (`bg/secondary`) |
+| `floating` | Over content: selection menus, canvas tools (`bg/primary`, `border/secondary`, Elevation/Level 2) |
+
+- Group controls and split the groups with separators.
+- Use toggle buttons for on / off formatting, icon buttons for one-off actions.
+- Move overflow into a “More” menu instead of wrapping.
+- Give every icon a tooltip.
+- For two or three related actions use Button Group. For one choice between views use Segmented Control.
+
+<Frame of={Stories.Surface} />
+
+<Frame of={Stories.Floating} />
+
+</Section>
+
+<Section title="Layout" description="`orientation` set to `vertical` stacks the controls.">
+
+For a divider use React Aria `Separator`, 1 × 20 px in `border/secondary`.
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="One tab stop with arrow keys inside, built on React Aria Toolbar (`toolbar` role, `aria-orientation` when vertical).">
+
+<KeyTable rows={[
+  ['Tab', 'Enters and leaves the toolbar (remembers the last item)'],
+  ['← / → / ↑ / ↓', 'Move between controls'],
+  ['Home / End', 'First and last control'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the toolbar.">
+
+- Give the toolbar an `aria-label`, for example “Formatting”.
+- Toggle buttons inside keep `aria-pressed`.
+- Icons need 3:1 contrast.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

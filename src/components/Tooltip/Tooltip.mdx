@@ -1,0 +1,170 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Tooltip.stories';
+import { Tooltip } from './Tooltip';
+import { Button } from '../Button/Button';
+import { IconButton } from '../IconButton/IconButton';
+import { PencilSimple } from 'lucevias';
+
+export const pencil = <PencilSimple aria-hidden />;
+
+<Meta of={Stories} />
+
+<Hero
+  title="Tooltip"
+  description="A tooltip is a short label that names or explains an element on hover or focus."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`default` is dark. The ten display hues are for meaning such as chart series.">
+
+<TokenTable rows={[
+  ['default', ['bg/inverse', 'text/inverse'], 'Default color'],
+  ['blue, teal, green, lime, yellow, orange, red, magenta, purple, indigo', ['accent/<hue>/500', 'text/on-color'], 'Display hues'],
+  ['Shadow', 'Elevation/Level 2', 'The popup'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Anatomy values. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Padding', ['spacing/8', 'spacing/4'], 'Horizontal · vertical'],
+  ['Gap', 'spacing/8', 'Between text and shortcut'],
+  ['Text style', 'Paragraph/P3', '12 px'],
+  ['Max width', '—', '240 px; longer text wraps'],
+  ['Corner radius', 'shape/tooltip/body', 'radius/8 in the default shape mode'],
+  ['Offset', '—', '8 px between trigger and tooltip (`offset`)'],
+  ['Open delay', '—', '500 ms (`openDelay` on the provider)'],
+  ['Close delay', '—', '300 ms (`closeDelay` on the provider)'],
+]} />
+
+</Section>
+
+<Section title="States" description="All colors.">
+
+<Frame of={Stories.AllColors} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Color → `color`, Placement → `placement`, Text → `content`, Shortcut → `shortcut`, Arrow → `showArrow`. `offset` and `className` are code-only; `children` is the trigger element. `TooltipProvider` takes `openDelay` and `closeDelay`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Short help that is not essential.">
+
+- Use a tooltip for short help that is **not essential**: name icon-only buttons and explain truncated text.
+- Keep it to one or two short lines of plain text (about 80 characters at most).
+- **Never put essential information or actions in a tooltip.** It is invisible on touch screens.
+- For interactive content such as links or buttons use a popover, not a tooltip.
+- Use colored tooltips only where color carries meaning, such as chart series. The default is dark.
+
+</Section>
+
+<Section title="Setup" description="Place one `TooltipProvider` near the app root.">
+
+Tooltips are built on the Animate UI tooltip primitive. Every tooltip inside the provider shares a single popup that grows in on a spring, glides from trigger to trigger and swaps its content.
+
+```tsx
+<TooltipProvider>
+  <App />
+</TooltipProvider>
+```
+
+The provider sets `openDelay` to 500 ms and `closeDelay` to 300 ms by default; pass your own values to change them. The trigger must be **one focusable element** that accepts a ref and mouse and focus handlers, such as `Button` or `IconButton`.
+
+</Section>
+
+<Section title="Switching between triggers" description="Move along a row of triggers and the popup does not close and reopen.">
+
+It slides to the next trigger and updates its label. This is why a single provider matters.
+
+<Frame of={Stories.SwitchingBetweenTriggers} />
+
+</Section>
+
+<Section title="Placement and shortcut" description="`placement` is `top` (default), `bottom`, `left` or `right`, with an arrow pointing at the trigger.">
+
+Set `showArrow={false}` to hide the arrow. `offset` sets the gap between trigger and tooltip in px (8 by default). Add `shortcut` to show a keyboard hint after the text, for example `⌘C`.
+
+</Section>
+
+<Section title="Colors" description="`default` uses `bg/inverse` with `text/inverse`.">
+
+The ten display hues (`blue`, `teal`, `green`, `lime`, `yellow`, `orange`, `red`, `magenta`, `purple`, `indigo`) use `accent/<hue>/500` with `text/on-color`. Every color meets WCAG 4.5 : 1.
+
+<Frame of={Stories.AllColors} />
+
+</Section>
+
+<Section title="Anatomy" description="Padding, text, width, radius and shadow.">
+
+| Part | Token |
+|---|---|
+| Padding | `spacing/8` horizontal, `spacing/4` vertical |
+| Text | Paragraph/P3 |
+| Max width | 240 px; longer text wraps |
+| Radius | `--shape-tooltip-body` |
+| Shadow | Elevation/Level 2 |
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<IconButton variant="ghost" aria-label="Edit profile" icon={pencil} />}
+  doText="Name an icon-only button and repeat its aria-label as the tooltip text."
+  dontExample={<Button variant="secondary" isDisabled>Pay now</Button>}
+  dontText="Don’t hide required information, such as why an action is unavailable, in a tooltip: touch users never see it."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The tooltip opens on keyboard focus as well as hover.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the trigger and shows the tooltip'],
+  ['Esc', 'Hides the tooltip'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A tooltip never replaces a name.">
+
+- **Not a replacement for a name.** An icon-only button keeps its own `aria-label`; the tooltip repeats it for sighted users.
+- **Hover and focus.** The tooltip opens on hover after the delay and on keyboard focus. Moving the pointer onto the tooltip keeps it open (WCAG 1.4.13).
+
+<Callout tone="warning" title="Touch">Tooltips don’t appear on touch: give the text another way to be reached.</Callout>
+
+</Section>
+
+<Section title="Contrast" description="12 px text; every color meets WCAG 4.5 : 1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/inverse', bg: 'bg/inverse' },
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

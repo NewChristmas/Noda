@@ -1,0 +1,103 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AreaChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Area Chart"
+  description="A line with a soft fill: volume over time on one axis."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Series colors are assigned by position. The fill is the series color at low opacity.">
+
+<TokenTable rows={[
+  ['Series 1', 'chart/series-1', 'Line and fill of the first series'],
+  ['Series 2', 'chart/series-2', 'Line and fill of the second series'],
+  ['Crosshair', 'border/strong', 'Hover state'],
+  ['Marker ring', 'bg/primary', '2 px ring around the 10 px hover marker'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Line and fill values.">
+
+<MeasureTable rows={[
+  ['Line', '—', '2 px'],
+  ['Fill, one series', '—', '24% of the series color, fading to nothing at the baseline'],
+  ['Fill, several series', '—', '16% of the series color; the first series is drawn at the back'],
+  ['Hover marker', '—', '10 px with a 2 px ring'],
+]} />
+
+</Section>
+
+<Section title="States" description="`activeIndex` shows the hover state: crosshair, markers and a Chart Tooltip.">
+
+<Frame of={Stories.Hover} />
+
+</Section>
+
+<Section title="Props" description="Shared with Line Chart through `CartesianChartProps`.">
+
+Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Balance, spending or volume over time.">
+
+- Balance, spending or volume over time. For three or more crossing series use [Line Chart](?path=/docs/charts-line-chart--docs); for categories use Bar Chart.
+- Use one or two areas. The y-axis starts at zero: area implies quantity.
+- Keep fills light so overlaps stay readable. Two measures of different scale go into two charts.
+
+</Section>
+
+<Section title="Series" description="The first series is drawn at the back.">
+
+<Frame of={Stories.TwoSeries} />
+
+</Section>
+
+<Section title="Legend and grid" description="Both are on by default.">
+
+<Frame of={Stories.NoLegendNoGrid} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Same as Line Chart.">
+
+- The chart is a labelled `role="img"` with an `aria-label` that states the trend.
+- A hidden data table has the same values, and the legend is real text.
+- Animation is off under reduced motion.
+- Arrow-key navigation along points is not implemented (see Line Chart).
+
+</Section>
+
+<Section title="Contrast" description="The fill is decorative; the 2 px line carries the data and needs 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

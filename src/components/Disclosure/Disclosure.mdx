@@ -1,0 +1,149 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Disclosure.stories';
+import { Disclosure } from './Disclosure';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Disclosure"
+  description="Shows and hides one block of content under a trigger."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A trigger row and a panel. The chevron turns from right to down.">
+
+<TokenTable rows={[
+  ['Title', 'text/primary', 'Medium weight; text/disabled when disabled'],
+  ['Chevron', 'icon/secondary', 'icon/disabled when disabled'],
+  ['Panel text', 'text/secondary', 'text/disabled when disabled'],
+  ['Hover and pressed', ['bg/state/hover', 'bg/state/pressed'], 'State layer on the trigger'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Trigger padding, radius and panel inset per size. The panel lines up with the title.">
+
+<MeasureTable rows={[
+  ['Trigger padding', ['spacing/8', 'spacing/12'], 'sm · md'],
+  ['Trigger gap', 'spacing/8', 'Between chevron and title'],
+  ['Corner radius', ['shape/disclosure/trigger-sm', 'shape/disclosure/trigger-md'], 'radius/8 · radius/12 in the default shape mode'],
+  ['Chevron size', '—', 'sm 16 px · md 20 px'],
+  ['Title', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm · md'],
+  ['Panel', ['Paragraph/P3', 'Paragraph/P2'], 'sm 32 px inset · md 40 px inset'],
+  ['Group gap', 'spacing/4', 'Between Disclosures in a DisclosureGroup'],
+]} />
+
+</Section>
+
+<Section title="States" description="Hover and pressed put a state layer on the trigger, focus shows the focus ring on keyboard focus, and disabled uses the `disabled` text and icon tokens.">
+
+<Frame of={Stories.Disabled} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Expanded → `isExpanded`, State → `isDisabled` and the `data-*` state attributes, Size → `size`, Title → `Disclosure.Trigger`, Slot → `Disclosure.Panel`, Group → `DisclosureGroup`. Disclosure also accepts every [React Aria Disclosure](https://react-spectrum.adobe.com/react-aria/Disclosure.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One block of optional detail under a trigger.">
+
+| Use | Instead of |
+|---|---|
+| One block of optional detail | [Accordion](?path=/docs/data-display-accordion--docs), which frames several sections |
+| Advanced settings under a form | Modal, which hides the page |
+| FAQ without borders | Tabs, when people compare sections |
+
+- Write the title as the question or the topic.
+- Never hide required fields or errors in a collapsed panel.
+- Allow several open panels unless the space is tight.
+
+</Section>
+
+<Section title="Anatomy and sizes" description="The panel height animates with the same spring as Accordion (instant under reduced motion).">
+
+| Size | Trigger padding | Radius | Chevron | Title | Panel |
+|---|---|---|---|---|---|
+| `sm` | `spacing/8` | `--shape-disclosure-trigger-sm` | 16 px | Paragraph/P2 · Medium | 32 px inset, Paragraph/P3 |
+| `md` | `spacing/12` | `--shape-disclosure-trigger-md` | 20 px | Paragraph/P1 · Medium | 40 px inset, Paragraph/P2 |
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Expanded" description="`isExpanded` and `onExpandedChange` control it; `defaultExpanded` leaves it uncontrolled.">
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+<Section title="Group" description="`DisclosureGroup` stacks Disclosures 4 px apart.">
+
+By default only one is open; set `allowsMultipleExpanded` to allow several. Give each Disclosure an `id`.
+
+<Frame of={Stories.Group} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Disclosure size="sm"><Disclosure.Trigger>Advanced settings</Disclosure.Trigger><Disclosure.Panel>Optional details.</Disclosure.Panel></Disclosure>}
+  doText="Hide optional detail that most people skip."
+  dontExample={<Disclosure size="sm"><Disclosure.Trigger>Card number</Disclosure.Trigger><Disclosure.Panel>Required field.</Disclosure.Panel></Disclosure>}
+  dontText="Don’t hide required fields or errors."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Built on React Aria Disclosure: a button inside a heading plus a region.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the trigger'],
+  ['Enter / Space', 'Toggles the panel'],
+]} />
+
+In a group each Disclosure keeps its own trigger in the tab order.
+
+</Section>
+
+<Section title="Screen readers" description="Trigger and panel semantics.">
+
+| Part | Implementation |
+|---|---|
+| Trigger | `<button>` with `aria-expanded` and `aria-controls`, inside a heading (set `level`) |
+| Panel | `role="region"` labelled by the trigger, hidden when collapsed |
+
+</Section>
+
+<Section title="Contrast" description="Title and panel text on the page surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

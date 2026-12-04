@@ -1,0 +1,142 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatAttachment.stories';
+import { ChatAttachment } from './ChatAttachment';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Attachment"
+  description="File previews for messages and the composer."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Media types and their colors.">
+
+<TokenTable rows={[
+  ['Card', ['bg/primary', 'border/secondary'], 'Document, audio and unknown'],
+  ['File name', 'text/primary', 'Paragraph/P3 · Medium'],
+  ['File size', 'text/tertiary', 'Caption/C2'],
+  ['PDF icon box', 'bg/status/danger-subtle', '`isPdf` on a document'],
+  ['Audio icon box', 'bg/status/info-subtle', 'Music icon'],
+  ['Remove button', ['bg/inverse', 'icon/inverse'], 'Corner button'],
+  ['Dropzone', 'border/strong', 'Dashed border'],
+  ['Dropzone, dragging', ['border/focus', 'bg/state/selected'], '2 px border; `isDragging`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes by media type.">
+
+<MeasureTable rows={[
+  ['Thumbnail', '—', '64 × 64 px, `radius/12`; name bar on hover and focus'],
+  ['Card width', '—', '220 px'],
+  ['Remove button', '—', '20 px'],
+  ['Group gap', 'spacing/8', '`ChatAttachmentGroup` row'],
+]} />
+
+</Section>
+
+<Section title="Remove" description="`onRemove` adds the 20 px remove button in the corner (`ChatAttachment.Remove`), named “Remove” plus the file name.">
+
+<Frame of={Stories.WithRemove} />
+
+</Section>
+
+<Section title="Dropzone" description="`ChatAttachmentInput.Dropzone` is the drag-and-drop target for the composer. It differs from the Upload dropzone, which is a form field, so it has its own styles.">
+
+It is a dashed zone with a “Browse files” button that opens the picker. While files are dragged over it, the border turns to `border/focus` (2 px) on `bg/state/selected`; `isDragging` shows that look.
+
+<Frame of={Stories.Dropzone} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Media → `mediaType`, Name and Size → `name`, `size`, Remove → `onRemove` / `ChatAttachment.Remove`, Dragging → `isDragging` on `ChatAttachmentInput.Dropzone` (`data-dragging`). State hover is a CSS state.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Sent messages and the composer.">
+
+- Use Chat Attachment in **sent messages** and in the **composer** before sending.
+- Images and video show a 64 px thumbnail; documents, audio and other files show a card with the type icon, name and size.
+- Show the remove button (`onRemove`) in the composer only, not on sent messages.
+
+</Section>
+
+<Section title="Media types" description="`mediaType` sets the layout.">
+
+| `mediaType` | Layout |
+|---|---|
+| `image`, `video` | Thumbnail, 64 × 64, `radius/12`, name bar on hover and focus; video has a play mark |
+| `document` | Card, 220 px; `isPdf` gives the PDF icon on a danger-subtle box |
+| `audio` | Card with a music icon on an info-subtle box |
+| `unknown` | Card with a generic file icon |
+
+`ChatAttachmentGroup` is the wrapping row (gap 8).
+
+<Frame of={Stories.AllMedia} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatAttachment mediaType="document" name="brief.pdf" size="PDF · 824 KB" isPdf />}
+  doText="Show the type and size under the name."
+  dontExample={<ChatAttachment mediaType="document" name="brief.pdf" />}
+  dontText="Don’t show only the file name."
+/>
+
+Truncate long names in the middle on cards and revoke blob preview URLs when an attachment is removed.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The dropzone has a real file button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the file button and to the remove button'],
+  ['Enter', 'Opens the file picker from the Browse files button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Each attachment is a group.">
+
+- Each attachment is a `role="group"` named “name, size”; the remove button is named “Remove” plus the file name.
+- Thumbnails are decorative (`alt=""`); the name comes from the group label and the hover bar.
+- The dropzone is a React Aria DropZone with a real file button: keyboard users use the button. Announce added files in a live region in your app (“3 files added”).
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA; icons need 3:1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'icon/status/danger', bg: 'bg/status/danger-subtle', min: 3 },
+  { fg: 'icon/status/info', bg: 'bg/status/info-subtle', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

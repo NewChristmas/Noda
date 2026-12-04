@@ -1,0 +1,101 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ButtonGroup.stories';
+import { Button } from '../Button/Button';
+import { ButtonGroup } from './ButtonGroup';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Button Group"
+  description="Related actions shown together, attached or spaced."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="Attached groups merge into one shape; spaced groups keep the buttons apart.">
+
+<MeasureTable rows={[
+  ['Group radius', 'shape/button-group/container', 'radius/16 in the default shape mode; on the outer ends of an attached group'],
+  ['Overlap', '—', '−1 px between attached buttons so the borders merge'],
+  ['Spaced gap', 'spacing/8', 'Between buttons when `isAttached` is false'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Attached → `isAttached`, Orientation → `orientation`, Slot → `children`. ButtonGroup also accepts [React Aria Group](https://react-spectrum.adobe.com/react-aria/Group.html) props such as `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Group actions that act on the same object.">
+
+- Group actions that act on the same object, for example Copy, Share, Export.
+- Use an attached group for 2 to 4 equal actions.
+- For a choice that stays selected use ToggleButtonGroup.
+- On mobile prefer one primary button and a dropdown for the rest.
+
+</Section>
+
+<Section title="Attached and spaced" description="Attached (`isAttached`, default) makes one shape; spaced puts 8 px between buttons. Both work horizontally and vertically (`orientation`).">
+
+Attached groups have square inner corners and the group radius on the outer ends.
+
+<Frame of={Stories.Spaced} />
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+<Section title="Content" description="Any Button variant and size works inside; keep all buttons in a group the same size.">
+
+<Frame of={Stories.WithIcons} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ButtonGroup aria-label="Actions"><Button variant="outline">Copy</Button><Button variant="outline">Share</Button></ButtonGroup>}
+  doText="Use the same variant and size for every button in an attached group."
+  dontExample={<ButtonGroup aria-label="Actions"><Button>Copy</Button><Button variant="outline">Share</Button></ButtonGroup>}
+  dontText="Don’t mix primary and outline buttons in one attached group."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Each button is its own tab stop.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through each button'],
+  ['Enter / Space', 'Activates the focused button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Buttons stay native buttons with their own labels.">
+
+- The group is `role="group"`. Give it an `aria-label`, for example “Card actions”.
+- The focus ring stays visible on attached buttons: the focused button is raised above its neighbors.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

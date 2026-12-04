@@ -1,0 +1,123 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './DateField.stories';
+import { DateField } from './DateField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Date Field"
+  description="A segmented input for a date: day, month and year."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Date Field has the same frame as Text Field; the value is split into segments.">
+
+<TokenTable rows={[
+  ['Value', 'text/primary', 'Segments and separators'],
+  ['Active segment', ['bg/status/info', 'text/on-color'], 'The segment that has focus'],
+  ['Empty segment', 'text/placeholder', 'Shows the format'],
+  ['Disabled', 'text/disabled', 'Segments of a disabled field'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid; radii follow the shape mode.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Field radius', 'shape/date-field/field', 'radius/16 in the default shape mode'],
+  ['Segment radius', ['shape/date-field/day', 'shape/date-field/month', 'shape/date-field/year'], 'radius/4 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; State → `isInvalid` · `isDisabled`; Filled → `value` / `defaultValue`; Label · Required → `label`, `isRequired`; End icon → `endContent`; Helper Text → `description`. Also accepts every [React Aria DateField](https://react-spectrum.adobe.com/react-aria/DateField.html) prop. Date Picker reuses `DateFieldBody`, `DateSegments` and `segmentRadius` exported from this file.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Pick the input by how well people know the date.">
+
+| Component | When |
+|---|---|
+| Date Field | Known dates: birth, document issue |
+| Date Picker | Dates near today or a range; adds a calendar |
+| Text Field | Never for dates; no validation by segment |
+
+- Show the format in the helper text.
+- Segments follow the locale order (dd.mm.yyyy for ru-RU, mm/dd/yyyy for en-US).
+- Validate on blur, not on each key.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`; use one per form.">
+
+`size` is `sm` (32), `md` (40) or `lg` (48). It has the same frame as Text Field; the value is split into segments with a 4 px radius. The active segment uses `bg/status/info` with `text/on-color`; an empty segment shows the format in `text/placeholder`.
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="End icon and helper text" description="The calendar icon is `endContent`; pass `endContent={null}` to hide it.">
+
+`description` is the helper text, `errorMessage` appears while `isInvalid` (or when `minValue` / `maxValue` is violated).
+
+<Frame of={Stories.Invalid} />
+
+<Frame of={Stories.NoIcon} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<DateField aria-label="Do" label="Date of birth" description="Format mm/dd/yyyy" className="w-240" />}
+  doText="Show the expected format in the helper text."
+  dontExample={<DateField aria-label="Don’t" label="Date" className="w-240" />}
+  dontText="Don’t leave the format to guesswork."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Segments are edited with digits and arrow keys.">
+
+<KeyTable rows={[
+  ['Digits', 'Fill the segment; move on when full'],
+  ['↑ / ↓', 'Step the active segment'],
+  ['← / →', 'Move between segments'],
+  ['Backspace', 'Clear the segment, then go back'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A labelled group of spin buttons.">
+
+- The field is a `role="group"` labelled by its label; each segment is a `role="spinbutton"` with `aria-valuenow` and an `aria-label` (day, month, year).
+- Invalid state sets `aria-invalid` and links the error through `aria-describedby`.
+- The icon is decorative.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,141 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './CodeBlock.stories';
+import { CodeBlock } from './CodeBlock';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Code Block"
+  description="Syntax-highlighted code with a language label, line numbers and a copy action, for AI answers and tool output."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Token colors are CSS variables, so the light and dark themes switch without re-highlighting.">
+
+<TokenTable rows={[
+  ['Header', ['border/secondary', 'text/secondary'], 'Language label, Caption/C2'],
+  ['Keyword', 'accent/purple/700', 'Syntax token'],
+  ['Function', 'accent/blue/700', 'Syntax token'],
+  ['String', 'accent/green/700', 'Syntax token'],
+  ['Constant', 'accent/orange/700', 'Syntax token'],
+  ['Comment', 'text/secondary', 'Syntax token'],
+]} />
+
+</Section>
+
+<Section title="Highlighting" description="Highlighting uses Shiki with the JavaScript regex engine and a CSS-variables theme.">
+
+See [Shiki](https://shiki.style). Grammars load on demand, one chunk per language; until the grammar is ready the code renders as plain text with the same line structure, so nothing shifts. Call `preloadLanguage('tsx')` to load a grammar ahead of time.
+
+</Section>
+
+<Section title="States" description="Copy feedback.">
+
+Pressing the copy button swaps the icon for a check for two seconds and announces “Copied” in a polite live region. `CodeBlock.Header` and `CodeBlock.CopyButton` are exported for components that need their own chrome; `isCopied` shows the Figma `State = copied`.
+
+<Frame of={Stories.CopiedState} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+`Header` is `header` (and the `CodeBlock.Header` part), `State` is `CodeBlock.CopyButton` (`isCopied`), `Language` is `language`, `Line numbers` is `showLineNumbers`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Any fenced code in AI output.">
+
+- Use Code Block for any fenced code in answers, tool arguments and tool results.
+- Pass the language from the fence label. Unknown labels render as plain monospace text.
+- Show line numbers for five or more lines.
+- Inside Markdown, fenced code is rendered with this component automatically.
+
+</Section>
+
+<Section title="Header" description="The header shows the language label and the copy button.">
+
+Set `header={false}` for a floating copy button over the code, for short snippets in tight spaces.
+
+<Frame of={Stories.WithoutHeader} />
+
+</Section>
+
+<Section title="Line numbers" description="`showLineNumbers` adds a numbered gutter.">
+
+The numbers are generated content: they are not selectable and **Copy** copies the raw code without them.
+
+<Frame of={Stories.WithoutLineNumbers} />
+
+</Section>
+
+<Section title="Long lines" description="Code scrolls horizontally and never wraps mid-token.">
+
+The scroll area is focusable so keyboard users can scroll it.
+
+<Frame of={Stories.LongLines} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<CodeBlock code="npm run build" language="bash" showLineNumbers={false} />}
+  doText="Label the language from the fence."
+  dontExample={<CodeBlock code="npm run build" language="text" showLineNumbers={false} header={false} />}
+  dontText="Don’t drop the language label: people can’t tell what the snippet is."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The scroll area is focusable.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves to the copy button, then to the code area'],
+  ['Enter / Space', 'Copies the code'],
+  ['↑ / ↓ / ← / →', 'Scroll the focused code area'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Semantics of each part.">
+
+| Part | Semantics |
+|---|---|
+| Block | `<pre><code>` with a `lang` attribute |
+| Copy | Button with `aria-label="Copy code"`; “Copied” is announced in a polite live region |
+| Scroll area | `tabindex="0"` so keyboard users can scroll |
+| Line numbers | Generated content with empty alt text, hidden from assistive technology |
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'color/accent/purple-700', bg: 'bg/secondary' },
+  { fg: 'color/accent/blue-700', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

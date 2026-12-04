@@ -1,0 +1,139 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Transfer.stories';
+import { Transfer } from './Transfer';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Transfer"
+  description="Moves items between two lists."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Two lists and two icon buttons.">
+
+<TokenTable rows={[
+  ['List', ['bg/primary', 'border/secondary', 'shape/transfer/list-container'], 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Item', 'shape/transfer/item-container', 'radius/12 in the default shape mode'],
+  ['Title and label', 'text/primary', 'Paragraph/P2'],
+  ['Meta and count', 'text/secondary', 'Paragraph/P3'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Each list has a header (select all, title, count), an optional search and the items with checkboxes.">
+
+<MeasureTable rows={[
+  ['List size', '—', '280 × 360 px'],
+  ['Item height', '—', '36 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Empty target list.">
+
+<Frame of={Stories.EmptyTarget} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma TransferList → `TransferList` (`title`, `isSearchable`, `emptyLabel`, count shown automatically); TransferItem → `items[]` with `label`, `meta`, `isDisabled`; Selected → the list’s `selectedKeys`; target contents → `value` / `defaultValue` / `onChange` (ids in the target); `titles`, `emptyLabels`, `isDisabled`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="10–500 items; users need to see both picked and not picked.">
+
+| Component | When |
+|---|---|
+| Transfer | 10–500 items; users need to see both picked and not picked |
+| Select (multiple) | Under 10 options |
+| Checkbox Group | A short list that fits on screen |
+
+- Enable a move button only when something is selected on that side.
+- Show counts: selected / total.
+- Keep search in both lists when there are more than 10 items.
+- On mobile, replace it with a full-screen multi-select.
+
+</Section>
+
+<Section title="Anatomy" description="Two lists (280 × 360) and two icon buttons.">
+
+Each list has a header (select all, title, count), an optional search and the items with checkboxes; `meta` is the second line of an item.
+
+</Section>
+
+<Section title="Search" description="`isSearchable` adds a search field to both lists.">
+
+Select all applies to the items that match.
+
+<Frame of={Stories.WithoutSearch} />
+
+</Section>
+
+<Section title="Disabled items" description="An item with `isDisabled` can’t be selected or moved.">
+
+It is also skipped by select all.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Transfer isSearchable={false} items={[{ id: 1, label: 'Card •• 4821' }]} className="origin-top-left scale-75" />}
+  doText="Use it to pick many items from a long list."
+  dontExample={<div className="text-p2 text-secondary">Three options in a Transfer.</div>}
+  dontText="Don’t use it for a few options: use Checkbox Group."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Items are navigated like a list box.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between the header checkbox, search, list and buttons'],
+  ['↑ / ↓', 'Move between items'],
+  ['Space', 'Toggles an item'],
+  ['Ctrl + A / ⌘ + A', 'Selects all items in the list'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Lists, move buttons and a live region.">
+
+- Each list is a `role="listbox"` with `aria-multiselectable` and an `aria-label` of its title; items are `role="option"` with `aria-selected`.
+- Select all is a checkbox labelled “Select all available”.
+- Move buttons are labelled “Move to …” and disabled when nothing is selected.
+- After a move a live region announces “2 items moved to …”.
+
+</Section>
+
+<Section title="Contrast" description="Item text and counts pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

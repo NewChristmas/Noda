@@ -1,0 +1,127 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './TestResults.stories';
+import { Test, TestResults, TestSuite } from './TestResults';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Test Results"
+  description="A test run by the agent, with each suite, test and failure."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Trace.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Run line', text: '`TestResults`: flask icon and summary.', side: 'top' },
+    { part: '[data-slot=trace-title]', name: 'Suite and test', text: '`TestSuite` is a nested collapsible; `Test` is a line with a status icon.', side: 'bottom' },
+    { part: 'pre', name: 'Error', text: 'Code Block of a failed test; wraps, max height 256.', side: 'bottom' },
+  ]}
+>
+  <div className="w-384 max-w-full p-24"><TestResults status="error" summary="Ran 2 tests, 1 failed" defaultOpen><TestSuite status="error" name="user-api.test.ts, 2 tests, 1 failed" defaultOpen><Test name="returns the user" /><Test status="failed" name="rejects a token" defaultOpen error="Expected status 200, received 500" /></TestSuite></TestResults></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours and type.">
+
+<TokenTable rows={[
+  ['Title', 'text/secondary', 'Paragraph/P2'],
+  ['Failed', 'text/status/danger', ''],
+  ['Icons', 'icon/secondary', 'flask, file-code, check, circle-dashed, x'],
+  ['Error output', 'text/primary on bg/secondary', 'Documentation/Code'],
+  ['Content rule', 'border/secondary', '1 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '384 in examples'],
+  ['Suites, tests gap', 'spacing/8', ''],
+  ['Error max height', '—', '256'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+TestResults: Status → `status`, Summary → `summary`. TestSuite: Status → `status`, Expanded → `open`, Title → `name`. Test: Status → `status` (passed, skipped, failed), Expanded → `open`, Title → `name`, Error → `error`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A test run by the agent.">
+
+- Summary counts what passed and failed: "Ran 8 tests, 2 failed, 1 skipped".
+- Open the suites that have a failure; do not open every suite.
+- Start a skipped test's name with "Skipped"; do not rely on the icon.
+
+</Section>
+
+<Section title="All passed" description="">
+
+<Frame of={Stories.Passed} />
+
+</Section>
+
+<Section title="Running" description="A plain line while the tests run.">
+
+<Frame of={Stories.Running} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every trigger is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through suites, failed tests and error outputs'],
+  ['Enter / Space', 'Opens or closes a suite or failed test'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Lines are 20 px tall.">
+
+<TouchTarget size={24}><TestResults summary="Ran 1 test"><Test name="a" /></TestResults></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Names and state.">
+
+- Triggers are buttons named by their title; icons are `aria-hidden` and the status is also in the title.
+- Error output is a focusable `pre`.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

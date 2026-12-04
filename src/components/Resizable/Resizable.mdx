@@ -1,0 +1,186 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Resizable.stories';
+import { Resizable } from './Resizable';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Resizable"
+  description="Panels separated by draggable handles. Builds split views, editors and app shells."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`variant` matches the handle to the surface it sits on.">
+
+<TokenTable rows={[
+  ['Group', ['bg/primary', 'border/secondary'], '1 px border'],
+  ['Panel surface', ['bg/primary', 'bg/secondary', 'bg/tertiary'], '`surface`: primary · secondary · tertiary'],
+  ['primary handle', 'border/secondary', 'Line color'],
+  ['secondary handle', 'border/primary', 'Line color'],
+  ['tertiary handle', 'border/strong', 'Line color'],
+  ['Hover', 'border/strong-hover', 'Line color'],
+  ['Dragging', ['border/status/info', 'bg/status/info'], 'Line and pill'],
+  ['Disabled', 'border/disabled', 'Line color'],
+  ['Pill', 'bg/inverse', 'Handle indicator at rest'],
+  ['Grip chip', ['bg/primary', 'border/secondary', 'icon/tertiary'], '`drag` type'],
+  ['Focus ring', 'border/focus', 'On the handle, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Line', '—', '1 px'],
+  ['Hit area', '—', '8 px around the line'],
+  ['Pill', '—', '6 × 32 px'],
+  ['Grip chip', '—', '12 × 20 px, grip icon 12 px'],
+  ['Group radius', 'shape/resizable/container', 'radius/16 in the default shape mode'],
+  ['Grip chip radius', 'shape/resizable/handle-indicator-drag', 'radius/4'],
+  ['Pill radius', 'shape/resizable/handle-indicator-pill', 'radius/80'],
+  ['Handle radius', 'shape/resizable/handle-indicator-handle', 'radius/80'],
+]} />
+
+</Section>
+
+<Section title="Structure" description="`Resizable` takes `Resizable.Panel` and `Resizable.Handle` as direct children, alternating: panel, handle, panel.">
+
+Sizes are percentages of the group. A panel without `defaultSize` shares the free space.
+
+| Part | Props |
+|---|---|
+| `Resizable` | `orientation`, `autoSaveId`, `onResize` |
+| `Resizable.Panel` | `defaultSize`, `minSize`, `maxSize`, `collapsible`, `collapsedSize`, `surface` |
+| `Resizable.Handle` | `type`, `variant`, `isDisabled` |
+
+</Section>
+
+<Section title="States" description="A disabled handle cannot be dragged or focused.">
+
+<Frame of={Stories.Disabled} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Layout → `orientation`, Type → `type`, Variant → `variant`, State = disabled → `isDisabled` (also `disabled`), Surface → `surface` / `className`, Slot → `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it when people need to adjust how much space each area gets.">
+
+- Use it when people need to adjust how much space each area gets. For fixed splits, use a plain layout.
+- Set `minSize` and `maxSize` so content never breaks.
+- Collapsible side panels keep an icon rail to reopen them.
+
+</Section>
+
+<Section title="Orientation" description="`horizontal` puts panels side by side, `vertical` stacks them.">
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+<Section title="Handle types" description="Pick the type by how obvious the boundary should be.">
+
+| Type | Look | Use |
+|---|---|---|
+| `line` | 1 px line | Secondary boundaries |
+| `drag` | Line with a grip chip | Resizing is not obvious |
+| `pill` | Line with a 6 × 32 pill | Prominent boundaries |
+| `handle` | The pill alone | Collapsed rails and compact layouts |
+
+`variant` matches the surface the handle sits on: `primary` (`border/secondary`), `secondary` (`border/primary`), `tertiary` (`border/strong`). Hover shows `border/strong-hover`; dragging shows `border/status/info`. The hit area is 8 px around the line.
+
+<Frame of={Stories.HandleTypes} />
+
+</Section>
+
+<Section title="Three panes and nesting" description="Groups can hold more than two panels and can be nested.">
+
+<Frame of={Stories.ThreePane} />
+
+<Frame of={Stories.Nested} />
+
+</Section>
+
+<Section title="Collapsible panel" description="A `collapsible` panel collapses to `collapsedSize` px.">
+
+It collapses when Enter is pressed on its handle, and expands again on Enter or when you drag the handle. Its `children` can be a function that receives `isCollapsed`.
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+<Section title="Remembering sizes" description="Set `autoSaveId` to save the layout.">
+
+Sizes and collapsed panels are saved to `localStorage` after every change and restored on mount. Use a different id per layout. If the saved value does not match the panels, or storage is blocked or full, the defaults are used and no error is raised. Nothing is read on the server.
+
+<Frame of={Stories.Persisted} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="h-64 w-240"><Resizable className="size-full"><Resizable.Panel defaultSize={30} minSize={20}><div className="p-8 text-p2">Sidebar</div></Resizable.Panel><Resizable.Handle aria-label="Resize sidebar" /><Resizable.Panel><div className="p-8 text-p2">Content</div></Resizable.Panel></Resizable></div>}
+  doText="Set a minimum size so content never breaks."
+  dontExample={<div className="h-64 w-240"><Resizable className="size-full"><Resizable.Panel defaultSize={30} minSize={0}><div className="p-8 text-p2">Sidebar</div></Resizable.Panel><Resizable.Handle type="pill" aria-label="Resize sidebar" /><Resizable.Panel><div className="p-8 text-p2">Content</div></Resizable.Panel></Resizable></div>}
+  dontText="Don’t let panels shrink to nothing."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The handle is a focusable separator with a value.">
+
+<KeyTable rows={[
+  ['Arrow keys', 'Resize by 1 % (10 % with Shift)'],
+  ['Home / End', 'Minimum / maximum size'],
+  ['Enter', 'Collapse or expand a collapsible neighbour'],
+  ['Double click', 'Reset to `defaultSize`'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="How the parts are exposed.">
+
+| Case | Implementation |
+|---|---|
+| Handle | `role="separator"`, `aria-orientation` (perpendicular to the layout) |
+| Value | `aria-valuenow` / `min` / `max`, in % of the group |
+| Disabled | `aria-disabled="true"`, not focusable |
+| Panel | `region` with `aria-label` when `aria-label` is set |
+
+<Callout tone="warning" title="Name the handle">Always give a handle an `aria-label` that names the panel it resizes.</Callout>
+
+</Section>
+
+<Section title="Contrast" description="The handle indicators are graphics and need 3 : 1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'bg/inverse', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

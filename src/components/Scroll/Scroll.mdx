@@ -1,0 +1,111 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Scroll.stories';
+import { Scroll } from './Scroll';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Scroll"
+  description="An overlay scrollbar for panels, lists and dropdowns. Thin by default, wider with a track on hover."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The bar is an overlay: it takes no layout space. The thumb length follows the content ratio.">
+
+<TokenTable rows={[
+  ['Thumb', 'bg/strong', 'Default'],
+  ['Thumb, hover', 'icon/tertiary', 'While the pointer is over the bar'],
+  ['Track, hover', 'bg/secondary', 'Hidden at rest'],
+  ['Focus ring', 'border/focus', 'Around the region, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Drag the thumb, or click the track to jump. The native scrolling is untouched, so wheel, touch and keys work as usual.">
+
+<MeasureTable rows={[
+  ['Width', '—', '6 px thumb · 10 px track on hover'],
+  ['Thumb inset', '—', '2 px inside the track'],
+  ['Minimum thumb length', '—', '24 px'],
+  ['Thumb radius', 'shape/scrollbar/thumb', 'radius/80 in the default shape mode'],
+  ['Track radius', 'shape/scrollbar/container', 'radius/80 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Orientation → `orientation`, Visibility → `visibility`, Slot → `children`, Length → `className` (`w-*` / `h-*`). Extra: `size` (fade length).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it for areas that scroll inside a fixed area.">
+
+- Use it in panels, dropdowns and text areas that scroll inside a fixed area.
+- Page scroll keeps the native scrollbar.
+- Avoid nested scroll areas in the same direction.
+
+</Section>
+
+<Section title="Orientation" description="`vertical` (default) or `horizontal`.">
+
+<Frame of={Stories.Horizontal} />
+
+</Section>
+
+<Section title="Scroll shadow" description="`visibility` adds the ScrollShadow fade at edges that still have hidden content.">
+
+Use `both`, `start`, `end` or `none` (default).
+
+<Frame of={Stories.WithShadow} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Scroll aria-label="Categories" className="h-64 w-160"><div className="flex flex-col gap-8 pr-12 text-p2"><span>Cafes</span><span>Taxi</span><span>Groceries</span><span>Health</span><span>Travel</span></div></Scroll>}
+  doText="Scroll a region of fixed size."
+  dontExample={<Scroll aria-label="Outer" className="h-64 w-160"><Scroll aria-label="Inner" className="h-96"><div className="h-200 pr-12 text-p2">Nested, same direction</div></Scroll></Scroll>}
+  dontText="Don’t nest scroll areas in the same direction."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The scroller is a focusable region (`tabindex=0`), so arrow keys and Page Up / Down scroll it.">
+
+<KeyTable rows={[
+  ['Arrow keys', 'Scroll the focused region'],
+  ['Page Up / Page Down', 'Scroll by a page'],
+  ['Home / End', 'Jump to the start / end'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The region needs a name.">
+
+- The region has `role="region"` when it has an `aria-label`. Always give a scrollable region an `aria-label`.
+- The custom bar is `aria-hidden` and the shadow is decorative.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

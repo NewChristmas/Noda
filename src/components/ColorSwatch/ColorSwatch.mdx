@@ -1,0 +1,113 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ColorSwatch.stories';
+import { ColorSwatch } from './ColorSwatch';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Swatch"
+  description="Shows a single color. Used in color pickers, theme settings and card designs."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A 1 px inner ring keeps light colors visible on white.">
+
+<TokenTable rows={[
+  ['Inner ring', 'border/strong', '1 px, 80 % opacity'],
+  ['Hover', 'bg/state/hover', 'Overlay on the swatch'],
+  ['Disabled', 'bg/primary', '45 % wash over the swatch'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Three sizes; circles use a full radius, squares use the size radius token.">
+
+<MeasureTable rows={[
+  ['sm', 'shape/color-swatch/container-sm', '16 px box'],
+  ['md', 'shape/color-swatch/container-md', '24 px box'],
+  ['lg', 'shape/color-swatch/container-lg', '32 px box'],
+]} />
+
+</Section>
+
+<Section title="Anatomy" description="Selected and focus rings belong to the picker item that wraps the swatch.">
+
+<Frame of={Stories.LightColor} caption="The inner ring keeps a light color visible on white." />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Shape → `shape`, Size → `size`, State = disabled → `isDisabled`, Selected → `isSelected` on `ColorSwatchPicker.Item` (set by the picker), Color layer → `color`. Extras: `colorName`. Accepts every [React Aria ColorSwatch](https://react-spectrum.adobe.com/react-aria/ColorSwatch.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use swatches when the color itself is the choice.">
+
+- Use swatches when the color itself is the choice: card or account color, chart series, tag color, theme accent.
+- Offer a short preset list (6–10) with [Color Swatch Picker](?path=/docs/color-color-swatch-picker--docs). For any color, open the [Color Picker](?path=/docs/color-color-picker--docs).
+- Use circles for picking and squares for showing a palette or brand colors.
+- Space swatches 8 px apart (sm, md) or 12 px (lg).
+
+</Section>
+
+<Section title="Shapes and sizes" description="`sm` 16 px, `md` 24 px, `lg` 32 px.">
+
+| Size | Box | Square radius token |
+|---|---|---|
+| `sm` | 16 px | `--shape-color-swatch-container-sm` |
+| `md` | 24 px | `--shape-color-swatch-container-md` |
+| `lg` | 32 px | `--shape-color-swatch-container-lg` |
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Transparent colors" description="The color can be any CSS color with alpha.">
+
+A checkerboard drawn with CSS shows through, so transparent and translucent colors stay visible.
+
+<Frame of={Stories.Transparent} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ColorSwatch color="#0071c3" colorName="Ocean blue" size="lg" />}
+  doText="Name the color with `colorName`: “Ocean blue”."
+  dontExample={<ColorSwatch color="#0071c3" colorName="#0071C3" size="lg" />}
+  dontText="Don’t name it with a hex code."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="A swatch is an image with an `aria-label`.">
+
+- React Aria derives a name from the color; pass `colorName` for a human one.
+- It is not focusable: in a picker the item is the interactive element.
+- **Contrast.** The inner ring reaches 3:1 on white, so light colors stay visible.
+- **Selection** is shown by a ring in the picker, never by color alone.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

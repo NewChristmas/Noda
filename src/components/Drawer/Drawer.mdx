@@ -1,0 +1,139 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Drawer.stories';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Drawer"
+  description="A panel that slides in from an edge: a floating side panel."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Right}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`DrawerHeader`, `DrawerBody` and `DrawerFooter` compose the panel.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'Elevation/Level 4'], 'The panel'],
+  ['Scrim', 'bg/scrim', 'Behind the panel; a click on it closes the drawer'],
+  ['Footer', 'border/secondary', '1 px top line, up to two buttons'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The panel floats 16 px from the viewport edges and is as tall as the viewport minus that inset.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'sm 320 px · md 400 px · lg 560 px'],
+  ['Corner radius', 'shape/drawer/container', 'radius/36 in the default shape mode; all four corners are rounded'],
+  ['Header padding', 'spacing/24', 'Top and sides; 16 px below'],
+  ['Body padding', 'spacing/24', 'Sides and bottom'],
+  ['Footer padding', ['spacing/24', 'spacing/16'], '24 px at the sides · 16 px top and bottom'],
+  ['Footer gap', 'spacing/8', 'Buttons share the width'],
+]} />
+
+</Section>
+
+<Section title="States" description="Without a footer.">
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Placement → `placement`; Size → `size`; Title · Close → `DrawerHeader`; Slot → `DrawerBody`; Footer → `DrawerFooter`. `DrawerHeader` also has `hideCloseButton` and `description`. Open with `DrawerTrigger` or `isOpen`/`onOpenChange`. Also accepts the [React Aria ModalOverlay](https://react-spectrum.adobe.com/react-aria/Modal.html) props.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Details, filters or edit forms tied to the page.">
+
+| Component | When |
+|---|---|
+| Drawer | Details, filters or edit forms tied to the page |
+| Modal | A short decision that blocks the flow |
+| Sheet | Mobile version: a bottom panel with detents and a drag handle |
+
+- Right for details and editing; left only for navigation.
+- Use `sm` for filters, `md` for details, `lg` for forms.
+- Keep actions in the footer so they stay visible while the body scrolls.
+
+</Section>
+
+<Section title="Placement and size" description="Slides in from the left or the right.">
+
+| Placement | `sm` | `md` | `lg` |
+|---|---|---|---|
+| `right`, `left` | 320 px | 400 px | 560 px |
+
+All four corners are rounded (`radius/36`, drawer shape token) and the panel keeps 16 px from the viewport edges.
+
+<Frame of={Stories.Left} />
+
+</Section>
+
+<Section title="Anatomy" description="Header, scrolling body and footer.">
+
+`DrawerHeader` (title, close button; `hideCloseButton`, `description`), `DrawerBody` (scrolls) and `DrawerFooter` (border/secondary top line, two buttons). Surface: `bg/primary`, Elevation/Level 4; padding `spacing/24`, footer 16 / 24.
+
+<Frame of={Stories.WithoutFooter} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Button variant="secondary">Dispute</Button><Button>Repeat payment</Button></>}
+  doText="Keep the actions in the footer."
+  dontExample={<><Button variant="secondary">Dispute</Button><Button>Repeat payment</Button><Button variant="ghost">Share</Button></>}
+  dontText="Don’t put more than two actions in the footer."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves to the first focusable element inside and is trapped until close; it returns to the trigger.">
+
+<KeyTable rows={[
+  ['Tab', 'Cycles inside the drawer; the page is inert'],
+  ['Esc', 'Closes'],
+]} />
+
+The close button and a click on the scrim also close it.
+
+</Section>
+
+<Section title="Screen readers" description="The container is a dialog.">
+
+- The container is `role="dialog"` with `aria-modal`, named by the title.
+- Under reduced motion the drawer fades instead of sliding.
+
+</Section>
+
+<Section title="Contrast" description="Title and body text on the panel surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

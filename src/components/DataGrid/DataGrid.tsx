@@ -1,0 +1,211 @@
+import { useState, type KeyboardEvent, type ReactNode } from 'react';
+import type { Key, Selection, SortDescriptor } from 'react-aria-components';
+import { CaretRight } from 'lucevias';
+import { ActionBar } from '../ActionBar/ActionBar';
+import { EmptyState } from '../EmptyState/EmptyState';
+import { IconButton } from '../IconButton/IconButton';
+import { Input } from '../Input/Input';
+import { NativeSelect } from '../NativeSelect/NativeSelect';
+import { Pagination } from '../Pagination/Pagination';
+import { Skeleton } from '../Skeleton/Skeleton';
+import { Table, type TableAlign, type TableProps } from '../Table/Table';
+
+export interface DataGridRow { id: string; /** Nested rows: they show under the row when it is expanded. */ children?: DataGridRow[] }
+
+export interface DataGridColumn<T extends DataGridRow> {
+  id: string;
+  header: ReactNode;
+  /** Figma "Table Cell › Type": renders the cell. */
+  cell: (row: T) => ReactNode;
+  /** Pixels. Required for pinned columns; the default width when resizing. */
+  width?: number;
+  minWidth?: number;
+  align?: TableAlign;
+  /** Figma "Table Cell › Sort". */
+  allowsSorting?: boolean;
+  /** Figma "Table Cell › Resize handle". */
+  allowsResizing?: boolean;
+  /** Figma "Table Cell › Pinned edge": the column stays in view while the grid scrolls sideways. Give pinned columns a `width`. */
+  pinned?: 'start';
+  /** Double-click (or Enter / F2) edits the cell. `value` reads the current value as text. */
+  editable?: { type: 'text' | 'select'; options?: string[]; value: (row: T) => string };
+  /** Makes the column the row header (for assistive tech). */
+  isRowHeader?: boolean;
+}
+
+export interface DataGridPagination { page: number; pageCount: number; onPageChange: (page: number) => void; /** "1–5 of 128 transactions". */ label?: ReactNode }
+
+export interface DataGridProps<T extends DataGridRow> extends Pick<TableProps, 'variant' | 'size' | 'header' | 'selectionMode' | 'disabledKeys' | 'maxHeight' | 'className' | 'aria-label'> {
+  columns: DataGridColumn<T>[];
+  rows: T[];
+  /** Initially selected row ids (the grid keeps the selection itself and shows the bulk bar). */
+  defaultSelectedKeys?: Iterable<Key>;
+  onSelectionChange?: (keys: Selection) => void;
+  sortDescriptor?: SortDescriptor;
+  onSortChange?: (descriptor: SortDescriptor) => void;
+  /** Ids of rows with children that start expanded. */
+  defaultExpandedKeys?: Iterable<Key>;
+  /** Figma "Toolbar": search, filters, view options above the grid. */
+  toolbar?: ReactNode;
+  /** Figma "Bulk actions": Buttons `sm` for the Action Bar that appears when rows are selected. */
+  bulkActions?: ReactNode;
+  /** Figma "Footer": count and Pagination. */
+  pagination?: DataGridPagination;
+  /** Figma "Feature = loading": skeleton rows and `aria-busy`. */
+  isLoading?: boolean;
+  /** Figma "Feature = empty": shown when there are no rows. */
+  emptyState?: { title: ReactNode; description?: ReactNode; actions?: ReactNode };
+  /** Called when an editable cell is committed. */
+  onCellEdit?: (rowId: string, columnId: string, value: string) => void;
+}
+
+const EXPAND = '__expand';
+
+function flatten<T extends DataGridRow>(rows: T[], open: Set<Key>, level = 0): { row: T; level: number }[] {
+  return rows.flatMap((row) => [{ row, level }, ...(row.children && open.has(row.id) ? flatten(row.children as T[], open, level + 1) : [])]);
+}
+
+function EditCell<T extends DataGridRow>({ row, col, onCommit }: { row: T; col: DataGridColumn<T>; onCommit: (rowId: string, colId: string, v: string) => void }) {
+  const [editing, setEditing] = useState(false);
+  const edit = col.editable!;
+  const value = edit.value(row);
+  const done = (v?: string) => {
+    setEditing(false);
+    if (v !== undefined && v !== value) onCommit(row.id, col.id, v);
+  };
+  const keys = (e: KeyboardEvent) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') done();
+  };
+  if (editing) {
+    return edit.type === 'select' ? (
+      <NativeSelect aria-label={`Edit ${String(col.header)}`} size="sm" defaultValue={value} autoFocus onKeyDown={keys} onBlur={(e) => done(e.target.value)} onChange={(e) => done(e.target.value)}>
+        {edit.options?.map((o) => <option key={o}>{o}</option>)}
+      </NativeSelect>
+    ) : (
+      <Input aria-label={`Edit ${String(col.header)}`} size="sm" defaultValue={value} autoFocus onKeyDown={(e) => { keys(e); if (e.key === 'Enter') done(e.currentTarget.value); }} onBlur={(e) => done(e.target.value)} />
+    );
+  }
+  return (
+    <div
+      className="-mx-4 min-h-24 rounded-8 px-4"
+      title="Double-click or press F2 to edit"
+      onDoubleClick={() => setEditing(true)}
+      onKeyDown={(e) => (e.key === 'F2' || e.key === 'Enter') && setEditing(true)}
+    >
+      {col.cell(row)}
+    </div>
+  );
+}
+
+/**
+ * Figma Data Grid: a Table with data-grid behaviour on top. Selection and sorting come from the Table; the grid adds column resizing,
+ * pinned columns, expandable rows, inline editing, a toolbar, a pagination footer, bulk actions and empty / loading states.
+ */
+export function DataGrid<T extends DataGridRow>({
+  columns, rows, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, toolbar, bulkActions, pagination, isLoading, emptyState, onCellEdit, selectionMode, ...props
+}: DataGridProps<T>) {
+  const [selected, setSelected] = useState<Selection>(new Set(defaultSelectedKeys));
+  const [open, setOpen] = useState<Set<Key>>(new Set(defaultExpandedKeys));
+  const flat = flatten(rows, open);
+  const expandable = rows.some((r) => r.children?.length);
+  const resizable = columns.some((c) => c.allowsResizing);
+  const pinnedCols = columns.filter((c) => c.pinned);
+  const count = selected === 'all' ? flat.length : selected.size;
+  const selectable = selectionMode && selectionMode !== 'none';
+  // Left offsets of pinned columns: selection (48) and expand (48) columns first, then the widths of earlier pinned columns.
+  const base = (selectable ? 48 : 0) + (expandable ? 48 : 0);
+  const pin = (c: DataGridColumn<T>) => {
+    if (!c.pinned) return {};
+    const left = base + pinnedCols.slice(0, pinnedCols.indexOf(c)).reduce((n, p) => n + (p.width ?? 0), 0);
+    return { left };
+  };
+  const lastPinned = pinnedCols[pinnedCols.length - 1];
+  const pinClass = (c: DataGridColumn<T>, head?: boolean) => (c.pinned ? `sticky ${head ? 'z-3' : 'z-1'} ${c === lastPinned ? 'border-e border-primary group-data-scrolled-x/scroll:shadow-[6px_0_8px_-4px_rgb(0_0_0/0.12)]' : ''}` : '');
+  const hasPin = pinnedCols.length > 0;
+
+  return (
+    <div className="flex flex-col gap-12">
+      {toolbar && <div className="flex items-center gap-8">{toolbar}</div>}
+      <Table
+        {...props}
+        selectionMode={selectionMode}
+        selectedKeys={selected}
+        onSelectionChange={(k) => { setSelected(k); onSelectionChange?.(k); }}
+        isResizable={resizable}
+        pinSelection={hasPin}
+        minWidth={hasPin ? base + columns.reduce((n, c) => n + (c.width ?? 0), 0) : undefined}
+        aria-busy={isLoading || undefined}
+        footer={
+          pagination && (
+            <Table.Footer pagination={<Pagination size="sm" page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.onPageChange} aria-label="Grid pagination" />}>
+              {[count > 0 ? `${count} selected` : null, pagination.label].filter(Boolean).join(' · ')}
+            </Table.Footer>
+          )
+        }
+      >
+        <Table.Header>
+          {expandable && <Table.Column id={EXPAND} width={48} minWidth={48}><span className="sr-only">Expand</span></Table.Column>}
+          {columns.map((c) => (
+            <Table.Column
+              key={c.id}
+              id={c.id}
+              isRowHeader={c.isRowHeader}
+              align={c.align}
+              allowsSorting={c.allowsSorting}
+              allowsResizing={c.allowsResizing}
+              defaultWidth={c.width}
+              minWidth={c.minWidth}
+              className={pinClass(c, true)}
+              style={pin(c)}
+            >
+              {c.header}
+            </Table.Column>
+          ))}
+        </Table.Header>
+        <Table.Body
+          renderEmptyState={() => (
+            <div className="flex justify-center rounded-(--shape-data-grid-body) bg-primary">
+              <EmptyState variant="no-data" size="sm" title={emptyState?.title ?? 'No data'} description={emptyState?.description} actions={emptyState?.actions} />
+            </div>
+          )}
+        >
+          {isLoading
+            ? [0, 1, 2, 3, 4].map((i) => (
+                <Table.Row key={i} id={`skeleton-${i}`}>
+                  {columns.map((c) => <Table.Cell key={c.id} align={c.align}><Skeleton width="70%" aria-hidden /></Table.Cell>)}
+                </Table.Row>
+              ))
+            : flat.map(({ row, level }) => (
+                <Table.Row key={row.id} id={row.id} aria-level={level + 1}>
+                  {expandable && (
+                    <Table.Cell className="pe-0">
+                      {row.children?.length ? (
+                        <IconButton
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`${open.has(row.id) ? 'Collapse' : 'Expand'} row`}
+                          aria-expanded={open.has(row.id)}
+                          icon={<CaretRight className={`transition-transform duration-(--duration-fast) motion-reduce:transition-none ${open.has(row.id) ? 'rotate-90' : ''}`} />}
+                          onPress={() => setOpen((s) => { const n = new Set(s); n.has(row.id) ? n.delete(row.id) : n.add(row.id); return n; })}
+                        />
+                      ) : null}
+                    </Table.Cell>
+                  )}
+                  {columns.map((c, i) => (
+                    <Table.Cell key={c.id} align={c.align} className={pinClass(c)} style={{ ...pin(c), ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}) }}>
+                      {c.editable ? <EditCell row={row} col={c} onCommit={(r, col, v) => onCellEdit?.(r, col, v)} /> : c.cell(row)}
+                    </Table.Cell>
+                  ))}
+                </Table.Row>
+              ))}
+        </Table.Body>
+      </Table>
+      {count > 0 && bulkActions && (
+        <div className="flex justify-center">
+          <ActionBar selectedCount={count} onClear={() => { setSelected(new Set()); onSelectionChange?.(new Set()); }}>{bulkActions}</ActionBar>
+        </div>
+      )}
+    </div>
+  );
+}

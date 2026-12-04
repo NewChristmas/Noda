@@ -1,0 +1,106 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './Dropdown.stories';
+import { Dropdown } from './Dropdown';
+import { Button } from '../Button/Button';
+import { MenuItem } from '../Menu/Menu';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Dropdown"
+  description="A Menu opened by a button."
+  status="stable"
+  updated="November 2026"
+  of={Stories.BottomStart}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The menu itself is styled by Menu; Dropdown only places it.">
+
+<MeasureTable rows={[
+  ['Offset', '—', '4 px from the trigger'],
+  ['Placement', '—', '`bottom-start`, `bottom-end`, `top-start` or `top-end`; flips near the viewport edge'],
+]} />
+
+</Section>
+
+<Section title="States" description="The trigger can be any Button or IconButton.">
+
+<Frame of={Stories.IconButtonTrigger} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Placement → `placement`; Slot → `Dropdown.Trigger`; Open → `isOpen` (and `defaultOpen`, `onOpenChange`); Menu → `Dropdown.Menu`. Items and their props come from [Menu](?path=/docs/overlays-menu--docs).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Secondary actions behind one button.">
+
+- Group secondary actions behind one button, for an object such as a card, transaction or account.
+- Keep the most common action visible as its own button.
+- For choosing a value in a form, use Select. For a compact row or table cell, use an IconButton as the trigger.
+
+</Section>
+
+<Section title="Anatomy" description="Trigger and menu.">
+
+`Dropdown.Trigger` holds any Button or IconButton and `Dropdown.Menu` holds the items (`MenuItem`, `MenuSection`, `MenuSeparator`, `MenuSubmenu`). The menu opens 4 px from the trigger.
+
+<Frame of={Stories.IconButtonTrigger} />
+
+</Section>
+
+<Section title="Placement" description="The side of the trigger and the edge the menu aligns to.">
+
+`placement` is `bottom-start`, `bottom-end`, `top-start` or `top-end`. It flips near the viewport edge.
+
+<Frame of={Stories.TopEnd} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Dropdown><Dropdown.Trigger><Button variant="secondary">Card</Button></Dropdown.Trigger><Dropdown.Menu aria-label="Do"><MenuItem>Copy number</MenuItem></Dropdown.Menu></Dropdown>}
+  doText="Use a Dropdown for actions on an object."
+  dontExample={<Button variant="secondary">Pick a country</Button>}
+  dontText="Don’t use it to choose a form value. Use Select."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves into the menu on open.">
+
+<KeyTable rows={[
+  ['Enter / Space / ↓', 'Opens the menu'],
+  ['↑ / ↓', 'Moves between items'],
+  ['Esc', 'Closes it and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Trigger and menu semantics.">
+
+The trigger gets `aria-haspopup="menu"` and `aria-expanded`; the popover is a `role="menu"` of `menuitem`s.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

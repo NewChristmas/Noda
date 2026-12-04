@@ -1,0 +1,157 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Select.stories';
+import { Select } from './Select';
+import { ListBoxItem } from '../ListBox/ListBox';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Select"
+  description="Picks one or several options from a list that opens below the field."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The same field, label, description and error as Text Field, plus a chevron.">
+
+<TokenTable rows={[
+  ['Field', 'shape/select/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Value', 'text/primary', 'Paragraph/P1'],
+  ['Placeholder', 'text/placeholder', 'Shown when nothing is selected'],
+  ['Chevron', 'icon/primary', '`caret-down`, `caret-up` while open'],
+  ['Focus', 'border/focus', '2 px border on keyboard focus; underlined variant uses a 2 px bottom border'],
+  ['Disabled', 'text/disabled', 'Value and label'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Height, inside label', '—', 'md 56 px · lg 64 px'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'Between field parts'],
+  ['Popover width', '—', 'Same as the trigger'],
+  ['Visible chips', '—', '2 by default (`maxVisibleTags`), then “+N”'],
+]} />
+
+</Section>
+
+<Section title="States" description="Start icon, description and invalid.">
+
+<Frame of={Stories.StartIcon} />
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Selection → `selectionMode`; Label placement → `labelPlacement`; Size → `size`; State → `isOpen` · `isDisabled` · `isInvalid`; Filled → `selectedKey` / `defaultSelectedKey` (single) or `value` / `defaultValue` (multiple); Value · Placeholder → `placeholder`; Start icon → `startContent`; Label · Required · Helper Text → `label`, `isRequired`, `description`. Also accepts every [React Aria Select](https://react-spectrum.adobe.com/react-aria/Select.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="5–15 options in a form.">
+
+| Component | When |
+|---|---|
+| Select | 5–15 options in a form |
+| Radio group | Fewer than 5 options |
+| Combo Box | More than 15 options, with search |
+| Native Select | Mobile forms and long flat lists without icons |
+
+- Pre-select a sensible default when there is one.
+- Order options logically: by frequency, alphabetically or by size.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`; use one per form.">
+
+`size` is `sm` (32), `md` (40) or `lg` (48). It has the same field, label, description and error as Text Field, plus a chevron (`caret-down`, `caret-up` while open).
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Label placement" description="`labelPlacement` set to `inside` puts the label in the field (md 56, lg 64).">
+
+Inside labels are single selection only.
+
+<Frame of={Stories.InsideLabel} />
+
+</Section>
+
+<Section title="Multiple selection" description="`selectionMode` set to `multiple` shows the selected options as small chips.">
+
+The rest collapse into “+N” (`maxVisibleTags`, default 2). The list shows checkboxes.
+
+<Frame of={Stories.Multiple} />
+
+</Section>
+
+<Section title="Sections" description="Group long lists with section titles.">
+
+<Frame of={Stories.Sections} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Select aria-label="Do" label="Account" defaultSelectedKey="visa" className="w-240"><ListBoxItem id="visa">Visa •• 4421</ListBoxItem></Select>}
+  doText="Pre-select a sensible default."
+  dontExample={<Select aria-label="Don’t" label="Account" placeholder="Choose..." className="w-240"><ListBoxItem id="visa">Visa •• 4421</ListBoxItem></Select>}
+  dontText="Don’t leave it empty when one option is clearly the usual one."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus returns to the trigger when the list closes.">
+
+<KeyTable rows={[
+  ['Enter / Space / ↓', 'Opens the list'],
+  ['↑ / ↓', 'Moves between options'],
+  ['Letters', 'Type-ahead'],
+  ['Esc', 'Closes and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A button that opens a listbox.">
+
+- The trigger is a button with `aria-haspopup="listbox"` and `aria-expanded`, labelled by the visible label.
+- The popup is a `role="listbox"` of `role="option"` rows (`aria-multiselectable` for multiple).
+- A hidden native select keeps form submission and autofill working.
+
+</Section>
+
+<Section title="Contrast" description="Value and placeholder text pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/placeholder', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

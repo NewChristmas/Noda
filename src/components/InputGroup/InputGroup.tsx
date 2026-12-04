@@ -1,0 +1,122 @@
+import { Children, cloneElement, isValidElement, type ChangeEventHandler, type ReactElement, type ReactNode } from 'react';
+import {
+  Button, Group, Input, TextField as AriaTextField, type PressEvent, type TextFieldProps as AriaTextFieldProps,
+} from 'react-aria-components';
+import { CaretDown } from 'lucevias';
+import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
+import { Label } from '../Label/Label';
+
+export type AddonType = 'text' | 'icon' | 'select' | 'button';
+
+export interface AddonProps {
+  /** Figma "Type". `select` renders a native select: pass `<option>`s as children. */
+  type?: AddonType;
+  /** Set by InputGroup.Prefix / InputGroup.Suffix. */
+  position?: 'start' | 'end';
+  size?: InputSize;
+  /** Required for `select` and `button` add-ons without visible text, and for `select` always ("Currency"). */
+  'aria-label'?: string;
+  isDisabled?: boolean;
+  /** `button` add-on. */
+  onPress?: (e: PressEvent) => void;
+  /** `select` add-on. */
+  value?: string;
+  defaultValue?: string;
+  onChange?: ChangeEventHandler<HTMLSelectElement>;
+  children?: ReactNode;
+}
+
+const heights: Record<InputSize, string> = { sm: 'text-p2', md: 'text-p2', lg: 'text-p1' };
+const inset = 'focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]';
+
+/** The attached part of an Input Group. Use InputGroup.Prefix or InputGroup.Suffix. */
+export function InputGroupAddon({
+  type = 'text', position = 'start', size = 'md', isDisabled, onPress, children, value, defaultValue, onChange, ...aria
+}: AddonProps) {
+  const divider = position === 'start' ? 'border-r' : 'border-l';
+  const base = `flex shrink-0 items-center ${divider} border-primary px-12 ${heights[size]}`;
+  if (type === 'button') {
+    return (
+      <Button
+        {...aria}
+        isDisabled={isDisabled}
+        onPress={onPress}
+        className={`${base} cursor-default bg-status-info font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-info-hover data-pressed:bg-state-info-pressed data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:bg-state-disabled data-disabled:text-disabled`}
+      >
+        {children}
+      </Button>
+    );
+  }
+  const tone = 'bg-secondary text-secondary group-data-disabled:bg-state-disabled group-data-disabled:text-disabled';
+  if (type === 'select') {
+    return (
+      <span className={`relative flex shrink-0 ${divider} border-primary ${tone} ${heights[size]}`}>
+        <select
+          {...aria}
+          disabled={isDisabled}
+          value={value}
+          defaultValue={defaultValue}
+          onChange={onChange}
+          className={`h-full appearance-none bg-transparent pr-32 pl-12 text-inherit outline-none ${inset}`}
+        >
+          {children}
+        </select>
+        <CaretDown aria-hidden className="pointer-events-none absolute top-1/2 right-8 size-16 -translate-y-1/2" />
+      </span>
+    );
+  }
+  return <span className={`${base} ${tone}`}>{children}</span>;
+}
+
+type AddonElement = ReactElement<AddonProps>;
+const Prefix = (props: AddonProps) => <InputGroupAddon {...props} position="start" />;
+const Suffix = (props: AddonProps) => <InputGroupAddon {...props} position="end" />;
+
+export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
+  label?: ReactNode;
+  labelInfo?: ReactNode;
+  description?: ReactNode;
+  errorMessage?: HelperTextProps['children'];
+  placeholder?: string;
+  isOptional?: boolean;
+  variant?: InputVariant;
+  size?: InputSize;
+  /** `InputGroup.Prefix` and / or `InputGroup.Suffix`. */
+  children?: ReactNode;
+  className?: string;
+}
+
+const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2 [&_svg]:size-16', md: 'h-40 text-p2 [&_svg]:size-20', lg: 'h-48 text-p1 [&_svg]:size-20' };
+
+export function InputGroup({
+  label, labelInfo, description, errorMessage, placeholder, isOptional, variant = 'outline', size = 'md', children, className, ...props
+}: InputGroupProps) {
+  const slots = Children.toArray(children).filter(isValidElement) as AddonElement[];
+  const place = (el: AddonElement) => cloneElement(el, { size });
+  return (
+    <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+      {label && (
+        <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+          {label}
+        </Label>
+      )}
+      <Group
+        className={[
+          fieldBase, 'gap-0! items-stretch overflow-hidden', sizes[size],
+          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          fieldVariants[variant],
+        ].join(' ')}
+      >
+        {slots.filter((e) => e.type === Prefix).map(place)}
+        <Input placeholder={placeholder} className={`${fieldText} px-12`} />
+        {slots.filter((e) => e.type === Suffix).map(place)}
+      </Group>
+      {description && <HelperText size="sm">{description}</HelperText>}
+      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+    </AriaTextField>
+  );
+}
+InputGroup.Prefix = Prefix;
+InputGroup.Suffix = Suffix;
+InputGroup.Addon = InputGroupAddon;

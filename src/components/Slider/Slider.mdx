@@ -1,0 +1,148 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Slider.stories';
+import { Slider } from './Slider';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Slider"
+  description="Pick one value or a range on a track."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A single slider has an accent pill thumb and fills from the start of the track. A range slider has two circle thumbs and fills between them.">
+
+<TokenTable rows={[
+  ['Track', 'bg/strong', '50% opacity when disabled'],
+  ['Fill', 'bg/status/info', 'From the start (single) or between the thumbs (range)'],
+  ['Thumb', 'bg/status/info', 'Accent container'],
+  ['Knob', ['bg/primary', 'Elevation/Level 1'], 'Inside the thumb; shrinks to 90% while dragged'],
+  ['Output', 'text/primary', 'Paragraph/P2'],
+  ['Steps', ['icon/on-color', 'icon/secondary'], 'On the fill · off the fill'],
+  ['Marks', ['text/primary', 'text/secondary'], 'Caption/C2; on the fill · off the fill'],
+  ['Focus ring', 'border/focus', 'On the thumb, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The thumb never leaves the track: the track is inset by half the thumb width.">
+
+<MeasureTable rows={[
+  ['Track', '—', 'sm 12 px · md 20 px'],
+  ['Single thumb', '—', 'sm 22 × 12 px pill · md 28 × 20 px pill'],
+  ['Range thumb', '—', 'sm 12 px circle · md 20 px circle (the track height)'],
+  ['Step dot', '—', '3 px'],
+  ['Radii', ['shape/slider/track-sm', 'shape/slider/track-md', 'shape/slider/thumb-container-md'], 'radius/8 · radius/12 · radius/12 in the default shape mode; follow `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Orientation → `orientation`, Type → `defaultValue` (a number or `[min, max]`), State → `isDisabled`, Label → `label`, Output → `Slider.Output`, Steps → `Slider.Steps`, Marks → `Slider.Marks`. Size → `size` has no Code name in Figma and is exposed as `size`. Slider accepts every [React Aria Slider](https://react-spectrum.adobe.com/react-aria/Slider.html) prop, such as `minValue`, `maxValue`, `step`, `onChange` and `formatOptions`. In Controls, `showOutput`, `showSteps` and `showMarks` render the parts.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A quick, visual adjustment where the exact value matters less.">
+
+- Use a slider when the exact value matters less than a quick, visual adjustment: volume, price ranges, filters.
+- Use a **range** slider for minimum and maximum filters instead of two separate sliders.
+- For an exact number, such as “Quantity: 7”, use a number field.
+- Show the output for meaningful values, and format it with units and currency (`formatOptions`).
+- Keep the step count small enough to target: 20 or fewer on mobile.
+
+</Section>
+
+<Section title="Single and range" description="A slider is single when `defaultValue` or `value` is a number, and a range when it is an array of two numbers.">
+
+<Frame of={Stories.Range} />
+
+</Section>
+
+<Section title="Sizes" description="`md` is the default; `sm` is for dense UI.">
+
+| Size | Track | Single thumb | Range thumb |
+|---|---|---|---|
+| `sm` | 12 px | 22 × 12 px pill | 16 px circle |
+| `md` | 20 px | 28 × 20 px pill | 20 px circle |
+
+Radii come from the `--shape-slider-*` tokens, so shape modes restyle the slider.
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Output, steps and marks" description="Figma toggles map to child parts.">
+
+| Part | Shows |
+|---|---|
+| `<Slider.Output />` | The live value next to the label, e.g. `40` or `20 – 80` |
+| `<Slider.Steps />` | A 3 px dot at every step, over the track |
+| `<Slider.Marks />` | Value labels under the track. Pass `marks` for named points: `[0, { value: 100, label: 'Max' }]` |
+
+Marks label values, they do not change snapping.
+
+<Frame of={Stories.StepsAndMarks} />
+
+</Section>
+
+<Section title="Vertical" description="Set `orientation` to `vertical`.">
+
+A vertical slider fills the height of its container, so give the container a fixed height.
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-240"><Slider label="Price" defaultValue={[20, 80]}><Slider.Output /></Slider></div>}
+  doText="Use a range for minimum and maximum values."
+  dontExample={<div className="flex w-240 flex-col gap-12"><Slider label="Min" defaultValue={20}><Slider.Output /></Slider><Slider label="Max" defaultValue={80}><Slider.Output /></Slider></div>}
+  dontText="Don’t use two single sliders for one range."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Each thumb is a native range input with `aria-valuenow` and `aria-valuetext`.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the thumb'],
+  ['← / → / ↑ / ↓', 'Change the value by one step'],
+  ['Page Up / Page Down', 'Change the value by 10%'],
+  ['Home / End', 'Jump to the minimum or maximum'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Slider is built on React Aria.">
+
+- The root is a group labelled by the label; give a slider without a visible label an `aria-label`. The two thumbs of a range slider are named “Minimum” and “Maximum”.
+- **Steps and marks** are hidden from assistive technology (`aria-hidden`); the output is the live value.
+- **Contrast.** Text passes 4.5:1. The track is exempt, the fill and the thumb carry 3:1.
+- **Disabled.** Track, output and marks drop to 50%; the label stays.
+- **Focus.** The focus ring appears on the thumb on keyboard focus.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

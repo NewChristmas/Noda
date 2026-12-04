@@ -1,0 +1,126 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ColorSlider.stories';
+import { ColorSlider } from './ColorSlider';
+import { parseColor } from 'react-aria-components';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Color Slider"
+  description="A slider for one channel of a color, with the channel gradient as its track."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The track is the gradient of the channel; the thumb takes the current color.">
+
+<TokenTable rows={[
+  ['Value output', 'text/secondary', 'Paragraph/P2'],
+  ['Focus ring', 'border/focus', 'Around the thumb, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Track and thumb sizes.">
+
+<MeasureTable rows={[
+  ['Track height', '—', '24 px, full width'],
+  ['Track radius', 'shape/color-slider/track', 'Follows the shape mode'],
+  ['Thumb', '—', '32 × 20 px'],
+  ['Thumb radius', 'shape/color-thumb/container', '10 px in the default shape mode'],
+  ['Thumb ring', '—', '2 px white ring and a 50 % black outline'],
+]} />
+
+</Section>
+
+<Section title="Channels" description="`channel` sets the gradient of the track.">
+
+| `channel` | Track |
+|---|---|
+| `hue` | Rainbow |
+| `saturation` | Gray to the full color |
+| `lightness` | Black, the color, white |
+| `alpha` | Transparent to the color, over a CSS checkerboard |
+
+<Frame of={Stories.Channels} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Channel → `channel`, Label → `label`, Output → `showValue`, Thumb → `value` (the thumb takes the current color). Accepts every [React Aria ColorSlider](https://react-spectrum.adobe.com/react-aria/ColorSlider.html) prop: `value`, `defaultValue`, `onChange`, `colorSpace`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it to adjust one channel.">
+
+- Adjust one channel: hue or opacity. Pick saturation and brightness together with [Color Area](?path=/docs/color-color-area--docs).
+- For numeric values that are not colors, use [Slider](?path=/docs/forms-slider--docs).
+- Pair a hue slider with a Color Area for a full picker, and show the output so users know the exact value.
+- The track gradients update when other channels change.
+
+</Section>
+
+<Section title="Label and output" description="`label` and `showValue` toggle the header.">
+
+Without a label the slider is named after its channel (“Hue”).
+
+<Frame of={Stories.WithoutLabel} />
+
+</Section>
+
+<Section title="Color Thumb" description="The thumb is shared with Color Area (`ColorThumb`).">
+
+It is filled with the current color, with a white 2 px ring and a 50 % black outline, so one of the two reaches 3:1 on any color. Its radius is `--shape-color-thumb-container`.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-200"><ColorSlider channel="alpha" label="Opacity" showValue defaultValue={parseColor('hsla(210, 85%, 45%, 0.8)')} /></div>}
+  doText="Show the output next to the label."
+  dontExample={<div className="w-200"><ColorSlider channel="alpha" defaultValue={parseColor('hsla(210, 85%, 45%, 0.8)')} /></div>}
+  dontText="Don’t leave an unlabeled slider with no value anywhere."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The thumb is the only focus stop.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the thumb'],
+  ['← / →', 'Change the value by one step'],
+  ['Page Up / Page Down', 'Change the value by 10'],
+  ['Home / End', 'Jump to the minimum or maximum'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Each slider is a native range input.">
+
+- Each slider is a native `input type="range"` with `aria-valuetext` such as “210°, blue”.
+- A slider without a visible label is named by its channel; pass `aria-label` to override.
+- **Focus.** `border/focus` ring around the thumb on keyboard focus.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,140 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SegmentedControl.stories';
+import { SegmentedControl } from './SegmentedControl';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Segmented Control"
+  description="Segmented Control switches between views of the same content."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Two variants: a raised segment on a track, or a tinted segment without a track.">
+
+<TokenTable rows={[
+  ['default track', 'bg/secondary', 'Track behind the segments'],
+  ['default selected', ['bg/primary', 'Elevation/Level 1'], 'Raised segment'],
+  ['ghost selected', 'bg/tertiary', 'No track'],
+  ['Text', ['text/primary', 'text/secondary'], 'Selected · other segments'],
+  ['Hover', 'bg/state/hover', 'State layer'],
+  ['Disabled', 'text/disabled', 'On the control or on an item'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Track height follows `size`; radii follow the shape mode.">
+
+<MeasureTable rows={[
+  ['Track height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Track padding', 'spacing/2', '2 px'],
+  ['Corner radius', ['shape/segmented-control/container-sm', 'shape/segmented-control/container-md', 'shape/segmented-control/container-lg'], 'radius/12 · radius/16 · radius/16 in the default shape mode'],
+  ['Segment radius', ['shape/segment/container-sm', 'shape/segment/container-md', 'shape/segment/container-lg'], '10 px · 14 px · 14 px in the default shape mode'],
+  ['Segment padding x', ['spacing/12', 'spacing/16'], 'sm and md · lg'],
+  ['Text style', ['Paragraph/P3', 'Paragraph/P2 · Medium'], 'sm · md and lg'],
+  ['Segment gap', 'spacing/2', 'Between segments'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Variant → `variant`, Slot → `children` (`SegmentedControl.Item`), Selected → `selectedKey` (and `defaultSelectedKey`, `onSelectionChange`), State → `isDisabled` (on the control or on an item). Each item takes a `value`. All [React Aria RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) props work too.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Switch views of the same content in place.">
+
+| Component | When |
+|---|---|
+| Segmented Control | Switch views of the same data in place: list / map, day / week / month |
+| [Tabs](?path=/docs/navigation-tabs--docs) | Switch between different sections of a page |
+| Toggle Button Group | Set options or filters that can be combined |
+
+- Keep 2–5 segments with short labels of similar length. Segments share the width equally.
+- Exactly one segment is always selected. Switching is instant; there is no Save button.
+
+</Section>
+
+<Section title="Variants and sizes" description="Pick the size by density and the variant by the surface.">
+
+| Prop | Values |
+|---|---|
+| `size` | `sm` 32 px, `md` 40 px, `lg` 48 px (track height) |
+| `variant` | `default` (raised segment on a `bg/secondary` track), `ghost` (no track, `bg/tertiary` selected segment) |
+
+The selected segment slides to the new option; it does not animate with reduced motion.
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Icons" description="A segment takes an icon, a label or both.">
+
+<Callout tone="warning" title="Icon-only segments">An icon-only segment needs `aria-label`.</Callout>
+
+<Frame of={Stories.IconOnly} />
+
+<Frame of={Stories.WithIcons} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-240"><SegmentedControl aria-label="Do" defaultSelectedKey="a"><SegmentedControl.Item value="a">Day</SegmentedControl.Item><SegmentedControl.Item value="b">Week</SegmentedControl.Item></SegmentedControl></div>}
+  doText="Use short labels of similar length."
+  dontExample={<div className="w-240"><SegmentedControl aria-label="Don’t" defaultSelectedKey="a"><SegmentedControl.Item value="a">Day</SegmentedControl.Item><SegmentedControl.Item value="b">Whole calendar year</SegmentedControl.Item></SegmentedControl></div>}
+  dontText="Don’t mix short and long labels: the equal widths get cramped."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The arrow keys select, like a radio group.">
+
+<KeyTable rows={[
+  ['Tab', 'Enters the group on the selected segment'],
+  ['← / →', 'Moves to the previous / next segment and selects it'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A single-choice group built on React Aria RadioGroup.">
+
+- `role="radiogroup"` (give it an `aria-label`) with `role="radio"` and `aria-checked` on each segment.
+- **Icon only.** Put `aria-label` on each segment.
+- **Focus.** The focus ring appears on keyboard focus only.
+
+</Section>
+
+<Section title="Contrast" description="Segment labels pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/tertiary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

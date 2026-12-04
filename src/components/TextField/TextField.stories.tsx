@@ -1,0 +1,73 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { HelperText } from '../HelperText/HelperText';
+import { Input } from '../Input/Input';
+import { Label } from '../Label/Label';
+import { TextField, type TextFieldProps } from './TextField';
+import { MagnifyingGlass } from 'lucevias';
+
+const meta = {
+  title: 'Forms/Text Field',
+  component: TextField,
+  args: { label: 'Label', placeholder: 'Placeholder', variant: 'outline', size: 'md', labelPlacement: 'outside' },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    labelPlacement: { control: 'inline-radio', options: ['outside', 'inside'] },
+  },
+  decorators: [(Story) => <div className="w-320 max-w-full"><Story /></div>],
+} satisfies Meta<typeof TextField>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+const search = <MagnifyingGlass aria-hidden />;
+
+const states: TextFieldProps[] = [
+  {},
+  { description: 'Helper text explains what to enter.', isRequired: true },
+  { isInvalid: true, errorMessage: 'This field is required.' },
+  { isDisabled: true, defaultValue: 'Disabled value', description: 'Helper text explains what to enter.' },
+  { startContent: search, endContent: search, defaultValue: 'With icon' },
+];
+
+export const AllStates: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-24">
+      {(['outline', 'filled', 'underlined'] as const).flatMap((variant) =>
+        states.map((s, i) => <TextField key={variant + i} {...args} variant={variant} {...s} />),
+      )}
+    </div>
+  ),
+};
+
+export const InsideLabel: Story = {
+  args: { labelPlacement: 'inside', defaultValue: 'Value' },
+};
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-24">
+      {(['sm', 'md', 'lg'] as const).map((size) => <TextField key={size} {...args} size={size} />)}
+    </div>
+  ),
+};
+
+export const LabelAndHelperText: Story = {
+  render: () => (
+    <div className="flex flex-col gap-16">
+      <Label size="sm" isRequired>Label sm</Label>
+      <Label isOptional>Label md</Label>
+      <TextField label="Label" isRequired isOptional />
+      <TextField label="Success" description="Looks good." />
+      <HelperText type="success" size="sm">Success helper text</HelperText>
+    </div>
+  ),
+};
+
+export const StandaloneInput: Story = {
+  render: () => <Input aria-label="Amount" placeholder="Enter amount" />,
+};
+
+/** Info icon after the label: a focusable button that opens a tooltip. */
+export const WithLabelInfo: Story = { args: { label: 'Card number', labelInfo: 'The 16 digits on the front of your card.' } };

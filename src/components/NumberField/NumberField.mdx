@@ -1,0 +1,124 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './NumberField.stories';
+import { NumberField } from './NumberField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Number Field"
+  description="Number Field is an input for numbers with optional stepper buttons and a unit."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Parts of the field. State priority: disabled, invalid, focus, hover.">
+
+<TokenTable rows={[
+  ['Step buttons', 'icon/primary', 'Square, field height; hover and pressed use a state layer'],
+  ['Carets (stacked)', ['icon/secondary', 'icon/primary'], 'Resting · hover, pressed and focus'],
+  ['Dividers', 'border/primary', '1 px'],
+  ['Value', 'text/primary', 'Tabular figures'],
+  ['Unit', 'text/secondary', 'text/disabled when disabled'],
+  ['Focus ring', 'border/focus', '2 px inset on the step buttons'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Three variants (`outline`, `filled`, `underlined`) and heights as Text Field.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Step button width', '—', 'sm 32 px · md 40 px · lg 48 px (split)'],
+  ['Stacked caret column', '—', '28 px wide, carets 14 px'],
+  ['Input padding x', 'spacing/12', '12 px'],
+  ['Corner radius', 'shape/number-field/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
+]} />
+
+<Frame of={Stories.AllStates} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Stepper → `hideStepper` and `layout`, Size → `size`, State → `isDisabled` and `isInvalid`, Value → `value` and `formatOptions`, Unit → `unit` (or `formatOptions`), Label and Required → `label` and `isRequired`, Helper Text → `description` and `errorMessage`. Extra: `variant`, `placeholder`, `labelInfo`, `isOptional`, and every [React Aria NumberField](https://react-spectrum.adobe.com/react-aria/NumberField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Numbers people count or adjust.">
+
+- Use it for numbers people **count or adjust**: quantity, amount, duration.
+- Format as the user types: thousands separators, currency, decimals (`formatOptions`).
+- Set `minValue`, `maxValue` and `step`; the − button is disabled at the minimum and + at the maximum.
+- For card numbers, phone numbers and codes use [Text Field](?path=/docs/forms-text-field--docs): they are not quantities.
+- For a small count with no typing use [Number Stepper](?path=/docs/forms-number-stepper--docs); for a rough value in a range use Slider.
+
+</Section>
+
+<Section title="Steppers" description="The `split` layout puts − and + on the sides; the `stacked` layout keeps carets on the right. `hideStepper` is for amounts typed by hand.">
+
+`split` is best for small counts on touch. `stacked` is compact, for desktop forms: on desktop the carets also repeat while held, and Arrow Up/Down, Page Up/Down and the mouse wheel step the value.
+
+<Callout tone="warning" title="Touch target">Each stacked caret is a 28 × 19 px target (under the 24 × 24 px touch minimum), so prefer `split` on touch screens.</Callout>
+
+<Frame of={Stories.Steppers} />
+
+</Section>
+
+<Section title="Unit and format" description="`unit` shows static text after the value. `formatOptions` takes `Intl.NumberFormat` options, so a currency or unit can also be part of the formatted value.">
+
+<Frame of={Stories.CurrencyWithUnit} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><NumberField label="Guests" defaultValue={2} minValue={1} maxValue={4} /></div>}
+  doText="Set limits so the buttons stop at the bounds."
+  dontExample={<div className="w-full max-w-240"><NumberField label="Card number" hideStepper /></div>}
+  dontText="Don’t use a number field for identifiers."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The input has the `spinbutton` role with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and a formatted `aria-valuetext`.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Increase / decrease by `step`'],
+  ['Page Up / Page Down', 'Large step'],
+  ['Home / End', 'Minimum / maximum'],
+  ['Tab', 'Moves to the field; stepper buttons are skipped'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the field and link its helper text.">
+
+- Stepper buttons have `aria-label` “Increase” and “Decrease” and `tabindex="-1"`.
+- On mobile the input uses `inputmode="decimal"` or `"numeric"`.
+- Description and error are linked with `aria-describedby`; an invalid field gets `aria-invalid`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

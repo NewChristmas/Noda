@@ -1,0 +1,137 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Tree.stories';
+import { Tree } from './Tree';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Tree"
+  description="A hierarchy that expands and collapses, for browsing nested items and picking one or many."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Rows have no surface at rest; hover and selection add one.">
+
+<TokenTable rows={[
+  ['Label', 'text/primary', 'Medium when selected'],
+  ['Meta', 'text/secondary', 'A count, so every child need not be loaded'],
+  ['Icon, chevron', 'icon/secondary', 'Rest'],
+  ['Hover', 'bg/state/hover', 'Row fill, not on disabled rows'],
+  ['Selected', ['bg/status/info-subtle', 'icon/status/info'], 'Row fill · icon color'],
+  ['Disabled', ['text/disabled', 'icon/disabled'], 'Label · icons'],
+  ['Guides', 'border/secondary', '1 px vertical lines, `showGuides`'],
+  ['Focus ring', 'border/focus', '2 px inset, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Row height and text follow `size`. The corner radius follows the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Row height', '—', 'sm 28 px · md 32 px · lg 36 px'],
+  ['Label', ['Paragraph/P3', 'Paragraph/P2', 'Paragraph/P1'], 'sm · md · lg'],
+  ['Meta', ['Caption/C2', 'Paragraph/P3', 'Paragraph/P2'], 'sm · md · lg'],
+  ['Indent', '—', '20 px per level, 8 px at the first level'],
+  ['Chevron and icon', '—', '16 px'],
+  ['Gap', 'spacing/8', 'Between chevron, checkbox, icon and label'],
+  ['Corner radius', 'shape/tree/item-container', 'radius/12 in the default shape mode'],
+]} />
+
+<Frame of={Stories.Sizes} />
+
+<Frame of={Stories.WithGuides} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Level → computed from nesting, Type → `expandedKeys` and `defaultExpandedKeys`, State → `selectedKeys` and `disabledKeys`, Label → `title`, Meta → `meta`, Checkbox → `selectionMode="multiple"`, Icon → `icon`, Size → `size`, Guides → `showGuides`. `Tree` accepts every [React Aria Tree](https://react-spectrum.adobe.com/react-aria/Tree.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A tree is for deep hierarchies.">
+
+- Use a tree for **deep hierarchies**: folders, accounts, categories. Flatten when you can.
+- Sections of content are an Accordion, not a tree. App navigation with two levels at most is a Sidebar or Nav Menu.
+- Keep to three levels; past that, use search or a separate view.
+
+</Section>
+
+<Section title="Selection" description="`selectionMode` `single` highlights the selected row; `multiple` adds checkboxes.">
+
+`single` uses `bg/status/info-subtle`, a medium label and a blue icon. `multiple` is Figma “Checkbox”: every row gets a checkbox. Clicking the label selects, clicking the caret expands. Parent checkboxes cascade: checking a parent selects all its descendants, a parent with only some descendants selected shows the indeterminate state, and one with all of them selected shows checked. `selectedKeys`, `defaultSelectedKeys` and `onSelectionChange` work as usual and include the parent keys. Disabled descendants (`disabledKeys`) are left out. Cascading needs static `Tree.Item` children, not the `items` render function.
+
+<Frame of={Stories.Checkboxes} />
+
+<Frame of={Stories.CascadingCheckboxes} />
+
+</Section>
+
+<Section title="Icons and meta" description="Folders show a folder or open folder, leaves a file.">
+
+Set `icon` on a `Tree.Item` for file types, and `meta` for a count, so you do not need to load every child.
+
+<Frame of={Stories.FileTree} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Tree aria-label="Do" className="w-full" defaultExpandedKeys={['a']}><Tree.Item id="a" title="Documents" meta={2}><Tree.Item id="b" title="Contract" /></Tree.Item></Tree>}
+  doText="Show counts in meta instead of loading every child."
+  dontExample={<Tree aria-label="Don’t" className="w-full" defaultExpandedKeys={['a', 'b', 'c']}><Tree.Item id="a" title="Level 1"><Tree.Item id="b" title="Level 2"><Tree.Item id="c" title="Level 3"><Tree.Item id="d" title="Level 4" /></Tree.Item></Tree.Item></Tree.Item></Tree>}
+  dontText="Don’t go deeper than three levels."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Tree is a React Aria `Tree`. Give it an `aria-label`.">
+
+<KeyTable rows={[
+  ['↑ / ↓', 'Moves focus to the previous or next row'],
+  ['→', 'Expands a collapsed row, or moves to its first child'],
+  ['←', 'Collapses an expanded row, or moves to its parent'],
+  ['Space', 'Selects the focused row; a parent also selects its descendants'],
+  ['A–Z', 'Type-ahead jumps to the next matching row'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The tree is exposed as a tree grid.">
+
+- `role="treegrid"` with `role="row"` items that carry `aria-level`, `aria-expanded` and `aria-selected`; nested items sit in groups.
+
+</Section>
+
+<Section title="Contrast" description="The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'icon/status/info', bg: 'bg/status/info-subtle', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

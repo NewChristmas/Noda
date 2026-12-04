@@ -1,0 +1,129 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './StackTrace.stories';
+import { StackTrace } from './StackTrace';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Stack Trace"
+  description="A tool call that failed, with its stack frames."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Trace.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Line', text: 'An error Trace line: the error is the title.', side: 'top' },
+    { part: '[data-slot=trace-icon]', name: 'Icon', text: 'x-circle, `icon/status/danger`.', side: 'bottom' },
+    { part: 'ol', name: 'Frames', text: 'Muted monospace block; own frames `text/primary`, `node_modules` frames `text/secondary`.', side: 'bottom' },
+  ]}
+>
+  <div className="w-384 max-w-full p-24"><StackTrace error="TypeError: x is undefined" frames={[{ fn: 'formatInvoice', file: 'app/lib/billing.ts', line: 42, column: 31 }, { fn: 'beginWork', file: 'node_modules/react-dom/index.js', line: 9, column: 1 }]} defaultOpen /></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours and type.">
+
+<TokenTable rows={[
+  ['Title, icon, error line', 'text/status/danger', 'Paragraph/P2, Documentation/Code'],
+  ['Frames block', 'bg/secondary', '--shape-stack-trace-frames'],
+  ['Own frame', 'text/primary', 'Documentation/Code'],
+  ['Framework frame', 'text/secondary', 'Documentation/Code'],
+  ['Content rule', 'border/secondary', '1 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '384 in examples'],
+  ['Frames padding', 'spacing/12', ''],
+  ['Frames gap', 'spacing/8', ''],
+  ['Links gap', 'spacing/8', ''],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Expanded → `open`, Frames list | links → `layout`, Frames data → `frames` (`StackFrame[]`), Error → `error`. Framework frames (from `node_modules`) fold into a nested collapsible in the links layout and show as a muted, scrollable code block.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A tool call that failed.">
+
+- "Failed: TypeError: …" as the title, never a generic "Something went wrong".
+- The full error is repeated at the top of the content; do not rely on the truncated title.
+- Show your own frames as links and fold framework frames.
+
+</Section>
+
+<Section title="Links" description="File links; framework frames are folded.">
+
+<Frame of={Stories.Links} />
+
+</Section>
+
+<Section title="Collapsed" description="The error is the title and truncates.">
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every trigger is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the line, then the frames block or links'],
+  ['Enter / Space', 'Opens or closes the stack frames, or follows a link'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Lines are 20 px tall.">
+
+<TouchTarget size={24}><StackTrace error="TypeError: x" frames={[]} /></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Names and state.">
+
+- The title is the accessible name; frames are an `ol`; links are `a` elements to file and line.
+- The frames block scrolls horizontally and is focusable.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'icon/status/danger', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

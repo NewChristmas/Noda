@@ -1,0 +1,143 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './FloatingToc.stories';
+import { Link } from '../Link/Link';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Floating TOC"
+  description="A compact table of contents: a column of bars that expands into a list of sections."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Bars show nesting; the panel is an overlay with a shadow.">
+
+<TokenTable rows={[
+  ['Active bar', 'bg/status/info', 'Follows the scroll position'],
+  ['Bar', 'border/strong', 'Inactive bars'],
+  ['Panel', ['bg/overlay', 'border/secondary', 'shape/floating-toc-content/container'], 'radius/16 in the default shape mode; shadow Elevation/Level 3'],
+  ['Trigger', 'shape/floating-toc-trigger/container', 'radius/8 in the default shape mode'],
+  ['Item', 'shape/floating-toc-item/container', 'radius/8 in the default shape mode'],
+  ['Item text', ['text/primary', 'text/secondary', 'text/status/info'], 'Level 1 · deeper levels · active item; Paragraph/P3'],
+  ['Heading', 'text/tertiary', 'Caption/C3, uppercase'],
+  ['Item states', ['bg/state/hover', 'bg/state/pressed'], 'Hover · pressed state layers'],
+  ['Disabled', 'text/disabled', 'Item text'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Bar width shows nesting; item indent shows the level.">
+
+<MeasureTable rows={[
+  ['Bar width', '—', 'Level 1 16 px · level 2 13 px · level 3 10 px; active bar 24 px'],
+  ['Item indent', '—', '8 / 20 / 32 px for levels 1 / 2 / 3'],
+  ['Hover delay', '—', 'Opens after 200 ms, closes after 300 ms'],
+  ['Item states', '—', 'Default, hover, pressed, active and disabled'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Placement → `placement`; Open → `open` / `defaultOpen`; Trigger mode → `triggerMode`; Bar Level and Item Level → `items[].level`; Item State → `data-*` states and `items[].isDisabled`; Heading → `heading`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Long pages with many sections.">
+
+| Use | Instead of |
+|---|---|
+| Pages with 6+ sections | Short pages with two or three headings |
+| Hover mode on desktop | Hover on touch devices: use `triggerMode="press"` |
+| Up to three levels | Deep trees: use a Sidebar |
+| Right placement next to the content | Placement over the text column |
+
+- Keep item labels equal to the page headings.
+- Each item’s `id` must match the `id` of a heading on the page.
+
+</Section>
+
+<Section title="Placement and trigger" description="`placement` sets the side of the screen and the direction of the panel.">
+
+Bar width shows nesting (16, 13, 10 px); the active bar is 24 px and blue and follows the scroll position. In `hover` mode the panel opens after 200 ms and closes after 300 ms; `press` opens on click only (use it on touch screens and in cards).
+
+<Frame of={Stories.OpenLeft} />
+
+<Frame of={Stories.PressMode} />
+
+</Section>
+
+<Section title="Items" description="Three levels (indent 8 / 20 / 32 px), states default, hover, pressed, active and disabled.">
+
+`heading={false}` hides the panel title.
+
+<Frame of={Stories.OpenRight} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Link href="#">Design principles</Link>}
+  doText="Mirror the page headings word for word."
+  dontExample={<Link href="#">Section 1</Link>}
+  dontText="Don’t use generic labels that don’t match the headings."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The panel is reachable and operable without a pointer.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens the panel and moves focus to the active item'],
+  ['↑ / ↓', 'Moves between items'],
+  ['Enter', 'Scrolls to the section and focuses it'],
+  ['Esc', 'Closes the panel and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A disclosure button and a navigation landmark.">
+
+- The trigger is a button with `aria-haspopup`, `aria-expanded` and `aria-controls`.
+- The panel is a `<nav aria-label="Table of contents">` of links to section ids; the active link has `aria-current="location"`.
+- The bars are `aria-hidden`.
+- **Active section.** Tracked with IntersectionObserver, with no scroll listeners.
+
+</Section>
+
+<Section title="Motion" description="Smooth scrolling is turned off when reduced motion is on.">
+
+Respect the system setting for reduced motion; scrolling jumps to the section instead of animating.
+
+</Section>
+
+<Section title="Contrast" description="Item text passes WCAG 2.2 AA on the panel. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/overlay' },
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

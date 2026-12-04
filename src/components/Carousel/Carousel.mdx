@@ -1,0 +1,123 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Carousel.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Carousel"
+  description="A carousel shows several slides in one place; scroll, swipe, or use the arrows and dots."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The arrows are Icon Buttons and the dots are plain buttons; the dot colors depend on the type.">
+
+<TokenTable rows={[
+  ['Title', 'text/primary', 'Paragraph/P1 · Medium, `cards` type only'],
+  ['Arrows, hero', 'IconButton secondary', 'Over the slide, 12 px from the sides'],
+  ['Arrows, cards', 'IconButton outline', 'In the header next to the title'],
+  ['Active dot, cards', 'bg/status/info', '20 × 6 pill'],
+  ['Inactive dot, cards', 'border/strong', '6 × 6'],
+  ['Dots, hero', '—', 'Inverse dots over the picture, 24 px from the bottom end corner'],
+  ['Focus ring', 'border/focus', 'On the slide track and on every dot, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The corner radius follows the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Slide gap', '—', '16 px'],
+  ['Slides per view', '—', '`hero` 1 · `cards` 2.4, a peek of the next card'],
+  ['Corner radius', 'shape/carousel/container', 'radius/20 in the default shape mode; clips the track'],
+  ['Dot radius', 'shape/carousel/dot-container', '3 px in the default shape mode'],
+  ['Dot hit area', '—', '8 px around each dot'],
+  ['Dots gap', 'spacing/4', 'Between dots'],
+  ['Arrows gap', 'spacing/8', '`cards` header'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `type` (sets `slidesPerView`), `slidesPerView`, Title → `title` · `aria-label`, Arrows → `navigation`, Dots → `pagination`, Slide → `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A carousel saves space for related items that people browse in turn.">
+
+- Promotions, onboarding and related items. Use a grid when people must compare all items and Tabs for sections with different content.
+- Put the key item first, keep 3 to 7 slides, and show a peek of the next card so people know they can scroll.
+- There is no auto-play. If you add it, pause on hover, focus and when the tab is hidden, and give a pause button (WCAG 2.2.2).
+
+</Section>
+
+<Section title="Types" description="`hero` for one large slide, `cards` for a row of cards.">
+
+`hero` shows full-width slides with arrows on the sides and inverse dots over the picture (`slidesPerView` 1). `cards` puts the title and arrows in a header, shows 2.4 cards with a peek, and puts the dots below.
+
+<Frame of={Stories.Hero} />
+
+<Frame of={Stories.Cards} />
+
+</Section>
+
+<Section title="Arrows and dots" description="`navigation` toggles the arrows and `pagination` the dots.">
+
+Both work without chrome by swipe and keyboard scroll. The active dot is a 20 × 6 pill; the arrows disable at the ends.
+
+<Frame of={Stories.NoChrome} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Use cases" description="The carousel is a landmark-like section named by `title` or `aria-label`.">
+
+The carousel is a `<section aria-roledescription="carousel">`. Every slide is `role="group" aria-roledescription="slide"` labelled “1 of 5”.
+
+</Section>
+
+<Section title="Keyboard" description="The slide track is a focusable, keyboard-scrollable group.">
+
+<KeyTable rows={[
+  ['Tab', 'Focuses the arrows, the slide track and the dots'],
+  ['← / →', 'Scrolls the focused track'],
+  ['Enter / Space', 'On a dot: “Go to slide N”; on an arrow: previous or next slide'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Text on images and motion.">
+
+- Text on images needs the Image `overlay` scrim.
+- Smooth scrolling is turned off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="The title and the active dot pass on the page background. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

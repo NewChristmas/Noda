@@ -1,0 +1,163 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Kanban.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Kanban"
+  description="A kanban board is a set of columns with draggable cards for work that moves through stages."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Columns take their color from the stage; cards sit on `bg/primary`.">
+
+<TokenTable rows={[
+  ['plain column', 'bg/secondary', 'Column body behind the cards'],
+  ['tinted column', 'accent tint', 'The column color as a tint, with a pill header'],
+  ['Card', ['bg/primary', 'Elevation/Level 1'], 'Default'],
+  ['Card hover', 'Elevation/Level 2', 'Pointer hover'],
+  ['Card selected', ['bg/status/info-subtle', 'border/status/info'], 'Fill and inset border'],
+  ['Card dragging', 'Elevation/Level 3', '50% opacity'],
+  ['Card disabled', '—', '50% opacity'],
+  ['Focus ring', 'border/focus', 'On the card, keyboard focus only'],
+  ['Card title', 'text/primary', 'Medium; size depends on `size`'],
+  ['Label and meta', 'text/secondary', 'Paragraph/C1'],
+  ['Drop indicator', ['bg/status/info-subtle', 'border/status/info'], 'Dashed outline, 64 px high where the card will land'],
+  ['Empty column', 'border/primary', 'Dashed outline; “No tasks yet” in `text/secondary`'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Column width', '—', 'sm 240 px · md 280 px · lg 320 px'],
+  ['Board padding and gap', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
+  ['Card padding', ['spacing/8', 'spacing/12', 'spacing/16'], 'sm · md · lg'],
+  ['Card gap', ['spacing/4', 'spacing/8', 'spacing/12'], 'sm · md · lg'],
+  ['Card title', ['Paragraph/P3 · Medium', 'Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm · md · lg'],
+  ['Column radius', 'shape/kanban/column-container', 'radius/16 in the default shape mode'],
+  ['Card radius', ['shape/kanban/card-container-sm', 'shape/kanban/card-container-md', 'shape/kanban/card-container-lg'], 'radius/16 · radius/16 · radius/20'],
+  ['Header label radius', 'shape/kanban/column-header-label', 'radius/80, `tinted` pill'],
+  ['Drop indicator radius', 'shape/kanban/drop-indicator-container', 'radius/20'],
+  ['Empty radius', 'shape/kanban/empty-container', 'radius/20'],
+  ['Column header height', '—', '32 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Default, hover, selected, dragging, focus and disabled (`isDisabled`).">
+
+<Frame of={Stories.CardStates} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`, Variant → `variant`, Color → column `color`, Card State → `data-*` (selected, dragging, focus, disabled), Slot → card `label`, Progress and Footer → card `progress`, `assignees`, `date`, Add button → `onAddCard`.
+
+<Controls />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Kanban for work that moves through stages. For long flat lists use Table or List View.">
+
+- 3 to 6 columns that match real workflow stages.
+- Short card titles; details open on demand.
+- The column color carries meaning (stage), not decoration.
+- Keep the same `size` for the board, columns and cards.
+
+</Section>
+
+<Section title="Data" description="The board is driven by data.">
+
+Each column has `id`, `title`, `color` and `cards`; each card has `id`, `title` and optional `label`, `progress`, `assignees`, `date`. Pass `defaultColumns` and listen to `onColumnsChange`, or control the board with `columns`.
+
+</Section>
+
+<Section title="Variants and sizes" description="`plain` columns sit on a secondary surface. `tinted` columns take the column color as a tint with a pill header.">
+
+| Size | Column width | Card padding | Card title |
+|---|---|---|---|
+| `sm` | 240 px | 8 px | Paragraph/P3 Medium |
+| `md` | 280 px | 12 px | Paragraph/P2 Medium |
+| `lg` | 320 px | 16 px | Paragraph/P1 Medium |
+
+<Frame of={Stories.Tinted} />
+
+</Section>
+
+<Section title="Drag and drop" description="Cards move by pointer or keyboard.">
+
+Drag a card anywhere on its surface by pointer, or focus it: Enter picks up, arrow keys move, Enter drops, Escape cancels. Cards move between columns and reorder inside one. A dashed drop indicator shows where the card will land.
+
+</Section>
+
+<Section title="Add task and empty columns" description="Pass `onAddCard` to show an add action.">
+
+Pass `onAddCard` to show a “New task” button under each column and an add action in its header. A column without cards shows “No tasks yet” and still accepts drops; customize it with `renderEmptyState`.
+
+<Frame of={Stories.EmptyColumn} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<span className="text-p2">To do · 3</span>}
+  doText="Put the count next to the column title."
+  dontExample={<span className="text-p2">Seven columns, full descriptions on cards</span>}
+  dontText="Don’t use more columns than fit on a laptop screen or long text on cards."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Cards move with the keyboard as well as the pointer.">
+
+<KeyTable rows={[
+  ['Tab', 'Move focus into a column list, then to the next control'],
+  ['Arrow keys', 'Move between cards'],
+  ['Space', 'Select a card when `selectionMode="multiple"`'],
+  ['Enter', 'On a focused card: pick up or drop it'],
+  ['Arrow keys', 'While dragging: move to another position or column'],
+  ['Escape', 'Cancel the move'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Columns are labelled sections.">
+
+- Each column is a `<section>` labelled by its title; its card list is a grid (`role="grid"`) named after the column, and each card is a row whose text value is the title.
+- Moves are announced by React Aria’s live region (for example “Dropped … to position 2”).
+
+</Section>
+
+<Section title="Contrast" description="Titles and meta text pass on card and column surfaces. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

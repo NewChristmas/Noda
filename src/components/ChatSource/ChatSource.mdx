@@ -1,0 +1,128 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatSource.stories';
+import { ChatSource } from './ChatSource';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Source"
+  description="Citations for assistant answers: a source chip, a hover preview and a grouped list."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Chip and preview card.">
+
+<TokenTable rows={[
+  ['Chip', ['bg/secondary', 'text/secondary'], 'Link with favicon circle and title; hover adds the state layer'],
+  ['Favicon', 'bg/tertiary', 'Falls back to the initial of the title'],
+  ['Preview domain', 'text/tertiary', 'Caption/C2'],
+  ['Preview title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Preview description', 'text/secondary', 'Paragraph/P3; three lines at most'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Chip and preview sizes.">
+
+<MeasureTable rows={[
+  ['Chip radius', '—', '`radius/64`'],
+  ['Favicon', '—', '16 px circle'],
+  ['Preview card width', '—', '300 px'],
+  ['Stacked favicons', '—', 'Overlap by 6 px with a 1 px ring'],
+]} />
+
+</Section>
+
+<Section title="Preview" description="`description` (or `pageTitle`) turns on the preview card (`ChatSource.Preview`), shown on hover, keyboard focus and long press, and never opening the link by itself.">
+
+Keep the description under three lines. The canvas below shows the card itself; hover the chip in the Playground to see it live.
+
+<Frame of={Stories.Preview} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `sourceType`, Title → `title`, State → CSS hover, Trigger → `ChatSources` `trigger`, Expanded → `defaultExpanded`, Initial → `ChatSource.Icon` (`faviconUrl` with the initial as fallback). Preview text: `pageTitle`, `description`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Cite next to the claim, group at the end.">
+
+- Cite sources **next to the claim they support** with a chip. Group **three or more** sources at the end of the answer with `ChatSources`.
+- Use `sourceType="document"` for uploads: never invent a URL for a local file.
+- Show the domain, not the full URL.
+
+</Section>
+
+<Section title="Chip" description="A link (`<a href>`) with a favicon circle and the title.">
+
+<Frame of={Stories.Chips} />
+
+</Section>
+
+<Section title="Grouped sources" description="`ChatSources` takes a `sources` array.">
+
+`trigger` is `favicons` (stacked favicons, then “N sources”) or `label` (“Used N sources”). `defaultExpanded` starts it open.
+
+<Frame of={Stories.Grouped} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatSource title="react.dev" showPreview={false} />}
+  doText="Show the domain and the site icon."
+  dontExample={<ChatSource title="https://react.dev/learn/thinking-in-react?ref=x" showPreview={false} className="max-w-160" />}
+  dontText="Don’t show a long raw URL."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The preview opens on focus too (React Aria preview trigger) and has no focus trap.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the chip and opens the preview'],
+  ['Esc', 'Closes the preview'],
+  ['Enter / Space', 'Toggle the grouped sources trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Real links and a button.">
+
+- The chip is a real link named “Source: react.dev”. Favicons are decorative (`alt=""`).
+- The grouped trigger is a button with `aria-expanded`.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

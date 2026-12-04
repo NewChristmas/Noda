@@ -1,0 +1,161 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Progress.stories';
+import { Progress, ProgressCircle } from './Progress';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Progress"
+  description="Shows how much of a task is done. Indeterminate when the length is unknown."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The value is continuous in code; the Figma steps (0, 25, 50, 75, 100) are only examples.">
+
+<TokenTable rows={[
+  ['Track', 'bg/tertiary', 'Behind the fill'],
+  ['default', 'bg/status/info', 'Fill'],
+  ['success', 'bg/status/success', 'Fill'],
+  ['warning', 'bg/status/warning', 'Fill'],
+  ['danger', 'bg/status/danger', 'Fill'],
+  ['Label', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Value text', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Track and circle dimensions. The radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Bar track height', '—', 'sm 4 px · md 8 px · lg 12 px'],
+  ['Bar gap', 'spacing/8', 'Between label row and track'],
+  ['Bar radius', ['shape/progress-bar/track', 'shape/progress-bar/fill'], 'radius/80 in the default shape mode'],
+  ['Circle diameter', '—', 'sm 24 px · md 40 px · lg 64 px'],
+  ['Circle ring', '—', 'sm 3 px · md 4 px · lg 6 px'],
+  ['Circle value text', ['Caption/C2', 'Paragraph/P1 · Medium'], 'md · lg; hidden in sm'],
+]} />
+
+</Section>
+
+<Section title="States" description="Indeterminate and custom value text.">
+
+<Frame of={Stories.Indeterminate} />
+
+</Section>
+
+<Section title="Props" description="Both components share the same props.">
+
+Value → `value` and `isIndeterminate`, Status → `color`, Size → `size`, Label → `label`, Value text → `showValueLabel` and `valueLabel`. Both components also accept `minValue`, `maxValue` and `formatOptions` from [React Aria ProgressBar](https://react-spectrum.adobe.com/react-aria/ProgressBar.html).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Show progress when a task takes more than about a second.">
+
+- Show progress when a task takes more than about a second.
+- **Determinate** when you know the total: uploads, steps, goals. **Indeterminate** when you do not: connecting, waiting for a server.
+- Under one second: no indicator. Short unknown waits: [Spinner](?path=/docs/feedback-spinner--docs).
+- Switch the status to `success` at 100 % only if people need the confirmation, and to `danger` when the task fails. `warning` is for paused or at-risk tasks.
+- For a static amount within a range (storage, a limit) use [Meter](?path=/docs/feedback-meter--docs).
+
+`Progress` is the bar. `ProgressCircle` is a compact circular version with the same props, for small spaces such as uploads and cards.
+
+</Section>
+
+<Section title="Statuses and sizes" description="The track is `bg/tertiary`; the fill is `bg/status/info`, `success`, `warning` or `danger`.">
+
+| Size | Track height | Use |
+|---|---|---|
+| `sm` | 4 px | Inside cards, lists, uploads |
+| `md` | 8 px | Default |
+| `lg` | 12 px | Prominent goals, onboarding |
+
+<Frame of={Stories.Statuses} />
+
+<Frame of={Stories.Sizes} />
+
+The value is continuous in code; the Figma steps (0, 25, 50, 75, 100) are only examples.
+
+</Section>
+
+<Section title="Indeterminate" description="Set `isIndeterminate` when the length is unknown.">
+
+The fill segment slides left to right and the value text is hidden. With reduced motion the fill covers the track and pulses instead of moving.
+
+<Frame of={Stories.Indeterminate} />
+
+</Section>
+
+<Section title="Value text" description="`showValueLabel` shows the percent on the right.">
+
+`valueLabel` replaces it with your own text, for example “3 of 5 files”, and sets `aria-valuetext`.
+
+<Frame of={Stories.CustomValueText} />
+
+</Section>
+
+<Section title="Circle" description="A compact circular version for small spaces.">
+
+| Size | Diameter | Ring | Value text |
+|---|---|---|---|
+| `sm` | 24 px | 3 px | Hidden |
+| `md` | 40 px | 4 px | Caption/C2 |
+| `lg` | 64 px | 6 px | Paragraph/P1 · Medium |
+
+The circle has no visible label: pass `aria-label` (or a string `label`).
+
+<Frame of={Stories.Circle} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Progress value={60} label="Uploading statement.pdf" showValueLabel />}
+  doText="Name the task in the label."
+  dontExample={<Progress value={60} aria-label="Progress" />}
+  dontText="Don’t leave a bar without context."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Built on React Aria `ProgressBar`.">
+
+- **Role.** `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`; indeterminate bars have no `aria-valuenow`.
+- **Name.** The visible `label` names the bar through `aria-labelledby`; without one, pass `aria-label`.
+- **Text value.** Use `valueLabel` for `aria-valuetext`, for example “3 of 5 files”.
+- **Completion.** Announce the result in an `aria-live="polite"` region.
+- **Reduced motion.** The sliding segment and spinning arc become a pulse.
+
+</Section>
+
+<Section title="Contrast" description="The fill needs 3:1 against the track and the page; turn on the value text where the exact number matters. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'bg/status/info', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/success', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/warning', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/status/danger', bg: 'bg/tertiary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

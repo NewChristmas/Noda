@@ -1,0 +1,118 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Kbd.stories';
+import { Kbd } from './Kbd';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Kbd"
+  description="Shows keyboard keys and shortcuts."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`default` looks like a key cap; `light` is plain text for dense places.">
+
+<TokenTable rows={[
+  ['default', ['bg/secondary', 'border/secondary', 'text/secondary'], 'Key cap with a 2 px bottom border'],
+  ['light', 'text/secondary', 'No fill, no border'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Both variants share one size. The corner radius follows the shape mode.">
+
+<MeasureTable rows={[
+  ['Height', '—', '24 px'],
+  ['Padding x', 'spacing/8', '8 px'],
+  ['Gap', '—', '2 px between modifier and key text'],
+  ['Text style', 'Paragraph/P2 · Medium', 'Body font'],
+  ['Corner radius', 'shape/kbd/container', 'radius/12 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code.">
+
+Variant → `variant`, Modifier → `Kbd.Abbr`, Key → `Kbd.Content`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Kbd in tooltips, menus, help text and onboarding.">
+
+- One Kbd per key. Place combinations side by side with a 4 px gap.
+- Show platform symbols: ⌘ on macOS, Ctrl on Windows.
+- Use `light` inside menus and tooltips, where a key cap feels heavy.
+
+</Section>
+
+<Section title="Variants" description="`default` looks like a key cap; `light` is plain text for dense places.">
+
+| Variant | Fill | Border | Text |
+|---|---|---|---|
+| `default` | `bg/secondary` | `border/secondary`, 2 px bottom | `text/secondary` |
+| `light` | none | none | `text/secondary` |
+
+Both are 24 px high with `spacing/8` horizontal padding, Paragraph/P2 · Medium text and the shape token `--shape-kbd-container`.
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Composition" description="`Kbd.Content` is the key text. `Kbd.Abbr` is a modifier symbol.">
+
+`Kbd.Abbr` requires a `title` with its readable name.
+
+<Frame of={Stories.Shortcut} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Kbd><Kbd.Abbr title="Command">⌘</Kbd.Abbr></Kbd><Kbd><Kbd.Abbr title="Shift">⇧</Kbd.Abbr></Kbd><Kbd><Kbd.Content>P</Kbd.Content></Kbd></>}
+  doText="Show each key separately."
+  dontExample={<Kbd><Kbd.Content>Command + Shift + P</Kbd.Content></Kbd>}
+  dontText="Don’t write a whole combination as one key."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Kbd renders a native `<kbd>` element.">
+
+| Requirement | Implementation |
+|---|---|
+| Name modifier symbols | `Kbd.Abbr` with `title`, for example `title="Command"` |
+| Shortcut in a control | `aria-keyshortcuts="Meta+K"` on the button or menu item |
+| Do not rely on shortcuts | Every shortcut action is also reachable with pointer and Tab |
+
+</Section>
+
+<Section title="Contrast" description="Key text is body text and passes WCAG 4.5:1. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

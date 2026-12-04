@@ -1,0 +1,207 @@
+import { cloneElement, createContext, useContext, useEffect, useId, useState, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import { List, Sidebar as SidebarIcon, SidebarSimple } from 'lucevias';
+import { CloseButton } from '../CloseButton/CloseButton';
+import { Drawer } from '../Drawer/Drawer';
+import { IconButton } from '../IconButton/IconButton';
+import { Scroll } from '../Scroll/Scroll';
+import { Separator } from '../Separator/Separator';
+import type { SidebarProps } from '../Sidebar/Sidebar';
+import { Tooltip } from '../Tooltip/Tooltip';
+
+export type AppLayoutSidebarVariant = 'sidebar' | 'inset' | 'floating';
+export type AppLayoutSidebarCollapsible = 'expanded' | 'icon' | 'offcanvas' | 'mobile';
+
+export interface AppLayoutProps {
+  /** Figma "Variant": flush sidebar, or a card sidebar and body on a `bg/secondary` shell (inset, floating with a shadow). */
+  sidebarVariant?: AppLayoutSidebarVariant;
+  /** Figma "State": `expanded`, the 72 px `icon` rail, `offcanvas` (hidden) or `mobile` (a drawer). Below 768 px the layout is always mobile. */
+  sidebarCollapsible?: AppLayoutSidebarCollapsible;
+  defaultSidebarCollapsible?: AppLayoutSidebarCollapsible;
+  onSidebarCollapsibleChange?: (state: AppLayoutSidebarCollapsible) => void;
+  /** What the toggle (and Cmd/Ctrl + B) collapses the sidebar to. */
+  collapseTo?: 'icon' | 'offcanvas';
+  /** A `Sidebar` element; the layout controls its `isCollapsed`. */
+  sidebar?: ReactElement<SidebarProps>;
+  /** Figma `navbar`: the header, usually `AppLayout.Header` (or a `Navbar`). */
+  navbar?: ReactNode;
+  /** Figma "Toolbar": a second row under the header. */
+  toolbar?: ReactNode;
+  /** Figma "Footer": a row pinned to the bottom of the body. */
+  footer?: ReactNode;
+  /** Figma "Aside": content of the right panel (320 px, a sheet below 1024 px). */
+  aside?: ReactNode;
+  asideTitle?: string;
+  /** Figma "Aside" footer actions. */
+  asideFooter?: ReactNode;
+  /** Figma `asideOpen`. */
+  asideOpen?: boolean;
+  defaultAsideOpen?: boolean;
+  onAsideOpenChange?: (isOpen: boolean) => void;
+  /** Figma "Slot": page content. Scrolls inside the shell. */
+  children?: ReactNode;
+  className?: string;
+}
+
+interface Ctx {
+  isMobile: boolean;
+  isSidebarOpen: boolean;
+  toggleSidebar: () => void;
+  hasAside: boolean;
+  isAsideOpen: boolean;
+  toggleAside: () => void;
+  sidebarId: string;
+}
+const LayoutCtx = createContext<Ctx | null>(null);
+
+const useQuery = (q: string) =>
+  useSyncExternalStore(
+    (cb) => {
+      const m = matchMedia(q);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => matchMedia(q).matches,
+    () => true,
+  );
+
+/** Figma App Layout: sidebar, header, toolbar, scrolling content, footer and an aside, with the landmarks wired. */
+export function AppLayout({
+  sidebarVariant = 'sidebar',
+  sidebarCollapsible,
+  defaultSidebarCollapsible = 'expanded',
+  onSidebarCollapsibleChange,
+  collapseTo = 'icon',
+  sidebar,
+  navbar,
+  toolbar,
+  footer,
+  aside,
+  asideTitle = 'Details',
+  asideFooter,
+  asideOpen,
+  defaultAsideOpen = false,
+  onAsideOpenChange,
+  children,
+  className = '',
+}: AppLayoutProps) {
+  const [innerState, setInnerState] = useState(defaultSidebarCollapsible);
+  const [innerAside, setInnerAside] = useState(defaultAsideOpen);
+  const [drawer, setDrawer] = useState(false);
+  const wide = useQuery('(min-width: 768px)');
+  const roomy = useQuery('(min-width: 1024px)');
+  const id = useId();
+  const state = sidebarCollapsible ?? innerState;
+  const isMobile = state === 'mobile' || !wide;
+  const isAsideOpen = asideOpen ?? innerAside;
+
+  const toggleSidebar = () => {
+    if (isMobile) return setDrawer((o) => !o);
+    const next = state === 'expanded' ? collapseTo : 'expanded';
+    setInnerState(next);
+    onSidebarCollapsibleChange?.(next);
+  };
+  const toggleAside = () => {
+    setInnerAside(!isAsideOpen);
+    onAsideOpenChange?.(!isAsideOpen);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const card = sidebarVariant !== 'sidebar';
+  const sidebarEl = sidebar && (
+    <div id={`${id}-sidebar`} className={`flex h-full shrink-0 ${card ? `overflow-hidden rounded-(--shape-app-layout-sidebar) [&>nav]:border-r-0 ${sidebarVariant === 'floating' ? 'shadow-2' : 'border border-secondary'}` : ''}`}>
+      {cloneElement(sidebar, { isCollapsed: state === 'icon', onCollapsedChange: toggleSidebar })}
+    </div>
+  );
+  const asideBody = aside && (
+    <>
+      <div className="flex items-center justify-between gap-8 px-16 pt-16 pb-8">
+        <h2 className="text-p1 font-medium text-primary">{asideTitle}</h2>
+        <CloseButton size="sm" aria-label={`Close ${asideTitle.toLowerCase()}`} onPress={toggleAside} />
+      </div>
+      <Scroll aria-label={asideTitle} className="min-h-0 flex-1"><div className="px-16 pb-16">{aside}</div></Scroll>
+      {asideFooter && <div className="flex flex-col gap-8 p-16">{asideFooter}</div>}
+    </>
+  );
+
+  return (
+    <LayoutCtx.Provider value={{ isMobile, isSidebarOpen: isMobile ? drawer : state === 'expanded', toggleSidebar, hasAside: !!aside, isAsideOpen, toggleAside, sidebarId: `${id}-sidebar` }}>
+      <div className={`flex h-full min-h-0 w-full text-primary ${card ? 'gap-8 bg-secondary p-8' : 'bg-primary'} ${className}`}>
+        <a href={`#${id}-main`} className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-10 focus:focus-ring">Skip to content</a>
+        {!isMobile && state !== 'offcanvas' && sidebarEl}
+        <div className={`flex min-w-0 flex-1 ${card ? 'overflow-hidden rounded-(--shape-app-layout-body) border border-secondary bg-primary' : ''}`}>
+          <div className="flex min-w-0 flex-1 flex-col">
+            {navbar}
+            {toolbar && <div className="flex shrink-0 items-center gap-8 border-b border-secondary bg-primary px-24 py-8 max-md:px-16">{toolbar}</div>}
+            <main id={`${id}-main`} className="min-h-0 flex-1 rounded-(--shape-app-layout-content)">
+              <Scroll aria-label="Page content" className="h-full"><div className="p-24 max-md:p-16">{children}</div></Scroll>
+            </main>
+            {footer && <footer className="shrink-0 border-t border-secondary bg-primary px-24 py-12 text-c1 text-secondary max-md:px-16">{footer}</footer>}
+          </div>
+          {aside && isAsideOpen && roomy && <aside aria-label={asideTitle} className="flex w-320 shrink-0 flex-col border-l border-secondary bg-primary">{asideBody}</aside>}
+        </div>
+      </div>
+      {sidebar && isMobile && (
+        <Drawer placement="left" size="sm" aria-label="Main menu" isOpen={drawer} onOpenChange={setDrawer}>
+          <div className="min-h-0 flex-1 [&>nav]:w-full [&>nav]:border-r-0">{cloneElement(sidebar, { isCollapsed: false, onCollapsedChange: undefined })}</div>
+        </Drawer>
+      )}
+      {aside && isAsideOpen && !roomy && (
+        <Drawer placement="right" size="sm" aria-label={asideTitle} isOpen onOpenChange={(o) => !o && toggleAside()}>
+          <div className="flex min-h-0 flex-1 flex-col">{asideBody}</div>
+        </Drawer>
+      )}
+    </LayoutCtx.Provider>
+  );
+}
+
+const useLayout = () => {
+  const c = useContext(LayoutCtx);
+  if (!c) throw new Error('AppLayout parts must be rendered inside <AppLayout>.');
+  return c;
+};
+
+/** Figma "Header Viewport": the sidebar trigger (a menu button on mobile). Shows Cmd/Ctrl + B in its tooltip. */
+export function AppLayoutMenuToggle() {
+  const c = useLayout();
+  return (
+    <Tooltip content="Toggle sidebar" shortcut="⌘B" placement="bottom">
+      <span className="flex">
+        <IconButton variant="ghost" size="sm" aria-label={c.isMobile ? 'Open menu' : 'Toggle sidebar'} aria-expanded={c.isSidebarOpen} aria-controls={c.sidebarId} icon={c.isMobile ? <List /> : <SidebarSimple />} onPress={c.toggleSidebar} />
+      </span>
+    </Tooltip>
+  );
+}
+
+export interface AppLayoutHeaderProps {
+  /** Breadcrumbs or the page title. */
+  children?: ReactNode;
+  /** Search, notifications, avatar. */
+  actions?: ReactNode;
+}
+
+/** Figma App Layout Header: 56 px with the sidebar trigger, breadcrumbs, actions and the aside trigger. */
+export function AppLayoutHeader({ children, actions }: AppLayoutHeaderProps) {
+  const c = useLayout();
+  return (
+    <header className="flex h-56 shrink-0 items-center gap-8 border-b border-secondary bg-primary px-16">
+      <AppLayoutMenuToggle />
+      {!c.isMobile && <Separator orientation="vertical" isDecorative className="mx-4 h-16! self-center!" />}
+      <div className="min-w-0 flex-1 truncate">{children}</div>
+      {actions && <div className="flex items-center gap-8">{actions}</div>}
+      {c.hasAside && !c.isMobile && <IconButton variant="ghost" size="sm" aria-label="Toggle details" aria-expanded={c.isAsideOpen} icon={<SidebarIcon className="-scale-x-100" />} onPress={c.toggleAside} />}
+    </header>
+  );
+}
+
+AppLayout.Header = AppLayoutHeader;
+AppLayout.MenuToggle = AppLayoutMenuToggle;

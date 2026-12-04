@@ -1,0 +1,125 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Breadcrumbs.stories';
+import { Breadcrumbs } from './Breadcrumbs';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Breadcrumbs"
+  description="Shows where the page sits in the hierarchy."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Links are secondary text; the current page is primary.">
+
+<TokenTable rows={[
+  ['Link', 'text/secondary', 'Turns `text/primary` on hover'],
+  ['Current page', 'text/primary', 'Last item, plain text with `aria-current="page"`'],
+  ['Separator', 'icon/tertiary', 'Chevron or slash; decorative'],
+  ['Item', 'shape/breadcrumb/item-container', 'Corner radius of the item'],
+  ['Ellipsis', 'icon/secondary', 'Turns `text/primary` on hover'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Text styles follow `size`.">
+
+<MeasureTable rows={[
+  ['Text style', ['Paragraph/P2', 'Paragraph/P3'], 'md · sm'],
+  ['Item gap', 'spacing/4', 'Between items and separators'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, Separator · Type → `separator`, Item · Type → `Breadcrumbs.Item` with `href` (link), without it as the last item (current, `aria-current` is set automatically) or `Breadcrumbs.Ellipsis`, Label · Icon → `startContent`, State → `data-*` attributes. Not in Figma: `aria-label`, `Breadcrumbs.Ellipsis` `label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Secondary navigation for deep structures.">
+
+- Secondary navigation for deep structures with 3 or more levels. Skip it on top-level pages.
+- The last item is the current page and is not a link.
+- Collapse the middle into “…” when the trail does not fit; keep the first and last two.
+
+</Section>
+
+<Section title="Sizes and separators" description="`size` is `md` (Paragraph/P2) or `sm` (Paragraph/P3). `separator` is `chevron` (default) or `slash`.">
+
+Items are 4 px apart.
+
+<Frame of={Stories.Sizes} />
+
+<Frame of={Stories.Slash} />
+
+</Section>
+
+<Section title="Collapsed levels" description="`Breadcrumbs.Ellipsis` shows a dots button that opens a Menu with the hidden levels.">
+
+Give its `MenuItem`s an `href`. See [Menu](?path=/docs/overlays-menu--docs).
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Breadcrumbs aria-label="Do"><Breadcrumbs.Item href="#a">Home</Breadcrumbs.Item><Breadcrumbs.Item>Accounts</Breadcrumbs.Item></Breadcrumbs>}
+  doText="End the trail with the current page, as plain text."
+  dontExample={<Breadcrumbs aria-label="Don’t"><Breadcrumbs.Item href="#a">Home</Breadcrumbs.Item><Breadcrumbs.Item href="#b">Accounts</Breadcrumbs.Item></Breadcrumbs>}
+  dontText="Don’t make the current page look like a link to another page."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Links and the ellipsis are in the tab order.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between links and the ellipsis'],
+  ['Enter', 'Follows a link, opens the ellipsis menu'],
+  ['↑ / ↓', 'Moves in the menu'],
+  ['Esc', 'Closes the menu'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A navigation landmark with an ordered list.">
+
+- A `nav` landmark named by `aria-label` (default “Breadcrumb”) around an ordered list.
+- The last item has `aria-current="page"`.
+- Separators are decorative (`aria-hidden`).
+- The ellipsis is a button named “Show more levels”.
+
+</Section>
+
+<Section title="Contrast" description="Link and current-page text pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

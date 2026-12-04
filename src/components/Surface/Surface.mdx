@@ -1,0 +1,119 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Surface.stories';
+import { Surface } from './Surface';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Surface"
+  description="A plain container that sets the background for a group of content."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Four variants, one shape and one padding.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'border/secondary'], 'Fill with a border'],
+  ['secondary', 'bg/secondary', 'Fill'],
+  ['tertiary', 'bg/tertiary', 'Fill'],
+  ['outline', 'border/primary', 'No fill'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="All variants share the surface shape token and padding.">
+
+<MeasureTable rows={[
+  ['Corner radius', 'shape/surface/container', 'radius/20 in the default shape mode; follows `data-shape`'],
+  ['Padding', 'spacing/16', '16 px on all sides'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Slot → `children`. `as` picks the element; any other prop goes to it.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Surface or Card?" description="Pick by the job of the container.">
+
+| Component | When |
+|---|---|
+| Surface | A background for a region: a sidebar, a panel, a group of fields |
+| Card | One self-contained item with a title, media or actions |
+
+</Section>
+
+<Section title="Variants" description="Pick the variant by the page background and the nesting level.">
+
+| Variant | Look |
+|---|---|
+| `default` | `bg/primary` with a `border/secondary` border |
+| `secondary` | `bg/secondary` |
+| `tertiary` | `bg/tertiary` |
+| `outline` | `border/primary`, no fill |
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Nesting" description="Step one level per layer.">
+
+`default`, then `secondary`, then `tertiary`. Don’t nest more than three levels. Use `outline` when a fill would clash with the content.
+
+<Frame of={Stories.Nested} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Surface variant="secondary"><Surface variant="default">Inner</Surface></Surface>}
+  doText="Go from default to secondary to tertiary as you nest."
+  dontExample={<Surface variant="tertiary"><Surface variant="tertiary">Inner</Surface></Surface>}
+  dontText="Don’t repeat the same level: the layers disappear."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Surface is visual only: a `div` with no role.">
+
+| Case | Use |
+|---|---|
+| Has a heading | `as="section"` with `aria-labelledby` |
+| Sidebar | `as="aside"` |
+
+</Section>
+
+<Section title="Contrast" description="Text contrast passes WCAG AA on every background in both themes. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/tertiary' },
+  { fg: 'text/secondary', bg: 'bg/tertiary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

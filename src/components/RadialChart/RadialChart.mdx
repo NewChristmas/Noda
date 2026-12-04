@@ -1,0 +1,107 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './RadialChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Radial Chart"
+  description="Progress to a goal as rings: one ring with the value in the centre, or up to three."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Rings take series colors by position, the first outermost.">
+
+<TokenTable rows={[
+  ['Ring 1 to 3', 'chart/series-1', 'Ring and legend marker, by position'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Size and thickness depend on `size`.">
+
+<MeasureTable rows={[
+  ['Size md', '—', '160 px; single ring 14 px'],
+  ['Size lg', '—', '220 px; single ring 18 px'],
+  ['Multi ring thickness', '—', '10 px (md) or 14 px (lg)'],
+  ['Multi ring gap', '—', '4 px'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `data` (one entry is single, two or three are multi), Size → `size`, Legend → `legend`, Gauge → `gauge`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Progress against a limit or goal.">
+
+- Progress against a limit or goal, up to three at once. Use Pie Chart for parts of a whole and progress bars for long lists.
+- Always show the number; the arc alone is approximate.
+- Warn with Alert or text when a limit is near, not with ring color alone.
+- Every ring starts at 12 o’clock and runs clockwise.
+
+</Section>
+
+<Section title="Multi" description="Two or three entries in `data` draw concentric rings, the first outermost.">
+
+<Frame of={Stories.Multi} />
+
+</Section>
+
+<Section title="Size" description="`size` is `md` or `lg`.">
+
+<Frame of={Stories.SingleLarge} />
+
+</Section>
+
+<Section title="Gauge" description="`gauge` draws a half circle opening at the bottom.">
+
+<Frame of={Stories.Gauge} />
+
+</Section>
+
+<Section title="Legend" description="`legend` lists each ring with its percentage.">
+
+<Frame of={Stories.NoLegend} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The numbers are repeated as text.">
+
+- The plot is `role="img"` with an `aria-label` that states every ring.
+- The centre value and the legend repeat the numbers as text; a visually hidden table lists each ring.
+- Arrow-key navigation is not available: the rings have no interactive items.
+- Draw-in animation is off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Rings need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

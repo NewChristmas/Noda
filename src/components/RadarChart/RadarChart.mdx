@@ -1,0 +1,99 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './RadarChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Radar Chart"
+  description="Compares one or two profiles across six dimensions."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Series are colored by position.">
+
+<TokenTable rows={[
+  ['Series 1', 'chart/series-1', 'Sky'],
+  ['Series 2', 'chart/series-2', 'Orange'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Fill values.">
+
+<MeasureTable rows={[
+  ['Fill', '—', '16% of the series color, so the series underneath stays readable'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Series → `data` and `series`, Legend → `legend`, Axes → `xKey` (rendered by `PolarAngleAxis`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use it rarely: radar shapes are hard to compare.">
+
+- Two profiles on 5–8 dimensions, or a quick shape of balance.
+- Use Bar Chart for exact comparison and a table when values matter.
+- At most two series. Keep the same axis order everywhere and show exact values in a table next to it.
+
+</Section>
+
+<Section title="Two series" description="Series are colored by position (sky, orange).">
+
+<Frame of={Stories.TwoSeries} />
+
+</Section>
+
+<Section title="Legend" description="`legend` names every series with a square marker. Turn it off for a single, titled profile.">
+
+<Frame of={Stories.NoLegend} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Arrow keys use the Recharts keyboard layer.">
+
+<KeyTable rows={[
+  ['← / →', 'Move between axes and show the tooltip'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The data is available as text.">
+
+- The plot is `role="img"` with an `aria-label` naming the strongest and weakest axis.
+- A visually hidden table lists axis by series.
+- Draw-in animation is off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Series outlines need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

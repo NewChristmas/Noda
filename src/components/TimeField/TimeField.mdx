@@ -1,0 +1,123 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TimeField.stories';
+import { TimeField } from './TimeField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Time Field"
+  description="A segmented input for a time: hours and minutes."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The frame is the same as Date Field; the clock icon is `endContent`.">
+
+<TokenTable rows={[
+  ['Value', 'text/primary', 'Segments and separators'],
+  ['Active segment', ['bg/status/info', 'text/on-color'], 'The segment that has focus'],
+  ['Empty segment', 'text/placeholder', 'Shows the format'],
+  ['Disabled', 'text/disabled', 'Segments of a disabled field'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Heights follow the 8 px grid; radii follow the shape mode.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Field radius', 'shape/time-field/field', 'radius/16 in the default shape mode'],
+  ['Segment radius', ['shape/time-field/hours', 'shape/time-field/minutes'], 'radius/4 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="Invalid state shows the error message.">
+
+<Frame of={Stories.Invalid} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Size → `size`; State → `isInvalid` · `isDisabled`; Filled → `value` / `defaultValue`; Label · Required → `label`, `isRequired`; End icon → `endContent`; Helper Text → `description`. Also accepts every [React Aria TimeField](https://react-spectrum.adobe.com/react-aria/TimeField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use the field when people know the exact time.">
+
+| Component | When |
+|---|---|
+| Time Field | The user knows the exact time |
+| Time Picker | Booking slots and reminders, where a list helps |
+| Select | A few fixed slots |
+
+- Use `hourCycle={24}` for 24-hour locales; 12-hour locales get an AM/PM segment.
+- Use `granularity` for hour-only or second-precision input.
+
+</Section>
+
+<Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`. `size` is `sm` (32), `md` (40) or `lg` (48).">
+
+The frame is the same as Date Field; the clock icon is `endContent`.
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="12-hour clock" description="12-hour locales get an AM/PM segment.">
+
+<Frame of={Stories.TwelveHour} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<TimeField aria-label="Do" label="Delivery time" hourCycle={24} description="Format hh:mm" className="w-240" />}
+  doText="Say which format the field expects."
+  dontExample={<TimeField aria-label="Don’t" label="Time" className="w-240" />}
+  dontText="Don’t leave the clock format to the locale when the backend needs 24-hour."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Segments are edited with digits and arrow keys.">
+
+<KeyTable rows={[
+  ['Digits', 'Fill the segment; move on when full'],
+  ['↑ / ↓', 'Step the active segment'],
+  ['← / →', 'Move between segments'],
+  ['Backspace', 'Clear the segment'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A labelled group of spin buttons.">
+
+- A `role="group"` labelled by the label, with a `role="spinbutton"` per segment (`aria-valuenow`, `aria-valuetext="Empty"` when empty).
+- Invalid state sets `aria-invalid` and `aria-describedby`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,109 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Widget.stories';
+import { Widget } from './Widget';
+import { TrendChip } from '../TrendChip/TrendChip';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Widget"
+  description="A dashboard tile: a header with title and trend, and the content in a slot."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The content sits on an inner `bg/primary` surface inside the shell.">
+
+<TokenTable rows={[
+  ['secondary', 'bg/secondary', 'Shell; default'],
+  ['outline', 'border/secondary', 'Bordered shell'],
+  ['Content', 'bg/primary', 'Inner surface'],
+  ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Subtitle', 'text/secondary', 'Paragraph/P3'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`).">
+
+<MeasureTable rows={[
+  ['Width', '—', '480 px by default; fill the grid column with `className`'],
+  ['Shell padding', 'spacing/4', 'Around the header and the content'],
+  ['Header padding', ['spacing/16', 'spacing/12'], 'Horizontal · vertical'],
+  ['Content padding', 'spacing/16', 'On all sides'],
+  ['Content gap', 'spacing/12', 'Between children'],
+  ['Shell radius', 'shape/widget/container', 'radius/24 in the default shape mode'],
+  ['Content radius', 'shape/widget/slot', 'radius/20 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Variants" description="`secondary` is a `bg/secondary` shell; `outline` is bordered.">
+
+<Frame of={Stories.Outline} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Variant → `variant`, Title → `title` (`Widget.Header`), Subtitle → `description`, Trend → `trend` (a TrendChip), Slot → `children` (`Widget.Content`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One question per widget.">
+
+- Dashboard tiles: spending, income, limits; charts with a short header; small tables in a grid. One question per widget.
+- Use [Card](?path=/docs/data-display-card--docs) for objects, [KPI](?path=/docs/data-display-kpi--docs) for a single number, and a full-width Table for large tables.
+- Same height for widgets in one row. Put the period in the subtitle, not in the title. One Trend Chip per header.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Widget className="w-240" title="Spending" description="November" trend={<TrendChip trend="down" size="sm">3.3%</TrendChip>}>48 250 ₽</Widget>}
+  doText="Period in the subtitle, one trend."
+  dontExample={<Widget className="w-240" title="Spending in November" trend={<TrendChip trend="down" size="sm">3.3%</TrendChip>}>48 250 ₽</Widget>}
+  dontText="Don’t put the period into the title."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="A `<section>` labelled by its title; choose a heading level that fits the dashboard.">
+
+- Give a chart `role="img"` with a text summary or a data table alternative.
+- Write trends in words (“down 3.3% vs October”).
+- Muted bars are decorative.
+
+</Section>
+
+<Section title="Contrast" description="Contrast passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

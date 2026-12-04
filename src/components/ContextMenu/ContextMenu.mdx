@@ -1,0 +1,111 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ContextMenu.stories';
+import { ContextMenu } from './ContextMenu';
+import { MenuItem } from '../Menu/Menu';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Context Menu"
+  description="A menu that opens at the pointer on right click or long press."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The menu itself is styled by Menu; the context menu only sets where it opens.">
+
+<MeasureTable rows={[
+  ['Trigger area radius', 'shape/context-menu/trigger-area', 'radius/16 in the default shape mode'],
+  ['Menu position', '—', 'Top-left corner at the pointer; flips near the viewport edges'],
+  ['Long press', '—', '500 ms on touch'],
+]} />
+
+</Section>
+
+<Section title="States" description="The trigger area and the open menu.">
+
+<Frame of={Stories.Playground} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Content → the children of `ContextMenu.Menu`; Selection → `selectionMode`; Variant → `color="danger"`; Shortcut → `shortcut`; Submenu → `MenuSubmenu`; Section Title → `MenuSection title`. `defaultPoint` opens the menu on render (docs and tests). See [Menu](?path=/docs/overlays-menu--docs) for item props.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Shortcuts to actions on an object people already see.">
+
+Use it for shortcuts to actions on an object people already see: a file, a row, a canvas element. Every action must also be reachable elsewhere.
+
+- Group 7+ items in sections; one level of submenu at most.
+- Put the danger action last, after a separator.
+- For a visible button trigger, use Dropdown.
+
+</Section>
+
+<Section title="Anatomy" description="Trigger area and menu.">
+
+`ContextMenu.Trigger` is the target area (any content; its shape follows the trigger-area token). `ContextMenu.Menu` takes the same children as Menu: `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuSubmenu`. The menu’s top-left corner is at the pointer and it flips near the viewport edges.
+
+<Frame of={Stories.Playground} />
+
+</Section>
+
+<Section title="Triggers" description="Pointer, touch and keyboard.">
+
+| Trigger | Behavior |
+|---|---|
+| Right click | Opens at the pointer |
+| Long press | Touch: opens after 500 ms |
+| Shift + F10 or the Menu key | Keyboard: opens at the focused area (the trigger is focusable) |
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ContextMenu><ContextMenu.Trigger>Report.pdf</ContextMenu.Trigger><ContextMenu.Menu aria-label="Do"><MenuItem>Copy</MenuItem></ContextMenu.Menu></ContextMenu>}
+  doText="Offer the same actions in a toolbar or menu button."
+  dontExample={<ContextMenu><ContextMenu.Trigger>Report.pdf</ContextMenu.Trigger><ContextMenu.Menu aria-label="Don’t"><MenuItem>Only here</MenuItem></ContextMenu.Menu></ContextMenu>}
+  dontText="Don’t hide actions that exist only on right click."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves to the first item on open.">
+
+<KeyTable rows={[
+  ['Shift + F10', 'Opens the menu'],
+  ['↑ / ↓', 'Moves between items'],
+  ['→', 'Opens a submenu'],
+  ['Esc', 'Closes it and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Menu roles.">
+
+`role="menu"`; items are `menuitem`, `menuitemradio` or `menuitemcheckbox`; a submenu item has `aria-haspopup="menu"`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

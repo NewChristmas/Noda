@@ -1,0 +1,137 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Fab.stories';
+import { PencilSimple } from 'lucevias';
+import { Fab } from './Fab';
+
+<Meta of={Stories} />
+
+<Hero
+  title="FAB"
+  description="The floating button for the main action on a screen."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three variants. All float on Elevation/Level 3.">
+
+<TokenTable rows={[
+  ['primary', ['bg/status/info', 'text/on-color'], 'Hover bg/state/info-hover, pressed bg/state/info-pressed'],
+  ['secondary', ['bg/tertiary', 'text/primary'], 'State layer on hover and pressed'],
+  ['surface', ['bg/primary', 'text/primary'], 'State layer on hover and pressed'],
+  ['Shadow', ['Elevation/Level 3', 'Elevation/Level 4'], 'Resting · hover; disabled has no shadow'],
+  ['Notification dot', 'bg/status/danger', '10 px dot, 4 px from the top right corner'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The corner radius follows the shape mode and the size.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 40 px · md 56 px · lg 72 px'],
+  ['Padding', ['spacing/16', 'spacing/20'], 'sm 10 px · md 16 px · lg 20 px'],
+  ['Icon size', '—', 'sm 20 px · md 24 px · lg 32 px'],
+  ['Gap', 'spacing/8', 'Between icon and label'],
+  ['Text style', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm · md and lg'],
+  ['Corner radius', ['shape/fab/container-sm', 'shape/fab/container-md', 'shape/fab/container-lg'], 'radius/16 · radius/20 · radius/24 in the default shape mode'],
+  ['Disabled', '—', '50% opacity'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Size → `size`, State → `isDisabled`, Icon → `icon`, Label → `children`, Notification → `badge`. Fab also accepts every [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The one main action of a screen, always in reach while scrolling.">
+
+| Component | When |
+|---|---|
+| FAB | The one main action of a screen, always in reach while scrolling |
+| Button | Actions tied to a form, card or dialog |
+| Extended FAB | The icon alone is not clear enough |
+
+- One per screen, in the same place on every screen: bottom right, 16 px from the edges on mobile and 24 px on desktop.
+- With bottom navigation, above it, never on top of it.
+- Use `primary` by default; `surface` on busy or colored backgrounds.
+- Do not use a FAB for destructive or minor actions. Keep labels to one or two words.
+
+</Section>
+
+<Section title="Variants and sizes" description="Pick the variant by the background and the size by the screen.">
+
+| Variant | Fill |
+|---|---|
+| `primary` | `bg/status/info`, `text/on-color` |
+| `secondary` | `bg/tertiary`, `text/primary` |
+| `surface` | `bg/primary`, `text/primary` |
+
+| Size | Height | Radius (default shape) |
+|---|---|---|
+| `sm` | 40 px | 12 px |
+| `md` | 56 px | 16 px |
+| `lg` | 72 px | 20 px |
+
+<Frame of={Stories.AllVariants} />
+
+</Section>
+
+<Section title="Extended and notification" description="Pass a label in `children` for an extended FAB. `badge` adds a notification dot.">
+
+Describe the dot with `aria-describedby`, for example “3 new”.
+
+<Frame of={Stories.Extended} />
+
+<Frame of={Stories.WithNotification} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Fab icon={<PencilSimple aria-hidden />}>Compose</Fab>}
+  doText="Use a short label when the icon alone is not clear."
+  dontExample={<Fab icon={<PencilSimple aria-hidden />} variant="secondary">Compose a new message</Fab>}
+  dontText="Don’t use long labels: keep them to one or two words."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="A regular button built on React Aria.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the FAB'],
+  ['Enter / Space', 'Activates it'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Name the action and keep the target large enough.">
+
+- **Icon only.** Needs `aria-label`, for example “Compose”. With a visible label no `aria-label` is needed.
+- **Target size.** `sm` (40 px) passes 2.5.8; `md` and `lg` pass 2.5.5.
+- **Disabled.** If people need to learn why, keep it enabled and use `aria-disabled`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

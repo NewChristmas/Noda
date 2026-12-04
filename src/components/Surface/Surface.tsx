@@ -1,0 +1,20 @@
+import type { HTMLAttributes } from 'react';
+
+export type SurfaceVariant = 'default' | 'secondary' | 'tertiary' | 'outline';
+
+export interface SurfaceProps extends HTMLAttributes<HTMLElement> {
+  variant?: SurfaceVariant;
+  /** Element to render: `section` when it has a heading, `aside` for a sidebar. */
+  as?: 'div' | 'section' | 'aside';
+}
+
+const variants: Record<SurfaceVariant, string> = {
+  default: 'border border-secondary bg-primary',
+  secondary: 'bg-secondary',
+  tertiary: 'bg-tertiary',
+  outline: 'border border-primary',
+};
+
+export function Surface({ variant = 'default', as: Tag = 'div', className = '', ...props }: SurfaceProps) {
+  return <Tag {...props} className={`rounded-(--shape-surface-container) p-16 ${variants[variant]} ${className}`} />;
+}

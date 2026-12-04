@@ -1,0 +1,138 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Stepper.stories';
+import { Stepper } from './Stepper';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Stepper"
+  description="Shows progress through a sequence of steps."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Each step has a `status`; the connector after a complete step is filled.">
+
+<TokenTable rows={[
+  ['complete', ['bg/status/info', 'icon/on-color'], 'Filled with a check'],
+  ['current', ['bg/primary', 'border/status/info', 'text/status/info'], 'Info ring and number'],
+  ['upcoming', ['bg/primary', 'border/strong', 'text/secondary'], 'Strong border ring; the title is `text/secondary` too'],
+  ['error', ['bg/status/danger', 'icon/on-color', 'text/status/danger'], 'Danger fill with an exclamation mark; title and description in danger text'],
+  ['Bullet type', ['bg/status/info', 'bg/status/info-subtle', 'border/strong'], 'Complete dot · current halo · upcoming dot'],
+  ['Connector', ['bg/status/info', 'border/primary'], 'After a complete step · otherwise'],
+  ['Title', 'text/primary', 'Paragraph/P3 · Medium (sm), P2 · Medium (md), P1 · Medium (lg)'],
+  ['Description', 'text/secondary', 'Caption/C2 (sm), Paragraph/P3 (md), Paragraph/P2 (lg)'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The indicator follows `size`.">
+
+<MeasureTable rows={[
+  ['Indicator', '—', 'sm 24 px · md 32 px · lg 40 px'],
+  ['Connector', '—', '2 px; drawn between steps and hidden after the last'],
+  ['Gap', 'spacing/12', 'Between indicator and text'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Orientation → `orientation`, Size → `size`, Type → `type`, Step Status → `status`, Title → `title`, Description → `description`; Connector is drawn between steps and hidden after the last. Added: `href`, `onPress`, `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="3 to 6 ordered steps in one flow.">
+
+- 3 to 6 ordered steps in one flow, such as checkout or onboarding.
+- Use Tabs for sections that open in any order, and Progress for one long task without named steps.
+- Horizontal for wide screens, vertical below 600 px or for long labels. Keep titles to one or two words when horizontal.
+
+</Section>
+
+<Section title="Orientation, size and type" description="`orientation` is `horizontal` or `vertical`; `size` is `sm`, `md` or `lg`; `type` is `number` or `bullet`.">
+
+The indicator is 24 px (`sm`), 32 (`md`) or 40 (`lg`).
+
+<Frame of={Stories.Vertical} />
+
+<Frame of={Stories.Sizes} />
+
+<Frame of={Stories.Bullets} />
+
+</Section>
+
+<Section title="Status" description="Each step has a `status`: `complete`, `current`, `upcoming` or `error`.">
+
+`complete` is filled with a check, `current` has an info ring and number, `upcoming` a strong border ring and `error` a danger fill with an exclamation mark. The connector after a complete step is `bg/status/info`, otherwise `border/primary`. Mark errors on the step and explain them in the description.
+
+<Frame of={Stories.WithError} />
+
+</Section>
+
+<Section title="Clickable steps" description="Let users go back to completed steps; do not let them skip ahead.">
+
+Give a step `href` or `onPress` to make its title a link or button.
+
+<Frame of={Stories.ClickableSteps} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Stepper aria-label="Do"><Stepper.Step status="complete" title="Cart" /><Stepper.Step status="current" title="Payment" /></Stepper>}
+  doText="Keep titles short."
+  dontExample={<Stepper aria-label="Don’t"><Stepper.Step status="complete" title="Your cart contents" /><Stepper.Step status="current" title="Payment" /></Stepper>}
+  dontText="Don’t write long titles in a horizontal stepper."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Only clickable steps are focusable.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves between clickable steps'],
+  ['Enter', 'Opens the step'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="An ordered list with the current step marked.">
+
+- An ordered list (`aria-label`, for example “Checkout steps”). The current step has `aria-current="step"`.
+- Complete and error steps add visually hidden “Completed” or “Error” text; the indicator is `aria-hidden`.
+- Clickable steps are a real link or button inside the list item.
+
+</Section>
+
+<Section title="Contrast" description="Indicators and titles pass WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/on-color', bg: 'bg/status/danger' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

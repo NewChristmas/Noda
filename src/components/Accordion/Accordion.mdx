@@ -1,0 +1,174 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Accordion.stories';
+import { Accordion, AccordionItem } from './Accordion';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Accordion"
+  description="An accordion is a stack of sections that show and hide related content."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three frames for the same items. The corner radius follows the shape mode.">
+
+<TokenTable rows={[
+  ['plain', ['border/secondary'], 'Items separated by a 1 px divider; no frame'],
+  ['bordered', ['bg/primary', 'border/secondary'], 'One framed group, 4 px inner padding'],
+  ['card', ['bg/primary', 'border/secondary'], 'Each item is its own card, 8 px apart'],
+  ['Title', 'text/primary', 'Medium weight; Paragraph/P1 (md), Paragraph/P2 (sm)'],
+  ['Subtitle', 'text/secondary', 'Paragraph/P3; text/disabled when disabled'],
+  ['Panel text', 'text/secondary', 'Paragraph/P2'],
+  ['Chevron', 'icon/primary', 'icon/disabled when disabled; turns 180° when open'],
+  ['Hover and pressed', ['bg/state/hover', 'bg/state/pressed'], 'State layer on the header'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Header padding, icon size and corner radius per size and variant.">
+
+<MeasureTable rows={[
+  ['Header padding', ['spacing/16', 'spacing/12'], 'md · sm'],
+  ['Panel padding', ['spacing/16', 'spacing/12'], 'md · sm, at the sides and bottom'],
+  ['Header gap', 'spacing/12', 'Between start content, title and chevron'],
+  ['Chevron and icon size', '—', 'md 20 px · sm 16 px'],
+  ['Title', ['Paragraph/P1 · Medium', 'Paragraph/P2 · Medium'], 'md · sm'],
+  ['Frame and card radius', ['shape/accordion/container', 'shape/accordion/item-container'], 'radius/20 in the default shape mode (bordered frame · card item)'],
+  ['Header radius', 'shape/accordion/item-header-plain', 'radius/12 in the default shape mode (plain and bordered)'],
+]} />
+
+</Section>
+
+<Section title="States" description="Expanded, collapsed and disabled follow the item. Hover, pressed and focus come from interaction.">
+
+<Frame of={Stories.Multiple} caption="Several items open at once with allowsMultipleExpanded." />
+
+</Section>
+
+<Section title="Motion" description="Panels expand with one spring that also drives the chevron and the grouped detach effect.">
+
+Panels expand with a spring (stiffness 450, damping 30, about 4 % overshoot) over 400 ms, and the chevron rotates with it. The same spring drives the detach effect in grouped mode. Motion is switched off when the system asks for reduced motion.
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Accordion Variant → `variant`, Item Expanded → `expandedKeys` / `defaultExpandedKeys` (matched against each item `id`), Item State → `isDisabled`, Item Size → `size` on `Accordion` or `AccordionItem`, Title and Subtitle → `title` and `subtitle`, heading level → `level` on `AccordionItem` (default `3`), Start icon → `startContent`, Slot → `children`. The code adds `grouped` for the bouncy card mode and `allowsMultipleExpanded`. Accordion also accepts the [React Aria DisclosureGroup](https://react-spectrum.adobe.com/react-aria/Disclosure.html) props, such as `onExpandedChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Progressive disclosure of secondary content.">
+
+- Use an accordion for **progressive disclosure** of secondary content: FAQs, tariff details, terms and groups of settings.
+- Write titles as questions or clear nouns so people can scan them.
+- Allow several items open at once with `allowsMultipleExpanded`, unless the space is tight.
+- Never hide information that people need to complete the main task.
+- Use Tabs when people switch between peer views of equal weight rather than read down a list.
+
+</Section>
+
+<Section title="Variants" description="Three frames for the same items. Pick by what surrounds the accordion.">
+
+| Variant | Use for |
+|---|---|
+| `plain` | Inside another container: a card, sheet or sidebar. Items are separated by dividers |
+| `bordered` | One framed group straight on the page background |
+| `card` | Each item as its own card, for FAQ pages with air between items |
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Sizes" description="Use md by default and sm in dense layouts.">
+
+| Size | Header padding | Title | Icon |
+|---|---|---|---|
+| `md` | `spacing/16` | Paragraph/P1 · Medium | 20 px |
+| `sm` | `spacing/12` | Paragraph/P2 · Medium | 16 px |
+
+The panel text is Paragraph/P2 in `text/secondary`. A title can have a `subtitle` and a `startContent`; the chevron on the right follows the state.
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Open several items" description="By default opening an item closes the others.">
+
+Set `allowsMultipleExpanded` to let people keep several open. Control the open items with `expandedKeys` and `onExpandedChange`, or start from `defaultExpandedKeys`. A single `AccordionItem` outside an `Accordion` works as a stand-alone disclosure.
+
+<Frame of={Stories.Multiple} />
+
+</Section>
+
+<Section title="Grouped bouncy mode" description="With variant card and grouped, the items touch each other.">
+
+An open item detaches from its neighbours: a gap opens and the corners round off. Panel height, gaps and corners share one spring, so they move in sync.
+
+<Frame of={Stories.BouncyGroupedList} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full"><Accordion defaultExpandedKeys={['0']}><AccordionItem id="0" title="How does cashback work?">Cashback is paid on the 5th day of the next month.</AccordionItem></Accordion></div>}
+  doText="Use a question or a clear noun as the title."
+  dontExample={<div className="w-full"><Accordion defaultExpandedKeys={['0']}><AccordionItem id="0" title="Details">Cashback is paid on the 5th day of the next month.</AccordionItem></Accordion></div>}
+  dontText="Don’t use vague titles: people can’t tell what is inside without opening them."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Each item is a React Aria Disclosure: a header button that controls a panel.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus between headers'],
+  ['Enter / Space', 'Expands or collapses the focused item'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Header, panel and state semantics.">
+
+- **Header.** A `<button>` inside a heading (`<h3>` by default, change it with `level`) with `aria-expanded` and `aria-controls` pointing to its panel. The panel is a `role="region"` labelled by its header.
+- **Collapsed panels.** Content of a collapsed item is hidden from the keyboard and from screen readers once the animation ends.
+- **Disabled.** A disabled item is skipped by keyboard focus. Explain why nearby if people need to know.
+
+</Section>
+
+<Section title="Focus" description="The focus ring appears on keyboard focus only.">
+
+Reduced motion: panels open and close without animation.
+
+</Section>
+
+<Section title="Contrast" description="Titles and panel text on the accordion surfaces. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

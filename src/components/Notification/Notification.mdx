@@ -1,0 +1,136 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Notification.stories';
+import { Notification } from './Notification';
+import { Avatar } from '../Avatar/Avatar';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Notification"
+  description="A small count or status indicator attached to another element. Without a label it becomes a dot."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Shown for `default` and `accent`; success, warning and danger follow the same status tokens.">
+
+<TokenTable rows={[
+  ['primary default', ['bg/inverse', 'text/inverse'], 'Most attention'],
+  ['primary accent', ['bg/status/info', 'text/on-color'], 'success and danger use bg/status/success and bg/status/danger; warning uses text/on-warning'],
+  ['secondary default', ['bg/tertiary', 'text/primary'], 'Neutral; other colors keep bg/tertiary and use text/status/*'],
+  ['soft default', ['bg/secondary', 'text/secondary'], 'Quiet'],
+  ['soft accent', ['bg/status/info-subtle', 'text/status/info'], 'Other colors use the matching status tokens'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Label height is fixed, width grows with the label and is never smaller than the height.">
+
+<MeasureTable rows={[
+  ['Label height', '—', 'sm 16 px · md 20 px · lg 24 px'],
+  ['Label padding x', ['spacing/4', 'spacing/8'], 'sm and md · lg'],
+  ['Text style', ['Caption/C2', 'Caption/C1'], 'sm and md · lg, semibold'],
+  ['Dot', '—', 'sm 8 px · md 10 px · lg 12 px'],
+  ['Corner radius', 'shape/notification/container', 'radius/80 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="On an icon button.">
+
+<Frame of={Stories.OnIconButton} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Color → `color`, Size → `size`, Content and Label → `children` (empty = dot), Anchor Placement → `placement`, Anchor Slot → `children`, nested Notification → `notification`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="A count or dot that signals new or unread items on another element.">
+
+| Component | Use for |
+|---|---|
+| Notification | A count or dot that signals new or unread items on another element |
+| Chip | Static labels such as “New” or “Beta” |
+| Toast | Short feedback after an action |
+
+- Show a count when the number helps the user decide, for example unread messages.
+- Use a dot when only presence matters, for example new activity.
+- Cap counts at `99+`; hide the Notification when the count is zero.
+
+</Section>
+
+<Section title="Variants and colors" description="`primary` draws the most attention, `secondary` is neutral, `soft` is quiet.">
+
+`color` is `default`, `accent`, `success`, `warning` or `danger`.
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Sizes and dot" description="Empty `children` renders a dot. Width grows with the label and is never smaller than the height.">
+
+| Size | Label height | Dot |
+|---|---|---|
+| `sm` | 16 | 8 |
+| `md` | 20 | 10 |
+| `lg` | 24 | 12 |
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Anchor" description="`Notification.Anchor` centers a Notification on a corner of its child.">
+
+A Notification is an indicator anchored to a corner of the element it describes (it is not a floating message; for those use Toast, which stacks in the bottom corner of the viewport). The child is an Avatar, Icon Button, icon or any element. `placement` is `top-right`, `top-left`, `bottom-right` or `bottom-left`; pass the Notification in `notification`.
+
+<Frame of={Stories.Anchored} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Notification color="danger">99+</Notification>}
+  doText="Cap large counts at 99+."
+  dontExample={<Notification color="danger">1 284</Notification>}
+  dontText="Don’t show exact large numbers."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The Notification is visual and `aria-hidden`; the element it sits on carries the meaning.">
+
+| Case | Implementation |
+|---|---|
+| Count on an icon button | `aria-label="Inbox, 3 unread"` on the button |
+| Dot without text | Add the state to the element label, for example “Messages, new” |
+| Count changes while the page is open | Announce with an `aria-live="polite"` region, not on every change |
+
+<Callout tone="warning" title="Not by color alone">Pair color with a count, an icon or a nearby label.</Callout>
+
+<Frame of={Stories.OnIconButton} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

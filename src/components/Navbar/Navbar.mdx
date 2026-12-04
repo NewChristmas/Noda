@@ -1,0 +1,147 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Navbar.stories';
+import { Link } from '../Link/Link';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Navbar"
+  description="Top navigation for desktop and mobile, and the mobile tab bar."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three layouts for three contexts, set with `variant`.">
+
+<TokenTable rows={[
+  ['Bar', ['bg/primary', 'border/secondary'], '1 px border at the bottom (top for the tab bar)'],
+  ['Link', 'text/secondary', 'Hover turns `text/primary`'],
+  ['Active link', ['text/primary', 'bg/status/info'], '`isActive`, with `aria-current="page"`: medium weight and a bottom indicator'],
+  ['Tab bar item', ['text/secondary', 'text/status/info', 'icon/secondary', 'icon/status/info'], 'Default · selected; Caption/C2'],
+  ['Brand mark', ['bg/status/info', 'text/on-color', 'shape/navbar/logo'], 'radius/12 in the default shape mode'],
+  ['Link shape', 'shape/navbar-link/container', 'radius/12 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes of the three variants.">
+
+<MeasureTable rows={[
+  ['desktop', '—', '1280 × 64 px'],
+  ['mobile', '—', '390 × 56 px'],
+  ['tab-bar', '—', '390 × 80 px; 20 px bottom padding for the safe area'],
+  ['Link padding x', 'spacing/12', 'Desktop link'],
+  ['Bar padding x', ['spacing/24', 'spacing/12'], 'desktop · mobile'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `variant`; Navbar Link State → `isActive` on `NavbarLink` (hover and focus come from the `data-*` states); Tab Bar Item Selected → `isSelected` on `TabBarItem`; Actions → `endContent`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Up to five links in a top bar; a tab bar on mobile.">
+
+| Use | Instead of |
+|---|---|
+| Up to 5 links in the desktop navbar | [Sidebar](?path=/docs/navigation-sidebar--docs) for apps with more sections |
+| Top bar on desktop, tab bar on mobile | One layout for every screen size |
+| Tab bar with 3–5 tabs; the fifth can be “More” | A hamburger menu for the main sections |
+
+- Keep the navbar **sticky**; hide it on scroll down only on mobile.
+- Use a Fill icon for the selected tab and keep the label visible.
+
+</Section>
+
+<Section title="Types" description="Three layouts for three contexts, set with `variant`.">
+
+| Variant | Size | Content |
+|---|---|---|
+| `desktop` | 1280 × 64 | `start` (`NavbarBrand`), `NavbarLink`s, `endContent` (search, notifications, avatar) |
+| `mobile` | 390 × 56 | `menu` button, title in `start`, `endContent` |
+| `tab-bar` | 390 × 80 | `TabBarItem`s; adds 20 px bottom padding for the safe area |
+
+<Frame of={Stories.Desktop} />
+
+</Section>
+
+<Section title="Mobile menu" description="The mobile top bar has a menu button on the left.">
+
+Put a `DrawerTrigger` with an `IconButton` and a [Drawer](?path=/docs/overlays-drawer--docs) in `menu`: the button gets `aria-expanded` and the drawer traps focus.
+
+<Frame of={Stories.Mobile} />
+
+</Section>
+
+<Section title="Tab bar" description="The mobile bar for 3–5 main sections.">
+
+<Frame of={Stories.TabBar} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Link href="#">Payments</Link>}
+  doText="Name links after the section, in one or two words."
+  dontExample={<Link href="#">Click here to see your payments</Link>}
+  dontText="Don’t write sentences in navigation labels."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Links are real `a` elements.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the links and actions'],
+  ['Enter', 'Follows the link'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Landmarks and current page.">
+
+- The navbar is a `<header>` with a `<nav aria-label="Main">`; the tab bar is a `<nav aria-label="Sections">` and is not a tablist.
+- Links are real `<a href>` elements; the current page has `aria-current="page"`.
+- **Notifications.** Put the count in the label: `aria-label="Notifications, 3 new"`.
+
+</Section>
+
+<Section title="Focus" description="The focus ring appears on keyboard focus only.">
+
+The ring is the shared focus ring (`border/focus`), shown on keyboard focus and not on click.
+
+</Section>
+
+<Section title="Contrast" description="Link and label pairs pass WCAG 2.2 AA in both themes. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/status/info', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

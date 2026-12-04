@@ -1,0 +1,50 @@
+import type { ReactNode } from 'react';
+import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
+
+export type FabVariant = 'primary' | 'secondary' | 'surface';
+export type FabSize = 'sm' | 'md' | 'lg';
+
+export interface FabProps extends Omit<AriaButtonProps, 'children'> {
+  variant?: FabVariant;
+  size?: FabSize;
+  /** Figma "Icon" swap. */
+  icon: ReactNode;
+  /** Figma "Label": makes it an extended FAB. Without it the FAB is icon only and needs `aria-label`. */
+  children?: ReactNode;
+  /** Figma "Notification": shows a dot. Describe it with `aria-describedby`. */
+  badge?: boolean;
+}
+
+const variants: Record<FabVariant, string> = {
+  primary: 'bg-status-info text-on-color data-hovered:bg-state-info-hover data-pressed:bg-state-info-pressed',
+  secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
+  surface: 'bg-primary text-primary data-hovered:state-hover data-pressed:state-pressed',
+};
+
+const sizes: Record<FabSize, string> = {
+  sm: 'h-40 min-w-40 p-10 text-p2 font-medium rounded-(--shape-fab-container-sm) [&_svg]:size-20',
+  md: 'h-56 min-w-56 p-16 text-p1 font-medium rounded-(--shape-fab-container-md) [&_svg]:size-24',
+  lg: 'h-72 min-w-72 p-20 text-p1 font-medium rounded-(--shape-fab-container-lg) [&_svg]:size-32',
+};
+
+export function Fab({ variant = 'primary', size = 'md', icon, children, badge, className, ...props }: FabProps) {
+  return (
+    <AriaButton
+      {...props}
+      className={composeRenderProps(className, (cn) =>
+        [
+          'relative inline-flex shrink-0 cursor-default items-center justify-center gap-8 whitespace-nowrap outline-none shadow-3',
+          'transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'data-hovered:shadow-4 data-focus-visible:focus-ring data-disabled:opacity-50 data-disabled:shadow-none',
+          variants[variant],
+          sizes[size],
+          cn,
+        ].join(' '),
+      )}
+    >
+      {icon}
+      {children}
+      {badge && <span aria-hidden className="absolute top-4 right-4 size-10 rounded-full bg-status-danger" />}
+    </AriaButton>
+  );
+}

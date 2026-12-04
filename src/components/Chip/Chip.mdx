@@ -1,0 +1,174 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable, Callout } from '../../../.storybook/blocks';
+import * as Stories from './Chip.stories';
+import { Chip } from './Chip';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chip"
+  description="A compact interactive element for filters, selections and entered values."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`color` is `default` (neutral) or one of ten display hues. Shown for the neutral color.">
+
+<TokenTable rows={[
+  ['soft', ['bg/secondary', 'text/primary'], 'Default; a hue uses its 100 fill and 500 or 600 text'],
+  ['outline', ['border/primary', 'text/primary'], '1 px inside; a hue uses its 300 stroke'],
+  ['solid', ['bg/inverse', 'text/inverse'], 'A hue uses its 500 fill with text/on-color'],
+  ['Hover', 'bg/state/hover', 'Neutral overlay, any color'],
+  ['Pressed', 'bg/state/pressed', 'Neutral overlay, any color'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px bg/primary gap, on keyboard focus only'],
+  ['Disabled', ['bg/state/disabled', 'text/disabled'], 'Replaces container and label; outline uses border/disabled'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Height is fixed, width hugs the content. Radius comes from the shape token, so `data-shape` restyles every chip.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 24 px · md 32 px · lg 40 px'],
+  ['Padding x', ['spacing/8', 'spacing/12', 'spacing/16'], 'sm · md · lg'],
+  ['Gap', ['spacing/4', 'spacing/8'], 'sm and md 4 px · lg 8 px'],
+  ['Text style', ['Caption/C2', 'Caption/C1'], 'sm · md and lg'],
+  ['Icon size', '—', 'sm and md 16 px · lg 20 px'],
+  ['Remove button', '—', '16 px, with a 12 px icon'],
+  ['Corner radius', 'shape/chip/container', 'radius/80 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="States" description="Hover, pressed and focus apply when the chip is pressable (`onPress`). Disabled is set with `isDisabled`.">
+
+<Frame of={Stories.Pressable} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Color → `color`, Size → `size`, State → `isDisabled` and the `data-*` state attributes, Label → `children`, Start icon → `startContent`, Remove → `onRemove`. Chip also accepts `onPress` and `removeLabel`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Filters, entered values and categories.">
+
+- **Filter:** narrow a list. Pair the group with a label above it.
+- **Input:** show values the user entered, such as recipients or tags. Turn on `onRemove`.
+- **Category:** show user-assigned categories with display hues.
+- For a read-only status use a [Badge](?path=/docs/data-display-badge--docs). For a single on/off action use a Toggle Button.
+- To group chips with keyboard navigation, selection and removal, use [Tag Group](?path=/docs/selection-tag-group--docs).
+
+</Section>
+
+<Section title="Variants and colors" description="`soft` is the default, `outline` is lighter, `solid` is the strongest: use it for an active filter or a selected category.">
+
+Color names a category, not a status: never use red or green chips to mean error or success.
+
+| Variant | Container | Stroke |
+|---|---|---|
+| `soft` | `bg/secondary` or the hue’s soft fill | none |
+| `outline` | none | `border/primary` or the hue’s stroke, 1 px inside |
+| `solid` | `bg/inverse` or the hue’s strong fill | none |
+
+<Frame of={Stories.AllColors} />
+
+</Section>
+
+<Section title="Sizes" description="Use `lg` for touch-first layouts.">
+
+| Size | Height | Padding x | Gap | Type | Icons |
+|---|---|---|---|---|---|
+| `sm` | 24 px | `spacing/8` | `spacing/4` | Caption/C2 | 16 px |
+| `md` | 32 px | `spacing/12` | `spacing/4` | Caption/C1 | 16 px |
+| `lg` | 40 px | `spacing/16` | `spacing/8` | Caption/C1 | 20 px |
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Removable" description="Pass `onRemove` to add the remove button.">
+
+Its accessible name is “Remove” plus the label text; set `removeLabel` for non-text labels.
+
+<Frame of={Stories.Removable} />
+
+</Section>
+
+<Section title="States" description="Hover, pressed, focus and disabled.">
+
+Hover and pressed add a neutral overlay (`bg/state/hover`, `bg/state/pressed`) on top of any color. Focus adds a 2 px ring with a 2 px gap. Disabled replaces container, stroke and label with the `disabled` tokens. Hover, pressed and focus apply when the chip is pressable (`onPress`).
+
+<Frame of={Stories.Pressable} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<><Chip>Card</Chip><Chip>Transfer</Chip><Chip>Cash</Chip></>}
+  doText="Group related chips and keep labels short."
+  dontExample={<><Chip color="blue">Card</Chip><Chip color="orange">Transfer</Chip><Chip color="purple">Cash</Chip></>}
+  dontText="Don’t mix colors without a reason."
+/>
+
+<DoDont
+  doExample={<><Chip onRemove={() => {}}>anna@mail.com</Chip><Chip onRemove={() => {}}>li@mail.com</Chip></>}
+  doText="Show Remove on entered values."
+  dontExample={<><Chip color="green">Paid</Chip><Chip color="red">Overdue</Chip></>}
+  dontText="Don’t use a Chip as a status label."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Roles and names per case.">
+
+| Case | Implementation |
+|---|---|
+| Pressable chip | A native button (React Aria `Button`) inside the chip |
+| Remove | A button with `aria-label="Remove anna@mail.com"` |
+| Disabled | `data-disabled`, buttons are not focusable |
+| Groups | Use Tag Group for arrow-key navigation, selection and Delete / Backspace removal |
+
+</Section>
+
+<Section title="Focus" description="The focus ring appears on keyboard focus only.">
+
+The ring is 2 px `border/focus` with a 2 px `bg/primary` gap.
+
+</Section>
+
+<Section title="Contrast" description="Labels are 12–14 px semibold. All display hues pass WCAG 4.5:1 at rest. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/inverse', bg: 'bg/inverse' },
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Chips are 24, 32 and 40 px tall.">
+
+<Callout tone="warning" title="Small chips">Keep a 44 × 44 px hit area with padding or spacing around chips on touch screens.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

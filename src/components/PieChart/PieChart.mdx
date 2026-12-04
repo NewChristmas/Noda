@@ -1,0 +1,115 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PieChart.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Pie Chart"
+  description="Parts of one total as slices; the donut adds the total in the centre."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Slices take series colors by position.">
+
+<TokenTable rows={[
+  ['Slice 1 to 6', 'chart/series-1', 'Slices and legend squares, by position'],
+  ['Center value', '—', 'Header H5'],
+  ['Center label', '—', 'Paragraph P3'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Donut and ring values.">
+
+<MeasureTable rows={[
+  ['Donut inner radius', '—', '`innerRadius` `62%`'],
+  ['Inactive slices', '—', '40% opacity while a slice is active'],
+]} />
+
+</Section>
+
+<Section title="States" description="`activeIndex` shows the hover state: the other slices dim to 40% and the Chart Tooltip names the slice, its share and amount. Without it the chart reacts to pointer hover and arrow keys.">
+
+<Frame of={Stories.Hover} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `innerRadius`, State → `activeIndex`, Legend → `legend`, Nested donut → `nested`, Series → `data`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One total split into a few parts.">
+
+- One total split into up to five parts, such as spending by category this month.
+- Use Bar Chart to compare across months or for more categories, and Radial Chart for progress to a goal.
+- Group small slices into “Other”, order slices by size (largest first) and start at 12 o’clock.
+- Always show shares in the legend; angles are hard to read.
+
+</Section>
+
+<Section title="Donut" description="`innerRadius` turns the pie into a donut. Put the total in the centre with `centerValue` and `centerLabel`.">
+
+<Frame of={Stories.Donut} />
+
+</Section>
+
+<Section title="Nested donut" description="`nested` adds a second, lighter ring inside for the same categories, for example last month.">
+
+<Frame of={Stories.NestedDonut} />
+
+</Section>
+
+<Section title="Legend" description="`legend` lists every slice with its share. Turn it off only when the slices are labelled elsewhere.">
+
+<Frame of={Stories.NoLegend} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Arrow keys use the Recharts keyboard layer.">
+
+<KeyTable rows={[
+  ['← / →', 'Move between slices and show the tooltip'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The data is available as text.">
+
+- The plot is `role="img"` with an `aria-label` that names the largest share.
+- A visually hidden table lists category, amount and share.
+- The legend names every color; color is never the only carrier.
+- Draw-in animation is off under reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Slices need 3:1 against the surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'chart/series-1', bg: 'bg/primary', min: 3 },
+  { fg: 'chart/series-2', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

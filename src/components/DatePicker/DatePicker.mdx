@@ -1,0 +1,139 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './DatePicker.stories';
+import { DatePicker, DateRangePicker } from './DatePicker';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Date Picker"
+  description="A date field with a calendar in a popover, for one date or a period."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="The field has the same frame as Date Field; the popover holds a Calendar.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Popover radius', 'shape/date-picker/popover', 'radius/20 in the default shape mode'],
+  ['Mobile breakpoint', '—', 'Below 768 px the calendar opens in a bottom Sheet'],
+]} />
+
+</Section>
+
+<Section title="States" description="Open popover for a single date and for a range.">
+
+<Frame of={Stories.Open} caption="Single date: the popover closes as soon as a day is picked." />
+
+<Frame of={Stories.RangeOpen} caption="Range: the popover waits for Apply." />
+
+<Frame of={Stories.UnavailableDates} caption="Unavailable dates are disabled in the calendar." />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Type → `DatePicker` (single) or `DateRangePicker` (range); Size → `size`; Open → `isOpen` · `defaultOpen`; Field (state, label, value) → `isInvalid` · `isDisabled`, `label`, `value` / `defaultValue`; Calendar → `today`, `minValue`, `maxValue`, `isDateUnavailable`; Footer (range only: Cancel, Apply) is built in; a single date closes on select. Extras: `variant`, `description`, `errorMessage`, `onOpenChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Date Picker when a calendar helps.">
+
+| Component | When |
+|---|---|
+| Date Picker | Dates near today: delivery, payment, booking |
+| Date Field | Known far dates: birth, documents |
+| Calendar | The calendar is the main content of the page |
+
+- Typing and picking both work: the calendar follows the typed date.
+- Disable dates that cannot be chosen, and say why in `description`.
+- Use the same `size` as the other fields in the form.
+
+</Section>
+
+<Section title="Single date" description="`DatePicker` fills the field and closes the popover as soon as a day is picked.">
+
+<Frame of={Stories.Open} />
+
+</Section>
+
+<Section title="Range" description="`DateRangePicker` waits for Apply.">
+
+**Cancel**, `Esc` or a click outside close it without changes.
+
+<Frame of={Stories.RangeOpen} />
+
+</Section>
+
+<Section title="On mobile" description="Below 768 px (the App Layout breakpoint) the calendar opens in a bottom Sheet.">
+
+The bottom [Sheet](?path=/docs/overlays-sheet--docs) replaces the popover for both pickers. The range picker keeps its **Cancel** and **Apply** footer under the calendar; `Esc`, the scrim and dragging the handle down close it like Cancel.
+
+<Frame of={Stories.MobileRangeSheet} />
+
+</Section>
+
+<Section title="Sizes" description="`size` is `sm` (32), `md` (40) or `lg` (48), like every form field.">
+
+<Frame of={Stories.Small} />
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Unavailable dates" description="Disabled days cannot be picked.">
+
+<Frame of={Stories.UnavailableDates} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<DatePicker aria-label="Do" label="Date of payment" className="w-240" />}
+  doText="Keep the field editable next to the calendar."
+  dontExample={<DateRangePicker aria-label="Don’t" label="Birth date" className="w-280" />}
+  dontText="Don’t use a calendar popover for far dates like birthdays; use Date Field."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves into the grid and returns to the button on close.">
+
+<KeyTable rows={[
+  ['Alt + ↓', 'On the calendar button: opens, focus on the selected day'],
+  ['Enter', 'On the calendar button: opens; in the grid: picks the day'],
+  ['← / → / ↑ / ↓', 'Move between days'],
+  ['PageUp / PageDown', 'Previous / next month'],
+  ['Esc', 'Closes without changes'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A field of spin buttons plus a dialog.">
+
+- The field is a group of spin buttons.
+- The calendar button has `aria-label="Choose date"` and `aria-expanded`; the popover (a bottom sheet on mobile) is a dialog.
+- A selected day is announced, for example “14 March 2026 selected”.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

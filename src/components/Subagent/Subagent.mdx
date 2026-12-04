@@ -1,0 +1,130 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './Subagent.stories';
+import { Subagent } from './Subagent';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Subagent"
+  description="A subagent run, with its tool calls and result."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Built on Trace.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Line', text: 'Status icon, run title and duration.', side: 'top' },
+    { part: '[data-slot=trace-description]', name: 'Duration', text: '`text/tertiary`.', side: 'top' },
+    { part: '[data-slot=trace-icon]', name: 'Icon', text: 'Check, spinner or x by status.', side: 'bottom' },
+  ]}
+>
+  <div className="w-384 max-w-full p-24"><Subagent title="Ran the research agent" duration="48s" model="anthropic/claude-sonnet-4.5" tools={['grep']} task="Find out why image optimization reruns on every deploy." result="The cache is keyed on the commit SHA." defaultOpen /></div>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colours and type.">
+
+<TokenTable rows={[
+  ['Title, task, result', 'text/secondary', 'Paragraph/P2'],
+  ['Duration', 'text/tertiary', 'Paragraph/P2'],
+  ['Error', 'text/status/danger', ''],
+  ['Model badge', 'Badge soft default sm', ''],
+  ['Tool badges', 'Badge outline default sm', 'Google Sans Code'],
+  ['Content rule', 'border/secondary', '1 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '384 in examples'],
+  ['Content gap', 'spacing/12', ''],
+  ['Badges gap', '6', 'wraps'],
+  ['Tool calls gap', 'spacing/8', 'titles truncate'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `status`, Expanded → `open`, Title → `title`, Duration → `duration`, Details → `model`, `tools`, Task → `task`, Tool calls → `children` (Trace lines), Result → `result`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Work handed to a subagent.">
+
+- Title states the run: "Ran", "Running", "Failed to run" the research agent.
+- Mark it done only when the run finishes, not on the first output.
+- Show tool calls as a nested Trace, not an Accordion.
+
+</Section>
+
+<Section title="Running" description="The content shows the tool calls so far.">
+
+<Frame of={Stories.Running} />
+
+</Section>
+
+<Section title="Failed" description="">
+
+<Frame of={Stories.Failed} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Every trigger is a button.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the line'],
+  ['Enter / Space', 'Opens or closes the details'],
+]} />
+
+</Section>
+
+<Section title="Touch target" description="Lines are 20 px tall.">
+
+<TouchTarget size={24}><Subagent title="Ran the agent" /></TouchTarget>
+
+</Section>
+
+<Section title="Screen readers" description="Names and state.">
+
+- The title is the accessible name; icons are `aria-hidden`.
+- Content stays in the DOM while collapsed.
+- The shimmer and spinner stop under `prefers-reduced-motion`.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

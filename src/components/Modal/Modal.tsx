@@ -1,0 +1,134 @@
+import type { ReactNode } from 'react';
+import {
+  Dialog as AriaDialog,
+  DialogTrigger as ModalTrigger,
+  Heading,
+  Modal as AriaModal,
+  ModalOverlay as AriaModalOverlay,
+  Text,
+  composeRenderProps,
+  type DialogProps,
+  type ModalOverlayProps,
+} from 'react-aria-components';
+import { CloseButton } from '../CloseButton/CloseButton';
+
+export { ModalTrigger };
+
+export type ModalSize = 'sm' | 'md' | 'lg';
+
+// Additive hooks for Alert Dialog, Drawer, Sheet and Command: `layout` (overlay alignment, scrim, padding), and on the container `shape`, `motion` and size 'none'.
+
+/** Enter/exit fade + scale for a floating container. Reuse in Alert Dialog; Drawer and Sheet swap the transform. */
+export const modalMotion =
+  'transition-[opacity,transform] duration-(--duration-medium) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0';
+
+/** Scrim (bg/scrim) + fade, centered; RAC provides focus trap, inert page, scroll lock and Esc. Wrap any container in it. */
+export function ModalOverlay({ className, layout = 'items-center justify-center bg-scrim p-16', ...props }: ModalOverlayProps & { layout?: string }) {
+  return (
+    <AriaModalOverlay
+      {...props}
+      className={composeRenderProps(className, (cn) =>
+        [
+          // No z-index: the portal is last in <body>, so it paints above the page and earlier popovers.
+          'fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
+          layout,
+          'transition-opacity duration-(--duration-medium) ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:ease-exit',
+          cn,
+        ].join(' '),
+      )}
+    />
+  );
+}
+
+const sizes: Record<ModalSize, string> = { sm: 'max-w-400', md: 'max-w-560', lg: 'max-w-720' };
+
+export interface ModalContainerProps extends Omit<React.ComponentProps<typeof AriaModal>, 'children'> {
+  /** Figma "Size": sm 400, md 560, lg 720. */
+  size?: ModalSize | 'none';
+  /** Radius classes; defaults to the modal shape token. */
+  shape?: string;
+  /** Enter/exit classes; defaults to `modalMotion`. */
+  motion?: string;
+  children?: ReactNode;
+}
+
+/** The dialog surface: bg/primary, shape token, Elevation/Level 4, motion. Goes inside `ModalOverlay`. */
+export function ModalContainer({ size = 'md', shape = 'rounded-(--shape-modal-container)', motion = modalMotion, className, ...props }: ModalContainerProps) {
+  return (
+    <AriaModal
+      {...props}
+      className={composeRenderProps(className, (cn) =>
+        ['flex max-h-full w-full flex-col overflow-hidden bg-primary text-primary shadow-4 outline-none', shape, motion, size === 'none' ? '' : sizes[size], cn].join(' '),
+      )}
+    />
+  );
+}
+
+/** Content wrapper with Figma padding (24). Pass `role="alertdialog"` for Alert Dialog. */
+export function ModalDialog({ className, ...props }: DialogProps) {
+  return <AriaDialog {...props} className={`flex min-h-0 flex-col gap-16 p-24 outline-none ${className ?? ''}`} />;
+}
+
+export interface ModalHeaderProps {
+  /** Figma "Title". */
+  children: ReactNode;
+  /** Figma "Description" (on when provided). */
+  description?: ReactNode;
+  /** Figma "Close" off. */
+  hideCloseButton?: boolean;
+  /** Extra classes for the close button. */
+  closeClassName?: string;
+}
+
+export function ModalHeader({ children, description, hideCloseButton, closeClassName = '' }: ModalHeaderProps) {
+  return (
+    <div className="-mr-8 flex items-start justify-between gap-16">
+      <div className="flex flex-col gap-4">
+        <Heading slot="title" className="font-heading text-h5 text-primary">{children}</Heading>
+        {description && <Text slot="description" className="text-p2 text-secondary">{description}</Text>}
+      </div>
+      {!hideCloseButton && <CloseButton slot="close" aria-label="Close" className={`-my-4 ${closeClassName}`} />}
+    </div>
+  );
+}
+
+export function ModalBody({ children, className }: { children?: ReactNode; className?: string }) {
+  return <div className={`min-h-0 overflow-y-auto text-p2 text-secondary ${className ?? ''}`}>{children}</div>;
+}
+
+export interface ModalFooterProps {
+  /** Figma "Extra action": a ghost button on the left. */
+  extra?: ReactNode;
+  /** The two exposed buttons, primary last. */
+  children?: ReactNode;
+}
+
+export function ModalFooter({ extra, children }: ModalFooterProps) {
+  return (
+    <div className="flex items-center gap-8">
+      {extra}
+      <div className="ml-auto flex gap-8">{children}</div>
+    </div>
+  );
+}
+
+export interface ModalProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
+  size?: ModalSize;
+  /** Classes for the container. */
+  className?: string;
+  /** Accessible name when there is no `ModalHeader`. */
+  'aria-label'?: string;
+  children?: DialogProps['children'];
+}
+
+/** Figma Modal: scrim + container + dialog. Compose with `ModalHeader`, `ModalBody`, `ModalFooter`; open via `<ModalTrigger>` or `isOpen`. */
+export function Modal({ size, className, children, 'aria-label': ariaLabel, isDismissable = true, ...props }: ModalProps) {
+  return (
+    <ModalOverlay isDismissable={isDismissable} {...props}>
+      <ModalContainer size={size} className={className}>
+        <ModalDialog aria-label={ariaLabel}>{children}</ModalDialog>
+      </ModalContainer>
+    </ModalOverlay>
+  );
+}

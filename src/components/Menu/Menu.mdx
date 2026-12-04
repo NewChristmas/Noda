@@ -1,0 +1,168 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Menu.stories';
+import { Menu, MenuItem, MenuSection } from './Menu';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Menu"
+  description="A floating list of actions or options."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Actions}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The surface and the item states.">
+
+<TokenTable rows={[
+  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 3'], 'The menu popover'],
+  ['Item', 'text/primary', 'Paragraph/P2; description and shortcut in Paragraph/P3'],
+  ['Icon', 'icon/secondary', 'icon/disabled when disabled'],
+  ['Selected label', 'text/status/info', '`selectionMode="single"`; check icon/status/info at the end'],
+  ['Danger', ['text/status/danger', 'bg/status/danger-subtle'], 'Label color; background on hover'],
+  ['Disabled', 'text/disabled', 'Label and icon'],
+  ['Section title', 'text/secondary', 'Caption/C2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Padding, radii and sizes follow the shape mode.">
+
+<MeasureTable rows={[
+  ['Surface padding', 'spacing/4', '4 px'],
+  ['Item height', '—', 'sm 32 px · md 40 px (default)'],
+  ['Item padding x', 'spacing/12', '12 px'],
+  ['Item gap', 'spacing/8', 'Between icon, label and end content'],
+  ['Menu radius', 'shape/menu/container', 'radius/16 in the default shape mode'],
+  ['Item radius', 'shape/menu/item-container', 'radius/12 in the default shape mode'],
+  ['Min width', '—', '240 px'],
+  ['Submenu offset', '—', '4 px to the right of its item'],
+]} />
+
+</Section>
+
+<Section title="States" description="Sections, and the sm size.">
+
+<Frame of={Stories.Sections} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Selection → `selectionMode` (on `Menu`); Selected → `selectedKeys`; Variant → `color="danger"`; State disabled → `isDisabled`; Size → `size` (on `Menu`); Label · Description → children, `textValue`, `description`; Start icon · Shortcut · Submenu → `startContent`, `shortcut`, `MenuSubmenu`; Slot → children. Also accepts every [React Aria Menu](https://react-spectrum.adobe.com/react-aria/Menu.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Actions or a choice shown in a popover.">
+
+| Component | When |
+|---|---|
+| Menu | Actions or a choice shown in a popover |
+| Dropdown | A Menu opened by a visible button |
+| Context Menu | A Menu opened at the pointer by right click or long press |
+| Select | Choosing a value in a form |
+
+- Start labels with a verb: Copy, Block, Download.
+- Group related items with sections; put destructive actions last, after a separator.
+- Keep 3–8 items. Show shortcuts only on desktop, and use a submenu for one level at most.
+
+</Section>
+
+<Section title="Anatomy" description="Put `MenuItem`, `MenuSection` and `MenuSeparator` into a `Menu`, and the `Menu` into a `MenuPopover` inside a `MenuTrigger`.">
+
+The surface uses `bg/primary`, `border/secondary`, the menu shape token and Elevation/Level 3. The padding is `spacing/4`. Each item has an optional start icon, a label, a description, a shortcut, and a check or submenu arrow at the end.
+
+<Frame of={Stories.Sections} />
+
+</Section>
+
+<Section title="Sizes" description="`size` is `sm` (32) or `md` (40, default).">
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Selection" description="Single and multiple selection.">
+
+`selectionMode="single"` shows a check at the end and colors the selected label `text/status/info`. `selectionMode="multiple"` shows a checkbox at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`.
+
+<Frame of={Stories.SingleSelect} />
+
+<Frame of={Stories.MultipleSelect} />
+
+</Section>
+
+<Section title="Danger and disabled" description="Destructive and unavailable items.">
+
+`color="danger"` marks a destructive item (`text/status/danger`, hover `bg/status/danger-subtle`). `isDisabled` uses the disabled text token.
+
+</Section>
+
+<Section title="Submenu" description="`MenuSubmenu` opens a nested menu 4 px to the right of its item. Keep it to one level.">
+
+<Frame of={Stories.Submenu} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Menu aria-label="Do" className="w-240"><MenuItem>Copy number</MenuItem><MenuItem color="danger">Block card</MenuItem></Menu>}
+  doText="Start with a verb and put the destructive action last."
+  dontExample={<Menu aria-label="Don’t" className="w-240"><MenuItem color="danger">Block card</MenuItem><MenuItem>Number</MenuItem></Menu>}
+  dontText="Don’t mix a destructive action into the middle or use noun labels."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves into the menu on open.">
+
+<KeyTable rows={[
+  ['Enter / Space / ↓', 'Opens the menu from the trigger'],
+  ['↑ / ↓', 'Moves between items'],
+  ['Letters', 'Type-ahead to the matching item'],
+  ['→ / ←', 'Opens / closes a submenu'],
+  ['Enter', 'Runs the item'],
+  ['Esc', 'Closes the menu and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles per selection mode.">
+
+- Actions use `role="menu"` with `role="menuitem"`.
+- Single selection uses `menuitemradio` and multiple selection `menuitemcheckbox`, with `aria-checked`.
+- Sections are `role="group"` labelled by their title.
+- A submenu item has `aria-haspopup="menu"` and `aria-expanded`.
+
+</Section>
+
+<Section title="Contrast" description="Item labels on the menu surface. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/info', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

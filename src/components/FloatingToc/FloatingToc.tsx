@@ -1,0 +1,150 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { Button as AriaButton, Link as AriaLink } from 'react-aria-components';
+
+export type FloatingTocPlacement = 'right' | 'left';
+export type FloatingTocTriggerMode = 'hover' | 'press';
+
+export interface FloatingTocItem {
+  /** `id` of the section element on the page; the link target. */
+  id: string;
+  label: string;
+  /** Figma "Level": 1 to 3 (indent 8 / 20 / 32 px, bar 16 / 13 / 10 px). */
+  level?: 1 | 2 | 3;
+  isDisabled?: boolean;
+}
+
+export interface FloatingTocProps {
+  /** Figma "Items": sections in page order. */
+  items: FloatingTocItem[];
+  /** Figma "Placement": the side of the screen; the panel opens toward the content. */
+  placement?: FloatingTocPlacement;
+  /** Figma "Open" (controlled) and `defaultOpen`. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Figma "Trigger mode": `hover` opens after 200 ms and closes after 300 ms (mouse only); `press` only on click. Press always works. */
+  triggerMode?: FloatingTocTriggerMode;
+  /** Figma "Heading": the panel title; `false` hides it. */
+  heading?: string | false;
+  /** Accessible name of the trigger and of the `<nav>`. */
+  'aria-label'?: string;
+  /** Controlled active section id. By default it follows the page scroll. */
+  activeId?: string;
+  className?: string;
+}
+
+const barWidth = { 1: 'w-16', 2: 'w-13', 3: 'w-10' };
+const indent = { 1: 'pl-8', 2: 'pl-20', 3: 'pl-32' };
+
+/** Figma Floating TOC: a column of bars that opens into a list of the page sections. Fixed to the screen edge; override with `className`. */
+export function FloatingToc({
+  items, placement = 'right', open: openProp, defaultOpen = false, onOpenChange, triggerMode = 'hover', heading = 'Contents', 'aria-label': label = 'Table of contents', activeId, className,
+}: FloatingTocProps) {
+  const [openState, setOpenState] = useState(defaultOpen);
+  const open = openProp ?? openState;
+  const [seen, setSeen] = useState(items[0]?.id);
+  const active = activeId ?? seen;
+  const panelId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const timer = useRef<number>(undefined);
+  const setOpen = (o: boolean) => { setOpenState(o); onOpenChange?.(o); };
+  const left = placement === 'left';
+
+  // The section in the upper part of the viewport is active. IntersectionObserver, no scroll listeners.
+  const ids = items.map((i) => i.id).join();
+  useEffect(() => {
+    const inView = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inView.add(e.target.id);
+          else {
+            inView.delete(e.target.id);
+            // Scrolling up past a heading: the previous section becomes active.
+            if (!inView.size && e.boundingClientRect.top > (e.rootBounds?.top ?? 0)) setSeen(items[Math.max(0, items.findIndex((i) => i.id === e.target.id) - 1)]?.id);
+          }
+        }
+        const first = items.find((i) => inView.has(i.id));
+        if (first) setSeen(first.id);
+      },
+      { rootMargin: '0px 0px -60% 0px' },
+    );
+    for (const i of items) { const el = document.getElementById(i.id); if (el) io.observe(el); }
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
+  }, [ids]);
+
+  const schedule = (o: boolean, ms: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(o), ms); };
+  const mouse = (fn: () => void) => (e: React.PointerEvent) => { if (triggerMode === 'hover' && e.pointerType === 'mouse') fn(); };
+
+  const links = () => [...(root.current?.querySelectorAll<HTMLElement>('a[href]:not([aria-disabled])') ?? [])];
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  };
+
+  return (
+    <div
+      ref={root}
+      data-placement={placement}
+      data-open={open || undefined}
+      className={`fixed top-1/2 z-20 -translate-y-1/2 ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
+      onPointerEnter={mouse(() => schedule(true, 200))}
+      onPointerLeave={mouse(() => schedule(false, 300))}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) { setOpen(false); root.current?.querySelector('button')?.focus(); }
+        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open) {
+          const l = links(); const i = l.indexOf(document.activeElement as HTMLElement);
+          l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length]?.focus();
+          e.preventDefault();
+        }
+      }}
+    >
+      <AriaButton
+        aria-label={label}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onPress={(e) => {
+          clearTimeout(timer.current);
+          setOpen(!open);
+          // Keyboard: move into the list once it is visible.
+          if (!open && (e.pointerType === 'keyboard' || e.pointerType === 'virtual')) setTimeout(() => (root.current?.querySelector<HTMLElement>('a[aria-current]') ?? links()[0])?.focus(), 50);
+        }}
+        className={`flex w-32 cursor-pointer flex-col gap-12 rounded-(--shape-floating-toc-trigger-container) px-4 py-8 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
+      >
+        {items.map((i) => (
+          <span key={i.id} aria-hidden className={`h-2 rounded-2 transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${i.id === active ? 'w-24 bg-status-info' : `${barWidth[i.level ?? 1]} bg-(--border-color-strong)`}`} />
+        ))}
+      </AriaButton>
+      <nav
+        id={panelId}
+        aria-label={label}
+        className={`absolute top-1/2 flex w-232 -translate-y-1/2 flex-col gap-4 rounded-(--shape-floating-toc-content-container) border border-secondary bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+      >
+        {heading && <div className="px-8 text-c3 uppercase text-tertiary">{heading}</div>}
+        <ul className="flex flex-col">
+          {items.map((i) => (
+            <li key={i.id}>
+              <AriaLink
+                href={`#${i.id}`}
+                isDisabled={i.isDisabled}
+                aria-current={i.id === active ? 'location' : undefined}
+                onPress={() => go(i.id)}
+                onClick={(e) => e.preventDefault()}
+                className={`block cursor-pointer rounded-(--shape-floating-toc-item-container) py-4 pr-8 text-p3 outline-none transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-disabled ${indent[i.level ?? 1]} ${
+                  i.id === active ? 'text-status-info' : (i.level ?? 1) === 1 ? 'text-primary' : 'text-secondary'
+                } not-data-disabled:data-hovered:state-hover not-data-disabled:data-pressed:state-pressed`}
+              >
+                {i.label}
+              </AriaLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}

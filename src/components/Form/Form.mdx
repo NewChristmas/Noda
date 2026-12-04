@@ -1,0 +1,102 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './Form.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Form"
+  description="Collects data in clear groups and explains every error."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Measurements" description="Form holds fieldsets; fieldsets hold fields (Text Field, Select, Date Field, Checkbox…).">
+
+<MeasureTable rows={[
+  ['Form width', '—', '520 px by default (360–640)'],
+  ['Between fieldsets', 'spacing/32', '32 px'],
+  ['Between fields', 'spacing/20', '20 px'],
+  ['Between columns', 'spacing/16', '16 px'],
+  ['Actions gap', 'spacing/12', 'Primary first, then ghost'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+State (default, error) → shown automatically when a submit fails; Header title and description → `title`, `description`; Slot → `children`; Actions → `actions`; Fieldset Columns → `columns`; Title, Description, Slot → `title`, `description`, `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use one column: it reads fastest.">
+
+- Use one column: it reads fastest. Put short related fields side by side (first and last name) with `columns={2}`.
+- Group fields into fieldsets with a short title: `<Form.Fieldset title="Contact">`.
+- Mark required fields with `*`, or optional ones with “(optional)” when most are required.
+- Put the primary action first, under the last field; then the ghost action.
+
+</Section>
+
+<Section title="Anatomy" description="Form holds fieldsets; fieldsets hold fields.">
+
+| Part | Props | Spacing |
+|---|---|---|
+| Form | `title`, `description` (header), children (slot), `actions` | 520 px wide by default (360–640), 32 px between fieldsets |
+| `Form.Fieldset` | `title` (legend), `description`, `columns` (1 or 2), children (slot) | 20 px between fields, 16 px between columns |
+| Actions | Primary first, then ghost | 12 px gap |
+
+Form accepts every [React Aria Form](https://react-spectrum.adobe.com/react-aria/Form.html) prop, such as `onSubmit`, `validationBehavior` and `validationErrors` for server errors.
+
+</Section>
+
+<Section title="Validation" description="Each field checks itself on blur; a failed submit shows an error summary.">
+
+| When | What happens |
+|---|---|
+| On blur | The field checks its own format |
+| On submit | An error summary appears at the top (“Fix 2 fields to continue”) and receives focus. Each item links to its field |
+| While fixing | The summary item disappears as soon as the field is valid |
+
+Write messages that say how to fix the error: “Enter an email like name@mail.ru”. Submit the form below with empty required fields to see the summary.
+
+<Frame of={Stories.ErrorSummary} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Fields and actions follow reading order.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through fields and actions in order'],
+  ['Enter', 'Submits from a text field'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Names, errors and required fields are announced.">
+
+- The form is named by its title (`aria-labelledby`); fieldsets use `<fieldset>` and `<legend>`.
+- Fields set `aria-invalid` and `aria-describedby` for their error. The `*` is `aria-hidden`; required fields are announced as required.
+- The error summary has `role="alert"` and `tabindex="-1"`, and links to the fields.
+- The submit button is `type="submit"`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

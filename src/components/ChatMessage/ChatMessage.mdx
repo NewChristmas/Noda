@@ -1,0 +1,138 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatMessage.stories';
+import { ChatMessage } from './ChatMessage';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Message"
+  description="User bubbles align right; assistant turns flow full width with an avatar."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Each role has its own layout.">
+
+<TokenTable rows={[
+  ['user', ['bg/secondary', 'text/primary'], 'Right-aligned bubble, no avatar by default'],
+  ['assistant', 'text/primary', 'Avatar and a full-width body'],
+  ['system', 'text/secondary', 'Centred, muted line for notices such as a new conversation; Paragraph/P3'],
+  ['Timestamp', 'text/tertiary', 'Caption/C2'],
+  ['Error', ['bg/status/danger-subtle', 'text/status/danger'], 'Inline alert with an optional Retry button'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Bubble and body sizes.">
+
+<MeasureTable rows={[
+  ['User bubble radius', '—', '`radius/20` with a `radius/4` tail corner at the bottom right'],
+  ['User bubble padding', '—', '12 px vertical, 16 px horizontal'],
+  ['User bubble width', '—', 'Max 420 px'],
+  ['Avatar', '—', '32 px'],
+  ['Avatar gap', 'spacing/12', 'Between avatar and body'],
+  ['Body gap', 'spacing/8', 'Between content, sources and actions'],
+  ['Error radius', '—', '`radius/12`'],
+]} />
+
+</Section>
+
+<Section title="States" description="Streaming, loading and error.">
+
+`timestamp` (with `dateTime`) prints a `<time>` under the message. `actions` takes Chat Message Actions; for user turns they appear on hover and focus (`actionsOnHover`, default on for `user`, only where hover exists).
+
+While `isStreaming` is set, the turn is `aria-busy`, a caret follows the last character, and the actions are hidden until the reply is complete. Pass the partial text as `children`: the body grows without moving the rest of the layout. The caret stops pulsing under reduced motion.
+
+<Frame of={Stories.Streaming} />
+
+`isLoading` shows typing dots and a “Thinking…” shimmer in place of the body. Replace it with the streamed text on the first token.
+
+<Frame of={Stories.Loading} />
+
+`error` shows an inline alert with an optional **Retry** button (`onRetry`). Prefer it to a toast for a failed reply.
+
+<Frame of={Stories.ErrorState} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Role → `role` (`ChatMessage.User` / `.Assistant`), Content → `children`, `attachments`, `isLoading`, `error` (`ChatMessage.Content`), Avatar → `avatar` (`ChatMessage.Avatar`), Actions → `actions` (`ChatMessage.Actions`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Compose messages inside a Chat Conversation.">
+
+- Compose messages inside a Chat Conversation. Keep user turns short and give assistant turns the full width, so rich answers (Markdown, code, sources) have room.
+- Render rich content by passing it as `children`: the message does not render Markdown itself, use the Markdown and Code Block components.
+- Attachments sit above the user bubble; sources and actions sit under the assistant answer.
+
+</Section>
+
+<Section title="Roles" description="`ChatMessage.User`, `.Assistant` and `.System` set the role.">
+
+| Role | Layout |
+|---|---|
+| `user` | Right-aligned bubble: `bg/secondary`, `radius/20` with a `radius/4` tail corner at the bottom right, padding 12 / 16, max 420 px. No avatar by default |
+| `assistant` | 32 px avatar and a full-width body with a 12 px gap; body gap 8 between content, sources and actions |
+| `system` | Centred, muted line for notices such as a new conversation |
+
+`ChatMessage.Avatar` is the default assistant avatar; pass `avatar={false}` to hide it or your own avatar element. `ChatMessage.Content` is the body wrapper that `children` already sit in; `ChatMessage.Actions` is Chat Message Actions.
+
+<Frame of={Stories.User} />
+
+<Frame of={Stories.UserWithAttachments} />
+
+<Frame of={Stories.Assistant} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ChatMessage role="user">Short question</ChatMessage>}
+  doText="Use a bubble for short user turns."
+  dontExample={<ChatMessage role="assistant" avatar={false}>An avatar on every user turn is noise</ChatMessage>}
+  dontText="Don’t add avatars to every user turn."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Turns are articles inside a live log.">
+
+- Put the turns in a container with `role="log"` and `aria-live="polite"` (Chat Conversation does). Each turn is an `<article>` named “You”, “Assistant” or “System” (`label`).
+- Announce a reply when it is complete, not per token: keep partial text out of the live region (render it with `isStreaming`, which sets `aria-busy`).
+- The loading state is a `role="status"`; the error is a `role="alert"` with a retry button.
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

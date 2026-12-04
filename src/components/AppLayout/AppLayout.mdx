@@ -1,0 +1,150 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AppLayout.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="App Layout"
+  description="The app shell: sidebar, header, scrolling content, and an optional aside, toolbar and footer."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The shell uses semantic surface and border tokens. The `inset` and `floating` variants sit on a `bg/secondary` shell.">
+
+<TokenTable rows={[
+  ['sidebar variant', 'bg/primary', 'Flush sidebar, separated from the body by a border'],
+  ['inset, floating', ['bg/secondary', 'border/secondary'], 'Shell with 8 px padding; the sidebar and the body are cards'],
+  ['Floating sidebar', 'Elevation/Level 2', 'Shadow instead of a border'],
+  ['Header, toolbar, footer', ['bg/primary', 'border/secondary'], 'Hairline between the rows and the content'],
+  ['Aside', ['bg/primary', 'border/secondary'], 'Left border; a right Drawer below 1024 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Radii follow the shape mode (`data-shape`). Padding and sizes are fixed.">
+
+<MeasureTable rows={[
+  ['Sidebar corner radius', 'shape/app-layout/sidebar', 'radius/16 in the default shape mode; `inset` and `floating` only'],
+  ['Body corner radius', 'shape/app-layout/body', 'radius/16 in the default shape mode; `inset` and `floating` only'],
+  ['Content corner radius', 'shape/app-layout/content', 'radius/16 in the default shape mode'],
+  ['Shell padding and gap', 'spacing/8', '`inset` and `floating`'],
+  ['Header height', '—', '56 px'],
+  ['Icon rail', '—', '72 px'],
+  ['Aside width', '—', '320 px, inline from 1024 px'],
+  ['Content padding', ['spacing/24', 'spacing/16'], 'Desktop · below 768 px'],
+]} />
+
+</Section>
+
+<Section title="Props" description="All Figma properties map to code props.">
+
+Variant → `sidebarVariant`, State → `sidebarCollapsible`, Aside → `aside` / `asideOpen`, Toolbar → `toolbar`, Footer → `footer`, Slot → `children`, Header → `navbar` (`AppLayout.Header`), Header Viewport → `AppLayout.MenuToggle`. Extras: `collapseTo`, `asideTitle`, `asideFooter`, `onAsideOpenChange`, `onSidebarCollapsibleChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The shell for apps with persistent navigation.">
+
+- Use it as the shell for dashboards and tools with persistent navigation. For marketing pages, use Navbar alone.
+- Inset for dashboards with cards. Floating for dense tools.
+- Aside for details of the selected item, not for primary navigation.
+- Toolbar for filters of the current view, not for global actions.
+
+</Section>
+
+<Section title="Sidebar variants" description="`sidebarVariant` changes how the sidebar sits.">
+
+`inset` and `floating` put the sidebar and the body on a `bg/secondary` shell with 8 px padding and `--shape-app-layout-*` radii. The floating sidebar has `Elevation/Level 2`.
+
+<Frame of={Stories.Sidebar_} />
+
+<Frame of={Stories.Inset} />
+
+<Frame of={Stories.Floating} />
+
+</Section>
+
+<Section title="Sidebar state" description="`sidebarCollapsible` sets the state: `expanded`, `icon`, `offcanvas` or `mobile`.">
+
+`icon` is a 72 px rail, `offcanvas` hides the sidebar. The sidebar header button, `AppLayout.MenuToggle` and Cmd/Ctrl + B switch between `expanded` and `collapseTo` (`icon` by default). Use `defaultSidebarCollapsible` or `onSidebarCollapsibleChange` to own the state.
+
+<Frame of={Stories.IconRail} />
+
+<Frame of={Stories.Offcanvas} />
+
+</Section>
+
+<Section title="Responsive" description="The layout adapts to the viewport width.">
+
+- Below 768 px the sidebar becomes a left Drawer behind the menu button (`mobile`).
+- The aside is inline from 1024 px. Below that it opens as a right Drawer.
+- The header, toolbar, footer and main padding shrink to 16 px on mobile.
+
+<Frame of={Stories.Mobile} />
+
+</Section>
+
+<Section title="Header, aside, toolbar, footer" description="Optional slots around the scrolling content.">
+
+`navbar` takes `AppLayout.Header`: the sidebar trigger, breadcrumbs (`children`), `actions` and, when there is an `aside`, the aside trigger. `aside` (with `asideTitle`, `asideFooter`, `asideOpen`), `toolbar` and `footer` are optional slots. The toolbar and footer stay pinned; only the content scrolls.
+
+<Frame of={Stories.WithAsideToolbarFooter} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Landmarks" description="Every region is a named landmark.">
+
+| Part | Landmark |
+|---|---|
+| Sidebar | `<nav aria-label="Main">` |
+| Header | `<header>` (banner) |
+| Content | `<main>`, the target of a "Skip to content" link |
+| Aside | `<aside aria-label="Details">` |
+
+</Section>
+
+<Section title="Keyboard" description="The content region is keyboard-scrollable and named “Page content”.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus through the sidebar, header, content and aside; the first stop is the Skip to content link'],
+  ['Cmd + B / Ctrl + B', 'Toggles the sidebar'],
+  ['Escape', 'Closes a Drawer and returns focus to the trigger'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="The triggers expose their state.">
+
+- The sidebar trigger has `aria-expanded` and `aria-controls`; its tooltip announces Cmd/Ctrl + B.
+- Drawers trap focus, close on Escape and return focus to the trigger.
+
+</Section>
+
+<Section title="Contrast" description="Shell text uses the primary and secondary text tokens. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

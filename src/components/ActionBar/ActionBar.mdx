@@ -1,0 +1,115 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ActionBar.stories';
+import { ActionBar } from './ActionBar';
+import { Button } from '../Button/Button';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Action Bar"
+  description="A floating bar with bulk actions for the current selection."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Two variants. Floating bars have elevation, attached bars do not.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'text/primary', 'border/secondary'], 'Bordered surface'],
+  ['inverse', ['bg/inverse', 'text/inverse'], 'Dark surface; the clear icon uses icon/secondary'],
+  ['Floating', 'Elevation/Level 3', 'Shadow on bars that are not attached'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Floating bars are rounded; attached bars span the full width with square top corners.">
+
+<MeasureTable rows={[
+  ['Padding', ['spacing/8', 'spacing/16'], '8 px vertical and end, 16 px start'],
+  ['Gap', 'spacing/4', 'Between count, clear button, divider and actions'],
+  ['Divider', '—', '1 × 20 px'],
+  ['Corner radius', 'shape/action-bar/container', 'radius/20 in the default shape mode; follows `data-shape`'],
+  ['Text style', 'Paragraph/P2 · Medium', 'The “N selected” count'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Variant → `variant`, Count → `selectedCount` (a number, shown as “N selected”), Actions → `children`, Attached → `isAttached`. Extra: `onClear` shows the clear button. ActionBar also accepts [React Aria Toolbar](https://react-spectrum.adobe.com/react-aria/Toolbar.html) props.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Bulk actions for the current selection.">
+
+| Use | Instead of |
+|---|---|
+| Bulk actions for selected rows | A toolbar above the table, which is always visible |
+| Mobile and desktop lists | A context menu for one item |
+
+- Use with Table, List and file grids that allow selection.
+- Show it only while something is selected; Clear resets the selection.
+- Pin it 24 px above the bottom edge, centred.
+- Keep up to 4 actions; move the rest into a “More” menu.
+
+</Section>
+
+<Section title="Variants" description="`default` is a bordered surface; `inverse` is a dark one. Floating bars have a shadow; attached bars span the full width.">
+
+Actions are `ghost` Buttons `sm` with icons; Delete uses `danger-soft`. Count, clear and a 1 × 20 px divider come first.
+
+<Frame of={Stories.Inverse} />
+
+<Frame of={Stories.Attached} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ActionBar selectedCount={3}><Button variant="ghost" size="sm">Move</Button><Button variant="danger-soft" size="sm">Delete</Button></ActionBar>}
+  doText="Keep a few actions and use danger-soft for the destructive one."
+  dontExample={<ActionBar selectedCount={0}><Button variant="ghost" size="sm">Move</Button></ActionBar>}
+  dontText="Don’t show the bar when nothing is selected."
+/>
+
+<Callout tone="note">Confirm destructive actions with an AlertDialog.</Callout>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The bar is a single toolbar stop; arrow keys move between actions.">
+
+<KeyTable rows={[
+  ['Tab', 'Enters the bar'],
+  ['← / →', 'Move between actions'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A toolbar with a live region so changes are read.">
+
+- `role="toolbar"` with the default `aria-label` “Bulk actions” and `aria-live="polite"`.
+- The clear button has the label “Clear selection”.
+- Inverse labels use `text/inverse` on `bg/inverse`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

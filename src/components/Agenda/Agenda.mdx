@@ -1,0 +1,141 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Agenda.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Agenda"
+  description="A calendar for scheduling. Shows events in day, week and month views, with all-day events, weekends and the current time."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Event colors and states map to the accent and semantic tokens.">
+
+<TokenTable rows={[
+  ['Color blue, green, orange, red, purple', ['accent/<hue>/100', 'accent/<hue>/500'], 'Fill and bar of an event, set with `event.color`'],
+  ['Status confirmed', '—', 'Solid fill with a bar'],
+  ['Status unconfirmed', 'accent/<hue>/400', 'Dashed border: tentative invites'],
+  ['Status declined', ['border/primary', 'text/tertiary'], 'Strikethrough: keep declined events, don’t hide them'],
+  ['State selected', ['accent/<hue>/500', 'text/on-color'], 'Set with `selectedEventId`'],
+  ['State past', '—', '55% opacity once the event has ended, relative to `now`'],
+  ['Length short', '—', '30 minutes or less (`data-short`): title and time on one line'],
+  ['Weekend cell', 'bg/secondary', 'Shaded cells in the month view'],
+]} />
+
+</Section>
+
+<Section title="States" description="The all-day section and the current time line can be turned off or pinned.">
+
+`AllDaySection` (default on) shows all-day events above the grid. `showCurrentTime` (default on) draws the red time line across today’s column. Pass `now` to pin both the line and the today marker; without it Agenda uses the real time and updates every minute.
+
+<Frame of={Stories.WithoutAllDaySection} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and subcomponents.">
+
+Figma View → `view`; All-day section → `AllDaySection`; Current time → `showCurrentTime`; Color → `event.color`; Status → `event.status`; State → `selectedEventId`; Title, Time label → `event.title` and the event times. Editing: `onEventDelete`, `onEventChange`, `slotMinutes`. With `onEventChange` set, timed events also drag with the pointer: move within a day or to another day, resize by the bottom edge. A dashed ghost snaps to the slot grid and shows the new time; Escape cancels. Parts are available as `Agenda.Header`, `Agenda.Event`, `Agenda.AllDayEvent`, `Agenda.MonthEvent`, `Agenda.DayHeader`, `Agenda.MonthCell` and `Agenda.CurrentTime`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Agenda is for planning time across days.">
+
+- Use Agenda when people plan their time across days. To pick a single date use [Calendar](?path=/docs/date-time-calendar--docs) or Date Picker.
+- Week view is the default for work schedules. Month view is for an overview, not for dense hourly plans.
+- Colour events by calendar or category: at most five hues. Don’t give every event a new hue.
+
+</Section>
+
+<Section title="Views" description="Set `view` (or `defaultView`) to `day`, `week` or `month`.">
+
+The header has a view selector, previous / next buttons and Today. The heading shows the visible day or month. The time grid starts at `startHour` (8 by default) and scrolls through the whole day.
+
+<Frame of={Stories.Day} />
+
+<Frame of={Stories.Month} />
+
+</Section>
+
+<Section title="Events" description="Pass `events` as `{ id, title, start, end, color, status }`.">
+
+A `CalendarDateTime` start and end makes a timed event; a `CalendarDate` start and end makes an all-day event (end inclusive, it may span days). A timed event that spans several days shows on every day it covers in day and week view, clipped at midnight. Overlapping events share the column. Time labels follow the locale: “1:00 PM” in `en-US`, “13:00” in `de-DE`.
+
+| Figma | Code | Look |
+|---|---|---|
+| Color blue, green, orange, red, purple | `event.color` | `accent/<hue>/100` fill, `accent/<hue>/500` bar |
+| Status confirmed | `event.status` | Solid fill with a bar |
+| Status unconfirmed | `event.status` | Dashed `accent/<hue>/400` border: tentative invites |
+| Status declined | `event.status` | `border/primary`, `text/tertiary`, strikethrough: keep them, don’t hide them |
+| State selected | `selectedEventId` | `accent/<hue>/500` fill, `text/on-color` |
+| State past | `now` | 55% opacity once the event has ended |
+| Length short | `data-short` | 30 minutes or less: title and time on one line |
+
+</Section>
+
+<Section title="Month cells" description="Crowded days collapse into a “N more” button.">
+
+Each cell shows up to `maxEventsPerCell` events, then a “N more” button that opens that day in day view. Weekends are shaded with `bg/secondary`.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<span className="text-p2">Keep titles short; the time label hides when there is no room.</span>}
+  doText="Use “N more” in crowded month cells."
+  dontExample={<span className="text-p2">Shrinking event text to fit the cell.</span>}
+  dontText="Don’t shrink text or hide declined events silently."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Events are reachable and editable with the keyboard.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the header controls, then events'],
+  ['← / → / ↑ / ↓', 'Moves focus to the previous / next event'],
+  ['Enter / Space', 'Selects the event'],
+  ['Delete / Backspace', 'On an event: calls `onEventDelete(id)`'],
+  ['Alt + ↑ ↓', 'On a timed event: moves it by `slotMinutes` (15) and calls `onEventChange(event)`'],
+  ['Alt + Shift + ↑ ↓', 'Moves the end by `slotMinutes` (the event never gets shorter than one slot)'],
+  ['Alt + ← →', 'Moves the event one day, timed or all-day'],
+]} />
+
+Agenda does not edit `events` itself: update your list in `onEventDelete` and `onEventChange`, and keyboard moves only work when `onEventChange` is set.
+
+<Frame of={Stories.KeyboardEditing} />
+
+<Frame of={Stories.DragAndDrop} />
+
+</Section>
+
+<Section title="Screen readers" description="Agenda is a labelled `application` region.">
+
+- Each event is a button named “Title, 11:00 to 13:00” with `aria-pressed` for the selected state.
+- Day columns are lists named with their date; the month view is a grid with column headers.
+- Today carries `aria-current="date"`; the heading is a polite live region.
+- Each change is announced in a polite live region (“Sprint planning, 11:15 AM to 1:15 PM, Wednesday, May 13”).
+- Pass an `aria-label` that says whose calendar it is.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,176 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './EmojiPicker.stories';
+import { EmojiPicker } from './EmojiPicker';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Emoji Picker"
+  description="A searchable emoji grid with categories and skin tones, opened from a trigger or shown inline."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Open}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Shape tokens of the trigger, the panel and its parts; the panel has its own border and shadow.">
+
+<TokenTable rows={[
+  ['Panel', ['bg/overlay', 'border/secondary', 'shape/emoji-picker/panel-container'], 'radius/16 in the default shape mode; shadow Elevation/Level 3'],
+  ['Search', 'shape/emoji-picker/panel-search', 'radius/12 in the default shape mode'],
+  ['Category tab', 'shape/emoji-picker/panel-category', 'radius/8 in the default shape mode'],
+  ['Emoji cell', 'shape/emoji-picker/item-container', 'radius/8 in the default shape mode'],
+  ['Trigger', 'shape/emoji-picker/trigger-container', 'radius/8 in the default shape mode'],
+  ['Skin tone', 'shape/emoji-picker/skin-tone-container', 'radius/8 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="`size` sets the panel, the cell, the emoji and the trigger.">
+
+| Size | Panel | Cell | Emoji | Trigger |
+|---|---|---|---|---|
+| `sm` | 240 × 280 | 32 | 20 | 32 |
+| `md` | 280 × 350 | 36 | 24 | 36 |
+| `lg` | 320 × 420 | 40 | 28 | 40 |
+
+</Section>
+
+<Section title="States" description="Trigger value, recent emoji and the empty search.">
+
+<Frame of={Stories.Chosen} caption="Chosen: the trigger shows the emoji instead of the smiley icon." />
+
+<Frame of={Stories.EmptySearch} caption="Empty search: “No emoji found” with the typed query." />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props and subcomponents.">
+
+Figma Size → `size`; Open → `isOpen` (and `defaultOpen`, `onOpenChange`); Panel State empty → `renderEmptyState`; Trigger Value → `EmojiPicker.Value` (shown from `value`); Trigger → `EmojiPicker.Trigger`; Panel → `EmojiPicker.Panel`; Popover → `EmojiPicker.Popover`; Skin Tone → `EmojiPicker.SkinToneOption` / `EmojiPicker.SkinTonePicker`. The grid cell is built into the panel. Trigger states are `data-*` attributes from React Aria.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Add reactions or insert emoji in text.">
+
+- Use the picker to add reactions or insert emoji in text.
+- For a fixed set of reactions, show Emoji Reaction Buttons instead.
+- Use `md` in popovers and `lg` in composers; `sm` for compact toolbars.
+
+</Section>
+
+<Section title="Sizes" description="`size` sets the panel (240×280, 280×350, 320×420), the cell (32, 36, 40), the emoji (20, 24, 28) and the trigger (32, 36, 40).">
+
+<Frame of={Stories.Large} />
+
+</Section>
+
+<Section title="Trigger and chosen value" description="The trigger shows a smiley icon until an emoji is chosen, then the emoji.">
+
+Use `value` and `onChange` to control it, or `defaultValue` to start with one.
+
+</Section>
+
+<Section title="Skin tone" description="The hand button next to the search opens six tones.">
+
+The tones are default, light, medium-light, medium, medium-dark and dark. The tone applies to every emoji that supports it (`tones: true` in the data) and is a radio group. Persist it per user with `skinTone` and `onSkinToneChange`.
+
+</Section>
+
+<Section title="Recently used" description="The popover remembers what was picked in this session and shows it as the first category.">
+
+Pass `recent` to seed it with your own history.
+
+<Frame of={Stories.RecentlyUsed} />
+
+</Section>
+
+<Section title="Inline panel" description="`EmojiPicker.Panel` is the panel alone, with its own border and shadow, for a composer.">
+
+Choosing an emoji does not close anything.
+
+<Frame of={Stories.Inline} />
+
+</Section>
+
+<Section title="Empty search" description="With no match the panel shows “No emoji found” with the typed query.">
+
+Replace it with `renderEmptyState`.
+
+</Section>
+
+<Section title="Your own emoji data" description="No dataset is bundled beyond a small built-in set (about 100 emoji, nine categories), enough for demos.">
+
+Pass `emojis` (and `categories` if you use your own category ids) to use a full dataset, for example one generated from `emojibase`.
+
+```ts
+type EmojiData = {
+  emoji: string;          // "👍"
+  name: string;           // accessible name and main search term
+  category: string;       // EmojiCategory.id
+  keywords?: string[];    // extra search terms
+  tones?: boolean;        // accepts a skin tone modifier
+};
+type EmojiCategory = { id: string; label: string; icon: string };
+```
+
+<Frame of={Stories.CustomData} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<EmojiPicker.SkinTonePicker value="medium" onChange={() => {}} />}
+  doText="Search by name and keyword, and keep the skin tone the user chose."
+  dontExample={<span className="text-p2 text-secondary">Exact-name search only</span>}
+  dontText="Don’t require the exact name."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Focus moves from the search to the grid and the categories.">
+
+<KeyTable rows={[
+  ['Tab', 'Search, skin tone, grid, categories'],
+  ['← / → / ↑ / ↓', 'Move through the grid in two dimensions'],
+  ['Enter / Space', 'Choose the emoji; the popover closes, the inline panel stays'],
+  ['Esc', 'Closes the popover'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A button that opens a dialog with a grid and category tabs.">
+
+- The trigger is a button named “Choose emoji” that opens a dialog.
+- Focus moves to the search field on open and returns to the trigger on close.
+- The grid is a `listbox` (grid layout) and each emoji is an `option` named by its `name`, such as “grinning face”.
+- Categories are a `tablist`; each tab scrolls the grid to that category.
+
+</Section>
+
+<Section title="Contrast" description="Panel text passes WCAG 2.2 AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/overlay' },
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,136 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChatTool.stories';
+import { ChatTool } from './ChatTool';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chat Tool"
+  description="Collapsible cards for agent tool calls: streaming input, pending, result, error and approval, plus grouped calls."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The border and badge follow the state.">
+
+<TokenTable rows={[
+  ['Card', ['bg/primary', 'border/secondary'], 'Default for running, pending and completed'],
+  ['Error', ['bg/status/danger-subtle', 'border/status/danger', 'text/status/danger'], '`output-error`: danger border, error text'],
+  ['Approval', 'border/status/warning', '`approval-requested`: warning border, Reject and Approve buttons'],
+  ['Content divider', 'border/secondary', 'Between trigger and content'],
+]} />
+
+</Section>
+
+<Section title="States" description="`state` sets the badge and the card.">
+
+| `state` | Badge | Card |
+|---|---|---|
+| `input-streaming` | Running, with a spinner | Default border |
+| `input-available` | Pending | Default border |
+| `output-available` | Completed | Default border |
+| `output-error` | Error | Danger border, error text on `bg/status/danger-subtle` |
+| `approval-requested` | Needs approval | Warning border, Reject and Approve buttons |
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Parameters and result" description="`input` and `output` render in a Code Block (language `json`). Pass `renderCode={(code, label) => node}` to override it.">
+
+<Frame of={Stories.Playground} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+State → `state`, Expanded → `defaultExpanded` (or `isExpanded` and `onExpandedChange`), Tool name → `toolName`. Extras: `input`, `output`, `errorText`, `approvalText`, `onApprove`, `onReject`, `renderCode`, `children`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Show tool calls so people can see what the agent did and approve risky actions.">
+
+| Use | Instead of |
+|---|---|
+| Collapsed by default when complete | Expanded cards pushing the answer down |
+| Approval for writes, payments, sends | Approval for read-only lookups |
+| Group consecutive calls | Ten separate cards |
+
+- Show the exact parameters before approval.
+- Errors stay visible and collapsed cards show the badge.
+
+</Section>
+
+<Section title="Error and approval" description="Errors and approvals use their own border.">
+
+<Frame of={Stories.Error} />
+
+<Frame of={Stories.Approval} />
+
+</Section>
+
+<Section title="Grouped calls" description="`ChatToolGroup` puts consecutive calls behind one trigger (“Used 3 tools” by default, or `title`).">
+
+<Frame of={Stories.Grouped} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div style={{ width: 280 }}><ChatTool toolName="readFile" state="output-available" /></div>}
+  doText="Keep completed calls collapsed."
+  dontExample={<div style={{ width: 280 }}><ChatTool toolName="readFile" input="{ }" defaultExpanded /></div>}
+  dontText="Don’t expand every call above the answer."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The trigger is a button inside a heading.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Toggles the card'],
+  ['Tab', 'Moves into the content: code areas and buttons'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+| Part | Implementation |
+|---|---|
+| Trigger | `<button>` with `aria-expanded` and `aria-controls` inside a heading |
+| Status | Badge text, never colour alone; the badge sits in a polite live region |
+| Code | Code Block (scrollable code is keyboard reachable) |
+| Approval | Buttons with clear verbs; when the state becomes `approval-requested`, focus moves to Approve (if the card is open) |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

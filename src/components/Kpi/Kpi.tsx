@@ -1,0 +1,132 @@
+import { createContext, use, useId, Children, type HTMLAttributes, type ReactNode } from 'react';
+import { NumberValue, type NumberValueProps } from '../NumberValue/NumberValue';
+
+export type KpiVariant = 'default' | 'plain';
+export type KpiChart = 'none' | 'sparkline' | 'area' | 'progress';
+export type KpiStatus = 'neutral' | 'success' | 'warning' | 'danger';
+export type KpiGroupOrientation = 'horizontal' | 'vertical';
+
+// Inside a group KPIs lose their card surface.
+const InGroup = createContext(false);
+
+const tones: Record<KpiStatus, { text: string; bg: string }> = {
+  neutral: { text: 'text-(color:--color-chart-series-1)', bg: 'bg-(--color-chart-series-1)' },
+  success: { text: 'text-status-success', bg: 'bg-status-success' },
+  warning: { text: 'text-status-warning', bg: 'bg-status-warning' },
+  danger: { text: 'text-status-danger', bg: 'bg-status-danger' },
+};
+
+export interface KpiProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, Pick<NumberValueProps, 'locale' | 'formatOptions' | 'minimumFractionDigits' | 'signDisplay'> {
+  /** Figma "Variant": `default` is a card, `plain` has no surface (the default inside a `KpiGroup`). */
+  variant?: KpiVariant;
+  /** Figma "Chart". */
+  chart?: KpiChart;
+  /** Points of the `sparkline` and `area` chart. */
+  chartData?: number[];
+  /** Fill of the `progress` chart, 0 to 100. */
+  progressValue?: number;
+  title: ReactNode;
+  /** Figma "Value": formatted by Number Value (lg). */
+  value: number;
+  /** Figma "Trend": a TrendChip. */
+  trend?: ReactNode;
+  /** Figma "Period", e.g. "vs last month". */
+  period?: ReactNode;
+  /** Figma "Status": colors the chart. */
+  status?: KpiStatus;
+  /** Figma "Icon": use `Kpi.Icon`. */
+  icon?: ReactNode;
+  /** Figma "Actions": use `Kpi.Actions` with a menu button. */
+  actions?: ReactNode;
+  /** Figma "Footer action": use `Kpi.Footer` with a Link. */
+  footer?: ReactNode;
+}
+
+function path(data: number[], w: number, h: number) {
+  const min = Math.min(...data), span = Math.max(...data) - min || 1;
+  return data.map((v, i) => `${i ? 'L' : 'M'}${((i / (data.length - 1)) * w).toFixed(1)} ${(h - 1 - ((v - min) / span) * (h - 2)).toFixed(1)}`).join(' ');
+}
+
+/** The chart is decoration: the numbers and the trend text carry the meaning. */
+function Chart({ chart, data = [], progress = 0, status }: { chart: KpiChart; data: number[]; progress: number; status: KpiStatus }) {
+  const tone = tones[status];
+  if (chart === 'progress')
+    return (
+      <div aria-hidden className="h-4 w-full overflow-hidden rounded-(--shape-kpi-progress) bg-secondary">
+        <div className={`h-full rounded-(--shape-kpi-progress-fill) ${tone.bg}`} style={{ width: `${progress}%` }} />
+      </div>
+    );
+  if (data.length < 2) return null;
+  const area = chart === 'area';
+  const [w, h] = area ? [240, 44] : [60, 28];
+  return (
+    <svg aria-hidden viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={`${tone.text} ${area ? 'h-44 w-full' : 'ml-auto h-28 w-60 max-w-full shrink-0'}`}>
+      {area && <path d={`${path(data, w, h)} L${w} ${h} L0 ${h} Z`} fill="currentColor" opacity=".16" />}
+      <path d={path(data, w, h)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** One key metric: title, value, trend and an optional chart. A group named by its title. */
+export function Kpi({ variant, chart = 'none', chartData, progressValue = 0, title, value, trend, period, status = 'neutral', icon, actions, footer, locale, formatOptions, minimumFractionDigits, signDisplay, className = '', ...props }: KpiProps) {
+  const id = useId();
+  const v = variant ?? (use(InGroup) ? 'plain' : 'default');
+  return (
+    <div
+      role="group"
+      aria-labelledby={id}
+      {...props}
+      className={`flex min-w-0 flex-col gap-8 ${v === 'default' ? 'w-280 max-w-full rounded-(--shape-kpi-container) border border-secondary bg-primary p-16' : ''} ${className}`}
+    >
+      <div className="flex items-center gap-8">
+        {icon}
+        <span id={id} className="min-w-0 flex-1 text-p3 text-secondary">{title}</span>
+        {actions}
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <NumberValue size="lg" value={value} locale={locale} formatOptions={formatOptions} minimumFractionDigits={minimumFractionDigits} signDisplay={signDisplay} />
+        {chart === 'sparkline' && <Chart chart={chart} data={chartData ?? []} progress={0} status={status} />}
+      </div>
+      {(chart === 'area' || chart === 'progress') && <Chart chart={chart} data={chartData ?? []} progress={progressValue} status={status} />}
+      {(trend || period) && (
+        <div className="flex items-center gap-8 text-p3 text-secondary">
+          {trend}
+          {period}
+        </div>
+      )}
+      {footer}
+    </div>
+  );
+}
+
+/** Figma "Icon": a 32 px box. */
+Kpi.Icon = function KpiIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
+  return <span aria-hidden {...props} className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-kpi-icon-box) bg-secondary text-icon-primary [&_svg]:size-16 ${className}`} />;
+};
+Kpi.Actions = function KpiActions({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div {...props} className={`-my-4 -mr-4 flex shrink-0 ${className}`} />;
+};
+Kpi.Footer = function KpiFooter({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div {...props} className={`mt-4 border-t border-secondary pt-8 text-p2 ${className}`} />;
+};
+
+export interface KpiGroupProps extends HTMLAttributes<HTMLDivElement> {
+  /** Figma "Group Orientation". */
+  orientation?: KpiGroupOrientation;
+}
+
+/** Several KPIs in one surface with dividers. Children: `Kpi`. */
+export function KpiGroup({ orientation = 'horizontal', className = '', children, ...props }: KpiGroupProps) {
+  const h = orientation === 'horizontal';
+  return (
+    <InGroup value>
+      <div
+        role="list"
+        {...props}
+        className={`flex rounded-(--shape-kpi-group-container) border border-secondary bg-primary p-24 gap-24 ${h ? 'flex-row [&>*+*]:border-l [&>*+*]:pl-24' : 'w-280 max-w-full flex-col [&>*+*]:border-t [&>*+*]:pt-24'} [&>*+*]:border-secondary ${className}`}
+      >
+        {Children.map(children, (c) => <div role="listitem" className={h ? 'min-w-0 flex-1' : ''}>{c}</div>)}
+      </div>
+    </InGroup>
+  );
+}

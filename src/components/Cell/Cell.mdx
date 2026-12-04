@@ -1,0 +1,126 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Cell.stories';
+import { CellSwitch, CellColor } from './Cell';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Cell"
+  description="A settings row: label on the left, one control on the right."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="`default` is for `bg/secondary` pages; `secondary` is for `bg/primary` pages.">
+
+<TokenTable rows={[
+  ['default', ['bg/primary', 'border/secondary'], 'Use on bg/secondary pages'],
+  ['secondary', 'bg/secondary', 'Use on bg/primary pages; transparent border'],
+  ['Label', 'text/primary', 'Paragraph/P2; text/disabled when disabled'],
+  ['Value', 'text/secondary', 'Select and color cells'],
+  ['Color swatch', 'border/secondary', '20 px circle'],
+  ['Focus ring', 'border/focus', 'On keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The row keeps the same geometry for every type.">
+
+<MeasureTable rows={[
+  ['Min height', '—', '48 px'],
+  ['Padding', ['spacing/16', 'spacing/12'], '16 px horizontal · 12 px vertical'],
+  ['Gap', 'spacing/12', 'Between label and control'],
+  ['Corner radius', 'shape/cell/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Text style', 'Paragraph/P2', 'Label and value'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Type → `CellSwitch`, `CellSelect`, `CellSlider`, `CellColor`; Variant → `variant`; State → `isDisabled`; Label → `label`. The generic `Cell` row shell holds your own control.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Settings that apply immediately.">
+
+- Use cells for settings that apply immediately: app and account preferences.
+- Stack three to eight cells with a 4 px gap, or put them in a panel or sheet.
+- Keep labels to one or two words.
+- For fields with a Save button, use form fields instead. For rows that need descriptions and icons, use an item card.
+
+</Section>
+
+<Section title="Types" description="The type is the component you use; the row keeps the same geometry.">
+
+| Component | Control |
+|---|---|
+| `CellSwitch` | A medium switch, without its own label |
+| `CellSelect` | The value in `text/secondary` with a caret; the whole row opens the list. Pass `options` |
+| `CellSlider` | The value in the header row and a small slider below. Takes slider props such as `defaultValue` and `formatOptions` |
+| `CellColor` | The color as text and as a swatch. The whole row is a button: open a picker in `onPress` |
+
+</Section>
+
+<Section title="Variants" description="`default` has `bg/primary` and a border; use it on `bg/secondary` pages. `secondary` has `bg/secondary`; use it on `bg/primary` pages.">
+
+Rows are at least 48 px high, with the cell shape token for the corner radius.
+
+<Frame of={Stories.AllTypes} />
+
+</Section>
+
+<Section title="Disabled" description="A disabled row uses `text/disabled`.">
+
+<Frame of={Stories.Disabled} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-240"><CellSwitch label="Animations" defaultSelected /></div>}
+  doText="Use a cell for a setting that applies at once."
+  dontExample={<div className="w-240"><CellColor label="Please choose the color of the interface accent" color="#0066CC" /></div>}
+  dontText="Don’t write long labels: keep them to one or two words."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The control carries the role and the label names it.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the control in the row'],
+  ['Space', 'Toggles the switch, opens the select, presses the color button'],
+  ['← / →', 'Change the slider value'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Each cell type exposes its own role.">
+
+- The switch has `role="switch"` and `aria-checked`, the select is a listbox button, the slider a range input with the formatted value as `aria-valuetext`.
+- The color cell is a button named “Accent color, blue”: pass `colorName` for a readable name.
+- A disabled row uses `text/disabled` and is skipped by keyboard focus.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

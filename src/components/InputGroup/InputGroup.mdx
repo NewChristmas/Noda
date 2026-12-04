@@ -1,0 +1,122 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './InputGroup.stories';
+import { InputGroup } from './InputGroup';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Input Group"
+  description="Input Group is a field with attached add-ons at the start and end: a prefix, a unit, a currency select or an action button."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Add-ons are tinted by type; the divider faces the input and the outer edge belongs to the group border.">
+
+<TokenTable rows={[
+  ['text', ['bg/secondary', 'text/secondary'], '`https://`, `%`, `kg`'],
+  ['icon', ['bg/secondary', 'icon/secondary'], 'A hint at the content type'],
+  ['select', 'bg/secondary', 'Currency, country code, unit; caret-down icon'],
+  ['button', ['bg/status/info', 'text/on-color'], 'Hover bg/state/info-hover, pressed bg/state/info-pressed'],
+  ['Disabled', ['bg/state/disabled', 'text/disabled'], 'Add-ons follow the group state'],
+  ['Divider', 'border/primary', '1 px, on the side that faces the input'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Same heights as Text Field.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Add-on padding x', 'spacing/12', '12 px'],
+  ['Input padding x', 'spacing/12', '12 px'],
+  ['Corner radius', 'shape/input-group/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Size → `size`, State → `isDisabled` and `isInvalid`, Filled → `value` or `defaultValue`, Slot start → `InputGroup.Prefix`, Slot end → `InputGroup.Suffix`, Label, Required and Helper Text → `label`, `isRequired`, `description` and `errorMessage`. Add-on Type → `type`, Position → set by Prefix or Suffix. Extra: `variant`, `placeholder`, `labelInfo`, `isOptional`, and every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Attach only what belongs to the value.">
+
+- Attach only what **belongs to the value**: a fixed prefix or unit, a currency, an action on the value.
+- Use a text add-on when the prefix or unit is fixed and the user should not type it.
+- Use a select add-on when the unit changes the value, such as currency.
+- Use one button add-on at most, at the end.
+- For a plain icon inside the field without a box use [Text Field](?path=/docs/forms-text-field--docs) with `startContent`.
+
+</Section>
+
+<Section title="Add-ons" description="Put `InputGroup.Prefix` (start) and `InputGroup.Suffix` (end) inside the group.">
+
+| `type` | Look | Use for |
+|---|---|---|
+| `text` | `bg/secondary`, `text/secondary` | `https://`, `%`, `kg` |
+| `icon` | `bg/secondary`, `icon/secondary` | A hint at the content type |
+| `select` | `bg/secondary`, caret-down | Currency, country code, unit |
+| `button` | `bg/status/info`, `text/on-color` | Apply, Copy |
+
+<Frame of={Stories.AddonTypes} />
+
+</Section>
+
+<Section title="Variants and sizes" description="Same three variants as Text Field (`outline`, `filled`, `underlined`) and the same heights. State priority: disabled, then invalid, then focus, then hover.">
+
+<Frame of={Stories.AllStates} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><InputGroup label="Weight" placeholder="70"><InputGroup.Suffix>kg</InputGroup.Suffix></InputGroup></div>}
+  doText="Put a fixed unit in a text add-on."
+  dontExample={<div className="w-full max-w-240"><InputGroup label="Weight" placeholder="70 kg" /></div>}
+  dontText="Don’t make people type the unit."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Input Group renders one native `<input>` through React Aria; label, description and error are linked to it.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the input and the interactive add-ons'],
+  ['Enter / Space', 'Presses a button add-on'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Say what each add-on means.">
+
+- A text add-on is visible text next to the field: say what it means in the label or `description` (“Website, https://”).
+- A select add-on needs its own `aria-label`, such as “Currency”. A button add-on is a real button; disable it until the input is valid.
+- Disabled add-ons follow the group state. Invalid sets `aria-invalid` on the input.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

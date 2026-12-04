@@ -1,0 +1,143 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Sidebar.stories';
+import { NavItem } from './Sidebar';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Sidebar"
+  description="App navigation on the left; collapses to an icon rail."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Items have two levels; the selected item is tinted.">
+
+<TokenTable rows={[
+  ['Sidebar', ['bg/primary', 'border/secondary'], '1 px border on the right'],
+  ['Item', ['text/primary', 'icon/secondary'], 'Label Paragraph/P2; icon at level 1 only'],
+  ['Selected item', ['bg/status/info-subtle', 'icon/status/info'], '`isSelected`, with `aria-current="page"`'],
+  ['Badge', ['bg/status/danger', 'text/on-color'], 'Count, Caption/C2; moves onto the icon in the rail'],
+  ['Hover', 'bg/state/hover', 'State layer on an item'],
+  ['Disabled', ['text/disabled', 'icon/disabled'], '`isDisabled`'],
+  ['Item shape', 'shape/nav-item/container', 'radius/12 in the default shape mode'],
+  ['Logo shape', 'shape/sidebar/logo', 'radius/12 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Width changes with `isCollapsed`.">
+
+<MeasureTable rows={[
+  ['Width', '—', 'Expanded 264 px · collapsed 72 px'],
+  ['Level 1 item', '—', '40 px high, with icon'],
+  ['Level 2 item', '—', '36 px high, indented 44 px inside a `SidebarGroup`'],
+  ['Rail item', '—', '40 × 40 px icon button'],
+  ['Icon size', '—', '20 px'],
+  ['Sidebar padding', 'spacing/16', 'All sides; gap `spacing/8` between items'],
+  ['Item padding', ['spacing/12', 'spacing/8'], 'Start and gap 12 px · end 8 px'],
+]} />
+
+</Section>
+
+<Section title="States" description="Default, hover, pressed, selected, focus-visible and disabled (`isDisabled`).">
+
+<Frame of={Stories.Disabled} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Collapsed → `isCollapsed`; Nav Item Level → `level` (1, 2; `rail` is automatic when collapsed); State → `isSelected`, `isDisabled`; Label · Icon → `label` · `icon`; Badge · Chevron → `badge` · `isExpanded` (on `SidebarGroup`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Desktop apps with many sections and sub-pages.">
+
+| Component | When |
+|---|---|
+| Sidebar | Desktop apps with many sections and sub-pages (5+) |
+| [Navbar](?path=/docs/navigation-navbar--docs) | Up to 5 sections; marketing and simple apps |
+| Tab bar | Mobile: 3–5 main sections |
+
+- Group items; put settings and help at the bottom (`footer`).
+- Only one item is selected; its group stays expanded.
+- Collapse to the rail below 1200 px; the labels move to tooltips.
+- Keep labels to one word when you can.
+
+</Section>
+
+<Section title="Structure" description="Brand, menu, bottom items and a profile.">
+
+`Sidebar` takes the brand (`logo`, `brand`), the menu (`children`), bottom items (`footer`) and a `profile`. Items come in two levels: level 1 has an icon, level 2 sits inside a `SidebarGroup` and is indented by 44 px (36 px high).
+
+<Frame of={Stories.Expanded} />
+
+</Section>
+
+<Section title="Collapsed" description="`isCollapsed` shrinks the sidebar from 264 to 72 px.">
+
+Items turn into 40 × 40 icon buttons whose label is the accessible name and a tooltip on hover and focus; the badge moves onto the icon. A group becomes one icon that expands the sidebar (when `onCollapsedChange` is set).
+
+<Frame of={Stories.Collapsed} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<NavItem label="Payments" href="#" />}
+  doText="Use short, one-word labels."
+  dontExample={<NavItem label="All your payments and transfers" href="#" />}
+  dontText="Don’t use long labels: they are truncated."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Items are links; groups are buttons.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the items'],
+  ['Enter', 'Follows a link; toggles a group'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A navigation landmark with a list of links.">
+
+- A `<nav aria-label="Main">` with a list of links; the current page has `aria-current="page"`.
+- A group is a button with `aria-expanded` and a nested list.
+- **Rail.** Every item has an `aria-label`, with the count when there is a badge (“Notifications, 3 new”).
+
+</Section>
+
+<Section title="Contrast" description="Labels and selected states pass WCAG 2.2 AA in both themes. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/on-color', bg: 'bg/status/info' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

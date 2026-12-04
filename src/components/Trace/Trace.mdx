@@ -1,0 +1,169 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import { Brain, Terminal } from 'lucevias';
+import * as Stories from './Trace.stories';
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from './Trace';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Trace"
+  description="The building block for reasoning, tool calls and sources: a list of one-line steps with an icon, a title, an optional description and a status. A line can expand to show detail."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="One line is an icon, a title and an optional description.">
+
+<Anatomy
+  parts={[
+    { part: '[data-slot=trace-line]', name: 'Line', text: '`TraceLine`: icon, title and description in one row.', side: 'top' },
+    { part: '[data-slot=trace-icon]', name: 'Icon', text: '`TraceIcon`: 16 px, decorative, leading or trailing.', side: 'bottom' },
+    { part: '[data-slot=trace-title]', name: 'Title', text: '`TraceTitle`: truncates; shimmers while running.', side: 'bottom' },
+    { part: '[data-slot=trace-description]', name: 'Description', text: '`TraceDescription`: optional, `text/tertiary`.', side: 'top' },
+  ]}
+  redlines={[{ part: '[data-slot=trace-line]', kind: 'gap', token: 'spacing/8' }]}
+>
+  <TraceLine>
+    <TraceIcon><Terminal /></TraceIcon>
+    <TraceTitle>Ran pnpm --version</TraceTitle>
+    <TraceDescription>0.4s</TraceDescription>
+  </TraceLine>
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Colors follow the line status.">
+
+<TokenTable rows={[
+  ['Title', 'text/secondary', 'Paragraph/P2; hover text/primary when the line is a link or button'],
+  ['Icon', 'icon/secondary', '16 px'],
+  ['Description', 'text/tertiary', 'Paragraph/P2, tabular numbers'],
+  ['Error', ['text/status/danger', 'text/status/danger'], 'Title and icon'],
+  ['Collapsible rule', 'border/secondary', '1 px, left of the detail'],
+  ['Focus ring', 'shape/trace/line', 'On the link, button or trigger that wraps the line'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Spacing between and inside lines.">
+
+<MeasureTable rows={[
+  ['Line gap', 'spacing/8', 'Icon, title and description'],
+  ['Row gap', 'spacing/8', 'Between lines in `Trace`'],
+  ['Trigger gap', 'spacing/4', 'Line to caret'],
+  ['Trailing icon gap', 'spacing/4', 'Title to trailing icon (8 px line gap pulled in by 4)'],
+  ['Detail top', 'spacing/8', 'Under the trigger'],
+  ['Detail bottom', 'spacing/4', ''],
+  ['Detail left', '—', '7 px offset, 1 px rule, 16 px padding'],
+]} />
+
+</Section>
+
+<Section title="States" description="`status` is `complete` (default), `running`, `error` or `pending`.">
+
+<Frame of={Stories.Statuses} caption="Running shimmers the title with Text Shimmer (solid under reduced motion). Pending is 60% opaque." />
+
+<Frame of={Stories.Collapsible} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Status → `TraceLine` `status`. Icon → `TraceIcon`. Title → `TraceTitle`. Description → `TraceDescription`. Collapsible → `TraceCollapsible` (`open`, `defaultOpen`, `onOpenChange`) with `TraceCollapsibleTrigger` and `TraceCollapsibleContent`. List → `Trace`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Use Trace for the steps an agent takes.">
+
+| Use | Instead of |
+|---|---|
+| One line per step: a tool call, a source, a file edit | A paragraph per step |
+| A collapsible for output longer than a line | Output printed inline |
+| `Trace` to group lines | Lines stacked with custom margins |
+
+- Wrap a line in a link or button to make it open a page or dialog.
+- Keep titles short; they truncate.
+
+</Section>
+
+<Section title="Examples" description="A full trace with reasoning, tool calls, an error and sources.">
+
+<Frame of={Stories.Example} />
+
+<Frame of={Stories.WithDescription} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<Trace><TraceLine><TraceIcon><Terminal /></TraceIcon><TraceTitle>Ran pnpm --version</TraceTitle></TraceLine></Trace>}
+  doText="Keep each step to one line."
+  dontExample={<Trace><TraceLine status="error"><TraceIcon><Terminal /></TraceIcon><TraceTitle>Failed</TraceTitle></TraceLine></Trace>}
+  dontText="Don’t mark a line as an error without saying what failed."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Touch target" description="Collapsible triggers are as tall as one text line (20 px). Add padding in the parent layout where touch use is expected.">
+
+<TouchTarget size={24}>
+  <Trace>
+    <TraceCollapsible>
+      <TraceCollapsibleTrigger>
+        <TraceLine><TraceIcon><Brain /></TraceIcon><TraceTitle>Thought for 5s</TraceTitle></TraceLine>
+      </TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>Detail</TraceCollapsibleContent>
+    </TraceCollapsible>
+  </Trace>
+</TouchTarget>
+
+</Section>
+
+<Section title="Keyboard" description="A collapsible trigger is a button.">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Toggles the detail'],
+  ['Tab', 'Moves to the next trigger or linked line'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+- The trigger is a `<button>` with `aria-expanded`; the detail is a region.
+- Icons are `aria-hidden`: the title carries the meaning, so do not rely on color alone for `error`; write it in the title.
+- A running title is a polite status region (Text Shimmer).
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'border/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

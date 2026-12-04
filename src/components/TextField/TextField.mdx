@@ -1,0 +1,197 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TextField.stories';
+import { TextField } from './TextField';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Text Field"
+  description="Text Field lets people enter a short piece of text: a name, an amount, an email."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Three styles with the same states and sizes. Use one style per form.">
+
+<TokenTable rows={[
+  ['outline', 'border/strong', 'Default for forms on white pages'],
+  ['filled', 'bg/secondary', 'Border on focus'],
+  ['underlined', 'border/strong', 'Bottom line only'],
+  ['Focus', 'border/focus', '2 px outline'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Field heights match Button: 32, 40 and 48 px. Fields with an inside label are taller.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
+  ['Inside label height', '—', 'sm and md 56 px · lg 64 px'],
+  ['Padding x', ['spacing/12', 'spacing/16'], 'sm and md 12 px · lg 16 px'],
+  ['Icon size', '—', 'sm 16 px · md and lg 20 px'],
+  ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
+  ['Corner radius', 'shape/text-field/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+]} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Info → `labelInfo`, Value and Placeholder → `value` and `placeholder`, Start icon and End icon → `startContent` and `endContent`, Description → `description`, FieldError → `errorMessage`. Text Field also accepts every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop, such as `onChange`, `type`, `name`, `validate` and `maxLength`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="One piece of information on a single line.">
+
+- Use a text field for **one piece of information on a single line**. For longer text over several lines use [Text Area](?path=/docs/forms-text-area--docs).
+- Text Field keeps the label, the field, the helper text and the error together. Use the bare [Input](#input) only when a visible label is provided another way.
+- Keep the label visible. A placeholder is an example, never the label.
+- Size the field to the expected input: short for a code, full width for an address.
+- Validate on blur or submit, not on every keystroke.
+- Use `endContent` for clear, show password or a unit; `startContent` for search or a currency symbol.
+
+</Section>
+
+<Section title="Choosing a variant" description="Three styles with the same states and sizes. Use one style per form.">
+
+| Variant | Use for | Field |
+|---|---|---|
+| `outline` | Default for forms on white pages | `border/strong` |
+| `filled` | Dense screens and fields on white cards | `bg/secondary`, border on focus |
+| `underlined` | Minimal forms, settings, inline editing | Bottom line only |
+
+<Frame of={Stories.AllStates} />
+
+</Section>
+
+<Section title="Sizes" description="Use `md` by default, `sm` in dense UI, `lg` on touch-first screens.">
+
+| Size | Height | Inside label height | Padding x | Icon | Text style |
+|---|---|---|---|---|---|
+| `sm` | 32 px | 56 px | `spacing/12` | 16 px | Paragraph/P2 |
+| `md` | 40 px | 56 px | `spacing/12` | 20 px | Paragraph/P2 |
+| `lg` | 48 px | 64 px | `spacing/16` | 20 px | Paragraph/P1 |
+
+</Section>
+
+<Section title="Label placement" description="The `outside` placement puts the label above the field and is the default for forms, especially long ones. `inside` places a small label at the top of the field.">
+
+`inside` saves vertical space in mobile flows with few fields. The label is the same element in both cases, so the accessible name does not change.
+
+<Frame of={Stories.InsideLabel} />
+
+</Section>
+
+<Section title="Label" description="The label names the control. Mark the minority: if most fields are required, mark the optional ones, and the other way round.">
+
+- `isRequired` adds a red asterisk. The asterisk is hidden from screen readers; the control itself is marked as required.
+- `isOptional` adds an “(optional)” suffix. It is part of the label text and is read aloud.
+- Write the label as a noun: “Email”, “Card number”. Put long explanations in helper text.
+- Explain the asterisk once at the top of the form: “Fields marked * are required.”
+- `labelInfo` adds an info icon after the label: a focusable button that opens a tooltip on hover and on focus. Use it only for extra detail.
+
+<Frame of={Stories.WithLabelInfo} />
+
+</Section>
+
+<Section title="Helper text" description="Text under the field: a hint, an error or a confirmation.">
+
+| Type | Prop | Use for |
+|---|---|---|
+| Description | `description` | Format or limits: “8+ characters, one number” |
+| Error | `errorMessage` with `isInvalid` | What went wrong and how to fix it |
+| Success | `HelperText type="success"` | Confirmation, only when it helps: “Username is available” |
+
+Error and success always show an icon (warning and check), so the meaning does not depend on colour; a description has no icon.
+
+The error shows only while the field is invalid. Help before the error, not only after, and keep each message to one sentence.
+
+<Frame of={Stories.LabelAndHelperText} />
+
+</Section>
+
+<Section title="Input" description="`Input` is the bare field without label or helper text: the same geometry, variants and sizes as Text Field.">
+
+Use it in table cells, inline editing, toolbars and inside composite controls. Because it has no label, always give it an `aria-label` or `aria-labelledby`.
+
+<Frame of={Stories.StandaloneInput} />
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><TextField label="Phone" placeholder="+7 900 000-00-00" /></div>}
+  doText="Show a label and an example."
+  dontExample={<div className="w-full max-w-240"><TextField aria-label="Phone" placeholder="Phone" /></div>}
+  dontText="Don’t rely on the placeholder alone: it disappears when people start typing."
+/>
+
+<DoDont
+  doExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="anna@mail" isInvalid errorMessage="Add the domain, for example anna@mail.com" /></div>}
+  doText="Say how to fix an error."
+  dontExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="anna@mail" isInvalid /></div>}
+  dontText="Don’t only paint the field red: colour alone does not explain the problem."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Text Field renders a native `<input>` through React Aria. The label, the description and the error are linked to it automatically.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the field'],
+  ['Shift + Tab', 'Moves focus to the previous control'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Label, description and error are read with the field.">
+
+- **Label.** The label is wired through `aria-labelledby` (or `<label for>`), also with `labelPlacement="inside"`. Without a `label`, pass `aria-label`.
+- **Description and error.** Both are linked with `aria-describedby`, so a screen reader reads them with the field. An invalid field gets `aria-invalid="true"`.
+- **Required.** `isRequired` sets `required` on the input; the asterisk is `aria-hidden`.
+- **Label info.** The info icon is a button with `aria-label="More info"`; it is reachable with Tab and its tooltip opens on focus.
+- **Icons.** Helper text icons are `aria-hidden`; the text carries the meaning. Decorative icons are hidden from assistive technology. An icon that acts, such as clear or show password, must be a button with an `aria-label`.
+- **Autocomplete.** Set `autoComplete`, `type` and `inputMode` (`email`, `tel`, `numeric`) to match the content.
+- **Disabled.** A disabled field is skipped by keyboard focus. Disabled text is exempt from contrast rules.
+
+</Section>
+
+<Section title="Focus" description="The field gets a 2 px `border/focus` outline on focus.">
+
+The outline appears on focus for every variant.
+
+</Section>
+
+<Section title="Contrast" description="The field border passes 3:1 for UI boundaries; the placeholder, the value and the helper text pass 4.5:1 in the light theme. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'border/strong', bg: 'bg/primary', min: 3 },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -1,0 +1,148 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
+import * as Stories from './ModelSelector.stories';
+import { ModelSelector } from './ModelSelector';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Model Selector"
+  description="A message box with two menus: one picks the model, the other the reasoning effort. An input group with a textarea and a bottom row."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Filled}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A textarea, and a row with Attach, Model, Effort and Send.">
+
+<Anatomy
+  parts={[
+    { part: 'textarea', name: 'Textarea', text: 'The message, 64 px minimum.', side: 'top' },
+    { part: 'button[aria-label="Attach files"]', name: 'Attach', text: 'Icon Button outline sm with a plus.', side: 'bottom' },
+    { part: 'button[aria-label^="Model"]', name: 'Model', text: 'Button outline sm with the current model and a caret.', side: 'bottom' },
+    { part: 'button[aria-label="Send"]', name: 'Send', text: 'Icon Button primary sm; disabled while empty.', side: 'bottom' },
+  ]}
+>
+  <ModelSelector providers={[{ name: 'OpenAI', models: [{ id: 'gpt-5', name: 'GPT-5' }] }]} />
+</Anatomy>
+
+</Section>
+
+<Section title="Tokens & specs" description="Input group, menus and buttons.">
+
+<TokenTable rows={[
+  ['Input group', ['bg/secondary', 'shape/model-selector/input-group'], 'no border; focus-visible border/focus'],
+  ['Textarea', 'text/placeholder', 'Paragraph/P2; padding spacing/12'],
+  ['Triggers', '—', 'Button outline sm, caret-down end icon'],
+  ['Effort label', 'text/secondary', 'Paragraph/P2 · Medium'],
+  ['Menus', '—', 'Menu size sm, Selection single; one group per provider with a separator'],
+  ['Attach, Send', '—', 'Icon Button outline / primary sm, radius/16'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes.">
+
+<MeasureTable rows={[
+  ['Width', '—', '512 px max'],
+  ['Textarea min height', '—', '64 px'],
+  ['Bottom row', '—', 'Padding 10 (no spacing token), gap spacing/8, triggers pushed right'],
+  ['Model menu', '—', '192 px wide, starts at the trigger, 4 px offset'],
+  ['Effort menu', '—', '144 px wide'],
+]} />
+
+</Section>
+
+<Section title="States" description="Empty, filled, and each menu open.">
+
+<Frame of={Stories.Playground} />
+
+<Frame of={Stories.Filled} />
+
+<Frame of={Stories.ModelMenuOpen} />
+
+<Frame of={Stories.EffortMenuOpen} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Open → `open` (`model`, `effort`, `null`; plus `defaultOpen`, `onOpenChange`). Filled → `canSend` (defaults to a non-empty message). Model → `providers`, `model`, `onModelChange`. Effort → `efforts`, `effort`, `onEffortChange`. Menu → one group per provider (single selection). Attach, Send → `onAttach`, `onSubmit`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Let people choose the model and the effort next to the message.">
+
+- Group models by provider, not one long flat list.
+- Show the current model name on the trigger.
+- The menu closes when a model is picked.
+
+</Section>
+
+<Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
+
+<DoDont
+  doExample={<ModelSelector providers={[{ name: 'OpenAI', models: [{ id: 'gpt-5', name: 'GPT-5' }] }]} />}
+  doText="Show the current model name on the trigger."
+  dontExample={<ModelSelector providers={[{ name: 'OpenAI', models: [{ id: 'model', name: 'Model' }] }]} />}
+  dontText="Don’t use a generic “Model” label."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Touch target" description="Triggers and icon buttons are 32 px high.">
+
+<TouchTarget size={24}>
+  <ModelSelector providers={[{ name: 'OpenAI', models: [{ id: 'gpt-5', name: 'GPT-5' }] }]} />
+</TouchTarget>
+
+</Section>
+
+<Section title="Keyboard" description="Enter sends; menus work with arrows.">
+
+<KeyTable rows={[
+  ['Enter', 'Sends the message'],
+  ['Shift + Enter', 'Adds a line'],
+  ['Enter / Space / ↓', 'Opens a menu from its trigger'],
+  ['↑ / ↓', 'Moves in the menu'],
+  ['Escape', 'Closes the menu'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="Roles and attributes.">
+
+| Part | Implementation |
+|---|---|
+| Trigger | `button` with `aria-haspopup="menu"` and `aria-label="Model: GPT-5"` |
+| Menu | `menu` with group labels; items are `menuitemradio` with `aria-checked` |
+| Attach, Send | Icon-only buttons with `aria-label` |
+
+</Section>
+
+<Section title="Contrast" description="Text passes WCAG AA. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

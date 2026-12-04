@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Key } from 'react-aria-components';
+import { MagnifyingGlass } from 'lucevias';
+import { ListBoxItem, ListBoxSection } from '../ListBox/ListBox';
+import { ComboBox } from './ComboBox';
+
+const meta = {
+  title: 'Selection/Combo Box',
+  component: ComboBox,
+  args: { label: 'Recipient bank', placeholder: 'Search banks', variant: 'outline', size: 'md', showToggle: true, showClear: true },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    menuTrigger: { control: 'inline-radio', options: ['focus', 'input', 'manual'] },
+    children: { control: false },
+    startContent: { control: false },
+  },
+  decorators: [(Story) => <div className="min-h-320 w-320"><Story /></div>],
+  parameters: { docs: { story: { inline: false, iframeHeight: 420 } } },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj; // loose: ComboBox is generic
+
+const options = (
+  <>
+    <ListBoxItem id="sber">Sberbank Online</ListBoxItem>
+    <ListBoxItem id="sbi">SBI Bank</ListBoxItem>
+    <ListBoxItem id="tinkoff">Tinkoff</ListBoxItem>
+    <ListBoxItem id="alfa">Alfa-Bank</ListBoxItem>
+    <ListBoxItem id="old" isDisabled>Closed bank</ListBoxItem>
+  </>
+);
+
+export const Playground: Story = { render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+
+export const Open: Story = { args: { defaultInputValue: 'Sb', defaultOpen: true, autoFocus: true }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Filled: Story = { args: { variant: 'filled', defaultInputValue: 'Tinkoff' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Underlined: Story = { args: { variant: 'underlined' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Small: Story = { args: { size: 'sm' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Large: Story = { args: { size: 'lg', defaultInputValue: 'Alfa-Bank' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const StartIcon: Story = { args: { startContent: <MagnifyingGlass /> }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Description: Story = { args: { description: 'Funds arrive within one day.' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Disabled: Story = { args: { isDisabled: true, defaultInputValue: 'Tinkoff' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Choose a bank from the list.' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const CustomValue: Story = { args: { allowsCustomValue: true, description: 'Type any bank name.' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+
+export const Empty: Story = { args: { defaultInputValue: 'Vxz', defaultOpen: true, autoFocus: true, listBoxProps: { emptyLabel: 'No banks match “Vxz”' } }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
+export const Loading: Story = { args: { defaultOpen: true, autoFocus: true, listBoxProps: { isLoading: true } }, render: (args) => <ComboBox {...args}>{[]}</ComboBox> };
+
+export const Sections: Story = {
+  args: { defaultOpen: true, autoFocus: true },
+  render: (args) => (
+    <ComboBox {...args}>
+      <ListBoxSection title="Russia"><ListBoxItem id="sber">Sberbank Online</ListBoxItem><ListBoxItem id="tinkoff">Tinkoff</ListBoxItem></ListBoxSection>
+      <ListBoxSection title="India"><ListBoxItem id="sbi">SBI Bank</ListBoxItem></ListBoxSection>
+    </ComboBox>
+  ),
+};
+
+export const Controlled: Story = {
+  render: (args) => {
+    const [key, setKey] = useState<Key | null>('tinkoff');
+    return <ComboBox {...args} selectedKey={key} onSelectionChange={setKey}>{options}</ComboBox>;
+  },
+};

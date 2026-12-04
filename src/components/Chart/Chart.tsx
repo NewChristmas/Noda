@@ -1,0 +1,226 @@
+import { useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import { Rectangle, ResponsiveContainer, useActiveTooltipLabel } from 'recharts';
+
+/*
+ * Shared foundation of every Noda chart (Line, Area, Bar, Composed, Pie, Radar, Radial).
+ * Colors are CSS variables passed as SVG attributes, so light/dark switch without a re-render.
+ */
+
+/** Number of series colors defined in tokens (`--color-chart-series-1..6`). */
+export const SERIES_COUNT = 6;
+
+/** Series color for a zero-based index, as a CSS variable string: `seriesColor(0)` is `var(--color-chart-series-1)`. Cycles after 6. */
+export function seriesColor(index: number): string {
+  return `var(--color-chart-series-${(index % SERIES_COUNT) + 1})`;
+}
+
+/** Neutral color for a comparison series (e.g. "Last month"). */
+export const comparisonColor = 'var(--text-color-tertiary)';
+
+/** Dash pattern Figma uses for a comparison series; pass it as `strokeDasharray`. */
+export const comparisonDash = '4 4';
+
+const query = '(prefers-reduced-motion: reduce)';
+const subscribe = (cb: () => void) => {
+  const m = window.matchMedia(query);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
+
+/** True when the user asked for reduced motion. Updates live. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+}
+
+/**
+ * Value for Recharts' `isAnimationActive`. Pass `animate={false}` to force it off; reduced motion always turns it off.
+ * Recharts paints the final state at once when it is off.
+ */
+export function useChartAnimation(animate = true): boolean {
+  return animate && !usePrefersReducedMotion();
+}
+
+/** Axis label style: Caption C2, text/secondary. Used inside `tick`. */
+export const axisTick = { fill: 'var(--text-color-secondary)', fontSize: 12 } as const;
+
+/** Spread on `<CartesianGrid>`: horizontal lines only, border/secondary. */
+export const gridProps = { vertical: false, stroke: 'var(--border-color-secondary)' } as const;
+
+/** Spread on the category `<XAxis>`: no ticks, border/primary baseline. Add `dataKey`. */
+export const xAxisProps = { tickLine: false, axisLine: { stroke: 'var(--border-color-primary)' }, tick: axisTick, tickMargin: 8 } as const;
+
+/** Spread on the value `<YAxis>`: no line or ticks, compact labels ("25K"), starts at zero. */
+export const yAxisProps = {
+  tickLine: false,
+  axisLine: false,
+  tick: axisTick,
+  width: 40,
+  domain: [0, 'auto'],
+  tickFormatter: (v: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(v),
+} as const;
+
+/** Spread on `<Tooltip>` for cartesian charts: crosshair border/strong, 12 px from the pointer, no animation. */
+export const tooltipProps = {
+  cursor: { stroke: 'var(--border-color-strong)', strokeWidth: 1 },
+  offset: 12,
+  isAnimationActive: false,
+  wrapperStyle: { outline: 'none', zIndex: 1 },
+} as const;
+
+/** Hover marker for a line/area series: 10 px dot with a 2 px `bg/primary` ring. */
+export const activeDot = (color: string) => ({ r: 5, fill: color, stroke: 'var(--background-color-primary)', strokeWidth: 2 });
+
+/** Plot margins so the last x label and the top grid line are not clipped. */
+export const chartMargin = { top: 8, right: 12, bottom: 0, left: 0 } as const;
+
+export interface LegendItem {
+  name: string;
+  /** CSS color, usually `seriesColor(i)`. */
+  color: string;
+  /** Dashed marker for a comparison series. */
+  dashed?: boolean;
+  /** `line` (default, a 12 px stroke) or `square` (8 px, for bars and slices). */
+  marker?: 'line' | 'square';
+}
+
+/** Legend as real text above the chart (Figma "Legend"). Marker plus name; color is never the only carrier because the name is always shown. */
+export function ChartLegend({ items, className = '' }: { items: LegendItem[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap items-center gap-x-16 gap-y-4 text-c2 font-normal text-secondary ${className}`}>
+      {items.map(({ name, color, dashed, marker = 'line' }) => (
+        <li key={name} className="flex items-center gap-8">
+          {marker === 'square' ? (
+            <span aria-hidden className="size-8 rounded-2" style={{ background: color }} />
+          ) : (
+            <span aria-hidden className="w-12 border-t-2" style={{ borderColor: color, borderStyle: dashed ? 'dashed' : 'solid' }} />
+          )}
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export interface ChartDataTableProps {
+  /** Table caption, e.g. "Spending and income by month". */
+  caption: string;
+  data: Record<string, unknown>[];
+  /** Key of the category (x) value. */
+  xKey: string;
+  series: { key: string; name: string }[];
+  /** Formats a cell value. */
+  format?: (value: number) => ReactNode;
+  /** Header of the category column. */
+  xLabel?: string;
+}
+
+/** Visually hidden table with the same values as the chart (the Figma accessibility fallback). */
+export function ChartDataTable({ caption, data, xKey, series, format = (v) => String(v), xLabel = '' }: ChartDataTableProps) {
+  return (
+    <table className="sr-only">
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{xLabel}</th>
+          {series.map((s) => <th key={s.key} scope="col">{s.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((row, i) => (
+          <tr key={i}>
+            <th scope="row">{String(row[xKey])}</th>
+            {series.map((s) => <td key={s.key}>{row[s.key] == null ? '' : format(row[s.key] as number)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export interface ChartProps {
+  /** Accessible name of the chart; state the trend ("Spending rose from 42K in January to 88K in November"). */
+  label: string;
+  /** Plot height in px. The width follows the parent. Default 240. */
+  height?: number;
+  /** Rendered above the plot, outside the labelled figure: usually a `ChartLegend`. */
+  legend?: ReactNode;
+  /** Rendered after the plot: usually a `ChartDataTable`. */
+  fallback?: ReactNode;
+  className?: string;
+  /** One Recharts chart element (`<LineChart>`, `<BarChart>`, `<PieChart>`...). It must not set its own width or height. */
+  children: ReactElement;
+}
+
+/**
+ * Container of every chart: responsive (fills the parent's width), a labelled `role="figure"`, legend above, hidden data table below.
+ * The Recharts svg inside is focusable (its `accessibilityLayer`, on by default): arrow keys move the active point and show the tooltip.
+ * Every chart must leave `accessibilityLayer` on and must not wrap the plot in `role="img"` (axe: nested-interactive).
+ * The first paint already has a size (`initialDimension`), so snapshots do not flash an empty plot.
+ */
+export function Chart({ label, height = 240, legend, fallback, className = '', children }: ChartProps) {
+  return (
+    <div className={`flex w-full flex-col gap-12 ${className}`}>
+      {legend}
+      <div role="figure" aria-label={label} style={{ height }} className="w-full rounded-4 [&_.recharts-surface:focus-visible]:focus-ring">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height }}>
+          {children}
+        </ResponsiveContainer>
+      </div>
+      {fallback}
+    </div>
+  );
+}
+
+export interface CartesianSeries {
+  /** Key of the value in each `data` row. */
+  key: string;
+  /** Legend, tooltip and table name. */
+  name: string;
+  /** CSS color. Defaults to `seriesColor(index)`; a filter must not repaint it, so index by the full series list. */
+  color?: string;
+  /** Figma "comparison": dashed line, e.g. `comparisonDash`. */
+  strokeDasharray?: string;
+}
+
+/** Props shared by the cartesian charts (Line, Area, Bar, Composed). Names follow the Figma "Figma property → Code" tables. */
+export interface CartesianChartProps {
+  /** Figma "Series": rows, e.g. `[{ month: 'Jan', spending: 42000 }]`. */
+  data: Record<string, unknown>[];
+  /** Series to draw (one to three in Figma), in legend order. */
+  series: CartesianSeries[];
+  /** Key of the category value in each row. Default `x`. */
+  xKey?: string;
+  /** Figma "State": index of the point shown as hovered (crosshair, markers, tooltip). Leave undefined for the default state. */
+  activeIndex?: number;
+  /** Figma "Legend". Default true. */
+  legend?: boolean;
+  /** Figma "Grid". Default true. */
+  grid?: boolean;
+  /** Accessible name; state the trend. */
+  label: string;
+  height?: number;
+  /** Formats values in the tooltip and the table. */
+  valueFormatter?: (value: number) => ReactNode;
+  /** Formats the tooltip title (the x value). */
+  labelFormatter?: (label: ReactNode) => ReactNode;
+  /** Formats y-axis labels. Default compact ("25K"). */
+  tickFormatter?: (value: number) => string;
+  /** Set false to skip the draw-in animation (reduced motion already does). */
+  animate?: boolean;
+  className?: string;
+}
+
+/** Legend items for a list of series, colored by position. */
+export function legendItems(series: CartesianSeries[], marker?: LegendItem['marker']): LegendItem[] {
+  return series.map((s, i) => ({ name: s.name, color: s.color ?? seriesColor(i), dashed: !!s.strokeDasharray, marker }));
+}
+
+/**
+ * `shape` for `<Bar>` (pass as an element: `shape={<DimmedBar xKey={xKey} />}`): while a category is active (hover, `activeIndex` or arrow keys)
+ * every other bar drops to 40% opacity (Figma "Hover"). Recharts passes the rest.
+ */
+export function DimmedBar({ xKey, ...props }: { xKey: string } & Record<string, any>) {
+  const active = useActiveTooltipLabel();
+  const dim = active != null && props.payload?.[xKey] !== active;
+  return <Rectangle {...props} fillOpacity={dim ? 0.4 : 1} />;
+}
