@@ -1,0 +1,94 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SankeyChartCard.stories';
+import { SankeyChartCard } from './SankeyChartCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Sankey Chart Card"
+  description="Shows how a total splits into parts, with flows from sources to targets."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Preview}
+  previewHeight={420}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`. State → `active` (id of the highlighted source, controlled; `defaultActive` and `onActiveChange` for the rest). Axis labels → `axisLabels` (texts in `sourceAxisLabel` and `targetAxisLabel`). Data: `sources`, `targets` and `links`; bar heights follow the sum of each node's flows.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Hover} caption="State hover: the Focus flows stay, the other sources fade, the header shows Focus." />
+
+<Frame of={Stories.NoAxisLabels} caption="Without axis labels." />
+
+</Section>
+
+<Section title="Anatomy" description="Tokens and measurements.">
+
+<Anatomy
+  parts={[
+    { part: 'svg', name: 'Flows', text: 'Source colour at 30% opacity; 50% for the active source, 6% for the rest.' },
+    { part: 'button', name: 'Source', text: 'Bar and label; hover or focus highlights it.', side: 'left' },
+  ]}
+>
+  <div className="p-24"><SankeyChartCard {...Stories.default.args} axisLabels={false} className="w-480" /></div>
+</Anatomy>
+
+<TokenTable rows={[
+  ['Card surface', ['bg/secondary', 'chart-card/container'], 'spacing/16, gap spacing/12; 672 px wide by default'],
+  ['Source bar', ['chart/series-1…6', 'sankey-chart-card/node'], '8 px wide, 12 px between bars'],
+  ['Target bar', ['icon/tertiary', 'sankey-chart-card/node'], '8 px wide, 8 px between bars'],
+  ['Flow', 'chart/series-1…6', 'Bézier band; opacity 0.3, active 0.5, others 0.06'],
+  ['Source label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and value, right aligned; others 40% when a source is active'],
+  ['Target label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and share'],
+  ['Axis labels', 'text/tertiary', 'Paragraph/P3'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When a Sankey fits.">
+
+- A total split into parts, with a second level that shows where each part goes.
+- Keep to about five sources and eight targets; beyond that the flows blur.
+- Use source colours from `chart/series-N`; targets stay neutral.
+- Put the total in the header and the share of each target in its label.
+- For a single split without flows, use a Radial or Funnel card.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The card is a group named by its title; the chart itself is hidden from assistive technology.
+- A hidden list names every flow (`formatLink`), so no value depends on colour or geometry.
+- Each source is a button: Tab moves between sources, focus highlights it, and the headline (a polite live region) announces it.
+- Motion is limited to opacity and respects reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Light theme, on the card surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/tertiary', bg: 'bg/secondary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

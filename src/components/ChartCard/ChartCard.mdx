@@ -1,0 +1,98 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ChartCard.stories';
+import { ChartCard } from './ChartCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Chart Card"
+  description="Header and tile shared by the chart cards."
+  status="stable"
+  updated="November 2026"
+  of={Stories.Preview}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Header and tile properties, reused by every chart card.">
+
+Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta` (and `deltaTrend`), Range → `range` / `ranges`. Tile: Layout → `layout` (`label-first`, `value-first`), Label / Value → `label` / `value`, Swatch → `color`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.WithUnit} caption="Header with a unit." />
+
+<Frame of={Stories.TileLabelFirst} caption="Tile, label first." />
+
+<Frame of={Stories.TileValueFirst} caption="Tile, value first." />
+
+</Section>
+
+<Section title="Anatomy" description="Tokens and measurements.">
+
+<Anatomy
+  parts={[
+    { part: '[aria-live]', name: 'Headline', text: 'Value, optional unit and Trend Chip.' },
+    { part: 'button', name: 'Range', text: 'Select with a calendar icon.', side: 'right' },
+  ]}
+>
+  <div className="p-24"><ChartCard title="Revenue per account" headline="742" delta="6.8%" ranges={['This quarter', 'This month']} className="w-360" /></div>
+</Anatomy>
+
+<TokenTable rows={[
+  ['Card surface', ['bg/secondary', 'chart-card/container'], 'spacing/16, gap spacing/12'],
+  ['Title', 'text/secondary', 'Paragraph/P2'],
+  ['Headline', 'text/primary', 'Header/H3; unit Paragraph/P3 text/secondary; gap spacing/8'],
+  ['Trend', '—', 'Trend Chip soft sm'],
+  ['Range', '—', 'Select outline sm, start icon calendar, 152 px wide'],
+  ['Tile', ['bg/primary', 'chart-card/tile'], 'spacing/8 × 12, gap spacing/2'],
+  ['Tile swatch', 'chart/series-1', '10 × 10, radius/2'],
+  ['Tile label and value', ['text/secondary', 'text/primary'], 'P2 and P2 · Medium'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Use these parts only inside chart cards.">
+
+- Header of any chart card, not Widget, which is for non-chart dashboard blocks.
+- Per-series summary under a chart, not KPI, which is for standalone metrics.
+- Keep the headline short; units go in Unit, not in Value.
+- One tile per series, in legend order.
+- Show Range only when the data can change period.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The card is a group named by its title.
+- The headline is a polite live region when it follows hover or focus.
+- Range is a Select with the accessible name “Period”.
+- Tiles are plain text; the swatch is decorative (`aria-hidden`).
+
+</Section>
+
+<Section title="Contrast" description="Light theme, on the card surface and on tiles.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/secondary', bg: 'bg/primary', min: 4.5 },
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

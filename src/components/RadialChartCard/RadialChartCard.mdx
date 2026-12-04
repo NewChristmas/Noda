@@ -1,0 +1,79 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './RadialChartCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Radial Chart Card"
+  description="Radial Chart in a card: up to three rings, a gauge or one thick ring, with a tile per ring."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Variant → `variant` (`rings`, `gauge`, `solid`), Tiles → `tiles`. Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Rings} caption="Up to three rings, the first outermost." />
+
+<Frame of={Stories.Gauge} caption="Half circle, opening at the bottom." />
+
+<Frame of={Stories.Solid} caption="One thick ring." />
+
+</Section>
+
+<Section title="Tokens" description="Colours are semantic tokens; shapes follow the shape mode.">
+
+<TokenTable rows={[
+  ['Card', ['bg/secondary', 'chart-card/container'], '448 px wide, spacing/16, gap spacing/12'],
+  ['Ring', 'chart/series-1…3', 'By position; Radial Chart size lg (220 px); solid thickness 36 px'],
+  ['Track', 'bg/primary', 'Behind each ring'],
+  ['Centre value', 'text/primary', 'Single ring only, with the caption in text/secondary'],
+  ['Tile', ['bg/primary', 'chart-card/tile'], 'See Chart Card'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- Progress toward a goal; rings for parts of one whole, gauge or solid for a single value.
+- Use rings only with up to three values.
+- Tiles carry the exact values; the rings carry the proportion.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The chart is a figure named by `chartLabel`: state every ring.
+- A hidden data table lists each ring.
+- The tiles repeat the values as text, so colour is never the only cue.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

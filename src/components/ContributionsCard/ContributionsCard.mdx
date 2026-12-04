@@ -1,0 +1,92 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ContributionsCard.stories';
+import { ContributionsCard } from './ContributionsCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Contributions Card"
+  description="Shows a year of daily activity as a grid, with summary stats and a period switch."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Preview}
+  previewHeight={360}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`. Stats → `stats` (tiles, value first). Period → `period` (`defaultPeriod`, `onPeriodChange`, options in `periods`). Data: `weeks` (seven levels from 0 to 4 per week) and `months`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Yearly} caption="Period set to yearly." />
+
+<Frame of={Stories.FewStats} caption="Two stats." />
+
+</Section>
+
+<Section title="Anatomy" description="Tokens and measurements.">
+
+<Anatomy
+  parts={[
+    { part: '[role=img]', name: 'Grid', text: 'One column per week, one cell per day.' },
+    { part: '[role=radiogroup]', name: 'Period', text: 'Ghost segmented control, small.', side: 'right' },
+  ]}
+>
+  <div className="p-24"><ContributionsCard {...Stories.default.args} className="w-672" /></div>
+</Anatomy>
+
+<TokenTable rows={[
+  ['Card surface', ['bg/secondary', 'chart-card/container'], 'spacing/16, gap spacing/12; 672 px wide by default'],
+  ['Stats', ['bg/primary', 'chart-card/tile'], 'Chart Card Tile, value first, no swatch, gap spacing/8'],
+  ['Section label', 'text/secondary', 'Paragraph/P2 · Medium'],
+  ['Period', '—', 'Segmented Control sm, ghost, 240 px wide'],
+  ['Cell', ['bg/primary', 'contributions-card/cell'], '10 × 10 px, 2 px gap'],
+  ['Cell level 1 to 4', 'chart/series-4', 'Opacity 0.3, 0.5, 0.75 and 1'],
+  ['Month labels', 'text/tertiary', 'Paragraph/P3, spread evenly'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- A long history of daily counts; for a single month with a selection, use Most Active Days.
+- Levels are relative: map counts to 0 to 4 before passing them.
+- Keep the stats to four or fewer and in the same order as the importance.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The grid is one image named by `gridLabel`; put the numbers that matter in the stats and the headline.
+- The period switch is a radio group named “Period” with arrow-key navigation.
+- Level is shown by opacity only; the stats carry the values for assistive technology.
+
+</Section>
+
+<Section title="Contrast" description="Light theme, on the card surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/tertiary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

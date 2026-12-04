@@ -21,6 +21,8 @@ export interface RadialChartProps {
   legend?: boolean;
   /** Figma "Gauge": half circle, opening at the bottom. */
   gauge?: boolean;
+  /** Ring thickness in px; overrides the size default (the Radial Chart Card "solid" variant uses 36). */
+  thickness?: number;
   /** Caption under the centre value of a single ring. Default "of limit". */
   centerLabel?: string;
   /** Accessible name; state every ring ("Groceries limit 72% used"). */
@@ -30,14 +32,14 @@ export interface RadialChartProps {
 }
 
 const diameter: Record<RadialChartSize, number> = { md: 160, lg: 220 };
-const thickness = { single: { md: 14, lg: 18 }, multi: { md: 10, lg: 14 } };
+const thicknessBySize = { single: { md: 14, lg: 18 }, multi: { md: 10, lg: 14 } };
 const gap = 4;
 
 /** Progress toward a goal as rings, from 12 o'clock clockwise. */
-export function RadialChart({ data, size = 'md', legend = true, gauge = false, centerLabel = 'of limit', label, animate, className = '' }: RadialChartProps) {
+export function RadialChart({ data, size = 'md', legend = true, gauge = false, thickness, centerLabel = 'of limit', label, animate, className = '' }: RadialChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   const d = diameter[size];
-  const t = thickness[data.length > 1 ? 'multi' : 'single'][size];
+  const t = thickness ?? thicknessBySize[data.length > 1 ? 'multi' : 'single'][size];
   const r = d / 2;
   const height = gauge ? r : d;
   // Recharts puts the first row innermost; the first ring is the outermost in Figma.

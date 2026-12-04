@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './MostActiveDaysCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Most Active Days Card"
+  description="A month of daily activity rings with a month switcher and a selectable day."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Month nav → `monthNav`, Unit → `unit`, Selected date → `selectedDate` (with `defaultSelectedDate` and `onSelectedDateChange`). Also `month` / `defaultMonth` / `onMonthChange`, and `data` (ring progress by date). Header: Title → `title`, Value → `headline`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Playground} caption="July with data for the first ten days." />
+
+<Frame of={Stories.Selected} caption="A selected day." />
+
+<Frame of={Stories.NoMonthNav} caption="Without the month buttons." />
+
+</Section>
+
+<Section title="Tokens" description="Colours are semantic tokens; shapes follow the shape mode.">
+
+<TokenTable rows={[
+  ['Card', ['bg/secondary', 'chart-card/container'], '352 px wide, spacing/16, gap spacing/12'],
+  ['Calendar panel', ['bg/primary', 'chart-card/tile'], 'spacing/16'],
+  ['Month nav', ['bg/primary', 'chart-card/tile'], 'Two ghost icon buttons and the month name'],
+  ['Day', 'most-active-days-card/day', 'Number P2 and three rings; days without data are dimmed'],
+  ['Selected day', 'text/primary', '1 px outline'],
+  ['Rings', 'chart/series-6, 3, 1', 'Outer to inner; track at 15% opacity'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- Daily progress over one month with up to three measures per day.
+- Show the month total in the header; use Unit for what it counts.
+- Hide the month buttons when the month is fixed.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- Days are a radio group (arrow keys move, one can be selected); each is named with its date and ring values.
+- Previous and next month are labelled buttons; the month name is a polite live region.
+- Ring colour is not the only cue: values are in each day's name.
+- Focus uses the focus ring; transitions are off with reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

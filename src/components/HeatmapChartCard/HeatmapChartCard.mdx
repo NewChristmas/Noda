@@ -1,0 +1,90 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './HeatmapChartCard.stories';
+import { HeatmapChartCard } from './HeatmapChartCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Heatmap Chart Card"
+  description="Shows how a value varies across two dimensions, such as day and hour."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Preview}
+  previewHeight={360}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`. State → `active` (`{ row, column }` of the highlighted cell, controlled; `defaultActive` and `onActiveChange` for the rest). Legend → `legend` (texts in `legendLabels`). Data: `rows` (`label`, `values`) and `columns`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Hover} caption="State hover: the cell gets a stroke, its row and column labels darken and the header shows its value." />
+
+<Frame of={Stories.NoLegend} caption="Without legend." />
+
+</Section>
+
+<Section title="Anatomy" description="Tokens and measurements.">
+
+<Anatomy
+  parts={[
+    { part: '[role=gridcell]', name: 'Cell', text: 'Intensity is its value against the largest value.' },
+    { part: '[role=rowheader]', name: 'Row label', text: 'Darkens with the active cell.', side: 'left' },
+  ]}
+>
+  <div className="p-24"><HeatmapChartCard {...Stories.default.args} className="w-448" /></div>
+</Anatomy>
+
+<TokenTable rows={[
+  ['Card surface', ['bg/secondary', 'chart-card/container'], 'spacing/16, gap spacing/12; 448 px wide by default'],
+  ['Cell', ['chart/series-1', 'heatmap-chart-card/cell'], '20 px high, 4 px gap; opacity follows the value'],
+  ['Active cell', ['chart/series-1', 'text/primary'], 'Full intensity, 2 px outside stroke'],
+  ['Labels', ['text/tertiary', 'text/primary'], 'Paragraph/P3; active row and column text/primary'],
+  ['Legend', ['chart/series-1', 'text/tertiary'], 'Five 10 px steps at 12, 34, 56, 78 and 100%'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When a heatmap fits.">
+
+- Patterns across two categories, such as weekdays by hour; not exact values.
+- One hue only; intensity carries the value, so keep the legend unless the unit is obvious.
+- Show the exact value in the header on hover or focus.
+- Keep columns to about a dozen; label every second one on narrow cards (`labelEvery`).
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The grid is a `grid` with row headers; every cell has a name with its value, so colour is never the only cue.
+- One cell is in the tab order; arrow keys move between cells and the header (a polite live region) follows.
+- Hover and keyboard focus show the same highlight.
+
+</Section>
+
+<Section title="Contrast" description="Light theme, on the card surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/tertiary', bg: 'bg/secondary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

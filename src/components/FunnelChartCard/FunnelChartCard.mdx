@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './FunnelChartCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Funnel Chart Card"
+  description="Steps of a flow as segments whose height follows the value, with a share badge on each and a tile per step."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Shape → `shape` (`eased`, `sharp`), Mono → `mono`, Tiles → `tiles`. Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Eased} caption="Flat steps with eased transitions and soft halos." />
+
+<Frame of={Stories.Sharp} caption="Straight edges between steps." />
+
+<Frame of={Stories.EasedMono} caption="One neutral colour." />
+
+<Frame of={Stories.SharpMono} caption="Sharp, one neutral colour." />
+
+</Section>
+
+<Section title="Tokens" description="Colours are semantic tokens; shapes follow the shape mode.">
+
+<TokenTable rows={[
+  ['Card', ['bg/secondary', 'chart-card/container'], '672 px wide, spacing/16, gap spacing/12'],
+  ['Segments', 'chart/series-3, 1, 4, 6', 'By step; mono uses bg/inverse'],
+  ['Divider', 'bg/secondary', '2 px between steps'],
+  ['Share badge', ['bg/primary', 'text/primary'], 'Caption C2 · Medium, value against the first step'],
+  ['Tile', ['bg/primary', 'chart-card/tile'], 'See Chart Card'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- Ordered stages where each is a subset of the previous one.
+- Two to six steps.
+- Use Mono when the colours would suggest a meaning the steps do not have.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The funnel is an image named by `chartLabel`; a hidden table lists value and share for each step.
+- Share badges are decorative; the tiles and table carry the values.
+- Segments are not interactive.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

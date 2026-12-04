@@ -1,0 +1,85 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ScatterChartCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Scatter Chart Card"
+  description="Points of several series on two axes, with a stat tile per series. A point that is hovered or focused becomes the header."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Bubble → `bubble`, State → `active` (`{ series, point }`, with `defaultActive` and `onActiveChange`), Tiles → `tiles`. Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Playground} caption="Bubble on, default." />
+
+<Frame of={Stories.NoBubble} caption="Bubble off: uniform dots." />
+
+<Frame of={Stories.Hover} caption="State hover: the point name and value in the header, other series dimmed." />
+
+<Frame of={Stories.HoverNoBubble} caption="Hover without bubbles." />
+
+</Section>
+
+<Section title="Tokens" description="Colours are semantic tokens; shapes follow the shape mode.">
+
+<TokenTable rows={[
+  ['Card', ['bg/secondary', 'chart-card/container'], '576 px wide, spacing/16, gap spacing/12'],
+  ['Dot', 'chart/series-1…6', 'By series; radius from `z` with Bubble, 4 px without'],
+  ['Active dot', 'text/primary', '2 px ring; other series at 35% opacity, their tiles at 40%'],
+  ['Grid', 'border/secondary', 'Dashed horizontal lines'],
+  ['Axis labels', 'text/secondary', 'Caption C2'],
+  ['Tile', ['bg/primary', 'chart-card/tile'], 'See Chart Card'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- Relationship between two measures across groups, not a trend over time (use Line Chart).
+- Up to three series, one colour each; the tile row is the legend.
+- Turn Bubble on only when a third measure matters.
+- Keep point names short; they become the header title.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The chart is a figure named by `label`; each point is a focusable image named with its name, series and values.
+- Pointer hover and keyboard focus do the same: the header updates and is announced (polite live region).
+- A hidden data table lists every point.
+- Dimming is paired with the header text, so colour is never the only cue; the active dot also gets a ring.
+- Transitions are off with reduced motion.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/secondary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

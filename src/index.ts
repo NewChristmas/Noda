@@ -129,6 +129,7 @@ export { ComposedChart, type ComposedChartProps } from './components/ComposedCha
 export { PieChart, type PieChartProps, type PieSlice } from './components/PieChart/PieChart';
 export { RadarChart, type RadarChartProps } from './components/RadarChart/RadarChart';
 export { RadialChart, type RadialChartProps, type RadialRing, type RadialChartSize } from './components/RadialChart/RadialChart';
+export { ChartCard, ChartCardHeader, ChartCardTile, ChartCardTiles, type ChartCardProps, type ChartCardHeaderProps, type ChartCardTileProps, type ChartCardTilesProps, type ChartCardTileLayout, type ChartCardRange } from './components/ChartCard/ChartCard';
 // Phase 9: AI.
 export { TextShimmer, type TextShimmerProps, type TextShimmerTone, type TextShimmerSize, type TextShimmerPhase } from './components/TextShimmer/TextShimmer';
 export { ChatLoader, type ChatLoaderProps, type ChatLoaderType, type ChatLoaderSize } from './components/ChatLoader/ChatLoader';
@@ -161,3 +162,14 @@ export { StackTrace, type StackTraceProps, type StackFrame } from './components/
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export { TestResults, TestSuite, Test, type TestResultsProps, type TestSuiteProps, type TestProps } from './components/TestResults/TestResults';
 export { FileTree, FileTreeFolder, FileTreeFile, type FileTreeProps, type FileTreeFolderProps, type FileTreeFileProps } from './components/FileTree/FileTree';
+export { ScatterChartCard } from './components/ScatterChartCard/ScatterChartCard';
+export type { ScatterChartCardProps, ScatterSeries, ScatterPoint, ScatterActive } from './components/ScatterChartCard/ScatterChartCard';
+export { RadialChartCard } from './components/RadialChartCard/RadialChartCard';
+export type { RadialChartCardProps, RadialChartCardVariant } from './components/RadialChartCard/RadialChartCard';
+export { FunnelChartCard } from './components/FunnelChartCard/FunnelChartCard';
+export type { FunnelChartCardProps, FunnelStep, FunnelShape } from './components/FunnelChartCard/FunnelChartCard';
+export { MostActiveDaysCard } from './components/MostActiveDaysCard/MostActiveDaysCard';
+export type { MostActiveDaysCardProps, DayRings } from './components/MostActiveDaysCard/MostActiveDaysCard';
+export { SankeyChartCard, type SankeyChartCardProps, type SankeyNode, type SankeyLink } from './components/SankeyChartCard/SankeyChartCard';
+export { HeatmapChartCard, type HeatmapChartCardProps, type HeatmapRow, type HeatmapCell } from './components/HeatmapChartCard/HeatmapChartCard';
+export { ContributionsCard, type ContributionsCardProps, type ContributionLevel, type ContributionsPeriod } from './components/ContributionsCard/ContributionsCard';
