@@ -163,7 +163,7 @@ Storybook opens at <http://localhost:6006>, with **Theme** and **Shape** switche
 
 ### Contributing
 
-Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.mdx`, and is exported from [`src/index.ts`](src/index.ts). The rules every component meets are in [ROADMAP.md](ROADMAP.md) (Definition of Done) and [`.claude/component-brief.md`](.claude/component-brief.md). Animations are designed in the Figma timeline first; code follows its timing and easing.
+Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.mdx`, and is exported from [`src/index.ts`](src/index.ts). The rules every component meets are in [ROADMAP.md](ROADMAP.md) (Definition of Done). Animations are designed in the Figma timeline first; code follows its timing and easing.
 
 ### Troubleshooting
 
