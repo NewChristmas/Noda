@@ -21,7 +21,7 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 - [Installation](#installation) — add Noda UI to a React app.
 - [Use a component](#use-a-component) — your first component in a few lines.
 - [Theming](#theming) — themes, shape modes and tokens.
-- [Development](#development) — run the docs site, tests and builds in this repository.
+- [Development](#development) — run the documentation, tests and builds locally.
 
 ---
 
@@ -145,7 +145,7 @@ npm install
 npm run storybook
 ```
 
-The docs site opens at <http://localhost:6006>, with **Theme** and **Shape** switches in the toolbar.
+This runs the documentation locally at <http://localhost:6006> while you work on components; the toolbar switches **Theme** and **Shape**. The published version is at [newchristmas.github.io/Noda](https://newchristmas.github.io/Noda/).
 
 | Command | What it does |
 |---|---|

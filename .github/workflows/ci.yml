@@ -15,15 +15,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook
-      # Visual regression. Linux baselines missing from the repo are written here and uploaded: commit them once.
-      - run: npm run test:visual
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: visual
-          path: |
-            visual/**/*-linux.png
-            playwright-report
+      # Screenshot baselines are recorded on macOS (*-darwin.png) and compared locally with `npm run test:visual`;
+      # on Linux CI only check that every docs page renders without errors.
+      - run: npx playwright test -g "docs "
       - uses: actions/upload-artifact@v4
         with:
           name: storybook-static

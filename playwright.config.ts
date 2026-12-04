@@ -12,7 +12,7 @@ export default defineConfig({
   // Reduced motion: JS-driven animations (Recharts draw-in) render their final frame at once.
   use: { baseURL: 'http://127.0.0.1:6007', browserName: 'chromium', contextOptions: { reducedMotion: 'reduce' } },
   webServer: {
-    command: 'npx vite preview --outDir storybook-static --port 6007 --strictPort',
+    command: 'npx vite preview --outDir storybook-static --host 127.0.0.1 --port 6007 --strictPort',
     url: 'http://127.0.0.1:6007/index.json',
     reuseExistingServer: !process.env.CI,
   },
