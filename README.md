@@ -33,9 +33,6 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 - No CSS tooling is required in your app: Noda ships its compiled CSS.
 - The [Inter](https://fonts.google.com/specimen/Inter), [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) and [Google Sans Code](https://fonts.google.com/specimen/Google+Sans+Code) fonts, loaded by your app.
 
-> [!NOTE]
-> Noda UI is not on npm yet. Until it is, install it from a local build: run `npm run build && npm pack` in this repository and `npm install ./noda-ui-0.1.0.tgz` in your app.
-
 ### Install
 
 ```bash
