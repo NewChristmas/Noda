@@ -1,6 +1,6 @@
 import { useState, type Key, type ReactNode } from 'react';
-import { PlusCircle } from 'lucevias';
-import { DropIndicator, GridList, GridListItem, useDragAndDrop, type Selection } from 'react-aria-components';
+import { DotsSixVertical, PlusCircle } from 'lucevias';
+import { Button as AriaButton, DropIndicator, GridList, GridListItem, useDragAndDrop, type Selection } from 'react-aria-components';
 import { Avatar, AvatarGroup } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -175,6 +175,14 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
               textValue={card.title}
               className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:inset-ring-(--border-color-status-info) data-selected:bg-status-info-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
             >
+              {/* Keyboard / screen-reader drag source; hidden for pointer users, who drag the whole card. */}
+              <AriaButton
+                slot="drag"
+                aria-label={`Move ${card.title}`}
+                className="absolute top-8 right-8 flex size-24 items-center justify-center rounded-8 bg-primary text-icon-secondary opacity-0 outline-none data-focus-visible:opacity-100 data-focus-visible:focus-ring [&_svg]:size-16"
+              >
+                <DotsSixVertical aria-hidden />
+              </AriaButton>
               <CardContent card={card} size={size} />
             </GridListItem>
           )}

@@ -132,7 +132,7 @@ export function ToastRegion({ queue = toastQueue, 'aria-label': label = 'Notific
             className={[
               // Figma: pl-16 pr-12 py-12, centred, 58 px. Radius capped at half the two-line height (34 px): 1-2 lines stay a pill as in Figma, taller toasts get corners instead of an oval.
               'flex w-full items-center gap-12 rounded-[min(var(--shape-toast-container),34px)] py-12 pr-12 pl-16 shadow-3 outline-none',
-              inverse ? 'bg-inverse text-inverse' : 'border border-secondary bg-primary',
+              inverse ? 'bg-inverse text-inverse' : 'bg-primary',
               'transition-[opacity,translate] duration-(--duration-medium) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
               'data-focus-visible:focus-ring',
             ].join(' ')}

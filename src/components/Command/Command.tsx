@@ -46,7 +46,7 @@ export function Command({ size = 'md', backdrop = 'opaque', hideFooter, defaultI
   const { contains } = useFilter({ sensitivity: 'base' });
   return (
     <ModalOverlay isDismissable {...props} layout={`items-start justify-center pt-[12vh] p-16 ${backdrops[backdrop]}`}>
-      <ModalContainer size="none" shape="rounded-(--shape-command-container)" className={`border border-secondary ${sizes[size]}`}>
+      <ModalContainer size="none" shape="rounded-(--shape-command-container)" className={sizes[size]}>
         <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-col outline-none">
           <Autocomplete filter={contains} defaultInputValue={defaultInputValue}>
             {children}

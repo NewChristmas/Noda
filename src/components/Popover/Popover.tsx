@@ -29,7 +29,7 @@ const motion =
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
 /**
- * The popover surface without any dialog semantics: bg/primary, border/secondary, shape token, Elevation/Level 3, arrow, motion.
+ * The popover surface without any dialog semantics: bg/primary (no stroke), shape token, Elevation/Level 3, arrow, motion.
  * Reuse it for Menu, Dropdown, Hover Card, Popconfirm: `<PopoverSurface><Menu/></PopoverSurface>`.
  */
 export function PopoverSurface({ placement = 'bottom', showArrow, offset, className, children, ...props }: PopoverSurfaceProps) {
@@ -40,7 +40,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        ['box-content max-w-360 rounded-(--shape-popover-body) border border-secondary bg-primary text-primary shadow-3 outline-none', motion, cn].join(' '),
+        ['box-content max-w-360 rounded-(--shape-popover-body) bg-primary text-primary shadow-3 outline-none', motion, cn].join(' '),
       )}
     >
       {composeRenderProps(children, (kids) => (
@@ -56,9 +56,8 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
                     viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
                     width={horizontal ? 6 : 12}
                     height={horizontal ? 12 : 6}
-                    className="block fill-(--background-color-primary) stroke-(--border-color-secondary)"
+                    className="block fill-(--background-color-primary)"
                   >
-                    {/* The stroke covers the two slanted sides only, so the surface border is not doubled. */}
                     <path d={d} />
                   </svg>
                 );

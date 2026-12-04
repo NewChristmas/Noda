@@ -1,5 +1,11 @@
 # noda-ui
 
+## 0.1.1
+
+### Patch Changes
+
+- Overlay surfaces have no stroke: Popover (and everything built on it: Hover Card, Popconfirm, Menu, Dropdown, Select, Combo Box, pickers), Tooltip, Toast, Chart Tooltip and Command use shadow only, as in Figma. Kanban cards get a keyboard and screen-reader drag button, shown on keyboard focus.
+
 ## 0.1.0
 
 ### Minor Changes

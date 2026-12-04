@@ -28,7 +28,7 @@ export interface ChartTooltipProps {
 export function ChartTooltip({ active = true, payload = [], label, labelFormatter, formatter, className = '' }: ChartTooltipProps) {
   if (!active || !payload.length) return null;
   return (
-    <div role="tooltip" className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) border border-secondary bg-primary px-12 py-8 text-p3 shadow-2 ${className}`}>
+    <div role="tooltip" className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-primary px-12 py-8 text-p3 shadow-2 ${className}`}>
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
       {payload.map((item, i) => (
         <div key={i} className="flex items-center gap-8">

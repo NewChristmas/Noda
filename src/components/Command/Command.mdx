@@ -20,7 +20,7 @@ import { Kbd } from '../Kbd/Kbd';
 <Section title="Tokens & specs" description="The palette is a modal dialog with its own shape token.">
 
 <TokenTable rows={[
-  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 4'], 'The dialog'],
+  ['Surface', ['bg/primary', 'Elevation/Level 4'], 'The dialog'],
   ['opaque', 'bg/scrim', 'Default backdrop'],
   ['blur', 'bg/scrim', 'With a small backdrop blur'],
   ['Active item', 'bg/secondary', 'The item under the keyboard or pointer'],
@@ -110,7 +110,7 @@ Default shows suggestions, searching filters the list as you type (`defaultInput
 
 <Section title="Anatomy" description="Input, grouped list and a footer with keyboard hints.">
 
-`Command.Input` (Search Field, 16 padding, Kbd “esc”), `Command.List` with `Command.Group` (title) and `Command.Item` (`icon`, `shortcut`; runs `onAction`, then closes), and a footer with keyboard hints (`hideFooter` removes it). Surface: `bg/primary`, `border/secondary`, command shape token, Elevation/Level 4. The active item uses `bg/secondary`.
+`Command.Input` (Search Field, 16 padding, Kbd “esc”), `Command.List` with `Command.Group` (title) and `Command.Item` (`icon`, `shortcut`; runs `onAction`, then closes), and a footer with keyboard hints (`hideFooter` removes it). Surface: `bg/primary` (no stroke), command shape token, Elevation/Level 4. The active item uses `bg/secondary`.
 
 <Frame of={Stories.WithoutFooter} />
 

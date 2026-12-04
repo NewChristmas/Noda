@@ -21,7 +21,7 @@ import { Button } from '../Button/Button';
 <Section title="Tokens & specs" description="The surface is shared with Menu, Hover Card and Popconfirm through `PopoverSurface`.">
 
 <TokenTable rows={[
-  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 3'], 'The panel'],
+  ['Surface', ['bg/primary', 'Elevation/Level 3'], 'The panel'],
   ['Title', 'text/primary', 'Header/H5'],
   ['Body', 'text/secondary', 'Paragraph/P2'],
 ]} />
@@ -74,7 +74,7 @@ Figma Placement → `placement`; Header, Title, Close → `Popover.Header` (`hid
 
 <Section title="Anatomy" description="Compose `Popover.Header` (title and close button), `Popover.Body` and `Popover.Footer`; each part is optional.">
 
-The surface uses `bg/primary`, `border/secondary`, the popover shape token and Elevation/Level 3. Padding is `spacing/16`, gap `spacing/12`, width 280 by default and up to 360.
+The surface uses `bg/primary` (no stroke), the popover shape token and Elevation/Level 3. Padding is `spacing/16`, gap `spacing/12`, width 280 by default and up to 360.
 
 <Frame of={Stories.WithoutFooter} />
 

@@ -20,7 +20,7 @@ import { Menu, MenuItem, MenuSection } from './Menu';
 <Section title="Tokens & specs" description="The surface and the item states.">
 
 <TokenTable rows={[
-  ['Surface', ['bg/primary', 'border/secondary', 'Elevation/Level 3'], 'The menu popover'],
+  ['Surface', ['bg/primary', 'Elevation/Level 3'], 'The menu popover'],
   ['Item', 'text/primary', 'Paragraph/P2; description and shortcut in Paragraph/P3'],
   ['Icon', 'icon/secondary', 'icon/disabled when disabled'],
   ['Selected label', 'text/status/info', '`selectionMode="single"`; check icon/status/info at the end'],
@@ -81,7 +81,7 @@ Figma Selection → `selectionMode` (on `Menu`); Selected → `selectedKeys`; Va
 
 <Section title="Anatomy" description="Put `MenuItem`, `MenuSection` and `MenuSeparator` into a `Menu`, and the `Menu` into a `MenuPopover` inside a `MenuTrigger`.">
 
-The surface uses `bg/primary`, `border/secondary`, the menu shape token and Elevation/Level 3. The padding is `spacing/4`. Each item has an optional start icon, a label, a description, a shortcut, and a check or submenu arrow at the end.
+The surface uses `bg/primary` (no stroke), the menu shape token and Elevation/Level 3. The padding is `spacing/4`. Each item has an optional start icon, a label, a description, a shortcut, and a check or submenu arrow at the end.
 
 <Frame of={Stories.Sections} />
 

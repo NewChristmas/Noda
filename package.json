@@ -1,6 +1,6 @@
 {
   "name": "noda-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible React design system built 1:1 from the Noda UI Figma file: tokens, light/dark themes, shape modes and 150+ components.",
   "license": "MIT",
   "repository": {
