@@ -26,9 +26,9 @@ import { Plan, PlanStep } from './Plan';
     { part: '[data-slot=trace-line]:not(button *)', name: 'Step', text: '`PlanStep`: a Trace Line with a status icon.', side: 'bottom' },
   ]}
 >
-  <Plan title="Plan: migrate to Base UI" status="running" defaultOpen>
+  <Plan title="Plan: migrate to the new API" status="running" defaultOpen>
     <PlanStep>Install @base-ui/react</PlanStep>
-    <PlanStep status="running">Replace the Radix imports</PlanStep>
+    <PlanStep status="running">Replace the old imports</PlanStep>
     <PlanStep status="pending">Run the type checker</PlanStep>
   </Plan>
 </Anatomy>
@@ -84,7 +84,7 @@ Status → `status`. Expanded → `open` (plus `defaultOpen`, `onOpenChange`). P
 
 <Section title="When to use" description="Use Plan when the steps are known up front; use Task when they are not.">
 
-- Put the goal in the title: “Plan: migrate to Base UI”.
+- Put the goal in the title: “Plan: migrate to the new API”.
 - Show progress in the count (“2 of 4 done”), not a percentage or a bar.
 - One plan per reply, updated in place.
 
@@ -93,7 +93,7 @@ Status → `status`. Expanded → `open` (plus `defaultOpen`, `onOpenChange`). P
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont
-  doExample={<Plan title="Plan: migrate to Base UI" />}
+  doExample={<Plan title="Plan: migrate to the new API" />}
   doText="Name the goal in the title."
   dontExample={<Plan title="Plan" />}
   dontText="Don’t use a generic “Plan” title."
@@ -108,7 +108,7 @@ Status → `status`. Expanded → `open` (plus `defaultOpen`, `onOpenChange`). P
 <Section title="Touch target" description="The title is a button that is 20 px high.">
 
 <TouchTarget size={24}>
-  <Plan title="Plan: migrate to Base UI" />
+  <Plan title="Plan: migrate to the new API" />
 </TouchTarget>
 
 </Section>

@@ -59,7 +59,7 @@ The spinner replaces the icon at the same size (16, 20 or 24 px), the button kee
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Icon → `icon`, Variant → `variant`, Size → `size`, State → `isDisabled`, `isPending` and the `data-*` state attributes, Accessible name → `aria-label`. IconButton also accepts every [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) prop, such as `onPress` and `type`.
+Icon → `icon`, Variant → `variant`, Size → `size`, State → `isDisabled`, `isPending` and the `data-*` state attributes, Accessible name → `aria-label`. IconButton also accepts every standard `Button` prop, such as `onPress` and `type`.
 
 <Controls of={Stories.Playground} />
 
@@ -127,7 +127,7 @@ The icon is any SVG passed as `icon`; the button sizes it to the button size. Ic
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="IconButton renders a native `<button>` through React Aria, with press, hover and focus handling that works the same for mouse, touch and keyboard.">
+<Section title="Keyboard" description="IconButton renders a native `<button>`, with press, hover and focus handling that works the same for mouse, touch and keyboard.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the button'],

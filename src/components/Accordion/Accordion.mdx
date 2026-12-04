@@ -61,7 +61,7 @@ Panels expand with a spring (stiffness 450, damping 30, about 4 % overshoot) ove
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Accordion Variant → `variant`, Item Expanded → `expandedKeys` / `defaultExpandedKeys` (matched against each item `id`), Item State → `isDisabled`, Item Size → `size` on `Accordion` or `AccordionItem`, Title and Subtitle → `title` and `subtitle`, heading level → `level` on `AccordionItem` (default `3`), Start icon → `startContent`, Slot → `children`. The code adds `grouped` for the bouncy card mode and `allowsMultipleExpanded`. Accordion also accepts the [React Aria DisclosureGroup](https://react-spectrum.adobe.com/react-aria/Disclosure.html) props, such as `onExpandedChange`.
+Accordion Variant → `variant`, Item Expanded → `expandedKeys` / `defaultExpandedKeys` (matched against each item `id`), Item State → `isDisabled`, Item Size → `size` on `Accordion` or `AccordionItem`, Title and Subtitle → `title` and `subtitle`, heading level → `level` on `AccordionItem` (default `3`), Start icon → `startContent`, Slot → `children`. The code adds `grouped` for the bouncy card mode and `allowsMultipleExpanded`. Accordion also accepts the standard `DisclosureGroup` props, such as `onExpandedChange`.
 
 <Controls of={Stories.Playground} />
 
@@ -137,7 +137,7 @@ An open item detaches from its neighbours: a gap opens and the corners round off
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Each item is a React Aria Disclosure: a header button that controls a panel.">
+<Section title="Keyboard" description="Each item is a disclosure: a header button that controls a panel.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus between headers'],

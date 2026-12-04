@@ -44,7 +44,7 @@ import { Tab, TabList, Tabs } from './Tabs';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Variant → `variant`, Size → `size`, Slot → `children` (`TabList` with `Tab`s, then `TabPanel`s; also `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`), Selected → `selectedKey` (and `defaultSelectedKey`), Label → `title`, Icon → `icon`, Count → `count`, State → `isDisabled`. Tabs accepts every [React Aria Tabs](https://react-spectrum.adobe.com/react-aria/Tabs.html) prop.
+Variant → `variant`, Size → `size`, Slot → `children` (`TabList` with `Tab`s, then `TabPanel`s; also `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`), Selected → `selectedKey` (and `defaultSelectedKey`), Label → `title`, Icon → `icon`, Count → `count`, State → `isDisabled`. Tabs accepts every standard `Tabs` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -122,7 +122,7 @@ If the count matters, include it in the accessible name: “Cards, 3 new”.
 
 </Section>
 
-<Section title="Screen readers" description="Built on React Aria Tabs.">
+<Section title="Screen readers" description="Tabs expose `tablist`, `tab` and `tabpanel` roles.">
 
 - `role="tablist"` (give it an `aria-label`), `role="tab"` with `aria-selected` and `aria-controls`, `role="tabpanel"` with `aria-labelledby`.
 - **Focus.** The focus ring appears on keyboard focus only.

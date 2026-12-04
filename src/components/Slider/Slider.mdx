@@ -46,7 +46,7 @@ import { Slider } from './Slider';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Orientation → `orientation`, Type → `defaultValue` (a number or `[min, max]`), State → `isDisabled`, Label → `label`, Output → `Slider.Output`, Steps → `Slider.Steps`, Marks → `Slider.Marks`. Size → `size` has no Code name in Figma and is exposed as `size`. Slider accepts every [React Aria Slider](https://react-spectrum.adobe.com/react-aria/Slider.html) prop, such as `minValue`, `maxValue`, `step`, `onChange` and `formatOptions`. In Controls, `showOutput`, `showSteps` and `showMarks` render the parts.
+Orientation → `orientation`, Type → `defaultValue` (a number or `[min, max]`), State → `isDisabled`, Label → `label`, Output → `Slider.Output`, Steps → `Slider.Steps`, Marks → `Slider.Marks`. Size → `size` has no Code name in Figma and is exposed as `size`. Slider accepts every standard `Slider` prop, such as `minValue`, `maxValue`, `step`, `onChange` and `formatOptions`. In Controls, `showOutput`, `showSteps` and `showMarks` render the parts.
 
 <Controls of={Stories.Playground} />
 
@@ -133,7 +133,7 @@ A vertical slider fills the height of its container, so give the container a fix
 
 </Section>
 
-<Section title="Screen readers" description="Slider is built on React Aria.">
+<Section title="Screen readers" description="Slider exposes `slider` roles with value text.">
 
 - The root is a group labelled by the label; give a slider without a visible label an `aria-label`. The two thumbs of a range slider are named “Minimum” and “Maximum”.
 - **Steps and marks** are hidden from assistive technology (`aria-hidden`); the output is the live value.

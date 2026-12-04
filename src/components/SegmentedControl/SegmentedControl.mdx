@@ -46,7 +46,7 @@ import { SegmentedControl } from './SegmentedControl';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Size → `size`, Variant → `variant`, Slot → `children` (`SegmentedControl.Item`), Selected → `selectedKey` (and `defaultSelectedKey`, `onSelectionChange`), State → `isDisabled` (on the control or on an item). Each item takes a `value`. All [React Aria RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) props work too.
+Size → `size`, Variant → `variant`, Slot → `children` (`SegmentedControl.Item`), Selected → `selectedKey` (and `defaultSelectedKey`, `onSelectionChange`), State → `isDisabled` (on the control or on an item). Each item takes a `value`. All standard `RadioGroup` props work too.
 
 <Controls of={Stories.Playground} />
 
@@ -116,7 +116,7 @@ The selected segment slides to the new option; it does not animate with reduced 
 
 </Section>
 
-<Section title="Screen readers" description="A single-choice group built on React Aria RadioGroup.">
+<Section title="Screen readers" description="A single-choice radio group.">
 
 - `role="radiogroup"` (give it an `aria-label`) with `role="radio"` and `aria-checked` on each segment.
 - **Icon only.** Put `aria-label` on each segment.

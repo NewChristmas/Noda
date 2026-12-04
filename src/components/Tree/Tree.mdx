@@ -52,7 +52,7 @@ import { Tree } from './Tree';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Level → computed from nesting, Type → `expandedKeys` and `defaultExpandedKeys`, State → `selectedKeys` and `disabledKeys`, Label → `title`, Meta → `meta`, Checkbox → `selectionMode="multiple"`, Icon → `icon`, Size → `size`, Guides → `showGuides`. `Tree` accepts every [React Aria Tree](https://react-spectrum.adobe.com/react-aria/Tree.html) prop.
+Figma Level → computed from nesting, Type → `expandedKeys` and `defaultExpandedKeys`, State → `selectedKeys` and `disabledKeys`, Label → `title`, Meta → `meta`, Checkbox → `selectionMode="multiple"`, Icon → `icon`, Size → `size`, Guides → `showGuides`. `Tree` accepts every standard `Tree` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -103,7 +103,7 @@ Set `icon` on a `Tree.Item` for file types, and `meta` for a count, so you do no
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Tree is a React Aria `Tree`. Give it an `aria-label`.">
+<Section title="Keyboard" description="Tree is an ARIA tree. Give it an `aria-label`.">
 
 <KeyTable rows={[
   ['↑ / ↓', 'Moves focus to the previous or next row'],

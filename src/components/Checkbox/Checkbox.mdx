@@ -52,7 +52,7 @@ Set indeterminate with `isIndeterminate`: it overrides `isSelected` visually and
 
 </Section>
 
-<Section title="Motion" description="Checkbox animates like HeroUI.">
+<Section title="Motion" description="Checkbox animates the selection.">
 
 The fill grows in from 70 %, the check draws itself as a stroke, and the box shrinks to 95 % while it is pressed. All of it is switched off when the system asks for reduced motion.
 
@@ -60,7 +60,7 @@ The fill grows in from 70 %, the check draws itself as a stroke, and the box shr
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Value → `isSelected` / `defaultSelected` and `isIndeterminate`, State → `isDisabled` and `isInvalid` (hover, focus and pressed come from interaction), Size → `size`, Label → `children`, Description → `description`. In `CheckboxGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`, and the group value is `value` / `defaultValue` with a `value` on each checkbox. Checkbox also accepts every [React Aria Checkbox](https://react-spectrum.adobe.com/react-aria/Checkbox.html) prop, such as `onChange`, `name` and `isRequired`.
+Value → `isSelected` / `defaultSelected` and `isIndeterminate`, State → `isDisabled` and `isInvalid` (hover, focus and pressed come from interaction), Size → `size`, Label → `children`, Description → `description`. In `CheckboxGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`, and the group value is `value` / `defaultValue` with a `value` on each checkbox. Checkbox also accepts every standard `Checkbox` prop, such as `onChange`, `name` and `isRequired`.
 
 <Controls of={Stories.Playground} />
 
@@ -123,7 +123,7 @@ Value → `isSelected` / `defaultSelected` and `isIndeterminate`, State → `isD
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Checkbox renders a native checkbox input through React Aria, with the label as part of the target.">
+<Section title="Keyboard" description="Checkbox renders a native checkbox input, with the label as part of the target.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the checkbox'],

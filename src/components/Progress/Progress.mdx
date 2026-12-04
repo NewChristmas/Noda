@@ -52,7 +52,7 @@ import { Progress, ProgressCircle } from './Progress';
 
 <Section title="Props" description="Both components share the same props.">
 
-Value → `value` and `isIndeterminate`, Status → `color`, Size → `size`, Label → `label`, Value text → `showValueLabel` and `valueLabel`. Both components also accept `minValue`, `maxValue` and `formatOptions` from [React Aria ProgressBar](https://react-spectrum.adobe.com/react-aria/ProgressBar.html).
+Value → `value` and `isIndeterminate`, Status → `color`, Size → `size`, Label → `label`, Value text → `showValueLabel` and `valueLabel`. Both components also accept `minValue`, `maxValue` and `formatOptions` from standard `ProgressBar`.
 
 <Controls of={Stories.Playground} />
 
@@ -135,7 +135,7 @@ The circle has no visible label: pass `aria-label` (or a string `label`).
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Screen readers" description="Built on React Aria `ProgressBar`.">
+<Section title="Screen readers" description="A `progressbar` role with value attributes.">
 
 - **Role.** `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`; indeterminate bars have no `aria-valuenow`.
 - **Name.** The visible `label` names the bar through `aria-labelledby`; without one, pass `aria-label`.

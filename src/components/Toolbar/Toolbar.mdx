@@ -22,7 +22,7 @@ import * as Stories from './Toolbar.stories';
   ['plain', '—', 'No fill; sits on an existing background'],
   ['surface', 'bg/secondary', 'Attached to an editor or table'],
   ['floating', ['bg/primary', 'border/secondary', 'Elevation/Level 2'], 'Over content: selection menus, canvas tools'],
-  ['Divider', 'border/secondary', '1 × 20 px React Aria `Separator`'],
+  ['Divider', 'border/secondary', '1 × 20 px `Separator`'],
 ]} />
 
 </Section>
@@ -39,7 +39,7 @@ import * as Stories from './Toolbar.stories';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Variant → `variant`, Orientation → `orientation`, Slot → `children`. Toolbar also accepts every [React Aria Toolbar](https://react-spectrum.adobe.com/react-aria/Toolbar.html) prop.
+Variant → `variant`, Orientation → `orientation`, Slot → `children`. Toolbar also accepts every standard `Toolbar` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -71,7 +71,7 @@ Variant → `variant`, Orientation → `orientation`, Slot → `children`. Toolb
 
 <Section title="Layout" description="`orientation` set to `vertical` stacks the controls.">
 
-For a divider use React Aria `Separator`, 1 × 20 px in `border/secondary`.
+For a divider use `Separator`, 1 × 20 px in `border/secondary`.
 
 <Frame of={Stories.Vertical} />
 
@@ -81,7 +81,7 @@ For a divider use React Aria `Separator`, 1 × 20 px in `border/secondary`.
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="One tab stop with arrow keys inside, built on React Aria Toolbar (`toolbar` role, `aria-orientation` when vertical).">
+<Section title="Keyboard" description="One tab stop with arrow keys inside, with the (`toolbar` role, `aria-orientation` when vertical).">
 
 <KeyTable rows={[
   ['Tab', 'Enters and leaves the toolbar (remembers the last item)'],

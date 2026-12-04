@@ -58,7 +58,7 @@ import { ListView } from './ListView';
 
 <Section title="Props" description="Figma properties map to code props and subcomponents.">
 
-Figma Variant → `variant`, Selection → `selectionMode`, Selected → `selectedKeys`, State → `disabledKeys`, Title, Description, Icon and Action → `ListView.Title`, `ListView.Description`, `ListView.Icon` and `ListView.Action` inside `ListView.Item`. `ListView` accepts every [React Aria GridList](https://react-spectrum.adobe.com/react-aria/GridList.html) prop, such as `onAction` and `onSelectionChange`.
+Figma Variant → `variant`, Selection → `selectionMode`, Selected → `selectedKeys`, State → `disabledKeys`, Title, Description, Icon and Action → `ListView.Title`, `ListView.Description`, `ListView.Icon` and `ListView.Action` inside `ListView.Item`. `ListView` accepts every standard `GridList` prop, such as `onAction` and `onSelectionChange`.
 
 <Controls of={Stories.Playground} />
 
@@ -114,7 +114,7 @@ It needs an `aria-label` that names the row.
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="List View is a React Aria `GridList`: a grid with rows.">
+<Section title="Keyboard" description="List View is a grid with rows.">
 
 <KeyTable rows={[
   ['↑ / ↓', 'Moves focus between rows'],

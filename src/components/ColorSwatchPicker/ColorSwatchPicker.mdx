@@ -48,7 +48,7 @@ import { ColorSwatchPicker } from './ColorSwatchPicker';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Layout → `layout`, Shape → `shape`, Size → `size`, Swatch → `ColorSwatchPicker.Item` (with `color`, `isDisabled`, `colorName`), Colour → `color` of each item. The selected color is `value` / `defaultValue` / `onChange`. Accepts every [React Aria ColorSwatchPicker](https://react-spectrum.adobe.com/react-aria/ColorSwatchPicker.html) prop.
+Layout → `layout`, Shape → `shape`, Size → `size`, Swatch → `ColorSwatchPicker.Item` (with `color`, `isDisabled`, `colorName`), Colour → `color` of each item. The selected color is `value` / `defaultValue` / `onChange`. Accepts every standard `ColorSwatchPicker` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -104,9 +104,9 @@ Layout → `layout`, Shape → `shape`, Size → `size`, Swatch → `ColorSwatch
 
 </Section>
 
-<Section title="Screen readers" description="React Aria renders a `listbox` named by `aria-label`.">
+<Section title="Screen readers" description="A `listbox` is rendered named by `aria-label`.">
 
-- Each item is an `option` with `aria-selected` and a name. Pass `colorName` for a human name (“Ocean blue”), otherwise React Aria derives one from the color.
+- Each item is an `option` with `aria-selected` and a name. Pass `colorName` for a human name (“Ocean blue”), otherwise one is derived from the color.
 - Selection is the ring plus `aria-selected`, never color alone.
 - **Contrast.** Outline and rings reach 3:1.
 

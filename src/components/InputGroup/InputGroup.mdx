@@ -44,7 +44,7 @@ import { InputGroup } from './InputGroup';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Size → `size`, State → `isDisabled` and `isInvalid`, Filled → `value` or `defaultValue`, Slot start → `InputGroup.Prefix`, Slot end → `InputGroup.Suffix`, Label, Required and Helper Text → `label`, `isRequired`, `description` and `errorMessage`. Add-on Type → `type`, Position → set by Prefix or Suffix. Extra: `variant`, `placeholder`, `labelInfo`, `isOptional`, and every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop.
+Size → `size`, State → `isDisabled` and `isInvalid`, Filled → `value` or `defaultValue`, Slot start → `InputGroup.Prefix`, Slot end → `InputGroup.Suffix`, Label, Required and Helper Text → `label`, `isRequired`, `description` and `errorMessage`. Add-on Type → `type`, Position → set by Prefix or Suffix. Extra: `variant`, `placeholder`, `labelInfo`, `isOptional`, and every standard `TextField` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -100,7 +100,7 @@ Size → `size`, State → `isDisabled` and `isInvalid`, Filled → `value` or `
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Input Group renders one native `<input>` through React Aria; label, description and error are linked to it.">
+<Section title="Keyboard" description="Input Group renders one native `<input>`; label, description and error are linked to it.">
 
 <KeyTable rows={[
   ['Tab', 'Moves through the input and the interactive add-ons'],

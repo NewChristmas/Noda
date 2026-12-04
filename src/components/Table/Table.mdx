@@ -74,7 +74,7 @@ Without rows the body shows an empty state; pass `renderEmptyState` to `Table.Bo
 
 <Section title="Props" description="Figma properties map to code props and parts.">
 
-Figma Variant → `variant`, Header → `header`, Size → `size`, Footer → `footer` (use `Table.Footer`), Type → the content of `Table.Cell`, Sort → `allowsSorting` on `Table.Column`, State → `selectedKeys` and `disabledKeys`. Parts: `Table.Header`, `Table.Column`, `Table.Body`, `Table.Row`, `Table.Cell`, `Table.GroupRow`, `Table.Footer`. `Table` accepts every [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html) prop.
+Figma Variant → `variant`, Header → `header`, Size → `size`, Footer → `footer` (use `Table.Footer`), Type → the content of `Table.Cell`, Sort → `allowsSorting` on `Table.Column`, State → `selectedKeys` and `disabledKeys`. Parts: `Table.Header`, `Table.Column`, `Table.Body`, `Table.Row`, `Table.Cell`, `Table.GroupRow`, `Table.Footer`. `Table` accepts every standard `Table` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -142,7 +142,7 @@ Control the order with `sortDescriptor` and `onSortChange`. The header shows an 
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Table is a React Aria `Table`: a real `<table>` with column headers. Give it an `aria-label`.">
+<Section title="Keyboard" description="Table renders a real `<table>` with column headers. Give it an `aria-label`.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus into and out of the table'],

@@ -73,7 +73,7 @@ import { PlusCircle } from 'lucevias';
 
 <Section title="Props" description="All Figma properties map one to one to code props.">
 
-Variant → `variant`, Size → `size`, State → `isDisabled`, `isPending` and the `data-*` state attributes, Label, Start icon and End icon → `children`, Full width → `fullWidth`. Button also accepts every [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) prop, such as `onPress`, `type` and `form`.
+Variant → `variant`, Size → `size`, State → `isDisabled`, `isPending` and the `data-*` state attributes, Label, Start icon and End icon → `children`, Full width → `fullWidth`. Button also accepts every standard `Button` prop, such as `onPress`, `type` and `form`.
 
 <Controls of={Stories.Playground} />
 
@@ -155,7 +155,7 @@ The spinner replaces a leading icon, the label and the width stay the same, and 
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Use cases" description="Button renders a native `<button>` through React Aria, with press, hover and focus handling that works the same for mouse, touch and keyboard.">
+<Section title="Use cases" description="Button renders a native `<button>`, with press, hover and focus handling that works the same for mouse, touch and keyboard.">
 
 - Reach every button with the keyboard and activate it without a mouse.
 - Hear the name and the state of a button read aloud, including when it is pending.

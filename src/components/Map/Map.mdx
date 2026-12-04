@@ -17,11 +17,11 @@ import * as Stories from './Map.stories';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Setup" description="Map is built on MapLibre GL. Set MapLibre up once, before the first map renders.">
+<Section title="Setup" description="Set the map engine up once, before the first map renders.">
 
-Built on [MapLibre GL](https://maplibre.org). The default basemaps need no API key: [OpenFreeMap](https://openfreemap.org) "liberty" in light theme and [CARTO Dark Matter](https://github.com/CartoDB/basemap-styles) in dark theme (the attribution switches with it). Markers, popups, tooltips and controls are React components styled with Noda tokens, not MapLibre's default control CSS. Map stories need the network for tiles and WebGL, so they have no visual snapshot.
+The default basemaps need no API key: a light basemap in light theme and a dark one in dark theme (the attribution switches with it). Markers, popups, tooltips and controls are React components styled with Noda tokens, not the map engine's default control CSS. Map stories need the network for tiles and WebGL, so they have no visual snapshot.
 
-The app imports MapLibre's stylesheet, and tells MapLibre where its web worker file is (the ES module build needs one). With Vite:
+The app imports the map engine's stylesheet and tells it where its web worker file is (the ES module build needs one). With Vite:
 
 ```ts
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -31,7 +31,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 setWorkerUrl(workerUrl);
 ```
 
-Other bundlers: serve `maplibre-gl/dist/maplibre-gl-worker.mjs` as a static file and pass its URL.
+Other bundlers: serve the worker file from the code above as a static file and pass its URL.
 
 </Section>
 

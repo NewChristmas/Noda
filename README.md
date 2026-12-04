@@ -2,24 +2,26 @@
 
 > An accessible React design system, built 1:1 from the Noda UI Figma file.
 
-Noda UI is the Noda design system in code: **React + TypeScript + Tailwind CSS v4**, with keyboard and screen-reader behaviour from [React Aria](https://react-spectrum.adobe.com/react-aria/). Every component mirrors its Figma page — the same property names, tokens, states and documentation — so design and code stay one system.
+**[Documentation →](https://newchristmas.github.io/Noda/)** — every component with Specs, Guidelines and Accessibility.
+
+Noda UI is the Noda design system in code: **React + TypeScript**, with built-in keyboard and screen-reader behaviour. Every component mirrors its Figma page — the same property names, tokens, states and documentation — so design and code stay one system.
 
 ## What's included
 
 - **150 components** — buttons, forms, selection, date & time, color, navigation, overlays, data display, layout, charts and AI chat, with **930+ stories**.
 - **Design tokens from Figma** — colors, spacing, radius, typography, elevation and motion, exported from the Figma variables. Light and dark themes, plus four shape modes (default, sharp, rounded, pill).
-- **AI components** — chat messages, prompt input, chain of thought, tools, sources, terminal, test results and more, matched to [shadcn AI Elements](https://ui.shadcn.com/docs/ai-elements).
-- **Charts** — line, area, bar, composed, pie, radar and radial charts on [Recharts](https://recharts.org), themed by tokens, with keyboard navigation.
-- **Accessibility built in** — React Aria primitives, focus management, axe checks on every story, WCAG and APCA contrast on every docs page.
-- **Documentation** — a Storybook page per component on the Figma documentation template: Specs, Guidelines and Accessibility.
-- **Quality gates** — story tests with axe, Playwright visual regression in light and dark, type checks and CI on every push.
+- **AI components** — chat messages, prompt input, chain of thought, tools, sources, terminal, test results and more.
+- **Charts** — line, area, bar, composed, pie, radar and radial charts, themed by tokens, with keyboard navigation.
+- **Accessibility built in** — keyboard and screen-reader support, focus management, automated accessibility checks on every story, WCAG and APCA contrast on every docs page.
+- **Documentation** — a docs page per component on the Figma documentation template: Specs, Guidelines and Accessibility.
+- **Quality gates** — story tests with automated accessibility checks, visual regression in light and dark, type checks and CI on every push.
 
 ## Next steps
 
 - [Installation](#installation) — add Noda UI to a React app.
 - [Use a component](#use-a-component) — your first component in a few lines.
 - [Theming](#theming) — themes, shape modes and tokens.
-- [Development](#development) — run Storybook, tests and builds in this repository.
+- [Development](#development) — run the docs site, tests and builds in this repository.
 
 ---
 
@@ -28,7 +30,7 @@ Noda UI is the Noda design system in code: **React + TypeScript + Tailwind CSS v
 ### Requirements
 
 - [React](https://react.dev) 18 or later
-- [Tailwind CSS](https://tailwindcss.com) v4 is **not** required in your app: Noda ships its compiled CSS.
+- No CSS tooling is required in your app: Noda ships its compiled CSS.
 - The [Inter](https://fonts.google.com/specimen/Inter), [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) and [Google Sans Code](https://fonts.google.com/specimen/Google+Sans+Code) fonts, loaded by your app.
 
 > [!NOTE]
@@ -48,7 +50,7 @@ pnpm add noda-ui lucevias
 bun add noda-ui lucevias
 ```
 
-`lucevias` is the Noda icon set ([luceviasicons.com](https://luceviasicons.com)). React Aria, Motion, Recharts and the other runtime libraries install with Noda.
+`lucevias` is the Noda icon set ([luceviasicons.com](https://luceviasicons.com)). Everything else Noda needs installs with it.
 
 ### Import styles
 
@@ -107,10 +109,10 @@ Props use the names from the Figma "Figma property → Code" tables (`Variant=pr
 
 | Component | Setup |
 |---|---|
-| `Map` | MapLibre GL: import `maplibre-gl/dist/maplibre-gl.css` and call `setWorkerUrl()` once (see the Map docs page). Light map: OpenFreeMap, dark map: CARTO Dark Matter — no API key. |
-| `RichTextEditor` | Built on Tiptap; nothing extra to configure. |
-| `CodeBlock`, `Markdown` | Shiki loads languages on demand; react-markdown + GFM. |
-| Charts | Recharts; give the chart a sized parent. |
+| `Map` | Import the map engine's stylesheet (`maplibre-gl/dist/maplibre-gl.css`) and call `setWorkerUrl()` once (see the Map docs page). No API key needed. |
+| `RichTextEditor` | Nothing extra to configure. |
+| `CodeBlock`, `Markdown` | Languages load on demand. |
+| Charts | Give the chart a sized parent. |
 
 ## Theming
 
@@ -119,7 +121,7 @@ Props use the names from the Figma "Figma property → Code" tables (`Variant=pr
 | `data-theme` | `light` (default), `dark` |
 | `data-shape` | `default`, `sharp`, `rounded`, `pill` |
 
-Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), generated from the Figma variables by [`scripts/export-tokens.figma.js`](scripts/export-tokens.figma.js). In Tailwind classes they read like their Figma names:
+Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), generated from the Figma variables by [`scripts/export-tokens.figma.js`](scripts/export-tokens.figma.js). In utility classes they read like their Figma names:
 
 | Figma | Code |
 |---|---|
@@ -134,7 +136,7 @@ Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), generated from 
 | `easing/standard`, `duration/fast` | `ease-standard`, `duration-(--duration-fast)` |
 | shape `button/container` | `rounded-(--shape-button-container)` |
 
-Primitives (`--noda-blue-500` …) are internal, as in Figma — use semantic tokens. Tailwind's default palette, radii and type scale are switched off, so only Noda tokens exist.
+Primitives (`--noda-blue-500` …) are internal, as in Figma — use semantic tokens. The default palette, radii and type scale are switched off, so only Noda tokens exist.
 
 ## Development
 
@@ -143,14 +145,14 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at <http://localhost:6006>, with **Theme** and **Shape** switches in the toolbar.
+The docs site opens at <http://localhost:6006>, with **Theme** and **Shape** switches in the toolbar.
 
 | Command | What it does |
 |---|---|
-| `npm run storybook` | Storybook dev server on port 6006 |
+| `npm run storybook` | Docs dev server on port 6006 |
 | `npm run typecheck` | TypeScript, no emit |
-| `npm test` | Story tests (every story renders and passes axe) and unit tests |
-| `npm run build-storybook && npm run test:visual` | Playwright screenshots of every story, light and dark, against the baselines |
+| `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
+| `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
 | `npm run build` | Library, types and `styles.css` in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
@@ -173,17 +175,13 @@ Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stor
 
 **Tooltips throw "useContext must be used within GlobalTooltipProvider".** Wrap the app in `TooltipProvider`.
 
-**The map is blank.** Call `setWorkerUrl()` and import the MapLibre stylesheet in your app (see the Map docs).
+**The map is blank.** Call `setWorkerUrl()` and import the map engine's stylesheet in your app (see the Map docs).
 
 ## What's next
 
+- [Documentation](https://newchristmas.github.io/Noda/) — every component with live examples, Specs, Guidelines and Accessibility.
 - [ROADMAP.md](ROADMAP.md) — phases, status and what comes next.
-- Storybook — every component with Specs, Guidelines and Accessibility.
-- [Changesets](.changeset) — what changed in each release.
-
-## Acknowledgements
-
-Built with [React Aria](https://react-spectrum.adobe.com/react-aria/), [Tailwind CSS](https://tailwindcss.com), [Motion](https://motion.dev), [Recharts](https://recharts.org), [Tiptap](https://tiptap.dev), [MapLibre GL](https://maplibre.org), [Shiki](https://shiki.style), [react-markdown](https://github.com/remarkjs/react-markdown) and [Storybook](https://storybook.js.org). Tooltip motion from [Animate UI](https://animate-ui.com) (MIT + Commons Clause). AI components follow [shadcn AI Elements](https://ui.shadcn.com/docs/ai-elements). Icons: [lucevias](https://luceviasicons.com).
+- [Release notes](.changeset) — what changed in each release.
 
 ## License
 

@@ -45,7 +45,7 @@ import { ColorSwatch } from './ColorSwatch';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Shape → `shape`, Size → `size`, State = disabled → `isDisabled`, Selected → `isSelected` on `ColorSwatchPicker.Item` (set by the picker), Color layer → `color`. Extras: `colorName`. Accepts every [React Aria ColorSwatch](https://react-spectrum.adobe.com/react-aria/ColorSwatch.html) prop.
+Shape → `shape`, Size → `size`, State = disabled → `isDisabled`, Selected → `isSelected` on `ColorSwatchPicker.Item` (set by the picker), Color layer → `color`. Extras: `colorName`. Accepts every standard `ColorSwatch` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -101,7 +101,7 @@ A checkerboard drawn with CSS shows through, so transparent and translucent colo
 
 <Section title="Screen readers" description="A swatch is an image with an `aria-label`.">
 
-- React Aria derives a name from the color; pass `colorName` for a human one.
+- A name is derived from the color; pass `colorName` for a human one.
 - It is not focusable: in a picker the item is the interactive element.
 - **Contrast.** The inner ring reaches 3:1 on white, so light colors stay visible.
 - **Selection** is shown by a ring in the picker, never by color alone.

@@ -48,7 +48,7 @@ import { TextArea } from './TextArea';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Counter → `maxLength`, Resize handle → `resize`, Info → `labelInfo`, Size · min rows → `size` and `minRows` (`autoGrow` and `maxHeight` for a growing field), Description → `description`, FieldError → `errorMessage`. Text Area also accepts every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop, such as `onChange`, `name`, `validate` and `maxLength`.
+Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Counter → `maxLength`, Resize handle → `resize`, Info → `labelInfo`, Size · min rows → `size` and `minRows` (`autoGrow` and `maxHeight` for a growing field), Description → `description`, FieldError → `errorMessage`. Text Area also accepts every standard `TextField` prop, such as `onChange`, `name`, `validate` and `maxLength`.
 
 <Controls of={Stories.Playground} />
 
@@ -151,7 +151,7 @@ It is a focusable button that opens a tooltip on hover and on focus. Use it only
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Text Area renders a native `<textarea>` through React Aria.">
+<Section title="Keyboard" description="Text Area renders a native `<textarea>`.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the field'],

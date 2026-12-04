@@ -51,7 +51,7 @@ import { Disclosure } from './Disclosure';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Expanded → `isExpanded`, State → `isDisabled` and the `data-*` state attributes, Size → `size`, Title → `Disclosure.Trigger`, Slot → `Disclosure.Panel`, Group → `DisclosureGroup`. Disclosure also accepts every [React Aria Disclosure](https://react-spectrum.adobe.com/react-aria/Disclosure.html) prop.
+Expanded → `isExpanded`, State → `isDisabled` and the `data-*` state attributes, Size → `size`, Title → `Disclosure.Trigger`, Slot → `Disclosure.Panel`, Group → `DisclosureGroup`. Disclosure also accepts every standard `Disclosure` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -115,7 +115,7 @@ By default only one is open; set `allowsMultipleExpanded` to allow several. Give
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Built on React Aria Disclosure: a button inside a heading plus a region.">
+<Section title="Keyboard" description="A button inside a heading plus a region.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the trigger'],

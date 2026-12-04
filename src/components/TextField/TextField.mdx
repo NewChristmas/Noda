@@ -45,7 +45,7 @@ import { TextField } from './TextField';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Info → `labelInfo`, Value and Placeholder → `value` and `placeholder`, Start icon and End icon → `startContent` and `endContent`, Description → `description`, FieldError → `errorMessage`. Text Field also accepts every [React Aria TextField](https://react-spectrum.adobe.com/react-aria/TextField.html) prop, such as `onChange`, `type`, `name`, `validate` and `maxLength`.
+Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Info → `labelInfo`, Value and Placeholder → `value` and `placeholder`, Start icon and End icon → `startContent` and `endContent`, Description → `description`, FieldError → `errorMessage`. Text Field also accepts every standard `TextField` prop, such as `onChange`, `type`, `name`, `validate` and `maxLength`.
 
 <Controls of={Stories.Playground} />
 
@@ -154,7 +154,7 @@ Use it in table cells, inline editing, toolbars and inside composite controls. B
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Text Field renders a native `<input>` through React Aria. The label, the description and the error are linked to it automatically.">
+<Section title="Keyboard" description="Text Field renders a native `<input>`. The label, the description and the error are linked to it automatically.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the field'],

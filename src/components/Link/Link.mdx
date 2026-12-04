@@ -51,7 +51,7 @@ import { Link } from './Link';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Label → `children`, Start icon and End icon → `Link.Icon`, Size → `size` (inherits the font size when omitted), State → `isDisabled` and the `data-*` attributes, Destination → `href`, `target`, `rel`. Link also accepts every [React Aria Link](https://react-spectrum.adobe.com/react-aria/Link.html) prop, such as `onPress`.
+Label → `children`, Start icon and End icon → `Link.Icon`, Size → `size` (inherits the font size when omitted), State → `isDisabled` and the `data-*` attributes, Destination → `href`, `target`, `rel`. Link also accepts every standard `Link` prop, such as `onPress`.
 
 <Controls of={Stories.Playground} />
 
@@ -108,7 +108,7 @@ Set `underline`.
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Link renders a native anchor through React Aria.">
+<Section title="Keyboard" description="Link renders a native anchor.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the link'],

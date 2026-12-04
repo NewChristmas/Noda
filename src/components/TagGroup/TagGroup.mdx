@@ -40,7 +40,7 @@ import { Tag, TagGroup } from './TagGroup';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Size → `size`, Slot → `children` (`Tag` elements, or a render function with `items`), Label → `label`, Helper Text → `description`. `Tag` takes `variant`, `color` and `startContent` like Chip. TagGroup also accepts every [React Aria TagGroup](https://react-spectrum.adobe.com/react-aria/TagGroup.html) prop, such as `selectionMode`, `onRemove` and `disabledKeys`.
+Size → `size`, Slot → `children` (`Tag` elements, or a render function with `items`), Label → `label`, Helper Text → `description`. `Tag` takes `variant`, `color` and `startContent` like Chip. TagGroup also accepts every standard `TagGroup` prop, such as `selectionMode`, `onRemove` and `disabledKeys`.
 
 <Controls of={Stories.Playground} />
 
@@ -74,7 +74,7 @@ The group takes the full width of its container. The label uses Caption/C2 (`sm`
 
 <Section title="Removing tags" description="Give the group `onRemove` and each tag shows a remove button.">
 
-Delete and Backspace remove the focused tag, and React Aria moves focus to the next tag and announces the change.
+Delete and Backspace remove the focused tag, and focus moves to the next tag and announces the change.
 
 </Section>
 
@@ -99,7 +99,7 @@ With `single` or `multiple`, tags are toggled with Space or Enter and selected t
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Built on React Aria TagGroup: a grid of tags with a label.">
+<Section title="Keyboard" description="A grid of tags with a label.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus into and out of the group'],

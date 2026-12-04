@@ -46,7 +46,7 @@ import { ToggleButtonGroup } from './ToggleButtonGroup';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Variant → `variant`, Selected → `isSelected` (and `defaultSelected`, `onChange`), Size → `size`, Content → `isIconOnly`, State → `isDisabled`, Label and Start icon → `children`. ToggleButtonGroup: Attached → `isAttached`, Slot → `children`, Selection → `selectionMode`. Extras: `orientation`, group-level `variant` and `size`. ToggleButton also accepts every [React Aria ToggleButton](https://react-spectrum.adobe.com/react-aria/ToggleButton.html) prop.
+Variant → `variant`, Selected → `isSelected` (and `defaultSelected`, `onChange`), Size → `size`, Content → `isIconOnly`, State → `isDisabled`, Label and Start icon → `children`. ToggleButtonGroup: Attached → `isAttached`, Slot → `children`, Selection → `selectionMode`. Extras: `orientation`, group-level `variant` and `size`. ToggleButton also accepts every standard `ToggleButton` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -126,7 +126,7 @@ Attached (`isAttached`, default) puts `ghost` toggles inside one bordered contai
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="A toggle button is a button with a pressed state (`aria-pressed`), built on React Aria.">
+<Section title="Keyboard" description="A toggle button is a button with a pressed state (`aria-pressed`).">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the button'],

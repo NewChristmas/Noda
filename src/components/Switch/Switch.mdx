@@ -58,7 +58,7 @@ The knob slide uses `duration/medium`, the track color uses `duration/fast`. Whi
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Selected → `isSelected` / `defaultSelected`, State → `isDisabled` (hover, pressed and focus come from interaction), Size → `size`, Label → `children`, Description → `description`, Thumb icon → `thumbIcon`, Label placement → `labelPlacement`. Switch also accepts every [React Aria Switch](https://react-spectrum.adobe.com/react-aria/Switch.html) prop, such as `onChange`, `name` and `value`.
+Selected → `isSelected` / `defaultSelected`, State → `isDisabled` (hover, pressed and focus come from interaction), Size → `size`, Label → `children`, Description → `description`, Thumb icon → `thumbIcon`, Label placement → `labelPlacement`. Switch also accepts every standard `Switch` prop, such as `onChange`, `name` and `value`.
 
 <Controls of={Stories.Playground} />
 
@@ -117,7 +117,7 @@ Use the thumb icon when the state must read without color, or when the switch si
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Switch renders a native checkbox input with the `switch` role through React Aria, with the label as part of the target.">
+<Section title="Keyboard" description="Switch renders a native checkbox input with the `switch` role, with the label as part of the target.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the switch'],

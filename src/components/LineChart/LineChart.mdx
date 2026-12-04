@@ -107,7 +107,7 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 | `seriesColor(i)` | `var(--color-chart-series-N)` for series index `i` |
 | `ChartLegend`, `legendItems` | Legend as real text |
 | `ChartDataTable` | Hidden table fallback with the same values |
-| `xAxisProps`, `yAxisProps`, `gridProps`, `tooltipProps`, `activeDot`, `chartMargin` | Token-styled Recharts defaults to spread |
+| `xAxisProps`, `yAxisProps`, `gridProps`, `tooltipProps`, `activeDot`, `chartMargin` | Token-styled chart defaults to spread |
 | `useChartAnimation`, `usePrefersReducedMotion` | Turn animation off under reduced motion |
 | `CartesianChartProps` | Shared prop names: `data`, `series`, `activeIndex`, `legend`, `grid` |
 
@@ -117,7 +117,7 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Tab focuses the plot (Recharts `accessibilityLayer`, on in every chart).">
+<Section title="Keyboard" description="Tab focuses the plot (the chart's `accessibilityLayer`, on in every chart).">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the plot'],
@@ -134,7 +134,7 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 - The legend names every color; color is never the only carrier.
 - Draw-in animation is off under reduced motion.
 
-<Callout tone="warning" title="No role=img on the plot">Do not wrap the plot in `role="img"`: a focusable child inside it fails axe (nested-interactive).</Callout>
+<Callout tone="warning" title="No role=img on the plot">Do not wrap the plot in `role="img"`: a focusable child inside it fails the automated accessibility check (nested-interactive).</Callout>
 
 </Section>
 

@@ -48,7 +48,7 @@ import { Radio, RadioGroup } from './Radio';
 
 </Section>
 
-<Section title="Motion" description="Radio animates like HeroUI.">
+<Section title="Motion" description="Radio animates the selection.">
 
 A full-size disc shrinks into the dot (8 px for `sm`, 10 px for `md`, a third larger while pressed), and the circle shrinks to 95 % while it is pressed. All of it is switched off when the system asks for reduced motion.
 
@@ -56,7 +56,7 @@ A full-size disc shrinks into the dot (8 px for `sm`, 10 px for `md`, a third la
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Selected → `RadioGroup` `value` / `defaultValue` equal to the `Radio` `value`, State → `isDisabled` and `isInvalid` (on the group or on a single radio), Size → `size` on `Radio`, Label → `children`, Description → `description`. In `RadioGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`. The group also accepts every [React Aria RadioGroup](https://react-spectrum.adobe.com/react-aria/RadioGroup.html) prop, such as `onChange`, `name` and `isRequired`.
+Selected → `RadioGroup` `value` / `defaultValue` equal to the `Radio` `value`, State → `isDisabled` and `isInvalid` (on the group or on a single radio), Size → `size` on `Radio`, Label → `children`, Description → `description`. In `RadioGroup`, Orientation → `orientation`, Label → `label`, Description → `description`, FieldError → `errorMessage`. The group also accepts every standard `RadioGroup` prop, such as `onChange`, `name` and `isRequired`.
 
 <Controls of={Stories.Playground} />
 
@@ -124,7 +124,7 @@ Vertical is the default; use `orientation="horizontal"` for two or three short o
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="`RadioGroup` renders a `radiogroup` with native radio inputs through React Aria. The radios form one tab stop.">
+<Section title="Keyboard" description="`RadioGroup` renders a `radiogroup` with native radio inputs. The radios form one tab stop.">
 
 <KeyTable rows={[
   ['Tab', 'Enters the group on the selected radio; with nothing selected, on the first radio'],

@@ -47,7 +47,7 @@ import { parseDate } from '@internationalized/date';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Selection → `Calendar` / `RangeCalendar`; Month → `focusedValue` (or `defaultFocusedValue`); Cell State → `isSelected`, `isToday`, hover, focus, outside, disabled via the day state. Extras: `today`, `numberOfMonths`, plus every [React Aria Calendar](https://react-spectrum.adobe.com/react-aria/Calendar.html) prop (`value`, `onChange`, `minValue`, `maxValue`, `isDateUnavailable`, `firstDayOfWeek`, `isDisabled`, `isReadOnly`).
+Figma Selection → `Calendar` / `RangeCalendar`; Month → `focusedValue` (or `defaultFocusedValue`); Cell State → `isSelected`, `isToday`, hover, focus, outside, disabled via the day state. Extras: `today`, `numberOfMonths`, plus every standard `Calendar` prop (`value`, `onChange`, `minValue`, `maxValue`, `isDateUnavailable`, `firstDayOfWeek`, `isDisabled`, `isReadOnly`).
 
 <Controls of={Stories.Playground} />
 
@@ -111,7 +111,7 @@ The current day has a 1 px `border/status/info` ring and `text/status/info`. It 
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Calendar is a React Aria grid.">
+<Section title="Keyboard" description="Calendar is an ARIA grid.">
 
 <KeyTable rows={[
   ['← / →', 'Previous / next day'],

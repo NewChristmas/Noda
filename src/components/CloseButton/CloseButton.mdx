@@ -41,7 +41,7 @@ import { CloseButton } from './CloseButton';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Icon → `children`, Size → `size`, State → `isDisabled` and the `data-*` state attributes, Accessible name → `aria-label`. CloseButton also accepts the other [React Aria Button](https://react-spectrum.adobe.com/react-aria/Button.html) props, such as `onPress`.
+Icon → `children`, Size → `size`, State → `isDisabled` and the `data-*` state attributes, Accessible name → `aria-label`. CloseButton also accepts the other standard `Button` props, such as `onPress`.
 
 <Controls of={Stories.Playground} />
 
@@ -87,7 +87,7 @@ Icon → `children`, Size → `size`, State → `isDisabled` and the `data-*` st
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="CloseButton renders a native `<button>` through React Aria.">
+<Section title="Keyboard" description="CloseButton renders a native `<button>`.">
 
 <KeyTable rows={[
   ['Tab', 'Moves focus to the close button'],

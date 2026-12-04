@@ -31,7 +31,7 @@ import { Queue, QueueItem, QueueSection } from './Queue';
       <QueueItem>Add a toggle to the settings page</QueueItem>
     </QueueSection>
     <QueueSection type="completed">
-      <QueueItem status="complete">Add a changeset</QueueItem>
+      <QueueItem status="complete">Add a changelog entry</QueueItem>
     </QueueSection>
   </Queue>
 </Anatomy>
@@ -89,7 +89,7 @@ Type → `QueueSection` `type` (`todo` or `completed`; the number comes from the
 <DoDont
   doExample={<Queue><QueueSection type="todo"><QueueItem>Add a toggle</QueueItem></QueueSection></Queue>}
   doText="Split todos into To do and Completed."
-  dontExample={<Queue><QueueItem>Add a toggle</QueueItem><QueueItem status="complete">Add a changeset</QueueItem></Queue>}
+  dontExample={<Queue><QueueItem>Add a toggle</QueueItem><QueueItem status="complete">Add a changelog entry</QueueItem></Queue>}
   dontText="Don’t mix states in one flat list."
 />
 

@@ -55,7 +55,7 @@ import { NumberStepper } from './NumberStepper';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Variant → `variant`, Size → `size`, State → `minValue` and `isDisabled`, Value → `value` and `defaultValue`, Layout → `isReversed`, Label and Description → `label` and `description`. Number Stepper also accepts every [React Aria NumberField](https://react-spectrum.adobe.com/react-aria/NumberField.html) prop.
+Variant → `variant`, Size → `size`, State → `minValue` and `isDisabled`, Value → `value` and `defaultValue`, Layout → `isReversed`, Label and Description → `label` and `description`. Number Stepper also accepts every standard `NumberField` prop.
 
 <Controls of={Stories.Playground} />
 
@@ -89,7 +89,7 @@ Variant → `variant`, Size → `size`, State → `minValue` and `isDisabled`, V
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Built on React Aria NumberField: a group with a `spinbutton` input.">
+<Section title="Keyboard" description="A group with a `spinbutton` input.">
 
 <KeyTable rows={[
   ['↑ / ↓', 'Change the value'],
