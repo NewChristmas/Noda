@@ -80,13 +80,13 @@ export function Dropzone({ size = 'md', title = 'Drag files here or', buttonLabe
         isDisabled
           ? 'border-disabled bg-state-disabled'
           : isInvalid
-            ? 'border-status-danger bg-primary data-drop-target:bg-status-info-subtle data-drop-target:border-focus data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-focus)]'
-            : 'border-strong bg-primary data-drop-target:border-focus data-drop-target:bg-status-info-subtle data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-focus)]'
+            ? 'border-status-danger bg-primary data-drop-target:bg-accent-subtle data-drop-target:border-accent data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
+            : 'border-strong bg-primary data-drop-target:border-accent data-drop-target:bg-accent-subtle data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
       } ${className}`}
     >
       {({ isDropTarget }) => (
         <>
-          <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-full ${compact ? 'size-36 [&>svg]:size-18' : 'size-48 [&>svg]:size-24'} ${isDisabled ? 'bg-secondary text-icon-disabled' : `${isDropTarget ? 'bg-primary' : isInvalid ? 'bg-status-danger-subtle' : 'bg-status-info-subtle'} ${isInvalid && !isDropTarget ? 'text-icon-status-danger' : 'text-icon-status-info'}`}`}>
+          <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-full ${compact ? 'size-36 [&>svg]:size-18' : 'size-48 [&>svg]:size-24'} ${isDisabled ? 'bg-secondary text-icon-disabled' : `${isDropTarget ? 'bg-primary' : isInvalid ? 'bg-status-danger-subtle' : 'bg-accent-subtle'} ${isInvalid && !isDropTarget ? 'text-icon-status-danger' : 'text-icon-accent'}`}`}>
             <CloudArrowUp />
           </span>
           <span className={`flex min-w-0 flex-col gap-2 ${compact ? '' : 'items-center'}`}>

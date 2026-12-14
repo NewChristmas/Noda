@@ -37,7 +37,7 @@ export function RadioIndicator({ size = 'md', isSelected, isHovered, isDisabled,
   const fill = isDisabled
     ? isSelected ? 'bg-tertiary border-transparent' : 'bg-state-disabled border-disabled'
     : isSelected
-      ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-info-hover' : 'bg-status-info'}`
+      ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent'}`
       : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>

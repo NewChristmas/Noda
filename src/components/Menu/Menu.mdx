@@ -23,7 +23,7 @@ import { Menu, MenuItem, MenuSection } from './Menu';
   ['Surface', ['bg/primary', 'Elevation/Level 3'], 'The menu popover'],
   ['Item', 'text/primary', 'Paragraph/P2; description and shortcut in Paragraph/P3'],
   ['Icon', 'icon/secondary', 'icon/disabled when disabled'],
-  ['Selected label', 'text/status/info', '`selectionMode="single"`; check icon/status/info at the end'],
+  ['Selected label', 'text/accent', '`selectionMode="single"`; check icon/accent at the end'],
   ['Danger', ['text/status/danger', 'bg/status/danger-subtle'], 'Label color; background on hover'],
   ['Disabled', 'text/disabled', 'Label and icon'],
   ['Section title', 'text/secondary', 'Caption/C2'],
@@ -95,7 +95,7 @@ The surface uses `bg/primary` (no stroke), the menu shape token and Elevation/Le
 
 <Section title="Selection" description="Single and multiple selection.">
 
-`selectionMode="single"` shows a check at the end and colors the selected label `text/status/info`. `selectionMode="multiple"` shows a checkbox at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`.
+`selectionMode="single"` shows a check at the end and colors the selected label `text/accent`. `selectionMode="multiple"` shows a checkbox at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`.
 
 <Frame of={Stories.SingleSelect} />
 
@@ -157,7 +157,7 @@ The surface uses `bg/primary` (no stroke), the menu shape token and Elevation/Le
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
-  { fg: 'text/status/info', bg: 'bg/primary' },
+  { fg: 'text/accent', bg: 'bg/primary' },
   { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
 ]} />
 

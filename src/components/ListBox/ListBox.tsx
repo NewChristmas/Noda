@@ -103,7 +103,7 @@ export function ListBoxItem({ children, description, startContent, className, ..
             <Text slot="label" className={`truncate text-p2 ${isDisabled ? 'text-disabled' : 'text-primary'}`}>{children}</Text>
             {description && <Text slot="description" className={`text-p3 ${isDisabled ? 'text-disabled' : 'text-secondary'}`}>{description}</Text>}
           </span>
-          {selectionMode === 'single' && isSelected && <Check aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-status-info'}`} />}
+          {selectionMode === 'single' && isSelected && <Check aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-accent'}`} />}
         </>
       )}
     </AriaListBoxItem>

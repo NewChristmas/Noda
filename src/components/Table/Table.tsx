@@ -232,7 +232,7 @@ function Cell({ align = 'start', className = '', ...props }: TableCellProps) {
       className={composeRenderProps(className, (cn) =>
         [
           'border-b border-secondary bg-primary px-16 text-p2 text-primary outline-none',
-          'group-data-hovered/row:state-hover group-data-selected/row:bg-status-info-subtle group-data-disabled/row:opacity-50',
+          'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle group-data-disabled/row:opacity-50',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           rowHeight[size],
           alignClass[align],

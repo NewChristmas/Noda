@@ -20,7 +20,7 @@ import { Pagination } from './Pagination';
 <Section title="Tokens & specs" description="The current page is filled; other items use state layers.">
 
 <TokenTable rows={[
-  ['Current page', ['bg/status/info', 'text/on-color'], 'Selected item'],
+  ['Current page', ['bg/accent', 'text/on-color'], 'Selected item'],
   ['Page', 'text/primary', 'Hover `bg/state/hover`, pressed `bg/state/pressed`'],
   ['Compact label', 'text/secondary', '“2 of 50” between the arrows'],
   ['Arrow', 'icon/secondary', 'Disabled uses `text/disabled`'],
@@ -121,7 +121,7 @@ Pass `Pagination.Item`s as `children` for a custom row.
 
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
-  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
 ]} />
 
 </Section>

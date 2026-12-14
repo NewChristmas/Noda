@@ -36,7 +36,7 @@ const components: Components = {
   ul: ({ className, ...props }) => <ul {...props} className={`${className?.includes('contains-task-list') ? 'list-none pl-0' : 'list-disc pl-24'} [&_ul]:mt-4 [&_ol]:mt-4`} />,
   ol: (props) => <ol {...props} className="list-decimal pl-24 [&_ul]:mt-4 [&_ol]:mt-4" />,
   li: ({ className, ...props }) => <li {...props} className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8' : ''} [&:not(:first-child)]:mt-4`} />,
-  input: ({ checked }) => <input type="checkbox" checked={checked} disabled aria-label={checked ? 'Done' : 'Not done'} className="size-16 shrink-0 translate-y-2 accent-(--color-status-info)" />,
+  input: ({ checked }) => <input type="checkbox" checked={checked} disabled aria-label={checked ? 'Done' : 'Not done'} className="size-16 shrink-0 translate-y-2 accent-(--background-color-accent)" />,
   blockquote: (props) => <blockquote {...props} className="border-l-2 border-strong pl-16 text-secondary" />,
   hr: () => <hr className="border-secondary" />,
   a: ({ href, children }) =>

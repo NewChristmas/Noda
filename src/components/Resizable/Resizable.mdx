@@ -26,7 +26,7 @@ import { Resizable } from './Resizable';
   ['secondary handle', 'border/primary', 'Line color'],
   ['tertiary handle', 'border/strong', 'Line color'],
   ['Hover', 'border/strong-hover', 'Line color'],
-  ['Dragging', ['border/status/info', 'bg/status/info'], 'Line and pill'],
+  ['Dragging', ['border/accent', 'bg/accent'], 'Line and pill'],
   ['Disabled', 'border/disabled', 'Line color'],
   ['Pill', 'bg/inverse', 'Handle indicator at rest'],
   ['Grip chip', ['bg/primary', 'border/secondary', 'icon/tertiary'], '`drag` type'],
@@ -103,7 +103,7 @@ Layout → `orientation`, Type → `type`, Variant → `variant`, State = disabl
 | `pill` | Line with a 6 × 32 pill | Prominent boundaries |
 | `handle` | The pill alone | Collapsed rails and compact layouts |
 
-`variant` matches the surface the handle sits on: `primary` (`border/secondary`), `secondary` (`border/primary`), `tertiary` (`border/strong`). Hover shows `border/strong-hover`; dragging shows `border/status/info`. The hit area is 8 px around the line.
+`variant` matches the surface the handle sits on: `primary` (`border/secondary`), `secondary` (`border/primary`), `tertiary` (`border/strong`). Hover shows `border/strong-hover`; dragging shows `border/accent`. The hit area is 8 px around the line.
 
 <Frame of={Stories.HandleTypes} />
 
@@ -176,7 +176,7 @@ Sizes and collapsed panels are saved to `localStorage` after every change and re
 
 <ContrastPairs pairs={[
   { fg: 'bg/inverse', bg: 'bg/primary', min: 3 },
-  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/accent', bg: 'bg/primary', min: 3 },
 ]} />
 
 </Section>

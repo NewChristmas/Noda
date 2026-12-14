@@ -90,7 +90,7 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
         [
           base,
           'cursor-default px-8 outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring',
-          isSelected ? 'bg-status-info text-on-color' : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',
+          isSelected ? 'bg-accent text-on-color' : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',
           cn,
         ].join(' '),
       )}

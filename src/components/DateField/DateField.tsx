@@ -40,7 +40,7 @@ export const segmentRadius = {
 
 const segment =
   'inline-block px-1 tabular-nums outline-none caret-transparent data-[type=literal]:px-0 data-placeholder:text-placeholder data-disabled:text-disabled ' +
-  'data-focused:bg-status-info data-focused:text-on-color';
+  'data-focused:bg-accent data-focused:text-on-color';
 
 /** The segments of one date or time input (`slot` = "start" | "end" inside a range). Place inside `DateFieldBody`. */
 export function DateSegments({ radius, slot }: { radius: Partial<Record<string, string>>; slot?: 'start' | 'end' }) {

@@ -32,7 +32,7 @@ export function Card({ variant = 'outline', orientation = 'vertical', isPressabl
         orientation === 'vertical' ? 'flex-col' : 'flex-row',
         variants[variant],
         isPressable ? 'hover:state-hover active:state-pressed has-focus-visible:focus-ring' : '',
-        isSelected ? 'border-status-info bg-status-info-subtle' : '',
+        isSelected ? 'border-accent bg-accent-subtle' : '',
         className,
       ].join(' ')}
     />

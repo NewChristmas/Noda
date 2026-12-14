@@ -8,7 +8,7 @@ export interface ActionBarProps extends Omit<ToolbarProps, 'children'> {
   variant?: ActionBarVariant;
   /** Number of selected items, shown as "N selected". */
   selectedCount: number;
-  /** Figma "Actions": Buttons sm with icons; Delete uses `danger-soft`. */
+  /** Figma "Actions": Buttons sm with icons; Delete uses `danger-soft` (on `inverse` it renders as a red ghost). */
   children?: ReactNode;
   /** Called by the clear button; the button is hidden without it. */
   onClear?: () => void;
@@ -16,10 +16,10 @@ export interface ActionBarProps extends Omit<ToolbarProps, 'children'> {
   isAttached?: boolean;
 }
 
-// Inverse: action labels switch to text/inverse; danger-soft buttons keep their own colors.
+// Inverse: action labels switch to text/inverse; Delete (danger-soft) drops its pale fill and turns red for a dark surface, as in Figma.
 const variants: Record<ActionBarVariant, string> = {
   default: 'bg-primary text-primary border-secondary',
-  inverse: 'bg-inverse text-inverse [&_button:not(.bg-status-danger-subtle)]:text-inverse',
+  inverse: 'bg-inverse text-inverse [&_button:not(.bg-status-danger-subtle)]:text-inverse [&_button.bg-status-danger-subtle]:bg-transparent [&_button.bg-status-danger-subtle]:text-status-inverse-danger',
 };
 
 export function ActionBar({ variant = 'default', selectedCount, children, onClear, isAttached = false, className, ...props }: ActionBarProps) {

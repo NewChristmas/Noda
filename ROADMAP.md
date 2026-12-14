@@ -15,7 +15,7 @@
 6. **Документация.** Есть история Playground со всеми свойствами в Controls и по одной истории на ключевой сценарий.
 7. **Документация.** Есть `.mdx`-страница по разделам Specs, Guidelines и Accessibility в Figma: когда использовать, варианты, размеры, Do/Don't, доступность, соответствие свойств.
 8. **Тесты.** Unit-тест взаимодействия, автоматическая проверка доступности, визуальный снимок.
-9. **Экспорт.** Компонент экспортирован из `src/index.ts`, есть запись в changelog.
+9. **Экспорт.** Компонент экспортирован из `src/index.ts`, есть запись в changelog. Если изменение заметно в проектах (новое умолчание, переименование, ломающее API), в записи есть блок «What to do in your projects» с шагами миграции (шаблон в `.changeset/README.md`).
 
 Системные правила (фаза 11), общие для всех компонентов:
 
@@ -28,6 +28,7 @@
 16. **Истории не играют сами.** Play-тесты живут в отдельных историях с `tags: ['!dev', '!autodocs']`; у Playground и витрин нет `play`.
 17. **Ховер не выходит за компонент** и отступает одинаково со всех сторон.
 18. **Невозможные состояния убраны.** Состояния, которых не бывает или которых нет в Figma, удалены из историй и стилей (пропсы RAC остаются).
+19. **Каждый исправленный баг — тест-сторож.** Исправление приходит с историей-тестом (play или unit), который падает без исправления; в имени — номер задачи или короткое описание бага.
 
 ## Готово (волна 0)
 
@@ -150,14 +151,14 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 ## Фаза 10. Шаблоны документации
 
-**Статус: сделано.** В Figma раздел Templates — шаблон документации компонента (Documentation kit, Specs, Guidelines, Accessibility), а не экраны продукта. По нему сделаны блоки документации в `.storybook/blocks.tsx` (Hero, DocTabs, Section, TokenTable, MeasureTable, KeyTable, Callout, Frame, DoDont, ContrastPairs с живым расчётом контраста), и все 131 страница документации переведены на шапку и вкладки Specs / Guidelines / Accessibility. Значения токенов взяты из кода компонентов. Нет из Figma: иллюстрации анатомии с выносками и размерами, оверлей зон касания, APCA. Экраны продукта (дашборд, чат, настройки) из готовых компонентов можно собрать отдельно.
+**Статус: сделано.** В Figma раздел Templates — шаблон документации компонента (Documentation kit, Specs, Guidelines, Accessibility), а не экраны продукта. По нему сделаны блоки документации в `.storybook/blocks.tsx` (Hero, DocTabs, Section, TokenTable, MeasureTable, KeyTable, Callout, Frame, DoDont, ContrastPairs с живым расчётом контраста), и все 131 страница документации переведены на шапку и вкладки Specs / Guidelines / Accessibility. Значения токенов взяты из кода компонентов. Нет из Figma: иллюстрации анатомии с выносками и размерами, оверлей зон касания, APCA — в Figma уже готовы (Documentation kit), осталось перенести в блоки, см. F.1. Экраны продукта (дашборд, чат, настройки) из готовых компонентов можно собрать отдельно.
 
 ## Фаза 11. Исправления после ревью
 
 **Статус: сделано** (кроме решений ниже). Девять системных правил реализованы в общих атомах (поле и HelperText, утилита `nested-radius`, общий трек ручек, перехват кликов в документации, скрытые тестовые истории) и внесены в Definition of Done. Правки компонентов по таблице 11.3 и превью всех страниц документации сделаны; немодальный поповер Date Picker прошёл ревью архитектора (исправлено 9 ошибок фокуса и доступности). Визуальная проверка — за пользователем.
 
 **Ждут решения:**
-- Switch: контраст выключенной дорожки ниже 3:1.
+- ~~Switch: контраст выключенной дорожки ниже 3:1.~~ Решено в Figma: тёмная дорожка `bg/control/off`, см. F.1.
 - Slider: круглые ручки уменьшены до высоты трека (20 px вместо 24 px в Figma), чтобы не выходить за пределы.
 - Notification: сейчас это значок в углу элемента; если нужна стопка уведомлений в углу экрана — её роль сейчас играет Toast.
 - lucevias: иконки `ArrowRight` и `ArrowLeft` перепутаны в самом пакете (в Transfer стоит обход с комментарием).
@@ -199,7 +200,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 ### 11.4. Решения и проверки
 
-- **Switch:** контраст выключенной дорожки ниже 3:1 после удаления обводки. Решить: вернуть обводку, сделать дорожку темнее или оставить.
+- **Switch:** решено — дорожка темнее (`bg/control/off`), см. F.1. Осталось перенести в код.
 - **Иконки:** в lucevias нет thumbs up/down, робота, Wrench, Sparkle, Translate, Quote; сейчас стоят замены.
 - **Документация:** сверить с Figma строки токенов, выведенные из классов (Navbar, Sidebar, Stepper, Tabs, Floating TOC, Avatar) и значения без токена в Figma (серии графиков, `noda/neutral/*`). Иллюстрации анатомии, оверлей зон касания и APCA — передано в чат Figma.
 - **Визуальные эталоны:** после исправлений прогнать `npm run test:visual` (для фаз 8–10 эталонов нет).
@@ -222,9 +223,190 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 Отдельный раздел «Анимация» в документации: Text Shimmer (перенос из AI), Pressable Feedback, Hold to publish. Каждая анимация сначала делается в Figma, в инструменте анимации (timeline) файла Noda UI, а код повторяет её тайминг и easing; внешние образцы (Hold to publish, Goo thinking, Word roll, Pull to refresh, File drop) — исходные данные для анимации в Figma. Общие пружины и длительности — из токенов motion; всё уважает reduced motion.
 
+## Фаза F. Работа в самой Figma
+
+Всё, что меняется в файле Noda UI в Figma. Ведут отдельные сессии Claude: **variables**, **components**, **component docs**, **animations**. В файл ничего не пишется, пока пользователь не одобрит план сессии. Код догоняет Figma по правилу «Синхронизация с Figma» ниже.
+
+### F.1. Сделано в Figma — перенести в код
+
+- ✅ **Switch:** выключенная дорожка теперь `bg/control/off` (Light `neutral/500` #64748b, Dark `neutral/400` #94a3b8): 4.76:1 и 6.96:1 на `bg/primary`, не ниже 4:1 на остальных фонах. Disabled остаётся светлым. В коде: токен `--bg-control-off`, дорожка Switch во всех состояниях, кроме disabled. **В коде сделано 2026-12-14.**
+- **Documentation kit** (закрывает пробел фазы 10), образец — шаблоны Specs и Accessibility на Card:
+  - `Anatomy callout`: маркер 24 px `bg/status/info`, выноска 1 px, точка привязки 8 px с кольцом 2 px `bg/primary`, направления Top/Right/Bottom/Left; точка ставится на край элемента, номера совпадают с легендой.
+  - `Measurement`: линия 1 px `magenta/500` с засечками 12 px, плашка «значение + токен» (токен с прозрачностью 80%); отступы — `Spacing area` (заливка маджента 16%).
+  - `Touch target`: Size 44/24 × Result Pass/Fail, пунктир 1 px (4/3) success/danger, заливка subtle 70%, тег «44 × 44» / «Below 44 × 44». 44 — норма для касания, 24 — минимум для плотного UI при отступе 24 px.
+  - `Contrast pair`: назначение, тема, порог рядом со значением, `Kind=Non-text`. WCAG 2.2 AA блокирует релиз (текст 4.5, крупный текст 3, UI 3), APCA — рекомендация (Lc 75 / 60 / 45 / 30), показывается |Lc| целым числом, WCAG — `16.4 : 1`; полупрозрачный цвет сначала накладывается на фон.
+- **Motion:** 11 стилей анимации `Motion/*` (Tooltip, Popover, Modal, Drawer — in/out, Reduced fade in/out, Loader spin) и живая страница Motion — эталон таймингов для фазы 13.
+- **Переименования:** Combo Box, List Box, Date Picker, Time Picker, Color Picker, Color Swatch Picker, Alert Dialog, Scroll Shadow, Close Button — сверить заголовки страниц в Storybook.
+- **Токены:** коллекция `radius` скрыта от публикации, добавлен `radius/1`; прогнать `npm run tokens:check`.
+- ✅ **Status Line** (новый, фаза 14): `Type = offline | updating | stale`, свойства `Text`, `Action` (Link md, выкл. по умолчанию). Иконка 16 `icon/secondary` (wifi-slash / Spinner sm / clock-counter-clockwise), текст `Paragraph/P2` `text/secondary`, gap `spacing/8`. `role="status"`, `aria-live="polite"`, иконка `aria-hidden`. Заменяет ручную строку в паттерне 5.4. Замечание: `text/link/default` в Dark — 5.8:1, но APCA Lc 43 (ниже Lc 75). **В коде сделано 2026-12-14.**
+- ✅ **Empty State** (фаза 14): `Type = success` (check-circle, иконка `icon/status/success` на `bg/status/success-subtle`, «Payment sent» / Done · View receipt) и `Size = fullscreen` (только `Surface = none`; 390 × высота экрана, содержимое по центру по вертикали, поля `spacing/24`, кнопки столбиком во всю ширину, главная сверху). 70 вариантов вместо 54. В коде: `variant="success"`, `size="fullscreen"`; паттерн 5.5 перевести на компонент. **В коде сделано 2026-12-14.**
+- ✅ **Tab Bar Item** (фаза 14): булево `Notification` (выкл.) + открытый вложенный Notification `Color=danger, Size=sm`; по умолчанию точка 8 px, `Content=label` даёт счётчик («3», «99+»). Бейдж в правом верхнем углу иконки (x 14, y −6 от иконки 24). 28 экземпляров в файле проверены — подмены иконок и подписи не сбились. Совпадает с пропом `notification` в коде; доступность: бейдж `aria-hidden`, число в подписи ссылки («Chats, 3 unread»). **В коде сделано 2026-12-14.**
+- ✅ **Sheet** (фаза 14): `Detent = fit` для attached и inset — высота по содержимому (Hug), не больше 760; слот сохраняет содержимое при переключении с medium. 6 вариантов. В коде: `detent="fit"` (height: auto; max-height как у large). **В коде сделано 2026-12-14.**
+
+- ✅ **Правки пользователя в Figma 2026-12-14 (комментарии и без) — перенесены в код:**
+  - Trend Chip «обновил отступы»: md 28 px высотой; lg — 8 слева (у иконки), 12 справа.
+  - Badge «синий нужен тоже»: новый `Color = info` (soft, solid, outline на `status/info`) → `color="info"`. `accent` — чёрный нейтральный акцент, `info` — информационный статус.
+  - Alert Dialog «а это уже статусы»: `Status = default` снова на `bg/status/info-subtle` + `icon/status/info` (кнопка действия остаётся accent).
+  - Color Slider «обновление»: бегунок 32 × 22, на 1 px внутри дорожки 24.
+  - Rich Text Editor «нужен фейд»: панель в одну строку, прокручивается вбок и затухает у обрезанного края (ScrollShadow).
+  - Без комментариев, найдено сверкой токенов: `shape/toolbar/container` 16 → 20; `avatar/container/20` и `/24` 4 → 8; `color-thumb/container` 10 → 80 (пилюля); `color-swatch/color/sm` 4 → 8, `/lg` 12 → 8.
+  - Аудит отступов 2026-12-14 (206 страниц): размерный токен не того размера был только в Color Field lg (растянутый Swatch sm) и в Color Picker — исправлено в Figma (Swatch md; скругления по размеру). `color-thumb/container` ссылался на `spacing/80` вместо `radius/80` — исправлено.
+  - [ ] Решить: отступы вне шкалы spacing без токенов — FAB 10/22, Tree Item и Nav Item 28/44, Step 6, Carousel 9/6, Toast 6, Bubble 6, Model Selector 10, AI-блоки 7 (Plan, Task, Terminal, Test…), Input OTP 6. Либо подогнать под шкалу, либо добавить `spacing/6`, `spacing/10`.
+  - [ ] Решить: Color Field md — Swatch sm растянут до 20 px, а у Color Swatch нет размера 20.
+
+### F.2. Переменные (сессия variables)
+
+Аудит сделан, план ждёт одобрения.
+
+1. **P1. Описания** для 440 переменных (primitives, radius, spacing, typography, shape, `theme/name`). Только метаданные.
+2. **P2. Примитивы `radius/6`, `/10`, `/14`** и алиасы на них для сырых значений в `shape`. Значения 3 (`carousel-dot`) и 15 (`input-addon`) — вероятно, ошибки компонентов, передать в сессию components.
+3. **P3. `chart/series-1…6` → алиасы на примитивы** (blue/500, orange/400, teal/400, indigo/500, lime/400, magenta/400), для Dark — ступень светлее. Цвета графиков сдвинутся — одобрить отдельно.
+4. **P4. Typography скрыта от публикации целиком** — выяснить, намеренно ли; если нет, открыть.
+5. **P5. Плотность (Compact / Default / Comfortable)** — отложено: нужна схема как у `shape` (токены на компонент), предложить отдельно.
+6. **Имена в `shape`:** `segment/*` рядом с `segmented-control/*`; AI-компоненты без префикса (`context`, `trace`, `confirmation`, `bubble`, `stack-trace`, `inline-citation`, `model-selector`) — решить при следующей ревизии.
+7. **Основной цвет — чёрный, а не синий info (решение пользователя 2026-12-14).** В Figma сделано: пользователь заменил шкалу `neutral` (#fff…#171717); заведены `bg/accent`, `bg/accent-subtle`, `bg/accent-muted`, `bg/state/accent-hover`, `bg/state/accent-pressed`, `text/accent`, `icon/accent`, `border/accent` (Light `neutral/900`, Dark `neutral/50`; subtle 100/800, muted 200/700, hover 800/200, pressed 700/300). Все компоненты, где info был основным цветом (кнопки, FAB, чекбоксы, радио, свитчи, слайдеры, вкладки, выбранные пункты, каретка, календарь, прогресс, Notification/Spinner `Color=accent` и др.), перепривязаны на `accent`. Синий info остался только у статусов: Alert, Badge, документация. Текст на заливке — прежний `text/on-color`.
+   - [x] **Код (2026-12-14):** `tokens.css` синхронизирован с Figma (шкала neutral, 8 accent-токенов, `border-focus` и `state-selected` нейтральные). В 51 файле `*-status-info*` / `state-info-*` → accent; info остался только в Alert. Обводка выбранного у Checkbox/Radio Button и зоны перетаскивания (Upload, Chat Attachment) → `border-accent`; сердце Rating, PDF в Chat Attachment, токены command/file в Prompt Input → палитра `accent-*`; линия «сейчас» в Agenda → `bg-accent`; ссылки в Rich Text Editor → `text-link-default`; Markdown ссылался на несуществующую `--color-status-info` → `--background-color-accent`. Action Bar `inverse`: Delete — красный ghost (`text-status-inverse-danger`).
+   - Полный аудит 2026-12-14 (все страницы, включая экземпляры и сцены): статусные токены (`status/*`, `state/info|success|danger|warning-*`) остались только там, где есть статус по смыслу: ошибка и invalid, опасное действие (danger-кнопки, «Hold to delete», удаление в меню), online/busy/away, тренд, прогресс и метр со статусом, обязательное поле, счётчик непрочитанного, Alert, Badge и Notification нужного цвета, документация. Снято со статусов: ручные синие переопределения в экземплярах (Toggle Button, Toolbar, Tree, Timeline, Cascader, List Box и др.); обводки выбранного (Checkbox/Radio Button, Card, Dropzone drag over) → `border/accent`; Badge `Color=accent` → accent; линия «сейчас» в Agenda → `bg/accent`; сердце в Rating → `accent/red/500`; цвет типа файла в Chat Attachment и Prompt Input Token → палитра `accent/*`; дуотон иконок → `bg/accent-muted`.
+   - `border/focus` теперь нейтральный (Light `neutral/900`, Dark `neutral/50`): кольца фокуса и рамки полей в фокусе чёрные; у кольца зазор 2 px `bg/primary`, поэтому на чёрной кнопке его видно.
+   - [ ] Решить: ссылки (`text/link/*`) и `icon/illustration` пока синие. Alert `Status=accent` оставлен синим как информационный статус.
+
+### F.3. Компоненты (сессия components)
+
+Аудит готов 2026-12-04 (только чтение, ~160 страниц). Подробности: `side-session-notes/.../components-audit.md`. Шаги 1–4 ждут одобрения пользователя.
+
+- [ ] 1. Порядок размеров `sm → md → lg` в 14 наборах: Breadcrumbs, Breadcrumb Item, Breadcrumb Separator, Pagination, Pagination Item, Accordion Item, Dropzone, File Item (`md/sm`); Stepper, Step, Timeline, Timeline Item, Tree, Tree Item, Command (`md/sm/lg`).
+- [ ] 2. Карточки контраста (14 на страницах компонентов: Button 4, Icon Button 4, Link 2, Spinner 2, Close Button 1, Kbd 1): иконкам и индикаторам — Kind Non-text, Use по смыслу, 3:1 / Lc 45; текстовым — конкретный Use вместо «Body text».
+- [ ] 3. Повторяющиеся слоты: `Item 1…N` в Segmented Control (×10), Command (×7), Item Card Group (×8), Checkbox Button Group и Radio Button Group (×2); имена по роли в Kanban Card (`Slot`/`Slot2`); убрать 99 открытых вложенных `↳ Slot` в Timeline Item. Одиночный `Slot` (~35 наборов) оставить как соглашение.
+- [ ] 4. Имена текстовых свойств: `Count value`, `Label text`, `Value text`, `Prefix text`/`Suffix text`, `Icon text` → схема `↳ X` при парном переключателе; `Helper Text` → `Helper text` (~15 наборов).
+- [ ] 5. Отложено, отдельное решение: облегчить Table (3 816 слоёв в 18 вариантах) и Chip (495 вариантов). Select (240) оставлен по решению пользователя.
+- [ ] 6. Из ревью кода (ещё не проверено в Figma): размер иконки Close Button, цвет текста Badge warning, семантический токен «warning strong» для жёлтых Badge и Notification, disabled у Color Area и Color Slider.
+- Не в зоне компонентов: на странице • Colors карточки контраста для одной пары расходятся (13.5 и 7.7; 10.1 и 5.1); страницы Motion пустые.
+
+#### F.3.1. Компоненты фазы 14 (план, ждёт одобрения пользователя)
+
+Порядок: P1 — 1, 9, 10 + 12, 11, 3, 2, 4; P2 — 5, 6, 7, 8. Каждый компонент: страница в своём разделе, Specs / Guidelines / Accessibility из Documentation kit, только семантические токены и `shape`/`radius`, собирается из экземпляров существующих компонентов. Имена свойств и размеров — как в файле (`sm/md/lg`, значения вариантов строчными, `↳ X`). Состав существующих наборов проверен в Figma 2026-12-14. Готовый компонент → строка в F.1.
+
+- [x] **1. Status Line** (FEEDBACK) — сделано 2026-12-14, страница «Status Line» после Spinner. Строка Hug: иконка 16 + текст P2 `text/secondary`, необязательная ссылка-действие («Обновить»). `Type = offline | updating | stale`; у Updating вместо иконки Spinner xs. Свойства: `Type`, `Text`, `Action` + `↳ Action`. Accessibility: `role=status`, контраст текста 4.5:1, иконки 3:1.
+- [x] **9. Empty State: success и fullscreen** — сделано 2026-12-14. Сейчас 54 варианта (Type 6 × Size sm/md/lg × Surface 3). `Type = success` (+9 вариантов). `Size = fullscreen` — только с `Surface = none` (+7), кнопка во всю ширину на телефоне; полную матрицу не строить. Итого 70.
+- [x] **10 + 12. Tab Bar Item: уведомление, паритет с кодом** — сделано 2026-12-14. Сейчас 2 варианта: `Label`, `Icon`, `Selected`. Добавить булево `Notification`; иконку обернуть в Notification Anchor (top-right), внутри экземпляр Notification `Color = danger`, `Size = sm`, вложенные свойства открыты наружу: `Content = label/dot`, `Label` («3», «99+»). Новых вариантов нет. Соответствует пропу `notification` в коде (число → счётчик, свыше 99 — «99+»; `true` → точка).
+- [x] **11. Sheet: Detent = fit** — сделано 2026-12-14. Сейчас `Detent = medium/large` × `Variant = attached/inset` (4 варианта). Добавить `fit` (высота Hug, max = large) → 6 вариантов. Пример: лист действий из двух строк.
+- [x] **3. Bottom Action Bar — новый компонент, а не свойство Action Bar.** В коде `BottomActionBar` (`layout`, `hideFade`), `Screen` в паттернах собран на нём (2026-12-14). В Figma Action Bar — это панель массовых действий (`Count`, `Variant = default/inverse`, `Attached`), у неё другое назначение. Bottom Action Bar: затухание сверху (градиент `bg/secondary` → прозрачный, 24), слот кнопок (главная — Fill, вторичная по желанию), отступ снизу под safe-area (токен из Layout; если его нет — запросить у сессии variables). `Layout = single/stacked/side by side`. Пример поверх длинного списка. Решено пользователем 2026-12-14: отдельный компонент.
+- [ ] **2. Responsive Dialog.** Новый визуал не нужен. Страница Guidelines: Modal ≥ 768, Sheet < 768, одна разметка содержимого; схема двух брейкпоинтов из экземпляров Modal и Sheet. Набора компонентов нет — описать это на странице, чтобы аудит не считал пробелом.
+- [ ] **4. Pull to Refresh** (FEEDBACK). Круг 40 `bg/primary` + тень `elevation`, внутри Spinner/стрелка. `State = pulling | ready | refreshing`; Pulling — дуга прогресса, Ready — стрелка повёрнута. Пример под шапкой Navbar. Guidelines: только тач, на десктопе — кнопка «Обновить».
+- [ ] **5. Phone Field** (FORMS). Text Field + слот Before: чип страны (флаг, код, шеврон). Список стран — Popover/Sheet со Search Field и List Item. Состояния — как у Text Field. Флаги: набор из 5–10 стран как Instance Swap. Маска показывается в плейсхолдере.
+- [ ] **6. Passcode** (FORMS). `_Passcode Dots` (4–6 точек) + `_Keypad Key` (цифра / биометрия / удаление) → `Passcode`: `State = default | error | success | locked`. Shake — стилем `Motion/*` (согласовать с сессией animations). Locked — текст с таймером, клавиши disabled.
+- [ ] **7. Audio Player и Video Player** (новый раздел MEDIA или DATA DISPLAY — решить). Audio: строка файла — кнопка play (pill), имя, Progress, время, меню (Icon Button). `State = idle | playing | paused | loading`. Video: Image + оверлей с контролами, `Controls = visible | hidden`.
+- [ ] **8. Photo Grid и Image Viewer.** Photo Grid: `Count = 1 | 2 | 3 | 4 | 5`, на последней плитке «+N», плитки — Image, Grid Auto Layout. Image Viewer: полноэкранный, фон `bg/overlay`, Close Button, счётчик «3 / 12», стрелки на десктопе.
+
+Решения нужны от пользователя: раздел для медиа; размеры у Status Line и Pull to Refresh (предлагаю один размер); набор стран для флагов.
+
+### F.4. Документация компонентов в Figma (сессия component docs)
+
+Аудит готов 2026-12-04 (только чтение, ~185 страниц). Подробности: `side-session-notes/.../docs-audit.md`. План ждёт одобрения пользователя.
+
+Состояние: паттерны кита есть только в шаблонах. На страницах компонентов `Anatomy callout` / `Measurement` / `Spacing area` не используются нигде; `Touch target` — только Button, Icon Button, Close Button; контраст на ~150 страницах — таблица (только Light, без порогов, нетекстовые пары вперемешку), `Contrast pair` — на 5 страницах, все `Kind=Text, Use=Body text`.
+
+- [ ] **P0. Устаревший текст в доках** (только замена текста, ~95 страниц):
+  - [ ] `radius/*` → `shape/*` (~76 страниц) по именам из коллекции `shape`.
+  - [ ] Старые имена (~23 страницы): `CloseButton`, `ComboBox`/`ListBox`, `DatePicker`/`TimePicker`, `ColorPicker`/`ColorSwatchPicker`, `AlertDialog`, `ScrollShadow`. Решить: идентификаторы в колонках кода оставлять или менять.
+  - [ ] `bg/strong` на Rating, Slider, Scroll — сверить нужный токен с сессией variables.
+- [ ] **P1. Accessibility интерактивных компонентов** (~40 страниц: кнопки, формы, выбор, навигация):
+  - [ ] Кит: у `Contrast pair` нет свойства Theme — добавить вариант `Theme=Light/Dark`.
+  - [ ] Таблицы контраста → `Contrast pair`, Light и Dark; нетекстовые — `Kind=Non-text`, Use «UI components», 3:1 / Lc 45. Пересекается с F.3 п. 2 (те же карточки на Button, Icon Button, Link, Spinner, Close Button, Kbd) — делает одна сессия, предлагаю docs.
+  - [ ] `Touch target` вместо текстового списка: Checkbox, Radio, Switch, Avatar, Chip; новый раздел у остальных интерактивных.
+  - [ ] Separator: пустой раздел Contrast.
+- [ ] **P2. Specs ключевых ~15 компонентов:** выноски анатомии + размеры с токенами (Button, Text Field, Checkbox, Radio, Switch, Select, Tabs, Chip, Badge, Avatar, Tooltip, Modal, Alert, Toast, Card). ~75 разделов «Anatomy» сейчас — только Canvas.
+- [ ] **P3. Остальное:** контраст на неинтерактивных страницах (графики, AI, data display); Do/don't в Guidelines (сейчас ~25 страниц); доки для Blur Crossfade, Gradient Text, Scroll Progress, Voice Capture, Voice Orb (после сессии animations).
+- Порядок: P0 целиком → пилот P1+P2 на Checkbox со скриншотами → раскатка.
+
+### F.5. Анимация (сессия animations)
+
+- Ведёт сессия animations (градиенты, текстовые эффекты, голос). Правило фазы 13: анимация сначала делается в Figma (timeline), код повторяет тайминг и easing из токенов motion.
+- Лоадеры в компонентах (Spinner, Progress indeterminate, Skeleton, Text Shimmer, Chat Loader) — сначала тест на одном Spinner: доходит ли анимация из мастер-компонента до инстансов.
+
+### F.6. Заблокировано или отложено
+
+- Code Connect и проверка токенов через Variables REST API — нужен тариф Organization / Enterprise.
+- Gradient-стили не зависят от темы — так задумано, не трогаем.
+
+## Фаза 14. Развитие по итогам сравнения с ds.niksenges.online
+
+Разбор 2026-12-14: пройдены все 157 страниц витрины (146 компонентов и блоков из реестра, сборки, «Вкус и правила», Движение, Сверка Web и CMP, Changelog, утилиты). Там v31, 166 компонентов, веб (React) + Compose Multiplatform.
+
+**Где Noda сильнее:** исходник в Figma с паритетом свойств; shape-режимы; графики (~15); AI-компоненты; тесты доступности и визуальная регрессия в CI; открытый npm-пакет.
+
+**Где мы слабее, по весу:**
+1. Нет слоя паттернов: у них ~80 пронумерованных сборок в 15 разделах («сделай как 1.2») и страница «Вкус и правила», где у каждого принципа указан раунд решения. У нас только компоненты.
+2. Мобильная часть слабая: нет диалога, который на телефоне становится листом, pull to refresh, липкого низа с главной кнопкой и затуханием, safe-area и превью «Mobile» на каждой странице.
+3. Таблицы: у них конструктор фильтров «и / или», быстрые фильтры чипами, массовые действия с «Вернуть», экспорт CSV/XLSX/JSON, перестановка и меню колонок, загрузка заглушками по типу ячейки, строки списком на телефоне, таблица сравнения.
+4. Состояния и обратная связь: Block State (пусто / не нашлось / ошибка / нет сети / успех), Status Line, Snackbar с очередью, статусами и «Вернуть», который копит.
+5. Ввод под реальные формы: телефон с выбором страны и маской, пин-пад, экран OTP целиком, поле даты с маской и угадыванием («2340» → 23:40), барабан времени, голосовой ввод.
+6. Медиа: аудио- и видеоплеер, мини-плеер, сетка фото, полноэкранный просмотр с жестами, «до / после», просмотр PDF.
+7. Процесс: changelog с блоком «Что сделать в проектах» (миграция), устаревшие компоненты остаются обёртками до переезда, на каждое исправление — свой тест-сторож.
+8. Движение как система: пресеты по типу (появление, поповер, окно, лист, тост, раскрытие, каскад), таблица «когда двигать» по частоте, словарь терминов, переключатель «Уменьшить движение» на странице.
+
+**Не берём:** Compose Multiplatform (другой стек); банковские и доменные компоненты (Card Bank, Bank Logo, Assistant Character); full-stack модули (авторизация, пуши); декоративные эффекты сверх того, что уже есть в фазе 13.
+
+**Как идёт фаза (решение пользователя 2026-12-14):** новые компоненты сначала делает в Figma сессия **components** (задание отправлено, её план — в F.3, подраздел «Phase 14 components»), код переносит их по F.1. Здесь в коде — только то, что не требует новых компонентов: сборки, процесс, доработки существующих компонентов (код может уметь больше, чем Figma).
+
+### 14.1. Паттерны и принципы (P0) — сделано
+
+`src/patterns/`, раздел Storybook «Patterns»: страница Principles и 24 сборки. Тесты и axe проходят; светлая и тёмная тема, shape-режимы проверены глазами.
+
+- [x] `Patterns/Principles`: правила со ссылками на номера сборок.
+- [x] Волна 1 (2026-12-14): 1.1, 1.2; 2.1, 2.2; 3.1; 4.1–4.3; 5.1–5.5; 6.1; 7.1.
+- [x] Волна 2 (2026-12-14): 1.3 поиск лупой, 1.4 фильтры чипами под шапкой (один ряд с прокруткой), 1.5 вкладки разделов; 4.4 лист действий, 4.5 лист правки и «Leave without saving?» поверх листа (живой); 5.6 ничего не нашлось, 5.7 «Show N more» (живой); 6.2 выбор одного с ценой справа; 7.2 запись в панели справа (живой). 7.1 стал живым: «Select all 128», экспорт CSV, удаление с «Undo».
+- [ ] Волна 3 по мере надобности: шапка «чей это экран» (профиль), лента карточек, лист со списком, онбординг по шагам, запрос разрешения, итог заказа.
+- [ ] `Screen` / `Island` (`src/patterns/Screen.tsx`) — только для историй. Если островок с заголовком понадобится в продуктах — свойство `Card`, а не новый компонент.
+- [ ] Страница Patterns в Figma с теми же номерами (сессия component docs, после одобрения).
+
+### 14.2. Мобильный слой (P1)
+- [x] Tab Bar: `Navbar variant="tab-bar"` + `TabBarItem`. Добавлен `notification` у `TabBarItem` (число → счётчик, 99+; `true` → точка; читалка слышит «Payments 3 new»), история Tab Bar Notifications + тест. В Figma свойства пока нет — передано в сессию components.
+- [x] **Sheet по содержимому:** `detents={['fit']}` — высота по содержимому, не больше 760 (Figma `Detent = fit`). 4.4 переведена на fit (240 px вместо 440).
+- [ ] Responsive Dialog / Responsive Popover — ждёт Figma (сессия components).
+- [x] Bottom Action Bar — `BottomActionBar`: `layout` single / stacked / side-by-side, затухание 24, низ 8 + safe-area (2026-12-14).
+- [ ] Pull to Refresh — ждёт Figma.
+- [ ] Storybook: вьюпорт «Mobile» по умолчанию в историях Playground.
+
+### 14.3. Данные (P1)
+Было в `DataGrid`: тулбар, выбор строк с панелью массовых действий, загрузка, пустое состояние, сортировка, ресайз, правка ячеек.
+- [x] «Select all N»: `totalCount` + `onSelectAllMatching` — когда выбрана вся страница, в панели кнопка «Select all 128», счётчик переключается на общее число. История Select All And Export + тест.
+- [x] Экспорт CSV: `exportValue` / `exportHeader` у колонки, `toCsv` и `downloadCsv` (экспортированы из пакета; файл собирается в браузере, BOM для Excel и кириллицы, экранирование по RFC 4180, юнит-тесты). XLSX не делаем: CSV открывается в Excel, а XLSX — лишняя зависимость.
+- [x] Отмена через Toast «Undo» — сборка 7.1 (это поведение продукта, а не компонента).
+- [x] Заглушки загрузки по типу колонки: `skeleton?: 'text' | 'number' | 'badge' | 'avatar'`, длина строк меняется от строки к строке (2026-12-14).
+- [ ] Панель отбора: фильтр «и / или», быстрые фильтры чипами, меню заголовка колонки, перестановка колонок. Нужен дизайн в Figma (Data Grid › Toolbar).
+- [ ] Ниже 768 строки списком (List Item).
+- [ ] Comparison Table — решить, нужна ли.
+
+### 14.4. Состояния и обратная связь (P1)
+Есть: `EmptyState` (no-data / no-results / error / offline / no-access / first-use); `Toast` со статусами, действием и очередью.
+- [x] Toast: пауза под курсором и в фокусе и объявление читалкой (`role=alert` внутри `alertdialog`) уже даёт react-aria — проверено по исходникам.
+- [x] EmptyState `variant="success"` и `size="fullscreen"` (кнопки столбиком во всю ширину, без подложки) — 5.5 собрана на нём.
+- [x] `StatusLine` (`offline | updating | stale`, `action`, `role="status"`) — 5.4 собрана на нём.
+
+### 14.5. Ввод (P2) — ждёт Figma (сессия components)
+- [ ] Phone Field: страна с флагом, поиск, маска по стране.
+- [ ] Passcode (пин-пад 3×4) и паттерн экрана OTP: таймер повтора, «Код не приходит».
+- [ ] DateField / TimeField: мягкое угадывание ввода («2340» → 23:40) — это доработка существующих полей, можно в коде без Figma; барабан времени на телефоне — ждёт Figma.
+- [ ] Avatar Stack на общей основе для стеков (люди, файлы).
+
+### 14.6. Медиа (P2) — ждёт Figma (сессия components)
+- [ ] Audio Player (строка файла) и Video Player.
+- [ ] Photo Grid и Image Viewer (свайп, щипок, двойное нажатие, Esc).
+- [ ] Before / After — по запросу.
+
+### 14.7. Процесс — сделано
+- [x] Changelog: блок «What to do in your projects» — в Definition of Done (п. 9) и шаблон в `.changeset/README.md`.
+- [x] Устаревание: старое имя остаётся обёрткой с `@deprecated` до следующей мажорной версии — в «Версии и устаревание».
+- [x] Тест-сторож на каждый исправленный баг — п. 19 Definition of Done.
+- [x] Страница `Foundations/Motion`: живое демо длительностей и кривых с переключателем reduced motion, пресеты по компонентам (по реальному коду), «когда двигать», правила, словарь.
+- [ ] Tooltip анимируется пружиной Animate UI, а не токенами — свести с Figma `Motion/Tooltip` (фаза 13).
+
+Каждый новый компонент проходит обычный путь: Figma → код → документация, по Definition of Done.
+
 ## Развитие после выпуска
 
 - **Синхронизация с Figma.** Любое изменение в Figma проходит одинаково: выгрузить токены, сравнить таблицы свойств, обновить компонент и документацию, написать заметку о релизе. Расхождения внутри самой Figma фиксируются в Figma, а не обходятся в коде.
-- **Версии и устаревание.** Ломающие изменения API — только в мажорной версии. Перед удалением компонент получает статус Deprecated и описание миграции.
+- **Версии и устаревание.** Ломающие изменения API — только в мажорной версии. Переименованный или заменённый компонент остаётся под старым именем как тонкая обёртка над новым: `@deprecated` в JSDoc, статус Deprecated в Hero документации, строка миграции в changelog. Удаление — только в следующей мажорной версии.
 - **Качество.** Визуальные снимки и автоматические проверки доступности блокируют PR. Раз в квартал — аудит доступности и производительности (размер бандла, лишние ререндеры).
 - **Вклад.** Новый компонент или вариант проходит те же шаги, что в Figma (Contribute): проверить, что существующий компонент не решает задачу; собрать на токенах; пройти Definition of Done; статус Beta → ревью → Stable.

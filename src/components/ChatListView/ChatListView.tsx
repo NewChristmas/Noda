@@ -91,7 +91,7 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
 /** Figma "Icon": the leading glyph (default: a chat bubble). Turns `icon/status/info` on the active row. */
 function Icon({ children = <ChatCircle /> }: { children?: ReactNode }) {
   const span = useContext(ListCtx).variant === 'compact' ? '' : 'row-span-2';
-  return <span aria-hidden className={`col-start-1 ${span} row-start-1 flex text-icon-secondary group-data-active:text-icon-status-info [&_svg]:size-16`}>{children}</span>;
+  return <span aria-hidden className={`col-start-1 ${span} row-start-1 flex text-icon-secondary group-data-active:text-icon-accent [&_svg]:size-16`}>{children}</span>;
 }
 
 /** Figma "Title": Paragraph P3 Medium, one line. */

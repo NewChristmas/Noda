@@ -17,7 +17,7 @@ export interface MeterProps extends Omit<AriaMeterProps, 'children' | 'className
 }
 
 const fills: Record<MeterColor, string> = {
-  default: 'bg-status-info',
+  default: 'bg-accent',
   warning: 'bg-status-warning',
   danger: 'bg-status-danger',
 };

@@ -45,7 +45,7 @@ export function ListItem({ lines = 2, isSelected, isDisabled, title, description
     </>
   );
   const base = `relative flex w-full items-center gap-16 px-16 py-8 text-start outline-none ${heights[lines]}`;
-  const surface = isSelected ? 'bg-status-info-subtle' : 'bg-primary';
+  const surface = isSelected ? 'bg-accent-subtle' : 'bg-primary';
   const interactive = composeRenderProps(className, (cn) =>
     [
       base,

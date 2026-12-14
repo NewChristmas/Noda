@@ -37,7 +37,7 @@ function Dots({ count, active, inverse, onGo }: { count: number; active: number;
           className={[
             'relative h-6 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none transition-[width,background-color] duration-(--duration-medium) ease-standard before:absolute before:-inset-8 motion-reduce:transition-none focus-visible:focus-ring',
             i === active ? 'w-20' : 'w-6',
-            inverse ? (i === active ? 'bg-(--noda-neutral-50)' : 'bg-(--noda-neutral-50)/55') : i === active ? 'bg-status-info' : 'bg-(--border-color-strong)',
+            inverse ? (i === active ? 'bg-(--noda-neutral-50)' : 'bg-(--noda-neutral-50)/55') : i === active ? 'bg-accent' : 'bg-(--border-color-strong)',
           ].join(' ')}
         />
       ))}

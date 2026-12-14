@@ -18,6 +18,7 @@ import { Label } from '../Label/Label';
 import { PopoverSurface } from '../Popover/Popover';
 import { Separator } from '../Separator/Separator';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
+import { ScrollShadow } from '../ScrollShadow/ScrollShadow';
 import { Toolbar } from '../Toolbar/Toolbar';
 import { Tooltip } from '../Tooltip/Tooltip';
 
@@ -192,7 +193,9 @@ function ToolbarInner({ editor, showHistory, showClear, isDisabled, className }:
   const off = isDisabled || !a.editable;
   const group = (cmds: Command[]) => cmds.map((c) => <Tool key={c.id} editor={editor} cmd={c} active={a} disabled={off} />);
   return (
-    <Toolbar aria-label="Formatting" variant="plain" className={`flex-wrap ${className ?? ''}`}>
+    // Figma comment: one row that scrolls sideways and fades at the cut edge, instead of wrapping.
+    <ScrollShadow orientation="horizontal" tabIndex={-1} className={`[scrollbar-width:none] ${className ?? ''}`}>
+    <Toolbar aria-label="Formatting" variant="plain" className="w-max flex-nowrap">
       {showHistory && (
         <>
           <Tooltip content="Undo" shortcut={`${mod}Z`}>
@@ -234,6 +237,7 @@ function ToolbarInner({ editor, showHistory, showClear, isDisabled, className }:
         </>
       )}
     </Toolbar>
+    </ScrollShadow>
   );
 }
 
@@ -461,7 +465,7 @@ const content = [
   '[&_h1]:font-heading [&_h1]:text-h4 [&_h2]:font-heading [&_h2]:text-h5 [&_h3]:text-p1 [&_h3]:font-semibold',
   '[&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-12 [&_blockquote]:text-secondary',
   '[&_ul]:list-disc [&_ul]:pl-20 [&_ol]:list-decimal [&_ol]:pl-20',
-  '[&_a]:text-status-info [&_a]:underline [&_a]:cursor-pointer',
+  '[&_a]:text-link-default [&_a]:underline [&_a]:cursor-pointer',
   '[&_pre]:rounded-(--shape-rich-text-editor-code-block) [&_pre]:bg-tertiary [&_pre]:p-12 [&_pre]:font-code [&_pre]:text-c1 [&_pre]:text-secondary [&_pre]:overflow-x-auto',
   '[&_code]:font-code [&_code]:text-c1 [&_:not(pre)>code]:rounded-4 [&_:not(pre)>code]:bg-tertiary [&_:not(pre)>code]:px-4',
   '[&_.is-editor-empty]:before:pointer-events-none [&_.is-editor-empty]:before:float-left [&_.is-editor-empty]:before:h-0 [&_.is-editor-empty]:before:text-placeholder [&_.is-editor-empty]:before:content-[attr(data-placeholder)]',

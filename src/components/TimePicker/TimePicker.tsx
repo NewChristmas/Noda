@@ -35,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const listHeight = (n: number) => n * 34 + 6;
 const option =
   'flex h-32 shrink-0 cursor-default items-center justify-center rounded-(--shape-time-option-container) text-p2 text-primary outline-none ' +
-  'data-hovered:state-hover data-focus-visible:focus-ring data-selected:bg-status-info data-selected:text-on-color data-disabled:text-disabled';
+  'data-hovered:state-hover data-focus-visible:focus-ring data-selected:bg-accent data-selected:text-on-color data-disabled:text-disabled';
 const column = '-m-4 flex w-64 flex-col gap-2 overflow-auto p-4 outline-none [scrollbar-width:none]';
 
 function Column({ maxHeight, label, values, selected, disabled, onPick, listRef, otherRef, side, autoFocus }: {

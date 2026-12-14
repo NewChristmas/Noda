@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { Notification, NotificationAnchor } from '../Notification/Notification';
 
 export type NavbarVariant = 'desktop' | 'mobile' | 'tab-bar';
 
@@ -47,7 +48,7 @@ export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, 
 export function NavbarBrand({ mark, children, href }: { mark: ReactNode; children?: ReactNode; href?: string }) {
   const inner = (
     <>
-      <span aria-hidden className="grid size-32 place-items-center rounded-(--shape-navbar-logo) bg-status-info text-p1 font-medium text-on-color">{mark}</span>
+      <span aria-hidden className="grid size-32 place-items-center rounded-(--shape-navbar-logo) bg-accent text-p1 font-medium text-on-color">{mark}</span>
       {children && <span className="text-p1 font-medium text-primary">{children}</span>}
     </>
   );
@@ -78,7 +79,7 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
         }
       >
         {children}
-        {isActive && <span aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-status-info" />}
+        {isActive && <span aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
       </AriaLink>
     </li>
   );
@@ -93,19 +94,25 @@ export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'class
   isSelected?: boolean;
   /** Figma "Label". */
   children: ReactNode;
+  /** Unread mark on the icon: a number shows a count (99+ above 99), `true` a dot. Screen readers hear “Label N new”. */
+  notification?: number | boolean;
 }
 
 /** Figma Tab Bar Item. */
-export function TabBarItem({ icon, selectedIcon, isSelected, children, ...props }: TabBarItemProps) {
+export function TabBarItem({ icon, selectedIcon, isSelected, notification, children, ...props }: TabBarItemProps) {
+  const glyph = <span aria-hidden className="flex">{isSelected && selectedIcon ? selectedIcon : icon}</span>;
+  const count = typeof notification === 'number' && notification > 0 ? notification : null;
+  const shown = count !== null || notification === true;
   return (
     <li className="flex-1">
       <AriaLink
         {...props}
         aria-current={isSelected ? 'page' : undefined}
-        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-status-info' : 'text-secondary data-hovered:text-primary'}`}
+        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-accent' : 'text-secondary data-hovered:text-primary'}`}
       >
-        <span aria-hidden>{isSelected && selectedIcon ? selectedIcon : icon}</span>
+        {shown ? <NotificationAnchor notification={<Notification color="danger" size="sm">{count === null ? undefined : count > 99 ? '99+' : count}</Notification>}>{glyph}</NotificationAnchor> : glyph}
         {children}
+        {shown && <span className="sr-only">{count === null ? 'new' : `${count} new`}</span>}
       </AriaLink>
     </li>
   );

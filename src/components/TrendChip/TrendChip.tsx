@@ -29,11 +29,12 @@ const colors: Record<Trend, Record<TrendChipVariant, string>> = {
 
 const sizes: Record<TrendChipSize, string> = {
   sm: 'h-20 gap-2 text-c2 [&_svg]:size-12',
-  md: 'h-24 gap-4 text-c1 [&_svg]:size-14',
+  md: 'h-28 gap-4 text-c1 [&_svg]:size-14',
   lg: 'h-28 gap-4 text-p2 font-medium [&_svg]:size-16',
 };
 
-const padding: Record<TrendChipSize, string> = { sm: 'px-4', md: 'px-8', lg: 'px-12' };
+// Figma: lg is tighter on the icon side (8) than on the text side (12).
+const padding: Record<TrendChipSize, string> = { sm: 'px-4', md: 'px-8', lg: 'pl-8 pr-12' };
 
 const icons = { up: ArrowUpRight, down: ArrowDownRight, neutral: Minus };
 const words: Record<Trend, string> = { up: 'Up', down: 'Down', neutral: 'No change' };

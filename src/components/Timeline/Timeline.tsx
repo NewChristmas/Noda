@@ -57,7 +57,7 @@ const sizes: Record<TimelineSize, { marker: string; dot: string; icon: string; t
 // Figma: dot is fg/{status}, the icon badge bg/{status}-subtle with an fg/{status} glyph.
 const dotColors: Record<TimelineColor, string> = {
   default: 'bg-(--border-color-strong)',
-  current: 'bg-(--color-icon-status-info)',
+  current: 'bg-(--color-icon-accent)',
   success: 'bg-(--color-icon-status-success)',
   warning: 'bg-(--color-icon-status-warning)',
   danger: 'bg-(--color-icon-status-danger)',
@@ -65,7 +65,7 @@ const dotColors: Record<TimelineColor, string> = {
 };
 const badgeColors: Record<TimelineColor, string> = {
   default: 'bg-secondary text-icon-secondary',
-  current: 'bg-status-info-subtle text-icon-status-info',
+  current: 'bg-accent-subtle text-icon-accent',
   success: 'bg-status-success-subtle text-icon-status-success',
   warning: 'bg-status-warning-subtle text-icon-status-warning',
   danger: 'bg-status-danger-subtle text-icon-status-danger',

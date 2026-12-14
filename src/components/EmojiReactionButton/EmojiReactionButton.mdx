@@ -22,8 +22,8 @@ import { EmojiReactionButton } from './EmojiReactionButton';
 <TokenTable rows={[
   ['Default', ['bg/secondary', 'border/secondary'], 'Count uses text/secondary'],
   ['Hover, pressed', 'bg/tertiary', 'Not in read-only'],
-  ['Selected', ['bg/status/info-subtle', 'border/status/info', 'text/status/info'], 'Subtle fill, border and count'],
-  ['Selected hover', 'bg/status/info-muted', 'Not in read-only'],
+  ['Selected', ['bg/accent-subtle', 'border/accent', 'text/accent'], 'Subtle fill, border and count'],
+  ['Selected hover', 'bg/accent-muted', 'Not in read-only'],
   ['Disabled', '—', '50% opacity'],
   ['Read-only', '—', 'No hover or press feedback'],
   ['Count', 'Caption/C2 · Semibold', 'Hidden when `count` is undefined'],
@@ -94,7 +94,7 @@ Size → `size`, Selected → `isSelected` (and `defaultSelected`, `onChange`), 
 
 - **Label.** `aria-label` is required, for example “Thumbs up, 12 reactions”.
 - **Read-only.** The button stays focusable, presses change nothing. `aria-readonly` is not allowed on a button, so it is not set; say so in the `aria-label` if it matters.
-- **Selected border.** `border/status/info` meets 3:1; the default border is decorative.
+- **Selected border.** `border/accent` meets 3:1; the default border is decorative.
 
 </Section>
 

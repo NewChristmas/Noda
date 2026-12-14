@@ -38,7 +38,7 @@ export function Sidebar({ isCollapsed = false, onCollapsedChange, 'aria-label': 
         className={`flex h-full shrink-0 flex-col gap-8 border-r border-secondary bg-primary p-16 transition-[width] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${isCollapsed ? 'w-72' : 'w-264'} ${className ?? ''}`}
       >
         <div className={`flex pb-8 ${isCollapsed ? 'flex-col items-center gap-8' : 'items-center gap-8'}`}>
-          {logo && <span aria-hidden className="grid size-32 shrink-0 place-items-center rounded-(--shape-sidebar-logo) bg-status-info text-p1 font-medium text-on-color">{logo}</span>}
+          {logo && <span aria-hidden className="grid size-32 shrink-0 place-items-center rounded-(--shape-sidebar-logo) bg-accent text-p1 font-medium text-on-color">{logo}</span>}
           {!isCollapsed && <span className="min-w-0 flex-1 truncate text-p1 font-medium text-primary">{brand}</span>}
           {onCollapsedChange && (
             <IconButton variant="ghost" size="sm" aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!isCollapsed} icon={<SidebarSimple />} onPress={() => onCollapsedChange(!isCollapsed)} />
@@ -87,11 +87,11 @@ export function NavItem({ level = 1, label, icon, badge, href, isSelected, isDis
       aria-current={isSelected ? 'page' : undefined}
       aria-label={rail === 'rail' && badge != null ? `${label}, ${badge} new` : rail === 'rail' ? label : undefined}
       className={`${base} ${size[rail]} ${
-        isDisabled ? 'cursor-default text-disabled' : isSelected ? 'bg-status-info-subtle font-medium text-primary' : 'text-primary data-hovered:state-hover data-pressed:state-pressed'
+        isDisabled ? 'cursor-default text-disabled' : isSelected ? 'bg-accent-subtle font-medium text-primary' : 'text-primary data-hovered:state-hover data-pressed:state-pressed'
       } ${rail === 'rail' ? 'flex' : 'w-full'}`}
     >
       {rail !== 2 && icon && (
-        <span aria-hidden className={`shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-status-info' : 'text-icon-secondary'}`}>{icon}</span>
+        <span aria-hidden className={`shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}>{icon}</span>
       )}
       {rail !== 'rail' && <span className="min-w-0 flex-1 truncate">{label}</span>}
       {badge != null && (rail === 'rail' ? bubble(badge, 'absolute top-0 right-0') : <>{bubble(badge)}<span className="sr-only">, {badge} new</span></>)}
@@ -132,7 +132,7 @@ export function SidebarGroup({ label, icon, badge, isSelected, isExpanded, defau
       <li>
         <Tooltip content={label} placement="right">
           <span className="flex">
-            <AriaButton aria-label={label} onPress={expand} className={`${base} ${size.rail} ${isSelected ? 'bg-status-info-subtle text-icon-status-info' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}>
+            <AriaButton aria-label={label} onPress={expand} className={`${base} ${size.rail} ${isSelected ? 'bg-accent-subtle text-icon-accent' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}>
               {icon}
             </AriaButton>
           </span>

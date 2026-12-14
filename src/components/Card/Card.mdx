@@ -49,7 +49,7 @@ import placeholder from '../../../.storybook/assets/placeholder.jpg';
   ['outline', ['bg/primary', 'border/secondary'], 'Default; lists and grids on a white page'],
   ['filled', 'bg/secondary', 'Separates cards from a white page without lines'],
   ['elevated', ['bg/primary', 'Elevation/Level 1'], 'Cards that float: draggable, over media'],
-  ['Selected', ['bg/status/info-subtle', 'border/status/info'], 'A card chosen in a set: brand border and tint'],
+  ['Selected', ['bg/accent-subtle', 'border/accent'], 'A card chosen in a set: accent border and tint'],
   ['Title', 'text/primary', 'Paragraph/P1 · Medium'],
   ['Description', 'text/secondary', 'Paragraph/P2'],
 ]} />
@@ -80,7 +80,7 @@ Compose the card from `Card.Media`, `Card.Body` (the padded column), `Card.Heade
 
 <Section title="States" description="Pressable and selected cards.">
 
-Set `isPressable` for hover and pressed layers and give `Card.Header` an `href` or `onPress`: the title becomes the link and its hit area covers the whole card. Buttons in `Card.Footer` stay separate focus stops above it. Use `isSelected` for a card chosen in a set: brand border and tint.
+Set `isPressable` for hover and pressed layers and give `Card.Header` an `href` or `onPress`: the title becomes the link and its hit area covers the whole card. Buttons in `Card.Footer` stay separate focus stops above it. Use `isSelected` for a card chosen in a set: accent border and tint.
 
 <Frame of={Stories.Pressable} />
 
@@ -171,8 +171,8 @@ The tokens of each variant are in the Specs tab.
   { fg: 'text/secondary', bg: 'bg/primary' },
   { fg: 'text/primary', bg: 'bg/secondary' },
   { fg: 'text/secondary', bg: 'bg/secondary' },
-  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
-  { fg: 'text/secondary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/accent-subtle' },
+  { fg: 'text/secondary', bg: 'bg/accent-subtle' },
 ]} />
 
 </Section>

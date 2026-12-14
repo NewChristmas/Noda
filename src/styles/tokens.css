@@ -2,15 +2,15 @@
 
 :root {
   --noda-neutral-50: #ffffff;
-  --noda-neutral-100: #f1f5f9;
-  --noda-neutral-200: #e2e8f0;
-  --noda-neutral-300: #cbd5e1;
-  --noda-neutral-400: #94a3b8;
-  --noda-neutral-500: #64748b;
-  --noda-neutral-600: #475569;
-  --noda-neutral-700: #334155;
-  --noda-neutral-800: #1e293b;
-  --noda-neutral-900: #0f172a;
+  --noda-neutral-100: #f5f5f5;
+  --noda-neutral-200: #e5e5e5;
+  --noda-neutral-300: #d4d4d4;
+  --noda-neutral-400: #a3a3a3;
+  --noda-neutral-500: #737373;
+  --noda-neutral-600: #525252;
+  --noda-neutral-700: #404040;
+  --noda-neutral-800: #262626;
+  --noda-neutral-900: #171717;
   --noda-blue-50: #f4f9ff;
   --noda-blue-100: #e1f0fe;
   --noda-blue-200: #b7dcfe;
@@ -163,6 +163,7 @@
   --background-color-secondary: var(--noda-neutral-100);
   --background-color-tertiary: var(--noda-neutral-100);
   --background-color-strong: var(--noda-neutral-300);
+  --background-color-control-off: var(--noda-neutral-500);
   --background-color-inverse: var(--noda-neutral-800);
   --background-color-scrim: color-mix(in srgb, var(--noda-neutral-800) 60%, transparent);
   --background-color-overlay: var(--noda-neutral-50);
@@ -180,7 +181,7 @@
   --background-color-status-danger-muted: var(--noda-red-200);
   --background-color-state-hover: color-mix(in srgb, var(--noda-neutral-800) 8%, transparent);
   --background-color-state-pressed: color-mix(in srgb, var(--noda-neutral-800) 12%, transparent);
-  --background-color-state-selected: color-mix(in srgb, var(--noda-blue-500) 12%, transparent);
+  --background-color-state-selected: color-mix(in srgb, var(--noda-neutral-800) 12%, transparent);
   --background-color-state-disabled: color-mix(in srgb, var(--noda-neutral-800) 6%, transparent);
   --background-color-state-info-hover: var(--noda-blue-600);
   --background-color-state-info-pressed: var(--noda-blue-700);
@@ -192,7 +193,7 @@
   --border-color-secondary: color-mix(in srgb, var(--noda-neutral-800) 20%, transparent);
   --border-color-strong: color-mix(in srgb, var(--noda-neutral-800) 60%, transparent);
   --border-color-strong-hover: var(--noda-neutral-600);
-  --border-color-focus: var(--noda-blue-500);
+  --border-color-focus: var(--noda-neutral-900);
   --border-color-selected: var(--noda-neutral-800);
   --border-color-disabled: var(--noda-neutral-200);
   --border-color-surface: var(--noda-neutral-50);
@@ -309,6 +310,14 @@
   --color-chart-series-6: #ec4899;
   --noda-shadow-key: color-mix(in srgb, var(--noda-neutral-900) 16%, transparent);
   --noda-shadow-ambient: color-mix(in srgb, var(--noda-neutral-900) 8%, transparent);
+  --background-color-accent: var(--noda-neutral-900);
+  --background-color-state-accent-hover: var(--noda-neutral-800);
+  --background-color-state-accent-pressed: var(--noda-neutral-700);
+  --background-color-accent-subtle: var(--noda-neutral-200);
+  --background-color-accent-muted: var(--noda-neutral-200);
+  --text-color-accent: var(--noda-neutral-900);
+  --color-icon-accent: var(--noda-neutral-900);
+  --border-color-accent: var(--noda-neutral-900);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -443,6 +452,7 @@
   --background-color-secondary: var(--noda-neutral-800);
   --background-color-tertiary: var(--noda-neutral-700);
   --background-color-strong: var(--noda-neutral-600);
+  --background-color-control-off: var(--noda-neutral-400);
   --background-color-inverse: var(--noda-neutral-100);
   --background-color-scrim: color-mix(in srgb, var(--noda-neutral-900) 80%, transparent);
   --background-color-overlay: var(--noda-neutral-800);
@@ -460,7 +470,7 @@
   --background-color-status-danger-muted: var(--noda-red-700);
   --background-color-state-hover: color-mix(in srgb, var(--noda-neutral-50) 8%, transparent);
   --background-color-state-pressed: color-mix(in srgb, var(--noda-neutral-50) 12%, transparent);
-  --background-color-state-selected: color-mix(in srgb, var(--noda-blue-400) 20%, transparent);
+  --background-color-state-selected: color-mix(in srgb, var(--noda-neutral-50) 20%, transparent);
   --background-color-state-disabled: color-mix(in srgb, var(--noda-neutral-50) 6%, transparent);
   --background-color-state-info-hover: var(--noda-blue-300);
   --background-color-state-info-pressed: var(--noda-blue-200);
@@ -472,7 +482,7 @@
   --border-color-secondary: color-mix(in srgb, var(--noda-neutral-50) 20%, transparent);
   --border-color-strong: color-mix(in srgb, var(--noda-neutral-50) 60%, transparent);
   --border-color-strong-hover: var(--noda-neutral-300);
-  --border-color-focus: var(--noda-blue-500);
+  --border-color-focus: var(--noda-neutral-50);
   --border-color-selected: var(--noda-neutral-100);
   --border-color-disabled: var(--noda-neutral-700);
   --border-color-surface: var(--noda-neutral-900);
@@ -583,6 +593,14 @@
   --color-accent-indigo-900: var(--noda-indigo-50);
   --noda-shadow-key: color-mix(in srgb, var(--noda-neutral-900) 56%, transparent);
   --noda-shadow-ambient: color-mix(in srgb, var(--noda-neutral-900) 32%, transparent);
+  --background-color-accent: var(--noda-neutral-50);
+  --background-color-state-accent-hover: var(--noda-neutral-200);
+  --background-color-state-accent-pressed: var(--noda-neutral-300);
+  --background-color-accent-subtle: var(--noda-neutral-800);
+  --background-color-accent-muted: var(--noda-neutral-700);
+  --text-color-accent: var(--noda-neutral-50);
+  --color-icon-accent: var(--noda-neutral-50);
+  --border-color-accent: var(--noda-neutral-50);
 }
 
 /* Shape: per-component corner radius, 4 modes, switched by data-shape on any ancestor. */
@@ -614,7 +632,7 @@
   --shape-pressable-feedback-container: var(--radius-12);
   --shape-toggle-button-container: var(--radius-16);
   --shape-toggle-button-group-container: var(--radius-16);
-  --shape-toolbar-container: var(--radius-16);
+  --shape-toolbar-container: var(--radius-20);
   --shape-cell-container: var(--radius-16);
   --shape-checkbox-button-container: var(--radius-16);
   --shape-input-group-field: var(--radius-16);
@@ -633,8 +651,8 @@
   --shape-slider-thumb-container-md: var(--radius-12);
   --shape-slider-thumb-knob-md: var(--radius-8);
   --shape-link-container: var(--radius-4);
-  --shape-avatar-container-20: var(--radius-4);
-  --shape-avatar-container-24: var(--radius-4);
+  --shape-avatar-container-20: var(--radius-8);
+  --shape-avatar-container-24: var(--radius-8);
   --shape-avatar-container-32: var(--radius-12);
   --shape-avatar-container-40: var(--radius-12);
   --shape-avatar-container-48: var(--radius-16);
@@ -734,13 +752,13 @@
   --shape-color-area-container: var(--radius-16);
   --shape-color-field-field: var(--radius-16);
   --shape-color-slider-track: var(--radius-12);
-  --shape-color-thumb-container: 10px;
+  --shape-color-thumb-container: var(--radius-80);
   --shape-color-swatch-container-sm: var(--radius-4);
-  --shape-color-swatch-color-sm: var(--radius-4);
+  --shape-color-swatch-color-sm: var(--radius-8);
   --shape-color-swatch-container-md: 6px;
   --shape-color-swatch-color-md: 6px;
   --shape-color-swatch-container-lg: var(--radius-12);
-  --shape-color-swatch-color-lg: var(--radius-12);
+  --shape-color-swatch-color-lg: var(--radius-8);
   --shape-color-picker-popover: var(--radius-20);
   --shape-rich-text-editor-container: var(--radius-20);
   --shape-rich-text-editor-code-block: var(--radius-12);

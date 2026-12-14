@@ -38,8 +38,8 @@ const indicator: Record<StepperSize, string> = { sm: 'size-24 text-p3 [&_svg]:si
 const rowH: Record<StepperSize, string> = { sm: 'h-24', md: 'h-32', lg: 'h-40' };
 const dot: Record<StepperSize, string> = { sm: 'size-8', md: 'size-10', lg: 'size-12' };
 const tone: Record<StepStatus, string> = {
-  complete: 'bg-status-info text-on-color',
-  current: 'border-2 border-status-info text-status-info',
+  complete: 'bg-accent text-on-color',
+  current: 'border-2 border-accent text-accent',
   upcoming: 'border-2 border-strong text-secondary',
   error: 'bg-status-danger text-on-color',
 };
@@ -69,7 +69,7 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
       {statusText[status] && <span className="sr-only">, {statusText[status]}</span>}
     </>
   );
-  const connector = `group-last/step:hidden ${status === 'complete' ? 'bg-status-info' : 'bg-(--border-color-primary)'}`;
+  const connector = `group-last/step:hidden ${status === 'complete' ? 'bg-accent' : 'bg-(--border-color-primary)'}`;
   return (
     <li
       aria-current={status === 'current' ? 'step' : undefined}

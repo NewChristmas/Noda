@@ -221,9 +221,9 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
 export type PromptInputTokenType = 'mention' | 'command' | 'file';
 
 const tokenColors: Record<PromptInputTokenType, string> = {
-  mention: 'bg-status-info-subtle text-status-info',
-  command: 'bg-status-success-subtle text-status-success',
-  file: 'bg-status-warning-subtle text-status-warning',
+  mention: 'bg-accent-subtle text-accent',
+  command: 'bg-accent-green-100 text-accent-green-700',
+  file: 'bg-accent-yellow-100 text-accent-yellow-800',
 };
 
 export interface TokenProps {
@@ -237,7 +237,7 @@ export interface TokenProps {
 /** Inline @mention, /command or file token. */
 function PromptInputToken({ type = 'mention', isSelected, children }: TokenProps) {
   return (
-    <span className={`inline-flex items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-status-info)' : ''}`}>
+    <span className={`inline-flex items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}>
       {children}
     </span>
   );

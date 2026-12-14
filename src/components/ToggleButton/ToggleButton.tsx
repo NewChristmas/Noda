@@ -16,7 +16,7 @@ export const ToggleGroupContext = createContext<{ variant?: ToggleButtonVariant;
 
 // Selected = soft brand fill + brand label/border; hover and pressed stack the state layers on top (also on the selected fill).
 const variants: Record<ToggleButtonVariant, string> = {
-  outline: 'border border-strong text-primary data-selected:border-status-info',
+  outline: 'border border-strong text-primary data-selected:border-accent',
   ghost: 'text-primary',
 };
 
@@ -39,7 +39,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, ...props }:
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-toggle-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
           'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
-          'data-selected:bg-status-info-subtle data-selected:text-status-info',
+          'data-selected:bg-accent-subtle data-selected:text-accent',
           'data-disabled:border-disabled data-disabled:data-selected:bg-state-disabled data-disabled:text-disabled',
           variants[v],
           isIconOnly ? sizes[s].icon : sizes[s].label,

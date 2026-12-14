@@ -15,7 +15,7 @@ const boxes: Record<SpinnerSize, number> = { sm: 16, md: 24, lg: 32, xl: 40 };
 
 const colors: Record<SpinnerColor, string> = {
   current: '',
-  accent: 'text-(color:--background-color-status-info)',
+  accent: 'text-(color:--background-color-accent)',
   success: 'text-(color:--background-color-status-success)',
   warning: 'text-(color:--background-color-status-warning)',
   danger: 'text-(color:--background-color-status-danger)',

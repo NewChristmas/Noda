@@ -198,8 +198,8 @@ export function AgendaDayHeader({ date, isToday, isWeekend: weekend }: { date: C
   const { locale } = useLocale();
   return (
     <div className={`flex flex-col items-center gap-2 py-8 ${weekend ? 'bg-secondary' : ''}`}>
-      <span className={`text-c2 ${isToday ? 'text-status-info' : 'text-secondary'}`}>{new DateFormatter(locale, { weekday: 'short' }).format(date.toDate('UTC'))}</span>
-      <span aria-current={isToday ? 'date' : undefined} className={`flex size-32 items-center justify-center rounded-full text-p2 font-medium ${isToday ? 'bg-status-info text-on-color' : 'text-primary'}`}>{date.day}</span>
+      <span className={`text-c2 ${isToday ? 'text-accent' : 'text-secondary'}`}>{new DateFormatter(locale, { weekday: 'short' }).format(date.toDate('UTC'))}</span>
+      <span aria-current={isToday ? 'date' : undefined} className={`flex size-32 items-center justify-center rounded-full text-p2 font-medium ${isToday ? 'bg-accent text-on-color' : 'text-primary'}`}>{date.day}</span>
     </div>
   );
 }
@@ -208,8 +208,8 @@ export function AgendaDayHeader({ date, isToday, isWeekend: weekend }: { date: C
 export function AgendaCurrentTime({ time, style }: { time: string; style?: React.CSSProperties }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 z-10 flex h-20 items-center" style={style}>
-      <span className="ml-6 min-w-42 whitespace-nowrap rounded-(--shape-agenda-current-time-badge) bg-status-danger px-4 py-2 text-center text-c2 text-on-color">{time}</span>
-      <span className="h-2 flex-1 bg-status-danger" />
+      <span className="ml-6 min-w-42 whitespace-nowrap rounded-(--shape-agenda-current-time-badge) bg-accent px-4 py-2 text-center text-c2 text-on-color">{time}</span>
+      <span className="h-2 flex-1 bg-accent" />
     </div>
   );
 }
@@ -220,7 +220,7 @@ export function AgendaMonthCell({ date, isToday, isOutside, isWeekend: weekend, 
 }) {
   return (
     <div role="gridcell" className={`flex min-h-112 min-w-0 flex-col gap-2 border-r border-b border-secondary p-4 ${weekend ? 'bg-secondary' : 'bg-primary'}`}>
-      <span aria-current={isToday ? 'date' : undefined} className={`flex size-24 items-center justify-center self-start rounded-full text-c1 ${isToday ? 'bg-status-info text-on-color' : isOutside ? 'text-tertiary' : 'text-primary'}`}>{date.day}</span>
+      <span aria-current={isToday ? 'date' : undefined} className={`flex size-24 items-center justify-center self-start rounded-full text-c1 ${isToday ? 'bg-accent text-on-color' : isOutside ? 'text-tertiary' : 'text-primary'}`}>{date.day}</span>
       <ul className="flex flex-col gap-2">{children}</ul>
       {hidden !== undefined && hidden > 0 && (
         <Button variant="ghost" size="sm" onPress={onMore} className="h-16 self-start px-4 text-c2 font-normal text-secondary">{hidden} more</Button>

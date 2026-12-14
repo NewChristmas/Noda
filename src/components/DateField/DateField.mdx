@@ -21,7 +21,7 @@ import { DateField } from './DateField';
 
 <TokenTable rows={[
   ['Value', 'text/primary', 'Segments and separators'],
-  ['Active segment', ['bg/status/info', 'text/on-color'], 'The segment that has focus'],
+  ['Active segment', ['bg/accent', 'text/on-color'], 'The segment that has focus'],
   ['Empty segment', 'text/placeholder', 'Shows the format'],
   ['Disabled', 'text/disabled', 'Segments of a disabled field'],
 ]} />
@@ -66,7 +66,7 @@ Figma Size → `size`; State → `isInvalid` · `isDisabled`; Filled → `value`
 
 <Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`; use one per form.">
 
-`size` is `sm` (32), `md` (40) or `lg` (48). It has the same frame as Text Field; the value is split into segments with a 4 px radius. The active segment uses `bg/status/info` with `text/on-color`; an empty segment shows the format in `text/placeholder`.
+`size` is `sm` (32), `md` (40) or `lg` (48). It has the same frame as Text Field; the value is split into segments with a 4 px radius. The active segment uses `bg/accent` with `text/on-color`; an empty segment shows the format in `text/placeholder`.
 
 <Frame of={Stories.Filled} />
 

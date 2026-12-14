@@ -22,9 +22,9 @@ import { Link } from '../Link/Link';
 <TokenTable rows={[
   ['Bar', ['bg/primary', 'border/secondary'], '1 px border at the bottom (top for the tab bar)'],
   ['Link', 'text/secondary', 'Hover turns `text/primary`'],
-  ['Active link', ['text/primary', 'bg/status/info'], '`isActive`, with `aria-current="page"`: medium weight and a bottom indicator'],
-  ['Tab bar item', ['text/secondary', 'text/status/info', 'icon/secondary', 'icon/status/info'], 'Default · selected; Caption/C2'],
-  ['Brand mark', ['bg/status/info', 'text/on-color', 'shape/navbar/logo'], 'radius/12 in the default shape mode'],
+  ['Active link', ['text/primary', 'bg/accent'], '`isActive`, with `aria-current="page"`: medium weight and a bottom indicator'],
+  ['Tab bar item', ['text/secondary', 'text/accent', 'icon/secondary', 'icon/accent'], 'Default · selected; Caption/C2'],
+  ['Brand mark', ['bg/accent', 'text/on-color', 'shape/navbar/logo'], 'radius/12 in the default shape mode'],
   ['Link shape', 'shape/navbar-link/container', 'radius/12 in the default shape mode'],
 ]} />
 
@@ -136,8 +136,8 @@ The ring is the shared focus ring (`border/focus`), shown on keyboard focus and 
 <ContrastPairs pairs={[
   { fg: 'text/secondary', bg: 'bg/primary' },
   { fg: 'text/primary', bg: 'bg/primary' },
-  { fg: 'text/status/info', bg: 'bg/primary' },
-  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/accent', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
 ]} />
 
 </Section>

@@ -1,0 +1,68 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './BottomActionBar.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Bottom Action Bar"
+  description="Sticky bottom of a mobile screen with the main action."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Layout → `layout` (`single`, `stacked`, `side-by-side`), Fade → `hideFade` (inverted). Buttons go in as children, main button first.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Stacked} caption="Stacked: main on top." />
+
+<Frame of={Stories.SideBySide} caption="Side by side: main on the right." />
+
+</Section>
+
+<Section title="Tokens" description="The bar matches the screen background.">
+
+<TokenTable rows={[
+  ['Fade', 'bg/secondary', '24 px gradient from transparent'],
+  ['Bar', 'bg/secondary', 'spacing/16 sides, spacing/8 top, gap spacing/8'],
+  ['Bottom', '—', '8 px plus the safe-area inset (36 on a phone with a home indicator)'],
+  ['Buttons', 'Button lg', 'Full width; equal halves side by side'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- One main action that finishes the screen: Continue, Pay, Send.
+- Two at most. Side by side for a short pair (Later · Continue), stacked when labels are long.
+- Not for bulk actions on a selection: that is Action Bar.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The bar is a plain container; the buttons carry the names.
+- The fade is hidden and lets taps through.
+- Keep the last content above the bar: pad the scroll area by the bar height.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

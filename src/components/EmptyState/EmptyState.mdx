@@ -24,7 +24,8 @@ import { Button } from '../Button/Button';
   ['no-data, no-results, no-access', ['bg/secondary', 'text/secondary'], 'Neutral icon badge'],
   ['error', ['bg/status/danger-subtle', 'text/status/danger'], 'Icon badge'],
   ['offline', ['bg/status/warning-subtle', 'text/status/warning'], 'Icon badge'],
-  ['first-use', ['bg/status/info-subtle', 'text/status/info'], 'Icon badge'],
+  ['first-use', ['bg/accent-subtle', 'text/accent'], 'Icon badge'],
+  ['success', ['bg/status/success-subtle', 'text/status/success'], 'Icon badge: the task is done (payment sent, form submitted)'],
   ['Title', 'text/primary', 'Paragraph/P2 · Medium (sm), Header/H5 (md), Header/H4 (lg)'],
   ['Description', 'text/secondary', 'Paragraph/P3 (sm), Paragraph/P2 (md), Paragraph/P1 (lg)'],
   ['outline', 'border/secondary', 'surface: 1 px border'],
@@ -39,7 +40,8 @@ import { Button } from '../Button/Button';
   ['Width', '—', 'sm 280 px · md 360 px · lg 440 px'],
   ['Padding', ['spacing/16', 'spacing/24', 'spacing/32'], 'sm · md · lg'],
   ['Gap', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
-  ['Icon badge', '—', 'sm 40 px · md 56 px · lg 80 px'],
+  ['Icon badge', '—', 'sm 40 px · md 56 px · lg 80 px · fullscreen 80 px'],
+  ['Fullscreen', 'spacing/24', 'Fills its parent, content centred vertically; buttons stacked full width, max 440 px; no surface'],
   ['Actions gap', 'spacing/8', 'Between buttons'],
   ['Corner radius', 'shape/empty-state/container', 'radius/24 in the default shape mode (outline and background surfaces)'],
 ]} />
@@ -107,6 +109,8 @@ Type → `variant`, Size → `size`, Description → `description`, Actions → 
 <Frame of={Stories.TwoActions} />
 
 <Frame of={Stories.CustomMedia} />
+
+<Frame of={Stories.Fullscreen} caption="Fullscreen: a whole screen after a finished task or with nothing to show. Primary action first." />
 
 </Section>
 

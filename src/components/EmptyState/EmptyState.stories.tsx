@@ -7,8 +7,8 @@ const meta = {
   component: EmptyState,
   args: { variant: 'no-data', size: 'md', surface: 'none', title: 'No payments yet', description: 'Payments you make will appear here.', actions: <Button>Make a payment</Button> },
   argTypes: {
-    variant: { control: 'select', options: ['no-data', 'no-results', 'error', 'offline', 'no-access', 'first-use'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    variant: { control: 'select', options: ['no-data', 'no-results', 'error', 'offline', 'no-access', 'first-use', 'success'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'fullscreen'] },
     surface: { control: 'inline-radio', options: ['none', 'outline', 'background'] },
     titleLevel: { control: { type: 'number', min: 1, max: 6 } },
     actions: { control: false },
@@ -27,6 +27,7 @@ const types: Record<EmptyStateVariant, [string, string, string]> = {
   offline: ['No connection', 'Check the internet and try again.', 'Retry'],
   'no-access': ['No access', 'Ask the account owner to give you access.', 'Request access'],
   'first-use': ['Create your first budget', 'Budgets show where your money goes each month.', 'Create budget'],
+  success: ['Payment sent', 'Coffee Lab will get $12.40 in a minute.', 'Done'],
 };
 
 export const Types: Story = {
@@ -55,4 +56,13 @@ export const TwoActions: Story = {
 
 export const CustomMedia: Story = {
   args: { media: <EmptyState.Media><span className="flex size-56 items-center justify-center rounded-full bg-tertiary text-p2 font-medium text-primary">AK</span></EmptyState.Media> },
+};
+
+export const Fullscreen: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div className="flex h-667 w-375 flex-col border border-secondary">
+      <EmptyState variant="success" size="fullscreen" title="Payment sent" description="Coffee Lab will get $12.40 in a minute." actions={<><Button>Done</Button><Button variant="ghost">View receipt</Button></>} />
+    </div>
+  ),
 };

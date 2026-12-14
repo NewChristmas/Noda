@@ -232,7 +232,7 @@ export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled
     g.resize(i, g.sizes, a.defaultSize - g.sizes[i]);
   };
 
-  const accent = dragging ? 'bg-(--border-color-status-info)' : `${lineColor[variant]} group-hover:bg-(--border-color-strong-hover)`;
+  const accent = dragging ? 'bg-(--border-color-accent)' : `${lineColor[variant]} group-hover:bg-(--border-color-strong-hover)`;
   const thick = row ? 'w-1 self-stretch' : 'h-1 w-full';
   const center = 'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
   return (
@@ -258,14 +258,14 @@ export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled
       <span aria-hidden className={`absolute ${row ? 'inset-y-0 -inset-x-4' : 'inset-x-0 -inset-y-4'}`} />
       {type !== 'handle' && <span aria-hidden className={`absolute inset-0 transition-colors duration-(--duration-fast) motion-reduce:transition-none ${off ? 'bg-(--border-color-disabled)' : accent}`} />}
       {type === 'drag' && (
-        <span aria-hidden className={`${center} grid place-items-center rounded-(--shape-resizable-handle-indicator-drag) bg-primary text-icon-tertiary ring-1 ring-inset ${row ? 'h-20 w-12' : 'h-12 w-20'} ${dragging ? 'ring-(--border-color-status-info)' : 'ring-(--border-color-secondary)'}`}>
+        <span aria-hidden className={`${center} grid place-items-center rounded-(--shape-resizable-handle-indicator-drag) bg-primary text-icon-tertiary ring-1 ring-inset ${row ? 'h-20 w-12' : 'h-12 w-20'} ${dragging ? 'ring-(--border-color-accent)' : 'ring-(--border-color-secondary)'}`}>
           <DotsSixVertical className={`size-12 ${row ? '' : 'rotate-90'}`} />
         </span>
       )}
       {(type === 'pill' || type === 'handle') && (
         <span
           aria-hidden
-          className={`${center} ${type === 'pill' ? 'rounded-(--shape-resizable-handle-indicator-pill)' : 'rounded-(--shape-resizable-handle-indicator-handle)'} ${row ? 'h-32 w-6' : 'h-6 w-32'} ${dragging ? 'bg-status-info' : type === 'pill' ? 'bg-inverse' : 'bg-(--border-color-strong)'}`}
+          className={`${center} ${type === 'pill' ? 'rounded-(--shape-resizable-handle-indicator-pill)' : 'rounded-(--shape-resizable-handle-indicator-handle)'} ${row ? 'h-32 w-6' : 'h-6 w-32'} ${dragging ? 'bg-accent' : type === 'pill' ? 'bg-inverse' : 'bg-(--border-color-strong)'}`}
         />
       )}
     </div>

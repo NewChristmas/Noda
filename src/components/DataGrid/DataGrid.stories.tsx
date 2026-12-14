@@ -1,5 +1,6 @@
 import { useState, type ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent } from 'storybook/test';
 import type { SortDescriptor } from 'react-aria-components';
 import { DownloadSimple, ShareNetwork, Trash } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
@@ -7,6 +8,7 @@ import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { SearchField } from '../SearchField/SearchField';
 import { DataGrid, type DataGridColumn, type DataGridRow } from './DataGrid';
+import { downloadCsv } from './csv';
 
 interface Payment extends DataGridRow {
   merchant: string;
@@ -43,10 +45,10 @@ const merchantCell = (p: Payment) => (
 );
 
 const columns: DataGridColumn<Payment>[] = [
-  { id: 'merchant', header: 'Merchant', cell: merchantCell, isRowHeader: true, allowsSorting: true, width: 240 },
+  { id: 'merchant', header: 'Merchant', cell: merchantCell, isRowHeader: true, skeleton: 'avatar', allowsSorting: true, width: 240 },
   { id: 'category', header: 'Category', cell: (p) => p.category, width: 160 },
-  { id: 'status', header: 'Status', cell: (p) => <Badge size="sm" color={statusColor[p.status]}>{p.status}</Badge>, width: 130 },
-  { id: 'amount', header: 'Amount', cell: (p) => money(p.amount), align: 'end', allowsSorting: true, width: 120 },
+  { id: 'status', header: 'Status', cell: (p) => <Badge size="sm" color={statusColor[p.status]}>{p.status}</Badge>, width: 130, skeleton: 'badge' },
+  { id: 'amount', header: 'Amount', cell: (p) => money(p.amount), align: 'end', skeleton: 'number', allowsSorting: true, width: 120 },
   { id: 'date', header: 'Date', cell: (p) => <div className="flex flex-col"><span>{p.date}</span><span className="text-p3 text-secondary">{p.time}</span></div>, width: 100 },
 ];
 
@@ -169,3 +171,31 @@ export const Empty: Story = {
 };
 
 export const Loading: Story = { args: { isLoading: true, pagination: { page: 1, pageCount: 26, onPageChange: () => {}, label: 'Loading…' } } };
+
+const exportable: DataGridColumn<Payment>[] = columns.map((c) => ({
+  ...c,
+  exportValue: c.id === 'merchant' ? (p) => p.merchant : c.id === 'category' ? (p) => p.category : c.id === 'status' ? (p) => p.status : c.id === 'amount' ? (p) => p.amount : c.id === 'date' ? (p) => `${p.date} ${p.time}` : undefined,
+}));
+
+/** `totalCount`: with the whole page selected the bar offers “Select all 128”. `exportValue` on columns + `downloadCsv` export the selection as CSV, built in the browser. */
+export const SelectAllAndExport: Story = {
+  args: {
+    columns: exportable,
+    defaultSelectedKeys: payments.map((p) => p.id),
+    totalCount: 128,
+    pagination: { page: 1, pageCount: 26, onPageChange: () => {}, label: '1–5 of 128 payments' },
+    bulkActions: <Button size="sm" variant="ghost" onPress={() => downloadCsv('payments', exportable, payments)}><DownloadSimple aria-hidden />Export CSV</Button>,
+  },
+};
+
+/** Test-only: “Select all N” switches the count to the total and goes away; clearing resets it. */
+export const SelectAllMatching: Story = {
+  ...SelectAllAndExport,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('5 selected')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Select all 128' }));
+    await expect(canvas.getByText('128 selected')).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Select all 128' })).toBeNull();
+  },
+};

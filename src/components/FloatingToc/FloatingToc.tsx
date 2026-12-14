@@ -117,7 +117,7 @@ export function FloatingToc({
         className={`flex w-32 cursor-pointer flex-col gap-12 rounded-(--shape-floating-toc-trigger-container) px-4 py-8 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
       >
         {items.map((i) => (
-          <span key={i.id} aria-hidden className={`h-2 rounded-2 transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${i.id === active ? 'w-24 bg-status-info' : `${barWidth[i.level ?? 1]} bg-(--border-color-strong)`}`} />
+          <span key={i.id} aria-hidden className={`h-2 rounded-2 transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${i.id === active ? 'w-24 bg-accent' : `${barWidth[i.level ?? 1]} bg-(--border-color-strong)`}`} />
         ))}
       </AriaButton>
       <nav
@@ -136,7 +136,7 @@ export function FloatingToc({
                 onPress={() => go(i.id)}
                 onClick={(e) => e.preventDefault()}
                 className={`block cursor-pointer rounded-(--shape-floating-toc-item-container) py-4 pr-8 text-p3 outline-none transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-disabled ${indent[i.level ?? 1]} ${
-                  i.id === active ? 'text-status-info' : (i.level ?? 1) === 1 ? 'text-primary' : 'text-secondary'
+                  i.id === active ? 'text-accent' : (i.level ?? 1) === 1 ? 'text-primary' : 'text-secondary'
                 } not-data-disabled:data-hovered:state-hover not-data-disabled:data-pressed:state-pressed`}
               >
                 {i.label}
