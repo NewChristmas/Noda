@@ -199,3 +199,9 @@ export const SelectAllMatching: Story = {
     await expect(canvas.queryByRole('button', { name: 'Select all 128' })).toBeNull();
   },
 };
+
+/** `listBelow={768}`: in a narrow container every row becomes a list item. */
+export const NarrowList: Story = {
+  args: { listBelow: 768, defaultSelectedKeys: ['uber'] },
+  render: (args) => <div className="w-375"><PaymentGrid {...args} /></div>,
+};

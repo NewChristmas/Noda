@@ -139,6 +139,14 @@ While loading the grid shows skeleton rows and sets `aria-busy`.
 
 </Section>
 
+<Section title="Narrow screens" level={3} description="Set `listBelow` to switch to a list in a narrow container.">
+
+Below `listBelow` px (768 is a good start) every row becomes a List View item: the row-header column is the title, the other columns are label · value lines. Selection, loading, the empty state and pagination still work; sorting, resizing, pinning and inline editing are table-only.
+
+<Frame of={Stories.NarrowList} />
+
+</Section>
+
 </DocTab>
 
 <DocTab id="accessibility" title="Accessibility">
