@@ -39,7 +39,7 @@ import { PlusCircle } from 'lucevias';
 <Section title="Tokens & specs" description="Every visual property of a button maps to a semantic token, so the theme and the shape mode restyle all buttons at once.">
 
 <TokenTable rows={[
-  ['primary', ['bg/status/info', 'text/on-color'], 'Hover bg/state/info-hover, pressed bg/state/info-pressed'],
+  ['primary', ['bg/accent', 'text/on-color'], 'Hover bg/state/accent-hover, pressed bg/state/accent-pressed'],
   ['secondary', ['bg/tertiary', 'text/primary'], 'Hover and pressed add a state layer'],
   ['tertiary', ['bg/secondary', 'text/primary'], 'Hover and pressed add a state layer'],
   ['outline', ['border/strong', 'text/primary'], 'Hover border/strong-hover, state layer on hover and pressed'],
@@ -189,7 +189,7 @@ The ring is 2 px `border/focus` with a 2 px `bg/primary` gap.
 <Section title="Contrast" description="Label contrast passes WCAG 2.2 AA for every variant in both themes. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
   { fg: 'text/primary', bg: 'bg/tertiary' },
   { fg: 'text/primary', bg: 'bg/secondary' },
   { fg: 'text/primary', bg: 'bg/primary' },

@@ -21,9 +21,9 @@ import { parseDate } from '@internationalized/date';
 <Section title="Tokens & specs" description="Day cells use semantic tokens for every state.">
 
 <TokenTable rows={[
-  ['Selected day', ['bg/status/info', 'text/on-color'], 'Single date, or the start and end of a range'],
-  ['Range band', 'bg/status/info-muted', 'Fills the days between start and end'],
-  ['Today', ['border/status/info', 'text/status/info'], '1 px ring; defaults to the real current day, pin it with `today`'],
+  ['Selected day', ['bg/accent', 'text/on-color'], 'Single date, or the start and end of a range'],
+  ['Range band', 'bg/accent-muted', 'Fills the days between start and end'],
+  ['Today', ['border/accent', 'text/accent'], '1 px ring; defaults to the real current day, pin it with `today`'],
   ['Hover', 'bg/state/hover', 'Day that is not disabled'],
   ['Unavailable, disabled', 'text/disabled', 'Plain disabled text'],
   ['Neighbouring month', 'text/tertiary', 'Quiet, not struck through'],
@@ -92,7 +92,7 @@ They show in `text/disabled` (no strikethrough). Explain why a day is unavailabl
 
 <Section title="Today marker" description="The current day is marked with a ring.">
 
-The current day has a 1 px `border/status/info` ring and `text/status/info`. It defaults to the real current day; pass `today` to pin it in tests and screenshots.
+The current day has a 1 px `border/accent` ring and `text/accent`. It defaults to the real current day; pass `today` to pin it in tests and screenshots.
 
 </Section>
 
@@ -134,8 +134,8 @@ The current day has a 1 px `border/status/info` ring and `text/status/info`. It 
 
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
-  { fg: 'text/on-color', bg: 'bg/status/info' },
-  { fg: 'text/status/info', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
+  { fg: 'text/accent', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
 ]} />
 

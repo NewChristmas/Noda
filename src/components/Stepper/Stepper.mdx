@@ -20,12 +20,12 @@ import { Stepper } from './Stepper';
 <Section title="Tokens & specs" description="Each step has a `status`; the connector after a complete step is filled.">
 
 <TokenTable rows={[
-  ['complete', ['bg/status/info', 'icon/on-color'], 'Filled with a check'],
-  ['current', ['bg/primary', 'border/status/info', 'text/status/info'], 'Info ring and number'],
+  ['complete', ['bg/accent', 'icon/on-color'], 'Filled with a check'],
+  ['current', ['bg/primary', 'border/accent', 'text/accent'], 'Accent ring and number'],
   ['upcoming', ['bg/primary', 'border/strong', 'text/secondary'], 'Strong border ring; the title is `text/secondary` too'],
   ['error', ['bg/status/danger', 'icon/on-color', 'text/status/danger'], 'Danger fill with an exclamation mark; title and description in danger text'],
-  ['Bullet type', ['bg/status/info', 'bg/status/info-subtle', 'border/strong'], 'Complete dot · current halo · upcoming dot'],
-  ['Connector', ['bg/status/info', 'border/primary'], 'After a complete step · otherwise'],
+  ['Bullet type', ['bg/accent', 'bg/accent-subtle', 'border/strong'], 'Complete dot · current halo · upcoming dot'],
+  ['Connector', ['bg/accent', 'border/primary'], 'After a complete step · otherwise'],
   ['Title', 'text/primary', 'Paragraph/P3 · Medium (sm), P2 · Medium (md), P1 · Medium (lg)'],
   ['Description', 'text/secondary', 'Caption/C2 (sm), Paragraph/P3 (md), Paragraph/P2 (lg)'],
 ]} />
@@ -76,7 +76,7 @@ The indicator is 24 px (`sm`), 32 (`md`) or 40 (`lg`).
 
 <Section title="Status" description="Each step has a `status`: `complete`, `current`, `upcoming` or `error`.">
 
-`complete` is filled with a check, `current` has an info ring and number, `upcoming` a strong border ring and `error` a danger fill with an exclamation mark. The connector after a complete step is `bg/status/info`, otherwise `border/primary`. Mark errors on the step and explain them in the description.
+`complete` is filled with a check, `current` has an accent ring and number, `upcoming` a strong border ring and `error` a danger fill with an exclamation mark. The connector after a complete step is `bg/accent`, otherwise `border/primary`. Mark errors on the step and explain them in the description.
 
 <Frame of={Stories.WithError} />
 
@@ -125,7 +125,7 @@ Give a step `href` or `onPress` to make its title a link or button.
 <Section title="Contrast" description="Indicators and titles pass WCAG 2.2 AA. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
   { fg: 'text/on-color', bg: 'bg/status/danger' },
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },

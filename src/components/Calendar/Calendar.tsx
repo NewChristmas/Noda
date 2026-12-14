@@ -53,7 +53,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                       'group/cell relative flex size-40 cursor-default items-center justify-center outline-none',
                       multi ? 'data-outside-month:invisible' : '',
                       range && isSelected
-                        ? "before:absolute before:inset-y-2 before:bg-status-info-muted before:content-[''] " +
+                        ? "before:absolute before:inset-y-2 before:bg-accent-muted before:content-[''] " +
                           (isSelectionStart && isSelectionEnd ? 'before:hidden' : isSelectionStart ? 'before:inset-x-0 before:left-1/2' : isSelectionEnd ? 'before:inset-x-0 before:right-1/2' : 'before:inset-x-0')
                         : '',
                     ].join(' ')
@@ -70,10 +70,10 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                           'group-data-outside-month/cell:text-tertiary group-data-disabled/cell:not-group-data-outside-month/cell:text-disabled group-data-unavailable/cell:text-disabled',
                           'group-data-focus-visible/cell:focus-ring',
                           filled
-                            ? 'bg-status-info font-medium text-on-color'
+                            ? 'bg-accent font-medium text-on-color'
                             : [
                                 'group-data-hovered/cell:not-group-data-disabled/cell:bg-state-hover group-data-focused/cell:bg-primary',
-                                isToday && !isSelected ? 'border border-status-info font-medium text-status-info' : '',
+                                isToday && !isSelected ? 'border border-accent font-medium text-accent' : '',
                               ].join(' '),
                         ].join(' ')}
                       >

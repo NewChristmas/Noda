@@ -21,7 +21,7 @@ import { List, ListItem } from './ListItem';
 
 <TokenTable rows={[
   ['Row', 'bg/primary', 'Default'],
-  ['Selected', 'bg/status/info-subtle', 'Sets `aria-current`'],
+  ['Selected', 'bg/accent-subtle', 'Sets `aria-current`'],
   ['Title', 'text/primary', 'Paragraph/P1'],
   ['Subtitle', 'text/secondary', 'Paragraph/P2'],
   ['Meta', 'text/primary', 'Paragraph/P2 · Medium'],
@@ -49,7 +49,7 @@ import { List, ListItem } from './ListItem';
 
 <Section title="States" description="Interactive rows have hover, pressed, focus and disabled states.">
 
-`isSelected` tints the row with `bg/status/info-subtle` and sets `aria-current`.
+`isSelected` tints the row with `bg/accent-subtle` and sets `aria-current`.
 
 <Frame of={Stories.States} />
 
@@ -137,8 +137,8 @@ Figma Lines → `lines`, State → `isSelected` and `isDisabled`, Title and Subt
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
-  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
-  { fg: 'text/secondary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/accent-subtle' },
+  { fg: 'text/secondary', bg: 'bg/accent-subtle' },
 ]} />
 
 </Section>

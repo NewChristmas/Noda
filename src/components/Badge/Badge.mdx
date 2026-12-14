@@ -21,12 +21,13 @@ import { Badge } from './Badge';
 
 <TokenTable rows={[
   ['soft default', ['bg/secondary', 'text/secondary'], 'Neutral'],
-  ['soft accent', ['bg/status/info-subtle', 'text/status/info'], 'In progress, informational'],
+  ['soft accent', ['bg/accent-subtle', 'text/accent'], 'Neutral emphasis: new, selected, in progress'],
   ['soft success', ['bg/status/success-subtle', 'text/status/success'], 'Done, positive'],
   ['soft warning', ['bg/status/warning-subtle', 'text/status/warning'], 'Needs attention soon'],
   ['soft danger', ['bg/status/danger-subtle', 'text/status/danger'], 'Failed, blocked, negative'],
-  ['solid', ['bg/status/info', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses bg/status/warning with text/on-warning, default uses bg/inverse with text/inverse'],
-  ['outline', ['border/status/info', 'text/status/info'], 'Accent; other colors use the matching status tokens, default uses border/primary and text/secondary'],
+  ['soft info', ['bg/status/info-subtle', 'text/status/info'], 'Informational status; solid and outline use bg/status/info and border/status/info'],
+  ['solid', ['bg/accent', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses bg/status/warning with text/on-warning, default uses bg/inverse with text/inverse'],
+  ['outline', ['border/accent', 'text/accent'], 'Accent; other colors use the matching status tokens, default uses border/primary and text/secondary'],
 ]} />
 
 </Section>
@@ -90,7 +91,8 @@ Variant → `variant`, Color → `color`, Size → `size`, Label → `children`,
 | Color | Meaning | Examples |
 |---|---|---|
 | `default` | Neutral or not started | Draft, Archived |
-| `accent` | In progress, informational | In review, Scheduled |
+| `accent` | Neutral emphasis | New, Selected |
+| `info` | Informational status, in progress | In review, Scheduled |
 | `success` | Done, positive | Paid, Approved |
 | `warning` | Needs attention soon | Pending, Expiring |
 | `danger` | Failed, blocked, negative | Overdue, Declined |
@@ -145,7 +147,7 @@ The dot is 6 × 6 px and takes the label color. Pass any icon as `startContent`;
 
 <ContrastPairs pairs={[
   { fg: 'text/secondary', bg: 'bg/secondary' },
-  { fg: 'text/status/info', bg: 'bg/status/info-subtle' },
+  { fg: 'text/accent', bg: 'bg/accent-subtle' },
   { fg: 'text/status/success', bg: 'bg/status/success-subtle' },
   { fg: 'text/status/warning', bg: 'bg/status/warning-subtle' },
   { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },

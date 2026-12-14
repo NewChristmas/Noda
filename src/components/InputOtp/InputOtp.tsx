@@ -76,7 +76,7 @@ export function InputOtp({
                   <span aria-hidden className={`${slotBase} ${sizes[size]} ${border}`}>
                     {value[i]}
                     {isActive && !value[i] && (
-                      <span className="h-16 w-px bg-status-info motion-safe:animate-pulse" />
+                      <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />
                     )}
                   </span>
                 </span>

@@ -25,7 +25,7 @@ export interface RadioButtonProps extends AriaRadioProps {
 /** Card chrome from Figma. State priority: disabled > invalid > selected/focus > hover. */
 const card =
   'group/radio relative flex cursor-default gap-12 rounded-(--shape-radio-button-container) border border-secondary bg-primary p-16 outline-none transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none ' +
-  'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-focus data-selected:shadow-[inset_0_0_0_1px_var(--border-color-focus)] ' +
+  'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] ' +
   'data-invalid:border-status-danger data-invalid:data-selected:shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] data-disabled:border-secondary data-disabled:bg-secondary data-disabled:shadow-none data-focus-visible:focus-ring data-invalid:data-focus-visible:shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
 export function RadioButton({ description, icon, layout = 'row', indicator = true, className, children, ...props }: RadioButtonProps) {
@@ -39,7 +39,7 @@ export function RadioButton({ description, icon, layout = 'row', indicator = tru
       {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid }) => (
         <>
           {icon && (
-            <span className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-status-info' : 'text-secondary'}`}>{icon}</span>
+            <span className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-accent' : 'text-secondary'}`}>{icon}</span>
           )}
           <span className={`flex min-w-0 flex-1 flex-col ${isDisabled ? 'text-disabled' : ''}`}>
             <span className={`text-p1 ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>

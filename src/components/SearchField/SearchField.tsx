@@ -38,7 +38,7 @@ export function SearchField({ variant = 'filled', size = 'md', placeholder, shor
             ].join(' ')}
           >
             <MagnifyingGlass aria-hidden />
-            <Input placeholder={placeholder} aria-keyshortcuts={keys} className={`${fieldText} caret-(--text-color-status-info) [&::-webkit-search-cancel-button]:hidden`} />
+            <Input placeholder={placeholder} aria-keyshortcuts={keys} className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`} />
             {shortcut && <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>}
             <CloseButton size={s.close} aria-label="Clear search" className="group-data-empty:hidden" />
           </Group>

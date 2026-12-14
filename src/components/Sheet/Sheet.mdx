@@ -31,7 +31,7 @@ import { Button } from '../Button/Button';
 <Section title="Measurements" description="Detent heights and spacing. The corner radius follows the shape mode.">
 
 <MeasureTable rows={[
-  ['Height', '—', 'medium 440 px · large 760 px'],
+  ['Height', '—', 'fit: content, up to 760 px · medium 440 px · large 760 px'],
   ['Max width', '—', '768 px'],
   ['Corner radius', 'shape/sheet/container', 'radius/36 in the default shape mode; attached rounds the top corners, inset all four'],
   ['Inset gap', '—', '8 px from the edges'],
@@ -45,6 +45,8 @@ import { Button } from '../Button/Button';
 <Section title="States" description="Inset variant at the large detent.">
 
 <Frame of={Stories.InsetLarge} />
+
+<Frame of={Stories.AttachedFit} caption="Fit: the sheet is as tall as its content." />
 
 </Section>
 
@@ -81,7 +83,7 @@ On small screens a [Modal](?path=/docs/overlays-modal--docs) should become a bot
 
 </Section>
 
-<Section title="Variant and detents" description="Attached or inset, medium or large.">
+<Section title="Variant and detents" description="Attached or inset; fit, medium or large.">
 
 | Variant | Look |
 |---|---|
@@ -90,6 +92,7 @@ On small screens a [Modal](?path=/docs/overlays-modal--docs) should become a bot
 
 | Detent | Height |
 |---|---|
+| `fit` | Height of the content, up to 760 px. For short content: actions, a confirmation, a few rows |
 | `medium` | 440 px |
 | `large` | 760 px |
 

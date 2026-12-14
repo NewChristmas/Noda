@@ -17,7 +17,7 @@ export interface LabelProps extends AriaLabelProps {
 const sizes: Record<LabelSize, { root: string; optional: string }> = {
   sm: { root: 'text-c2 text-primary', optional: 'text-p3' },
   md: { root: 'text-p2 font-medium text-primary', optional: 'text-p2 font-normal' },
-  inside: { root: 'text-p3 text-secondary group-focus-within:text-status-info', optional: 'text-p3' },
+  inside: { root: 'text-p3 text-secondary group-focus-within:text-accent', optional: 'text-p3' },
 };
 
 /** Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */

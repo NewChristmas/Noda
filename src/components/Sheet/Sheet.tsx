@@ -5,9 +5,9 @@ import { ModalBody, ModalContainer, ModalHeader, ModalOverlay, ModalTrigger, typ
 export { ModalTrigger as SheetTrigger };
 
 export type SheetVariant = 'attached' | 'inset';
-export type SheetDetent = 'medium' | 'large';
+export type SheetDetent = 'fit' | 'medium' | 'large';
 
-const heights: Record<SheetDetent, string> = { medium: 'h-440', large: 'h-760' };
+const heights: Record<SheetDetent, string> = { fit: 'h-auto max-h-760', medium: 'h-440', large: 'h-760' };
 const variants: Record<SheetVariant, { layout: string; shape: string }> = {
   attached: { layout: 'items-end justify-center overflow-hidden bg-scrim', shape: 'rounded-t-(--shape-sheet-container)' },
   inset: { layout: 'items-end justify-center overflow-hidden bg-scrim p-8', shape: 'rounded-(--shape-sheet-container)' },
@@ -16,7 +16,7 @@ const variants: Record<SheetVariant, { layout: string; shape: string }> = {
 export interface SheetProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
   /** Figma "Variant": attached (edge to edge) or inset (floating, 8 from the edges). */
   variant?: SheetVariant;
-  /** Figma "Detent": medium 440, large 760. The first one is the initial height; with two the user can move between them. */
+  /** Figma "Detent": fit (height of the content, up to 760), medium 440, large 760. The first one is the initial height; with two the user can move between them. */
   detents?: SheetDetent[];
   /** Figma "Handle": show the handle and allow dragging it (down closes). */
   isDraggable?: boolean;

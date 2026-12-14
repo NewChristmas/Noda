@@ -21,12 +21,12 @@ import * as Stories from './RadioButton.stories';
 <TokenTable rows={[
   ['Card', ['bg/primary', 'border/secondary'], 'Resting'],
   ['Hover', 'border/strong', 'Not selected, not disabled'],
-  ['Selected', 'border/focus', '2 px border (1 px plus a 1 px inset)'],
+  ['Selected', 'border/accent', '2 px border (1 px plus a 1 px inset)'],
   ['Invalid', 'border/status/danger', 'Replaces the border colour'],
   ['Disabled', ['bg/secondary', 'text/disabled'], 'Icon uses icon/disabled'],
   ['Label', 'text/primary', 'Paragraph/P1'],
   ['Description', 'text/secondary', 'Paragraph/P2'],
-  ['Icon', ['text/secondary', 'text/status/info'], 'Resting · selected'],
+  ['Icon', ['text/secondary', 'text/accent'], 'Resting · selected'],
 ]} />
 
 </Section>
@@ -105,7 +105,7 @@ Set `orientation` to vertical or horizontal. Use horizontal only for 2–3 short
 - A native `input type="radio"` inside a label, so the whole card is the click target.
 - The group is a `radiogroup` with the label as its name. The description is part of the label text.
 - Keep descriptions to one line and parallel across cards.
-- Contrast of the selected border (`border/focus`) passes 3:1; the resting border is decorative.
+- Contrast of the selected border (`border/accent`) passes 3:1; the resting border is decorative.
 
 </Section>
 

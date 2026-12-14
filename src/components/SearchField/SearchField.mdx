@@ -22,7 +22,7 @@ import { SearchField } from './SearchField';
 <TokenTable rows={[
   ['filled', 'bg/secondary', 'No border'],
   ['outline', 'border/strong', 'Matches form fields'],
-  ['Focus', 'border/focus', '2 px outline and an info-colour caret (text/status/info)'],
+  ['Focus', 'border/focus', '2 px outline and an accent caret (text/accent)'],
   ['Clear button', 'icon/secondary', 'Close Button; appears when there is a value'],
 ]} />
 
@@ -103,7 +103,7 @@ It calls `onClear` and returns focus to the field. `shortcut` shows a hint such 
 - The `aria-label` also names the `role="search"` landmark; keep it unique on a page.
 - The clear button has `aria-label="Clear search"`.
 - Announce the number of results with `aria-live="polite"` in your results area.
-- Focus shows a 2 px `border/focus` outline and an info-colour caret.
+- Focus shows a 2 px `border/focus` outline and an accent caret.
 
 </Section>
 

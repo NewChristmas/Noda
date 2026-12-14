@@ -22,7 +22,7 @@ import { FileTree, FileTreeFile, FileTreeFolder } from './FileTree';
 <Anatomy
   parts={[
     { part: 'button[aria-expanded]', name: 'Folder', text: 'Ghost sm Button; opens with the chevron.', side: 'top' },
-    { part: 'button[aria-current]', name: 'Selected file', text: 'Ghost sm Button, `bg/status/info-subtle`, `aria-current`.', side: 'bottom' },
+    { part: 'button[aria-current]', name: 'Selected file', text: 'Ghost sm Button, `bg/accent-subtle`, `aria-current`.', side: 'bottom' },
     { part: 'svg', name: 'Icons', text: '16 px, inherit the label colour (`text/primary`).', side: 'bottom' },
   ]}
 >
@@ -37,7 +37,7 @@ import { FileTree, FileTreeFile, FileTreeFolder } from './FileTree';
   ['Label', 'text/primary', 'Paragraph/P2'],
   ['Icons', 'text/primary', '16'],
   ['Hover', 'bg/state/hover', ''],
-  ['Selected', 'bg/status/info-subtle', 'label stays regular'],
+  ['Selected', 'bg/accent-subtle', 'label stays regular'],
   ['Radius', '--shape-tree-item-container', ''],
 ]} />
 
@@ -117,7 +117,7 @@ Type → `FileTreeFolder` (`open`, `defaultOpen`) or `FileTreeFile`, Label → `
 
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
-  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/accent-subtle' },
   { fg: 'text/primary', bg: 'bg/primary', min: 3 },
 ]} />
 

@@ -34,7 +34,7 @@ export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isD
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-emoji-reaction-button-container) border border-secondary bg-secondary outline-none',
           'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
           'not-data-readonly:data-hovered:bg-tertiary not-data-readonly:data-pressed:bg-tertiary data-focus-visible:focus-ring data-disabled:opacity-50',
-          'data-selected:border-status-info data-selected:bg-status-info-subtle data-selected:not-data-readonly:data-hovered:bg-status-info-muted data-selected:not-data-readonly:data-pressed:bg-status-info-muted',
+          'data-selected:border-accent data-selected:bg-accent-subtle data-selected:not-data-readonly:data-hovered:bg-accent-muted data-selected:not-data-readonly:data-pressed:bg-accent-muted',
           sizes[size],
           cn,
         ].join(' '),
@@ -43,7 +43,7 @@ export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isD
       {({ isSelected }) => (
         <>
           <span aria-hidden className="leading-none">{emoji}</span>
-          {count !== undefined && <span className={`text-c2 font-semibold ${isSelected ? 'text-status-info' : 'text-secondary'}`}>{count}</span>}
+          {count !== undefined && <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>}
         </>
       )}
     </AriaToggleButton>

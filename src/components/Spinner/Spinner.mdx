@@ -23,7 +23,7 @@ import { Button } from '../Button/Button';
 <TokenTable rows={[
   ['Track', 'border/secondary', 'Always'],
   ['current', '—', 'Inherits the text color: inside buttons and colored surfaces'],
-  ['accent', 'bg/status/info', 'Indicator'],
+  ['accent', 'bg/accent', 'Indicator'],
   ['success', 'bg/status/success', 'Indicator'],
   ['warning', 'bg/status/warning', 'Indicator'],
   ['danger', 'bg/status/danger', 'Indicator'],
@@ -127,7 +127,7 @@ Mark the busy region with `aria-busy="true"` while loading and move focus or upd
 <Section title="Contrast" description="The indicator is a meaningful graphic: 3:1 against the background in every color. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/accent', bg: 'bg/primary', min: 3 },
   { fg: 'bg/status/success', bg: 'bg/primary', min: 3 },
   { fg: 'bg/status/warning', bg: 'bg/primary', min: 3 },
   { fg: 'bg/status/danger', bg: 'bg/primary', min: 3 },

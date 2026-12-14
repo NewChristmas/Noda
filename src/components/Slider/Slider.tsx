@@ -73,7 +73,7 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
             >
               <div className={`absolute inset-x-[calc(var(--inset)*-1)] inset-y-0 bg-strong group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:inset-y-[calc(var(--inset)*-1)] ${s.trackRadius}`} />
               <div
-                className={`absolute bg-status-info ${s.fillRadius} ${vertical ? 'inset-x-0' : 'inset-y-0'}`}
+                className={`absolute bg-accent ${s.fillRadius} ${vertical ? 'inset-x-0' : 'inset-y-0'}`}
                 style={{
                   ...at(vertical, start * 100),
                   [vertical ? 'height' : 'width']: `calc(${state.values.length > 1 ? '0px' : 'var(--inset)'} + ${(end - start) * 100}%)`,
@@ -86,7 +86,7 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
                   index={i}
                   aria-label={state.values.length > 1 ? (i === 0 ? 'Minimum' : 'Maximum') : undefined}
                   className={({ isFocusVisible }) =>
-                    `z-10 flex items-center justify-center bg-status-info outline-none group-data-[orientation=vertical]/slider:left-1/2 group-data-[orientation=horizontal]/slider:top-1/2 ${kind.thumb} ${s.thumbRadius} ${isFocusVisible ? 'focus-ring' : ''}`
+                    `z-10 flex items-center justify-center bg-accent outline-none group-data-[orientation=vertical]/slider:left-1/2 group-data-[orientation=horizontal]/slider:top-1/2 ${kind.thumb} ${s.thumbRadius} ${isFocusVisible ? 'focus-ring' : ''}`
                   }
                 >
                   {({ isDragging }) => (

@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { MotionDemo } from './MotionDemo';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Five durations, four curves and one preset per kind of surface. Components take them by name from the motion tokens, never as raw numbers. The Figma file has the same presets as animation styles `Motion/*`.
+
+<MotionDemo />
+
+## Presets
+
+One name, one movement. The table lists what each component does today.
+
+| Preset | Used by | In | Out | Movement |
+|---|---|---|---|---|
+| Popover | Popover, Menu, Dropdown, Select, Combo Box, pickers | `fast` · enter | `fast` · exit | Fades and grows from 95%, from its own trigger |
+| Tooltip | Tooltip | spring | spring | Grows in on a spring and glides between triggers (Animate UI). Not on the tokens yet: align with Figma `Motion/Tooltip` |
+| Dialog | Modal, Alert Dialog | `medium` · enter | `medium` · exit | Fades and grows from 95%, from the centre |
+| Sheet | Sheet | `medium` · enter | `medium` · exit | Slides up from the bottom edge |
+| Drawer | Drawer | `medium` · enter | `medium` · exit | Slides in from its side |
+| Toast | Toast | `medium` · enter | `fast` | Rises 8–16 and fades in |
+| Disclosure | Accordion, Disclosure | `fast` · standard | `fast` · standard | Height and chevron |
+| Reduced | Everything above | 100 · linear | 100 · linear | Fade only, no movement (Figma `Motion/Reduced/*`) |
+
+## When to animate
+
+The more often people see it, the less it moves.
+
+| How often | What to do |
+|---|---|
+| Hundreds of times a day, from the keyboard | No animation, or colour only in `fast` |
+| Dozens of times: hover, moving through a list | Colour and opacity in `fast` |
+| Now and then: dialog, sheet, toast | The preset for that surface |
+| Rarely and for the first time: success, first run | Can be expressive, up to `slower` |
+
+## Rules
+
+- **Move the picture, not the layout.** Animate `transform` and `opacity`, never width, height or margins.
+- **Nothing appears from a point.** Start from scale 0.95 or a shift of 8–16, not from zero.
+- **A popover grows out of its own button; a dialog grows from the centre.**
+- **Leaving is shorter than arriving,** and uses the `exit` curve.
+- **A group enters once.** Stagger only rare appearances, and the whole group within 300 ms.
+- **Reduced motion** (`prefers-reduced-motion`): no movement, only a 100 ms fade. Every component uses `motion-reduce:` or `motion-safe:`.
+
+## Words
+
+How to say it, and what it is called.
+
+| Say | Term |
+|---|---|
+| Fades in, fades out | fade in / fade out |
+| Slides in from the bottom or side | slide in |
+| Grows | scale in |
+| Comes out of its button | origin-aware |
+| One after another, like steps | stagger |
+| Opens like an accordion | expand / collapse |
+| One fades out, the other fades in | crossfade |
+| Flows from one shape into another | morph |
+| Sinks a little when pressed | press feedback |
+| Swipe to close | swipe to dismiss |
+| Stretches and springs back at the edge | rubber-banding |
+| Background moves slower than the front | parallax |

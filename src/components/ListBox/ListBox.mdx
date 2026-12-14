@@ -21,7 +21,7 @@ import { ListBox, ListBoxItem } from './ListBox';
 
 <TokenTable rows={[
   ['bordered', ['bg/primary', 'border/secondary', 'shape/list-box/container'], 'radius/16 in the default shape mode; padding 4'],
-  ['Selected row', ['bg/state/selected', 'icon/status/info'], 'Tint and a check at the end (single selection)'],
+  ['Selected row', ['bg/state/selected', 'icon/accent'], 'Tint and a check at the end (single selection)'],
   ['Hover', 'bg/state/hover', 'State layer on the row'],
   ['Pressed', 'bg/state/pressed', 'State layer on the row'],
   ['Label', 'text/primary', 'Paragraph/P2'],
@@ -82,7 +82,7 @@ Figma Variant → `variant`; Selection → `selectionMode`; Slot → children; S
 
 <Section title="Selection" description="Single selection shows a check; multiple selection shows checkboxes.">
 
-`selectionMode="single"` shows a check at the end of the selected row (`text/status/info`, tint `bg/state/selected`). `"multiple"` shows checkboxes at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`; disable rows with `isDisabled` or `disabledKeys`.
+`selectionMode="single"` shows a check at the end of the selected row (`text/accent`, tint `bg/state/selected`). `"multiple"` shows checkboxes at the start. Set the selection with `selectedKeys` or `defaultSelectedKeys`; disable rows with `isDisabled` or `disabledKeys`.
 
 <Frame of={Stories.Multiple} />
 

@@ -16,7 +16,7 @@ export interface FabProps extends Omit<AriaButtonProps, 'children'> {
 }
 
 const variants: Record<FabVariant, string> = {
-  primary: 'bg-status-info text-on-color data-hovered:bg-state-info-hover data-pressed:bg-state-info-pressed',
+  primary: 'bg-accent text-on-color data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed',
   secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
   surface: 'bg-primary text-primary data-hovered:state-hover data-pressed:state-pressed',
 };

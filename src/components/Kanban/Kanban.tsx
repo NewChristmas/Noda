@@ -136,7 +136,7 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
     renderDropIndicator: (target) => (
       <DropIndicator
         target={target}
-        className="h-0 rounded-(--shape-kanban-drop-indicator-container) border-status-info bg-status-info-subtle data-drop-target:mb-8 data-drop-target:h-64 data-drop-target:border data-drop-target:border-dashed"
+        className="h-0 rounded-(--shape-kanban-drop-indicator-container) border-accent bg-accent-subtle data-drop-target:mb-8 data-drop-target:h-64 data-drop-target:border data-drop-target:border-dashed"
       />
     ),
   });
@@ -167,13 +167,13 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
               {renderEmptyState?.(column) ?? 'No tasks yet'}
             </div>
           )}
-          className={`flex flex-col outline-none data-drop-target:bg-status-info-subtle ${onAddCard ? '' : 'mb-[-8px]'}`}
+          className={`flex flex-col outline-none data-drop-target:bg-accent-subtle ${onAddCard ? '' : 'mb-[-8px]'}`}
         >
           {(card) => (
             <GridListItem
               id={card.id}
               textValue={card.title}
-              className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:inset-ring-(--border-color-status-info) data-selected:bg-status-info-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
+              className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:inset-ring-(--border-color-accent) data-selected:bg-accent-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
             >
               {/* Keyboard / screen-reader drag source; hidden for pointer users, who drag the whole card. */}
               <AriaButton

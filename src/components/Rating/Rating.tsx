@@ -50,7 +50,7 @@ function Icon({ icon, px, fill }: { icon: RatingIcon; px: number; fill: number }
   return (
     <span className="relative inline-flex shrink-0" style={{ width: px, height: px }}>
       <span className="text-(--background-color-strong)"><Glyph icon={icon} px={px} /></span>
-      <span className={`absolute inset-y-0 left-0 overflow-hidden ${icon === 'heart' ? 'text-icon-status-danger' : 'text-icon-rating'}`} style={{ width: `${fill * 100}%` }}>
+      <span className={`absolute inset-y-0 left-0 overflow-hidden ${icon === 'heart' ? 'text-accent-red-500' : 'text-icon-rating'}`} style={{ width: `${fill * 100}%` }}>
         <Glyph icon={icon} px={px} />
       </span>
       {/* Hearts: red fill, dark outline drawn on top of both layers. */}

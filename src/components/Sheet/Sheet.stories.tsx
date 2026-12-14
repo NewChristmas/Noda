@@ -8,7 +8,7 @@ const meta = {
   args: { variant: 'attached', detents: ['medium'], isDraggable: true },
   argTypes: {
     variant: { control: 'inline-radio', options: ['attached', 'inset'] },
-    detents: { control: 'check', options: ['medium', 'large'] },
+    detents: { control: 'check', options: ['fit', 'medium', 'large'] },
     isDraggable: { control: 'boolean' },
     isDismissable: { control: 'boolean' },
   },
@@ -61,6 +61,8 @@ export const Preview: Story = { ...AttachedMedium, parameters: { docs: { story: 
 export const AttachedLarge: Story = open('attached', ['large']);
 export const InsetMedium: Story = open('inset', ['medium']);
 export const InsetLarge: Story = open('inset', ['large']);
+export const AttachedFit: Story = open('attached', ['fit']);
+export const InsetFit: Story = open('inset', ['fit']);
 export const MediumAndLarge: Story = open('attached', ['medium', 'large']);
 export const WithoutHandle: Story = open('attached', ['medium'], { isDraggable: false });
 export const WithoutFooter: Story = open('attached', ['medium'], {}, false);

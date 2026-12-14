@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Bell, ChartLine, CreditCard, DotsThree, House, List, ArrowsLeftRight } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { Drawer, DrawerBody, DrawerHeader, DrawerTrigger } from '../Drawer/Drawer';
@@ -125,4 +126,32 @@ export const TabBar: Story = {
       </Navbar>
     </div>
   ),
+};
+
+/** `notification` on a Tab Bar Item: a number shows a count, `true` a dot. Screen readers hear “Payments 3 new”. */
+export const TabBarNotifications: Story = {
+  args: { variant: 'tab-bar' },
+  parameters: { layout: 'padded' },
+  render: (args) => (
+    <div className="mx-auto w-390 border border-secondary">
+      <Navbar {...args}>
+        <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
+        <TabBarItem href="#cards" icon={<CreditCard />} notification>Cards</TabBarItem>
+        <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected notification={3}>Payments</TabBarItem>
+        <TabBarItem href="#analytics" icon={<ChartLine />}>Analytics</TabBarItem>
+        <TabBarItem href="#more" icon={<DotsThree />} notification={120}>More</TabBarItem>
+      </Navbar>
+    </div>
+  ),
+};
+
+/** Test-only: the count reaches screen readers through the link name. */
+export const TabBarNotificationsNames: Story = {
+  ...TabBarNotifications,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Payments 3 new' })).toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Cards new' })).toBeVisible();
+    await expect(canvas.getByText('99+')).toBeVisible();
+  },
 };

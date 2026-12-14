@@ -16,7 +16,7 @@ export interface NotificationProps extends HTMLAttributes<HTMLSpanElement> {
 const colors: Record<NotificationVariant, Record<NotificationColor, string>> = {
   primary: {
     default: 'bg-inverse text-inverse',
-    accent: 'bg-status-info text-on-color',
+    accent: 'bg-accent text-on-color',
     success: 'bg-status-success text-on-color',
     // Same strong warning fill as Badge solid: white on the light yellow status fill fails contrast.
     warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
@@ -24,14 +24,14 @@ const colors: Record<NotificationVariant, Record<NotificationColor, string>> = {
   },
   secondary: {
     default: 'bg-tertiary text-primary',
-    accent: 'bg-tertiary text-status-info',
+    accent: 'bg-tertiary text-accent',
     success: 'bg-tertiary text-status-success',
     warning: 'bg-tertiary text-status-warning',
     danger: 'bg-tertiary text-status-danger',
   },
   soft: {
     default: 'bg-secondary text-secondary',
-    accent: 'bg-status-info-subtle text-status-info',
+    accent: 'bg-accent-subtle text-accent',
     success: 'bg-status-success-subtle text-status-success',
     warning: 'bg-status-warning-subtle text-status-warning',
     danger: 'bg-status-danger-subtle text-status-danger',

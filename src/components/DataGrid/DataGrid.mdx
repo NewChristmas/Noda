@@ -36,7 +36,7 @@ import * as Stories from './DataGrid.stories';
   ['Expand column', '—', '48 px'],
   ['Child row indent', '—', '40 px per level'],
   ['Resize handle', '—', '2 × 16 px'],
-  ['Skeleton rows', '—', '5 rows while `isLoading`'],
+  ['Skeleton rows', '—', '5 rows while `isLoading`; each column sets its shape with `skeleton`: `text` (default), `number`, `badge`, `avatar`'],
 ]} />
 
 </Section>
@@ -136,6 +136,14 @@ While loading the grid shows skeleton rows and sets `aria-busy`.
 <Frame of={Stories.Empty} />
 
 <Frame of={Stories.Loading} />
+
+</Section>
+
+<Section title="Narrow screens" level={3} description="Set `listBelow` to switch to a list in a narrow container.">
+
+Below `listBelow` px (768 is a good start) every row becomes a List View item: the row-header column is the title, the other columns are label · value lines. Selection, loading, the empty state and pagination still work; sorting, resizing, pinning and inline editing are table-only.
+
+<Frame of={Stories.NarrowList} />
 
 </Section>
 

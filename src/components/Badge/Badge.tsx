@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
 export type BadgeVariant = 'soft' | 'solid' | 'outline';
-export type BadgeColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+export type BadgeColor = 'default' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -15,21 +15,24 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 const colors: Record<BadgeVariant, Record<BadgeColor, string>> = {
   soft: {
     default: 'bg-secondary text-secondary',
-    accent: 'bg-status-info-subtle text-status-info',
+    accent: 'bg-accent-subtle text-accent',
+    info: 'bg-status-info-subtle text-status-info',
     success: 'bg-status-success-subtle text-status-success',
     warning: 'bg-status-warning-subtle text-status-warning',
     danger: 'bg-status-danger-subtle text-status-danger',
   },
   solid: {
     default: 'bg-inverse text-inverse',
-    accent: 'bg-status-info text-on-color',
+    accent: 'bg-accent text-on-color',
+    info: 'bg-status-info text-on-color',
     success: 'bg-status-success text-on-color',
     warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
     danger: 'bg-status-danger text-on-color',
   },
   outline: {
     default: 'border border-primary text-secondary',
-    accent: 'border border-status-info text-status-info',
+    accent: 'border border-accent text-accent',
+    info: 'border border-status-info text-status-info',
     success: 'border border-status-success text-status-success',
     warning: 'border border-status-warning text-status-warning',
     danger: 'border border-status-danger text-status-danger',

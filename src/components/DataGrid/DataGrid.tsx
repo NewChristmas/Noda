@@ -1,16 +1,30 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { Key, Selection, SortDescriptor } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
 import { ActionBar } from '../ActionBar/ActionBar';
+import { Button } from '../Button/Button';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { IconButton } from '../IconButton/IconButton';
 import { Input } from '../Input/Input';
+import { ListView } from '../ListView/ListView';
 import { NativeSelect } from '../NativeSelect/NativeSelect';
 import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableAlign, type TableProps } from '../Table/Table';
 
 export interface DataGridRow { id: string; /** Nested rows: they show under the row when it is expanded. */ children?: DataGridRow[] }
+
+export type DataGridSkeleton = 'text' | 'number' | 'badge' | 'avatar';
+
+// Text lines vary by row so the loading table does not look like a barcode.
+const lineWidths = ['70%', '55%', '80%', '60%', '75%'];
+function CellSkeleton({ type = 'text', row, align }: { type?: DataGridSkeleton; row: number; align?: TableAlign }) {
+  const end = align === 'end' ? 'ms-auto' : align === 'center' ? 'mx-auto' : '';
+  if (type === 'number') return <Skeleton width={56} className={end} aria-hidden />;
+  if (type === 'badge') return <Skeleton width={64} height={20} className={`rounded-full! ${end}`} aria-hidden />;
+  if (type === 'avatar') return <div aria-hidden className="flex items-center gap-8"><Skeleton shape="circle" className="size-24! shrink-0" /><Skeleton width={lineWidths[row]} /></div>;
+  return <Skeleton width={lineWidths[row]} className={end} aria-hidden />;
+}
 
 export interface DataGridColumn<T extends DataGridRow> {
   id: string;
@@ -29,8 +43,14 @@ export interface DataGridColumn<T extends DataGridRow> {
   pinned?: 'start';
   /** Double-click (or Enter / F2) edits the cell. `value` reads the current value as text. */
   editable?: { type: 'text' | 'select'; options?: string[]; value: (row: T) => string };
+  /** Placeholder shape while `isLoading`: a text line (default), a short number, a pill or an avatar with a line. */
+  skeleton?: DataGridSkeleton;
   /** Makes the column the row header (for assistive tech). */
   isRowHeader?: boolean;
+  /** Text of the cell for export (`downloadCsv`). Columns without it are left out of the file. */
+  exportValue?: (row: T) => string | number | null | undefined;
+  /** Column name in the exported file when `header` is not plain text. */
+  exportHeader?: string;
 }
 
 export interface DataGridPagination { page: number; pageCount: number; onPageChange: (page: number) => void; /** "1–5 of 128 transactions". */ label?: ReactNode }
@@ -53,8 +73,14 @@ export interface DataGridProps<T extends DataGridRow> extends Pick<TableProps, '
   pagination?: DataGridPagination;
   /** Figma "Feature = loading": skeleton rows and `aria-busy`. */
   isLoading?: boolean;
+  /** Below this width (px of the grid's container) rows show as a list: the row-header column as the title, the other columns as label · value lines. Off by default. */
+  listBelow?: number;
   /** Figma "Feature = empty": shown when there are no rows. */
   emptyState?: { title: ReactNode; description?: ReactNode; actions?: ReactNode };
+  /** Rows across all pages. When every row on the page is selected and there are more, the bulk bar offers “Select all N”. */
+  totalCount?: number;
+  /** Called when “Select all N” is pressed: from then on the selection means every row that matches, not only this page. */
+  onSelectAllMatching?: () => void;
   /** Called when an editable cell is committed. */
   onCellEdit?: (rowId: string, columnId: string, value: string) => void;
 }
@@ -98,20 +124,80 @@ function EditCell<T extends DataGridRow>({ row, col, onCommit }: { row: T; col: 
   );
 }
 
+/** True while the element is narrower than `px`. */
+function useNarrower(px?: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!px || !el) return setOn(false);
+    const ro = new ResizeObserver(([e]) => setOn(e.contentRect.width < px));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [px]);
+  return { ref, on };
+}
+
+/** Narrow layout: one List View item per row. Expanded children show as plain rows; inline editing, sorting and resizing are table-only. */
+function GridList<T extends DataGridRow>({ columns, rows, isLoading, emptyState, selectionMode, selected, onSelect, 'aria-label': label }: {
+  columns: DataGridColumn<T>[]; rows: T[]; isLoading?: boolean; emptyState?: DataGridProps<T>['emptyState']; selectionMode?: DataGridProps<T>['selectionMode'];
+  selected: Selection; onSelect: (k: Selection) => void; 'aria-label'?: string;
+}) {
+  const head = columns.find((c) => c.isRowHeader) ?? columns[0];
+  const rest = columns.filter((c) => c !== head);
+  if (isLoading)
+    return (
+      <div aria-busy className="flex flex-col gap-16 rounded-(--shape-data-grid-body) bg-primary p-16">
+        {lineWidths.map((w, i) => <div key={i} className="flex flex-col gap-8"><Skeleton width={w} aria-hidden /><Skeleton width="40%" aria-hidden /></div>)}
+      </div>
+    );
+  return (
+    <ListView
+      aria-label={label}
+      items={rows}
+      selectionMode={selectionMode}
+      selectedKeys={selected}
+      onSelectionChange={onSelect}
+      renderEmptyState={() => <div className="flex justify-center"><EmptyState variant="no-data" size="sm" title={emptyState?.title ?? 'No data'} description={emptyState?.description} actions={emptyState?.actions} /></div>}
+    >
+      {(row) => (
+        <ListView.Item id={row.id} textValue={String(head.exportValue?.(row) ?? row.id)}>
+          <div className="col-start-3 row-span-2 row-start-1 flex min-w-0 flex-col gap-4 py-4">
+            <div className="text-p2 font-medium text-primary">{head.cell(row)}</div>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-12 gap-y-2 text-p3">
+              {rest.map((c) => (
+                <div key={c.id} className="contents">
+                  <dt className="text-secondary">{c.exportHeader ?? c.header}</dt>
+                  <dd className="min-w-0 text-primary">{c.cell(row)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </ListView.Item>
+      )}
+    </ListView>
+  );
+}
+
 /**
  * Figma Data Grid: a Table with data-grid behaviour on top. Selection and sorting come from the Table; the grid adds column resizing,
  * pinned columns, expandable rows, inline editing, a toolbar, a pagination footer, bulk actions and empty / loading states.
  */
 export function DataGrid<T extends DataGridRow>({
-  columns, rows, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, toolbar, bulkActions, pagination, isLoading, emptyState, onCellEdit, selectionMode, ...props
+  columns, rows, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, toolbar, bulkActions, pagination, isLoading, emptyState, onCellEdit, selectionMode, totalCount, onSelectAllMatching, listBelow, ...props
 }: DataGridProps<T>) {
+  const narrow = useNarrower(listBelow);
   const [selected, setSelected] = useState<Selection>(new Set(defaultSelectedKeys));
   const [open, setOpen] = useState<Set<Key>>(new Set(defaultExpandedKeys));
+  const [allMatching, setAllMatching] = useState(false);
   const flat = flatten(rows, open);
   const expandable = rows.some((r) => r.children?.length);
   const resizable = columns.some((c) => c.allowsResizing);
   const pinnedCols = columns.filter((c) => c.pinned);
-  const count = selected === 'all' ? flat.length : selected.size;
+  const pageAll = selected === 'all' || (flat.length > 0 && selected.size === flat.length);
+  const count = allMatching && totalCount ? totalCount : selected === 'all' ? flat.length : selected.size;
+  const offerAll = !allMatching && pageAll && totalCount !== undefined && totalCount > flat.length;
+  const select = (k: Selection) => { setSelected(k); setAllMatching(false); onSelectionChange?.(k); };
   const selectable = selectionMode && selectionMode !== 'none';
   // Left offsets of pinned columns: selection (48) and expand (48) columns first, then the widths of earlier pinned columns.
   const base = (selectable ? 48 : 0) + (expandable ? 48 : 0);
@@ -124,14 +210,19 @@ export function DataGrid<T extends DataGridRow>({
   const pinClass = (c: DataGridColumn<T>, head?: boolean) => (c.pinned ? `sticky ${head ? 'z-3' : 'z-1'} ${c === lastPinned ? 'border-e border-primary group-data-scrolled-x/scroll:shadow-[6px_0_8px_-4px_rgb(0_0_0/0.12)]' : ''}` : '');
   const hasPin = pinnedCols.length > 0;
 
+  const footerText = [count > 0 ? `${count} selected` : null, pagination?.label].filter(Boolean).join(' · ');
+
   return (
-    <div className="flex flex-col gap-12">
+    <div ref={narrow.ref} className="flex flex-col gap-12">
       {toolbar && <div className="flex items-center gap-8">{toolbar}</div>}
+      {narrow.on ? (
+        <GridList columns={columns} rows={flat.map((f) => f.row)} isLoading={isLoading} emptyState={emptyState} selectionMode={selectionMode} selected={selected} onSelect={select} aria-label={props['aria-label']} />
+      ) : (
       <Table
         {...props}
         selectionMode={selectionMode}
         selectedKeys={selected}
-        onSelectionChange={(k) => { setSelected(k); onSelectionChange?.(k); }}
+        onSelectionChange={select}
         isResizable={resizable}
         pinSelection={hasPin}
         minWidth={hasPin ? base + columns.reduce((n, c) => n + (c.width ?? 0), 0) : undefined}
@@ -139,7 +230,7 @@ export function DataGrid<T extends DataGridRow>({
         footer={
           pagination && (
             <Table.Footer pagination={<Pagination size="sm" page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.onPageChange} aria-label="Grid pagination" />}>
-              {[count > 0 ? `${count} selected` : null, pagination.label].filter(Boolean).join(' · ')}
+              {footerText}
             </Table.Footer>
           )
         }
@@ -173,7 +264,7 @@ export function DataGrid<T extends DataGridRow>({
           {isLoading
             ? [0, 1, 2, 3, 4].map((i) => (
                 <Table.Row key={i} id={`skeleton-${i}`}>
-                  {columns.map((c) => <Table.Cell key={c.id} align={c.align}><Skeleton width="70%" aria-hidden /></Table.Cell>)}
+                  {columns.map((c) => <Table.Cell key={c.id} align={c.align}><CellSkeleton type={c.skeleton} row={i} align={c.align} /></Table.Cell>)}
                 </Table.Row>
               ))
             : flat.map(({ row, level }) => (
@@ -201,9 +292,19 @@ export function DataGrid<T extends DataGridRow>({
               ))}
         </Table.Body>
       </Table>
+      )}
+      {narrow.on && pagination && (
+        <div className="flex flex-wrap items-center justify-between gap-8 px-4 text-p3 text-secondary">
+          <span>{footerText}</span>
+          <Pagination size="sm" page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.onPageChange} aria-label="Grid pagination" />
+        </div>
+      )}
       {count > 0 && bulkActions && (
         <div className="flex justify-center">
-          <ActionBar selectedCount={count} onClear={() => { setSelected(new Set()); onSelectionChange?.(new Set()); }}>{bulkActions}</ActionBar>
+          <ActionBar selectedCount={count} onClear={() => select(new Set())}>
+            {offerAll && <Button size="sm" variant="ghost" onPress={() => { setAllMatching(true); onSelectAllMatching?.(); }}>Select all {totalCount}</Button>}
+            {bulkActions}
+          </ActionBar>
         </div>
       )}
     </div>

@@ -131,7 +131,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           s.row,
           isDisabled ? 'text-disabled' : 'data-hovered:bg-state-hover',
-          isSelected && !isDisabled ? 'bg-status-info-subtle' : '',
+          isSelected && !isDisabled ? 'bg-accent-subtle' : '',
           cn,
         ].join(' '),
       )}
@@ -151,7 +151,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
               <span aria-hidden className="size-16 shrink-0" />
             )}
             {selectionMode === 'multiple' && <Checkbox slot="selection" size="sm" isIndeterminate={props.id !== undefined && indeterminate.has(props.id)} />}
-            <span aria-hidden className={`flex shrink-0 [&_svg]:size-16 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-status-info' : 'text-icon-secondary'}`}>
+            <span aria-hidden className={`flex shrink-0 [&_svg]:size-16 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}>
               {icon ?? (hasChildItems ? isExpanded ? <FolderOpen /> : <Folder /> : <File />)}
             </span>
             <span className={`min-w-0 flex-1 truncate ${s.label} ${isDisabled ? '' : 'text-primary'} ${isSelected ? 'font-medium' : ''}`}>{title}</span>

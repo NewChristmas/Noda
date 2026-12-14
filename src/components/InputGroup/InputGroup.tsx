@@ -42,7 +42,7 @@ export function InputGroupAddon({
         {...aria}
         isDisabled={isDisabled}
         onPress={onPress}
-        className={`${base} cursor-default bg-status-info font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-info-hover data-pressed:bg-state-info-pressed data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:bg-state-disabled data-disabled:text-disabled`}
+        className={`${base} cursor-default bg-accent font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:bg-state-disabled data-disabled:text-disabled`}
       >
         {children}
       </Button>

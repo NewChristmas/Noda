@@ -66,7 +66,7 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
                 className="absolute inset-x-[-16px] inset-y-0 rounded-(--shape-color-slider-track) shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_10%,transparent)]"
                 style={{ background: props.channel === 'alpha' ? `${gradient}, ${checkerboard()}` : gradient }}
               />
-              <ColorThumb className="top-1/2 h-20 w-32" />
+              <ColorThumb className="top-1/2 h-22 w-32" />
             </SliderTrack>
           </>
         );

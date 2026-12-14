@@ -18,13 +18,13 @@ export interface ProgressProps extends Omit<ProgressBarProps, 'children' | 'clas
 }
 
 const fills: Record<ProgressColor, string> = {
-  default: 'bg-status-info',
+  default: 'bg-accent',
   success: 'bg-status-success',
   warning: 'bg-status-warning',
   danger: 'bg-status-danger',
 };
 const strokes: Record<ProgressColor, string> = {
-  default: 'text-(color:--background-color-status-info)',
+  default: 'text-(color:--background-color-accent)',
   success: 'text-(color:--background-color-status-success)',
   warning: 'text-(color:--background-color-status-warning)',
   danger: 'text-(color:--background-color-status-danger)',

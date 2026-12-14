@@ -21,9 +21,9 @@ import { ToggleButtonGroup } from './ToggleButtonGroup';
 <Section title="Tokens & specs" description="Selected uses a soft brand fill. Hover and pressed stack the `bg/state/*` layers on top, also on the selected fill.">
 
 <TokenTable rows={[
-  ['outline', ['border/strong', 'text/primary'], 'Selected border/status/info'],
+  ['outline', ['border/strong', 'text/primary'], 'Selected border/accent'],
   ['ghost', 'text/primary', 'No border'],
-  ['Selected', ['bg/status/info-subtle', 'text/status/info'], 'Fill, label and icon'],
+  ['Selected', ['bg/accent-subtle', 'text/accent'], 'Fill, label and icon'],
   ['Hover, pressed', ['bg/state/hover', 'bg/state/pressed'], 'State layers'],
   ['Disabled', ['border/disabled', 'text/disabled', 'bg/state/disabled'], 'Selected fill is bg/state/disabled'],
   ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
@@ -141,7 +141,7 @@ Attached (`isAttached`, default) puts `ghost` toggles inside one bordered contai
 - **Group, single choice.** Rendered as `role="radiogroup"` with `role="radio"` buttons. Give the group an `aria-label`.
 - **Group, multiple.** `role="group"`; each button keeps `aria-pressed`.
 - **Icon only.** Needs `aria-label` with the action name.
-- **Selected is shown twice.** The soft fill alone is below 3:1 against the page, so the label and icon also switch to `text/status/info`.
+- **Selected is shown twice.** The soft fill alone is below 3:1 against the page, so the label and icon also switch to `text/accent`.
 - **Focus.** `border/focus` ring, 2 px with a 2 px gap, on keyboard focus only.
 
 </Section>

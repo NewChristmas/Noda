@@ -85,7 +85,7 @@ export function MenuItem({ children, color = 'default', description, startConten
       )}
     >
       {({ selectionMode, isSelected, isFocused, isDisabled, hasSubmenu }) => {
-        const label = isDisabled ? 'text-disabled' : danger ? 'text-status-danger' : selectionMode === 'single' && isSelected ? 'text-status-info' : 'text-primary';
+        const label = isDisabled ? 'text-disabled' : danger ? 'text-status-danger' : selectionMode === 'single' && isSelected ? 'text-accent' : 'text-primary';
         const meta = isDisabled ? 'text-disabled' : 'text-secondary';
         return (
           <>
@@ -104,7 +104,7 @@ export function MenuItem({ children, color = 'default', description, startConten
               {description && <Text slot="description" className={`text-p3 ${meta}`}>{description}</Text>}
             </span>
             {shortcut && <Keyboard className={`shrink-0 font-body text-p3 ${meta}`}>{shortcut}</Keyboard>}
-            {selectionMode === 'single' && isSelected && <Check aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-status-info'}`} />}
+            {selectionMode === 'single' && isSelected && <Check aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-accent'}`} />}
             {hasSubmenu && <CaretRight aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`} />}
           </>
         );

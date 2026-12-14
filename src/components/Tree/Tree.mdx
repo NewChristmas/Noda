@@ -24,7 +24,7 @@ import { Tree } from './Tree';
   ['Meta', 'text/secondary', 'A count, so every child need not be loaded'],
   ['Icon, chevron', 'icon/secondary', 'Rest'],
   ['Hover', 'bg/state/hover', 'Row fill, not on disabled rows'],
-  ['Selected', ['bg/status/info-subtle', 'icon/status/info'], 'Row fill · icon color'],
+  ['Selected', ['bg/accent-subtle', 'icon/accent'], 'Row fill · icon color'],
   ['Disabled', ['text/disabled', 'icon/disabled'], 'Label · icons'],
   ['Guides', 'border/secondary', '1 px vertical lines, `showGuides`'],
   ['Focus ring', 'border/focus', '2 px inset, keyboard focus only'],
@@ -72,7 +72,7 @@ Figma Level → computed from nesting, Type → `expandedKeys` and `defaultExpan
 
 <Section title="Selection" description="`selectionMode` `single` highlights the selected row; `multiple` adds checkboxes.">
 
-`single` uses `bg/status/info-subtle`, a medium label and a blue icon. `multiple` is Figma “Checkbox”: every row gets a checkbox. Clicking the label selects, clicking the caret expands. Parent checkboxes cascade: checking a parent selects all its descendants, a parent with only some descendants selected shows the indeterminate state, and one with all of them selected shows checked. `selectedKeys`, `defaultSelectedKeys` and `onSelectionChange` work as usual and include the parent keys. Disabled descendants (`disabledKeys`) are left out. Cascading needs static `Tree.Item` children, not the `items` render function.
+`single` uses `bg/accent-subtle`, a medium label and an accent icon. `multiple` is Figma “Checkbox”: every row gets a checkbox. Clicking the label selects, clicking the caret expands. Parent checkboxes cascade: checking a parent selects all its descendants, a parent with only some descendants selected shows the indeterminate state, and one with all of them selected shows checked. `selectedKeys`, `defaultSelectedKeys` and `onSelectionChange` work as usual and include the parent keys. Disabled descendants (`disabledKeys`) are left out. Cascading needs static `Tree.Item` children, not the `items` render function.
 
 <Frame of={Stories.Checkboxes} />
 
@@ -126,8 +126,8 @@ Set `icon` on a `Tree.Item` for file types, and `meta` for a count, so you do no
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
-  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
-  { fg: 'icon/status/info', bg: 'bg/status/info-subtle', min: 3 },
+  { fg: 'text/primary', bg: 'bg/accent-subtle' },
+  { fg: 'icon/accent', bg: 'bg/accent-subtle', min: 3 },
 ]} />
 
 </Section>

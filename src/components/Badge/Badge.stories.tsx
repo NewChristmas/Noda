@@ -7,7 +7,7 @@ const meta = {
   args: { children: 'Badge', variant: 'soft', color: 'default', size: 'md' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['soft', 'solid', 'outline'] },
-    color: { control: 'select', options: ['default', 'accent', 'success', 'warning', 'danger'] },
+    color: { control: 'select', options: ['default', 'accent', 'info', 'success', 'warning', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
 } satisfies Meta<typeof Badge>;
@@ -21,7 +21,7 @@ export const AllVariants: Story = {
     <div className="grid grid-cols-[repeat(5,auto)] items-center justify-start gap-16">
       {(['soft', 'solid', 'outline'] as BadgeVariant[]).flatMap((variant) =>
         (['sm', 'md'] as BadgeSize[]).flatMap((size) =>
-          (['default', 'accent', 'success', 'warning', 'danger'] as BadgeColor[]).map((color) => (
+          (['default', 'accent', 'info', 'success', 'warning', 'danger'] as BadgeColor[]).map((color) => (
             <Badge key={variant + size + color} variant={variant} size={size} color={color} dot>Badge</Badge>
           )),
         ),

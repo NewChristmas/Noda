@@ -54,7 +54,7 @@ function ChatAttachmentRoot({ mediaType = 'document', name, size, src, onRemove,
     );
   }
   const Icon = isPdf ? FilePdf : mediaType === 'audio' ? MusicNote : FileIcon;
-  const box = isPdf ? 'bg-status-danger-subtle text-icon-status-danger' : mediaType === 'audio' ? 'bg-status-info-subtle text-icon-status-info' : 'bg-secondary text-icon-secondary';
+  const box = isPdf ? 'bg-accent-red-100 text-accent-red-500' : mediaType === 'audio' ? 'bg-accent-subtle text-icon-accent' : 'bg-secondary text-icon-secondary';
   return (
     <div role="group" aria-label={label} className={`relative flex w-220 shrink-0 items-center gap-8 rounded-(--shape-chat-attachment-container) border border-secondary bg-primary p-8 ${className}`}>
       <span aria-hidden className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-chat-attachment-icon-box) [&_svg]:size-16 ${box}`}><Icon /></span>
@@ -98,7 +98,7 @@ function Dropzone({ onSelect, accept, allowsMultiple = true, isDragging, title =
         const files = await Promise.all(e.items.filter((i): i is FileDropItem => i.kind === 'file').map((i) => i.getFile()));
         if (files.length) onSelect?.(allowsMultiple ? files : files.slice(0, 1));
       }}
-      className={`flex flex-col items-center justify-center gap-8 rounded-(--shape-chat-attachment-dropzone-container) border border-dashed border-strong bg-primary px-24 py-24 text-center transition-[background-color,border-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-drop-target:border-2 data-drop-target:border-focus data-drop-target:bg-state-selected data-[dragging]:border-2 data-[dragging]:border-focus data-[dragging]:bg-state-selected ${className}`}
+      className={`flex flex-col items-center justify-center gap-8 rounded-(--shape-chat-attachment-dropzone-container) border border-dashed border-strong bg-primary px-24 py-24 text-center transition-[background-color,border-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-drop-target:border-2 data-drop-target:border-accent data-drop-target:bg-state-selected data-[dragging]:border-2 data-[dragging]:border-accent data-[dragging]:bg-state-selected ${className}`}
     >
       <span className="text-p2 font-medium text-primary">{title}</span>
       <span className="text-p3 text-secondary">{hint}</span>

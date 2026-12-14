@@ -31,8 +31,8 @@ import { TrendChip } from './TrendChip';
 <Section title="Measurements" description="Height, padding and type per size. The corner radius follows the shape mode.">
 
 <MeasureTable rows={[
-  ['Height', '—', 'sm 20 px · md 24 px · lg 28 px'],
-  ['Padding x', ['spacing/4', 'spacing/8', 'spacing/12'], 'sm · md · lg; none for tertiary'],
+  ['Height', '—', 'sm 20 px · md 28 px · lg 28 px'],
+  ['Padding x', ['spacing/4', 'spacing/8', 'spacing/8 · spacing/12'], 'sm · md · lg (icon side · text side); none for tertiary'],
   ['Gap', '—', 'sm 2 px · md and lg 4 px'],
   ['Text style', ['Caption/C2', 'Caption/C1', 'Paragraph/P2 · Medium'], 'sm · md · lg'],
   ['Icon size', '—', 'sm 12 px · md 14 px · lg 16 px'],
@@ -89,8 +89,8 @@ Trend → `trend`, Variant → `variant`, Size → `size`, Value → `children`,
 | Size | Height | Padding x | Type | Icon |
 |---|---|---|---|---|
 | `sm` | 20 px | `spacing/4` | Caption/C2 | 12 px |
-| `md` | 24 px | `spacing/8` | Caption/C1 | 14 px |
-| `lg` | 28 px | `spacing/12` | Paragraph/P2 · Medium | 16 px |
+| `md` | 28 px | `spacing/8` | Caption/C1 | 14 px |
+| `lg` | 28 px | `spacing/8` left, `spacing/12` right | Paragraph/P2 · Medium | 16 px |
 
 <Frame of={Stories.Sizes} />
 

@@ -20,6 +20,7 @@ export { ToggleButton, type ToggleButtonProps, type ToggleButtonVariant, type To
 export * from './components/ButtonGroup/ButtonGroup';
 export * from './components/Toolbar/Toolbar';
 export * from './components/ActionBar/ActionBar';
+export * from './components/BottomActionBar/BottomActionBar';
 export * from './components/Fab/Fab';
 export * from './components/EmojiReactionButton/EmojiReactionButton';
 export * from './components/PressableFeedback/PressableFeedback';
@@ -47,6 +48,7 @@ export * from './components/Meter/Meter';
 export * from './components/Skeleton/Skeleton';
 export * from './components/Alert/Alert';
 export * from './components/EmptyState/EmptyState';
+export * from './components/StatusLine/StatusLine';
 export * from './components/Separator/Separator';
 export * from './components/Surface/Surface';
 export * from './components/ScrollShadow/ScrollShadow';
@@ -110,6 +112,7 @@ export { List, ListItem, type ListProps, type ListItemProps, type ListItemLines,
 export { ListView, type ListViewProps, type ListViewItemProps, type ListViewVariant } from './components/ListView/ListView';
 export { Table, type TableProps, type TableColumnProps, type TableRowProps, type TableCellProps, type TableFooterProps, type TableVariant, type TableSize, type TableHeaderSize, type TableAlign } from './components/Table/Table';
 export { DataGrid, type DataGridProps, type DataGridColumn, type DataGridRow, type DataGridPagination } from './components/DataGrid/DataGrid';
+export { downloadCsv, toCsv } from './components/DataGrid/csv';
 export { Tree, type TreeProps, type TreeItemProps, type TreeSize } from './components/Tree/Tree';
 export { Timeline, TimelineItem, type TimelineProps, type TimelineItemProps, type TimelineSize, type TimelineDensity, type TimelineAxis, type TimelinePlacement, type TimelineMarker, type TimelineColor, type TimelineSide } from './components/Timeline/Timeline';
 export { Kanban, type KanbanProps, type KanbanCardData, type KanbanColumnData, type KanbanSize, type KanbanVariant, type KanbanColor } from './components/Kanban/Kanban';

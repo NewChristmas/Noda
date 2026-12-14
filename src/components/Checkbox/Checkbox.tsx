@@ -41,7 +41,7 @@ export function CheckboxIndicator({ size = 'md', isSelected, isIndeterminate, is
   const box = isDisabled
     ? on ? 'border-transparent' : 'bg-state-disabled border-disabled'
     : on ? 'border-transparent' : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
-  const fill = isDisabled ? 'bg-tertiary' : isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-info-hover' : 'bg-status-info';
+  const fill = isDisabled ? 'bg-tertiary' : isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent';
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>
       {/* HeroUI motion: the fill grows in from 70%, the check draws itself, the box shrinks to 95% while pressed. */}

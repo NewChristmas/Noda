@@ -170,15 +170,15 @@ export function Cascader({
                     id={o.id}
                     textValue={o.label}
                     onHoverStart={() => { if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o); }}
-                    className="flex h-36 cursor-default items-center gap-8 rounded-(--shape-cascader-option-container) px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-status-info-subtle data-selected:font-medium motion-reduce:transition-none"
+                    className="flex h-36 cursor-default items-center gap-8 rounded-(--shape-cascader-option-container) px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:font-medium motion-reduce:transition-none"
                   >
                     {({ isSelected }) => (
                       <>
                         <span className="min-w-0 flex-1 truncate">{o.label}</span>
                         {o.children?.length ? (
-                          <CaretRight aria-hidden className={`size-16 shrink-0 ${isSelected ? 'text-icon-status-info' : 'text-icon-secondary'}`} />
+                          <CaretRight aria-hidden className={`size-16 shrink-0 ${isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`} />
                         ) : isSelected ? (
-                          <Check aria-hidden className="size-16 shrink-0 text-icon-status-info" />
+                          <Check aria-hidden className="size-16 shrink-0 text-icon-accent" />
                         ) : null}
                       </>
                     )}

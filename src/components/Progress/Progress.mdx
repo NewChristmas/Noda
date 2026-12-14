@@ -21,7 +21,7 @@ import { Progress, ProgressCircle } from './Progress';
 
 <TokenTable rows={[
   ['Track', 'bg/tertiary', 'Behind the fill'],
-  ['default', 'bg/status/info', 'Fill'],
+  ['default', 'bg/accent', 'Fill'],
   ['success', 'bg/status/success', 'Fill'],
   ['warning', 'bg/status/warning', 'Fill'],
   ['danger', 'bg/status/danger', 'Fill'],
@@ -74,7 +74,7 @@ Value → `value` and `isIndeterminate`, Status → `color`, Size → `size`, La
 
 </Section>
 
-<Section title="Statuses and sizes" description="The track is `bg/tertiary`; the fill is `bg/status/info`, `success`, `warning` or `danger`.">
+<Section title="Statuses and sizes" description="The track is `bg/tertiary`; the fill is `bg/accent`, `success`, `warning` or `danger`.">
 
 | Size | Track height | Use |
 |---|---|---|
@@ -148,7 +148,7 @@ The circle has no visible label: pass `aria-label` (or a string `label`).
 <Section title="Contrast" description="The fill needs 3:1 against the track and the page; turn on the value text where the exact number matters. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'bg/status/info', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/accent', bg: 'bg/tertiary', min: 3 },
   { fg: 'bg/status/success', bg: 'bg/tertiary', min: 3 },
   { fg: 'bg/status/warning', bg: 'bg/tertiary', min: 3 },
   { fg: 'bg/status/danger', bg: 'bg/tertiary', min: 3 },

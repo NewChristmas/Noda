@@ -42,10 +42,10 @@ import { Bubble, BubbleContent, BubbleReactions } from './Bubble';
 <Section title="Tokens & specs" description="Colours per variant.">
 
 <TokenTable rows={[
-  ['default', ['bg/status/info', 'text/on-color'], 'Own messages, primary emphasis'],
+  ['default', ['bg/accent', 'text/on-color'], 'Own messages, primary emphasis'],
   ['secondary', ['bg/secondary', 'text/primary'], 'Neutral message'],
   ['muted', ['bg/tertiary', 'text/primary'], 'Quiet message'],
-  ['tinted', ['bg/status/info-subtle', 'text/primary'], 'Soft accent'],
+  ['tinted', ['bg/accent-subtle', 'text/primary'], 'Soft accent'],
   ['outline', ['bg/primary', 'border/secondary'], '1 px border'],
   ['ghost', '—', 'No fill, no padding, full width'],
   ['destructive', ['bg/status/danger-subtle', 'text/status/danger'], 'Failed or blocked message'],
@@ -151,10 +151,10 @@ Variant → `variant`, Align → `align`, Text → `BubbleContent` (`render` for
 <Section title="Contrast" description="Text passes WCAG AA, measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'text/on-color', bg: 'bg/status/info' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
   { fg: 'text/primary', bg: 'bg/secondary' },
   { fg: 'text/primary', bg: 'bg/tertiary' },
-  { fg: 'text/primary', bg: 'bg/status/info-subtle' },
+  { fg: 'text/primary', bg: 'bg/accent-subtle' },
   { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
   { fg: 'text/primary', bg: 'bg/primary' },
 ]} />

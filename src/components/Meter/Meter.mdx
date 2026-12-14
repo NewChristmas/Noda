@@ -20,7 +20,7 @@ import { Meter } from './Meter';
 <Section title="Tokens & specs" description="The fill color is set from your own thresholds.">
 
 <TokenTable rows={[
-  ['default', 'bg/status/info', 'Fill'],
+  ['default', 'bg/accent', 'Fill'],
   ['warning', 'bg/status/warning', 'Fill'],
   ['danger', 'bg/status/danger', 'Fill'],
   ['Track', 'bg/tertiary', 'Behind the fill'],
@@ -122,10 +122,10 @@ For example 80 % and 95 % for a spending limit. Compute the color from the value
 <Section title="Contrast" description="3:1 for the fill against the track and the page. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'bg/status/info', bg: 'bg/tertiary', min: 3 },
+  { fg: 'bg/accent', bg: 'bg/tertiary', min: 3 },
   { fg: 'bg/status/warning', bg: 'bg/tertiary', min: 3 },
   { fg: 'bg/status/danger', bg: 'bg/tertiary', min: 3 },
-  { fg: 'bg/status/info', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/accent', bg: 'bg/primary', min: 3 },
 ]} />
 
 </Section>

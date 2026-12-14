@@ -33,12 +33,12 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isPressed, isDisabled, isFocusVisible }) => {
-        // Figma: no track stroke; off states stack bg/state/* layers on bg/strong.
+        // Figma: no track stroke; off states stack bg/state/* layers on bg/control/off.
         const fill = isDisabled
-          ? isSelected ? 'bg-status-info-muted' : 'bg-tertiary'
+          ? isSelected ? 'bg-accent-muted' : 'bg-tertiary'
           : isSelected
-            ? isHovered || isPressed ? 'bg-state-info-hover' : 'bg-status-info'
-            : `bg-strong ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+            ? isHovered || isPressed ? 'bg-state-accent-hover' : 'bg-accent'
+            : `bg-control-off ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
         return (
           <>
             <span
@@ -47,7 +47,7 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
               <span
                 className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) bg-primary transition-[width,translate] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled ? '' : s.shadow}`}
               >
-                {thumbIcon && (isSelected ? <Check aria-hidden className={`${s.icon} text-icon-status-info`} /> : <X aria-hidden className={`${s.icon} text-icon-secondary`} />)}
+                {thumbIcon && (isSelected ? <Check aria-hidden className={`${s.icon} text-icon-accent`} /> : <X aria-hidden className={`${s.icon} text-icon-secondary`} />)}
               </span>
             </span>
             {(kids || description) && (

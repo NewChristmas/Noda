@@ -45,7 +45,7 @@ const tab: Record<TabsVariant, string> = {
 };
 
 const indicator: Record<TabsVariant, string> = {
-  underline: 'inset-x-0 bottom-0 h-2 rounded-2 bg-status-info',
+  underline: 'inset-x-0 bottom-0 h-2 rounded-2 bg-accent',
   pill: 'inset-0 -z-10 rounded-[inherit] bg-primary shadow-1',
   segmented: 'inset-0 -z-10 rounded-[inherit] bg-primary shadow-1',
 };

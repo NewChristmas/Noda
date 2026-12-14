@@ -1,0 +1,78 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './StatusLine.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Status Line"
+  description="A quiet line above content: the data may be out of date, and why."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Type → `type` (`offline`, `updating`, `stale`), Text → `children`, Action → `action` (one `Link size="md"`).
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Types} caption="Offline, updating and stale." />
+
+<Frame of={Stories.WithAction} caption="With an action." />
+
+</Section>
+
+<Section title="Tokens" description="Neutral on purpose: it informs, it does not alarm.">
+
+<TokenTable rows={[
+  ['Icon', 'icon/secondary', '16 px: wifi-slash, Spinner sm, clock-counter-clockwise'],
+  ['Text', 'text/secondary', 'Paragraph/P2'],
+  ['Gap', 'spacing/8', 'Between icon, text and action'],
+  ['Action', 'text/link/default', 'Link md'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="When to use it.">
+
+- The screen still works but the data may be old: no connection, refreshing, last update long ago.
+- Say how old the data is: “No connection · data from 14:20”.
+- One action at most: Retry or Refresh.
+- When nothing can be shown, use Empty State `offline`; when work is blocked, use Alert.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- `role="status"` with `aria-live="polite"`: a change of text is read out without moving focus.
+- The icon is hidden; the text carries the meaning.
+- The spinner inside `updating` is hidden too, so there is one live region.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/primary', min: 4.5 },
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

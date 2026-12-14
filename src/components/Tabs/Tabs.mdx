@@ -20,7 +20,7 @@ import { Tab, TabList, Tabs } from './Tabs';
 <Section title="Tokens & specs" description="Three variants: underline, pill and segmented.">
 
 <TokenTable rows={[
-  ['underline', ['border/secondary', 'bg/status/info'], 'Track with a 2 px indicator; tab shape `shape/tab/container/underline`'],
+  ['underline', ['border/secondary', 'bg/accent'], 'Track with a 2 px indicator; tab shape `shape/tab/container/underline`'],
   ['pill', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Track with 4 px padding and a raised selected tab'],
   ['segmented', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Same track; shapes `shape/tabs/container/segmented`, `shape/tab/container/segmented`'],
   ['Tab text', ['text/secondary', 'text/primary'], 'Default · selected'],
@@ -71,7 +71,7 @@ Variant → `variant`, Size → `size`, Slot → `children` (`TabList` with `Tab
 | `pill` | Filters inside a card or toolbar |
 | `segmented` | Switching views of the same data, 2–5 options |
 
-The underline track is `border/secondary` with a 2 px `bg/status/info` indicator. Pill and segmented use a `bg/secondary` track with 4 px padding and a raised `bg/primary` selected tab (Elevation/Level 1). The selected indicator slides between tabs; it does not animate with reduced motion.
+The underline track is `border/secondary` with a 2 px `bg/accent` indicator. Pill and segmented use a `bg/secondary` track with 4 px padding and a raised `bg/primary` selected tab (Elevation/Level 1). The selected indicator slides between tabs; it does not animate with reduced motion.
 
 <Frame of={Stories.AllVariants} />
 
