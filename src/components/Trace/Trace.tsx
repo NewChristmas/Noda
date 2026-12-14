@@ -104,7 +104,7 @@ export function TraceCollapsibleTrigger({ children }: { children: ReactNode }) {
 export function TraceCollapsibleContent({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <DisclosurePanel className={`h-(--disclosure-panel-height) min-w-0 overflow-hidden ${motion}`}>
-      <div className={`mt-8 mb-4 ml-[7px] min-w-0 border-l border-secondary pr-4 pl-16 text-p2 wrap-break-word text-secondary ${className}`}>{children}</div>
+      <div className={`mt-8 mb-4 ml-8 min-w-0 border-l border-secondary pr-4 pl-16 text-p2 wrap-break-word text-secondary ${className}`}>{children}</div>
     </DisclosurePanel>
   );
 }

@@ -22,7 +22,7 @@ const variants: Record<FabVariant, string> = {
 };
 
 const sizes: Record<FabSize, string> = {
-  sm: 'h-40 min-w-40 p-10 text-p2 font-medium rounded-(--shape-fab-container-sm) [&_svg]:size-20',
+  sm: 'h-40 min-w-40 p-8 text-p2 font-medium rounded-(--shape-fab-container-sm) [&_svg]:size-20',
   md: 'h-56 min-w-56 p-16 text-p1 font-medium rounded-(--shape-fab-container-md) [&_svg]:size-24',
   lg: 'h-72 min-w-72 p-20 text-p1 font-medium rounded-(--shape-fab-container-lg) [&_svg]:size-32',
 };

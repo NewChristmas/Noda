@@ -109,7 +109,7 @@ export function ModelSelector({
             className="block min-h-64 w-full resize-none bg-transparent p-12 text-p2 text-primary outline-none placeholder:text-placeholder"
           />
         </TextField>
-        <div className="flex items-center gap-8 px-10 pb-10">
+        <div className="flex items-center gap-8 px-8 pb-8">
           <IconButton variant="outline" size="sm" icon={<PlusGlyph />} aria-label="Attach files" className={`rounded-16! ${trigger}`} onPress={onAttach} />
           <div className="ml-auto flex items-center gap-8">
             <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>

@@ -1,8 +1,14 @@
 name: CI
 on: [push, pull_request]
+# A newer run of the same branch or PR cancels the older one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   ci:
     runs-on: ubuntu-latest
+    # A normal run takes ~6 min; a hung runner fails here instead of after GitHub's 6 h default.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -17,7 +17,7 @@ export interface ConfirmationProps extends Omit<ComponentPropsWithoutRef<'div'>,
 
 /** Asks the user to approve an action. While `requested` it is a 1 px card; once answered only a Trace line remains. Changes are announced politely. */
 export function Confirmation({ state = 'requested', icon, className = '', children, ...props }: ConfirmationProps) {
-  const card = 'flex flex-wrap items-center gap-14 rounded-(--shape-confirmation-container) border border-secondary px-14 py-12';
+  const card = 'flex flex-wrap items-center gap-16 rounded-(--shape-confirmation-container) border border-secondary px-16 py-12';
   return (
     <StateContext.Provider value={{ state, icon }}>
       <div aria-live="polite" data-slot="confirmation" data-state={state} className={`${state === 'requested' ? card : ''} ${className}`} {...props}>

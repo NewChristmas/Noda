@@ -42,7 +42,7 @@ export function Subagent({ status = 'complete', open, defaultOpen, onOpenChange,
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-12">
           {(model || tools?.length) && (
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap gap-8">
               {model && <Badge size="sm">{model}</Badge>}
               {tools?.map((t) => <Badge key={t} size="sm" variant="outline" className="font-code">{t}</Badge>)}
             </div>

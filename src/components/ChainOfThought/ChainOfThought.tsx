@@ -136,7 +136,7 @@ export function ChainOfThoughtStep({ status, icon, title, description, defaultOp
 
 /** Figma "Search results": wraps `ChainOfThoughtSearchResult`s, gap 6. */
 export function ChainOfThoughtSearchResults({ children }: { children?: ReactNode }) {
-  return <div className="flex flex-wrap gap-6">{children}</div>;
+  return <div className="flex flex-wrap gap-8">{children}</div>;
 }
 
 /** One web result: a Badge (soft, sm), usually the hostname. */
