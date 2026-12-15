@@ -26,7 +26,7 @@ import { Badge } from './Badge';
   ['soft warning', ['bg/status/warning-subtle', 'text/status/warning'], 'Needs attention soon'],
   ['soft danger', ['bg/status/danger-subtle', 'text/status/danger'], 'Failed, blocked, negative'],
   ['soft info', ['bg/status/info-subtle', 'text/status/info'], 'Informational status; solid and outline use bg/status/info and border/status/info'],
-  ['solid', ['bg/accent', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses bg/status/warning with text/on-warning, default uses bg/inverse with text/inverse'],
+  ['solid', ['bg/accent', 'text/on-color'], 'Accent; success and danger use bg/status/success and bg/status/danger, warning uses bg/status/warning-strong with color/neutral/50, default uses bg/inverse with text/inverse'],
   ['outline', ['border/accent', 'text/accent'], 'Accent; other colors use the matching status tokens, default uses border/primary and text/secondary'],
 ]} />
 
@@ -79,7 +79,7 @@ Variant → `variant`, Color → `color`, Size → `size`, Label → `children`,
 | Variant | Container | Use for |
 |---|---|---|
 | `soft` | Subtle tinted fill, colored text | Lists and tables, where content must stay readable |
-| `solid` | Strong fill, light text (dark `text/on-warning` on warning) | The single status that must stand out |
+| `solid` | Strong fill, light text (`bg/status/warning-strong` with white text on warning) | The single status that must stand out |
 | `outline` | 1 px inside border, no fill | Quiet labels on busy backgrounds |
 
 <Frame of={Stories.AllVariants} />
@@ -151,7 +151,7 @@ The dot is 6 × 6 px and takes the label color. Pass any icon as `startContent`;
   { fg: 'text/status/success', bg: 'bg/status/success-subtle' },
   { fg: 'text/status/warning', bg: 'bg/status/warning-subtle' },
   { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
-  { fg: 'text/on-warning', bg: 'bg/status/warning' },
+  { fg: 'color/neutral/50', bg: 'bg/status/warning-strong' },
 ]} />
 
 <Callout tone="warning" title="Solid warning">For `solid`, the warning color scores a lower APCA value (Lc 43) with dark text: use it for one short word, or prefer `soft` warning.</Callout>

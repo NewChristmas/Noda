@@ -26,7 +26,7 @@ const colors: Record<BadgeVariant, Record<BadgeColor, string>> = {
     accent: 'bg-accent text-on-color',
     info: 'bg-status-info text-on-color',
     success: 'bg-status-success text-on-color',
-    warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
+    warning: 'bg-status-warning-strong text-(--noda-neutral-50)',
     danger: 'bg-status-danger text-on-color',
   },
   outline: {

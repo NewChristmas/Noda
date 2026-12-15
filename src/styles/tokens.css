@@ -176,6 +176,7 @@
   --background-color-status-warning: var(--noda-yellow-400);
   --background-color-status-warning-subtle: var(--noda-yellow-100);
   --background-color-status-warning-muted: var(--noda-yellow-200);
+  --background-color-status-warning-strong: var(--noda-yellow-500);
   --background-color-status-danger: var(--noda-red-500);
   --background-color-status-danger-subtle: var(--noda-red-100);
   --background-color-status-danger-muted: var(--noda-red-200);
@@ -468,6 +469,7 @@
   --background-color-status-warning: var(--noda-yellow-300);
   --background-color-status-warning-subtle: var(--noda-yellow-800);
   --background-color-status-warning-muted: var(--noda-yellow-700);
+  --background-color-status-warning-strong: var(--noda-yellow-500);
   --background-color-status-danger: var(--noda-red-400);
   --background-color-status-danger-subtle: var(--noda-red-800);
   --background-color-status-danger-muted: var(--noda-red-700);

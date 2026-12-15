@@ -488,6 +488,7 @@ export function KeyTable({ rows, head = ['Key', 'Action'] }: { rows: [string, Re
 
 // `text/status/info` -> `--text-color-status-info`
 const cssVar = (t: string) => {
+  if (t.startsWith('color/neutral/')) return `var(--noda-neutral-${t.slice(14)})`; // primitive, not a Tailwind color
   const [group, ...rest] = t.split('/');
   const prefix = { text: 'text-color', bg: 'background-color', border: 'border-color', icon: 'color-icon', accent: 'color-accent', chart: 'color-chart' }[group] ?? group;
   return `var(--${prefix}-${rest.join('-')})`;

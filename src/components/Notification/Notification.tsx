@@ -19,7 +19,7 @@ const colors: Record<NotificationVariant, Record<NotificationColor, string>> = {
     accent: 'bg-accent text-on-color',
     success: 'bg-status-success text-on-color',
     // Same strong warning fill as Badge solid: white on the light yellow status fill fails contrast.
-    warning: 'bg-(--noda-yellow-500) text-(--noda-neutral-50)',
+    warning: 'bg-status-warning-strong text-(--noda-neutral-50)',
     danger: 'bg-status-danger text-on-color',
   },
   secondary: {
