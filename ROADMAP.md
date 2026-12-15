@@ -286,11 +286,15 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 Аудит готов 2026-12-04 (только чтение, ~160 страниц). Подробности: `side-session-notes/.../components-audit.md`. Шаги 1–4 ждут одобрения пользователя.
 
 - [ ] 1. Порядок размеров `sm → md → lg` в 14 наборах: Breadcrumbs, Breadcrumb Item, Breadcrumb Separator, Pagination, Pagination Item, Accordion Item, Dropzone, File Item (`md/sm`); Stepper, Step, Timeline, Timeline Item, Tree, Tree Item, Command (`md/sm/lg`).
-- [ ] 2. Карточки контраста (14 на страницах компонентов: Button 4, Icon Button 4, Link 2, Spinner 2, Close Button 1, Kbd 1): иконкам и индикаторам — Kind Non-text, Use по смыслу, 3:1 / Lc 45; текстовым — конкретный Use вместо «Body text».
-- [ ] 3. Повторяющиеся слоты: `Item 1…N` в Segmented Control (×10), Command (×7), Item Card Group (×8), Checkbox Button Group и Radio Button Group (×2); имена по роли в Kanban Card (`Slot`/`Slot2`); убрать 99 открытых вложенных `↳ Slot` в Timeline Item. Одиночный `Slot` (~35 наборов) оставить как соглашение.
-- [ ] 4. Имена текстовых свойств: `Count value`, `Label text`, `Value text`, `Prefix text`/`Suffix text`, `Icon text` → схема `↳ X` при парном переключателе; `Helper Text` → `Helper text` (~15 наборов).
+  - Через Plugin API невыполнимо (2026-12-15): порядок значений варианта не меняется ни слоями, ни переименованием. Перетащить значения Size вручную в панели свойств каждого набора. У Breadcrumbs после проб свойство Size стоит после Slot.
+- [x] 2. Карточки контраста (14 на страницах компонентов: Button 4, Icon Button 4, Link 2, Spinner 2, Close Button 1, Kbd 1): иконкам и индикаторам — Kind Non-text, Use по смыслу, 3:1 / Lc 45; текстовым — конкретный Use вместо «Body text». — сделано сессией docs в F.4 (2026-12-15).
+- [x] 3. Повторяющиеся слоты: `Item 1…N` в Segmented Control (×10), Command (×7), Item Card Group (×8), Checkbox Button Group и Radio Button Group (×2); имена по роли в Kanban Card (`Slot`/`Slot2`); убрать 99 открытых вложенных `↳ Slot` в Timeline Item. Одиночный `Slot` (~35 наборов) оставить как соглашение. — сделано 2026-12-15: пустые `Slot` удалены (122 свойства), Kanban Card `Slot2` → `Label`, Timeline Item: 97 пустых `↳ Slot` удалены, 2 рабочих → `↳ Content` (объединить в одно через API нельзя).
+- [x] 4. Имена текстовых свойств: `Count value`, `Label text`, `Value text`, `Prefix text`/`Suffix text`, `Icon text` → схема `↳ X` при парном переключателе; `Helper Text` → `Helper text` (~15 наборов). — сделано 2026-12-15: `↳ Count`, `↳ Label`, `↳ Prefix`/`↳ Suffix`, `Helper text` в 15 наборах; `Value text` (Meter, Progress) и `Icon text` (Table Cell) оставлены. Код менять не нужно.
 - [ ] 5. Отложено, отдельное решение: облегчить Table — не нужно (решено 2026-12-14); Chip (495 вариантов). Select (240) оставлен по решению пользователя.
 - [ ] 6. Из ревью кода (ещё не проверено в Figma): размер иконки Close Button, цвет текста Badge warning, семантический токен «warning strong» для жёлтых Badge и Notification, disabled у Color Area и Color Slider.
+  - [x] Close Button: иконка 16 / 20 / 20, как в коде (2026-12-15).
+  - [x] Color Area и Color Slider: `State=disabled` 50 % в Figma и `data-disabled:opacity-50` в коде (2026-12-15).
+  - [ ] Badge solid и Notification primary warning: в Figma белый текст на `bg/status/warning`, в коде `--noda-yellow-500`. Нужна семантическая переменная «warning strong» (сессия variables), потом привязать в Figma и заменить в коде.
 - Не в зоне компонентов: на странице • Colors карточки контраста для одной пары расходятся (13.5 и 7.7; 10.1 и 5.1); страницы Motion пустые.
 
 #### F.3.1. Компоненты фазы 14 (план, ждёт одобрения пользователя)

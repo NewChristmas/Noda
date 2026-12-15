@@ -60,7 +60,7 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
                 {showValue && <SliderOutput className="ml-auto text-p2 text-secondary" />}
               </div>
             )}
-            <SliderTrack className="relative mx-16 h-24" style={({ defaultStyle }) => ({ ...defaultStyle, background: undefined })}>
+            <SliderTrack className="relative mx-16 h-24 data-disabled:opacity-50" style={({ defaultStyle }) => ({ ...defaultStyle, background: undefined })}>
               <div
                 aria-hidden
                 className="absolute inset-x-[-16px] inset-y-0 rounded-(--shape-color-slider-track) shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_10%,transparent)]"

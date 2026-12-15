@@ -18,7 +18,7 @@ export function ColorArea({ className, colorSpace = 'hsb', xChannel = 'saturatio
         colorSpace={colorSpace}
         xChannel={xChannel}
         yChannel={yChannel}
-        className="size-full"
+        className="size-full data-disabled:opacity-50"
       >
         {({ state }) => (
           <>

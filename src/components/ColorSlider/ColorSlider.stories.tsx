@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseColor } from 'react-aria-components';
 import { ColorSlider } from './ColorSlider';
@@ -32,3 +33,11 @@ export const Channels: Story = {
 };
 export const Alpha: Story = { args: { channel: 'alpha', label: 'Opacity', defaultValue: parseColor('hsla(210, 85%, 45%, 0.6)') } };
 export const WithoutLabel: Story = { args: { label: undefined, showValue: false } };
+
+/** Figma `State=disabled`: 50% opacity, no interaction. */
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.querySelector('.relative[data-disabled]')!).opacity).toBe('0.5');
+  },
+};

@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseColor } from 'react-aria-components';
@@ -23,5 +24,13 @@ export const WithHueSlider: Story = {
         <ColorSlider channel="hue" colorSpace="hsb" aria-label="Hue" value={color} onChange={setColor} />
       </div>
     );
+  },
+};
+
+/** Figma `State=disabled`: 50% opacity, no interaction. */
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.querySelector('.size-full[data-disabled]')!).opacity).toBe('0.5');
   },
 };
