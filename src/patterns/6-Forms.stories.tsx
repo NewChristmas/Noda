@@ -80,7 +80,7 @@ function OtpScreen() {
         </div>
         <InputOtp
           aria-label="Code from SMS"
-          size="lg"
+          size="md"
           autoFocus
           value={code}
           onChange={(v) => { setCode(v); setError(undefined); }}
