@@ -1,0 +1,77 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PullToRefresh.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Pull to Refresh"
+  description="Pull a list down at the top to load what is new."
+  status="stable"
+  updated="December 2026"
+  of={Stories.States}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+`PullToRefresh` is the scroll container. State → automatic (`pulling`, `ready`, `refreshing`); `PullToRefreshIndicator` takes `state` and `progress` (0–1) for custom use. `onRefresh` returns a promise; the spinner runs until it settles. `threshold` → 64.
+
+<Frame of={Stories.States} caption="Pulling (ring follows the pull), ready (arrow flips), refreshing." />
+
+<Frame of={Stories.Playground} caption="Pull the list down with touch." />
+
+</Section>
+
+<Section title="Tokens">
+
+<TokenTable rows={[
+  ['Circle', ['bg/primary', 'Elevation/Level 2'], '40 px'],
+  ['Ring', ['border/primary', 'icon/primary'], '2 px; track and progress'],
+  ['Arrow', ['icon/secondary', 'icon/primary'], '20 px arrow-down; flips and darkens in ready'],
+  ['Refreshing', 'Spinner md', 'accent'],
+  ['Threshold', '—', '64 px of pull; the finger travels twice as far'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Lists that change while people look at them: inbox, feed, orders.">
+
+- Touch only. On desktop, put a Refresh button in the header.
+- Keep the old content while refreshing; replace it when the new data comes.
+- Show what changed: new rows on top, or a Toast when nothing changed.
+
+<Callout tone="note">The container sets `overscroll-behavior-y: contain`, so the browser's own pull-to-reload does not fire.</Callout>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The indicator is hidden; a `role="status"` line says “Updating” while refreshing.
+- The gesture is not the only way: give a Refresh button or refresh on screen open.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'icon/primary', bg: 'bg/primary', min: 3 },
+  { fg: 'icon/secondary', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

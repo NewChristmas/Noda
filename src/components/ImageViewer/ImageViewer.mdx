@@ -1,0 +1,94 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable, DocTable } from '../../../.storybook/blocks';
+import * as Stories from './ImageViewer.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Image Viewer"
+  description="Full-screen viewer for photos opened from Photo Grid or Image. Always dark."
+  status="stable"
+  updated="December 2026"
+  of={Stories.FromPhotoGrid}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Platform → the viewport (arrows from 768 px), Counter → on by default with more than one photo (`hideCounter`), Caption → `images[i].caption`, Arrows → shown from 768 px. Controlled: `index` + `onIndexChange`, `isOpen` + `onOpenChange`. Share → `onShare`.
+
+<Frame of={Stories.FromPhotoGrid} caption="Tap a tile to open the viewer at that photo." />
+
+</Section>
+
+<Section title="Gestures" description="Every gesture has a visible or keyboard alternative.">
+
+<DocTable
+  head={['Action', 'Touch', 'Desktop']}
+  rows={[
+    ['Next or previous', 'Swipe left or right', 'Arrows, ← and →'],
+    ['Close', 'Close button', 'Esc or Close'],
+    ['Zoom', 'Pinch or double tap', 'Double click, + and −'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Tokens" description="The surface is pinned to light primitives, so the viewer stays dark in both themes.">
+
+<TokenTable rows={[
+  ['Surface', 'neutral/800', 'Same as bg/inverse in light mode'],
+  ['Text and icons', ['text/inverse', 'icon/inverse'], 'Counter Paragraph/P1 Medium, caption Paragraph/P2'],
+  ['Buttons', '_Viewer Button', 'md 40, lg 48; surface icon/inverse at 16 %'],
+  ['Photo', 'Image', 'Fits inside; radius 8 from 768 px'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Use it to look at photos up close: from Photo Grid, a chat or a receipt.">
+
+- Open at the photo that was tapped.
+- Keep the controls few: Close, counter, Share.
+- On close, focus returns to the tile that opened the viewer.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="The viewer is a modal dialog.">
+
+- `role="dialog"`, modal, named “Photo 3 of 12”. Focus is trapped inside and returns to the opener on close.
+- The counter is a polite live region, so switching photos is announced.
+- Buttons: “Close”, “Share”, “Previous photo”, “Next photo”. The photo keeps its `alt`.
+
+<KeyTable rows={[
+  ['← / →', 'Previous or next photo'],
+  ['+ / −', 'Zoom in or out'],
+  ['Esc', 'Close'],
+]} />
+
+<Callout tone="note" title="Gestures need buttons">Swipe and pinch have visible alternatives: arrows, Close and zoom keys.</Callout>
+
+</Section>
+
+<Section title="Contrast" description="On the dark surface.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/inverse', bg: 'bg/inverse', min: 4.5 },
+  { fg: 'icon/inverse', bg: 'bg/inverse', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

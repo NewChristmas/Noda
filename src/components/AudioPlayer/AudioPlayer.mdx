@@ -1,0 +1,97 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, DocTable, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AudioPlayer.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Audio Player"
+  description="Plays a voice message or an audio file inside a chat, a card or a document."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Title → `title`, Menu → `onMenu`. The file is `src`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.TwoPlayers} caption="Starting one player pauses the other." />
+
+</Section>
+
+<Section title="States">
+
+<DocTable
+  head={['State', 'Button', 'Progress and time']}
+  kinds={['token', 'text', 'muted']}
+  rows={[
+    ['idle', 'Play', 'Empty · duration'],
+    ['playing', 'Pause', 'Fills every frame · elapsed / duration'],
+    ['paused', 'Play', 'Kept · elapsed / duration'],
+    ['loading', 'Pending', 'Indeterminate · duration'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Tokens">
+
+<TokenTable rows={[
+  ['Surface', ['bg/secondary', 'radius/16', 'spacing/12'], 'Height 64'],
+  ['Play', 'Icon Button primary md', 'Pending while loading'],
+  ['Title', ['Paragraph/P2', 'text/primary'], 'Medium, one line'],
+  ['Seek', ['border/primary', 'bg/accent'], '4 px track, thumb on hover and focus'],
+  ['Time', ['Paragraph/P3', 'text/secondary'], 'Tabular figures'],
+  ['Menu', 'Icon Button ghost sm', 'Speed, download, delete'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="One sound at a time: a voice message, a podcast clip, a call recording.">
+
+- Only one player plays at a time: starting another pauses the first.
+- Show the duration before play; keep the position after pause.
+- Put speed, download and delete in the menu.
+- Never autoplay with sound. Offer a transcript for voice messages when you have one.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- Play is a button named “Play Voice message” / “Pause Voice message”.
+- Seek is a slider with `aria-valuetext` “0:42 of 2:15”.
+
+<KeyTable rows={[
+  ['Enter / Space', 'Play or pause (on the button)'],
+  ['← / →', 'Seek 1 s (on the slider)'],
+]} />
+
+</Section>
+
+<Section title="Contrast" description="Text on bg/secondary.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/secondary', bg: 'bg/secondary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

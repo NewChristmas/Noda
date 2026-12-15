@@ -1,0 +1,101 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, DocTable, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Passcode.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Passcode"
+  description="A PIN pad to unlock the app or confirm an action."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+  previewHeight={560}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+State → `state` (`default`, `error`, `success`, `locked`), Title → `title`, Dots › Length → `length` (4, 5, 6), Biometric → `onBiometric`, Forgot → `onForgot`. The message line is `message`. `onComplete(code)` fires when all digits are in; set `state` from it.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Flow} caption="The code is 1234. A wrong one shakes and clears; three wrong tries lock the keypad." />
+
+<Frame of={Stories.Locked} caption="Locked." />
+
+</Section>
+
+<Section title="States">
+
+<DocTable
+  head={['State', 'Dots', 'Message', 'Keypad']}
+  kinds={['token', 'text', 'muted', 'muted']}
+  rows={[
+    ['default', 'Filled as you type', 'Empty, keeps its height', 'Active'],
+    ['error', 'Red, shake 3 × ±8 px, then clear', 'text/status/danger', 'Active'],
+    ['success', 'All green', 'text/secondary', 'Active'],
+    ['locked', 'Empty', 'text/secondary: when to try again', 'Disabled'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Tokens">
+
+<TokenTable rows={[
+  ['Key', ['bg/secondary', 'Header/H2'], '72 px circle; pressed bg/tertiary; gap 24 × 16'],
+  ['Biometric, Delete', 'icon/primary', 'No surface; Delete is disabled while empty'],
+  ['Dot', ['icon/primary', 'border/strong'], '12 px; filled and empty'],
+  ['Dot, error and success', ['bg/status/danger', 'bg/status/success'], 'Only while the code is full'],
+  ['Shake', ['duration/slower', 'easing/standard'], 'Not played with reduced motion'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Unlock an app or confirm a payment with a short code.">
+
+- Say what happens after a wrong code: “Wrong passcode. 2 tries left”.
+- Lock after a few tries and say when to try again.
+- Offer biometrics when the device has them, and a way out: “Forgot passcode?”.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- Dots are one image: “2 of 4 digits entered”. Digits are never read out.
+- The message line is a polite live region.
+- Keys are buttons; biometric is “Use biometrics”, delete is “Delete”.
+
+<KeyTable rows={[
+  ['0–9', 'Enter a digit'],
+  ['Backspace', 'Delete the last digit'],
+]} />
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/status/danger', bg: 'bg/primary', min: 4.5 },
+  { fg: 'bg/status/danger', bg: 'bg/primary', min: 3 },
+  { fg: 'bg/status/success', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

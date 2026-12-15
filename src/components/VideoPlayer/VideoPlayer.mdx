@@ -1,0 +1,78 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './VideoPlayer.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Video Player"
+  description="Plays a short video inline: in a post, a chat or a product card. Opens fullscreen on demand."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Controls → automatic: `visible` on pause and after a tap or key press, `hidden` 3 s later while playing. Poster → `poster`, the file → `src`, captions → `<track>` children, name → `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+<Section title="Tokens" description="Controls are pinned to light primitives, so they stay white on any frame.">
+
+<TokenTable rows={[
+  ['Frame', 'radius/16', '16:9, clipped'],
+  ['Scrim', 'neutral/800', '60 % while controls are visible'],
+  ['Play', '_Viewer Button lg', '48, centred'],
+  ['Bar', ['spacing/16', 'spacing/12'], 'Height 48: 16 left, 12 right, gap 12'],
+  ['Time', ['Paragraph/P3', 'text/inverse'], 'Medium, elapsed only'],
+  ['Seek', 'icon/inverse', 'Track at 32 %'],
+  ['Fullscreen', 'icon/inverse', '16 px icon in a 24 px area, no surface'],
+  ['Hidden', 'neutral/800', 'Thin progress line 12 from the edges over a 40 px fade'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Short clips that belong to the content around them.">
+
+- Show a poster frame before play.
+- Never autoplay with sound; if it autoplays, start muted.
+- A tap shows the controls; the next tap hides them.
+- Long videos open fullscreen.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="Native video with custom controls.">
+
+- The player is a focusable `group` named by `aria-label`.
+- Play is a button “Play &lt;name&gt;”; seek is a slider with `aria-valuetext`.
+- Captions are `<track kind="captions">` children. Required for speech.
+
+<KeyTable rows={[
+  ['Space', 'Play or pause'],
+  ['← / →', 'Seek 5 s'],
+  ['F', 'Fullscreen'],
+  ['M', 'Mute'],
+]} />
+
+<Callout tone="note" title="Controls stay readable">White on the 60 % scrim keeps at least 5.7 : 1, even over a white frame.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

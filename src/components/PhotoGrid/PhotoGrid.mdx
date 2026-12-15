@@ -1,0 +1,88 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, DocTab, DocTabs, DocTable, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PhotoGrid.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Photo Grid"
+  description="Up to five photos of a message, post or review. A tap opens Image Viewer."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Count → number of `images` (the first five are shown), More and ↳ More → automatic “+N” on the last tile when there are more than five. Tap → `onOpen(index)`.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Counts} caption="Count 1 to 5 at 358 px." />
+
+<Frame of={Stories.More} caption="17 photos: +12 on the last tile." />
+
+</Section>
+
+<Section title="Layouts" description="The first photo always gets the biggest tile. Sizes for a 358 px container.">
+
+<DocTable
+  head={['Count', 'Layout', 'Tiles']}
+  kinds={['token', 'text', 'muted']}
+  rows={[
+    ['1', 'One photo, 4:3', '358 × 268'],
+    ['2', 'Two squares', '178 × 178'],
+    ['3', 'Big left, two stacked right', '237 × 237 and 119 × 118'],
+    ['4', '2 × 2', '178 × 178'],
+    ['5', 'Two on top, three below', '178 and 118'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Tokens">
+
+<TokenTable rows={[
+  ['Tile', 'Image', 'Radius 0, the photo fills the cell'],
+  ['Gap', 'spacing/2', 'Between tiles'],
+  ['Corners', 'radius/16', 'On the grid, clipped'],
+  ['+N', ['Header/H3', 'text/inverse', 'bg/scrim'], '60 % scrim, pinned to light so it reads on any photo'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Use it when a message, post or review has more than one photo.">
+
+- Show at most five tiles. Put the rest into “+N”.
+- Keep the original order: the first photo gets the biggest tile.
+- Tap a tile to open Image Viewer at that photo.
+- Let the grid take the full width of its container.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- The grid is a `group`; give it an `aria-label` (“Photos”).
+- Each tile is a button: “Photo 2 of 7, mountain lake, open”. The alt comes from `images[i].alt`.
+- The “+N” tile says “Show 12 more photos”.
+- Focus is a visible ring inside the tile.
+
+<Callout tone="note" title="+N stays readable">White text on the 60 % scrim keeps at least 5.7 : 1, even over a white photo.</Callout>
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

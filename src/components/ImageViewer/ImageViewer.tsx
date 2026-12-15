@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Button as AriaButton, Dialog, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, ShareNetwork, X } from 'lucevias';
 import { ModalContainer, ModalOverlay } from '../Modal/Modal';
@@ -45,22 +45,27 @@ export interface ImageViewerProps {
 /**
  * Figma Image Viewer: full-screen, always dark. Esc closes and focus returns to the opener (react-aria);
  * ← → switch photos; Previous/Next arrows show from 768 px (Figma Platform=desktop).
+ * Zoom: pinch, double tap or double click (toggles 2.5×), + − 0 keys; drag pans while zoomed, swipe switches photos at 1×.
  */
 export function ImageViewer({ images, index, onIndexChange, isOpen, onOpenChange, onShare, hideCounter }: ImageViewerProps) {
-  const startX = useRef<number | null>(null);
   const img = images[index];
   const total = images.length;
   const go = (d: number) => { const n = index + d; if (n >= 0 && n < total) onIndexChange(n); };
+  const zoom = useZoom(index);
   // Document, capture phase: focus starts on the dialog itself, and react-aria stops key events from bubbling.
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === '+' || e.key === '=') return zoom.by(1.5);
+      if (e.key === '-') return zoom.by(1 / 1.5);
+      if (e.key === '0') return zoom.reset();
+      if (zoom.scale > 1) return; // arrows do not switch photos while zoomed
       const n = index + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0);
       if (n !== index && n >= 0 && n < total) onIndexChange(n);
     };
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
-  }, [isOpen, index, total, onIndexChange]);
+  }, [isOpen, index, total, onIndexChange, zoom]);
   if (!img) return null;
   return (
     <ModalOverlay isOpen={isOpen} onOpenChange={onOpenChange} isDismissable layout="bg-(--noda-neutral-800)">
@@ -79,12 +84,20 @@ export function ImageViewer({ images, index, onIndexChange, isOpen, onOpenChange
             {onShare ? <ViewerButton icon={<ShareNetwork />} aria-label="Share" onPress={() => onShare(index)} /> : <span className="size-40" />}
           </div>
           <div
-            className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center md:px-80"
-            // Swipe left/right on touch: the mobile layout has no arrows.
-            onPointerDown={(e) => { startX.current = e.clientX; }}
-            onPointerUp={(e) => { if (startX.current === null) return; const dx = e.clientX - startX.current; startX.current = null; if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1); }}
+            className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden md:px-80"
+            onPointerDown={zoom.down}
+            onPointerMove={zoom.move}
+            onPointerUp={(e) => { const dx = zoom.up(e); if (dx !== null && Math.abs(dx) > 48) go(dx < 0 ? 1 : -1); }}
+            onPointerCancel={zoom.up}
           >
-            <img src={img.src} alt={img.alt} className="max-h-full max-w-full object-contain md:rounded-8" />
+            <img
+              ref={zoom.ref}
+              src={img.src}
+              alt={img.alt}
+              draggable={false}
+              style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
+              className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
+            />
             {total > 1 && (
               <>
                 <ViewerButton icon={<CaretLeft />} aria-label="Previous photo" isDisabled={index === 0} onPress={() => go(-1)} className="absolute top-1/2 left-16 max-md:hidden -translate-y-1/2" />
@@ -98,4 +111,82 @@ export function ImageViewer({ images, index, onIndexChange, isOpen, onOpenChange
       </ModalContainer>
     </ModalOverlay>
   );
+}
+
+const MAX = 4;
+type Pt = { x: number; y: number };
+
+/** Pinch, double tap and pan for one photo. Resets when the photo changes. */
+function useZoom(index: number) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [t, setT] = useState({ scale: 1, x: 0, y: 0 });
+  const [live, setLive] = useState(false); // finger on screen: follow 1:1, no transition
+  const pts = useRef(new Map<number, Pt>());
+  const g = useRef<{ start: Pt; dist: number; base: typeof t; moved: boolean } | null>(null);
+  const lastTap = useRef<{ time: number; at: Pt } | null>(null);
+  useEffect(() => { setT({ scale: 1, x: 0, y: 0 }); }, [index]);
+
+  // Keep the photo covering its box: no empty band at the edges while zoomed.
+  const clamp = (scale: number, x: number, y: number) => {
+    const s = Math.min(MAX, Math.max(1, scale));
+    const w = ref.current?.offsetWidth ?? 0, h = ref.current?.offsetHeight ?? 0;
+    const mx = (w * (s - 1)) / 2, my = (h * (s - 1)) / 2;
+    return { scale: s, x: Math.max(-mx, Math.min(mx, x)), y: Math.max(-my, Math.min(my, y)) };
+  };
+  // Zoom so the point under `at` (screen coords) stays put.
+  const zoomAt = (base: typeof t, scale: number, at: Pt) => {
+    // The box is centred in its (symmetrically padded) parent, so the parent's centre is the untransformed centre.
+    const r = ref.current?.parentElement?.getBoundingClientRect();
+    if (!r) return clamp(scale, 0, 0);
+    const k = Math.min(MAX, Math.max(1, scale)) / base.scale;
+    const px = at.x - (r.left + r.width / 2), py = at.y - (r.top + r.height / 2);
+    return clamp(scale, px - (px - base.x) * k, py - (py - base.y) * k);
+  };
+  const two = () => { const [a, b] = [...pts.current.values()]; return { mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, dist: Math.hypot(a.x - b.x, a.y - b.y) }; };
+
+  const down = (e: ReactPointerEvent) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    setLive(true);
+    g.current = { start: pts.current.size === 2 ? two().mid : { x: e.clientX, y: e.clientY }, dist: pts.current.size === 2 ? two().dist : 0, base: t, moved: pts.current.size > 1 };
+  };
+  const move = (e: ReactPointerEvent) => {
+    if (!pts.current.has(e.pointerId) || !g.current) return;
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const { start, dist, base } = g.current;
+    if (pts.current.size === 2 && dist) {
+      const { mid, dist: d } = two();
+      const z = zoomAt(base, (base.scale * d) / dist, start);
+      setT(clamp(z.scale, z.x + mid.x - start.x, z.y + mid.y - start.y));
+    } else if (pts.current.size === 1) {
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.hypot(dx, dy) > 8) g.current.moved = true;
+      if (base.scale > 1) setT(clamp(base.scale, base.x + dx, base.y + dy));
+    }
+  };
+  /** Returns the horizontal travel of a one-finger swipe at 1×, else null. */
+  const up = (e: ReactPointerEvent): number | null => {
+    if (!pts.current.delete(e.pointerId)) return null;
+    const gest = g.current;
+    if (pts.current.size) { // one finger left after a pinch: continue as a pan from here
+      const [p] = [...pts.current.values()];
+      g.current = { start: p, dist: 0, base: t, moved: true };
+      return null;
+    }
+    setLive(false);
+    g.current = null;
+    if (!gest || e.type === 'pointercancel') return null;
+    if (!gest.moved) {
+      const now = e.timeStamp, at = { x: e.clientX, y: e.clientY }, prev = lastTap.current;
+      if (prev && now - prev.time < 300 && Math.hypot(at.x - prev.at.x, at.y - prev.at.y) < 24) {
+        lastTap.current = null;
+        setT(t.scale > 1 ? { scale: 1, x: 0, y: 0 } : zoomAt(t, 2.5, at));
+      } else lastTap.current = { time: now, at };
+      return null;
+    }
+    return gest.base.scale === 1 && t.scale === 1 ? e.clientX - gest.start.x : null;
+  };
+  const by = (k: number) => setT((cur) => { const r = ref.current?.parentElement?.getBoundingClientRect(); return r ? zoomAt(cur, cur.scale * k, { x: r.left + r.width / 2, y: r.top + r.height / 2 }) : cur; });
+  const reset = () => setT({ scale: 1, x: 0, y: 0 });
+  return { ref, ...t, live, down, move, up, by, reset };
 }

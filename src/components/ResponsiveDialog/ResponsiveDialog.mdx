@@ -1,0 +1,63 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ResponsiveDialog.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Responsive Dialog"
+  description="One content, two containers: Modal on desktop, Sheet on a phone."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma has this as a pattern page, not a component set.">
+
+`title`, `description`, `children` (the body) and `footer` (buttons, primary last). Open with `ModalTrigger` or `isOpen`. `useIsDesktop()` is exported for your own switches.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Playground} caption="Resize the viewport across 768 px to see both containers." />
+
+</Section>
+
+<Section title="Containers">
+
+<TokenTable head={['Width', 'Container', 'Details']} rows={[
+  ['768 px and up', 'Modal md', '560 wide, buttons in a row on the right, primary last'],
+  ['Below 768 px', 'Sheet attached', 'Detent fit: as tall as the content, up to 760; buttons full width, primary on top'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Short tasks that must work on both: confirm, rename, pick one option.">
+
+- Write the content once; let the pattern choose the container.
+- Keep it short. A long form belongs on its own screen.
+- Two buttons at most.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="Same as Modal and Sheet.">
+
+- A modal dialog named by its title; focus is trapped and returns to the trigger on close.
+- Esc closes; on a phone the sheet can also be dragged down.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
