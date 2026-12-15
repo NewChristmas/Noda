@@ -117,7 +117,7 @@ The initials text style and the square radius per size are in the Specs tab.
 
 <Section title="Avatar group" description="`AvatarGroup` overlaps avatars of size `24`, `32` or `40`.">
 
-Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses the rest into a “+N” counter; `renderCount` customizes its text. Show up to four avatars and a counter.
+Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses the rest into a “+N” counter; `renderCount` customizes its text. Show up to four avatars and a counter. Screen readers hear the group as “6 people” unless you pass your own `aria-label`.
 
 <Frame of={Stories.Group} />
 
@@ -145,7 +145,7 @@ Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses th
 | Avatar next to the name | Pass no `name`: it renders hidden from assistive technology |
 | Avatar alone | `name="Anna Kim"` or `aria-label` gives it `role="img"` with that name |
 | Status | Appended to the name: “Anna Kim, online” |
-| Group | `role="group"`; set `aria-label` such as “Shared with 15 people”; the counter reads “12 more” |
+| Group | `role="group"` named “15 people” by default, counting the avatars hidden behind the counter; pass `aria-label` for a better name such as “Shared with 15 people”. The counter reads “12 more” |
 | Clickable avatar | Wrap it in a button or link with its own accessible name |
 
 </Section>

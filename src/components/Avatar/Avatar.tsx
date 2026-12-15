@@ -93,6 +93,8 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   renderCount?: (count: number) => ReactNode;
   /** Figma "Slot": Avatar elements (their size is overridden by the group). */
   children?: ReactNode;
+  /** Accessible name of the group. Default "N people", counting hidden avatars too. */
+  'aria-label'?: string;
 }
 
 export function AvatarGroup({ size = 32, max, renderCount = (n) => `+${n}`, children, className, ...props }: AvatarGroupProps) {
@@ -101,7 +103,7 @@ export function AvatarGroup({ size = 32, max, renderCount = (n) => `+${n}`, chil
   const hidden = all.length - shown.length;
   const ring = 'ring-2 ring-(--background-color-primary)';
   return (
-    <div {...props} role="group" className={`inline-flex ${overlap[size]} ${className ?? ''}`}>
+    <div aria-label={`${all.length} people`} {...props} role="group" className={`inline-flex ${overlap[size]} ${className ?? ''}`}>
       {shown.map((a) => cloneElement(a, { size, className: `${ring} ${a.props.className ?? ''}` }))}
       {hidden > 0 && (
         <span
