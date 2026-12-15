@@ -317,6 +317,11 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 Решения приняты: медиа — новый раздел MEDIA. (Размер Pull to Refresh — один, 40; флаги — набор пользователя, 271 страна.)
 
+### F.5. Code Connect (Figma → код)
+
+- [ ] Заблокировано (2026-12-15): файл на тарифе Figma Pro, Code Connect работает только на Organization или Enterprise. Библиотека Noda UI в Figma не опубликована (Assets → Publish).
+- [ ] Когда будет тариф: шаблоны `<Name>.figma.ts` (не `.tsx`) рядом с компонентами, первая партия — Button, Icon Button, Text Field, Select, Checkbox, Radio Group, Switch, Badge, Tooltip, Alert, Card, Tabs. Делает сессия docs.
+
 ### F.4. Документация компонентов в Figma (сессия component docs)
 
 Аудит готов 2026-12-04 (только чтение, ~185 страниц). Подробности: `side-session-notes/.../docs-audit.md`. План ждёт одобрения пользователя.
