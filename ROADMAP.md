@@ -398,7 +398,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 - [ ] Phone Field: страна с флагом, поиск, маска по стране.
 - [x] Passcode (пин-пад 3×4) — `Passcode` (2026-12-15). Паттерн экрана OTP — `Patterns/6 Forms › 6.3 Code from SMS` на `InputOtp`: таймер повтора, «Didn’t get the code?» в `ResponsiveDialog`.
 - [x] DateField / TimeField: «2340» → 23:40 уже работает из коробки (React Aria переходит к следующему сегменту), проверено 2026-12-14. Барабан времени — по запросу.
-- [ ] Avatar Stack на общей основе для стеков (люди, файлы).
+- [x] Avatar Stack — это существующий `AvatarGroup`, он совпадает с Figma «Avatar Group» (24/32/40, «+N»); добавлено имя по умолчанию «N people» (2026-12-15). Стек файлов отдельно не делали.
 
 ### 14.6. Медиа (P2)
 - [x] Audio Player (строка файла) и Video Player — `AudioPlayer`, `VideoPlayer` (2026-12-15).
@@ -410,7 +410,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 - [x] Устаревание: старое имя остаётся обёрткой с `@deprecated` до следующей мажорной версии — в «Версии и устаревание».
 - [x] Тест-сторож на каждый исправленный баг — п. 19 Definition of Done.
 - [x] Страница `Foundations/Motion`: живое демо длительностей и кривых с переключателем reduced motion, пресеты по компонентам (по реальному коду), «когда двигать», правила, словарь.
-- [ ] Tooltip анимируется пружиной Animate UI, а не токенами — свести с Figma `Motion/Tooltip` (фаза 13).
+- [x] Tooltip на токенах движения: `fast` · `ease-enter`, при reduced motion — затухание `linear` (2026-12-15). Ограничения Animate UI: выход на той же кривой, что вход; смена текста при скольжении — на внутренних таймингах библиотеки.
 
 Каждый новый компонент проходит обычный путь: Figma → код → документация, по Definition of Done.
 
