@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { Avatar, AvatarGroup, type AvatarColor, type AvatarSize } from './Avatar';
 import { Buildings } from 'lucevias';
@@ -69,7 +70,7 @@ export const Group: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-16">
       {([24, 32, 40] as const).map((size) => (
-        <AvatarGroup key={size} size={size} max={3} aria-label="Shared with 6 people">
+        <AvatarGroup key={size} size={size} max={3}>
           {(['Anna Kim', 'Mark Smith', 'Jin Lee', 'Olga Petrova', 'Ravi Shah', 'Eve Adams'] as const).map((n, i) => (
             <Avatar key={n} name={n} color={colors[(i % 5) + 1]} />
           ))}
@@ -77,4 +78,9 @@ export const Group: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getAllByRole('group', { name: '6 people' })).toHaveLength(3);
+    await expect(c.getAllByRole('img', { name: '3 more' })).toHaveLength(3);
+  },
 };
