@@ -1,0 +1,101 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { Callout, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PhoneField.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Phone Field"
+  description="A phone number with the country: flag and code in front, the mask as you type."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Properties" description="Figma properties and their code names.">
+
+Size → `size`, nested Input Group → `variant`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`. `_Country Select` Flag and Code → `country` (ISO: `RU`, `US`) with `onCountryChange`. Value → `value`: national digits only; `onChange(digits, e164)` also gives `+79121234567`. The placeholder is the country mask.
+
+<Controls of={Stories.Playground} />
+
+<Frame of={Stories.Sizes} caption="sm, md, lg. The flag is 16 in sm, 20 in md and lg." />
+
+<Frame of={Stories.States} caption="Filled with a description, error, disabled." />
+
+<Frame of={Stories.Controlled} caption="Controlled, with the E.164 value. Paste “+44 20 7946 0958” to switch the country." />
+
+</Section>
+
+<Section title="Country list" description="Popover from 768 px, Sheet below.">
+
+- Search Field on top: matches the name, ISO code and dial code (“kaz”, “KZ”, “+7”).
+- List Items: flag 20 in Leading, name, code in Meta, a check on the current one.
+- 244 countries and territories. Regional flags from the set (Scotland, EU, Azores…) are not in the list: they have no dial code of their own.
+
+<Callout tone="note" title="Flags load on demand">Each flag is its own small chunk, loaded when it is first shown. The 271 flags are not in the main bundle.</Callout>
+
+</Section>
+
+<Section title="Tokens">
+
+<TokenTable rows={[
+  ['Field', 'Input Group', 'Same variants and states as Text Field'],
+  ['Country chip', ['bg/secondary', 'border/primary', 'text/primary'], 'Input Addon Type=select; pressed bg/tertiary'],
+  ['Flag', 'radius/4', '16 (sm), 20 (md, lg)'],
+  ['Caret', 'icon/secondary', '16 px caret-down'],
+  ['Number', ['Paragraph/P2', 'Paragraph/P1'], 'Tabular figures; P1 in lg'],
+  ['Country list', ['Popover', 'Sheet large'], 'Search Field + List Item'],
+]} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Any phone number: sign-in, delivery, contacts.">
+
+- Start with the most likely country: from the account, the delivery address or the locale.
+- Keep the number as people type it; the mask adds spaces and dashes, never asks for them.
+- Paste works with the code: “+7 912…” or “+44 20…” switches the country.
+- Masks exist for 25 main countries; others take up to 15 digits without formatting.
+- Store the E.164 value; show the formatted one.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What assistive technology gets.">
+
+- `type="tel"` and `autocomplete="tel-national"`: the phone keypad on mobile and autofill of the saved number.
+- The country chip is a button: “Country: Russia, +7”. It opens a dialog with the search field focused.
+- The flags are decorative; the name and code are in the text.
+
+<KeyTable rows={[
+  ['Enter / Space', 'Open the country list (on the chip)'],
+  ['↑ / ↓', 'Move in the list while typing in search'],
+  ['Enter', 'Pick the country'],
+  ['Esc', 'Close the list, focus back on the chip'],
+]} />
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+  { fg: 'icon/secondary', bg: 'bg/secondary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

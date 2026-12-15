@@ -183,3 +183,6 @@ export { ContributionsCard, type ContributionsCardProps, type ContributionLevel,
 export { PullToRefresh, PullToRefreshIndicator, type PullToRefreshProps, type PullToRefreshIndicatorProps, type PullToRefreshState } from './components/PullToRefresh/PullToRefresh';
 export { ResponsiveDialog, useIsDesktop, type ResponsiveDialogProps } from './components/ResponsiveDialog/ResponsiveDialog';
 export { Passcode, type PasscodeProps, type PasscodeState, type PasscodeLength } from './components/Passcode/Passcode';
+export { PhoneField, type PhoneFieldProps } from './components/PhoneField/PhoneField';
+export { Flag } from './components/PhoneField/Flag';
+export { countries, countryByIso, formatPhone, parseInternational, type Country } from './components/PhoneField/countries';
