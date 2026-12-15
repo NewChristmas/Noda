@@ -255,6 +255,14 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
   - [ ] Model Selector: отступы 222 и 319 px — позиционирование через padding, переделать. `spacing/28` и `spacing/44` стоят в конце коллекции spacing — переставить вручную (API порядок не меняет).
   - [ ] Решить: Color Field md — Swatch sm растянут до 20 px, а у Color Swatch нет размера 20.
 - **Bottom Action Bar** (новый, фаза 14): `Layout = single | stacked | side by side`, булево `Fade` (вкл.), кнопки — открытые экземпляры Button lg (`Primary action`, `Secondary action`). Затухание 24 px `bg/secondary` → прозрачный, поверхность `bg/secondary`, отступы 16 / 8 / 36. Код уже есть; расхождения: в Figma значение `side by side`, в коде `side-by-side`; `Fade` в Figma ↔ `hideFade` в коде (инверсия) — оставить, описано в Specs.
+- ✅ **Pull to Refresh** (новый, фаза 14): `State = pulling | ready | refreshing`, один размер 40. Круг `bg/primary` + `Elevation/Level 2`; кольцо 2 px: дорожка `border/primary`, прогресс `icon/primary` (в pulling 60 %, в коде — по ходу жеста 0–100 %, проп `progress`); стрелка `arrow-down` 20 (`icon/secondary`, в ready повёрнута, `icon/primary`); refreshing — Spinner md accent. Порог 64 px. Код: `src/components/PullToRefresh` + `PullToRefreshIndicator` (2026-12-15; только тач, `role="status"` «Updating»).
+- ✅ **Responsive Dialog** (паттерн, фаза 14): страница только с Guidelines — Modal md ≥ 768, Sheet attached `Detent=fit` < 768, одна разметка содержимого. Набора компонентов нет намеренно. Код: `ResponsiveDialog` (2026-12-15) — одна разметка, `title`, `description`, `footer`.
+- **Phone Field** (новый, фаза 14): набор `Phone Field` (`Size = sm | md | lg`) = открытый вложенный Input Group (`Variant`, `State`, `Filled`, `Label`, `Value`, `Helper Text`) + в `Slot start` новый `_Country Select` (Input Addon `Type=select` + флаг; свойства `Flag` — Instance Swap, `Code` — текст). Флаги — страница «• Flags» (оформлена как «• Icons»: секция, каталог, карточки): 271 компонент `Flag / <Country>`, квадрат 24 × 24, набор пользователя (2026-12-14, заменил мои 48 упрощённых); в чипе флаг 16 (sm) или 20 (md/lg) со скруглением 4. Пример: список стран (Search Field + List Item, флаг в Leading, код в Meta). В коде создать `PhoneField` (`country` по ISO, маска в плейсхолдере, `type="tel"`, `autocomplete="tel-national"`) и набор SVG-флагов.
+- ✅ **Passcode** (новый, фаза 14): `State = default | error | success | locked`, свойства `Title`, `Biometric`, `Forgot`; вложенный `Dots` открыт (`Length = 4 | 5 | 6`). Части: `_Keypad Key` (`Type = digit | biometric | delete | empty` × `State = default | pressed | disabled`, круг 72 `bg/secondary`, цифра Header/H2, нажатие `bg/tertiary`), `_Passcode Dot` (`empty | filled | error | success`, 12), `_Passcode Dots`. Строка сообщения держит место во всех состояниях (без прыжков). Shake в Figma не анимирован — описан в Specs: 3 цикла ±8 px, `duration/slower`, `easing/standard`; при `prefers-reduced-motion` не играть. Контраст (Light): цифра 13.9 : 1, текст ошибки 5.6 : 1, точки ошибки 5.6 : 1 и успеха 4.7 : 1. Код: `src/components/Passcode` (2026-12-15; цифры и Backspace с клавиатуры, shake только при разрешённом движении).
+- ✅ **Photo Grid** (новый, фаза 14): `Count = 1–5`, свойства `More` + `↳ More` («+12» на последней плитке поверх `bg/scrim`, текст `text/inverse`, плитка закреплена в Light-режиме). Плитки — Image с радиусом 0, зазор `spacing/2`, внешние углы `radius/16` с обрезкой. Ширина 358; раскладки: 1 — 4:3, 2 — два квадрата, 3 — большая слева и две справа, 4 — 2 × 2, 5 — 2 + 3. Код: `src/components/PhotoGrid` (2026-12-15).
+- ✅ **Image Viewer** (новый, фаза 14): `Platform = mobile | desktop`, свойства `Counter`, `Caption` + `↳ Caption`, `Arrows`. Всегда тёмный: набор закреплён в Light-режиме коллекции semantic → фон `bg/inverse`, текст и иконки `text/inverse`, `icon/inverse` (15.1 : 1). Новый `_Viewer Button` (md 40 / lg 48, подложка — слой `icon/inverse` с прозрачностью 16 %: у заливки с переменной прозрачность краски не наследуется экземплярами). Код: `src/components/ImageViewer`, там же `ViewerButton` (2026-12-15; Esc, ← →, свайп, возврат фокуса; зума нет).
+- ✅ **Audio Player** (новый, фаза 14, раздел MEDIA): `State = idle | playing | paused | loading`, свойства `Title`, `Menu`. Icon Button primary md (play/pause, pending при loading) + заголовок P2 Medium + Progress Bar sm (трек `border/default`, indeterminate при loading) + время P3 `text/secondary` + ghost-меню. Фон `bg/secondary`, `radius/16`, `spacing/12`, высота 64. Код: `src/components/AudioPlayer`, там же общие `MediaSeekBar`, `formatMediaTime` (2026-12-15).
+- ✅ **Video Player** (новый, фаза 14, раздел MEDIA): `Controls = visible | hidden`. Постер — Image 16:9, `radius/16` с обрезкой; при visible — `bg/scrim` 60 %, `_Viewer Button` lg (play) и md (fullscreen), время P3 Medium, Progress Bar sm в `icon/inverse` (трек 32 %); при hidden — линия прогресса с отступом 12 над мягким затемнением снизу (слой `color/neutral/800` 60 %, плавное затухание маской), чтобы её было видно на светлом кадре. Трек прогресса — отдельный слой `Rail` (`icon/inverse`, прозрачность слоя 32 %), у трека в Progress Bar заливка снята: прозрачность краски с переменной не наследуется экземплярами. Закреплён в Light-режиме, чтобы контролы были белыми. Код: `src/components/VideoPlayer` (2026-12-15; Space, ← →, F, M; субтитры через `<track>` в children).
 
 ### F.2. Переменные (сессия variables)
 
@@ -294,13 +302,13 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 - [x] **11. Sheet: Detent = fit** — сделано 2026-12-14. Сейчас `Detent = medium/large` × `Variant = attached/inset` (4 варианта). Добавить `fit` (высота Hug, max = large) → 6 вариантов. Пример: лист действий из двух строк.
 - [x] **3. Bottom Action Bar — новый компонент, а не свойство Action Bar** — сделано в Figma 2026-12-14, страница «Bottom Action Bar» после Action Bar. В коде `BottomActionBar` (`layout`, `hideFade`), `Screen` в паттернах собран на нём (2026-12-14). В Figma Action Bar — это панель массовых действий (`Count`, `Variant = default/inverse`, `Attached`), у неё другое назначение. Bottom Action Bar: затухание сверху (градиент `bg/secondary` → прозрачный, 24), слот кнопок (главная — Fill, вторичная по желанию), отступ снизу под safe-area (токен из Layout; если его нет — запросить у сессии variables). `Layout = single/stacked/side by side`. Пример поверх длинного списка. Решено пользователем 2026-12-14: отдельный компонент.
 - [x] **2. Responsive Dialog** — сделано 2026-12-14: страница «Responsive Dialog» после Modal, только Guidelines (схема двух брейкпоинтов, таблицы, Do/Don’t, плашка «Not a component set»). Новый визуал не нужен. Страница Guidelines: Modal ≥ 768, Sheet < 768, одна разметка содержимого; схема двух брейкпоинтов из экземпляров Modal и Sheet. Набора компонентов нет — описать это на странице, чтобы аудит не считал пробелом.
-- [ ] **4. Pull to Refresh** (FEEDBACK). Круг 40 `bg/primary` + тень `elevation`, внутри Spinner/стрелка. `State = pulling | ready | refreshing`; Pulling — дуга прогресса, Ready — стрелка повёрнута. Пример под шапкой Navbar. Guidelines: только тач, на десктопе — кнопка «Обновить».
-- [ ] **5. Phone Field** (FORMS). Text Field + слот Before: чип страны (флаг, код, шеврон). Список стран — Popover/Sheet со Search Field и List Item. Состояния — как у Text Field. Флаги: набор из 5–10 стран как Instance Swap. Маска показывается в плейсхолдере.
-- [ ] **6. Passcode** (FORMS). `_Passcode Dots` (4–6 точек) + `_Keypad Key` (цифра / биометрия / удаление) → `Passcode`: `State = default | error | success | locked`. Shake — стилем `Motion/*` (согласовать с сессией animations). Locked — текст с таймером, клавиши disabled.
-- [ ] **7. Audio Player и Video Player** (новый раздел MEDIA или DATA DISPLAY — решить). Audio: строка файла — кнопка play (pill), имя, Progress, время, меню (Icon Button). `State = idle | playing | paused | loading`. Video: Image + оверлей с контролами, `Controls = visible | hidden`.
-- [ ] **8. Photo Grid и Image Viewer.** Photo Grid: `Count = 1 | 2 | 3 | 4 | 5`, на последней плитке «+N», плитки — Image, Grid Auto Layout. Image Viewer: полноэкранный, фон `bg/overlay`, Close Button, счётчик «3 / 12», стрелки на десктопе.
+- [x] **4. Pull to Refresh** (FEEDBACK) — сделано 2026-12-14, страница «Pull to Refresh» после Status Line, один размер 40. Круг 40 `bg/primary` + тень `elevation`, внутри Spinner/стрелка. `State = pulling | ready | refreshing`; Pulling — дуга прогресса, Ready — стрелка повёрнута. Пример под шапкой Navbar. Guidelines: только тач, на десктопе — кнопка «Обновить».
+- [x] **5. Phone Field** (FORMS) — сделано 2026-12-14, страница «Phone Field» в FORMS + страница «• Flags» (271 флаг из набора пользователя). Text Field + слот Before: чип страны (флаг, код, шеврон). Список стран — Popover/Sheet со Search Field и List Item. Состояния — как у Text Field. Флаги: набор из 5–10 стран как Instance Swap. Маска показывается в плейсхолдере.
+- [x] **6. Passcode** (FORMS) — сделано 2026-12-14, страница «Passcode» после Phone Field. `_Passcode Dots` (4–6 точек) + `_Keypad Key` (цифра / биометрия / удаление) → `Passcode`: `State = default | error | success | locked`. Shake — стилем `Motion/*` (согласовать с сессией animations). Locked — текст с таймером, клавиши disabled.
+- [x] **7. Audio Player и Video Player** — сделано 2026-12-15, новый раздел MEDIA (между CHARTS и FEEDBACK), страницы «Audio Player» и «Video Player».
+- [x] **8. Photo Grid и Image Viewer** — сделано 2026-12-14, страницы «Photo Grid» и «Image Viewer» (после Image) в DATA DISPLAY. Photo Grid: `Count = 1 | 2 | 3 | 4 | 5`, на последней плитке «+N», плитки — Image, Grid Auto Layout. Image Viewer: полноэкранный, фон `bg/overlay`, Close Button, счётчик «3 / 12», стрелки на десктопе.
 
-Решения нужны от пользователя: раздел для медиа; размеры у Status Line и Pull to Refresh (предлагаю один размер); набор стран для флагов.
+Решения приняты: медиа — новый раздел MEDIA. (Размер Pull to Refresh — один, 40; флаги — набор пользователя, 271 страна.)
 
 ### F.4. Документация компонентов в Figma (сессия component docs)
 
@@ -365,10 +373,10 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 ### 14.2. Мобильный слой (P1)
 - [x] Tab Bar: `Navbar variant="tab-bar"` + `TabBarItem`. Добавлен `notification` у `TabBarItem` (число → счётчик, 99+; `true` → точка; читалка слышит «Payments 3 new»), история Tab Bar Notifications + тест. В Figma свойства пока нет — передано в сессию components.
 - [x] **Sheet по содержимому:** `detents={['fit']}` — высота по содержимому, не больше 760 (Figma `Detent = fit`). 4.4 переведена на fit (240 px вместо 440).
-- [ ] Responsive Dialog / Responsive Popover — ждёт Figma (сессия components).
+- [x] Responsive Dialog — `ResponsiveDialog` (2026-12-15). Responsive Popover — не делали, нет в Figma.
 - [x] Bottom Action Bar — `BottomActionBar`: `layout` single / stacked / side-by-side, затухание 24, низ 8 + safe-area (2026-12-14).
-- [ ] Pull to Refresh — ждёт Figma.
-- [ ] Storybook: вьюпорт «Mobile» по умолчанию в историях Playground.
+- [x] Pull to Refresh — `PullToRefresh` (2026-12-15).
+- ~~Storybook: вьюпорт «Mobile» по умолчанию в историях Playground~~ — не нужно (решено 2026-12-15).
 
 ### 14.3. Данные (P1)
 Было в `DataGrid`: тулбар, выбор строк с панелью массовых действий, загрузка, пустое состояние, сортировка, ресайз, правка ячеек.
@@ -388,13 +396,13 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 ### 14.5. Ввод (P2) — ждёт Figma (сессия components)
 - [ ] Phone Field: страна с флагом, поиск, маска по стране.
-- [ ] Passcode (пин-пад 3×4) и паттерн экрана OTP: таймер повтора, «Код не приходит».
+- [x] Passcode (пин-пад 3×4) — `Passcode` (2026-12-15). Паттерн экрана OTP (таймер повтора, «Код не приходит») — не сделан.
 - [x] DateField / TimeField: «2340» → 23:40 уже работает из коробки (React Aria переходит к следующему сегменту), проверено 2026-12-14. Барабан времени — по запросу.
 - [ ] Avatar Stack на общей основе для стеков (люди, файлы).
 
-### 14.6. Медиа (P2) — ждёт Figma (сессия components)
-- [ ] Audio Player (строка файла) и Video Player.
-- [ ] Photo Grid и Image Viewer (свайп, щипок, двойное нажатие, Esc).
+### 14.6. Медиа (P2)
+- [x] Audio Player (строка файла) и Video Player — `AudioPlayer`, `VideoPlayer` (2026-12-15).
+- [x] Photo Grid и Image Viewer — `PhotoGrid`, `ImageViewer` (2026-12-15): свайп, стрелки, Esc. Щипок и двойное нажатие для зума — не сделаны.
 - [ ] Before / After — по запросу.
 
 ### 14.7. Процесс — сделано

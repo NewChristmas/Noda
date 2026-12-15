@@ -1,64 +1,107 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { MotionDemo } from './MotionDemo';
+import { Callout, DocTable, Hero, Section } from '../../.storybook/blocks';
+import { DurationScale, EasingCurves, MotionHeroPreview, PresetGallery } from './MotionDemo';
 
 <Meta title="Foundations/Motion" />
 
-# Motion
+<Hero
+  title="Motion"
+  description="Five durations, four curves and one preset per kind of surface. Components take them by name from the motion tokens, never as raw numbers."
+  updated="December 2026"
+  preview={<MotionHeroPreview />}
+/>
 
-Five durations, four curves and one preset per kind of surface. Components take them by name from the motion tokens, never as raw numbers. The Figma file has the same presets as animation styles `Motion/*`.
+<div className="flex flex-col gap-64">
 
-<MotionDemo />
+<Section title="Presets" description="One name, one movement. The Figma file has the same presets as animation styles `Motion/*`.">
 
-## Presets
+<PresetGallery />
 
-One name, one movement. The table lists what each component does today.
+<DocTable
+  head={['Preset', 'Used by', 'In', 'Out', 'Movement']}
+  kinds={['text', 'muted', 'muted', 'muted', 'muted']}
+  rows={[
+    ['Popover', 'Popover, Menu, Dropdown, Select, Combo Box, pickers', 'fast · enter', 'fast · exit', 'Fades and grows from 95 %, from its own trigger'],
+    ['Tooltip', 'Tooltip', 'spring', 'spring', 'Grows in on a spring and glides between triggers. Not on the tokens yet: align with Figma `Motion/Tooltip`'],
+    ['Dialog', 'Modal, Alert Dialog', 'medium · enter', 'medium · exit', 'Fades and grows from 95 %, from the centre'],
+    ['Sheet', 'Sheet', 'medium · enter', 'medium · exit', 'Slides up from the bottom edge'],
+    ['Drawer', 'Drawer', 'medium · enter', 'medium · exit', 'Slides in from its side'],
+    ['Toast', 'Toast', 'medium · enter', 'fast', 'Rises 8–16 and fades in'],
+    ['Disclosure', 'Accordion, Disclosure', 'fast · standard', 'fast · standard', 'Height and chevron'],
+    ['Reduced', 'Everything above', '100 · linear', '100 · linear', 'Fade only, no movement (Figma `Motion/Reduced/*`)'],
+  ]}
+/>
 
-| Preset | Used by | In | Out | Movement |
-|---|---|---|---|---|
-| Popover | Popover, Menu, Dropdown, Select, Combo Box, pickers | `fast` · enter | `fast` · exit | Fades and grows from 95%, from its own trigger |
-| Tooltip | Tooltip | spring | spring | Grows in on a spring and glides between triggers (Animate UI). Not on the tokens yet: align with Figma `Motion/Tooltip` |
-| Dialog | Modal, Alert Dialog | `medium` · enter | `medium` · exit | Fades and grows from 95%, from the centre |
-| Sheet | Sheet | `medium` · enter | `medium` · exit | Slides up from the bottom edge |
-| Drawer | Drawer | `medium` · enter | `medium` · exit | Slides in from its side |
-| Toast | Toast | `medium` · enter | `fast` | Rises 8–16 and fades in |
-| Disclosure | Accordion, Disclosure | `fast` · standard | `fast` · standard | Height and chevron |
-| Reduced | Everything above | 100 · linear | 100 · linear | Fade only, no movement (Figma `Motion/Reduced/*`) |
+</Section>
 
-## When to animate
+<Section title="Durations" description="Five steps. The more often something happens, the shorter it is.">
 
-The more often people see it, the less it moves.
+<DurationScale />
 
-| How often | What to do |
-|---|---|
-| Hundreds of times a day, from the keyboard | No animation, or colour only in `fast` |
-| Dozens of times: hover, moving through a list | Colour and opacity in `fast` |
-| Now and then: dialog, sheet, toast | The preset for that surface |
-| Rarely and for the first time: success, first run | Can be expressive, up to `slower` |
+</Section>
 
-## Rules
+<Section title="Easings" description="Arriving decelerates, leaving accelerates, moving does both.">
 
-- **Move the picture, not the layout.** Animate `transform` and `opacity`, never width, height or margins.
-- **Nothing appears from a point.** Start from scale 0.95 or a shift of 8–16, not from zero.
-- **A popover grows out of its own button; a dialog grows from the centre.**
-- **Leaving is shorter than arriving,** and uses the `exit` curve.
-- **A group enters once.** Stagger only rare appearances, and the whole group within 300 ms.
-- **Reduced motion** (`prefers-reduced-motion`): no movement, only a 100 ms fade. Every component uses `motion-reduce:` or `motion-safe:`.
+<EasingCurves />
 
-## Words
+</Section>
 
-How to say it, and what it is called.
+<Section title="When to animate" description="The more often people see it, the less it moves.">
 
-| Say | Term |
-|---|---|
-| Fades in, fades out | fade in / fade out |
-| Slides in from the bottom or side | slide in |
-| Grows | scale in |
-| Comes out of its button | origin-aware |
-| One after another, like steps | stagger |
-| Opens like an accordion | expand / collapse |
-| One fades out, the other fades in | crossfade |
-| Flows from one shape into another | morph |
-| Sinks a little when pressed | press feedback |
-| Swipe to close | swipe to dismiss |
-| Stretches and springs back at the edge | rubber-banding |
-| Background moves slower than the front | parallax |
+<DocTable
+  head={['How often', 'What to do']}
+  kinds={['text', 'muted']}
+  rows={[
+    ['Hundreds of times a day, from the keyboard', 'No animation, or colour only in `fast`'],
+    ['Dozens of times: hover, moving through a list', 'Colour and opacity in `fast`'],
+    ['Now and then: dialog, sheet, toast', 'The preset for that surface'],
+    ['Rarely and for the first time: success, first run', 'Can be expressive, up to `slower`'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Rules">
+
+<DocTable
+  head={['Rule', 'Why']}
+  kinds={['text', 'muted']}
+  rows={[
+    ['Move the picture, not the layout', 'Animate `transform` and `opacity`, never width, height or margins'],
+    ['Nothing appears from a point', 'Start from scale 0.95 or a shift of 8–16, not from zero'],
+    ['A popover grows out of its own button; a dialog grows from the centre', 'Motion shows where a surface came from'],
+    ['Leaving is shorter than arriving', 'And uses the `exit` curve'],
+    ['A group enters once', 'Stagger only rare appearances, and the whole group within 300 ms'],
+  ]}
+/>
+
+<Callout tone="note" title="Reduced motion">
+With `prefers-reduced-motion` there is no movement, only a 100 ms fade. Every component uses `motion-reduce:` or `motion-safe:`. Turn on Reduce motion in the blocks above to see it.
+</Callout>
+
+</Section>
+
+<Section title="Words" description="How to say it, and what it is called.">
+
+<DocTable
+  head={['Say', 'Term']}
+  kinds={['text', 'token']}
+  rows={[
+    ['Fades in, fades out', 'fade in / fade out'],
+    ['Slides in from the bottom or side', 'slide in'],
+    ['Grows', 'scale in'],
+    ['Comes out of its button', 'origin-aware'],
+    ['One after another, like steps', 'stagger'],
+    ['Opens like an accordion', 'expand / collapse'],
+    ['One fades out, the other fades in', 'crossfade'],
+    ['Flows from one shape into another', 'morph'],
+    ['Sinks a little when pressed', 'press feedback'],
+    ['Swipe to close', 'swipe to dismiss'],
+    ['Stretches and springs back at the edge', 'rubber-banding'],
+    ['Background moves slower than the front', 'parallax'],
+  ]}
+/>
+
+</Section>
+
+</div>

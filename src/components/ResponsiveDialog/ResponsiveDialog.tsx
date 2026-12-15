@@ -1,0 +1,44 @@
+import { useSyncExternalStore, type ReactNode } from 'react';
+import type { ModalOverlayProps } from 'react-aria-components';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '../Modal/Modal';
+import { Sheet } from '../Sheet/Sheet';
+
+const QUERY = '(min-width: 768px)';
+const subscribe = (cb: () => void) => { const m = matchMedia(QUERY); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
+/** True from 768 px. Server render assumes desktop. */
+export function useIsDesktop() {
+  return useSyncExternalStore(subscribe, () => matchMedia(QUERY).matches, () => true);
+}
+
+export interface ResponsiveDialogProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
+  /** Figma "Title". */
+  title: ReactNode;
+  description?: ReactNode;
+  children?: ReactNode;
+  /** Buttons, primary last. On a phone they stack full width at the bottom of the sheet. */
+  footer?: ReactNode;
+}
+
+/**
+ * Figma Responsive Dialog pattern: one content, two containers. From 768 px a Modal md, below it a Sheet attached with
+ * `Detent = fit`. Use it for short tasks that must work on both: confirm, rename, pick one option.
+ */
+export function ResponsiveDialog({ title, description, children, footer, ...props }: ResponsiveDialogProps) {
+  const desktop = useIsDesktop();
+  if (desktop) {
+    return (
+      <Modal size="md" {...props}>
+        <ModalHeader description={description}>{title}</ModalHeader>
+        <ModalBody>{children}</ModalBody>
+        {footer && <ModalFooter>{footer}</ModalFooter>}
+      </Modal>
+    );
+  }
+  return (
+    <Sheet variant="attached" detents={['fit']} {...props}>
+      <Sheet.Header description={description}>{title}</Sheet.Header>
+      <Sheet.Body>{children}</Sheet.Body>
+      {footer && <div className="flex flex-col-reverse gap-8 px-24 pb-36 [&>*]:w-full">{footer}</div>}
+    </Sheet>
+  );
+}

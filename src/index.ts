@@ -104,6 +104,10 @@ export { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePicker
 export { Card, type CardProps, type CardHeaderProps, type CardVariant, type CardOrientation } from './components/Card/Card';
 export { ItemCard, ItemCardGroup, type ItemCardProps, type ItemCardGroupProps, type ItemCardVariant, type ItemCardGroupLayout } from './components/ItemCard/ItemCard';
 export { Image, type ImageProps, type ImageAspectRatio, type ImageState } from './components/Image/Image';
+export { ImageViewer, ViewerButton, type ImageViewerProps, type ImageViewerItem, type ViewerButtonProps } from './components/ImageViewer/ImageViewer';
+export { PhotoGrid, type PhotoGridProps, type PhotoGridItem } from './components/PhotoGrid/PhotoGrid';
+export { AudioPlayer, MediaSeekBar, formatMediaTime, type AudioPlayerProps, type MediaSeekBarProps } from './components/AudioPlayer/AudioPlayer';
+export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
@@ -176,3 +180,6 @@ export type { MostActiveDaysCardProps, DayRings } from './components/MostActiveD
 export { SankeyChartCard, type SankeyChartCardProps, type SankeyNode, type SankeyLink } from './components/SankeyChartCard/SankeyChartCard';
 export { HeatmapChartCard, type HeatmapChartCardProps, type HeatmapRow, type HeatmapCell } from './components/HeatmapChartCard/HeatmapChartCard';
 export { ContributionsCard, type ContributionsCardProps, type ContributionLevel, type ContributionsPeriod } from './components/ContributionsCard/ContributionsCard';
+export { PullToRefresh, PullToRefreshIndicator, type PullToRefreshProps, type PullToRefreshIndicatorProps, type PullToRefreshState } from './components/PullToRefresh/PullToRefresh';
+export { ResponsiveDialog, useIsDesktop, type ResponsiveDialogProps } from './components/ResponsiveDialog/ResponsiveDialog';
+export { Passcode, type PasscodeProps, type PasscodeState, type PasscodeLength } from './components/Passcode/Passcode';
