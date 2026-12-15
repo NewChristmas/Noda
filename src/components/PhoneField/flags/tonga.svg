@@ -1,0 +1,19 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_183260_23205)">
+<rect width="24" height="24" fill="#C10000"/>
+<path d="M0 0H13.12V10.5H0V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path d="M5.4 1.64H7.49V8.97H5.4V1.64Z" fill-rule="evenodd" clip-rule="evenodd" fill="#C10000"/>
+<path d="M10.11 4.26V6.35H2.78V4.26H10.11Z" fill-rule="evenodd" clip-rule="evenodd" fill="#C10000"/>
+<use xlink:href="#stroke0_183260_23205" fill="#C10000"/>
+<use xlink:href="#stroke0_183260_23205" fill="#C10000"/>
+<use xlink:href="#stroke1_183260_23205" fill="#C10000"/>
+<use xlink:href="#stroke1_183260_23205" fill="#C10000"/>
+</g>
+<defs>
+<clipPath id="clip0_183260_23205">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+<path id="stroke0_183260_23205" d="M7.62 1.62L7.62 9H5.31V1.62L7.62 1.62Z"/>
+<path id="stroke1_183260_23205" d="M10.15 6.46L2.77 6.46L2.77 4.15L10.15 4.15V6.46Z"/>
+</defs>
+</svg>
