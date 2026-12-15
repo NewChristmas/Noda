@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Hero, Section } from '../../.storybook/blocks';
+import { Mapping, Palette, SemanticColors } from './FoundationsDemo';
+
+<Meta title="Foundations/Colors" />
+
+<Hero
+  title="Colors"
+  description="A neutral ramp, one black accent and status colors that only carry meaning. Components use semantic tokens; the palette stays underneath."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="How to use" description="Pick the role, not the color. Every semantic token has a Light and a Dark value, so a screen switches theme with one attribute.">
+
+<Mapping figma="bg/status/info-subtle" code="bg-status-info-subtle" />
+
+<Callout tone="tip">Set `data-theme="dark"` on `<html>` or on any element. Everything inside follows it.</Callout>
+
+</Section>
+
+<Section title="Backgrounds" description="Surfaces, fills of controls, status fills and state layers.">
+<SemanticColors group="background-color" />
+</Section>
+
+<Section title="Text" description="Three text roles for reading: primary, secondary, tertiary. The rest are for links, status and text on fills.">
+<SemanticColors group="text-color" />
+</Section>
+
+<Section title="Icons">
+<SemanticColors group="color-icon" />
+</Section>
+
+<Section title="Borders" description="Hairlines for information, a focus ring for keyboard users.">
+<SemanticColors group="border-color" />
+</Section>
+
+<Section title="Palette" description="Primitives behind the semantic tokens. Internal, as in Figma: do not use them in product code.">
+<Palette />
+</Section>
+
+</div>

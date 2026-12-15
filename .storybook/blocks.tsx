@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { Canvas, Story } from '@storybook/addon-docs/blocks';
 import { CheckCircle, Info, Lightbulb, Warning, WarningOctagon, XCircle } from 'lucevias';
 import { Kbd } from '../src/components/Kbd/Kbd';
@@ -54,7 +54,7 @@ export function Hero({ title, description, status, updated, of, preview, preview
   status?: keyof typeof statuses;
   /** Free text, for example "November 2026". */
   updated?: string;
-  of?: Parameters<typeof Story>[0]['of'];
+  of?: ComponentProps<typeof Story>['of'];
   preview?: ReactNode;
   /** Height in px of the story frame; overrides the story's `iframeHeight`. Size it to fit the component whole. */
   previewHeight?: number;
@@ -164,7 +164,7 @@ export function Callout({ tone = 'note', title, children }: { tone?: keyof typeo
  * (with "Show code"); without `of` the children are shown as they are. `surface`: subtle (default), plain, inverse.
  */
 export function Frame({ of, caption, surface = 'subtle', children }: {
-  of?: Parameters<typeof Canvas>[0]['of'];
+  of?: ComponentProps<typeof Canvas>['of'];
   caption?: ReactNode;
   surface?: 'subtle' | 'plain' | 'inverse';
   children?: ReactNode;

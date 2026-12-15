@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DocTable, Hero, Section } from '../.storybook/blocks';
+import { Mapping } from './foundations/FoundationsDemo';
+import * as Content from './patterns/2-Content.stories';
+
+<Meta title="Getting started" />
+
+export const Doc = ({ to, children }) => <a data-doc-link href={`?path=/docs/${to}`} target="_top">{children}</a>;
+export const Out = ({ href, children }) => <a data-doc-link href={href} target="_blank" rel="noreferrer">{children}</a>;
+
+<Hero
+  title="Noda UI"
+  description="An accessible React design system for payment and banking apps, on phones and desktop. Every component mirrors its page in the Noda UI Figma file: the same names, tokens and states."
+  updated="December 2026"
+  of={Content.CardWithRows}
+  previewHeight={560}
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Install" description="React 18 or later. Noda ships compiled CSS, so the app needs no CSS tooling.">
+
+```bash
+npm install noda-ui lucevias
+```
+
+`lucevias` is the Noda icon set. Load the Inter, Google Sans Flex and Google Sans Code fonts in the app.
+
+</Section>
+
+<Section title="Set up the app" description="Three lines, once, at the root.">
+
+```tsx
+// main.tsx
+import 'noda-ui/styles.css';
+import { TooltipProvider } from 'noda-ui';
+
+root.render(
+  <TooltipProvider>
+    <App />
+  </TooltipProvider>,
+);
+```
+
+```html
+<html data-theme="light" data-shape="default">
+```
+
+<Callout tone="tip">Import `noda-ui/styles.css` before your own styles, so your overrides win.</Callout>
+
+</Section>
+
+<Section title="Use a component" description="Figma properties are props. Code may offer more than Figma, never less.">
+
+<Mapping figma="Variant=primary, Size=md" code={'variant="primary" size="md"'} />
+
+```tsx
+import { Button, TextField } from 'noda-ui';
+import { PaperPlaneRight } from 'lucevias';
+
+export function SendForm() {
+  return (
+    <form className="flex items-end gap-12">
+      <TextField label="Recipient" description="Name or card number" isRequired />
+      <Button variant="primary" size="md"><PaperPlaneRight />Send</Button>
+    </form>
+  );
+}
+```
+
+</Section>
+
+<Section title="Style with tokens" description="Utility classes read like the Figma variables. Use semantic tokens; primitives stay internal.">
+<DocTable
+  head={['Figma', 'Code']}
+  kinds={['token', 'token']}
+  rows={[
+    ['bg/status/info-subtle', 'bg-status-info-subtle'],
+    ['text/secondary', 'text-secondary'],
+    ['spacing/16', 'p-16, gap-16'],
+    ['radius/12', 'rounded-12'],
+    ['Paragraph/P2 · Medium', 'text-p2 font-medium'],
+    ['Elevation/Level 2', 'shadow-2'],
+    ['shape button/container', 'rounded-(--shape-button-container)'],
+  ]}
+/>
+</Section>
+
+<Section title="What's inside">
+<DocTable
+  head={['Section', 'What you find']}
+  kinds={['text', 'muted']}
+  rows={[
+    [<Doc to="foundations-colors--docs">Foundations</Doc>, 'Colors, typography, spacing and radius, elevation, shape, motion'],
+    [<Doc to="patterns-principles--docs">Patterns</Doc>, 'How components make a screen: headers, content, actions, sheets, states, forms, desktop'],
+    ['Components', 'Grouped by purpose, from Buttons to AI. Each has Specs, Guidelines and Accessibility'],
+  ]}
+/>
+</Section>
+
+<Section title="Links">
+<DocTable
+  head={['Resource', 'Link']}
+  kinds={['text', 'text']}
+  rows={[
+    ['Source code', <Out href="https://github.com/NewChristmas/Noda">github.com/NewChristmas/Noda</Out>],
+    ['npm package', <Out href="https://www.npmjs.com/package/noda-ui">npmjs.com/package/noda-ui</Out>],
+    ['Figma file', <Out href="https://www.figma.com/design/6OXGwsCQhdMBEG1Gp0u5ED/">Noda UI in Figma</Out>],
+    ['Changelog', <Out href="https://github.com/NewChristmas/Noda/blob/main/CHANGELOG.md">CHANGELOG.md</Out>],
+  ]}
+/>
+</Section>
+
+</div>

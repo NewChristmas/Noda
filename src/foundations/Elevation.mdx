@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocTable, Hero, Section } from '../../.storybook/blocks';
+import { ElevationLevels } from './FoundationsDemo';
+
+<Meta title="Foundations/Elevation" />
+
+<Hero
+  title="Elevation"
+  description="Four shadow levels for things that float above the page. Depth inside a page comes from tone, not shadows."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Levels">
+<ElevationLevels />
+</Section>
+
+<Section title="When to use">
+<DocTable
+  head={['Level', 'Use']}
+  kinds={['token', 'muted']}
+  rows={[
+    ['shadow-1', 'Raised parts inside a control: the thumb of Segmented Control, Slider, Tabs; elevated Card'],
+    ['shadow-2', 'Small floating surfaces: Tooltip, chart tooltip, Toolbar, Prompt Input'],
+    ['shadow-3', 'Menus and panels over content: Popover, Toast, Action Bar, Emoji Picker, FAB'],
+    ['shadow-4', 'The top layer: Modal'],
+  ]}
+/>
+</Section>
+
+</div>

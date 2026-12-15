@@ -8,7 +8,7 @@ import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
 // Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
-    if ((e.target as Element | null)?.closest?.('a[href]')) e.preventDefault();
+    if ((e.target as Element | null)?.closest?.('a[href]:not([data-doc-link])')) e.preventDefault(); // docs links opt out
   }, true);
   document.addEventListener('submit', (e) => e.preventDefault(), true);
 }
@@ -35,6 +35,8 @@ const preview: Preview = {
   ],
   parameters: {
     layout: 'centered',
+    // Reading order: start, foundations, patterns, then components by purpose.
+    options: { storySort: { order: ['Getting started', 'Foundations', ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion'], 'Patterns', '*'] } },
     // axe violations fail the story tests (npm test).
     a11y: { test: 'error' },
     docs: {

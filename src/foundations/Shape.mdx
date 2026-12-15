@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocTable, Hero, Section } from '../../.storybook/blocks';
+import { ShapeModes } from './FoundationsDemo';
+
+<Meta title="Foundations/Shape" />
+
+<Hero
+  title="Shape"
+  description="Four shape modes change every corner at once. Each component part has its own shape token, so a mode can round a button without rounding a table."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Modes" description="Set `data-shape` on `<html>` or on any element.">
+<ShapeModes />
+</Section>
+
+<Section title="Tokens">
+<DocTable
+  head={['Pattern', 'Example', 'Class']}
+  kinds={['muted', 'token', 'token']}
+  rows={[['shape/component/part', 'button/container', 'rounded-(--shape-button-container)']]}
+/>
+</Section>
+
+</div>

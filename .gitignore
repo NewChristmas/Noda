@@ -7,3 +7,9 @@ playwright-report
 test-results
 .claude
 promo
+
+# Working notes and agent files: local only, not part of the published system
+ROADMAP.md
+.claude/
+CLAUDE.md
+AGENTS.md

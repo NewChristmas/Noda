@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocTable, Hero, Section } from '../../.storybook/blocks';
+import { Mapping, TypeScale } from './FoundationsDemo';
+
+<Meta title="Foundations/Typography" />
+
+<Hero
+  title="Typography"
+  description="Google Sans Flex for headings, Inter for interface text, Google Sans Code for code and figures. Hierarchy comes from size and color, not from heavy weights."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Typefaces">
+<DocTable
+  head={['Role', 'Family', 'Class']}
+  kinds={['text', 'text', 'token']}
+  rows={[
+    ['Headings', 'Google Sans Flex', 'font-heading'],
+    ['Interface and body', 'Inter', 'font-body'],
+    ['Code, keys, figures', 'Google Sans Code', 'font-code'],
+  ]}
+/>
+</Section>
+
+<Section title="Type scale" description="Headings H1–H5, paragraphs P1–P3, captions C1–C4. Each class sets size, line height and weight together.">
+
+<Mapping figma="Paragraph/P2 · Medium" code="text-p2 font-medium" />
+
+<TypeScale />
+</Section>
+
+</div>

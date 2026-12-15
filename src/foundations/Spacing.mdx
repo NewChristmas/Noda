@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Hero, Section } from '../../.storybook/blocks';
+import { Mapping, RadiusScale, SpacingScale } from './FoundationsDemo';
+
+<Meta title="Foundations/Spacing and radius" />
+
+<Hero
+  title="Spacing and radius"
+  description="One scale for padding and gaps, one for corners. In code one unit is one pixel, so the class reads like the Figma variable."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Spacing" description="Padding and gaps come only from these steps.">
+
+<Mapping figma="spacing/16" code="p-16, gap-16" />
+
+<SpacingScale />
+</Section>
+
+<Section title="Radius" description="Components take their corners from shape tokens, which point at these steps.">
+
+<Callout tone="tip">Nested corners are concentric: inner radius = outer radius − padding. The `nested-radius` utility does the math.</Callout>
+
+<RadiusScale />
+</Section>
+
+</div>
