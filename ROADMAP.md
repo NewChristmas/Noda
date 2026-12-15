@@ -294,7 +294,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 - [ ] 6. Из ревью кода (ещё не проверено в Figma): размер иконки Close Button, цвет текста Badge warning, семантический токен «warning strong» для жёлтых Badge и Notification, disabled у Color Area и Color Slider.
   - [x] Close Button: иконка 16 / 20 / 20, как в коде (2026-12-15).
   - [x] Color Area и Color Slider: `State=disabled` 50 % в Figma и `data-disabled:opacity-50` в коде (2026-12-15).
-  - [x] Badge solid и Notification primary warning (2026-12-15): новая переменная `bg/status/warning-strong` (yellow/500 в обеих темах), текст `color/neutral/50`, 5.07:1. В коде `bg-status-warning-strong`. Привязку в Figma делает сессия components.
+  - [x] Badge solid и Notification primary warning (2026-12-15): новая переменная `bg/status/warning-strong` (yellow/500 в обеих темах), текст `color/neutral/50`, 5.07:1. В коде `bg-status-warning-strong`. В Figma привязано: Badge solid (2 варианта), Notification primary (6).
   - [ ] Решить: добавить `text/on-warning-strong` (белый в обеих темах), чтобы текст не ссылался на примитив. `text/on-color` в Dark тёмный (3.54:1), не подходит.
   - [ ] Code syntax в Figma у semantic — `var(--bg-status-…)`, а в tokens.css `--background-color-status-…`. Выровнять.
 - Не в зоне компонентов: на странице • Colors карточки контраста для одной пары расходятся (13.5 и 7.7; 10.1 и 5.1); страницы Motion пустые.
