@@ -266,12 +266,12 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 ### F.2. Переменные (сессия variables)
 
-Аудит сделан, план ждёт одобрения.
+Аудит сделан; P1–P4 выполнены 2026-12-15 (одобрено пользователем), `tokens.css` синхронизирован.
 
-1. **P1. Описания** для 440 переменных (primitives, radius, spacing, typography, shape, `theme/name`). Только метаданные.
-2. **P2. Примитивы `radius/6`, `/10`, `/14`** и алиасы на них для сырых значений в `shape`. Значения 3 (`carousel-dot`) и 15 (`input-addon`) — вероятно, ошибки компонентов, передать в сессию components.
-3. **P3. `chart/series-1…6` → алиасы на примитивы** (blue/500, orange/400, teal/400, indigo/500, lime/400, magenta/400), для Dark — ступень светлее. Цвета графиков сдвинутся — одобрить отдельно.
-4. **P4. Typography скрыта от публикации целиком** — выяснить, намеренно ли; если нет, открыть.
+1. ✅ **P1. Описания** — у всех 445 переменных (2026-12-15).
+2. ✅ **P2. Примитивы `radius/6`, `/10`, `/14`** — добавлены, 14 переменных `shape` (Default) стали алиасами (2026-12-15). Остались значения не по шкале: `input-addon/container` = 15, `carousel-dot/container` = 3 — решить с сессией components.
+3. ✅ **P3. `chart/series-1…6` → алиасы** (2026-12-15): Light blue/500, orange/400, teal/500, indigo/500, lime/500, magenta/400; Dark blue/400, orange/300, teal/300, indigo/400, lime/300, magenta/300. Teal и lime взяты 500, а не 400: у 400 контраст 2.9:1, нужно ≥ 3:1. Цвета графиков немного сдвинулись.
+4. ✅ **P4. Typography скрыта намеренно** — 16 из 17 текстовых стилей привязаны к её переменным; не трогаем.
 5. **P5. Плотность (Compact / Default / Comfortable)** — отложено: нужна схема как у `shape` (токены на компонент), предложить отдельно.
 6. **Имена в `shape`:** `segment/*` рядом с `segmented-control/*`; AI-компоненты без префикса (`context`, `trace`, `confirmation`, `bubble`, `stack-trace`, `inline-citation`, `model-selector`) — решить при следующей ревизии.
 7. **Основной цвет — чёрный, а не синий info (решение пользователя 2026-12-14).** В Figma сделано: пользователь заменил шкалу `neutral` (#fff…#171717); заведены `bg/accent`, `bg/accent-subtle`, `bg/accent-muted`, `bg/state/accent-hover`, `bg/state/accent-pressed`, `text/accent`, `icon/accent`, `border/accent` (Light `neutral/900`, Dark `neutral/50`; subtle 100/800, muted 200/700, hover 800/200, pressed 700/300). Все компоненты, где info был основным цветом (кнопки, FAB, чекбоксы, радио, свитчи, слайдеры, вкладки, выбранные пункты, каретка, календарь, прогресс, Notification/Spinner `Color=accent` и др.), перепривязаны на `accent`. Синий info остался только у статусов: Alert, Badge, документация. Текст на заливке — прежний `text/on-color`.
@@ -279,6 +279,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
    - Полный аудит 2026-12-14 (все страницы, включая экземпляры и сцены): статусные токены (`status/*`, `state/info|success|danger|warning-*`) остались только там, где есть статус по смыслу: ошибка и invalid, опасное действие (danger-кнопки, «Hold to delete», удаление в меню), online/busy/away, тренд, прогресс и метр со статусом, обязательное поле, счётчик непрочитанного, Alert, Badge и Notification нужного цвета, документация. Снято со статусов: ручные синие переопределения в экземплярах (Toggle Button, Toolbar, Tree, Timeline, Cascader, List Box и др.); обводки выбранного (Checkbox/Radio Button, Card, Dropzone drag over) → `border/accent`; Badge `Color=accent` → accent; линия «сейчас» в Agenda → `bg/accent`; сердце в Rating → `accent/red/500`; цвет типа файла в Chat Attachment и Prompt Input Token → палитра `accent/*`; дуотон иконок → `bg/accent-muted`.
    - `border/focus` теперь нейтральный (Light `neutral/900`, Dark `neutral/50`): кольца фокуса и рамки полей в фокусе чёрные; у кольца зазор 2 px `bg/primary`, поэтому на чёрной кнопке его видно.
    - [x] Ссылки (`text/link/*`) и `icon/illustration` остаются синими — решено 2026-12-14. Alert `Status=accent` оставлен синим как информационный статус.
+8. [ ] `spacing/28` и `spacing/44` стоят в конце коллекции — перетащить вручную в панели Variables (Plugin API порядок не меняет).
 
 ### F.3. Компоненты (сессия components)
 
@@ -316,17 +317,25 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 
 Состояние: паттерны кита есть только в шаблонах. На страницах компонентов `Anatomy callout` / `Measurement` / `Spacing area` не используются нигде; `Touch target` — только Button, Icon Button, Close Button; контраст на ~150 страницах — таблица (только Light, без порогов, нетекстовые пары вперемешку), `Contrast pair` — на 5 страницах, все `Kind=Text, Use=Body text`.
 
-- [ ] **P0. Устаревший текст в доках** (только замена текста, ~95 страниц):
-  - [ ] `radius/*` → `shape/*` (~76 страниц) по именам из коллекции `shape`.
-  - [ ] Старые имена (~23 страницы): `CloseButton`, `ComboBox`/`ListBox`, `DatePicker`/`TimePicker`, `ColorPicker`/`ColorSwatchPicker`, `AlertDialog`, `ScrollShadow`. Решить: идентификаторы в колонках кода оставлять или менять.
-  - [ ] `bg/strong` на Rating, Slider, Scroll — сверить нужный токен с сессией variables.
-- [ ] **P1. Accessibility интерактивных компонентов** (~40 страниц: кнопки, формы, выбор, навигация):
-  - [ ] Кит: у `Contrast pair` нет свойства Theme — добавить вариант `Theme=Light/Dark`.
-  - [ ] Таблицы контраста → `Contrast pair`, Light и Dark; нетекстовые — `Kind=Non-text`, Use «UI components», 3:1 / Lc 45. Пересекается с F.3 п. 2 (те же карточки на Button, Icon Button, Link, Spinner, Close Button, Kbd) — делает одна сессия, предлагаю docs.
-  - [ ] `Touch target` вместо текстового списка: Checkbox, Radio, Switch, Avatar, Chip; новый раздел у остальных интерактивных.
-  - [ ] Separator: пустой раздел Contrast.
+- [x] **P0. Устаревший текст в доках** (только замена текста, ~95 страниц):
+  - [x] `radius/*` → `shape/*` (~76 страниц) по именам из коллекции `shape`.
+  - [x] Старые имена (~23 страницы): `CloseButton`, `ComboBox`/`ListBox`, `DatePicker`/`TimePicker`, `ColorPicker`/`ColorSwatchPicker`, `AlertDialog`, `ScrollShadow`. Решить: идентификаторы в колонках кода оставлять или менять.
+  - [x] `bg/strong` на Rating, Slider, Scroll — сверить нужный токен с сессией variables. — Slider и Scroll остаются на `bg/strong`: компоненты привязаны к нему (2026-12-15).
+- [x] **P1. Accessibility интерактивных компонентов** (~40 страниц: кнопки, формы, выбор, навигация):
+  - [x] Кит: у `Contrast pair` нет свойства Theme — добавить вариант `Theme=Light/Dark`.
+  - [x] Таблицы контраста → `Contrast pair`, Light и Dark; нетекстовые — `Kind=Non-text`, Use «UI components», 3:1 / Lc 45. Пересекается с F.3 п. 2 (те же карточки на Button, Icon Button, Link, Spinner, Close Button, Kbd) — делает одна сессия, предлагаю docs.
+  - [x] `Touch target` вместо текстового списка: Checkbox, Radio, Switch, Avatar, Chip; новый раздел у остальных интерактивных.
+  - [x] Separator: пустой раздел Contrast.
 - [ ] **P2. Specs ключевых ~15 компонентов:** выноски анатомии + размеры с токенами (Button, Text Field, Checkbox, Radio, Switch, Select, Tabs, Chip, Badge, Avatar, Tooltip, Modal, Alert, Toast, Card). ~75 разделов «Anatomy» сейчас — только Canvas.
+  - [x] Anatomy с выносками и легендой на 15 страницах (2026-12-15).
+  - [ ] Измерительные выноски (redlines) на всех 15; таблицы Sizes на Select, Tabs, Tooltip, Modal, Alert, Toast, Card.
 - [ ] **P3. Остальное:** контраст на неинтерактивных страницах (графики, AI, data display); Do/don't в Guidelines (сейчас ~25 страниц); доки для Blur Crossfade, Gradient Text, Scroll Progress, Voice Capture, Voice Orb (после сессии animations).
+- F.4 сделано 2026-12-15 (P0: 168 страниц; P1: 59 страниц). Версии Figma: «Docs F.4: P0 text + P1 contrast pairs», «Docs F.4: touch targets, anatomy, Patterns page»; откат — «Before docs update (F.4)». Найдено для других сессий:
+  - [ ] Photo Grid, Audio Player, Video Player в доках на `radius/16` — для них нет shape-токенов.
+  - [ ] Modal: Close Button привязан к `radius/16`, а не к shape-токену.
+  - [ ] APCA в Dark ниже цели: `text/on-color` на `bg/status/danger` Lc 42; `text/status/danger` на `danger-subtle` Lc 39; `text/link/default` Lc 43.
+  - [ ] `text/placeholder` слишком контрастный: 7.8:1 Light, 14.2:1 Dark.
+  - [ ] Карточки контраста Primary у Button и Icon Button считают пару на `bg/status/info`, а кнопка уже на `bg/accent` — пересчитать.
 - Порядок: P0 целиком → пилот P1+P2 на Checkbox со скриншотами → раскатка.
 
 ### F.5. Анимация (сессия animations)
@@ -368,7 +377,7 @@ Chat Message, Chat Message Actions, Chat Conversation, Chat List View, Chat Load
 - [x] Волна 2 (2026-12-14): 1.3 поиск лупой, 1.4 фильтры чипами под шапкой (один ряд с прокруткой), 1.5 вкладки разделов; 4.4 лист действий, 4.5 лист правки и «Leave without saving?» поверх листа (живой); 5.6 ничего не нашлось, 5.7 «Show N more» (живой); 6.2 выбор одного с ценой справа; 7.2 запись в панели справа (живой). 7.1 стал живым: «Select all 128», экспорт CSV, удаление с «Undo».
 - [ ] Волна 3 по мере надобности: шапка «чей это экран» (профиль), лента карточек, лист со списком, онбординг по шагам, запрос разрешения, итог заказа.
 - [ ] `Screen` / `Island` (`src/patterns/Screen.tsx`) — только для историй. Если островок с заголовком понадобится в продуктах — свойство `Card`, а не новый компонент.
-- [ ] Страница Patterns в Figma с теми же номерами (сессия component docs, после одобрения).
+- [x] Страница Patterns в Figma с теми же номерами (сессия component docs, после одобрения). — сделано 2026-12-15: страница «• Patterns», 25 паттернов 1.1–7.2, только текст; превью экранов нет.
 
 ### 14.2. Мобильный слой (P1)
 - [x] Tab Bar: `Navbar variant="tab-bar"` + `TabBarItem`. Добавлен `notification` у `TabBarItem` (число → счётчик, 99+; `true` → точка; читалка слышит «Payments 3 new»), история Tab Bar Notifications + тест. В Figma свойства пока нет — передано в сессию components.

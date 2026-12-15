@@ -302,12 +302,12 @@
   --color-accent-indigo-700: var(--noda-indigo-700);
   --color-accent-indigo-800: var(--noda-indigo-800);
   --color-accent-indigo-900: var(--noda-indigo-900);
-  --color-chart-series-1: #0284c7;
-  --color-chart-series-2: #ea580c;
-  --color-chart-series-3: #0d9488;
-  --color-chart-series-4: #6366f1;
-  --color-chart-series-5: #65a30d;
-  --color-chart-series-6: #ec4899;
+  --color-chart-series-1: var(--noda-blue-500);
+  --color-chart-series-2: var(--noda-orange-400);
+  --color-chart-series-3: var(--noda-teal-500);
+  --color-chart-series-4: var(--noda-indigo-500);
+  --color-chart-series-5: var(--noda-lime-500);
+  --color-chart-series-6: var(--noda-magenta-400);
   --noda-shadow-key: color-mix(in srgb, var(--noda-neutral-900) 16%, transparent);
   --noda-shadow-ambient: color-mix(in srgb, var(--noda-neutral-900) 8%, transparent);
   --background-color-accent: var(--noda-neutral-900);
@@ -325,8 +325,11 @@
   --radius-1: 1px;
   --radius-2: 2px;
   --radius-4: 4px;
+  --radius-6: 6px;
   --radius-8: 8px;
+  --radius-10: 10px;
   --radius-12: 12px;
+  --radius-14: 14px;
   --radius-16: 16px;
   --radius-20: 20px;
   --radius-24: 24px;
@@ -608,7 +611,7 @@
   --shape-button-container: var(--radius-16);
   --shape-close-button-container: var(--radius-16);
   --shape-icon-button-container: var(--radius-16);
-  --shape-checkbox-box: 6px;
+  --shape-checkbox-box: var(--radius-6);
   --shape-input-container: var(--radius-16);
   --shape-radio-button-container: var(--radius-16);
   --shape-switch-container: var(--radius-20);
@@ -627,7 +630,7 @@
   --shape-fab-container-lg: var(--radius-24);
   --shape-action-bar-container: var(--radius-20);
   --shape-button-group-container: var(--radius-16);
-  --shape-button-group-slot: 14px;
+  --shape-button-group-slot: var(--radius-14);
   --shape-emoji-reaction-button-container: var(--radius-80);
   --shape-pressable-feedback-container: var(--radius-12);
   --shape-toggle-button-container: var(--radius-16);
@@ -710,9 +713,9 @@
   --shape-segmented-control-container-sm: var(--radius-12);
   --shape-segmented-control-container-md: var(--radius-16);
   --shape-segmented-control-container-lg: var(--radius-16);
-  --shape-segment-container-sm: 10px;
-  --shape-segment-container-md: 14px;
-  --shape-segment-container-lg: 14px;
+  --shape-segment-container-sm: var(--radius-10);
+  --shape-segment-container-md: var(--radius-14);
+  --shape-segment-container-lg: var(--radius-14);
   --shape-breadcrumb-item-container: var(--radius-4);
   --shape-floating-toc-trigger-container: var(--radius-8);
   --shape-floating-toc-content-container: var(--radius-16);
@@ -755,8 +758,8 @@
   --shape-color-thumb-container: var(--radius-80);
   --shape-color-swatch-container-sm: var(--radius-4);
   --shape-color-swatch-color-sm: var(--radius-8);
-  --shape-color-swatch-container-md: 6px;
-  --shape-color-swatch-color-md: 6px;
+  --shape-color-swatch-container-md: var(--radius-6);
+  --shape-color-swatch-color-md: var(--radius-6);
   --shape-color-swatch-container-lg: var(--radius-12);
   --shape-color-swatch-color-lg: var(--radius-8);
   --shape-color-picker-popover: var(--radius-20);
@@ -776,8 +779,8 @@
   --shape-data-grid-container: var(--radius-20);
   --shape-data-grid-body: var(--radius-16);
   --shape-holo-card-container: var(--radius-20);
-  --shape-holo-card-inset: 14px;
-  --shape-holo-card-chip: 6px;
+  --shape-holo-card-inset: var(--radius-14);
+  --shape-holo-card-chip: var(--radius-6);
   --shape-image-container: var(--radius-20);
   --shape-item-card-container: var(--radius-20);
   --shape-item-card-icon-box: var(--radius-12);
@@ -855,14 +858,14 @@
   --shape-prompt-suggestion-item-container-chip: var(--radius-64);
   --shape-prompt-suggestion-item-container-card: var(--radius-16);
   --shape-prompt-suggestion-item-icon-box: var(--radius-8);
-  --shape-bubble-container: 14px;
+  --shape-bubble-container: var(--radius-14);
   --shape-bubble-reactions: var(--radius-80);
   --shape-trace-line: var(--radius-8);
-  --shape-confirmation-container: 10px;
-  --shape-context-content: 10px;
+  --shape-confirmation-container: var(--radius-10);
+  --shape-context-content: var(--radius-10);
   --shape-stack-trace-frames: var(--radius-8);
-  --shape-inline-citation-content: 10px;
-  --shape-model-selector-input-group: 10px;
+  --shape-inline-citation-content: var(--radius-10);
+  --shape-model-selector-input-group: var(--radius-10);
 }
 
 [data-shape="sharp"] {
