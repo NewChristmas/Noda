@@ -32,7 +32,7 @@ export function HoloCardShader({ colors = 'ember', stir = 0.55, saturation = 0.8
       angle={angle}
       intro={false}
       pointerScope="parent"
-      className="pointer-events-none absolute! inset-0 -z-1"
+      className="pointer-events-none absolute! inset-0 -z-1 rounded-[inherit]"
     />
   );
 }

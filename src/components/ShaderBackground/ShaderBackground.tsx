@@ -80,89 +80,130 @@ export interface ShaderBackgroundProps extends Omit<HTMLAttributes<HTMLDivElemen
 
 /**
  * Base of every Noda background: a WebGL canvas behind the content that fills its container.
- * It renders at a capped pixel ratio, pauses while off screen or in a hidden tab, holds a still frame under
+ * It renders at a capped pixel ratio, pauses while off screen or in a hidden tab, holds a WebGL context only while near the viewport, holds a still frame under
  * reduced motion, and falls back to a CSS background without WebGL. Backgrounds supply a fragment shader and set uniforms in `onFrame`.
  */
 export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false, dpr = 2, fallback, className = '', style, children, containerRef, wakeRef, ...props }: ShaderBackgroundProps) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
   // The loop reads the latest props through this ref, so changing a prop never rebuilds the GL context.
   const live = useRef({ onFrame, speed, paused, dpr });
   live.current = { onFrame, speed, paused, dpr };
   const kick = useRef<() => void>(() => {});
 
   useEffect(() => {
-    const cv = canvas.current;
-    const gl = cv?.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
-    if (!cv || !gl) return;
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error('[noda] shader:', gl.getShaderInfoLog(s));
-      return s;
-    };
-    const program = gl.createProgram()!;
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    // One triangle that covers the whole viewport.
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(program, 'aPos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
+    const box = host.current;
+    if (!box) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    // Browsers keep only ~16 WebGL contexts per page, so a context lives only while the background is near the
+    // viewport; it is released shortly after it leaves and created again (on a fresh canvas) when it returns.
+    let gl: WebGLRenderingContext | null = null;
+    let cv: HTMLCanvasElement | null = null;
+    let raf = 0;
+    let onScreen = false;
+    let time = 0;
+    let last = 0;
+    let releaseTimer = 0;
+    const start = performance.now();
     const locations = new Map<string, WebGLUniformLocation | null>();
+    let program: WebGLProgram | null = null;
+
     const loc = (n: string) => {
-      if (!locations.has(n)) locations.set(n, gl.getUniformLocation(program, n));
+      if (!locations.has(n)) locations.set(n, gl!.getUniformLocation(program!, n));
       return locations.get(n)!;
     };
     const set = (n: string, ...v: number[]) => {
       const l = loc(n);
       if (!l) return;
-      if (v.length === 1) gl.uniform1f(l, v[0]);
-      else if (v.length === 2) gl.uniform2f(l, v[0], v[1]);
-      else if (v.length === 3) gl.uniform3f(l, v[0], v[1], v[2]);
-      else gl.uniform4f(l, v[0], v[1], v[2], v[3]);
+      if (v.length === 1) gl!.uniform1f(l, v[0]);
+      else if (v.length === 2) gl!.uniform2f(l, v[0], v[1]);
+      else if (v.length === 3) gl!.uniform3f(l, v[0], v[1], v[2]);
+      else gl!.uniform4f(l, v[0], v[1], v[2], v[3]);
     };
     const setArray = (n: string, v: Float32Array | number[], size: 1 | 2 | 3 | 4) => {
       const l = loc(n);
       if (!l) return;
-      [gl.uniform1fv, gl.uniform2fv, gl.uniform3fv, gl.uniform4fv][size - 1].call(gl, l, v);
+      const g = gl!;
+      [g.uniform1fv, g.uniform2fv, g.uniform3fv, g.uniform4fv][size - 1].call(g, l, v);
     };
     const setInt = (n: string, v: number) => {
       const l = loc(n);
-      if (l) gl.uniform1i(l, v);
+      if (l) gl!.uniform1i(l, v);
     };
 
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let raf = 0;
-    let onScreen = true;
-    let time = 0;
-    let last = 0;
-    const start = performance.now();
+    const release = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+      if (!cv) return;
+      cv.removeEventListener('webglcontextlost', onLost);
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      cv.remove();
+      cv = null;
+      gl = null;
+      program = null;
+      locations.clear();
+    };
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      release();
+    };
+    const attach = () => {
+      if (gl) return true;
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.className = 'pointer-events-none absolute inset-0 block size-full';
+      const ctx = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+      if (!ctx || ctx.isContextLost()) return false;
+      const compile = (type: number, src: string) => {
+        const sh = ctx.createShader(type)!;
+        ctx.shaderSource(sh, src);
+        ctx.compileShader(sh);
+        if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS) && !ctx.isContextLost()) console.error('[noda] shader:', ctx.getShaderInfoLog(sh));
+        return sh;
+      };
+      const pr = ctx.createProgram()!;
+      ctx.attachShader(pr, compile(ctx.VERTEX_SHADER, VERTEX));
+      ctx.attachShader(pr, compile(ctx.FRAGMENT_SHADER, fragment));
+      ctx.linkProgram(pr);
+      if (!ctx.getProgramParameter(pr, ctx.LINK_STATUS)) {
+        ctx.getExtension('WEBGL_lose_context')?.loseContext();
+        return false;
+      }
+      ctx.useProgram(pr);
+      // One triangle that covers the whole viewport.
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, ctx.createBuffer());
+      ctx.bufferData(ctx.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), ctx.STATIC_DRAW);
+      const aPos = ctx.getAttribLocation(pr, 'aPos');
+      ctx.enableVertexAttribArray(aPos);
+      ctx.vertexAttribPointer(aPos, 2, ctx.FLOAT, false, 0, 0);
+      canvas.addEventListener('webglcontextlost', onLost);
+      box.appendChild(canvas);
+      cv = canvas;
+      gl = ctx;
+      program = pr;
+      return true;
+    };
 
     const resize = () => {
       const ratio = Math.min(devicePixelRatio || 1, live.current.dpr, 2);
-      const w = Math.max(1, Math.round(cv.clientWidth * ratio));
-      const h = Math.max(1, Math.round(cv.clientHeight * ratio));
-      if (cv.width !== w || cv.height !== h) {
-        cv.width = w;
-        cv.height = h;
-        gl.viewport(0, 0, w, h);
+      const w = Math.max(1, Math.round(box.clientWidth * ratio));
+      const h = Math.max(1, Math.round(box.clientHeight * ratio));
+      if (cv!.width !== w || cv!.height !== h) {
+        cv!.width = w;
+        cv!.height = h;
+        gl!.viewport(0, 0, w, h);
       }
       return ratio;
     };
 
     const draw = (now: number) => {
       raf = 0;
-      const { onFrame: frame, speed: s, paused: p } = live.current;
+      if (!gl || !cv) return;
+      const { onFrame: frame, speed: sp, paused: p } = live.current;
       const still = reduce.matches;
       const delta = last ? Math.min(now - last, 64) / 1000 : 0;
       last = now;
-      if (!still && !p) time += delta * s;
+      if (!still && !p) time += delta * sp;
       const ratio = resize();
       set('uResolution', cv.width, cv.height);
       set('uTime', time);
@@ -170,49 +211,50 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
       const more = frame?.({ gl, set, setArray, setInt, time, delta, elapsed: (now - start) / 1000, width: cv.width, height: cv.height, still }) === true;
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!cv.dataset.ready) cv.dataset.ready = '';
-      const running = !still && !p && s !== 0;
+      const running = !still && !p && sp !== 0;
       if (onScreen && !document.hidden && (running || more)) raf = requestAnimationFrame(draw);
       else last = 0;
     };
     // Asks for one frame: after a prop change, a resize, the pointer or coming back on screen.
     const wake = () => {
-      if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(draw);
+      if (raf || !onScreen || document.hidden || !attach()) return;
+      raf = requestAnimationFrame(draw);
     };
     kick.current = wake;
     if (wakeRef) wakeRef.current = wake;
 
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      wake();
-    });
-    io.observe(cv);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        clearTimeout(releaseTimer);
+        if (onScreen) wake();
+        else releaseTimer = window.setTimeout(release, 1500);
+      },
+      { rootMargin: '200px' },
+    );
+    io.observe(box);
     const ro = new ResizeObserver(wake);
-    ro.observe(cv);
+    ro.observe(box);
     document.addEventListener('visibilitychange', wake);
     reduce.addEventListener('change', wake);
-    const lost = (e: Event) => e.preventDefault();
-    cv.addEventListener('webglcontextlost', lost);
-    wake();
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(releaseTimer);
       kick.current = () => {};
       if (wakeRef) wakeRef.current = () => {};
       io.disconnect();
       ro.disconnect();
       document.removeEventListener('visibilitychange', wake);
       reduce.removeEventListener('change', wake);
-      cv.removeEventListener('webglcontextlost', lost);
-      delete cv.dataset.ready;
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      release();
     };
-  }, [fragment]);
+  }, [fragment]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Any prop change redraws (needed when the loop is idle: paused, speed 0 or reduced motion).
   useEffect(() => kick.current());
 
   return (
     <div {...props} ref={containerRef} className={`relative isolate overflow-hidden ${className}`} style={{ background: fallback, ...style } as CSSProperties}>
-      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 -z-1 block size-full" />
+      <div ref={host} aria-hidden className="pointer-events-none absolute inset-0 -z-1 rounded-[inherit]" />
       {children}
     </div>
   );

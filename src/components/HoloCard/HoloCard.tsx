@@ -50,7 +50,8 @@ export function HoloCard({ gradient, patternSrc, maxTilt = 14, hoverScale = 1.05
       onPointerLeave={leave}
       style={{ background: gradient, ...({ '--hc-pattern': patternSrc ? `url("${patternSrc}")` : 'none' } as CSSProperties), ...style }}
       className={[
-        'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
+        // clip-path keeps every layer (the WebGL canvas too) inside the rounded corners while the card is tilted.
+        'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) [clip-path:inset(0_round_var(--shape-holo-card-container))] bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
         orientation === 'portrait' ? 'h-453 w-302' : 'h-286 w-453',
         // Tilt, lift and glare are decoration: they collapse under reduced motion.
         '[transform:perspective(900px)_rotateX(var(--hc-rx,0deg))_rotateY(var(--hc-ry,0deg))_scale(var(--hc-s,1))] transition-transform duration-(--duration-medium) ease-standard motion-reduce:transform-none motion-reduce:transition-none',
@@ -62,17 +63,13 @@ export function HoloCard({ gradient, patternSrc, maxTilt = 14, hoverScale = 1.05
   );
 }
 
-/** Figma "Shine": rainbow and radial glare that follows the pointer. Decorative. */
+/** Figma "Shine": a soft white glare that follows the pointer. It only lightens, so the card keeps its colours. Decorative. */
 HoloCard.Shine = function HoloCardShine() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-1 opacity-[calc(var(--hc-glare,0)*0.4)] mix-blend-color-dodge transition-opacity duration-(--duration-medium) motion-reduce:hidden"
-      style={{
-        background:
-          'radial-gradient(farthest-corner circle at var(--hc-x,50%) var(--hc-y,50%), rgb(255 255 255 / .6), transparent 55%), linear-gradient(115deg, #ff7ab8, #ffd36b, #7bffb2, #6bc7ff, #b48cff)',
-        backgroundBlendMode: 'overlay',
-      }}
+      className="pointer-events-none absolute inset-0 z-1 rounded-[inherit] opacity-[calc(var(--hc-glare,0)*0.5)] mix-blend-soft-light transition-opacity duration-(--duration-medium) motion-reduce:hidden"
+      style={{ background: 'radial-gradient(farthest-corner circle at var(--hc-x,50%) var(--hc-y,50%), rgb(255 255 255 / .9), rgb(255 255 255 / 0) 60%)' }}
     />
   );
 };
@@ -82,15 +79,15 @@ HoloCard.Pattern = function HoloCardPattern() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 opacity-[.06]"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-[.06]"
       style={{ backgroundImage: 'var(--hc-pattern)', backgroundSize: '48px' }}
     />
   );
 };
 
-/** Figma "Inset": a 1 px hairline 8 px from the edge. */
+/** Figma "Inset": a 1 px hairline 8 px from the edge. Its radius is the card radius minus 8 px, so both corners share one centre. */
 HoloCard.Inset = function HoloCardInset() {
-  return <div aria-hidden className="pointer-events-none absolute inset-8 z-1 rounded-(--shape-holo-card-inset) border border-(--noda-neutral-700)" />;
+  return <div aria-hidden className="pointer-events-none absolute inset-8 z-1 rounded-[max(0px,calc(var(--shape-holo-card-container)-8px))] border border-(--noda-neutral-700)" />;
 };
 
 /** Figma "Shader": a live holographic flow behind the content that bends toward the pointer. Put it first among the children. */
