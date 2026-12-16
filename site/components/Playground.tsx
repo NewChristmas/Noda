@@ -59,9 +59,9 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
   const title = <span className="text-p3 text-tertiary">{label(c.name)}</span>;
   if (c.kind === 'boolean') {
     return (
-      <div className="flex h-40 items-center justify-between rounded-12 border border-secondary ps-12 pe-10" title={c.description}>
+      <div className="flex h-40 items-center justify-between gap-12 rounded-12 border border-secondary px-12" title={c.description}>
         <span className="text-p2 text-primary">{label(c.name)}</span>
-        <Switch size="sm" aria-label={label(c.name)} isSelected={!!value} onChange={set} />
+        <Switch size="sm" className="shrink-0" aria-label={label(c.name)} isSelected={!!value} onChange={set} />
       </div>
     );
   }

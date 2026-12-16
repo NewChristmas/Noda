@@ -14,13 +14,13 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
   const path = clean(usePathname());
   const current = groups.flatMap((g) => g.items).find((i) => clean(i.href) === path);
   const pageSection = current && current.section !== 'guide' ? current.section : null;
-  const [section, setSection] = useState<Section>(pageSection ?? 'all');
+  const [section, setSection] = useState<Section>(pageSection ?? 'components');
   const [query, setQuery] = useState('');
   const list = useRef<HTMLDivElement>(null);
 
   // Opening a page from another section switches the tab to it.
   useEffect(() => {
-    if (pageSection && section !== 'all' && section !== pageSection) setSection(pageSection);
+    if (pageSection && section !== pageSection) setSection(pageSection);
   }, [pageSection]);
   // Keep the current page in view.
   useEffect(() => {
@@ -48,8 +48,8 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
           Browse all components
         </Link>
 
-        <div role="tablist" aria-label="Section" className="flex h-48 shrink-0 items-stretch gap-4 rounded-16 bg-primary p-4">
-          {sections.map((s) => {
+        <div role="tablist" aria-label="Section" className="flex h-40 shrink-0 items-stretch gap-4 rounded-14 bg-primary p-4">
+          {sections.filter((s) => s.id !== 'all').map((s) => {
             const on = s.id === section;
             return (
               <Tooltip key={s.id} content={s.label}>
@@ -59,7 +59,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
                   aria-selected={on}
                   aria-label={s.label}
                   onClick={() => setSection(s.id)}
-                  className={`flex flex-1 items-center justify-center rounded-12 outline-none transition-[background-color,color,scale] duration-(--duration-fast) ease-standard active:scale-[0.94] focus-visible:focus-ring motion-reduce:transition-none [&_svg]:size-20 ${on ? 'bg-tertiary text-icon-primary shadow-1' : 'text-icon-secondary hover:bg-state-hover hover:text-icon-primary'}`}
+                  className={`flex flex-1 items-center justify-center rounded-10 outline-none transition-[background-color,color,scale] duration-(--duration-fast) ease-standard active:scale-[0.94] focus-visible:focus-ring motion-reduce:transition-none [&_svg]:size-18 ${on ? 'bg-tertiary text-icon-primary shadow-1' : 'text-icon-secondary hover:bg-state-hover hover:text-icon-primary'}`}
                 >
                   <SectionIcon section={s.id} />
                 </button>
