@@ -40,7 +40,8 @@ export const fieldOpen: Record<InputVariant, string> = {
 };
 
 export const fieldBase =
-  'group flex gap-8 outline-none transition-[background-color,border-color] duration-(--duration-fast) ease-standard [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
+  // Focus and hover ease in; a field that turns invalid gives one short shake (none under reduced motion).
+  'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
 
 export const fieldText =
   'w-full min-w-0 bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled';

@@ -20,8 +20,8 @@ import { TextShimmer } from './TextShimmer';
 <Section title="Tokens & specs" description="`tone` sets the base and the highlight color.">
 
 <TokenTable rows={[
-  ['default', ['text/tertiary', 'text/primary'], 'Base and highlight'],
-  ['muted', ['text/placeholder', 'text/secondary'], 'Base and highlight'],
+  ['default', ['text/primary 40 %', 'text/primary'], 'Base and highlight'],
+  ['muted', ['text/secondary 35 %', 'text/secondary'], 'Base and highlight'],
   ['sm', '—', 'Paragraph/P3'],
   ['md', '—', 'Paragraph/P2'],
 ]} />
@@ -31,8 +31,8 @@ import { TextShimmer } from './TextShimmer';
 <Section title="Measurements" description="Sweep values.">
 
 <MeasureTable rows={[
-  ['Highlight width', '—', '40% of the label width'],
-  ['Duration', '—', '2 s, linear, infinite'],
+  ['Highlight width', '—', 'About 90% of the label width, bright centre'],
+  ['Duration', 'ease/linear', '1.4 s per sweep, infinite'],
 ]} />
 
 </Section>
@@ -70,7 +70,7 @@ Tone → `tone`, Size → `size`, Phase → `phase` (unset = animated), Label �
 
 | Prop | Values | Notes |
 |---|---|---|
-| `tone` | `default`, `muted` | `default`: base `text/tertiary`, highlight `text/primary`. `muted`: base `text/placeholder`, highlight `text/secondary` |
+| `tone` | `default`, `muted` | `default`: base `text/primary` at 40 %, highlight `text/primary`. `muted`: base `text/secondary` at 35 %, highlight `text/secondary` |
 | `size` | `sm`, `md` | Paragraph/P3 and Paragraph/P2 |
 
 <Frame of={Stories.TonesAndSizes} />
@@ -105,12 +105,9 @@ The sweep stops and the text shows in the solid highlight colour.
 
 </Section>
 
-<Section title="Contrast" description="Base text passes 4.5:1; the highlight is darker still. The values below are measured from the live tokens.">
+<Section title="Contrast" description="The dimmed base is intentionally low so the sweep is visible; the highlight is the full text colour.">
 
-<ContrastPairs pairs={[
-  { fg: 'text/tertiary', bg: 'bg/primary' },
-  { fg: 'text/placeholder', bg: 'bg/primary' },
-]} />
+The label is transient and also exposed as a polite status message, so its meaning does not depend on reading the dimmed frames. Under reduced motion the whole label is shown in the full text colour. Keep it short and never use it for content the user must read.
 
 </Section>
 

@@ -37,7 +37,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, ...props }:
       className={composeRenderProps(className, (cn) =>
         [
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-toggle-button-container) outline-none',
-          'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
           'data-selected:bg-accent-subtle data-selected:text-accent',
           'data-disabled:border-disabled data-disabled:data-selected:bg-state-disabled data-disabled:text-disabled',

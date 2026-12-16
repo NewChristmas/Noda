@@ -53,7 +53,7 @@ function Chart({ chart, data = [], progress = 0, status }: { chart: KpiChart; da
   if (chart === 'progress')
     return (
       <div aria-hidden className="h-4 w-full overflow-hidden rounded-(--shape-kpi-progress) bg-secondary">
-        <div className={`h-full rounded-(--shape-kpi-progress-fill) ${tone.bg}`} style={{ width: `${progress}%` }} />
+        <div className={`h-full rounded-(--shape-kpi-progress-fill) transition-[width] duration-(--duration-slower) ease-standard motion-reduce:transition-none ${tone.bg}`} style={{ width: `${progress}%` }} />
       </div>
     );
   if (data.length < 2) return null;
@@ -84,7 +84,7 @@ export function Kpi({ variant, chart = 'none', chartData, progressValue = 0, tit
         {actions}
       </div>
       <div className="flex flex-wrap items-end justify-between gap-8">
-        <NumberValue size="lg" value={value} locale={locale} formatOptions={formatOptions} minimumFractionDigits={minimumFractionDigits} signDisplay={signDisplay} />
+        <NumberValue size="lg" animated value={value} locale={locale} formatOptions={formatOptions} minimumFractionDigits={minimumFractionDigits} signDisplay={signDisplay} />
         {chart === 'sparkline' && <Chart chart={chart} data={chartData ?? []} progress={0} status={status} />}
       </div>
       {(chart === 'area' || chart === 'progress') && <Chart chart={chart} data={chartData ?? []} progress={progressValue} status={status} />}

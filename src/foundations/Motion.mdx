@@ -104,4 +104,20 @@ With `prefers-reduced-motion` there is no movement, only a 100 ms fade. Every co
 
 </Section>
 
+<Section title="Helpers in code" description="Tailwind utilities from `noda-ui/styles.css`. Each one has a reduced-motion fallback.">
+
+<DocTable
+  head={['Utility', 'What it does', 'Used in']}
+  kinds={['token', 'text', 'text']}
+  rows={[
+    ['press-scale', 'Scales a pressable to 97% while `data-pressed`; add `scale` to its transition list. Off under reduced motion', 'Button, Icon Button, Close Button, Fab, Toggle Button, Chip, Emoji Reaction'],
+    ['enter-rise', 'On mount: fades in and rises 4 px (duration/medium, ease/enter). Fade only under reduced motion', 'Alert, field errors, uploaded files'],
+    ['enter-pop', 'On mount: grows from 60% (duration/medium, ease/enter). Fade only under reduced motion', 'Spinner in a pending button, Notification count, Queue status icon'],
+  ]}
+/>
+
+Loaders never stop completely: under reduced motion Spinner and Skeleton pulse instead of spinning and sweeping, so the screen still says “working”.
+
+</Section>
+
 </div>

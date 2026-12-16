@@ -1,0 +1,53 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './CursorFollow.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Cursor Follow"
+  description="A decorative follower that trails the pointer inside an area."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Variants" description="`simple` sticks to the pointer; `spring` trails it.">
+
+<MeasureTable rows={[
+  ['Default follower', 'text/primary', '12 px dot'],
+  ['Appear / hide', 'duration/medium · ease/standard', 'Scales from 0 when the pointer enters'],
+  ['Spring', 'stiffness 220 · damping 22', 'Soft lag behind the pointer'],
+]} />
+
+<Frame of={Stories.CustomFollower} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`variant`, `follower` (any element), `children`, and every `div` prop.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- The follower is `aria-hidden` and ignores pointer events: the content under it stays clickable.
+- It reacts to the mouse and pen only, never to touch.
+- Reduced motion: the spring is off and the follower sticks to the pointer.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -24,7 +24,7 @@ export interface RadioButtonProps extends AriaRadioProps {
 
 /** Card chrome from Figma. State priority: disabled > invalid > selected/focus > hover. */
 const card =
-  'group/radio relative flex cursor-default gap-12 rounded-(--shape-radio-button-container) border border-secondary bg-primary p-16 outline-none transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none ' +
+  'group/radio relative flex cursor-default gap-12 rounded-(--shape-radio-button-container) border border-secondary bg-primary p-16 outline-none transition-[border-color,box-shadow,background-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-pressed:scale-[0.99] motion-reduce:data-pressed:scale-100 ' +
   'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] ' +
   'data-invalid:border-status-danger data-invalid:data-selected:shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] data-disabled:border-secondary data-disabled:bg-secondary data-disabled:shadow-none data-focus-visible:focus-ring data-invalid:data-focus-visible:shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 

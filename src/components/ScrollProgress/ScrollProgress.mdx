@@ -1,0 +1,54 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ScrollProgress.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Scroll Progress"
+  description="A vertical ruler that shows how far a page or panel has been scrolled."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="Ticks, the active tick and the value.">
+
+<MeasureTable rows={[
+  ['Tick', 'border/primary', '12 × 1 px'],
+  ['Neighbour tick', 'border/strong', '16 × 1 px'],
+  ['Active tick', 'text/primary', '24 × 1 px'],
+  ['Value', 'Caption/C1 Medium', 'Rides next to the active tick'],
+  ['Tick change', 'duration/fast · ease/standard', 'Width and colour'],
+  ['Marker', 'spring', 'Follows the scroll with a light lag; jumps under reduced motion'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`container` (a ref to the scrolling element; the page by default), `ticks`, `showValue`, `aria-label`. Place and size it with `className`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- It is a `progressbar` with the percentage as its value, named “Reading progress” by default.
+- The ticks and the moving number are hidden from screen readers.
+- Reduced motion: the marker jumps instead of easing.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

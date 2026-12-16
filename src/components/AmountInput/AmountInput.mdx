@@ -1,0 +1,64 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './AmountInput.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Amount Input"
+  description="A large amount field for payments and transfers. The number shrinks to fit and its digits roll in as you type."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Behaviour" description="Typing, fitting and formatting.">
+
+- Digits and one decimal separator (`,` or `.`) are accepted; groups are added for the `locale`.
+- `onChange` gets a plain decimal string with a dot (`"1250.5"`), so `Number(value)` works.
+- The font size goes from `maxFontSize` down to `minFontSize` to keep the number on one line.
+- The prefix and the suffix scale with the number and dim to `text/placeholder` while the field is empty.
+
+<Frame of={Stories.LongNumberShrinks} />
+
+</Section>
+
+<Section title="Motion" description="On Noda motion tokens.">
+
+<MeasureTable rows={[
+  ['New digit', 'duration/slow · ease/enter', 'Rises 0.35 em, from 90% scale and 2 px blur'],
+  ['Changed digit', 'duration/slower · ease/standard', 'Rolls to the new value'],
+  ['Font size', 'duration/medium · ease/standard', 'Shrinks or grows to fit'],
+  ['Prefix and suffix', 'duration/medium', 'Colour change when the field empties'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`value` / `defaultValue` / `onChange`, `prefix`, `suffix`, `locale`, `maxFractionDigits`, `maxFontSize`, `minFontSize`, `placeholder`, and every Text Field prop such as `aria-label`, `isDisabled`, `autoFocus`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- The native input sits on top of the animated digits with transparent text, so the caret, selection, paste, autofill and screen readers work as in any text field.
+- Give it a name with `aria-label` or a visible label linked by `aria-labelledby`.
+- `inputMode="decimal"` opens the number keyboard on phones.
+- Reduced motion: digits change in place, the size changes at once.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

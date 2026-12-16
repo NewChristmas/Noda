@@ -29,7 +29,7 @@ const icons: Record<'error' | 'success', ReactNode> = {
 
 export function HelperText({ type = 'description', size = 'md', icon, className, children }: HelperTextProps) {
   // Rule 4: an error replaces the description. The error element carries `helper-error`; a description followed by one hides.
-  const cn = ['flex items-center gap-4', types[type], sizes[size], type === 'error' ? 'helper-error' : '[&:has(~.helper-error)]:hidden', className].join(' ');
+  const cn = ['flex items-center gap-4', types[type], sizes[size], type === 'error' ? 'helper-error enter-rise' : '[&:has(~.helper-error)]:hidden', className].join(' ');
   const lead = icon ?? (type === 'description' ? null : icons[type]);
   return type === 'error' ? (
     <AriaFieldError className={cn}>

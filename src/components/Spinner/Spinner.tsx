@@ -27,7 +27,7 @@ export function Spinner({ size = 'md', color = 'current', className = '', 'aria-
   const sw = ((px <= 16 ? 2 : px <= 32 ? 3 : 4) * 24) / px;
   const r = 12 - sw / 2;
   return (
-    <svg width={px} height={px} viewBox="0 0 24 24" fill="none" role="status" aria-label={label} className={`shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-none ${colors[color]} ${className}`}>
+    <svg width={px} height={px} viewBox="0 0 24 24" fill="none" role="status" aria-label={label} className={`shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-pulse ${colors[color]} ${className}`}>
       <circle cx="12" cy="12" r={r} className="stroke-(--border-color-secondary)" strokeWidth={sw} />
       <path d={`M${12 + r} 12A${r} ${r} 0 0 0 12 ${12 - r}`} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" />
     </svg>

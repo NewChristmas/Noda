@@ -52,9 +52,10 @@ export function Notification({ variant = 'primary', color = 'default', size = 'm
       // Visual only: the element it sits on carries the meaning (put the count in its aria-label).
       aria-hidden
       {...props}
-      className={`inline-flex shrink-0 items-center justify-center rounded-(--shape-notification-container) font-semibold whitespace-nowrap ${colors[variant][color]} ${dot ? sizes[size].dot : sizes[size].label} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-(--shape-notification-container) font-semibold whitespace-nowrap enter-pop ${colors[variant][color]} ${dot ? sizes[size].dot : sizes[size].label} ${className}`}
     >
-      {children}
+      {/* A new count pops in, so a change is noticed without reading the number. */}
+      {dot ? children : <span key={String(children)} className="inline-block enter-pop">{children}</span>}
     </span>
   );
 }
