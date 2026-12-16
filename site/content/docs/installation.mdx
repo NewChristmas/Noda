@@ -1,0 +1,30 @@
+---
+title: Installation
+description: Add noda-ui to a React app and import its styles once.
+---
+
+## Install
+
+```bash
+npm install noda-ui
+```
+
+## Import the styles
+
+```tsx
+import 'noda-ui/styles.css';
+```
+
+## Use a component
+
+```tsx
+import { Button } from 'noda-ui';
+
+export function Save() {
+  return <Button>Save</Button>;
+}
+```
+
+## Theme and shape
+
+Put `data-theme="dark"` on any element to switch its subtree to the dark theme, and `data-shape` (`default`, `sharp`, `rounded`, `pill`) to change corner radii.

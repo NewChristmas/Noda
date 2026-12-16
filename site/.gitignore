@@ -1,0 +1,6 @@
+.next
+out
+.generated
+.source
+next-env.d.ts
+*.tsbuildinfo

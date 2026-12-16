@@ -1,0 +1,38 @@
+@import "../../src/styles/index.css";
+@source "../../src";
+@source "../";
+
+html {
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 88px;
+}
+/* MDX prose: Noda text styles. */
+.doc-prose > :where(p, ul, ol) {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color-secondary);
+}
+.doc-prose > :where(ul, ol) { padding-left: 24px; list-style: disc; }
+.doc-prose > ol { list-style: decimal; }
+.doc-prose > h2 { margin: 48px 0 16px; font-family: var(--font-heading); font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-weight: 600; color: var(--text-color-primary); }
+.doc-prose > h3 { margin: 32px 0 12px; font-family: var(--font-heading); font-size: var(--text-h4); line-height: var(--text-h4--line-height); font-weight: 500; color: var(--text-color-primary); }
+.doc-prose :not(pre) > code { font-family: var(--font-code); font-size: 13px; padding: 2px 6px; border-radius: 6px; background: var(--background-color-secondary); color: var(--text-color-primary); }
+.doc-prose a { color: var(--text-color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.doc-prose > pre { margin: 0 0 16px; }
+
+/* Shiki: one palette per theme, switched by data-theme. */
+.shiki, .shiki span { background: transparent !important; }
+[data-theme='dark'] .shiki, [data-theme='dark'] .shiki span { color: var(--shiki-dark) !important; }
+.code-lines code { counter-reset: line; display: block; }
+.code-lines code > .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 24px;
+  margin-right: 20px;
+  text-align: right;
+  color: var(--text-color-tertiary);
+  user-select: none;
+}
