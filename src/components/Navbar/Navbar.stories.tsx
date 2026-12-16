@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Bell, ChartLine, CreditCard, DotsThree, House, List, ArrowsLeftRight } from 'lucevias';
+import { Bell, ChartLine, ClockCounterClockwise, CreditCard, DotsThree, House, List, ArrowsLeftRight, User, Wallet } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { Drawer, DrawerBody, DrawerHeader, DrawerTrigger } from '../Drawer/Drawer';
 import { IconButton } from '../IconButton/IconButton';
@@ -12,7 +13,7 @@ const meta = {
   title: 'Navigation/Navbar',
   component: Navbar,
   args: { variant: 'desktop' },
-  argTypes: { variant: { control: 'inline-radio', options: ['desktop', 'mobile', 'tab-bar'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['desktop', 'mobile', 'tab-bar'] }, isFloating: { control: 'boolean', if: { arg: 'variant', eq: 'tab-bar' } } },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Navbar>;
 export default meta;
@@ -153,5 +154,64 @@ export const TabBarNotificationsNames: Story = {
     await expect(canvas.getByRole('link', { name: 'Payments 3 new' })).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Cards new' })).toBeVisible();
     await expect(canvas.getByText('99+')).toBeVisible();
+  },
+};
+
+const floatingTabs = [
+  { id: 'home', label: 'Home', Icon: House },
+  { id: 'payments', label: 'Payments', Icon: Wallet },
+  { id: 'history', label: 'History', Icon: ClockCounterClockwise },
+  { id: 'cards', label: 'Cards', Icon: CreditCard },
+  { id: 'profile', label: 'Profile', Icon: User },
+];
+
+/** Live demo: tap a tab, its icon jumps and turns filled. `count` sets how many tabs are shown (3–5). */
+function FloatingDemo({ count = 5, notifications = false }: { count?: number; notifications?: boolean }) {
+  const [selected, setSelected] = useState('home');
+  return (
+    <div className="mx-auto flex h-full w-390 max-w-full flex-col overflow-hidden border border-secondary bg-secondary">
+      <main className="flex-1 space-y-12 p-16 text-p2 text-secondary">
+        {Array.from({ length: 3 }, (_, i) => <div key={i} className="h-64 rounded-16 bg-primary" />)}
+      </main>
+      <Navbar variant="tab-bar" isFloating>
+        {floatingTabs.slice(0, count).map(({ id, label, Icon }) => (
+          <TabBarItem
+            key={id}
+            href={`#${id}`}
+            icon={<Icon />}
+            selectedIcon={<Icon weight="fill" />}
+            isSelected={selected === id}
+            onPress={() => setSelected(id)}
+            notification={notifications && id === 'history' ? 3 : undefined}
+          >
+            {label}
+          </TabBarItem>
+        ))}
+      </Navbar>
+    </div>
+  );
+}
+
+/** `isFloating`: a rounded bar that hovers above the page with larger icons. Up to 5 tabs. */
+export const FloatingTabBar: Story = {
+  parameters: { layout: 'padded', docs: { story: { inline: false, iframeHeight: 360 } } },
+  render: () => <div className="h-320"><FloatingDemo /></div>,
+};
+
+/** Three or four tabs spread out evenly. */
+export const FloatingTabBarFour: Story = {
+  parameters: { layout: 'padded', docs: { story: { inline: false, iframeHeight: 360 } } },
+  render: () => <div className="h-320"><FloatingDemo count={4} notifications /></div>,
+};
+
+/** Test-only: tapping a tab moves the selection. */
+export const FloatingTabBarSelect: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <div className="h-320"><FloatingDemo /></div>,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    await userEvent.click(canvas.getByRole('link', { name: 'Cards' }));
+    await expect(canvas.getByRole('link', { name: 'Cards' })).toHaveAttribute('aria-current', 'page');
+    await expect(canvas.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
   },
 };

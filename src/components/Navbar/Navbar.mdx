@@ -24,6 +24,7 @@ import { Link } from '../Link/Link';
   ['Link', 'text/secondary', 'Hover turns `text/primary`'],
   ['Active link', ['text/primary', 'bg/accent'], '`isActive`, with `aria-current="page"`: medium weight and a bottom indicator'],
   ['Tab bar item', ['text/secondary', 'text/accent', 'icon/secondary', 'icon/accent'], 'Default · selected; Caption/C2'],
+  ['Floating tab bar', ['bg/overlay', 'border/secondary', 'shape/tabs/container-pill'], '`isFloating`: shadow 3; items use Caption/C1 and 28 px icons'],
   ['Brand mark', ['bg/accent', 'text/on-color', 'shape/navbar/logo'], 'radius/12 in the default shape mode'],
   ['Link shape', 'shape/navbar-link/container', 'radius/12 in the default shape mode'],
 ]} />
@@ -36,6 +37,7 @@ import { Link } from '../Link/Link';
   ['desktop', '—', '1280 × 64 px'],
   ['mobile', '—', '390 × 56 px'],
   ['tab-bar', '—', '390 × 80 px; 20 px bottom padding for the safe area'],
+  ['tab-bar, isFloating', ['spacing/16', 'spacing/6'], '76 px tall bar, 16 px from the screen edges (more if the safe area is larger), 6 px inner padding; items 64 px tall'],
   ['Link padding x', 'spacing/12', 'Desktop link'],
   ['Bar padding x', ['spacing/24', 'spacing/12'], 'desktop · mobile'],
 ]} />
@@ -44,7 +46,7 @@ import { Link } from '../Link/Link';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Type → `variant`; Navbar Link State → `isActive` on `NavbarLink` (hover and focus come from the `data-*` states); Tab Bar Item Selected → `isSelected` on `TabBarItem`; Actions → `endContent`.
+Figma Type → `variant`; Navbar Link State → `isActive` on `NavbarLink` (hover and focus come from the `data-*` states); Tab Bar Item Selected → `isSelected` on `TabBarItem`; floating tab bar → `isFloating`; Actions → `endContent`.
 
 <Controls of={Stories.Playground} />
 
@@ -90,6 +92,19 @@ Put a `DrawerTrigger` with an `IconButton` and a [Drawer](?path=/docs/overlays-d
 <Section title="Tab bar" description="The mobile bar for 3–5 main sections.">
 
 <Frame of={Stories.TabBar} />
+
+</Section>
+
+<Section title="Floating tab bar" description="`isFloating` turns the tab bar into a rounded bar that hovers above the page.">
+
+- Up to **5** tabs; three or four spread out evenly.
+- Larger 28 px icons over the labels; pass the Fill icon in `selectedIcon`.
+- **Motion.** The newly selected icon jumps up and squashes on landing (0.55 s). The tab that is selected on load stays still. With reduced motion the icon only fades in.
+- Leave room for the bar at the bottom of scrolling content so it does not cover the last items.
+
+<Frame of={Stories.FloatingTabBar} />
+
+<Frame of={Stories.FloatingTabBarFour} />
 
 </Section>
 

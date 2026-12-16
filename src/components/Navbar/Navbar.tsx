@@ -1,5 +1,5 @@
-import { useId, type ReactNode } from 'react';
-import { LayoutGroup, MotionConfig, motion } from 'motion/react';
+import { createContext, useContext, useId, type ReactNode } from 'react';
+import { LayoutGroup, MotionConfig, motion, useReducedMotion, type TargetAndTransition } from 'motion/react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Notification, NotificationAnchor } from '../Notification/Notification';
 
@@ -16,14 +16,29 @@ export interface NavbarProps {
   menu?: ReactNode;
   /** Figma "Actions": search, notifications, avatar. */
   endContent?: ReactNode;
-  /** desktop: `NavbarLink`s. tab bar: `TabBarItem`s. */
+  /** desktop: `NavbarLink`s. tab bar: `TabBarItem`s, up to 5. */
   children?: ReactNode;
+  /** tab bar only: a floating rounded bar with a shadow that hovers above the page, with larger icons and labels. */
+  isFloating?: boolean;
   className?: string;
 }
 
+/** Lets `TabBarItem` size itself for the floating bar. */
+const FloatingContext = createContext(false);
+
 /** Figma Navbar. Sticky: it stays on screen while the page scrolls. */
-export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, endContent, children, className }: NavbarProps) {
+export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, endContent, children, isFloating = false, className }: NavbarProps) {
   const group = useId();
+  if (variant === 'tab-bar' && isFloating) {
+    // Floats 16 px above the bottom edge, or above the home indicator when the safe area is larger.
+    return (
+      <nav aria-label={label ?? 'Sections'} className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}>
+        <ul className="mx-auto flex max-w-480 rounded-(--shape-tabs-container-pill) border border-secondary bg-overlay p-6 shadow-3">
+          <FloatingContext.Provider value>{children}</FloatingContext.Provider>
+        </ul>
+      </nav>
+    );
+  }
   if (variant === 'tab-bar') {
     return (
       <nav aria-label={label ?? 'Sections'} className={`sticky bottom-0 z-10 border-t border-secondary bg-primary pt-4 pb-20 ${className ?? ''}`}>
@@ -105,10 +120,28 @@ export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'class
   notification?: number | boolean;
 }
 
+// Selecting a tab makes its icon jump: up 8 px with a stretch, a squash on landing, then rest. Defined once so re-renders don't restart it.
+const jump: TargetAndTransition = { y: [0, -8, 0, -2, 0], scaleX: [1, 0.9, 1.1, 0.98, 1], scaleY: [1, 1.12, 0.9, 1.02, 1], transition: { duration: 0.55, times: [0, 0.35, 0.62, 0.82, 1], ease: 'easeOut' } };
+const rest: TargetAndTransition = { y: 0, scaleX: 1, scaleY: 1 };
+// Reduced motion: no movement, the icon only fades from the outline to the filled one.
+const fade: TargetAndTransition = { opacity: [0.4, 1], transition: { duration: 0.2 } };
+const still: TargetAndTransition = { opacity: 1 };
+
 /** Figma Tab Bar Item. */
 export function TabBarItem({ icon, selectedIcon, isSelected, notification, children, ...props }: TabBarItemProps) {
-  // Selecting a tab pops its (filled) icon.
-  const glyph = <span key={isSelected ? 'on' : 'off'} aria-hidden className={`flex ${isSelected ? 'enter-pop' : ''}`}>{isSelected && selectedIcon ? selectedIcon : icon}</span>;
+  const floating = useContext(FloatingContext);
+  const reduced = useReducedMotion();
+  // initial={false}: the tab that is already selected on load stays still; only a change of selection animates.
+  const glyph = (
+    <motion.span
+      aria-hidden
+      initial={false}
+      animate={isSelected ? (reduced ? fade : jump) : reduced ? still : rest}
+      className="flex origin-bottom"
+    >
+      {isSelected && selectedIcon ? selectedIcon : icon}
+    </motion.span>
+  );
   const count = typeof notification === 'number' && notification > 0 ? notification : null;
   const shown = count !== null || notification === true;
   return (
@@ -116,7 +149,12 @@ export function TabBarItem({ icon, selectedIcon, isSelected, notification, child
       <AriaLink
         {...props}
         aria-current={isSelected ? 'page' : undefined}
-        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-accent' : 'text-secondary data-hovered:text-primary'}`}
+        className={[
+          'flex cursor-pointer flex-col items-center justify-center outline-none',
+          'transition-[color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring',
+          floating ? 'h-64 gap-4 rounded-(--shape-tab-container-pill) text-c1 [&_svg]:size-28' : 'h-56 gap-2 rounded-(--shape-navbar-link-container) text-c2 [&_svg]:size-24',
+          isSelected ? 'text-accent' : `text-secondary data-hovered:text-primary ${floating ? 'font-medium' : ''}`,
+        ].join(' ')}
       >
         {shown ? <NotificationAnchor notification={<Notification color="danger" size="sm">{count === null ? undefined : count > 99 ? '99+' : count}</Notification>}>{glyph}</NotificationAnchor> : glyph}
         {children}
