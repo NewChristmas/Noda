@@ -10,7 +10,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
     <nav aria-label="Documentation" className="flex flex-col gap-24 pb-48">
       {groups.map((g) => (
         <div key={g.title} className="flex flex-col gap-2">
-          <p className="mb-6 px-12 text-p3 font-medium text-tertiary">{g.title}</p>
+          <p className="mb-4 px-12 text-c3 font-medium uppercase tracking-[0.06em] text-tertiary">{g.title}</p>
           {g.items.map((i) => {
             const active = path === i.href.replace(/\/$/, '');
             return (

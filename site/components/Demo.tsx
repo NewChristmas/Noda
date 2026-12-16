@@ -38,7 +38,9 @@ function Control({ label, onPress, href, children }: { label: string; onPress?: 
  * light or dark for this demo only, and the demo on its own page. The demo runs in a frame, so media queries,
  * portals and the theme behave as in an app.
  */
-export function Demo({ id, sourceHtml, height: initialHeight = 280 }: { id: string; sourceHtml: string; height?: number }) {
+export type DemoInfo = { args: Record<string, unknown>; argTypes: Record<string, { options: string[] | null }>; seen: Record<string, string> };
+
+export function Demo({ id, sourceHtml, height: initialHeight = 280, args, onInfo }: { id: string; sourceHtml: string; height?: number; args?: Record<string, unknown>; onInfo?: (info: DemoInfo) => void }) {
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [viewport, setViewport] = useState<Viewport>('desktop');
   const pageTheme = usePageTheme();
@@ -49,13 +51,15 @@ export function Demo({ id, sourceHtml, height: initialHeight = 280 }: { id: stri
   const [code, setCode] = useState<{ text: string; html: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
-  const [src] = useState(() => `${base}/demos/${id}/?theme=${typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}`);
+  // The frame starts in the site theme (it reads the same saved choice) and gets any override by message.
+  const src = `${base}/demos/${id}/`;
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || e.data?.source !== 'noda-demo') return;
       if (e.data.height) setHeight(Math.max(160, e.data.height));
-      if (e.data.ready) frame.current?.contentWindow?.postMessage({ source: 'noda-site', theme: themeRef.current }, '*');
+      if (e.data.ready) frame.current?.contentWindow?.postMessage({ source: 'noda-site', theme: themeRef.current, args: argsRef.current }, '*');
+      if (e.data.info) infoRef.current?.(e.data.info);
       if (e.data.code) {
         const text = e.data.code as string;
         import('shiki').then(({ codeToHtml }) => codeToHtml(text, { lang: 'tsx', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light' })).then((html) => setCode({ text, html }));
@@ -65,6 +69,13 @@ export function Demo({ id, sourceHtml, height: initialHeight = 280 }: { id: stri
     return () => removeEventListener('message', onMsg);
   }, []);
   const themeRef = useRef(theme);
+  const argsRef = useRef(args);
+  const infoRef = useRef(onInfo);
+  infoRef.current = onInfo;
+  useEffect(() => {
+    argsRef.current = args;
+    if (args) frame.current?.contentWindow?.postMessage({ source: 'noda-site', args }, '*');
+  }, [args]);
   useEffect(() => {
     themeRef.current = theme;
     frame.current?.contentWindow?.postMessage({ source: 'noda-site', theme }, '*');

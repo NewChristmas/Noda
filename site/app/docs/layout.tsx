@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 export default function DocsLayout({ children }: { children: ReactNode }) {
   const guides = source.getPages().map((p) => ({ title: p.data.title as string, href: p.url }));
   const groups: NavGroup[] = [
-    { title: 'Getting started', items: guides },
+    { title: 'Getting started', items: [...guides, { title: 'Changelog', href: '/docs/changelog' }] },
     ...groupedComponents().map(({ category, items }) => ({ title: category, items: items.map((c) => ({ title: c.title, href: `/docs/components/${c.slug}` })) })),
   ];
   return (

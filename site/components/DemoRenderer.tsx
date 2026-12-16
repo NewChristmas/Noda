@@ -42,7 +42,9 @@ function post(msg: Record<string, unknown>) {
 export function DemoRenderer({ id, folder, exportName }: { id: string; folder: string; exportName: string }) {
   const [Story, setStory] = useState<Composed | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [overrides, setOverrides] = useState<Record<string, unknown>>({});
   const box = useRef<HTMLDivElement>(null);
+  const codeFor = useRef<((args: Record<string, unknown>) => string) | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -54,8 +56,19 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
         if (!live) return;
         setStory(() => S);
         const raw = mod[exportName] as { render?: unknown } | undefined;
-        const meta = mod.default as { render?: unknown; component?: unknown } | undefined;
-        if (!raw?.render && !meta?.render && meta?.component) post({ id, code: element(nameOf(meta.component), S.args ?? {}, '').trim() });
+        const meta = mod.default as { render?: unknown; component?: unknown; argTypes?: Record<string, { options?: unknown[]; control?: unknown }> } | undefined;
+        if (!raw?.render && !meta?.render && meta?.component) {
+          const name = nameOf(meta.component);
+          codeFor.current = (args) => element(name, args, '').trim();
+          post({ id, code: codeFor.current(S.args ?? {}) });
+        }
+        // What the props panel can offer: the story's args, the declared argTypes, and every boolean or text arg any
+        // story of this component sets (isDisabled, isPending…), with the type of its value.
+        const seen: Record<string, string> = {};
+        for (const st of Object.values(stories)) for (const [k, v] of Object.entries(st.args ?? {})) if (typeof v === 'boolean' || typeof v === 'string') seen[k] ??= typeof v;
+        const argTypes = Object.fromEntries(Object.entries(meta?.argTypes ?? {}).map(([k, v]) => [k, { options: Array.isArray(v.options) ? v.options.map(String) : null }]));
+        const args = Object.fromEntries(Object.entries(S.args ?? {}).filter(([, v]) => ['string', 'boolean', 'number'].includes(typeof v)));
+        post({ id, info: { args, argTypes, seen } });
       })
       .catch((e: Error) => live && setError(e.message));
     return () => { live = false; };
@@ -73,6 +86,10 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
       if (e.data?.source !== 'noda-site') return;
       if (e.data.theme) document.documentElement.dataset.theme = e.data.theme;
       if (e.data.shape) document.documentElement.dataset.shape = e.data.shape;
+      if (e.data.args) {
+        setOverrides(e.data.args);
+        if (codeFor.current) post({ id, code: codeFor.current({ ...(Story?.args ?? {}), ...e.data.args }) });
+      }
     };
     addEventListener('message', onMsg);
     post({ id, ready: true });
@@ -88,7 +105,7 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
         className={layout === 'fullscreen' ? '' : layout === 'padded' ? 'p-24' : 'flex min-h-240 items-center justify-center p-40'}
         style={minH ? { minHeight: minH } : undefined}
       >
-        {error ? <p className="text-p2 text-status-danger">{error}</p> : Story ? <Story /> : null}
+        {error ? <p className="text-p2 text-status-danger">{error}</p> : Story ? <Story {...overrides} /> : null}
       </div>
     </TooltipProvider>
   );
