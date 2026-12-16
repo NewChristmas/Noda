@@ -49,7 +49,7 @@ export const Collapsed: Story = {
   render: Playground.render,
 };
 
-/** The shadcn Task preview: several tasks in one list, each closed once done. */
+/** Preview: several tasks in one list, each closed once done. */
 export const SeveralTasks: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
@@ -66,7 +66,7 @@ export const SeveralTasks: Story = {
   ),
 };
 
-/** The shadcn usage: steps with an icon, and a step that links to the file. */
+/** Usage: steps with an icon, and a step that links to the file. */
 export const WithIcons: Story = {
   args: { title: 'Found the project files' },
   render: (args) => (

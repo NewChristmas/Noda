@@ -34,7 +34,7 @@ function Control({ label, onPress, href, children }: { label: string; onPress?: 
 }
 
 /**
- * The component sandbox, after HeroUI Pro's demo block: Preview / Code, the frame width (desktop, tablet, mobile),
+ * The component sandbox: Preview / Code, the frame width (desktop, tablet, mobile),
  * light or dark for this demo only, and the demo on its own page. The demo runs in a frame, so media queries,
  * portals and the theme behave as in an app.
  */

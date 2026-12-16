@@ -32,7 +32,7 @@ const WebLink = ({ title }: { title: string }) => (
   </a>
 );
 
-/** The shadcn preview: a build log, web results as links, and files as badges. */
+/** Preview: a build log, web results as links, and files as badges. */
 const Steps = () => (
   <>
     <ChainOfThoughtStep title="Read the build log for dpl_8Kx2" defaultOpen>
@@ -77,7 +77,7 @@ export const WithError: Story = {
   ),
 };
 
-/** The shadcn "Search Results" example: one Badge per hostname inside a step. */
+/** Search results: one Badge per hostname inside a step. */
 export const SearchResults: Story = {
   args: { title: 'Researched in 1 step' },
   render: (args) => (
@@ -91,7 +91,7 @@ export const SearchResults: Story = {
   ),
 };
 
-/** Controlled: the summary stays open while the steps run, like the shadcn AI SDK example. */
+/** Controlled: the summary stays open while the steps run. */
 export const Controlled: Story = {
   render: () => {
     const [open, setOpen] = useState(true);

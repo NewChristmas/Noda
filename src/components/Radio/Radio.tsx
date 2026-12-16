@@ -31,7 +31,7 @@ export interface RadioIndicatorProps {
   isFocusVisible?: boolean;
 }
 
-/** The circle with HeroUI motion. Also used by Radio Button. Needs a `group/radio` ancestor for the pressed state. */
+/** The circle with its motion. Also used by Radio Button. Needs a `group/radio` ancestor for the pressed state. */
 export function RadioIndicator({ size = 'md', isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }: RadioIndicatorProps) {
   const s = sizes[size];
   const fill = isDisabled
@@ -44,7 +44,7 @@ export function RadioIndicator({ size = 'md', isSelected, isHovered, isDisabled,
       <span
         className={`flex items-center justify-center rounded-full border transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard group-data-pressed/radio:scale-95 motion-reduce:transition-none ${s.circle} ${fill} ${isFocusVisible ? (isInvalid ? `outline-none ${focusRingDanger}` : 'focus-ring') : ''}`}
       >
-        {/* HeroUI motion: a full-size disc shrinks into Figma's 8 / 10 px dot (inner box 14 / 18 px; grows a third while pressed). */}
+        {/* Motion: a full-size disc shrinks into Figma's 8 / 10 px dot (inner box 14 / 18 px; grows a third while pressed). */}
         <span
           className={`size-full rounded-full transition-[scale,background-color] duration-200 ease-out motion-reduce:transition-none ${
             isSelected

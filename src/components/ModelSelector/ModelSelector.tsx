@@ -7,9 +7,9 @@ import { Dropdown } from '../Dropdown/Dropdown';
 import { IconButton } from '../IconButton/IconButton';
 import { MenuItem, MenuSection, MenuSeparator } from '../Menu/Menu';
 
-/** shadcn trigger: soft border, white fill, secondary text that turns primary on hover and while open. */
+/** Trigger: soft border, white fill, secondary text that turns primary on hover and while open. */
 const trigger = 'border-secondary! bg-primary! text-secondary! data-hovered:text-primary! data-pressed:text-primary! aria-expanded:text-primary!';
-/** shadcn radio items: plain text and a plain check, no blue selected colour. */
+/** Radio items: plain text and a plain check, no blue selected colour. */
 const radio = '[&_[slot=label]]:text-primary! [&_svg]:text-icon-primary!';
 
 export interface ModelOption { id: string; name: string }

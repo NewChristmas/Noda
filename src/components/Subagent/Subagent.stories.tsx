@@ -78,7 +78,7 @@ export const Failed: Story = {
   },
 };
 
-/** The shadcn Subagent preview: each tool call opens to its output. */
+/** Preview: each tool call opens to its output. */
 export const ToolCalls: Story = {
   args: {
     title: 'Ran the research subagent',

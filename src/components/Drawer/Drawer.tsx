@@ -7,7 +7,7 @@ export { ModalTrigger as DrawerTrigger };
 export type DrawerPlacement = 'right' | 'left';
 export type DrawerSize = 'sm' | 'md' | 'lg';
 
-// Floating panel: 16 from the viewport edges (rule 6), rounded on all corners, like shadcn's Drawer.
+// Floating panel: 16 from the viewport edges (rule 6), rounded on all corners.
 const place: Record<DrawerPlacement, { layout: string; from: string }> = {
   right: {
     layout: 'items-stretch justify-end overflow-hidden bg-scrim p-16',

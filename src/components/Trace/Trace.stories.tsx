@@ -97,7 +97,7 @@ const row = (icon: ReactNode, title: ReactNode, body: ReactNode, status?: TraceS
   </TraceCollapsible>
 );
 
-/** The full example from the shadcn docs: every step expands, the error stays red including its caret. */
+/** Full example: every step expands, the error stays red including its caret. */
 export const Example: Story = {
   render: () => (
     <Trace>

@@ -76,7 +76,7 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
   );
 }
 
-/** The first story with a props panel beside it (after the "Параметры" panel of the reference). */
+/** The first story with a props panel beside it. */
 export function Playground({ id, sourceHtml, props }: { id: string; sourceHtml: string; props: PropEntry[] }) {
   const [info, setInfo] = useState<DemoInfo | null>(null);
   const [values, setValues] = useState<Record<string, unknown>>({});
