@@ -1,0 +1,59 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './TextLoop.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Text Loop"
+  description="Cycles words or short phrases in place. Comes with the `useLoop` hook."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Motion" description="The outgoing item grows and fades; the next one settles in.">
+
+<MeasureTable rows={[
+  ['Enter', '500 ms · ease/standard', 'From 80% scale, 4 px blur, transparent'],
+  ['Exit', '500 ms · ease/standard', 'To 120% scale, 4 px blur, transparent'],
+  ['Interval', '—', '2 s by default; pauses on hover, focus and in a hidden tab'],
+]} />
+
+</Section>
+
+<Section title="useLoop" description="The counter behind Text Loop, for your own loops.">
+
+```tsx
+const index = useLoop(items.length, 2000, paused);
+```
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`items`, `interval`, `paused`, `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- Screen readers get all items once (“payments, transfers, savings…”) instead of hearing every change.
+- The loop pauses while hovered or focused, so moving content can be stopped (WCAG 2.2.2).
+- Reduced motion: items cross-fade without scaling.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

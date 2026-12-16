@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
+import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Notification, NotificationAnchor } from '../Notification/Notification';
 
@@ -22,6 +23,7 @@ export interface NavbarProps {
 
 /** Figma Navbar. Sticky: it stays on screen while the page scrolls. */
 export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, endContent, children, className }: NavbarProps) {
+  const group = useId();
   if (variant === 'tab-bar') {
     return (
       <nav aria-label={label ?? 'Sections'} className={`sticky bottom-0 z-10 border-t border-secondary bg-primary pt-4 pb-20 ${className ?? ''}`}>
@@ -36,7 +38,12 @@ export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, 
       {mobile ? <div className="min-w-0 flex-1 truncate text-center text-p1 font-medium text-primary">{start}</div> : start}
       {!mobile && (
         <nav aria-label={label ?? 'Main'} className="h-full">
-          <ul className="flex h-full">{children}</ul>
+          {/* The active underline slides from link to link when the page changes. */}
+          <MotionConfig reducedMotion="user">
+            <LayoutGroup id={group}>
+              <ul className="flex h-full">{children}</ul>
+            </LayoutGroup>
+          </MotionConfig>
         </nav>
       )}
       {endContent && <div className={`flex items-center gap-12 ${mobile ? '' : 'ml-auto'}`}>{endContent}</div>}
@@ -79,7 +86,7 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
         }
       >
         {children}
-        {isActive && <span aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
+        {isActive && <motion.span layoutId="navbar-active" transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
       </AriaLink>
     </li>
   );
@@ -100,7 +107,8 @@ export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'class
 
 /** Figma Tab Bar Item. */
 export function TabBarItem({ icon, selectedIcon, isSelected, notification, children, ...props }: TabBarItemProps) {
-  const glyph = <span aria-hidden className="flex">{isSelected && selectedIcon ? selectedIcon : icon}</span>;
+  // Selecting a tab pops its (filled) icon.
+  const glyph = <span key={isSelected ? 'on' : 'off'} aria-hidden className={`flex ${isSelected ? 'enter-pop' : ''}`}>{isSelected && selectedIcon ? selectedIcon : icon}</span>;
   const count = typeof notification === 'number' && notification > 0 ? notification : null;
   const shown = count !== null || notification === true;
   return (
@@ -108,7 +116,7 @@ export function TabBarItem({ icon, selectedIcon, isSelected, notification, child
       <AriaLink
         {...props}
         aria-current={isSelected ? 'page' : undefined}
-        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-accent' : 'text-secondary data-hovered:text-primary'}`}
+        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-accent' : 'text-secondary data-hovered:text-primary'}`}
       >
         {shown ? <NotificationAnchor notification={<Notification color="danger" size="sm">{count === null ? undefined : count > 99 ? '99+' : count}</Notification>}>{glyph}</NotificationAnchor> : glyph}
         {children}

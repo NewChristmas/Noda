@@ -39,7 +39,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
       className={composeRenderProps(className, (cn) =>
         [
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) outline-none',
-          'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
@@ -54,7 +54,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
         const [first, ...rest] = flatten(kids);
         return (
           <>
-            <Spinner size={sizes[size].icon} aria-label="Pending" />
+            <span className="inline-flex enter-pop"><Spinner size={sizes[size].icon} aria-label="Pending" /></span>
             {isValidElement(first) ? rest : [first, ...rest]}
           </>
         );

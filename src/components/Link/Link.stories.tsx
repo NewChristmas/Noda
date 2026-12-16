@@ -7,6 +7,7 @@ const meta = {
   component: Link,
   args: { children: 'Pricing', href: '#pricing', isDisabled: false, underline: false },
   argTypes: {
+    underline: { control: 'inline-radio', options: [false, true, 'animated'] },
     size: { control: 'inline-radio', options: [undefined, 'sm', 'md', 'lg'] },
     href: { control: 'text' },
     target: { control: 'text' },
@@ -41,3 +42,12 @@ export const Inline: Story = {
 };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+/** Navigation and footer links: the underline is drawn from left to right on hover and leaves to the right. */
+export const AnimatedUnderline: Story = {
+  render: () => (
+    <nav aria-label="Footer" className="flex items-center gap-24">
+      {['Pricing', 'Docs', 'Changelog', 'Contact'].map((l) => <Link key={l} href={`#${l.toLowerCase()}`} underline="animated" size="md">{l}</Link>)}
+    </nav>
+  ),
+};

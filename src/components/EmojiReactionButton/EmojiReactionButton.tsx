@@ -32,7 +32,7 @@ export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isD
       className={composeRenderProps(className, (cn) =>
         [
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-emoji-reaction-button-container) border border-secondary bg-secondary outline-none',
-          'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard not-data-readonly:press-scale',
           'not-data-readonly:data-hovered:bg-tertiary not-data-readonly:data-pressed:bg-tertiary data-focus-visible:focus-ring data-disabled:opacity-50',
           'data-selected:border-accent data-selected:bg-accent-subtle data-selected:not-data-readonly:data-hovered:bg-accent-muted data-selected:not-data-readonly:data-pressed:bg-accent-muted',
           sizes[size],

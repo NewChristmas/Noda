@@ -1,0 +1,33 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { AmountInput } from './AmountInput';
+
+const meta = {
+  title: 'Forms/Amount Input',
+  component: AmountInput,
+  args: { 'aria-label': 'Amount', prefix: '$', defaultValue: '', locale: 'en-US', maxFractionDigits: 2, maxFontSize: 64, minFontSize: 24 },
+  argTypes: { prefix: { control: 'text' }, suffix: { control: 'text' } },
+  decorators: [(Story) => <div className="w-320"><Story /></div>],
+} satisfies Meta<typeof AmountInput>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Filled: Story = { args: { defaultValue: '1250.5' } };
+
+export const LongNumberShrinks: Story = { args: { defaultValue: '987654321.99' } };
+
+export const Rubles: Story = { args: { prefix: undefined, suffix: '₽', locale: 'ru-RU', defaultValue: '12500' } };
+
+export const Controlled: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('42');
+    return (
+      <div className="flex flex-col items-center gap-12">
+        <AmountInput {...args} value={value} onChange={setValue} />
+        <span className="text-p3 text-tertiary">value = "{value}"</span>
+      </div>
+    );
+  },
+};

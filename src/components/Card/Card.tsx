@@ -28,10 +28,10 @@ export function Card({ variant = 'outline', orientation = 'vertical', isPressabl
       data-selected={isSelected || undefined}
       className={[
         'relative flex overflow-hidden rounded-(--shape-card-container) text-primary',
-        'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+        'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         orientation === 'vertical' ? 'flex-col' : 'flex-row',
         variants[variant],
-        isPressable ? 'hover:state-hover active:state-pressed has-focus-visible:focus-ring' : '',
+        isPressable ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100 has-focus-visible:focus-ring' : '',
         isSelected ? 'border-accent bg-accent-subtle' : '',
         className,
       ].join(' ')}

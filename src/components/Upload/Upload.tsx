@@ -243,7 +243,7 @@ export function Upload({ type = 'dropzone', size = 'md', label, buttonLabel, fil
       )}
       {inline && inline.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-8 p-0">
-          {inline.map((f) => <li key={f.id}><FileItem file={f} size={size} onCancel={onCancel} onRetry={onRetry} onRemove={onRemove} /></li>)}
+          {inline.map((f) => <li key={f.id} className="enter-rise"><FileItem file={f} size={size} onCancel={onCancel} onRetry={onRetry} onRemove={onRemove} /></li>)}
         </ul>
       )}
     </div>

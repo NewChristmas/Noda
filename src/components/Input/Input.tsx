@@ -29,6 +29,20 @@ export const fieldVariants: Record<InputVariant, string> = {
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
 };
 
+/**
+ * The same chrome for fields that are buttons (Select, Cascader and other pickers). A button keeps focus after a mouse
+ * click or after its popover closes, so the ring here follows keyboard focus (`data-focus-visible`) only; a field that
+ * is simply focused by the mouse looks at rest.
+ */
+export const buttonFieldVariants: Record<InputVariant, string> = {
+  outline:
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
+  filled:
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-tertiary data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+  underlined:
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
+};
+
 /** Rule 4: the focus ring of an invalid control is red, never blue. */
 export const focusRingDanger = 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
@@ -40,7 +54,8 @@ export const fieldOpen: Record<InputVariant, string> = {
 };
 
 export const fieldBase =
-  'group flex gap-8 outline-none transition-[background-color,border-color] duration-(--duration-fast) ease-standard [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
+  // Focus and hover ease in; a field that turns invalid gives one short shake (none under reduced motion).
+  'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
 
 export const fieldText =
   'w-full min-w-0 bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled';

@@ -59,3 +59,47 @@
 @utility nested-radius {
   border-radius: max(0px, calc(var(--radius-outer) - var(--pad)));
 }
+
+/*
+ * Motion helpers (see Foundations → Motion). Each one has a reduced-motion fallback.
+ * press-scale: a short squeeze while a pressable is held. The element's transition list must include `scale`.
+ */
+@utility press-scale {
+  &[data-pressed] {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &[data-pressed] {
+      scale: none;
+    }
+  }
+}
+/* Enter keyframes start at 1% opacity, not 0, so testing tools treat a just-mounted element as visible. */
+@keyframes noda-enter-rise {
+  from { opacity: 0.01; translate: 0 4px; }
+}
+@keyframes noda-enter-pop {
+  from { opacity: 0.01; scale: 0.6; }
+}
+@keyframes noda-enter-fade {
+  from { opacity: 0.01; }
+}
+/* A field that turns invalid shakes once, 3 px each way. */
+@keyframes noda-shake {
+  20%, 60% { translate: -3px 0; }
+  40%, 80% { translate: 3px 0; }
+}
+/* enter-rise: fades in and rises 4 px when the element mounts (alerts, errors, new rows). */
+@utility enter-rise {
+  animation: noda-enter-rise var(--duration-medium) var(--ease-enter) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: noda-enter-fade;
+  }
+}
+/* enter-pop: grows from 60 % when the element mounts (spinners in buttons, badges, check marks). */
+@utility enter-pop {
+  animation: noda-enter-pop var(--duration-medium) var(--ease-enter) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: noda-enter-fade;
+  }
+}

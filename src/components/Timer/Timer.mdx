@@ -1,0 +1,54 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './Timer.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Timer"
+  description="A countdown with rolling digits and play, pause and reset."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Motion" description="Each digit is a 0–9 column that rolls to the next value.">
+
+<MeasureTable rows={[
+  ['Digit roll', 'duration/slower · ease/standard', 'One step per second'],
+  ['New digit', 'duration/slow · ease/enter', 'When the format grows, for example from 9:59 to 1:00:00'],
+  ['Buttons', 'Icon Button sm', 'Primary play/pause, secondary reset'],
+]} />
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`duration` (seconds), `autoStart`, `onComplete`, `running` / `onRunningChange` for control from outside, `hideControls`, `size` (`md` H3, `lg` H1, `xl` 96 px), `aria-label`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- The time has `role="timer"`: screen readers read it when the user reaches it, not every second.
+- The buttons are named Start / Pause / Restart and Reset.
+- Time is counted from timestamps, so the timer stays accurate in a background tab.
+- Reduced motion: digits change in place.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

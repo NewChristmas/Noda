@@ -1,4 +1,5 @@
 import { useMemo, type HTMLAttributes } from 'react';
+import { RollingText } from './RollingText';
 
 export type NumberValueSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -21,28 +22,41 @@ export interface NumberValueProps extends HTMLAttributes<HTMLSpanElement> {
   minimumFractionDigits?: number;
   /** Figma "Sign": "always" shows "+" for positive numbers. */
   signDisplay?: Intl.NumberFormatOptions['signDisplay'];
+  /** Digits roll to the new value when it changes; new digits fade in. Off under reduced motion. */
+  animated?: boolean;
 }
 
 const secondary = new Set(['decimal', 'fraction']);
 const unit = new Set(['currency', 'percentSign', 'unit', 'compact', 'literal']);
 
 /** A formatted number: the digits are primary, the fraction and the unit are muted. Reads as one number. */
-export function NumberValue({ value, size = 'md', locale, formatOptions, minimumFractionDigits, signDisplay, className, ...props }: NumberValueProps) {
+export function NumberValue({ value, size = 'md', locale, formatOptions, minimumFractionDigits, signDisplay, animated, className, ...props }: NumberValueProps) {
   const options = { ...formatOptions, ...(minimumFractionDigits !== undefined && { minimumFractionDigits }), ...(signDisplay && { signDisplay }) };
   const key = JSON.stringify(options);
   const parts = useMemo(() => new Intl.NumberFormat(locale, options).formatToParts(value), [value, locale, key]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = sizes[size];
+  // Consecutive parts of one tone are merged into a segment, keyed from the right, so animated digits keep their places.
+  const segments: { tone: 'primary' | 'secondary' | 'unit'; value: string }[] = [];
+  for (const p of parts) {
+    const tone = unit.has(p.type) ? 'unit' : secondary.has(p.type) ? 'secondary' : 'primary';
+    const last = segments[segments.length - 1];
+    if (last?.tone === tone) last.value += p.value;
+    else segments.push({ tone, value: p.value });
+  }
+  const tones = { primary: '', secondary: 'text-secondary', unit: `text-secondary ${s.unit}` };
   return (
     <span {...props} className={`tabular-nums text-primary ${s.value} ${className ?? ''}`}>
-      {parts.map((p, i) =>
-        unit.has(p.type) ? (
-          <span key={i} className={`text-secondary ${s.unit}`}>{p.value}</span>
-        ) : secondary.has(p.type) ? (
-          <span key={i} className="text-secondary">{p.value}</span>
-        ) : (
-          p.value
-        ),
-      )}
+      {/* Animated: the rolling columns are hidden from assistive tech, and the plain value is read instead. */}
+      {animated && <span className="sr-only">{segments.map((g) => g.value).join('')}</span>}
+      {segments.map((g, i) => {
+        const key = `${g.tone}${segments.length - i}`;
+        if (g.tone === 'primary' && !animated) return g.value;
+        return (
+          <span key={key} aria-hidden={animated || undefined} className={tones[g.tone] || undefined}>
+            {animated && g.tone !== 'unit' ? <RollingText text={g.value} /> : g.value}
+          </span>
+        );
+      })}
     </span>
   );
 }

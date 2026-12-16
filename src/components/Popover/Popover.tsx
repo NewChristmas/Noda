@@ -24,7 +24,7 @@ export interface PopoverSurfaceProps extends Omit<AriaPopoverProps, 'placement'>
 
 // Origin-aware enter/exit: scale + fade from the side facing the trigger.
 const motion =
-  'transition-[opacity,transform] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'transition-[opacity,scale,translate] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 ' +
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
@@ -40,7 +40,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        ['box-content max-w-360 rounded-(--shape-popover-body) bg-primary text-primary shadow-3 outline-none', motion, cn].join(' '),
+        ['box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]', motion, cn].join(' '),
       )}
     >
       {composeRenderProps(children, (kids) => (
@@ -56,7 +56,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
                     viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
                     width={horizontal ? 6 : 12}
                     height={horizontal ? 12 : 6}
-                    className="block fill-(--background-color-primary)"
+                    className="block fill-(--background-color-overlay)"
                   >
                     <path d={d} />
                   </svg>

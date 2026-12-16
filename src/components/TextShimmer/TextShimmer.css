@@ -1,14 +1,19 @@
 @keyframes noda-text-shimmer {
   from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
+  to { background-position: 0% 0; }
 }
 
-/* A highlight (40% of the label width) sweeps over dimmed text; reduced motion: solid highlight colour. */
+/*
+ * A bright highlight (about 90% of the label width, soft edges) sweeps across dimmed text from left to right.
+ * The background is 2.5× the label: the highlight centre travels from 25% before the label to 25% after it,
+ * so every frame of the loop shows movement. Reduced motion: solid highlight colour.
+ */
 .noda-text-shimmer {
-  --shimmer-base: var(--text-color-tertiary);
+  /* The base is dimmed well below the highlight so the sweep reads at a glance in both themes. */
+  --shimmer-base: color-mix(in srgb, var(--text-color-primary) 40%, transparent);
   --shimmer-highlight: var(--text-color-primary);
   color: var(--shimmer-highlight);
-  background-image: linear-gradient(90deg, var(--shimmer-base) 30%, var(--shimmer-highlight) 50%, var(--shimmer-base) 70%);
+  background-image: linear-gradient(90deg, var(--shimmer-base) 35%, var(--shimmer-highlight) 50%, var(--shimmer-base) 65%);
   background-size: 250% 100%;
   background-position: var(--shimmer-pos, 100% 0);
   background-clip: text;
@@ -16,11 +21,11 @@
   -webkit-text-fill-color: transparent;
 }
 .noda-text-shimmer[data-tone='muted'] {
-  --shimmer-base: var(--text-color-placeholder);
+  --shimmer-base: color-mix(in srgb, var(--text-color-secondary) 35%, transparent);
   --shimmer-highlight: var(--text-color-secondary);
 }
 .noda-text-shimmer[data-animated='true'] {
-  animation: noda-text-shimmer 2s linear infinite;
+  animation: noda-text-shimmer 1.4s var(--ease-linear) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .noda-text-shimmer {

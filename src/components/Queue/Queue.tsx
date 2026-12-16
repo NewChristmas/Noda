@@ -48,7 +48,8 @@ export function QueueItem({ status = 'pending', description, children }: QueueIt
     <StepRow
       line={
         <TraceLine status={lineStatus}>
-          <TraceIcon>{icons[status]}</TraceIcon>
+          {/* A status change (pending → running → done) pops the new icon in. */}
+          <TraceIcon><span key={status} className="inline-flex enter-pop">{icons[status]}</span></TraceIcon>
           <TraceTitle>{children}</TraceTitle>
         </TraceLine>
       }

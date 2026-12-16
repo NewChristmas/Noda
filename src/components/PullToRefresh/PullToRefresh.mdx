@@ -22,7 +22,7 @@ import * as Stories from './PullToRefresh.stories';
 
 <Frame of={Stories.States} caption="Pulling (ring follows the pull), ready (arrow flips), refreshing." />
 
-<Frame of={Stories.Playground} caption="Pull the list down with touch." />
+<Frame of={Stories.Playground} caption="Pull the list down: with a finger, a mouse drag or a trackpad swipe." />
 
 </Section>
 
@@ -44,7 +44,7 @@ import * as Stories from './PullToRefresh.stories';
 
 <Section title="Usage" description="Lists that change while people look at them: inbox, feed, orders.">
 
-- Touch only. On desktop, put a Refresh button in the header.
+- Works with touch, a mouse drag and a trackpad swipe at the top of the list. Set `desktop={false}` for touch only. The rubber band gets harder the further you pull, the arrow flips once a release will refresh, and the list settles back when the refresh ends.
 - Keep the old content while refreshing; replace it when the new data comes.
 - Show what changed: new rows on top, or a Toast when nothing changed.
 

@@ -38,7 +38,7 @@ export const chipClasses = (variant: ChipVariant, color: ChipColor, size: ChipSi
   ].join(' ');
 
 export const chipRemoveClasses =
-  'flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
+  'flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
   variant?: ChipVariant;

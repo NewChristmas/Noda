@@ -1,4 +1,4 @@
-import { Children, createContext, isValidElement, useContext, useState, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Button,
   Tree as AriaTree,
@@ -53,8 +53,69 @@ const sizes: Record<TreeSize, { row: string; label: string; meta: string }> = {
  * With `selectionMode="multiple"` a parent's checkbox cascades: it selects all its descendants, and shows indeterminate
  * while only some are selected. This needs static `Tree.Item` children (not the `items` render function).
  */
-export function Tree<T extends object>({ size = 'md', showGuides = false, className = '', selectedKeys, defaultSelectedKeys, onSelectionChange, disabledKeys, children, ...props }: TreeProps<T>) {
+// Rows of the subtree under the row `key`: the rows after it with a deeper aria-level, up to the next sibling.
+function subtreeRows(root: HTMLElement | null, key: Key) {
+  if (!root) return [];
+  const rows = [...root.querySelectorAll<HTMLElement>('[role="row"]')];
+  const i = rows.findIndex((r) => r.dataset.key === String(key));
+  if (i < 0) return [];
+  const level = Number(rows[i].getAttribute('aria-level'));
+  const out: HTMLElement[] = [];
+  for (const r of rows.slice(i + 1)) {
+    if (Number(r.getAttribute('aria-level')) <= level) break;
+    out.push(r);
+  }
+  return out;
+}
+
+const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cssVar = (el: Element, name: string, fallback: string) => getComputedStyle(el).getPropertyValue(name).trim() || fallback;
+
+export function Tree<T extends object>({ size = 'md', showGuides = false, className = '', selectedKeys, defaultSelectedKeys, onSelectionChange, disabledKeys, expandedKeys, defaultExpandedKeys, onExpandedChange, children, ...props }: TreeProps<T>) {
   const [own, setOwn] = useState<Selection>(() => toSel(defaultSelectedKeys));
+  // Expand and collapse are animated: opening rows grow from 0 and fade in; closing rows shrink and fade out first,
+  // and only then leave the tree. Off under reduced motion.
+  const root = useRef<HTMLDivElement>(null);
+  const [ownExpanded, setOwnExpanded] = useState<Set<Key>>(() => new Set(defaultExpandedKeys ?? []));
+  const expanded = expandedKeys ? new Set(expandedKeys) : ownExpanded;
+  const opened = useRef<Key[]>([]);
+  const commitExpanded = (next: Set<Key>) => {
+    setOwnExpanded(next);
+    onExpandedChange?.(next);
+  };
+  const changeExpanded = (keys: Set<Key>) => {
+    const next = new Set(keys);
+    const closed = [...expanded].filter((k) => !next.has(k));
+    opened.current = [...next].filter((k) => !expanded.has(k));
+    const rows = motionOk() ? closed.flatMap((k) => subtreeRows(root.current, k)) : [];
+    if (!rows.length) return commitExpanded(next);
+    const duration = parseFloat(cssVar(rows[0], '--duration-medium', '200ms'));
+    const easing = cssVar(rows[0], '--ease-exit', 'ease-in');
+    const runs = rows.map((r) => {
+      r.style.overflow = 'hidden';
+      return r.animate([{ height: `${r.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration, easing, fill: 'forwards' }).finished;
+    });
+    Promise.all(runs).catch(() => {}).finally(() => {
+      commitExpanded(next);
+      requestAnimationFrame(() => rows.forEach((r) => { r.style.overflow = ''; r.getAnimations().forEach((a) => a.cancel()); }));
+    });
+  };
+  useLayoutEffect(() => {
+    const keys = opened.current;
+    opened.current = [];
+    if (!keys.length || !motionOk()) return;
+    for (const k of keys) {
+      for (const r of subtreeRows(root.current, k)) {
+        const h = r.offsetHeight;
+        r.style.overflow = 'hidden';
+        const a = r.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], {
+          duration: parseFloat(cssVar(r, '--duration-medium', '200ms')),
+          easing: cssVar(r, '--ease-enter', 'ease-out'),
+        });
+        a.finished.catch(() => {}).finally(() => { r.style.overflow = ''; });
+      }
+    }
+  });
   const cascade = props.selectionMode === 'multiple' && typeof children !== 'function';
   const map = cascade ? childMap(children as ReactNode) : new Map<Key, Key[]>();
   const off = new Set<Key>(disabledKeys);
@@ -97,7 +158,16 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
   };
   return (
     <TreeContext.Provider value={{ size, showGuides, indeterminate }}>
-      <AriaTree {...props} disabledKeys={disabledKeys} selectedKeys={value} onSelectionChange={change} className={`flex flex-col outline-none ${className}`}>
+      <AriaTree
+        {...props}
+        ref={root}
+        disabledKeys={disabledKeys}
+        selectedKeys={value}
+        onSelectionChange={change}
+        expandedKeys={expanded}
+        onExpandedChange={changeExpanded}
+        className={`flex flex-col outline-none ${className}`}
+      >
         {children}
       </AriaTree>
     </TreeContext.Provider>

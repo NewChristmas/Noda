@@ -94,8 +94,17 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
         ].join(' '),
       )}
     >
-      {({ isSelected }) => (
+      {({ isSelected, isHovered, isDisabled }) => (
         <>
+          {/* Underline tabs: the hover highlight slides from tab to tab instead of blinking on each one. */}
+          {variant === 'underline' && isHovered && !isDisabled && (
+            <motion.span
+              layoutId={`tab-hover-${id}`}
+              aria-hidden
+              transition={{ type: 'spring', bounce: 0, duration: 0.25 }}
+              className="absolute inset-x-0 inset-y-4 -z-10 rounded-(--shape-tab-container-pill) bg-state-hover"
+            />
+          )}
           {/* Shared layout element: motion animates it with transforms only (no width/left), so tabs of different widths do not jank. */}
           {isSelected && (
             <motion.span layoutId={`tab-${id}`} transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} className={`absolute ${indicator[variant]}`} />

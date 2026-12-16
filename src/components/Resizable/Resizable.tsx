@@ -20,7 +20,8 @@ export interface ResizablePanelProps {
   /** Figma "Surface". */
   surface?: ResizableSurface;
   /** Figma "Slot": content, or a function that gets the collapsed state. */
-  children?: ReactNode | ((state: { isCollapsed: boolean }) => ReactNode);
+  /** A function child gets the live state: `size` is the current share of the group in %, updated while dragging. */
+  children?: ReactNode | ((state: { isCollapsed: boolean; size: number }) => ReactNode);
   className?: string;
   'aria-label'?: string;
 }
@@ -167,7 +168,7 @@ export function ResizablePanel({ surface = 'primary', collapsedSize = 0, childre
       style={style}
       className={`min-h-0 min-w-0 overflow-auto ${surfaces[surface]} ${className}`}
     >
-      {typeof children === 'function' ? children({ isCollapsed }) : children}
+      {typeof children === 'function' ? children({ isCollapsed, size: g.sizes[i] }) : children}
     </div>
   );
 }

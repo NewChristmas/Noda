@@ -69,15 +69,16 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
       {statusText[status] && <span className="sr-only">, {statusText[status]}</span>}
     </>
   );
-  const connector = `group-last/step:hidden ${status === 'complete' ? 'bg-accent' : 'bg-(--border-color-primary)'}`;
+  const connector = `group-last/step:hidden transition-colors duration-(--duration-slow) ease-standard motion-reduce:transition-none ${status === 'complete' ? 'bg-accent' : 'bg-(--border-color-primary)'}`;
   return (
     <li
       aria-current={status === 'current' ? 'step' : undefined}
       className={`group/step flex gap-12 [counter-increment:step] ${vertical ? '' : 'flex-1 items-start last:flex-none'}`}
     >
       <div className={`flex shrink-0 ${vertical ? 'flex-col items-center' : ''}`}>
-        <span aria-hidden className={`flex items-center justify-center rounded-full font-medium ${indicator[size]} ${tone[status]}`}>
-          {status === 'complete' ? <Check /> : status === 'error' ? <ExclamationMark /> : type === 'bullet' ? <span className={`rounded-full bg-current ${dot[size]}`} /> : <span className="after:content-[counter(step)]" />}
+        <span aria-hidden className={`flex items-center justify-center rounded-full font-medium transition-[background-color,border-color,color] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${indicator[size]} ${tone[status]}`}>
+          {/* The check or the error mark pops in when a step changes status. */}
+          {status === 'complete' ? <Check key="c" className="enter-pop" /> : status === 'error' ? <ExclamationMark key="e" className="enter-pop" /> : type === 'bullet' ? <span className={`rounded-full bg-current ${dot[size]}`} /> : <span className="after:content-[counter(step)]" />}
         </span>
         {vertical && <span aria-hidden className={`my-4 min-h-16 w-2 flex-1 ${connector}`} />}
       </div>

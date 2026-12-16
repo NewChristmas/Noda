@@ -118,7 +118,7 @@ function ChatMessageRoot({
 
   return (
     <RoleCtx.Provider value={role}>
-      <article aria-label={label ?? names[role]} aria-busy={isStreaming || isLoading || undefined} className={`group/msg flex w-full gap-12 ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}>
+      <article aria-label={label ?? names[role]} aria-busy={isStreaming || isLoading || undefined} className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}>
         {!user && avatarEl && <span className="shrink-0">{avatarEl}</span>}
         <div className={`flex min-w-0 flex-col gap-8 ${user ? 'max-w-full items-end' : role === 'system' ? 'items-center' : 'flex-1'}`}>
           {user && attachments}

@@ -25,7 +25,7 @@ export function Skeleton({ shape = 'text', animationType = 'shimmer', width, hei
     <div
       aria-hidden
       {...props}
-      className={`relative shrink-0 overflow-hidden bg-secondary ${shapes[shape]} ${className}`}
+      className={`relative shrink-0 overflow-hidden bg-secondary motion-reduce:animate-pulse ${shapes[shape]} ${className}`}
       style={{ width, height, ...style }}
     >
       {animationType === 'shimmer' && (

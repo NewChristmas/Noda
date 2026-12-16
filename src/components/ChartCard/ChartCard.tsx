@@ -90,7 +90,7 @@ export function ChartCardHeader({ title, headline, unit, delta, deltaTrend = 'up
         <Select
           aria-label={rangeLabel}
           size="sm"
-          className="w-152 shrink-0"
+          className="min-w-152 shrink-0"
           startContent={<CalendarBlank aria-hidden className="size-16 shrink-0" />}
           selectedKey={range}
           defaultSelectedKey={defaultRange ?? options[0].id}

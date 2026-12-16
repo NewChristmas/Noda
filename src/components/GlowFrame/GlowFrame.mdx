@@ -1,0 +1,54 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './GlowFrame.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Glow Frame"
+  description="A spinning multicolour edge with a soft glow, for “AI is working” and “listening” states."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A ring and a blurred copy of it.">
+
+<MeasureTable rows={[
+  ['Colours', 'blue/500 · purple/500 · magenta/500 · orange/500', 'Conic gradient'],
+  ['Ring', '—', '`width`, 2 px by default'],
+  ['Glow blur', '—', 'sm 6 px · md 12 px · lg 24 px'],
+  ['Spin', '—', '4 s per turn, linear'],
+  ['Fade in / out', 'duration/slower · ease/standard', 'When `active` changes'],
+]} />
+
+<Frame of={Stories.Intensities} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`active`, `intensity`, `width`, and every `div` prop. The frame takes the corner radius of its box: set it with `className`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- Decorative and `aria-hidden`: also say what is happening in text or with a status message.
+- Reduced motion: the colours stand still; the frame still fades in and out.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
