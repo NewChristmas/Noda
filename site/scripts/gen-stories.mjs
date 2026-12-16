@@ -41,7 +41,8 @@ for (const name of readdirSync(compDir).sort()) {
   const file = join(compDir, name, `${name}.stories.tsx`);
   if (!existsSync(file)) continue;
   const src = readFileSync(file, 'utf8');
-  const title = src.match(/\btitle:\s*'([^']+)'/)?.[1];
+  // The meta title ("Group/Name"); story data can have its own `title:` fields earlier in the file.
+  const title = src.match(/\bconst meta\b[\s\S]*?\btitle:\s*'([^']+)'/)?.[1] ?? [...src.matchAll(/\btitle:\s*'([^']+\/[^']+)'/g)][0]?.[1];
   if (!title) continue;
   const [category, ...rest] = title.split('/');
   const mdx = join(compDir, name, `${name}.mdx`);

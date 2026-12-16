@@ -29,7 +29,8 @@ const motion =
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
 /**
- * The popover surface without any dialog semantics: bg/primary (no stroke), shape token, Elevation/Level 3, arrow, motion.
+ * The popover surface without any dialog semantics: bg/overlay, shape token, Elevation/Level 3, arrow, motion.
+ * In dark mode a shadow does not separate it from the page, so it also gets a border/secondary hairline.
  * Reuse it for Menu, Dropdown, Hover Card, Popconfirm: `<PopoverSurface><Menu/></PopoverSurface>`.
  */
 export function PopoverSurface({ placement = 'bottom', showArrow, offset, className, children, ...props }: PopoverSurfaceProps) {
@@ -40,7 +41,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        ['box-content max-w-360 rounded-(--shape-popover-body) bg-primary text-primary shadow-3 outline-none', motion, cn].join(' '),
+        ['box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:ring-1 dark:ring-(--border-color-secondary)', motion, cn].join(' '),
       )}
     >
       {composeRenderProps(children, (kids) => (
@@ -56,7 +57,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
                     viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
                     width={horizontal ? 6 : 12}
                     height={horizontal ? 12 : 6}
-                    className="block fill-(--background-color-primary)"
+                    className="block fill-(--background-color-overlay)"
                   >
                     <path d={d} />
                   </svg>
