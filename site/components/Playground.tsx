@@ -59,9 +59,9 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
   const title = <span className="text-p3 text-tertiary">{label(c.name)}</span>;
   if (c.kind === 'boolean') {
     return (
-      <div className="flex h-48 items-center justify-between rounded-16 border border-secondary px-16" title={c.description}>
-        <span className="text-p1 text-primary">{label(c.name)}</span>
-        <Switch size="md" aria-label={label(c.name)} isSelected={!!value} onChange={set} />
+      <div className="flex h-40 items-center justify-between rounded-12 border border-secondary ps-12 pe-10" title={c.description}>
+        <span className="text-p2 text-primary">{label(c.name)}</span>
+        <Switch size="sm" aria-label={label(c.name)} isSelected={!!value} onChange={set} />
       </div>
     );
   }
@@ -71,11 +71,11 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
       <div className="flex flex-col gap-6" title={c.description}>
         {title}
         {short ? (
-          <SegmentedControl size="lg" aria-label={label(c.name)} selectedKey={String(value ?? '')} onSelectionChange={(k) => set(String(k))}>
+          <SegmentedControl size="md" aria-label={label(c.name)} selectedKey={String(value ?? '')} onSelectionChange={(k) => set(String(k))}>
             {c.options.map((o) => <SegmentedControlItem key={o} value={o}>{o}</SegmentedControlItem>)}
           </SegmentedControl>
         ) : (
-          <NativeSelect size="lg" aria-label={label(c.name)} value={String(value ?? '')} onChange={(e) => set(e.target.value)}>
+          <NativeSelect size="md" aria-label={label(c.name)} value={String(value ?? '')} onChange={(e) => set(e.target.value)}>
             {c.options.map((o) => <option key={o} value={o}>{o}</option>)}
           </NativeSelect>
         )}
@@ -85,7 +85,7 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
   return (
     <div className="flex flex-col gap-6" title={c.description}>
       {title}
-      <TextField size="lg" aria-label={label(c.name)} value={String(value ?? '')} onChange={(v) => set(v === '' ? undefined : c.kind === 'number' ? Number(v) : v)} />
+      <TextField size="md" aria-label={label(c.name)} value={String(value ?? '')} onChange={(v) => set(v === '' ? undefined : c.kind === 'number' ? Number(v) : v)} />
     </div>
   );
 }
@@ -107,7 +107,7 @@ export function Playground({ id, sourceHtml, props }: { id: string; sourceHtml: 
               <button type="button" aria-label="Reset props" onClick={() => setValues({})} className="flex size-32 items-center justify-center rounded-10 bg-secondary text-icon-secondary hover:text-icon-primary [&_svg]:size-16"><ArrowCounterClockwise aria-hidden /></button>
             </Tooltip>
           </div>
-          <div className="flex flex-col gap-12 overflow-y-auto p-16">
+          <div className="flex flex-col gap-10 overflow-y-auto p-16">
             {controls.length ? controls.map((c) => <Field key={c.name} c={c} value={value(c)} set={(v) => setValues((s) => ({ ...s, [c.name]: v }))} />) : <p className="text-p3 text-tertiary">{info?.used ? 'This example has no props to change.' : 'Loading…'}</p>}
           </div>
         </aside>

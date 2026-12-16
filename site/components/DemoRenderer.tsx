@@ -85,7 +85,7 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
         // story of this component sets (isDisabled, isPending…), with the type of its value.
         const seen: Record<string, string> = {};
         for (const st of Object.values(stories)) for (const [k, v] of Object.entries(st.args ?? {})) if (typeof v === 'boolean' || typeof v === 'string') seen[k] ??= typeof v;
-        const argTypes = Object.fromEntries(Object.entries(meta?.argTypes ?? {}).map(([k, v]) => [k, { options: Array.isArray(v.options) ? v.options.map(String) : null }]));
+        const argTypes = Object.fromEntries(Object.entries(meta?.argTypes ?? {}).map(([k, v]) => [k, { options: Array.isArray(v.options) ? v.options.filter((o) => o != null).map(String) : null }]));
         const args = Object.fromEntries(Object.entries(S.args ?? {}).filter(([, v]) => ['string', 'boolean', 'number'].includes(typeof v)));
         post({ id, info: { args, argTypes, seen } });
       })
