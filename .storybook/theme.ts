@@ -1,8 +1,7 @@
 import { create } from 'storybook/theming';
 
 // Storybook's own UI uses the Noda neutral ramp and the black accent, so the shell does not read as a second brand.
-// It follows the OS light/dark setting;
-// component canvases follow the Theme toolbar switch (data-theme).
+// The whole site follows the Theme toolbar switch (manager.ts, container.tsx); light by default.
 const shared = {
   brandTitle: 'Noda UI',
   fontBase: '"Inter", ui-sans-serif, system-ui, sans-serif',
@@ -44,4 +43,3 @@ export const dark = create({
   barSelectedColor: '#f5f5f5',
 });
 
-export const systemTheme = () => (window.matchMedia('(prefers-color-scheme: dark)').matches ? dark : light);

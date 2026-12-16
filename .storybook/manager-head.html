@@ -1,8 +1,9 @@
 <style>
   /* Group labels in sentence case, as the Noda rules ask; Storybook sets them uppercase and tracked. */
   .sidebar-subheading, .sidebar-subheading button { text-transform: none !important; letter-spacing: normal !important; font-size: 13px !important; font-weight: 500 !important; }
-  /* Dark shell: active toolbar items take colorSecondary (the selection grey), too dark on near-black. */
-  @media (prefers-color-scheme: dark) {
-    button[aria-label^="Semantic mode"], button[aria-label^="Shape mode"] { color: #f5f5f5 !important; }
-  }
+  /* Monochrome sidebar icons: Storybook colors docs, components and stories orange, blue and green. */
+  .sidebar-item svg { color: inherit !important; opacity: 0.56; }
+  .sidebar-item[data-selected="true"] svg { opacity: 1; }
+  /* Active toolbar items take colorSecondary (the selection grey), which is too dark on the dark shell. */
+  button[aria-label^="Semantic mode"], button[aria-label^="Shape mode"] { color: inherit !important; }
 </style>

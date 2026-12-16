@@ -216,4 +216,108 @@
 .sbdocs.sbdocs-wrapper :not(pre) > code {
   background: var(--background-color-secondary);
   border-color: var(--border-color-secondary);
+  color: var(--text-color-primary);
+}
+
+/* ---- Page layout: content column plus the "On this page" rail on wide screens ---- */
+.doc-toc {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .sbdocs.sbdocs-wrapper:has(.doc-toc) {
+    padding-right: 248px;
+  }
+  .doc-toc {
+    display: block;
+    position: fixed;
+    top: 64px;
+    right: 32px;
+    width: 200px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+}
+
+/* ---- Examples: Preview / Code tabs inside one bordered frame ---- */
+.doc-example .sbdocs-preview {
+  border-radius: 0;
+  margin: 0;
+}
+.doc-example .docs-story {
+  background: var(--background-color-secondary);
+}
+.doc-frame[data-surface='plain'] .doc-example,
+.doc-frame[data-surface='plain'] .doc-example .docs-story {
+  background: var(--background-color-primary);
+}
+.doc-frame[data-surface='plain'] .doc-example .sbdocs-preview {
+  border: 0;
+}
+.doc-example-code .docblock-source {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Code blocks: one calm surface in both themes, Google Sans Code. */
+.sbdocs .docblock-source,
+.sbdocs .docblock-source pre {
+  background: var(--background-color-secondary);
+}
+.sbdocs .docblock-source {
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--radius-16);
+  box-shadow: none;
+}
+.sbdocs .docblock-source :is(pre, code, span) {
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Wide demos scroll inside their own frame, never the page. */
+.sbdocs.sbdocs-content {
+  min-width: 0;
+}
+.sbdocs.sbdocs-wrapper {
+  overflow-x: clip;
+}
+/* Syntax in the Noda ramp: names primary, attributes secondary, punctuation muted. No rainbow. */
+.sbdocs .docblock-source .token {
+  color: var(--text-color-primary) !important;
+}
+.sbdocs .docblock-source .token:is(.attr-name, .comment, .keyword, .operator) {
+  color: var(--text-color-secondary) !important;
+}
+.sbdocs .docblock-source .token.punctuation {
+  color: var(--text-color-tertiary) !important;
+}
+.sbdocs .docblock-source pre {
+  color: var(--text-color-primary);
+}
+/* Storybook's copy button as a quiet Noda pill. */
+.sbdocs .docblock-source button {
+  background: var(--background-color-primary);
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--radius-8);
+  box-shadow: none;
+  color: var(--text-color-secondary);
+  margin: 8px;
+}
+.sbdocs .docblock-source div:has(> button) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.sbdocs .docblock-source button:hover {
+  color: var(--text-color-primary);
+}
+/* Page tabs scroll sideways on a phone without a visible scrollbar. */
+.doc-tabs [role='tablist'] {
+  scrollbar-width: none;
+}
+@media (max-width: 640px) {
+  .doc-tabs [role='tablist'] {
+    gap: 24px;
+  }
 }

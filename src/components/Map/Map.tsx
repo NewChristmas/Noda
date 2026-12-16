@@ -24,12 +24,17 @@ const MapCtx = createContext<maplibregl.Map | null>(null);
 /** The MapLibre instance behind the nearest `Map`, for custom layers and sources. `null` until the map has loaded. */
 export const useMap = () => useContext(MapCtx);
 
+// Checked once: every probe holds a WebGL context, and past ~16 the browser drops the oldest (a live map on busy pages).
+let webgl: boolean | undefined;
 const webglAvailable = () => {
+  if (webgl !== undefined) return webgl;
   try {
     const c = document.createElement('canvas');
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return (webgl = Boolean(gl));
   } catch {
-    return false;
+    return (webgl = false);
   }
 };
 
@@ -269,9 +274,12 @@ function useGeoLayer(
         map.addLayer({ ...l, id: `${id}-${i}`, source: id } as LayerSpecification);
       });
     };
+    // isStyleLoaded() is false while sprites or images are still arriving, after 'style.load' has fired; 'idle' catches that.
     if (map.isStyleLoaded()) apply();
+    else map.once('idle', apply);
     map.on('style.load', apply);
     return () => {
+      map.off('idle', apply);
       map.off('style.load', apply);
       try {
         clear(); // throws when the map was already removed

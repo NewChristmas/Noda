@@ -1,6 +1,7 @@
 import { Children, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from 'react';
-import { Canvas, Story } from '@storybook/addon-docs/blocks';
-import { CheckCircle, Info, Lightbulb, Warning, WarningOctagon, XCircle } from 'lucevias';
+import { Canvas, Source, Story } from '@storybook/addon-docs/blocks';
+import { ArrowLeft as ArrowRight, ArrowRight as ArrowLeft, CheckCircle, Info, Lightbulb, Warning, WarningOctagon, XCircle } from 'lucevias';
+import { pageHref, pageName, usePageNav } from './container';
 import { Kbd } from '../src/components/Kbd/Kbd';
 import { Tab, TabList, TabPanel, Tabs } from '../src/components/Tabs/Tabs';
 import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
@@ -59,11 +60,28 @@ export function Hero({ title, description, status, updated, of, preview, preview
   /** Height in px of the story frame; overrides the story's `iframeHeight`. Size it to fit the component whole. */
   previewHeight?: number;
 }) {
+  const { prev, next } = usePageNav();
+  const arrow = (e: typeof prev, dir: 'prev' | 'next') => e ? (
+    <a data-doc-link href={pageHref(e)} target="_top" aria-label={`${dir === 'prev' ? 'Previous' : 'Next'}: ${pageName(e)}`} title={pageName(e)} className="flex size-36 items-center justify-center rounded-12 border border-secondary text-icon-secondary transition-colors duration-(--duration-fast) hover:bg-secondary hover:text-icon-primary focus-visible:focus-ring">
+      {dir === 'prev' ? <ArrowLeft aria-hidden className="size-16" /> : <ArrowRight aria-hidden className="size-16" />}
+    </a>
+  ) : null;
+  const box = (
+    <div
+      className="doc-hero-preview flex min-h-280 w-full items-center justify-center p-24"
+      style={previewHeight ? ({ '--hero-h': `${previewHeight}px` } as CSSProperties) : undefined}
+    >
+      {of ? <Story of={of} /> : preview}
+    </div>
+  );
   return (
-    <header className="sb-unstyled mb-32 flex flex-wrap items-stretch gap-x-48 gap-y-0 rounded-32 bg-secondary p-8 pl-48">
-      <div className="flex min-w-280 flex-1 flex-col justify-center gap-16 py-80">
-        <h1 className="sb-unstyled m-0 font-heading text-[56px] leading-64 font-normal text-primary">{title}</h1>
-        <p className="sb-unstyled m-0 text-p1 text-secondary">{description}</p>
+    <header className="sb-unstyled mb-48 flex flex-col gap-32">
+      <div className="flex flex-col gap-12">
+        <div className="flex items-start justify-between gap-16">
+          <h1 className="sb-unstyled m-0 font-heading text-[40px] leading-48 font-normal text-primary">{title}</h1>
+          {(prev || next) && <div className="flex shrink-0 gap-8 pt-6">{arrow(prev, 'prev')}{arrow(next, 'next')}</div>}
+        </div>
+        <p className="sb-unstyled m-0 max-w-720 text-p1 text-secondary">{description}</p>
         {(status || updated) && (
           <div className="flex items-center gap-12">
             {status && <Status status={status} />}
@@ -71,15 +89,24 @@ export function Hero({ title, description, status, updated, of, preview, preview
           </div>
         )}
       </div>
-      {(of || preview) && (
-        <div
-          className="doc-hero-preview flex min-h-320 w-440 max-w-full flex-1 items-center justify-center rounded-24 bg-primary p-24"
-          style={previewHeight ? ({ '--hero-h': `${previewHeight}px` } as CSSProperties) : undefined}
-        >
-          {of ? <Story of={of} /> : preview}
-        </div>
-      )}
+      {of ? <Example of={of}>{box}</Example> : preview ? <div className="rounded-24 bg-secondary">{box}</div> : null}
     </header>
+  );
+}
+
+/** A live example with Preview / Code tabs. The code is the story source, with Storybook's copy button. */
+function Example({ of, children }: { of: ComponentProps<typeof Source>['of']; children: ReactNode }) {
+  const [view, setView] = useState<'preview' | 'code'>('preview');
+  return (
+    <div className="doc-example sb-unstyled overflow-hidden rounded-24 border border-secondary bg-secondary">
+      <div role="tablist" aria-label="Example" className="flex gap-4 border-b border-secondary bg-primary p-8">
+        {(['preview', 'code'] as const).map((v) => (
+          <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)} className={`h-32 rounded-10 px-12 text-p2 capitalize outline-none transition-colors duration-(--duration-fast) focus-visible:focus-ring ${view === v ? 'bg-secondary font-medium text-primary' : 'text-secondary hover:text-primary'}`}>{v}</button>
+        ))}
+      </div>
+      <div role="tabpanel" hidden={view !== 'preview'}>{children}</div>
+      {view === 'code' && <div role="tabpanel" className="doc-example-code"><Source of={of} /></div>}
+    </div>
   );
 }
 
@@ -97,7 +124,10 @@ export function DocTab(_: DocTabProps) {
 export function DocTabs({ children }: { children: ReactNode }) {
   const tabs = Children.toArray(children).filter(isValidElement) as ReactElement<DocTabProps>[];
   const ids = tabs.map((t) => t.props.id);
-  const [key, setKey] = useState(() => (ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]));
+  // The manager URL carries the hash (`?path=/docs/button--docs#guidelines`); the docs frame only sees its own.
+  const top = (() => { try { return window.top!.location; } catch { return location; } })();
+  const hash = (top.hash || location.hash).slice(1);
+  const [key, setKey] = useState(() => (ids.includes(hash) ? hash : ids[0]));
   return (
     <Tabs
       className="doc-tabs"
@@ -105,6 +135,7 @@ export function DocTabs({ children }: { children: ReactNode }) {
       onSelectionChange={(k) => {
         setKey(String(k));
         history.replaceState(null, '', `#${k}`);
+        if (top !== location) top.hash = String(k);
       }}
     >
       <TabList aria-label="Documentation sections">
@@ -172,7 +203,7 @@ export function Frame({ of, caption, surface = 'subtle', children }: {
   return (
     <TooltipProvider>
       <figure className="doc-frame sb-unstyled m-0 flex flex-col gap-12" data-surface={surface}>
-        {of ? <Canvas of={of} /> : <div className="doc-frame-content flex min-h-120 flex-wrap items-center justify-center gap-24 rounded-24 p-40">{children}</div>}
+        {of ? <Example of={of}><Canvas of={of} sourceState="none" withToolbar={false} /></Example> : <div className="doc-frame-content flex min-h-120 flex-wrap items-center justify-center gap-24 rounded-24 p-40">{children}</div>}
         {caption && <figcaption className="text-p2 text-secondary">{caption}</figcaption>}
       </figure>
     </TooltipProvider>
@@ -220,7 +251,7 @@ export function AnatomyLegend({ items }: { items: [string, string][] }) {
     <ol className="sb-unstyled m-0 grid list-none grid-cols-1 gap-x-32 gap-y-16 p-0 sm:grid-cols-2">
       {items.map(([name, text], i) => (
         <li key={name} className="flex gap-12">
-          <span className="flex size-24 shrink-0 items-center justify-center rounded-12 bg-status-info text-c2 text-on-color">{i + 1}</span>
+          <span className="flex size-24 shrink-0 items-center justify-center rounded-12 bg-inverse text-c2 text-inverse">{i + 1}</span>
           <span className="flex flex-col gap-2">
             <span className="text-p1 font-medium text-primary">{name}</span>
             <span className="text-p2 text-secondary">{text}</span>
@@ -387,9 +418,9 @@ export function Anatomy({ children, parts, redlines = [] }: { children: ReactNod
                 const [ex, ey, mx, my] = [ax + dx * 40, ay + dy * 40, ax + dx * 52, ay + dy * 52];
                 return (
                   <g key={i}>
-                    <line x1={ax} y1={ay} x2={ex} y2={ey} style={{ stroke: 'var(--background-color-status-info)' }} />
-                    <circle cx={ax} cy={ay} r={4} style={{ fill: 'var(--background-color-status-info)', stroke: 'var(--background-color-secondary)', strokeWidth: 2 }} />
-                    <circle cx={mx} cy={my} r={12} style={{ fill: 'var(--background-color-status-info)' }} />
+                    <line x1={ax} y1={ay} x2={ex} y2={ey} style={{ stroke: 'var(--background-color-inverse)' }} />
+                    <circle cx={ax} cy={ay} r={4} style={{ fill: 'var(--background-color-inverse)', stroke: 'var(--background-color-secondary)', strokeWidth: 2 }} />
+                    <circle cx={mx} cy={my} r={12} style={{ fill: 'var(--background-color-inverse)' }} />
                     <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" className="text-c2" style={{ fill: 'var(--text-color-on-color)' }}>{i + 1}</text>
                   </g>
                 );
