@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Heart } from 'lucevias';
+import { Heart, Star } from 'lucevias';
 import { Label, Radio, RadioGroup } from 'react-aria-components';
 
 export type RatingSize = 'sm' | 'md' | 'lg';
@@ -34,14 +34,11 @@ const sizes: Record<RatingSize, { px: number; gap: string; value: string; count:
 
 const format = new Intl.NumberFormat(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-// Lucevias has no plain star, so the star is drawn here; round joins give Figma's soft points.
 function Glyph({ icon, px }: { icon: RatingIcon; px: number }) {
   return icon === 'heart' ? (
     <Heart aria-hidden weight="fill" size={px} />
   ) : (
-    <svg aria-hidden viewBox="0 0 24 24" width={px} height={px} fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-      <path d="M12 3.5l2.55 5.35 5.85.75-4.3 4.05 1.1 5.8L12 16.6 6.8 19.45l1.1-5.8L3.6 9.6l5.85-.75z" />
-    </svg>
+    <Star aria-hidden weight="fill" size={px} />
   );
 }
 

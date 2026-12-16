@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Fragment } from 'react';
 import { TextArea, TextField } from 'react-aria-components';
-import { ArrowUp, CaretDown } from 'lucevias';
+import { ArrowUp, CaretDown, Plus } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Dropdown } from '../Dropdown/Dropdown';
 import { IconButton } from '../IconButton/IconButton';
@@ -50,13 +50,6 @@ export interface ModelSelectorProps {
   onSubmit?: (message: string, options: { model: string; effort: string }) => void;
   className?: string;
 }
-
-/** shadcn `+` (Lucide plus); the icon set has no plain plus. */
-const PlusGlyph = () => (
-  <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="size-16">
-    <path d="M5 12h14M12 5v14" />
-  </svg>
-);
 
 /** A message box with a model menu and an effort menu: an input group (textarea and a bottom row) with Attach, Model, Effort and Send. */
 export function ModelSelector({
@@ -110,7 +103,7 @@ export function ModelSelector({
           />
         </TextField>
         <div className="flex items-center gap-8 px-8 pb-8">
-          <IconButton variant="outline" size="sm" icon={<PlusGlyph />} aria-label="Attach files" className={`rounded-16! ${trigger}`} onPress={onAttach} />
+          <IconButton variant="outline" size="sm" icon={<Plus />} aria-label="Attach files" className={`rounded-16! ${trigger}`} onPress={onAttach} />
           <div className="ml-auto flex items-center gap-8">
             <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
               <Dropdown.Trigger>

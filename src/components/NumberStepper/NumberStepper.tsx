@@ -2,10 +2,9 @@ import { useContext, type ReactNode } from 'react';
 import {
   Button, Input, NumberField as AriaNumberField, NumberFieldStateContext, type NumberFieldProps as AriaNumberFieldProps,
 } from 'react-aria-components';
-import { Minus } from 'lucevias';
+import { Minus, Plus } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
-import { PlusIcon } from '../NumberField/NumberField';
 
 export type NumberStepperVariant = 'secondary' | 'bordered';
 export type NumberStepperSize = 'sm' | 'md' | 'lg';
@@ -55,7 +54,7 @@ export function NumberStepper({ variant = 'secondary', size = 'md', isReversed, 
         <StepperInput
           className={`${s.value} min-w-0 bg-transparent text-center font-medium text-primary tabular-nums outline-none data-focus-visible:focus-ring data-disabled:text-disabled`}
         />
-        <Button slot="increment" className={button}><PlusIcon /></Button>
+        <Button slot="increment" className={button}><Plus aria-hidden /></Button>
       </div>
       {description && <HelperText size="sm">{description}</HelperText>}
     </AriaNumberField>

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Button, Group, Input, NumberField as AriaNumberField, type NumberFieldProps as AriaNumberFieldProps,
 } from 'react-aria-components';
-import { CaretDown, CaretUp, Minus } from 'lucevias';
+import { CaretDown, CaretUp, Minus, Plus } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
@@ -26,16 +26,6 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' 
   /** Figma "Unit": static text after the value (₽, %, kg). */
   unit?: ReactNode;
   className?: string;
-}
-
-/** Plus built from the Minus icon: lucevias has no plain Plus. */
-export function PlusIcon() {
-  return (
-    <span aria-hidden className="relative inline-flex">
-      <Minus />
-      <Minus className="absolute inset-0 rotate-90" />
-    </span>
-  );
 }
 
 const sizes: Record<InputSize, { h: string; text: string; icon: string }> = {
@@ -82,7 +72,7 @@ export function NumberField({
         />
         {unit && <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>}
         {!hideStepper && split && (
-          <Button slot="increment" className={`${stepButton} aspect-square bg-tertiary`}><PlusIcon /></Button>
+          <Button slot="increment" className={`${stepButton} aspect-square bg-tertiary`}><Plus aria-hidden /></Button>
         )}
         {!hideStepper && !split && (
           <div className="flex w-28 shrink-0 flex-col border-l border-primary [&_svg]:size-14">

@@ -65,7 +65,7 @@
     "@tiptap/react": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",
     "@tiptap/suggestion": "^3.35.1",
-    "lucevias": "^0.6.2",
+    "lucevias": "^0.6.5",
     "maplibre-gl": "^6.20.0",
     "motion": "^14.14.0",
     "react-aria-components": "^1.22.1",

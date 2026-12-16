@@ -14,7 +14,7 @@ export * from './components/Input/Input';
 export * from './components/TextField/TextField';
 export * from './components/TextArea/TextArea';
 export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps, type AccordionVariant, type AccordionSize } from './components/Accordion/Accordion';
-// Phase 2. Modules with internal helpers (PlusIcon, getInitials, chip classes, ToggleGroupContext) list exports explicitly.
+// Phase 2. Modules with internal helpers (getInitials, chip classes, ToggleGroupContext) list exports explicitly.
 export * from './components/ToggleButton/ToggleButtonGroup';
 export { ToggleButton, type ToggleButtonProps, type ToggleButtonVariant, type ToggleButtonSize } from './components/ToggleButton/ToggleButton';
 export * from './components/ButtonGroup/ButtonGroup';
