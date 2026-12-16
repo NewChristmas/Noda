@@ -107,7 +107,7 @@ export function Playground({ id, sourceHtml, props }: { id: string; sourceHtml: 
               <button type="button" aria-label="Reset props" onClick={() => setValues({})} className="flex size-32 items-center justify-center rounded-10 bg-secondary text-icon-secondary hover:text-icon-primary [&_svg]:size-16"><ArrowCounterClockwise aria-hidden /></button>
             </Tooltip>
           </div>
-          <div className="flex flex-col gap-10 overflow-y-auto p-16">
+          <div className="flex min-h-0 flex-col gap-10 overflow-y-auto p-16 [scrollbar-gutter:stable] [scrollbar-width:thin] *:shrink-0">
             {controls.length ? controls.map((c) => <Field key={c.name} c={c} value={value(c)} set={(v) => setValues((s) => ({ ...s, [c.name]: v }))} />) : <p className="text-p3 text-tertiary">{info?.used ? 'This example has no props to change.' : 'Loading…'}</p>}
           </div>
         </aside>
