@@ -4,6 +4,7 @@ import { composeStories } from '@storybook/react';
 import { loaders } from '../.generated/loaders';
 import { TooltipProvider } from '../../src/components/Tooltip/Tooltip';
 
+type Render = (args: Record<string, unknown>, ctx: unknown) => ReactNode;
 type Composed = ComponentType & { args?: Record<string, unknown>; parameters?: { layout?: string; docs?: { story?: { iframeHeight?: number } } } };
 
 // ---- JSX for stories made of args only (`export const Playground = {}`): the Code tab shows how to write them. ----
@@ -45,12 +46,30 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
   const [overrides, setOverrides] = useState<Record<string, unknown>>({});
   const box = useRef<HTMLDivElement>(null);
   const codeFor = useRef<((args: Record<string, unknown>) => string) | null>(null);
+  const used = useRef<{ all: boolean; keys: Set<string> }>({ all: false, keys: new Set() });
 
   useEffect(() => {
     let live = true;
     loaders[folder]()
       .then((mod) => {
-        const stories = composeStories(mod as Parameters<typeof composeStories>[0]) as Record<string, Composed>;
+        // Which args the story's render reads: a custom render that ignores args must not get controls that do nothing.
+        // Reading the whole object (spread, rest, entries) passes everything on, so then every prop counts.
+        const rawStory = mod[exportName] as { render?: Render } | undefined;
+        const rawMeta = mod.default as { render?: Render } | undefined;
+        const own = rawStory?.render ? 'story' : rawMeta?.render ? 'meta' : null;
+        if (!own) used.current.all = true;
+        const watch = (render: Render): Render => (a, ctx) => {
+          const seenArgs = used.current;
+          const proxy = new Proxy(a, {
+            get(t, k, r) { if (typeof k === 'string') seenArgs.keys.add(k); return Reflect.get(t, k, r); },
+            ownKeys(t) { seenArgs.all = true; return Reflect.ownKeys(t); },
+          });
+          return render(proxy, ctx);
+        };
+        const csf = own === 'story'
+          ? { ...mod, [exportName]: { ...rawStory, render: watch(rawStory!.render!) } }
+          : own === 'meta' ? { ...mod, default: { ...rawMeta, render: watch(rawMeta!.render!) } } : mod;
+        const stories = composeStories(csf as Parameters<typeof composeStories>[0]) as Record<string, Composed>;
         const S = stories[exportName];
         if (!S) throw new Error(`No story ${exportName}`);
         if (!live) return;
@@ -96,6 +115,15 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
     return () => { ro.disconnect(); removeEventListener('message', onMsg); };
   }, [id, Story]);
 
+  // Once the story has rendered, tell the props panel which args it reads.
+  useEffect(() => {
+    if (!Story) return;
+    const t = setTimeout(() => post({ id, used: { all: used.current.all, keys: [...used.current.keys] } }), 50);
+    return () => clearTimeout(t);
+  }, [Story, id]);
+
+  // `default…`, autoFocus and placeholder only set the starting state, so a new value starts the story again.
+  const remountKey = JSON.stringify(Object.entries(overrides).filter(([k]) => /^(default[A-Z]|autoFocus$|placeholder$)/.test(k)));
   const layout = Story?.parameters?.layout ?? 'centered';
   const minH = Story?.parameters?.docs?.story?.iframeHeight;
   return (
@@ -105,7 +133,7 @@ export function DemoRenderer({ id, folder, exportName }: { id: string; folder: s
         className={layout === 'fullscreen' ? '' : layout === 'padded' ? 'p-24' : 'flex min-h-240 items-center justify-center p-40'}
         style={minH ? { minHeight: minH } : undefined}
       >
-        {error ? <p className="text-p2 text-status-danger">{error}</p> : Story ? <Story {...overrides} /> : null}
+        {error ? <p className="text-p2 text-status-danger">{error}</p> : Story ? <Story key={remountKey} {...overrides} /> : null}
       </div>
     </TooltipProvider>
   );

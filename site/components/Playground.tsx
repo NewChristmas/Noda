@@ -19,7 +19,8 @@ const unquote = (v: string | null) => (v == null ? undefined : v.replace(/^['"]|
 /** Merges the component's props (react-docgen), the story's argTypes and the args the stories use into controls. */
 function controlsFor(props: PropEntry[], info: DemoInfo | null): Control[] {
   const out = new Map<string, Control>();
-  const args = info?.args ?? {};
+  if (!info?.used) return [];
+  const args = info.args;
   for (const p of props) {
     if (skip.test(p.name)) continue;
     const opts = info?.argTypes[p.name]?.options ?? p.options ?? undefined;
@@ -34,8 +35,21 @@ function controlsFor(props: PropEntry[], info: DemoInfo | null): Control[] {
   }
   for (const [name, type] of Object.entries(info?.seen ?? {})) {
     if (out.has(name) || skip.test(name)) continue;
+    // A value some story passes (swatches={false}) is not a control when the prop takes more than that type.
+    const known = props.find((p) => p.name === name);
+    if (known && known.kind !== type) continue;
     if (type === 'boolean') out.set(name, { name, kind: 'boolean', initial: args[name] ?? false });
     else if (type === 'string' && (name === 'children' || name in args)) out.set(name, { name, kind: 'string', initial: args[name] ?? '' });
+  }
+  // Keep only what reaches the component: args the story's render reads, or, when it passes all of them on,
+  // the component's own props, its argTypes and the story's args.
+  const used = info?.used;
+  if (used) {
+    const own = new Set([...props.map((p) => p.name), ...Object.keys(info?.argTypes ?? {}), ...Object.keys(args)]);
+    for (const name of [...out.keys()]) {
+      const reaches = used.keys.includes(name) || (used.all && (own.has(name) || props.length === 0));
+      if (!reaches) out.delete(name);
+    }
   }
   const rank = (c: Control) => ({ enum: 0, string: 1, number: 1, boolean: 2 })[c.kind];
   return [...out.values()].sort((a, b) => rank(a) - rank(b));
@@ -71,7 +85,7 @@ function Field({ c, value, set }: { c: Control; value: unknown; set: (v: unknown
   return (
     <div className="flex flex-col gap-6" title={c.description}>
       {title}
-      <TextField size="lg" aria-label={label(c.name)} value={String(value ?? '')} onChange={(v) => set(c.kind === 'number' ? Number(v) : v)} />
+      <TextField size="lg" aria-label={label(c.name)} value={String(value ?? '')} onChange={(v) => set(v === '' ? undefined : c.kind === 'number' ? Number(v) : v)} />
     </div>
   );
 }
@@ -94,7 +108,7 @@ export function Playground({ id, sourceHtml, props }: { id: string; sourceHtml: 
             </Tooltip>
           </div>
           <div className="flex flex-col gap-12 overflow-y-auto p-16">
-            {controls.length ? controls.map((c) => <Field key={c.name} c={c} value={value(c)} set={(v) => setValues((s) => ({ ...s, [c.name]: v }))} />) : <p className="text-p3 text-tertiary">{info ? 'This example has no props to change.' : 'Loading…'}</p>}
+            {controls.length ? controls.map((c) => <Field key={c.name} c={c} value={value(c)} set={(v) => setValues((s) => ({ ...s, [c.name]: v }))} />) : <p className="text-p3 text-tertiary">{info?.used ? 'This example has no props to change.' : 'Loading…'}</p>}
           </div>
         </aside>
       </TooltipProvider>

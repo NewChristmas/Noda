@@ -26,7 +26,13 @@ function propsOf(storiesSrc, dir) {
   const text = readFileSync(file, 'utf8');
   let docs = [];
   try { docs = parseDocs(text, { filename: file, resolver: new builtinResolvers.FindAllDefinitionsResolver() }); } catch { return []; }
-  const doc = docs.find((d) => d.displayName === comp) ?? docs[0];
+  // Compound components (`export const Map = Object.assign(MapRoot, {…})`) are documented on their root; otherwise
+  // the definition whose props best match the meta args. Never a sub-part's props (Map.MarkerDot's `color` is not Map's).
+  const root = text.match(new RegExp(`export const ${comp}\\s*=\\s*Object\\.assign\\(\\s*(\\w+)`))?.[1];
+  const argKeys = [...(storiesSrc.match(/\bargs:\s*\{([^}]*)\}/)?.[1] ?? '').matchAll(/['"]?([\w-]+)['"]?\s*:/g)].map((m) => m[1]);
+  const score = (d) => argKeys.filter((k) => k in (d.props ?? {})).length;
+  const best = [...docs].sort((a, b) => score(b) - score(a))[0];
+  const doc = docs.find((d) => d.displayName === comp) ?? docs.find((d) => d.displayName === root) ?? docs.find((d) => d.displayName === `${comp}Root`) ?? (best && score(best) > 0 ? best : undefined);
   const aliases = Object.fromEntries([...text.matchAll(/export type (\w+)\s*=\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s+/g, ' ')]));
   return Object.entries(doc?.props ?? {}).map(([name, p]) => {
     let raw = p.tsType?.raw ?? p.tsType?.name ?? '';
