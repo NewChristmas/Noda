@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MagnifyingGlass, SquaresFour, X } from 'lucevias';
+import { MagnifyingGlass, X } from 'lucevias';
 import { Tooltip, TooltipProvider } from '../../src/components/Tooltip/Tooltip';
 import { sections, type NavGroup, type Section } from '../lib/nav';
 import { SectionIcon } from './SectionIcon';
@@ -14,13 +14,13 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
   const path = clean(usePathname());
   const current = groups.flatMap((g) => g.items).find((i) => clean(i.href) === path);
   const pageSection = current && current.section !== 'guide' ? current.section : null;
-  const [section, setSection] = useState<Section>(pageSection ?? 'components');
+  const [section, setSection] = useState<Section>(pageSection ?? 'all');
   const [query, setQuery] = useState('');
   const list = useRef<HTMLDivElement>(null);
 
   // Opening a page from another section switches the tab to it.
   useEffect(() => {
-    if (pageSection && section !== pageSection) setSection(pageSection);
+    if (pageSection && section !== 'all' && section !== pageSection) setSection(pageSection);
   }, [pageSection]);
   // Keep the current page in view.
   useEffect(() => {
@@ -43,13 +43,9 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
   return (
     <TooltipProvider>
       <nav aria-label="Documentation" className="flex h-full flex-col gap-8 rounded-24 bg-secondary p-8">
-        <Link href="/docs/components" className="flex h-44 shrink-0 items-center gap-10 rounded-16 bg-primary px-14 text-p2 font-medium text-primary no-underline outline-none transition-colors duration-(--duration-fast) hover:bg-state-hover focus-visible:focus-ring [&_svg]:size-18 [&_svg]:text-icon-secondary">
-          <SquaresFour aria-hidden />
-          Browse all components
-        </Link>
 
         <div role="tablist" aria-label="Section" className="flex h-40 shrink-0 items-stretch gap-4 rounded-14 bg-primary p-4">
-          {sections.filter((s) => s.id !== 'all').map((s) => {
+          {sections.map((s) => {
             const on = s.id === section;
             return (
               <Tooltip key={s.id} content={s.label}>
