@@ -2,25 +2,28 @@ import { useEffect, useRef } from 'react';
 
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
-// Domain-warped noise folded into thin iridescent bands. The pointer bends the flow and lifts the light where it is.
+// A soft multi-colour gradient: three colours flow into each other through a slow, low-frequency stir.
+// The pointer pushes the flow; `grain` adds film noise, `saturation` pulls the colours toward grey.
 const FRAG = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform vec3 a;uniform vec3 b;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;
+uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform float stir;uniform float sat;uniform float grain;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,s=.5;for(int i=0;i<5;i++){v+=s*n(p);p=p*2.03+vec2(1.7,9.2);s*=.5;}return v;}
 void main(){
-  vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;
-  vec2 d=uv-m;float pull=exp(-dot(d,d)*6.)*k;
-  vec2 w=vec2(fbm(q+t*.07),fbm(q+vec2(5.2,1.3)-t*.05));
-  float f=fbm(q+2.6*w+pull*1.5);
-  float band=.5+.5*cos(6.2831*(f*2.2+uv.y*.6+t*.03)+vec3(0.,2.1,4.2)).x;
-  vec3 iri=.5+.5*cos(6.2831*(f*1.6+uv.x*.4+vec3(0.,.33,.67)+t*.02));
-  vec3 c=mix(a,b,smoothstep(.3,1.,f)*.85);
-  c=mix(c,iri*(.35+.65*b),.14*band*f+.16*pull);
-  c+=pull*.06*b;
-  float v=smoothstep(1.3,.2,length(uv-.5)*1.4);
-  gl_FragColor=vec4(c*(.6+.3*v),1.);
+  vec2 uv=gl_FragCoord.xy/r;
+  vec2 p=(uv-.5)*vec2(r.x/r.y,1.)*2.;
+  vec2 d=uv-m;p+=d*exp(-dot(d,d)*5.)*k*-.6;
+  for(int i=1;i<4;i++){
+    float fi=float(i);
+    p+=stir*.6/fi*vec2(sin(p.y*fi*1.3+t*.35+fi*1.7),cos(p.x*fi*1.1-t*.3+fi*2.3));
+  }
+  float a=.5+.5*sin(p.x*1.2+p.y*.6+t*.12);
+  float b=.5+.5*cos(p.y*1.4-p.x*.5-t*.1);
+  vec3 c=mix(c1,c2,smoothstep(.05,.95,a));
+  c=mix(c,c3,smoothstep(.25,1.,b)*.85);
+  float l=dot(c,vec3(.299,.587,.114));
+  c=mix(vec3(l),c,sat);
+  c+=(h(gl_FragCoord.xy+fract(t))-.5)*grain*.25;
+  gl_FragColor=vec4(c,1.);
 }`;
 
 function rgb(hex: string): [number, number, number] {
@@ -29,19 +32,24 @@ function rgb(hex: string): [number, number, number] {
 }
 
 export interface HoloCardShaderProps {
-  /** Deep colour of the flow, hex. */
-  from?: string;
-  /** Light colour of the flow, hex. */
-  to?: string;
+  /** Three hex colours that flow into each other. Keep them deep enough for white text at 4.5:1. */
+  colors?: [string, string, string];
+  /** How much the colours swirl, 0–1. */
+  stir?: number;
+  /** Colour intensity, 0 (grey) – 1 (full). */
+  saturation?: number;
+  /** Film grain, 0–1. */
+  grain?: number;
   /** Flow speed; 0 freezes it. */
   speed?: number;
 }
 
 /**
- * Figma "Shader": a live holographic flow painted with WebGL behind the content. It bends toward the pointer,
+ * Figma "Shader": a live, soft multi-colour gradient painted with WebGL behind the content. It bends toward the pointer,
  * pauses off screen, and holds a still frame under reduced motion. Without WebGL the card keeps its gradient.
  */
-export function HoloCardShader({ from = '#141a3a', to = '#3b5bdb', speed = 1 }: HoloCardShaderProps) {
+export function HoloCardShader({ colors = ['#1b1f4b', '#5b3fd1', '#c0487a'], stir = 0.55, saturation = 0.8, grain = 0, speed = 1 }: HoloCardShaderProps) {
+  const key = colors.join();
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
@@ -60,8 +68,10 @@ export function HoloCardShader({ from = '#141a3a', to = '#3b5bdb', speed = 1 }: 
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(pr, n);
-    gl.uniform3fv(u('a'), rgb(from));
-    gl.uniform3fv(u('b'), rgb(to));
+    colors.forEach((c, i) => gl.uniform3fv(u(`c${i + 1}`), rgb(c)));
+    gl.uniform1f(u('stir'), stir);
+    gl.uniform1f(u('sat'), saturation);
+    gl.uniform1f(u('grain'), grain);
     cv.dataset.ready = '';
 
     const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -112,6 +122,6 @@ export function HoloCardShader({ from = '#141a3a', to = '#3b5bdb', speed = 1 }: 
       host?.removeEventListener('pointerenter', wake);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [from, to, speed]);
+  }, [key, stir, saturation, grain, speed]); // eslint-disable-line react-hooks/exhaustive-deps
   return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-1 size-full" />;
 }

@@ -20,7 +20,7 @@ export type ModalSize = 'sm' | 'md' | 'lg';
 
 /** Enter/exit fade + scale for a floating container. Reuse in Alert Dialog; Drawer and Sheet swap the transform. */
 export const modalMotion =
-  'transition-[opacity,transform] duration-(--duration-medium) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'transition-[opacity,scale,translate] duration-(--duration-medium) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0';
 
 /** Scrim (bg/scrim) + fade, centered; RAC provides focus trap, inert page, scroll lock and Esc. Wrap any container in it. */

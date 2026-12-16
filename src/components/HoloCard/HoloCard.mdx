@@ -69,7 +69,7 @@ Figma Type → `gradient` and `patternSrc`, Shine → `HoloCard.Shine`, Pattern 
 
 <Frame of={Stories.Credit} />
 
-`HoloCard.Shader` paints a live holographic flow behind the content with WebGL. It bends toward the pointer, pauses when the card is off screen and holds a still frame under reduced motion. `from` and `to` set the deep and light colours, `speed` the pace. Without WebGL the card keeps its `gradient`. Keep the colours dark enough that the text stays at 4.5:1.
+`HoloCard.Shader` paints a live, soft gradient of three `colors` behind the content with WebGL. `stir` sets how much they swirl (0.55), `saturation` their intensity (0.8), `grain` an optional film noise (0) and `speed` the pace. It bends toward the pointer, pauses when the card is off screen and holds a still frame under reduced motion. Without WebGL the card keeps its `gradient`. Keep the colours dark enough that the text stays at 4.5:1.
 
 <Frame of={Stories.Shader} />
 

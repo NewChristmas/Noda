@@ -24,7 +24,7 @@ export interface PopoverSurfaceProps extends Omit<AriaPopoverProps, 'placement'>
 
 // Origin-aware enter/exit: scale + fade from the side facing the trigger.
 const motion =
-  'transition-[opacity,transform] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'transition-[opacity,scale,translate] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 ' +
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
