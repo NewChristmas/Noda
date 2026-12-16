@@ -67,6 +67,11 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo({ left: Math.min(Math.max(i, 0), max) * step(), behavior: reduce ? 'auto' : 'smooth' });
   }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Arrows step from where the track really is. At the end `active` jumps to the last dot, but the track sits
+  // between slides when several fit in view, so stepping back from `active` would aim past the end and not move.
+  const pos = () => { const el = track.current; return el ? el.scrollLeft / (step() || 1) : 0; };
+  const prev = () => go(Math.ceil(pos() - 0.05) - 1);
+  const next = () => go(Math.floor(pos() + 0.05) + 1);
 
   useEffect(() => {
     const el = track.current;
@@ -83,9 +88,9 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
 
   const arrows = (
     <div className={hero ? 'contents' : 'flex gap-8'}>
-      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Previous slide" icon={<CaretLeft />} isDisabled={active === 0} onPress={() => go(active - 1)}
+      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Previous slide" icon={<CaretLeft />} isDisabled={active === 0} onPress={prev}
         className={hero ? 'absolute top-1/2 left-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'} />
-      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Next slide" icon={<CaretRight />} isDisabled={atEnd} onPress={() => go(active + 1)}
+      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Next slide" icon={<CaretRight />} isDisabled={atEnd} onPress={next}
         className={hero ? 'absolute top-1/2 right-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'} />
     </div>
   );

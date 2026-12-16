@@ -52,9 +52,9 @@ export function ItemCard({ variant, title, description, icon, endContent, isPres
     <div
       {...props}
       className={[
-        'relative flex items-center gap-12 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+        'relative flex items-center gap-12 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         surfaces[v],
-        isPressable && !isDisabled ? 'hover:state-hover active:state-pressed' : '',
+        isPressable && !isDisabled ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100' : '',
         isDisabled ? 'opacity-50' : '',
         className,
       ].join(' ')}

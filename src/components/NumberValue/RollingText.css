@@ -1,0 +1,30 @@
+/* Rolling digits: each digit is a 0–9 column moved with a transform; other characters stay static. */
+.noda-roll {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.noda-roll-column {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--duration-slower) var(--ease-standard);
+}
+.noda-roll-column > span {
+  height: 1lh;
+}
+/* A character that has just appeared (a new digit while typing, a longer number) fades and rises in. */
+.noda-roll-enter {
+  animation: noda-roll-enter var(--duration-slow) var(--ease-enter) both;
+}
+@keyframes noda-roll-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) scale(0.9);
+    filter: blur(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noda-roll-column { transition: none; }
+  .noda-roll-enter { animation: none; }
+}

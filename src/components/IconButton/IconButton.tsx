@@ -35,7 +35,7 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
       className={composeRenderProps(className, (cn) =>
         [
           'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
-          'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard',
+          'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
@@ -43,7 +43,7 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
         ].join(' '),
       )}
     >
-      {({ isPending }) => (isPending ? <Spinner size={sizes[size].icon} aria-label="Pending" /> : icon)}
+      {({ isPending }) => (isPending ? <span className="inline-flex enter-pop"><Spinner size={sizes[size].icon} aria-label="Pending" /></span> : icon)}
     </AriaButton>
   );
 }

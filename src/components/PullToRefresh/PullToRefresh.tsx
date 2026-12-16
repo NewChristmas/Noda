@@ -1,4 +1,4 @@
-import { useRef, useState, type HTMLAttributes, type ReactNode, type TouchEvent } from 'react';
+import { useRef, useState, type HTMLAttributes, type PointerEvent, type ReactNode, type TouchEvent, type WheelEvent } from 'react';
 import { ArrowDown } from 'lucevias';
 import { Spinner } from '../Spinner/Spinner';
 
@@ -19,7 +19,7 @@ const C = 2 * Math.PI * R;
 export function PullToRefreshIndicator({ state, progress = 0.6, className = '' }: PullToRefreshIndicatorProps) {
   const p = state === 'pulling' ? Math.min(Math.max(progress, 0), 1) : 1;
   return (
-    <div aria-hidden className={`relative flex size-40 items-center justify-center rounded-full bg-primary shadow-2 ${className}`}>
+    <div aria-hidden className={`relative flex size-40 items-center justify-center rounded-full bg-overlay shadow-2 ${className}`}>
       {state === 'refreshing' ? (
         <Spinner size="md" color="accent" aria-label="" />
       ) : (
@@ -42,37 +42,73 @@ export interface PullToRefreshProps extends HTMLAttributes<HTMLDivElement> {
   onRefresh: () => Promise<unknown> | void;
   /** Pull distance that arms the refresh, px. Figma: 64. */
   threshold?: number;
+  /** Also pull with a mouse drag and a trackpad swipe at the top, not only with touch. */
+  desktop?: boolean;
   children?: ReactNode;
 }
 
+// Rubber band: the further you pull, the harder it gets; never past `max`.
+const band = (d: number, max: number) => max * (1 - 1 / ((d * 1.2) / max + 1));
+
 /**
- * The scroll container itself: pull down at the top to refresh. Touch only, like native apps;
- * on desktop give people a Refresh button instead. `overscroll-behavior-y: contain` keeps the browser's own pull out.
+ * The scroll container itself: pull down at the top to refresh. Works with touch, a mouse drag and a trackpad
+ * swipe (turn `desktop` off for touch only). `overscroll-behavior-y: contain` keeps the browser's own pull out.
  */
-export function PullToRefresh({ onRefresh, threshold = 64, className = '', children, ...props }: PullToRefreshProps) {
+export function PullToRefresh({ onRefresh, threshold = 64, desktop = true, className = '', children, ...props }: PullToRefreshProps) {
   const start = useRef<number | null>(null);
+  const travel = useRef(0);
+  const wheelIdle = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [pull, setPull] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const max = threshold * 1.6;
   const state: PullToRefreshState = refreshing ? 'refreshing' : pull >= threshold ? 'ready' : 'pulling';
 
-  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    if (!refreshing && e.currentTarget.scrollTop <= 0) { start.current = e.touches[0].clientY; setDragging(true); }
+  const begin = (y: number, el: HTMLElement) => {
+    if (refreshing || el.scrollTop > 0) return false;
+    start.current = y; setDragging(true); return true;
   };
-  const onTouchMove = (e: TouchEvent<HTMLDivElement>) => {
+  const move = (y: number) => {
     if (start.current === null) return;
-    const dy = e.touches[0].clientY - start.current;
-    // Half the finger distance, so the indicator lags like a rubber band; never past 1.5 × threshold.
-    setPull(dy > 0 ? Math.min(dy / 2, threshold * 1.5) : 0);
+    const dy = y - start.current;
+    setPull(dy > 0 ? band(dy, max) : 0);
   };
-  const onTouchEnd = async () => {
-    if (start.current === null) return;
+  const release = async (current = pull) => {
     start.current = null;
+    travel.current = 0;
     setDragging(false);
-    if (pull < threshold) return setPull(0);
+    if (current < threshold) return setPull(0);
     setRefreshing(true);
     setPull(threshold);
     try { await onRefresh(); } finally { setRefreshing(false); setPull(0); }
+  };
+
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => { begin(e.touches[0].clientY, e.currentTarget); };
+  const onTouchMove = (e: TouchEvent<HTMLDivElement>) => move(e.touches[0].clientY);
+  const onTouchEnd = () => { if (start.current !== null) release(); };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!desktop || e.pointerType !== 'mouse' || e.button !== 0) return;
+    begin(e.clientY, e.currentTarget);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || start.current === null) return;
+    // Capture only once it is clearly a drag, so plain clicks on the rows still land.
+    if (e.clientY - start.current > 4 && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+    move(e.clientY);
+  };
+  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === 'mouse' && start.current !== null) release(); };
+
+  // Trackpad: a downward swipe at the top scrolls "up" past zero. Collect it as pull and release once the swipe stops.
+  const onWheel = (e: WheelEvent<HTMLDivElement>) => {
+    if (!desktop || refreshing || e.ctrlKey || e.currentTarget.scrollTop > 0) return;
+    if (e.deltaY >= 0 && travel.current === 0) return;
+    travel.current = Math.max(0, travel.current - e.deltaY);
+    const next = band(travel.current, max);
+    setDragging(true);
+    setPull(next);
+    clearTimeout(wheelIdle.current);
+    wheelIdle.current = setTimeout(() => release(next), 140);
   };
 
   const offset = refreshing ? threshold : pull;
@@ -84,17 +120,23 @@ export function PullToRefresh({ onRefresh, threshold = 64, className = '', child
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
       onTouchCancel={onTouchEnd}
-      className={`relative overflow-y-auto overscroll-y-contain ${className}`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onWheel={onWheel}
+      data-state={offset > 0 ? state : undefined}
+      className={`relative overflow-y-auto overscroll-y-contain ${dragging ? 'select-none' : ''} ${className}`}
     >
       <div
-        className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center ${settling ? 'transition-[translate,opacity] duration-(--duration-medium) ease-standard motion-reduce:transition-opacity' : ''}`}
-        style={{ translate: `0 ${offset - 48}px`, opacity: offset > 0 ? 1 : 0 }}
+        className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center ${settling ? 'transition-[translate,opacity,scale] duration-(--duration-medium) ease-(--ease-enter) motion-reduce:transition-opacity' : ''}`}
+        style={{ translate: `0 ${offset - 48}px`, opacity: offset > 0 ? Math.min(1, offset / (threshold * 0.4)) : 0, scale: refreshing ? 1 : String(0.7 + 0.3 * Math.min(pull / threshold, 1)) }}
       >
-        <PullToRefreshIndicator state={state} progress={pull / threshold} />
+        <PullToRefreshIndicator state={state} progress={pull / threshold} className={state === 'ready' ? 'enter-pop' : ''} key={state === 'ready' ? 'ready' : 'other'} />
       </div>
       <span role="status" className="sr-only">{refreshing ? 'Updating' : ''}</span>
       <div
-        className={settling ? 'transition-[translate] duration-(--duration-medium) ease-standard motion-reduce:transition-none' : ''}
+        className={settling ? 'transition-[translate] duration-(--duration-slow) ease-(--ease-enter) motion-reduce:transition-none' : ''}
         style={{ translate: `0 ${offset}px` }}
       >
         {children}

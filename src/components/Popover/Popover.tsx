@@ -24,13 +24,12 @@ export interface PopoverSurfaceProps extends Omit<AriaPopoverProps, 'placement'>
 
 // Origin-aware enter/exit: scale + fade from the side facing the trigger.
 const motion =
-  'transition-[opacity,transform] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'transition-[opacity,scale,translate] duration-(--duration-fast) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 ' +
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
 /**
- * The popover surface without any dialog semantics: bg/overlay, shape token, Elevation/Level 3, arrow, motion.
- * In dark mode a shadow does not separate it from the page, so it also gets a border/secondary hairline.
+ * The popover surface without any dialog semantics: bg/primary (no stroke), shape token, Elevation/Level 3, arrow, motion.
  * Reuse it for Menu, Dropdown, Hover Card, Popconfirm: `<PopoverSurface><Menu/></PopoverSurface>`.
  */
 export function PopoverSurface({ placement = 'bottom', showArrow, offset, className, children, ...props }: PopoverSurfaceProps) {
@@ -41,7 +40,7 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        ['box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:ring-1 dark:ring-(--border-color-secondary)', motion, cn].join(' '),
+        ['box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]', motion, cn].join(' '),
       )}
     >
       {composeRenderProps(children, (kids) => (

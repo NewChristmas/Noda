@@ -110,6 +110,7 @@ export { AudioPlayer, MediaSeekBar, formatMediaTime, type AudioPlayerProps, type
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
+export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export { Kpi, KpiGroup, type KpiProps, type KpiGroupProps, type KpiVariant, type KpiChart, type KpiStatus, type KpiGroupOrientation } from './components/Kpi/Kpi';
 export { List, ListItem, type ListProps, type ListItemProps, type ListItemLines, type ListVariant } from './components/ListItem/ListItem';
@@ -186,3 +187,13 @@ export { Passcode, type PasscodeProps, type PasscodeState, type PasscodeLength }
 export { PhoneField, type PhoneFieldProps } from './components/PhoneField/PhoneField';
 export { Flag } from './components/PhoneField/Flag';
 export { countries, countryByIso, formatPhone, parseInternational, type Country } from './components/PhoneField/countries';
+export { ThemeToggle, type ThemeToggleProps, type ThemeToggleVariant, type ThemeToggleSize } from './components/ThemeToggle/ThemeToggle';
+export { useThemeTransition, type ThemeTransitionOptions } from './components/ThemeToggle/useThemeTransition';
+export { AmountInput, normalizeAmount, type AmountInputProps } from './components/AmountInput/AmountInput';
+export { Timer, formatClock, type TimerProps, type TimerSize } from './components/Timer/Timer';
+export { ScrollProgress, type ScrollProgressProps } from './components/ScrollProgress/ScrollProgress';
+export { SectionNav, type SectionNavProps, type SectionNavItem } from './components/SectionNav/SectionNav';
+export { CursorFollow, type CursorFollowProps, type CursorFollowVariant } from './components/CursorFollow/CursorFollow';
+export { TextLoop, type TextLoopProps } from './components/TextLoop/TextLoop';
+export { useLoop } from './components/TextLoop/useLoop';
+export { GlowFrame, type GlowFrameProps, type GlowFrameIntensity } from './components/GlowFrame/GlowFrame';

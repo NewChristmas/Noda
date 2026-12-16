@@ -18,7 +18,7 @@ export interface ActionBarProps extends Omit<ToolbarProps, 'children'> {
 
 // Inverse: action labels switch to text/inverse; Delete (danger-soft) drops its pale fill and turns red for a dark surface, as in Figma.
 const variants: Record<ActionBarVariant, string> = {
-  default: 'bg-primary text-primary border-secondary',
+  default: 'bg-overlay text-primary border-secondary',
   inverse: 'bg-inverse text-inverse [&_button:not(.bg-status-danger-subtle)]:text-inverse [&_button.bg-status-danger-subtle]:bg-transparent [&_button.bg-status-danger-subtle]:text-status-inverse-danger',
 };
 

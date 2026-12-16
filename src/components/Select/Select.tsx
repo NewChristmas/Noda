@@ -9,7 +9,7 @@ import {
 import { CaretDown, CaretUp } from 'lucevias';
 import { chipClasses } from '../Chip/Chip';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
-import { fieldBase, fieldOpen, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
+import { buttonFieldVariants, fieldBase, fieldOpen, fieldSizes, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
@@ -70,7 +70,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
                 variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
                 h,
                 s.icon,
-                fieldVariants[variant],
+                buttonFieldVariants[variant],
                 
                 isOpen && fieldOpen[variant],
               ].join(' '),
@@ -99,7 +99,8 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
           </AriaButton>
           {description && <HelperText size="sm">{description}</HelperText>}
           <HelperText type="error" size="sm">{errorMessage}</HelperText>
-          <MenuPopover placement="bottom start" offset={4} className="w-(--trigger-width) max-w-none!">
+          {/* The list follows the field's curve, and each option sits concentric inside it (outer radius minus the 4 px list padding). */}
+          <MenuPopover placement="bottom start" offset={4} className="w-(--trigger-width) max-w-none! rounded-(--shape-select-field)! [--radius-outer:var(--shape-select-field)] [--pad:4px] [&_[role=option]]:nested-radius">
             <ListBox aria-label={typeof label === 'string' ? label : 'Options'} items={items} size={size === 'sm' ? 'sm' : 'md'} {...listBoxProps}>
               {children}
             </ListBox>

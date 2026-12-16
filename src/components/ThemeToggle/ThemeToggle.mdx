@@ -1,0 +1,77 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './ThemeToggle.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Theme Toggle"
+  description="A sun that turns into a moon. Pair it with `useThemeTransition` to reveal the new theme in a circle from the button."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Motion" description="Transforms and opacity only, on Noda motion tokens.">
+
+<MeasureTable rows={[
+  ['Disc', 'duration/slower · ease/standard', 'Scales from 55% (sun) to 100% (moon)'],
+  ['Rays', 'duration/slower · ease/standard', 'Turn 90°, shrink to 50% and fade out'],
+  ['Moon cut-out', 'duration/slower · ease/standard', 'Slides in from the top right'],
+  ['Press', 'duration/fast', 'The button scales to 94%'],
+  ['Theme reveal', 'duration/slower × 1.2 · ease/standard', 'useThemeTransition: a circle grows from the button over the old theme'],
+]} />
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Sizes" description="Same sizes as Icon Button: 32, 40 and 48 px.">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Switching the theme" description="The toggle only shows the state. Change the theme in `onChange`; `useThemeTransition` adds the reveal through the View Transitions API.">
+
+<Frame of={Stories.WithThemeTransition} />
+
+```tsx
+const transition = useThemeTransition();
+<ThemeToggle
+  isSelected={dark}
+  onChange={(next) => transition(() => setTheme(next ? 'dark' : 'light'), { origin: buttonRef.current })}
+/>
+```
+
+The update runs inside `flushSync`, so a React state setter works. Without View Transitions support, or under reduced motion, the theme changes at once.
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+Variant → `variant` (`ghost`, `outline`, `secondary`), Size → `size`, State → `isSelected` / `defaultSelected` / `onChange` (selected = dark), `isDisabled`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- It is a toggle button: screen readers announce “Dark theme, toggle button, pressed / not pressed”. Change the name with `aria-label`.
+- Space and Enter toggle it; the focus ring shows on keyboard focus only.
+- Reduced motion: the icon cross-fades instead of turning, and the theme changes without the circular reveal.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

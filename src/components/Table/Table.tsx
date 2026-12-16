@@ -62,6 +62,9 @@ const body = [
   '[&_tbody>tr:last-child>td:first-child]:rounded-bl-(--shape-table-body)',
   '[&_tbody>tr:last-child>td:last-child]:rounded-br-(--shape-table-body)',
   '[&_tbody>tr:last-child>td]:border-b-0',
+  // The header row sits on the container card: its outer cells follow the card's inner curve so nothing pokes past the rounded edge.
+  '[&_thead>tr>th:first-child]:rounded-tl-[calc(var(--shape-table-container)-4px)]',
+  '[&_thead>tr>th:last-child]:rounded-tr-[calc(var(--shape-table-container)-4px)]',
 ].join(' ');
 
 /** Tracks whether the scroller can still scroll sideways at each edge (drives the end fade and the pinned-column shadow). */
@@ -232,7 +235,9 @@ function Cell({ align = 'start', className = '', ...props }: TableCellProps) {
       className={composeRenderProps(className, (cn) =>
         [
           'border-b border-secondary bg-primary px-16 text-p2 text-primary outline-none',
-          'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle group-data-disabled/row:opacity-50',
+          // Selected rows: accent-subtle in light; in dark it equals the card colour, so the row steps up to accent-muted to stay visible.
+          'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle dark:group-data-selected/row:bg-accent-muted group-data-disabled/row:opacity-50',
+          'transition-[background-color] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           rowHeight[size],
           alignClass[align],

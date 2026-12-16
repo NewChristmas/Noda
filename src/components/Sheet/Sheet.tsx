@@ -83,7 +83,7 @@ export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable 
 
 /** Figma "Title" and close; padding 12 / 16 / 16 / 24. Same props as `ModalHeader` (`hideCloseButton` is Figma "Close"). */
 Sheet.Header = function SheetHeader(props: ModalHeaderProps) {
-  return <div className="pt-12 pr-16 pb-16 pl-24"><ModalHeader closeClassName="rounded-full bg-secondary data-hovered:bg-tertiary! data-pressed:bg-tertiary!" {...props} /></div>;
+  return <div className="pt-12 pr-16 pb-16 pl-24"><ModalHeader closeClassName="rounded-full bg-secondary dark:bg-tertiary data-hovered:bg-tertiary! data-pressed:bg-tertiary! dark:data-hovered:bg-strong! dark:data-pressed:bg-strong!" {...props} /></div>;
 };
 
 /** Figma "Slot". */

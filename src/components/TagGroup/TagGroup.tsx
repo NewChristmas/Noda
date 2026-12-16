@@ -54,6 +54,8 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
         [
           chipClasses(isSelected ? 'solid' : variant, color, size),
           'cursor-default data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
+          // A new tag pops in; a pressed one squeezes. The chip's own transition list already covers colours.
+          'enter-pop transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           // Remove button is 16: equal gap above and to its right (sm 4, md 8).
           allowsRemoving ? (size === 'sm' ? 'pr-4!' : 'pr-8!') : '',
           className,

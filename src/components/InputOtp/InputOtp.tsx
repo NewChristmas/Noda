@@ -20,7 +20,7 @@ export interface InputOtpProps extends Omit<AriaTextFieldProps, 'children' | 'cl
 }
 
 const sizes: Record<InputSize, string> = { sm: 'size-32 text-p2', md: 'size-40 text-p1', lg: 'size-48 font-heading text-h5' };
-const slotBase = 'relative flex items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color] duration-(--duration-fast) ease-standard';
+const slotBase = 'relative flex items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
 
 /**
  * One visually hidden input draws the slots, so it behaves as a single field: typing, Backspace, arrows,
@@ -74,7 +74,8 @@ export function InputOtp({
                     <span aria-hidden className="w-8 rounded-(--shape-input-otp-separator) border-t-2 border-strong" />
                   )}
                   <span aria-hidden className={`${slotBase} ${sizes[size]} ${border}`}>
-                    {value[i]}
+                    {/* Each typed character pops into its slot. */}
+                    {value[i] && <span key={value[i]} className="enter-pop">{value[i]}</span>}
                     {isActive && !value[i] && (
                       <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />
                     )}

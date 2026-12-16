@@ -21,7 +21,9 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
   },
-  decorators: [(Story) => <div className="w-[280px] max-w-full"><Story /></div>],
+  // Fixed box with the tree at the top: expanding or collapsing never resizes or re-centres the preview.
+  decorators: [(Story) => <div className="h-[440px] w-[280px] max-w-full"><Story /></div>],
+  parameters: { docs: { story: { iframeHeight: 520 } } },
   render: (args) => (
     <Tree {...args}>
       <Tree.Item id="accounts" title="Accounts">

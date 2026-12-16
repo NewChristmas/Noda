@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type HTMLAttributes, type PointerEvent } from 'react';
+import { HoloCardShader } from './HoloCardShader';
 
 export type HoloCardOrientation = 'portrait' | 'landscape';
 
@@ -66,7 +67,7 @@ HoloCard.Shine = function HoloCardShine() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-1 opacity-[calc(var(--hc-glare,0)*0.55)] mix-blend-color-dodge transition-opacity duration-(--duration-medium) motion-reduce:hidden"
+      className="pointer-events-none absolute inset-0 z-1 opacity-[calc(var(--hc-glare,0)*0.4)] mix-blend-color-dodge transition-opacity duration-(--duration-medium) motion-reduce:hidden"
       style={{
         background:
           'radial-gradient(farthest-corner circle at var(--hc-x,50%) var(--hc-y,50%), rgb(255 255 255 / .6), transparent 55%), linear-gradient(115deg, #ff7ab8, #ffd36b, #7bffb2, #6bc7ff, #b48cff)',
@@ -91,3 +92,6 @@ HoloCard.Pattern = function HoloCardPattern() {
 HoloCard.Inset = function HoloCardInset() {
   return <div aria-hidden className="pointer-events-none absolute inset-8 z-1 rounded-(--shape-holo-card-inset) border border-(--noda-neutral-700)" />;
 };
+
+/** Figma "Shader": a live holographic flow behind the content that bends toward the pointer. Put it first among the children. */
+HoloCard.Shader = HoloCardShader;

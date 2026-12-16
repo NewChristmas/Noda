@@ -57,7 +57,7 @@ function Item({ colorName, ...props }: ColorSwatchPickerItemProps) {
       {...props}
       aria-label={colorName}
       className={({ isFocusVisible, isSelected }) =>
-        `group/item block cursor-default outline-none ${boxes[size]} ${shape === 'circle' ? 'rounded-full' : squareRadius[size]} data-disabled:cursor-not-allowed ${
+        `group/item block cursor-default outline-none transition-[box-shadow,scale] duration-(--duration-fast) ease-standard press-scale motion-reduce:transition-none ${boxes[size]} ${shape === 'circle' ? 'rounded-full' : squareRadius[size]} data-disabled:cursor-not-allowed ${
           isFocusVisible ? 'focus-ring' : isSelected ? 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-selected)]' : ''
         }`
       }

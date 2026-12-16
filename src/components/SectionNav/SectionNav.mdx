@@ -1,0 +1,54 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './SectionNav.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Section Nav"
+  description="An in-page table of contents whose marker slides to the section you are reading."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy" description="A list of links on a 1 px rail.">
+
+<MeasureTable rows={[
+  ['Rail', 'border/secondary', '1 px'],
+  ['Marker', 'text/primary', '2 px, slides on a spring'],
+  ['Link', 'Paragraph/P3', 'text/tertiary; hover text/secondary'],
+  ['Current link', 'text/primary', 'Moves 2 px right, duration/medium'],
+]} />
+
+<Frame of={Stories.Static} />
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+`items` (`id`, `label`), `activeId` / `onActiveChange`, `root` for a scrolling panel, `aria-label`. Make it sticky with `className`.
+
+<Controls of={Stories.Static} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Keyboard, screen readers and reduced motion.">
+
+- A `<nav>` landmark named “On this page”; the current link has `aria-current="location"`.
+- A click scrolls to the section and moves focus to it, so keyboard and screen-reader users continue from there.
+- Reduced motion: the page jumps and the marker moves without the spring.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
