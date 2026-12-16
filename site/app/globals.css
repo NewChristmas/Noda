@@ -1,4 +1,6 @@
 @import "../../src/styles/index.css";
+@import "../../.storybook/docs.css";
+@source "../../.storybook";
 @source "../../src";
 @source "../";
 
@@ -45,3 +47,6 @@ html {
 .doc-changelog > ul > li p { margin: 0 0 8px; }
 .doc-changelog > ul > li p:last-child { margin: 0; }
 .doc-changelog :not(pre) > code { font-family: var(--font-code); font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--background-color-primary); }
+/* The documentation kit inside a site page: no Storybook frame around it. */
+.doc-site-docs.sbdocs.sbdocs-wrapper { background: transparent; padding: 0; }
+.doc-site-docs .sbdocs-content { max-width: none; padding: 0; }

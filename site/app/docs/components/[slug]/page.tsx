@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { components, findComponent } from '@/lib/components';
 import { Demo } from '@/components/Demo';
 import { Playground } from '@/components/Playground';
+import { ComponentDocs } from '@/components/ComponentDocs';
 import { highlight } from '@/lib/highlight';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,6 +42,8 @@ export default async function ComponentPage({ params }: Props) {
             <h2 id={anchor(first.name)} className="scroll-mt-88 font-heading text-h4 text-primary">{first.name}</h2>
             <Playground id={first.id} sourceHtml={first.html} props={c.props} />
           </section>
+          <section className="xl:me-324"><ComponentDocs folder={c.folder} /></section>
+          {rest.length > 0 && <h2 id="examples" className="scroll-mt-88 font-heading text-h3 text-primary xl:me-324">All examples</h2>}
           {rest.map((s) => (
             <section key={s.id} className="flex flex-col gap-16 xl:me-324">
               <h2 id={anchor(s.name)} className="scroll-mt-88 font-heading text-h4 text-primary"><a href={`#${anchor(s.name)}`} className="no-underline">{s.name}</a></h2>

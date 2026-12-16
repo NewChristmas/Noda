@@ -40,7 +40,7 @@ function Control({ label, onPress, href, children }: { label: string; onPress?: 
  */
 export type DemoInfo = { args: Record<string, unknown>; argTypes: Record<string, { options: string[] | null }>; seen: Record<string, string> };
 
-export function Demo({ id, sourceHtml, height: initialHeight = 280, args, onInfo }: { id: string; sourceHtml: string; height?: number; args?: Record<string, unknown>; onInfo?: (info: DemoInfo) => void }) {
+export function Demo({ id, sourceHtml, sourceText, height: initialHeight = 280, args, onInfo }: { id: string; sourceHtml: string; sourceText?: string; height?: number; args?: Record<string, unknown>; onInfo?: (info: DemoInfo) => void }) {
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [viewport, setViewport] = useState<Viewport>('desktop');
   const pageTheme = usePageTheme();
@@ -60,14 +60,17 @@ export function Demo({ id, sourceHtml, height: initialHeight = 280, args, onInfo
       if (e.data.height) setHeight(Math.max(160, e.data.height));
       if (e.data.ready) frame.current?.contentWindow?.postMessage({ source: 'noda-site', theme: themeRef.current, args: argsRef.current }, '*');
       if (e.data.info) infoRef.current?.(e.data.info);
-      if (e.data.code) {
-        const text = e.data.code as string;
-        import('shiki').then(({ codeToHtml }) => codeToHtml(text, { lang: 'tsx', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light' })).then((html) => setCode({ text, html }));
-      }
+      if (e.data.code) showCode(e.data.code as string);
     };
     addEventListener('message', onMsg);
     return () => removeEventListener('message', onMsg);
   }, []);
+  const showCode = (text: string) =>
+    import('shiki').then(({ codeToHtml }) => codeToHtml(text, { lang: 'tsx', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light' })).then((html) => setCode({ text, html }));
+  // Inside docs pages the source arrives as text: highlight it when the Code tab first opens.
+  useEffect(() => {
+    if (view === 'code' && !code && !sourceHtml && sourceText) showCode(sourceText);
+  }, [view]);
   const themeRef = useRef(theme);
   const argsRef = useRef(args);
   const infoRef = useRef(onInfo);
@@ -83,9 +86,8 @@ export function Demo({ id, sourceHtml, height: initialHeight = 280, args, onInfo
 
   const vp = viewports[viewport];
   const next = viewports[vp.next];
-  const sourceText = code?.text;
   const copy = async () => {
-    const text = sourceText ?? new DOMParser().parseFromString(sourceHtml, 'text/html').body.textContent ?? '';
+    const text = code?.text ?? sourceText ?? new DOMParser().parseFromString(sourceHtml, 'text/html').body.textContent ?? '';
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);

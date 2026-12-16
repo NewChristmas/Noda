@@ -26,4 +26,22 @@ const config = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
-export default createMDX()(config);
+const withMdx = createMDX()(config);
+// Component docs pages (src/components/*/*.mdx) are Storybook MDX: compile them with our own loader, the rest with Fumadocs.
+const fumadocsMdx = withMdx.turbopack.rules['*.{md,mdx}'];
+withMdx.turbopack.rules['*.{md,mdx}'] = [
+  { condition: { path: /src[\\/]components[\\/]/ }, loaders: [fileURLToPath(new URL('./loaders/storybook-mdx.cjs', import.meta.url))], as: '*.js' },
+  { condition: { not: { path: /src[\\/]components[\\/]/ } }, ...fumadocsMdx },
+];
+// Map stories import MapLibre's worker Vite-style (`?url`).
+withMdx.turbopack.rules['*.stories.tsx'] = {
+  condition: { path: /Map[\\/]Map\.stories\.tsx$/ },
+  loaders: [fileURLToPath(new URL('./loaders/url-import.cjs', import.meta.url))],
+};
+withMdx.turbopack.resolveAlias = {
+  ...withMdx.turbopack.resolveAlias,
+  '@noda-site/blocks': './.generated/blocks.tsx',
+  '@storybook/addon-docs/blocks': './shims/sb.tsx',
+};
+
+export default withMdx;
