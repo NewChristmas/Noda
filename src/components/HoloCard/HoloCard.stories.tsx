@@ -38,6 +38,7 @@ export const Playground: Story = {
   args: { gradient: face },
   render: (args) => (
     <HoloCard {...args} aria-label="Membership card">
+      <HoloCard.Shader />
       <HoloCard.Pattern />
       <HoloCard.Inset />
       <HoloCard.Shine />
@@ -48,10 +49,31 @@ export const Playground: Story = {
 
 export const Membership: Story = { ...Playground };
 
+/** `HoloCard.Shader` paints a live holographic flow behind the content. Move the pointer over the card: the flow bends toward it. */
+export const Shader: Story = {
+  args: { gradient: face },
+  render: (args) => (
+    <div className="flex flex-wrap gap-24">
+      <HoloCard {...args} aria-label="Shader card">
+        <HoloCard.Shader />
+        <HoloCard.Inset />
+        <HoloCard.Shine />
+        {meta2}
+      </HoloCard>
+      <HoloCard {...args} aria-label="Shader card, warm">
+        <HoloCard.Shader from="#2a0f1f" to="#c2410c" speed={1.4} />
+        <HoloCard.Shine />
+        {meta2}
+      </HoloCard>
+    </div>
+  ),
+};
+
 export const Credit: Story = {
   args: { orientation: 'landscape', gradient: face },
   render: (args) => (
     <HoloCard {...args} aria-label="Payment card">
+      <HoloCard.Shader from="#0b1020" to="#6d28d9" />
       <HoloCard.Shine />
       <div className="absolute inset-0 z-2 flex flex-col justify-between p-24">
         <div className="flex justify-between text-c2"><span>Perfect Bank</span><span>PLATINUM</span></div>

@@ -25,7 +25,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { decorators: [(Story) => <ul className="w-[360px] overflow-hidden rounded-16 border border-secondary"><Story /></ul>] };
+export const Playground: Story = { decorators: [(Story) => <div className="w-[360px] overflow-hidden rounded-16 border border-secondary bg-primary"><ul className="m-0 list-none p-0"><Story /></ul></div>] };
 
 export const Lines: Story = {
   render: () => (

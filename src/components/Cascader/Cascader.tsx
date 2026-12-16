@@ -8,7 +8,7 @@ import {
 } from 'react-aria-components';
 import { CaretDown, CaretRight, CaretUp, Check } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
-import { fieldBase, fieldOpen, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
+import { buttonFieldVariants, fieldBase, fieldOpen, fieldSizes, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { PopoverSurface } from '../Popover/Popover';
 
@@ -123,7 +123,7 @@ export function Cascader({
         onKeyDown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); toggle(true); } }}
         className={[
           fieldBase, 'w-full cursor-default items-center text-left', variant !== 'underlined' && `${px} rounded-(--shape-select-field)`, h, s.icon,
-          fieldVariants[variant], 
+          buttonFieldVariants[variant], 
           open && fieldOpen[variant],
         ].join(' ')}
       >

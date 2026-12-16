@@ -59,7 +59,7 @@ export function ModalContainer({ size = 'md', shape = 'rounded-(--shape-modal-co
     <AriaModal
       {...props}
       className={composeRenderProps(className, (cn) =>
-        ['flex max-h-full w-full flex-col overflow-hidden bg-primary text-primary shadow-4 outline-none', shape, motion, size === 'none' ? '' : sizes[size], cn].join(' '),
+        ['flex max-h-full w-full flex-col overflow-hidden bg-overlay text-primary shadow-4 outline-none', shape, motion, size === 'none' ? '' : sizes[size], cn].join(' '),
       )}
     />
   );

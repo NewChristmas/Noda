@@ -110,6 +110,7 @@ export { AudioPlayer, MediaSeekBar, formatMediaTime, type AudioPlayerProps, type
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
+export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export { Kpi, KpiGroup, type KpiProps, type KpiGroupProps, type KpiVariant, type KpiChart, type KpiStatus, type KpiGroupOrientation } from './components/Kpi/Kpi';
 export { List, ListItem, type ListProps, type ListItemProps, type ListItemLines, type ListVariant } from './components/ListItem/ListItem';

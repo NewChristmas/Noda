@@ -35,9 +35,9 @@ export const Playground: StoryObj<{ orientation: 'horizontal' | 'vertical'; type
   },
   render: ({ orientation, type, variant, isDisabled }) => (
     <Resizable orientation={orientation} className="size-full">
-      <Resizable.Panel defaultSize={30} minSize={15} maxSize={70}><Label title="Sidebar" size="30%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={30} minSize={15} maxSize={70}>{({ size }) => <Label title="Sidebar" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle type={type} variant={variant} isDisabled={isDisabled} aria-label="Resize sidebar" />
-      <Resizable.Panel defaultSize={70}><Label title="Content" size="70%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={70}>{({ size }) => <Label title="Content" size={`${Math.round(size)}%`} />}</Resizable.Panel>
     </Resizable>
   ),
 };
@@ -47,9 +47,9 @@ export const Horizontal: Story = Playground as Story;
 export const Vertical: Story = {
   render: () => (
     <Resizable orientation="vertical" className="size-full">
-      <Resizable.Panel defaultSize={50}><Label title="Top" size="50%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={50}>{({ size }) => <Label title="Top" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle aria-label="Resize top and bottom" />
-      <Resizable.Panel defaultSize={50}><Label title="Bottom" size="50%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={50}>{({ size }) => <Label title="Bottom" size={`${Math.round(size)}%`} />}</Resizable.Panel>
     </Resizable>
   ),
 };
@@ -57,11 +57,11 @@ export const Vertical: Story = {
 export const ThreePane: Story = {
   render: () => (
     <Resizable className="size-full">
-      <Resizable.Panel defaultSize={20} minSize={10} surface="tertiary"><Label title="Navigation" size="20%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={20} minSize={10} surface="tertiary">{({ size }) => <Label title="Navigation" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle type="drag" variant="tertiary" aria-label="Resize navigation" />
-      <Resizable.Panel defaultSize={55}><Label title="Editor" size="55%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={55}>{({ size }) => <Label title="Editor" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle type="drag" variant="tertiary" aria-label="Resize inspector" />
-      <Resizable.Panel defaultSize={25} minSize={10} surface="tertiary"><Label title="Inspector" size="25%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={25} minSize={10} surface="tertiary">{({ size }) => <Label title="Inspector" size={`${Math.round(size)}%`} />}</Resizable.Panel>
     </Resizable>
   ),
 };
@@ -69,13 +69,13 @@ export const ThreePane: Story = {
 export const Nested: Story = {
   render: () => (
     <Resizable className="size-full">
-      <Resizable.Panel defaultSize={25} minSize={15} surface="tertiary"><Label title="Files" size="25%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={25} minSize={15} surface="tertiary">{({ size }) => <Label title="Files" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle type="handle" aria-label="Resize files" />
       <Resizable.Panel defaultSize={75}>
         <Resizable orientation="vertical" className="size-full rounded-none border-0">
-          <Resizable.Panel defaultSize={65}><Label title="Editor" size="65%" /></Resizable.Panel>
+          <Resizable.Panel defaultSize={65}>{({ size }) => <Label title="Editor" size={`${Math.round(size)}%`} />}</Resizable.Panel>
           <Resizable.Handle type="pill" aria-label="Resize terminal" />
-          <Resizable.Panel defaultSize={35} surface="tertiary"><Label title="Terminal" size="35%" /></Resizable.Panel>
+          <Resizable.Panel defaultSize={35} surface="tertiary">{({ size }) => <Label title="Terminal" size={`${Math.round(size)}%`} />}</Resizable.Panel>
         </Resizable>
       </Resizable.Panel>
     </Resizable>
@@ -162,9 +162,9 @@ export const HandleTypes: Story = {
 export const Disabled: Story = {
   render: () => (
     <Resizable className="size-full">
-      <Resizable.Panel defaultSize={50}><Label title="Fixed" size="50%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={50}>{({ size }) => <Label title="Fixed" size={`${Math.round(size)}%`} />}</Resizable.Panel>
       <Resizable.Handle type="drag" isDisabled aria-label="Resize (disabled)" />
-      <Resizable.Panel defaultSize={50}><Label title="Fixed" size="50%" /></Resizable.Panel>
+      <Resizable.Panel defaultSize={50}>{({ size }) => <Label title="Fixed" size={`${Math.round(size)}%`} />}</Resizable.Panel>
     </Resizable>
   ),
 };

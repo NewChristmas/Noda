@@ -62,6 +62,32 @@ function Demo({ rows = transactions, sortable, sort, onSort, ...props }: TablePr
   );
 }
 
+/** Playground: sorting works and the footer counts the rows you tick. */
+function Live(args: TableProps) {
+  const [sort, setSort] = useState<SortDescriptor>({ column: 'date', direction: 'descending' });
+  const [keys, setKeys] = useState<Keys>(new Set((args.defaultSelectedKeys as Iterable<string> | undefined) ?? []));
+  const rows = [...transactions].sort((a, b) => {
+    const k = sort.column as 'merchant' | 'date' | 'amount';
+    const av = k === 'amount' ? a.amount : k === 'date' ? Date.parse(a.date) : a.merchant;
+    const bv = k === 'amount' ? b.amount : k === 'date' ? Date.parse(b.date) : b.merchant;
+    const d = av < bv ? -1 : av > bv ? 1 : 0;
+    return sort.direction === 'descending' ? -d : d;
+  });
+  const count = keys === 'all' ? rows.length : keys.size;
+  return (
+    <Demo
+      {...args}
+      rows={rows}
+      sortable
+      sort={sort}
+      onSort={setSort}
+      selectedKeys={keys}
+      onSelectionChange={setKeys}
+      footer={<Footer selected={args.selectionMode !== 'none' && count > 0 ? `${count} selected` : undefined} />}
+    />
+  );
+}
+
 const meta = {
   title: 'Data Display/Table',
   component: Table,
@@ -75,7 +101,7 @@ const meta = {
   },
   parameters: { layout: 'padded' },
   decorators: [(Story) => <div className="w-[760px] max-w-full"><Story /></div>],
-  render: (args) => <Demo {...args} sortable footer={<Footer selected="1 selected" />} />,
+  render: (args) => <Live {...args} />,
 } satisfies Meta<typeof Table>;
 export default meta;
 type Story = StoryObj<typeof meta>;
