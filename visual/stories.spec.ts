@@ -28,7 +28,9 @@ for (const { id } of docs) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`/iframe.html?id=${id}&viewMode=docs`);
     await page.locator('.sbdocs-content').first().waitFor();
-    await page.waitForLoadState('networkidle');
+    // Let lazy chunks and late errors arrive. Some pages keep the network busy (media, map tiles) and never go idle,
+    // so idle is a best effort with its own short limit, not a failure: the error checks below are the test.
+    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     expect(errors).toEqual([]);
     await expect(page.locator('.sb-errordisplay')).toBeHidden();
   });
