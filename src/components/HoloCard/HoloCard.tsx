@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type HTMLAttributes, type PointerEvent } from 'react';
+import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type PointerEvent } from 'react';
 import { HoloCardShader } from './HoloCardShader';
 
 export type HoloCardOrientation = 'portrait' | 'landscape';
@@ -23,24 +23,52 @@ const noMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** A collectible-style card: the pointer tilts it and moves a holographic glare. Static under reduced motion. Children are the content. */
 export function HoloCard({ gradient, patternSrc, maxTilt = 14, hoverScale = 1.05, tiltOnTouch = false, orientation = 'portrait', className = '', style, onPointerMove, onPointerLeave, children, ...props }: HoloCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // Tilt is eased in a frame loop toward the pointer, so fast moves right after entering never jump or stutter.
+  const tilt = useRef({ rx: 0, ry: 0, s: 1, trx: 0, try: 0, ts: 1, raf: 0, last: 0 });
+
+  const step = (now: number) => {
+    const el = ref.current;
+    const t = tilt.current;
+    t.raf = 0;
+    if (!el) return;
+    const dt = t.last ? Math.min(now - t.last, 64) / 1000 : 1 / 60;
+    t.last = now;
+    const k = 1 - Math.exp(-dt * 14);
+    t.rx += (t.trx - t.rx) * k;
+    t.ry += (t.try - t.ry) * k;
+    t.s += (t.ts - t.s) * k;
+    const done = Math.abs(t.trx - t.rx) < 0.01 && Math.abs(t.try - t.ry) < 0.01 && Math.abs(t.ts - t.s) < 0.0005;
+    if (done) Object.assign(t, { rx: t.trx, ry: t.try, s: t.ts });
+    el.style.setProperty('--hc-rx', `${t.rx.toFixed(3)}deg`);
+    el.style.setProperty('--hc-ry', `${t.ry.toFixed(3)}deg`);
+    el.style.setProperty('--hc-s', t.s.toFixed(4));
+    if (!done) t.raf = requestAnimationFrame(step);
+    else t.last = 0;
+  };
+  const run = () => {
+    if (!tilt.current.raf) tilt.current.raf = requestAnimationFrame(step);
+  };
+  useEffect(() => () => cancelAnimationFrame(tilt.current.raf), []);
+
   const move = (e: PointerEvent<HTMLDivElement>) => {
     onPointerMove?.(e);
     const el = ref.current;
     if (!el || noMotion() || (e.pointerType === 'touch' && !tiltOnTouch)) return;
+    // Measure against the untransformed size around the (stable) centre: the tilted box would feed back into the tilt.
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--hc-rx', `${(0.5 - y) * 2 * maxTilt}deg`);
-    el.style.setProperty('--hc-ry', `${(x - 0.5) * 2 * maxTilt}deg`);
-    el.style.setProperty('--hc-s', String(hoverScale));
+    const x = Math.min(1, Math.max(0, (e.clientX - (r.left + r.width / 2)) / el.offsetWidth + 0.5));
+    const y = Math.min(1, Math.max(0, (e.clientY - (r.top + r.height / 2)) / el.offsetHeight + 0.5));
+    Object.assign(tilt.current, { trx: (0.5 - y) * 2 * maxTilt, try: (x - 0.5) * 2 * maxTilt, ts: hoverScale });
     el.style.setProperty('--hc-x', `${x * 100}%`);
     el.style.setProperty('--hc-y', `${y * 100}%`);
     el.style.setProperty('--hc-glare', '1');
+    run();
   };
   const leave = (e: PointerEvent<HTMLDivElement>) => {
     onPointerLeave?.(e);
-    const el = ref.current;
-    ['--hc-rx', '--hc-ry', '--hc-s', '--hc-glare'].forEach((k) => el?.style.removeProperty(k));
+    ref.current?.style.removeProperty('--hc-glare');
+    Object.assign(tilt.current, { trx: 0, try: 0, ts: 1 });
+    run();
   };
   return (
     <div
@@ -50,11 +78,10 @@ export function HoloCard({ gradient, patternSrc, maxTilt = 14, hoverScale = 1.05
       onPointerLeave={leave}
       style={{ background: gradient, ...({ '--hc-pattern': patternSrc ? `url("${patternSrc}")` : 'none' } as CSSProperties), ...style }}
       className={[
-        // clip-path keeps every layer (the WebGL canvas too) inside the rounded corners while the card is tilted.
-        'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) [clip-path:inset(0_round_var(--shape-holo-card-container))] bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
+        'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
         orientation === 'portrait' ? 'h-453 w-302' : 'h-286 w-453',
         // Tilt, lift and glare are decoration: they collapse under reduced motion.
-        '[transform:perspective(900px)_rotateX(var(--hc-rx,0deg))_rotateY(var(--hc-ry,0deg))_scale(var(--hc-s,1))] transition-transform duration-(--duration-medium) ease-standard motion-reduce:transform-none motion-reduce:transition-none',
+        '[transform:perspective(900px)_rotateX(var(--hc-rx,0deg))_rotateY(var(--hc-ry,0deg))_scale(var(--hc-s,1))] motion-reduce:transform-none',
         className,
       ].join(' ')}
     >
