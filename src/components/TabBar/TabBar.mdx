@@ -6,7 +6,7 @@ import * as Stories from './TabBar.stories';
 
 <Hero
   title="Tab Bar"
-  description="The mobile bottom navigation for 3–5 main sections. A bar that floats above the page."
+  description="The mobile bottom navigation for 3–5 main sections. A frosted bar that floats above the page."
   status="stable"
   updated="December 2026"
   of={Stories.Playground}
@@ -16,10 +16,10 @@ import * as Stories from './TabBar.stories';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="A floating bar with a border and a shadow.">
+<Section title="Tokens & specs" description="A frosted floating bar with a border and a shadow.">
 
 <TokenTable rows={[
-  ['Bar', ['bg/overlay', 'border/secondary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Shadow 3'],
+  ['Bar', ['bg/overlay', 'border/secondary', 'effect/shadow-key', 'effect/shadow-ambient'], 'bg/overlay at 72 % with a 24 px backdrop blur; solid where blur is not supported. Shadow 3'],
   ['Bar shape, with labels', 'shape/surface/container', 'radius/20 in the default shape mode'],
   ['Bar shape, icons only', 'shape/tabs/container-pill', 'Fully rounded'],
   ['Item', ['text/secondary', 'icon/secondary'], 'Caption/C1, medium; hover turns `text/primary`'],
@@ -86,12 +86,11 @@ Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected
 
 </Section>
 
-<Section title="Motion" description="Selection feels alive.">
+<Section title="Background" description="The page shows through the bar, softly.">
 
-- The newly selected icon jumps up 8 px, squashes on landing and settles (0.55 s).
-- The tab that is selected when the screen opens stays still.
-- Items squeeze slightly while pressed.
-- **Reduced motion.** The icon does not move; it only fades in.
+- The bar is translucent with a strong blur: content scrolling under it reads only as soft colour, and the labels stay clear.
+- Browsers without backdrop blur get a solid `bg/overlay`.
+- Selection only changes the colour and the icon (Regular → Fill); there is no movement.
 
 </Section>
 
