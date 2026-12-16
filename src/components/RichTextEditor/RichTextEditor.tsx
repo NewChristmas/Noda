@@ -498,17 +498,17 @@ function RichTextEditorRoot({
 
   const editable = !isDisabled && !isReadOnly;
   useEffect(() => {
-    editor.setEditable(editable);
+    editor?.setEditable(editable);
   }, [editor, editable]);
   // Controlled value: only touch the document when it really differs from the outside.
   useEffect(() => {
-    if (value !== undefined && value !== (editor.isEmpty ? '' : editor.getHTML())) editor.commands.setContent(value, { emitUpdate: false });
+    if (editor && value !== undefined && value !== (editor.isEmpty ? '' : editor.getHTML())) editor.commands.setContent(value, { emitUpdate: false });
   }, [editor, value]);
   useEffect(() => {
     setLabelId(root.current?.querySelector('label')?.id);
   }, [label]);
   useEffect(() => {
-    editor.setOptions({
+    editor?.setOptions({
       editorProps: {
         attributes: {
           role: 'textbox',
@@ -527,7 +527,7 @@ function RichTextEditorRoot({
   const stats = useEditorState({
     editor,
     selector: ({ editor: e }) => {
-      const text = e.getText();
+      const text = e?.getText() ?? '';
       return { chars: text.length, words: text.trim() ? text.trim().split(/\s+/).length : 0 };
     },
   });
@@ -560,8 +560,8 @@ function RichTextEditorRoot({
               </div>
             )}
           </div>
-          {bubbleMenu && editable && <BubbleMenu editor={editor} />}
-          {floatingMenu && editable && <FloatingMenu editor={editor} />}
+          {editor && bubbleMenu && editable && <BubbleMenu editor={editor} />}
+          {editor && floatingMenu && editable && <FloatingMenu editor={editor} />}
           {slash?.rect &&
             createPortal(
               <div style={{ position: 'fixed', left: slash.rect.left, top: slash.rect.bottom + 8 }} className="z-50">
