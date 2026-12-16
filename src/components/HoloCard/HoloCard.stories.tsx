@@ -49,7 +49,7 @@ export const Playground: Story = {
 
 export const Membership: Story = { ...Playground };
 
-/** `HoloCard.Shader` paints a live, soft gradient of three colours behind the content. Move the pointer over the card: the flow bends toward it. */
+/** `HoloCard.Shader` paints the Velour background behind the content. Move the pointer over the card to stir the colours; click to twist them. */
 export const Shader: Story = {
   args: { gradient: face },
   render: (args) => (
