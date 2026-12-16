@@ -1,24 +1,32 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucevias';
+import { useEffect, useRef, useState } from 'react';
+import { ThemeToggle as Toggle, useThemeTransition } from '../.generated/theme-toggle';
 
-/** Site theme: light or dark on <html>, remembered. Demo frames follow it unless a demo has its own override. */
+/** Site theme: light or dark on <html>, remembered. The new theme opens as a circle from the button. Demo frames follow it. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark' | null>(null);
-  useEffect(() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'), []);
-  const next = theme === 'dark' ? 'light' : 'dark';
+  const [dark, setDark] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const transition = useThemeTransition();
+  useEffect(() => setDark(document.documentElement.dataset.theme === 'dark'), []);
   return (
-    <button
-      type="button"
-      aria-label={`Switch to ${next} mode`}
-      onClick={() => {
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem('noda-theme', next);
-        setTheme(next);
-      }}
-      className="flex size-36 items-center justify-center rounded-full text-icon-secondary outline-none transition-colors duration-(--duration-fast) hover:bg-state-hover hover:text-icon-primary focus-visible:focus-ring [&_svg]:size-18"
-    >
-      {theme === 'dark' ? <Moon aria-hidden /> : <Sun aria-hidden />}
-    </button>
+    <div ref={ref} className="contents">
+      <Toggle
+        size="md"
+        variant="ghost"
+        aria-label="Dark theme"
+        isSelected={dark}
+        onChange={(on: boolean) => {
+          const next = on ? 'dark' : 'light';
+          transition(
+            () => {
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('noda-theme', next);
+              setDark(on);
+            },
+            { origin: ref.current?.querySelector('button') ?? null },
+          );
+        }}
+      />
+    </div>
   );
 }

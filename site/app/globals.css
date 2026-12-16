@@ -50,3 +50,6 @@ html {
 /* The documentation kit inside a site page: no Storybook frame around it. */
 .doc-site-docs.sbdocs.sbdocs-wrapper { background: transparent; padding: 0; }
 .doc-site-docs .sbdocs-content { max-width: none; padding: 0; }
+
+@keyframes noda-fade-in { from { opacity: 0; } }
+@keyframes noda-pop-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }

@@ -48,6 +48,7 @@ export function Demo({ id, sourceHtml, sourceText, height: initialHeight = 280, 
   const theme = override ?? pageTheme;
   const other = theme === 'dark' ? 'light' : 'dark';
   const [height, setHeight] = useState(initialHeight);
+  const settleUntil = useRef(Infinity);
   const [code, setCode] = useState<{ text: string; html: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -57,8 +58,11 @@ export function Demo({ id, sourceHtml, sourceText, height: initialHeight = 280, 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || e.data?.source !== 'noda-demo') return;
-      if (e.data.height) setHeight(Math.max(160, e.data.height));
+      // The frame takes the example's height while it settles, then keeps it: opening a tree node or a menu
+      // scrolls inside the frame instead of moving the page. A new width lets it settle again.
+      if (e.data.height && performance.now() < settleUntil.current) setHeight(Math.max(160, e.data.height));
       if (e.data.ready) frame.current?.contentWindow?.postMessage({ source: 'noda-site', theme: themeRef.current, args: argsRef.current }, '*');
+      if (e.data.used) settleUntil.current = performance.now() + 1200;
       if (e.data.info) infoRef.current?.((lastInfo.current = e.data.info));
       if (e.data.used && lastInfo.current) infoRef.current?.((lastInfo.current = { ...lastInfo.current, used: e.data.used }));
       if (e.data.code) showCode(e.data.code as string);
@@ -78,6 +82,7 @@ export function Demo({ id, sourceHtml, sourceText, height: initialHeight = 280, 
   const lastInfo = useRef<DemoInfo | null>(null);
   infoRef.current = onInfo;
   useEffect(() => {
+    if (settleUntil.current !== Infinity) settleUntil.current = performance.now() + 800;
     argsRef.current = args;
     if (args) frame.current?.contentWindow?.postMessage({ source: 'noda-site', args }, '*');
   }, [args]);
@@ -122,6 +127,9 @@ export function Demo({ id, sourceHtml, sourceText, height: initialHeight = 280, 
 
   const vp = viewports[viewport];
   const width = custom ?? vp.width ?? null;
+  useEffect(() => {
+    if (!dragging && settleUntil.current !== Infinity) settleUntil.current = performance.now() + 800;
+  }, [width, dragging]);
   const next = viewports[vp.next];
   const copy = async () => {
     const text = code?.text ?? sourceText ?? new DOMParser().parseFromString(sourceHtml, 'text/html').body.textContent ?? '';
