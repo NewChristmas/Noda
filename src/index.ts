@@ -111,6 +111,8 @@ export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/Vid
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
 export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
+export { ShaderBackground, SHADER_HEADER, SHADER_NOISE, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from './components/ShaderBackground/ShaderBackground';
+export { Velour, velourPalettes, type VelourProps, type VelourPalette } from './components/Velour/Velour';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export { Kpi, KpiGroup, type KpiProps, type KpiGroupProps, type KpiVariant, type KpiChart, type KpiStatus, type KpiGroupOrientation } from './components/Kpi/Kpi';
 export { List, ListItem, type ListProps, type ListItemProps, type ListItemLines, type ListVariant } from './components/ListItem/ListItem';
