@@ -1,0 +1,115 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Velour.stories';
+import { Velour } from './Velour';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Velour"
+  description="A soft, slowly folding gradient with satin streaks and optional film grain. The pointer stirs the colours, a click twists them."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+The colours run along a linear (or radial) gradient. A slow two-step fold bends it into broad waves, satin streaks and a sheen catch light in the mid tones, then contrast, saturation and grain are applied. Velour is built on `ShaderBackground`, the base every Noda background shares: the canvas renders at a capped pixel ratio, pauses while off screen or in a hidden tab, holds a still frame under reduced motion, and shows a CSS gradient of the same colours without WebGL.
+
+</Section>
+
+<Section title="Measurements" description="Defaults.">
+
+<MeasureTable rows={[
+  ['Palette', '—', '`ember`: 5 colours from the base to the highlight'],
+  ['Angle', '—', '55°, as in CSS (0 runs bottom to top)'],
+  ['Fold', '—', '`flow` 0.8, `scale` 1, `silk` 0.35'],
+  ['Colour', '—', '`saturation` 0.8, `contrast` 1, `grain` 0'],
+  ['Pointer', '—', '`stir` 0.55; the trail settles in about 1.5 s, a swirl unwinds in about 3 s'],
+  ['Intro', 'ease-out', '1.6 s bloom from the middle'],
+  ['Pixel ratio', '—', 'Up to 2 (`dpr`)'],
+]} />
+
+</Section>
+
+<Section title="Palettes" description="Five built-in palettes; pass any 2–8 colours instead, base first.">
+
+<Frame of={Stories.Palettes} />
+
+</Section>
+
+<Section title="Variants" description="Bands, radial type, marble flow and grain.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Hero areas, cards and empty canvases that need life without a picture.">
+
+- Use Velour behind a **hero, a feature card or a Holo Card**. It is decoration: the page must work without it.
+- Use the page background as the first colour so the edges melt into the page.
+- One animated background per view. Several at once compete and cost battery.
+- For large areas lower `dpr` to 1: the gradient is soft, so the difference is invisible and rendering is four times cheaper.
+
+</Section>
+
+<Section title="Content on top" description="Text sits on the deep end of the gradient.">
+
+<Frame of={Stories.WithContent} />
+
+<DoDont
+  doExample={<Velour intro={false} className="h-120 w-240 rounded-(--shape-card-container)"><span className="absolute bottom-12 left-16 text-p2 text-(--noda-neutral-50)">Readable</span></Velour>}
+  doText="Place text where the gradient is deep, or raise the base colour area with `angle`."
+  dontExample={<Velour intro={false} angle={235} className="h-120 w-240 rounded-(--shape-card-container)"><span className="absolute top-12 right-16 text-p2 text-(--noda-neutral-50)">Hard to read</span></Velour>}
+  dontText="Don’t put light text over the highlight."
+/>
+
+</Section>
+
+<Section title="Building more backgrounds" description="Every Noda background is a fragment shader on `ShaderBackground`.">
+
+Write the fragment with `SHADER_HEADER` (canvas size, time, pixel ratio) and `SHADER_NOISE` (noise, fractal noise, rotation), then set uniforms in `onFrame`. The base handles pixel ratio, resizing, pausing off screen, reduced motion and the CSS fallback.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Give the container a `role="img"` and `aria-label` only if the background carries meaning; usually it does not.
+- Content inside Velour is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce` time stops, the intro is skipped, the pointer and click effects are off and grain is fixed. The picture stays, so the design does not change.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the lightest colour it can sit on while the folds move. Keep it on the deep end of the gradient, or add a scrim.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

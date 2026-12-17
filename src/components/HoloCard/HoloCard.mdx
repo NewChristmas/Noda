@@ -6,7 +6,7 @@ import * as Stories from './HoloCard.stories';
 
 <Hero
   title="Holo Card"
-  description="A collectible-style card with a holographic glare that follows the pointer."
+  description="A collectible-style card with a soft glare that follows the pointer."
   status="stable"
   updated="November 2026"
   of={Stories.Playground}
@@ -24,7 +24,7 @@ import * as Stories from './HoloCard.stories';
   ['Shadow', 'Elevation/Level 3', 'Around the card'],
   ['Inset', 'color/neutral/700', 'Primitive. 1 px hairline, `HoloCard.Inset`'],
   ['Pattern', '—', '`patternSrc` tile at 6 % opacity, 48 px, `HoloCard.Pattern`'],
-  ['Shine', '—', 'Rainbow and radial glare, up to 55 % opacity, `HoloCard.Shine`'],
+  ['Shine', '—', 'Soft white glare (soft light), up to 50 % opacity; it only lightens, colours stay, `HoloCard.Shine`'],
 ]} />
 
 </Section>
@@ -35,7 +35,7 @@ import * as Stories from './HoloCard.stories';
   ['Portrait size', '—', '302 × 453 px'],
   ['Landscape size', '—', '453 × 286 px, credit proportions'],
   ['Corner radius', 'shape/holo-card/container', 'radius/20 in the default shape mode'],
-  ['Inset radius', 'shape/holo-card/inset', '14 px in the default shape mode'],
+  ['Inset radius', '—', 'Corner radius minus 8 px (12 px by default), so the hairline is concentric with the edge'],
   ['Inset offset', '—', '8 px from the edge'],
   ['Max tilt', '—', '14° (`maxTilt`)'],
   ['Hover scale', '—', '1.05 (`hoverScale`)'],
@@ -69,7 +69,7 @@ Figma Type → `gradient` and `patternSrc`, Shine → `HoloCard.Shine`, Pattern 
 
 <Frame of={Stories.Credit} />
 
-`HoloCard.Shader` paints a live, soft gradient of three `colors` behind the content with WebGL. `stir` sets how much they swirl (0.55), `saturation` their intensity (0.8), `grain` an optional film noise (0) and `speed` the pace. It bends toward the pointer, pauses when the card is off screen and holds a still frame under reduced motion. Without WebGL the card keeps its `gradient`. Keep the colours dark enough that the text stays at 4.5:1.
+`HoloCard.Shader` paints the [Velour](?path=/docs/backgrounds-velour--docs) background behind the content: a soft, slowly folding gradient with satin streaks. By default it uses the `ember` palette at `stir` 0.55, `saturation` 0.8 and no `grain`; pass any 2–8 `colors` (base first) or a palette name, and `speed` or `angle` to tune it. The pointer drags the colours, a click twists them; it pauses when the card is off screen and holds a still frame under reduced motion. Without WebGL the card shows the same colours as a CSS gradient. Keep text on the deep end of the gradient so it stays at 4.5:1.
 
 <Frame of={Stories.Shader} />
 
