@@ -26,6 +26,7 @@ import * as Stories from './SliderField.stories';
   ['Value', 'text/primary', 'Tabular figures'],
   ['Unit', 'text/secondary', ''],
   ['Ticks', 'icon/secondary 40%', '1 × 8 px'],
+  ['Detents', 'icon/secondary 40%', '1 × 10 px, across the middle'],
   ['Focus ring', 'border/focus', 'Around the field, keyboard focus only'],
 ]} />
 
@@ -44,7 +45,7 @@ import * as Stories from './SliderField.stories';
 
 <Section title="Props">
 
-Slider Field accepts every standard `Slider` prop for a single value: `value`, `defaultValue`, `onChange`, `onChangeEnd`, `minValue`, `maxValue`, `step`, `formatOptions`, `isDisabled`. Add `unit` for static text after the value and `ticks` for marks along the bottom.
+Slider Field accepts every standard `Slider` prop for a single value: `value`, `defaultValue`, `onChange`, `onChangeEnd`, `minValue`, `maxValue`, `step`, `formatOptions`, `isDisabled`. Add `unit` for static text after the value, `ticks` for marks along the bottom and `detents` for notches the value snaps to.
 
 <Controls of={Stories.Playground} />
 
@@ -66,6 +67,14 @@ Slider Field accepts every standard `Slider` prop for a single value: `value`, `
 <Section title="Ticks" description="Ticks show the steps; with more than 40 steps they mark every 5%.">
 
 <Frame of={Stories.WithTicks} />
+
+</Section>
+
+<Section title="Detents" description="Notches the value snaps to, for coarse, firm adjustment.">
+
+Pass `detents` with the number of positions, ends included. Dragging and the arrow keys move from notch to notch, and the fill and handle glide between them. `step` is ignored. Use detents when only a few values make sense; use ticks to show the scale while the value still moves freely.
+
+<Frame of={Stories.Detents} />
 
 </Section>
 

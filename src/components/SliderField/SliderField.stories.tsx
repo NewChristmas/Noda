@@ -9,6 +9,7 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     ticks: { control: 'object', description: '`true` for a tick per step, or a number of ticks.' },
     unit: { control: 'text' },
+    detents: { control: 'number', description: 'Number of notches the value snaps to, ends included.' },
   },
   render: (args: SliderFieldProps) => (
     <div className="w-320">
@@ -27,6 +28,15 @@ export const Sizes: Story = {
       <SliderField {...args} size="sm" label="Small" />
       <SliderField {...args} size="md" label="Medium" />
       <SliderField {...args} size="lg" label="Large" />
+    </div>
+  ),
+};
+export const Detents: Story = {
+  render: () => (
+    <div className="flex w-320 flex-col gap-8">
+      <SliderField label="Intensity" defaultValue={1.5} minValue={0} maxValue={2} detents={9} />
+      <SliderField label="Origin X" defaultValue={0.5} minValue={0} maxValue={1} detents={11} />
+      <SliderField label="Particle count" defaultValue={16000} minValue={0} maxValue={40000} detents={11} />
     </div>
   ),
 };
