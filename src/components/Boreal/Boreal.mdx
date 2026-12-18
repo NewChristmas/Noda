@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section } from '../../../.storybook/blocks';
+import * as Stories from './Boreal.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Boreal"
+  description="Soft, blurred bands of northern light rising over a dark sky. The pointer stirs and lights it."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+Up to six layers of slow, soft noise, each with its own colour, drift speed and strength, stack upward and fade toward the top. A sky glow sits underneath; optional curtains, stars and grain finish it. Highlights roll off softly instead of clipping. Boreal is built on `ShaderBackground`, the base every Noda background shares: it renders at a capped pixel ratio, holds a WebGL context only while near the viewport, pauses off screen and in hidden tabs, holds a still frame under reduced motion and shows a CSS gradient without WebGL.
+
+</Section>
+
+<Section title="Variants" description="A few settings worth trying.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Decoration behind heroes, cards and empty canvases.">
+
+- Use Boreal behind a **hero, a sign-in page or an empty state** that should feel calm.
+- Keep the layer colours apart in hue so the bands stay readable.
+- One animated background per view. Several at once compete and cost battery.
+- For large areas lower `dpr` to 1: the picture is soft, so the difference is barely visible and rendering is four times cheaper.
+
+</Section>
+
+<Section title="Content on top" description="Keep text where the background is darkest.">
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Give the container `role="img"` and an `aria-label` only if the background carries meaning.
+- Content inside Boreal is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce` time stops and the pointer and the stars are still. The picture stays, so the design does not change.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the brightest part of the background it can sit on while it moves, or add a scrim.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

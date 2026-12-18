@@ -113,6 +113,12 @@ export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './compon
 export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
 export { ShaderBackground, SHADER_HEADER, SHADER_NOISE, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from './components/ShaderBackground/ShaderBackground';
 export { Velour, velourPalettes, type VelourProps, type VelourPalette } from './components/Velour/Velour';
+export { useShaderPointer, type ShaderPointer } from './components/ShaderBackground/useShaderPointer';
+export { Lacquer, type LacquerProps } from './components/Lacquer/Lacquer';
+export { Boreal, type BorealProps, type BorealLayer } from './components/Boreal/Boreal';
+export { Strand, type StrandProps } from './components/Strand/Strand';
+export { Lumen, type LumenProps, type LumenDirection } from './components/Lumen/Lumen';
+export { Drape, type DrapeProps } from './components/Drape/Drape';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export { Kpi, KpiGroup, type KpiProps, type KpiGroupProps, type KpiVariant, type KpiChart, type KpiStatus, type KpiGroupOrientation } from './components/Kpi/Kpi';
 export { List, ListItem, type ListProps, type ListItemProps, type ListItemLines, type ListVariant } from './components/ListItem/ListItem';

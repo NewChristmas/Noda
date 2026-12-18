@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section } from '../../../.storybook/blocks';
+import * as Stories from './Strand.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Strand"
+  description="A ribbon of glowing lines that rolls and slowly twists, broken up by film grain. The pointer parts the lines."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+Up to 64 lines follow the same wave with a small phase shift, so together they form a twisting ribbon; their colours run from the start colour to the end colour. Where lines overlap the light adds up and can burn toward white. A heavy grain breaks the light up like film. On a light background the ribbon is drawn as ink. Strand is built on `ShaderBackground`, the base every Noda background shares: it renders at a capped pixel ratio, holds a WebGL context only while near the viewport, pauses off screen and in hidden tabs, holds a still frame under reduced motion and shows a CSS gradient without WebGL.
+
+</Section>
+
+<Section title="Variants" description="A few settings worth trying.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Decoration behind heroes, cards and empty canvases.">
+
+- Use Strand behind a **hero or a product section** where one line of motion leads the eye.
+- Lower `thickness` to show the separate threads; raise it for a soft band.
+- One animated background per view. Several at once compete and cost battery.
+- For large areas lower `dpr` to 1: the picture is soft, so the difference is barely visible and rendering is four times cheaper.
+
+</Section>
+
+<Section title="Content on top" description="Keep text where the background is darkest.">
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Give the container `role="img"` and an `aria-label` only if the background carries meaning.
+- Content inside Strand is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce` time stops and the pointer no longer bends the lines. The picture stays, so the design does not change.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the brightest part of the background it can sit on while it moves, or add a scrim.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

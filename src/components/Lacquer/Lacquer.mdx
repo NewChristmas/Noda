@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section } from '../../../.storybook/blocks';
+import * as Stories from './Lacquer.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Lacquer"
+  description="Liquid ribbons of two colours that fold into each other over dark seams, with film grain. The pointer stirs the flow."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+A smooth noise field, warped twice and drifting, is cut into contour bands: a deep shade at the flanks, the first colour across and the second at the crest. Dark seams between the bands show the background colour. Lacquer is built on `ShaderBackground`, the base every Noda background shares: it renders at a capped pixel ratio, holds a WebGL context only while near the viewport, pauses off screen and in hidden tabs, holds a still frame under reduced motion and shows a CSS gradient without WebGL.
+
+</Section>
+
+<Section title="Variants" description="A few settings worth trying.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Decoration behind heroes, cards and empty canvases.">
+
+- Use Lacquer behind a **hero or a feature section** where a bold, moving surface helps.
+- Keep the first colour deeper than the second so the ribbons read as rounded.
+- One animated background per view. Several at once compete and cost battery.
+- For large areas lower `dpr` to 1: the picture is soft, so the difference is barely visible and rendering is four times cheaper.
+
+</Section>
+
+<Section title="Content on top" description="Keep text where the background is darkest.">
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Give the container `role="img"` and an `aria-label` only if the background carries meaning.
+- Content inside Lacquer is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce` time stops and the pointer no longer stirs the ribbons. The picture stays, so the design does not change.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the brightest part of the background it can sit on while it moves, or add a scrim.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
