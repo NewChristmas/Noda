@@ -53,9 +53,15 @@ void main(){
   sky=mix(sky,uSky2,smoothstep(uSkyBlend2,0.,uv.y)*.6);
   sky=mix(sky,uSky1,smoothstep(uSkyBlend1,0.,uv.y)*.7);
 
-  // Stars in the dark parts of the sky.
-  vec2 sc=floor(gl_FragCoord.xy/(3.*uPixelRatio));
-  float st=step(.9975,nHash(sc))*(.6+.4*sin(t*3.+nHash(sc+3.)*40.));
+  // Stars in the dark parts of the sky: soft round points, one at most per cell, at a random spot inside it.
+  float cell=26.*uPixelRatio;
+  vec2 gc=gl_FragCoord.xy/cell;
+  vec2 ci=floor(gc);
+  float has=step(.86,nHash(ci));
+  vec2 c=vec2(.2)+.6*vec2(nHash(ci+1.7),nHash(ci+4.3));
+  float r=(.9+1.3*nHash(ci+8.1))*uPixelRatio/cell;
+  float dd=length(gc-ci-c);
+  float st=has*(1.-smoothstep(r*.35,r,dd))*(.55+.45*sin(t*2.5+nHash(ci+3.)*40.));
   float dark=1.-clamp(dot(light,vec3(.33))*3.,0.,1.);
   sky+=vec3(st*uStars*dark);
 
