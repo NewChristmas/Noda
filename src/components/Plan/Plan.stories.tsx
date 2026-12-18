@@ -18,7 +18,7 @@ export const Playground: Story = {
   render: (args) => (
     <Plan {...args}>
       <PlanStep>Install @base-ui/react</PlanStep>
-      <PlanStep>Replace the Radix imports</PlanStep>
+      <PlanStep>Replace the old primitives</PlanStep>
       <PlanStep status="running">Rename asChild to render</PlanStep>
       <PlanStep status="pending">Run the type checker</PlanStep>
     </Plan>
@@ -42,7 +42,7 @@ export const Complete: Story = {
   render: (args) => (
     <Plan {...args}>
       <PlanStep>Install @base-ui/react</PlanStep>
-      <PlanStep>Replace the Radix imports</PlanStep>
+      <PlanStep>Replace the old primitives</PlanStep>
       <PlanStep>Rename asChild to render</PlanStep>
       <PlanStep>Run the type checker</PlanStep>
     </Plan>

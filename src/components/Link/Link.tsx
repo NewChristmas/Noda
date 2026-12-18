@@ -11,6 +11,8 @@ export interface LinkProps extends Omit<AriaLinkProps, 'children'> {
    * `'animated'` draws the hover underline from left to right (navigation and footers).
    */
   underline?: boolean | 'animated';
+  /** `roll`: on hover the letters roll up one by one and the same word rolls in from below. Text labels only; static under reduced motion. */
+  hoverEffect?: 'none' | 'roll';
   /** Label, with optional `Link.Icon` before or after it (Figma "Start icon" and "End icon"). */
   children?: AriaLinkProps['children'];
 }
@@ -27,23 +29,45 @@ const animatedUnderline =
   'transition-[color,box-shadow,background-size] duration-(--duration-medium) ' +
   'data-hovered:bg-position-[0%_100%] data-hovered:bg-size-[100%_1px] data-focus-visible:bg-size-[100%_1px] data-disabled:bg-size-[0%_1px]';
 
-export function Link({ size, underline, className, children, ...props }: LinkProps) {
+/** The label twice, stacked: on hover each letter of the top copy slides up and its twin slides in, 12 ms apart. */
+function Roll({ text }: { text: string }) {
+  const letters = (shift: string) =>
+    [...text].map((c, i) => (
+      <span
+        key={i}
+        className={`inline-block whitespace-pre transition-[translate] duration-(--duration-slow) ease-(--ease-standard) motion-reduce:transition-none ${shift}`}
+        style={{ transitionDelay: `${i * 12}ms` }}
+      >
+        {c}
+      </span>
+    ));
+  return (
+    <span className="relative inline-flex overflow-hidden align-bottom">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
+      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
+    </span>
+  );
+}
+
+export function Link({ size, underline, hoverEffect = 'none', className, children, ...props }: LinkProps) {
+  const roll = hoverEffect === 'roll' && typeof children === 'string';
   return (
     <AriaLink
       {...props}
       className={composeRenderProps(className, (cn) =>
         [
-          'cursor-pointer rounded-(--shape-link-container) text-link-default outline-none',
+          'group/link cursor-pointer rounded-(--shape-link-container) text-link-default outline-none',
           underline === 'animated' ? '' : 'transition-[color,box-shadow] duration-(--duration-fast)',
           'ease-standard motion-reduce:transition-none',
           'visited:text-link-visited data-hovered:text-link-hover data-pressed:text-link-pressed data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-link-default data-disabled:opacity-50',
-          underline === 'animated' ? animatedUnderline : underline ? 'underline' : 'data-hovered:underline',
+          underline === 'animated' ? animatedUnderline : underline ? 'underline' : roll ? '' : 'data-hovered:underline',
           size ? sizes[size] : '[&_svg]:size-16',
           cn,
         ].join(' '),
       )}
     >
-      {children}
+      {roll ? <Roll text={children as string} /> : children}
     </AriaLink>
   );
 }

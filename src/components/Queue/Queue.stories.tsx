@@ -42,7 +42,7 @@ export const Descriptions: Story = {
   ),
 };
 
-/** The shadcn Queue preview: every todo done. */
+/** Preview: every todo done. */
 export const AllCompleted: Story = {
   render: (args) => (
     <Queue {...args}>

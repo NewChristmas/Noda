@@ -6,8 +6,19 @@ export interface ColorAreaProps extends Omit<AriaColorAreaProps, 'className' | '
   className?: string;
 }
 
-/** Figma Color Area. `value` carries the hue (Figma "Hue"); `xChannel` / `yChannel` default to saturation and brightness. */
-export function ColorArea({ className, colorSpace = 'hsb', xChannel = 'saturation', yChannel = 'brightness', ...props }: ColorAreaProps) {
+type Channel = NonNullable<AriaColorAreaProps['xChannel']>;
+// Channels each colour space has, with the default x / y pair first. A channel from another space would throw.
+const channels: Record<string, Channel[]> = {
+  hsb: ['saturation', 'brightness', 'hue'],
+  hsl: ['saturation', 'lightness', 'hue'],
+  rgb: ['red', 'green', 'blue'],
+};
+
+/** Figma Color Area. `value` carries the hue (Figma "Hue"); `xChannel` / `yChannel` default to the space's first two channels (saturation and brightness in hsb). */
+export function ColorArea({ className, colorSpace = 'hsb', xChannel: x, yChannel: y, ...props }: ColorAreaProps) {
+  const own = channels[colorSpace] ?? channels.hsb;
+  const xChannel = x && own.includes(x) ? x : own[0];
+  const yChannel = y && own.includes(y) && y !== xChannel ? y : own.find((c) => c !== xChannel)!;
   // The area is inset by half the thumb (24 px) so the thumb never leaves the box. The backdrop paints the colour field over the
   // whole box with stops at that inset, so the colour under the thumb matches the value and the margin extends the edge colour.
   const exact = colorSpace === 'hsb' && xChannel === 'saturation' && yChannel === 'brightness';

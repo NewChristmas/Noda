@@ -24,8 +24,8 @@ export interface CheckboxButtonProps extends AriaCheckboxProps {
 
 /** Card chrome from Figma. State priority: disabled > invalid > selected/focus > hover. */
 const card =
-  'group/cb relative flex cursor-default gap-12 rounded-(--shape-checkbox-button-container) border border-secondary bg-primary p-16 outline-none transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none ' +
-  'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] ' +
+  'group/cb relative flex cursor-default gap-12 rounded-(--shape-checkbox-button-container) border border-secondary bg-primary p-16 outline-none transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ' +
+  'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] data-selected:bg-[color-mix(in_srgb,var(--background-color-accent)_10%,var(--background-color-primary))] ' +
   'data-invalid:border-status-danger data-invalid:data-selected:shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] data-disabled:border-secondary data-disabled:bg-secondary data-disabled:shadow-none data-focus-visible:focus-ring data-invalid:data-focus-visible:shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
 export function CheckboxButton({ description, icon, layout = 'row', indicator = true, className, children, ...props }: CheckboxButtonProps) {

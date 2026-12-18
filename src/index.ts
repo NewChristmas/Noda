@@ -155,7 +155,7 @@ export * from './components/CodeBlock/CodeBlock';
 export * from './components/Markdown/Markdown';
 export { ChatConversation, type ChatConversationProps } from './components/ChatConversation/ChatConversation';
 export { ChatListView, type ChatListViewProps, type ChatListViewVariant, type SectionProps as ChatListViewSectionProps, type ItemProps as ChatListViewItemProps } from './components/ChatListView/ChatListView';
-// New AI components (shadcn-based).
+// AI components.
 export { Bubble, BubbleGroup, BubbleContent, BubbleReactions, type BubbleProps, type BubbleVariant, type BubbleContentProps, type BubbleReactionsProps } from './components/Bubble/Bubble';
 export { Marker, MarkerIcon, MarkerContent, type MarkerProps, type MarkerVariant } from './components/Marker/Marker';
 export { Checkpoint, CheckpointIcon, CheckpointTrigger, type CheckpointProps } from './components/Checkpoint/Checkpoint';

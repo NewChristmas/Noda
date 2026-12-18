@@ -22,7 +22,7 @@ export const Playground: Story = {};
 /** Open on render, for docs and visual tests. */
 export const Open: Story = { args: { defaultOpen: true } };
 
-/** The shadcn Inline Citation preview: five citations in three paragraphs. */
+/** Preview: five citations in three paragraphs. */
 const src = (url: string, title: string): InlineCitationSource => ({ url, title });
 const nextjs = src('https://nextjs.org/docs/app/getting-started/linking-and-navigating', 'Linking and Navigating');
 const react = src('https://react.dev/reference/react/Suspense', 'Suspense');

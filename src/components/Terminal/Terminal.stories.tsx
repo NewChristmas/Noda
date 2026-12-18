@@ -46,7 +46,7 @@ export const Running: Story = {
 
 export const Failed: Story = { args: { status: 'error', title: 'pnpm lint exited with code 1', output: lint } };
 
-/** The shadcn Terminal preview: three commands in one list, opened. */
+/** Preview: three commands in one list, opened. */
 export const MultipleCommands: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
@@ -57,7 +57,7 @@ export const MultipleCommands: Story = {
   ),
 };
 
-/** The shadcn "Exit Code" example: a command without output is a plain line; a non-zero exit code is `status="error"`. */
+/** Exit Code: a command without output is a plain line; a non-zero exit code is `status="error"`. */
 export const ExitCode: Story = {
   render: () => (
     <div className="flex flex-col gap-8">

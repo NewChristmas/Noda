@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { countries, countryByIso, formatPhone, maxDigits, parseInternational } from './countries';
+import { flagLoaders } from './flags';
 
-const files = Object.keys(import.meta.glob('./flags/*.svg'));
+const files = Object.keys(flagLoaders);
 
 describe('countries', () => {
   it('every country has a flag file and a unique ISO code', () => {
-    for (const c of countries) expect(files, c.name).toContain(`./flags/${c.flag}.svg`);
+    for (const c of countries) expect(files, c.name).toContain(c.flag);
     expect(new Set(countries.map((c) => c.iso)).size).toBe(countries.length);
   });
   it('formats by mask without trailing separators', () => {

@@ -3,9 +3,10 @@ import type { ModalOverlayProps } from 'react-aria-components';
 import { Modal, ModalBody, ModalFooter, ModalHeader } from '../Modal/Modal';
 import { Sheet } from '../Sheet/Sheet';
 
-const QUERY = '(min-width: 768px)';
+// Sheets are for phones: a narrow screen with a touch pointer. A narrow desktop window (or a docs preview) keeps the desktop container.
+const QUERY = '(min-width: 768px), (pointer: fine)';
 const subscribe = (cb: () => void) => { const m = matchMedia(QUERY); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
-/** True from 768 px. Server render assumes desktop. */
+/** True from 768 px or with a mouse or trackpad; false on phones. Server render assumes desktop. */
 export function useIsDesktop() {
   return useSyncExternalStore(subscribe, () => matchMedia(QUERY).matches, () => true);
 }

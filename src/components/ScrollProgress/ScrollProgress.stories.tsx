@@ -18,7 +18,7 @@ export const Playground: Story = {
     return (
       <div className="flex h-320 w-560 gap-24 rounded-12 border border-secondary p-16">
         <ScrollProgress {...args} container={ref} className="h-full shrink-0" />
-        <div ref={ref} tabIndex={0} aria-label="Article" className="h-full flex-1 overflow-y-auto rounded-8 text-p2 text-secondary outline-none focus-visible:focus-ring">
+        <div ref={ref} tabIndex={0} aria-label="Article" className="h-full flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-8 text-p2 text-secondary outline-none focus-visible:focus-ring">
           {Array.from({ length: 12 }, (_, i) => <p key={i} className="mb-16">{paragraph}</p>)}
         </div>
       </div>

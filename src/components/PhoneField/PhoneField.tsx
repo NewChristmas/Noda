@@ -18,6 +18,8 @@ export interface PhoneFieldProps extends Omit<AriaTextFieldProps, 'children' | '
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
+  /** Width of the country list, px. The list is never narrower than the field; by default it matches the field. */
+  listWidth?: number;
   errorMessage?: HelperTextProps['children'];
   isOptional?: boolean;
   variant?: InputVariant;
@@ -48,7 +50,7 @@ const chip = 'flex shrink-0 cursor-default items-center gap-4 border-r border-pr
  */
 export function PhoneField({
   label, labelInfo, description, errorMessage, isOptional, variant = 'outline', size = 'md',
-  country: countryProp, defaultCountry = 'RU', onCountryChange, value: valueProp, defaultValue = '', onChange, placeholder, className, ...props
+  country: countryProp, defaultCountry = 'RU', onCountryChange, value: valueProp, defaultValue = '', onChange, placeholder, listWidth, className, ...props
 }: PhoneFieldProps) {
   const [innerIso, setInnerIso] = useState(defaultCountry);
   const [inner, setInner] = useState(defaultValue);
@@ -123,7 +125,7 @@ export function PhoneField({
       {description && <HelperText size="sm">{description}</HelperText>}
       <HelperText type="error" size="sm">{errorMessage}</HelperText>
       {desktop ? (
-        <PopoverSurface triggerRef={group} isOpen={open} onOpenChange={setOpen} placement="bottom start" showArrow={false} className="w-320">
+        <PopoverSurface triggerRef={group} isOpen={open} onOpenChange={setOpen} placement="bottom start" showArrow={false} className="w-(--trigger-width) max-w-none!" style={listWidth ? { width: `max(var(--trigger-width), ${listWidth}px)` } : undefined}>
           <Dialog aria-label="Country" className="outline-none">{list}</Dialog>
         </PopoverSurface>
       ) : (

@@ -5,10 +5,11 @@ import { ArrowUpRight, Info } from 'lucevias';
 const meta = {
   title: 'Navigation/Link',
   component: Link,
-  args: { children: 'Pricing', href: '#pricing', isDisabled: false, underline: false },
+  args: { children: 'Pricing', href: '#pricing', isDisabled: false, underline: false, hoverEffect: 'roll' },
   argTypes: {
     underline: { control: 'inline-radio', options: [false, true, 'animated'] },
     size: { control: 'inline-radio', options: [undefined, 'sm', 'md', 'lg'] },
+    hoverEffect: { control: 'inline-radio', options: ['none', 'roll'] },
     href: { control: 'text' },
     target: { control: 'text' },
     rel: { control: 'text' },
@@ -48,6 +49,15 @@ export const AnimatedUnderline: Story = {
   render: () => (
     <nav aria-label="Footer" className="flex items-center gap-24">
       {['Pricing', 'Docs', 'Changelog', 'Contact'].map((l) => <Link key={l} href={`#${l.toLowerCase()}`} underline="animated" size="md">{l}</Link>)}
+    </nav>
+  ),
+};
+
+/** Menus and headers: on hover the letters roll up one by one and the same word rolls in from below. Text labels only. */
+export const RollOnHover: Story = {
+  render: () => (
+    <nav aria-label="Main" className="flex items-center gap-24">
+      {['Pricing', 'Docs', 'Changelog', 'Contact'].map((l) => <Link key={l} href={`#${l.toLowerCase()}`} hoverEffect="roll" size="md">{l}</Link>)}
     </nav>
   ),
 };

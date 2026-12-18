@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useEffect, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useState, type CSSProperties, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { User } from 'lucevias';
 
 export type AvatarShape = 'circle' | 'square';
@@ -83,7 +83,14 @@ export function Avatar({ src, name, icon, shape = 'circle', color = 'default', s
 
 export type AvatarGroupSize = 24 | 32 | 40;
 
-const overlap: Record<AvatarGroupSize, string> = { 24: '-space-x-4', 32: '-space-x-6', 40: '-space-x-8' };
+const overlap: Record<AvatarGroupSize, number> = { 24: 4, 32: 6, 40: 8 };
+const GAP = 2;
+/** Cuts a crescent out of an avatar where the next one overlaps it, with a 2 px gap. Works on any background, unlike a ring in the page colour. */
+const cutout = (size: AvatarGroupSize): CSSProperties => {
+  const r = size / 2 + GAP;
+  const m = `radial-gradient(circle at ${size * 1.5 - overlap[size]}px 50%, transparent ${r}px, #000 ${r + 0.5}px)`;
+  return { maskImage: m, WebkitMaskImage: m };
+};
 
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   size?: AvatarGroupSize;
@@ -101,15 +108,18 @@ export function AvatarGroup({ size = 32, max, renderCount = (n) => `+${n}`, chil
   const all = Children.toArray(children).filter(isValidElement) as ReactElement<AvatarProps>[];
   const shown = max === undefined ? all : all.slice(0, max);
   const hidden = all.length - shown.length;
-  const ring = 'ring-2 ring-(--background-color-primary)';
+  const last = hidden > 0 ? shown.length : shown.length - 1;
   return (
-    <div aria-label={`${all.length} people`} {...props} role="group" className={`inline-flex ${overlap[size]} ${className ?? ''}`}>
-      {shown.map((a) => cloneElement(a, { size, className: `${ring} ${a.props.className ?? ''}` }))}
+    <div aria-label={`${all.length} people`} {...props} role="group" className={`inline-flex ${className ?? ''}`}>
+      {shown.map((a, i) =>
+        cloneElement(a, { size, style: { ...(i < last ? cutout(size) : {}), ...(i > 0 ? { marginInlineStart: -overlap[size] } : {}), ...a.props.style } }),
+      )}
       {hidden > 0 && (
         <span
           role="img"
           aria-label={`${hidden} more`}
-          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary text-primary ${ring} ${sizes[size].box} ${sizes[size].text}`}
+          style={{ marginInlineStart: shown.length ? -overlap[size] : 0 }}
+          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary text-primary ${sizes[size].box} ${sizes[size].text}`}
         >
           {renderCount(hidden)}
         </span>

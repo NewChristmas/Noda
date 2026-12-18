@@ -21,7 +21,7 @@ export const Playground: Story = {};
 
 export const AllColors: Story = {
   render: () => (
-    <div className="grid grid-cols-4 gap-x-64 gap-y-48 p-48">
+    <div className="flex max-w-560 flex-wrap justify-center gap-x-24 gap-y-48 p-48">
       {(['default', 'blue', 'teal', 'green', 'lime', 'yellow', 'orange', 'red', 'magenta', 'purple', 'indigo'] as TooltipColor[]).map((color) => (
         <Tooltip key={color} color={color} content="Copy card number">
           <Button variant="secondary" size="sm">{color}</Button>

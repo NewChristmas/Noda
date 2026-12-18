@@ -3,7 +3,7 @@ import { Terminal as TerminalGlyph } from 'lucevias';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
 
-/** Code Block as command or error output, shadcn `size="sm"`: no header or copy button, no line numbers, 12 px text, padding 12, wraps, 256 px max height. */
+/** Code Block as command or error output, small: no header or copy button, no line numbers, 12 px text, padding 12, wraps, 256 px max height. */
 export function TerminalOutput({ code, className = '' }: { code: string; className?: string }) {
   return (
     <CodeBlock
@@ -42,7 +42,7 @@ export function Terminal({ status = 'complete', open, defaultOpen, onOpenChange,
       {description && <TraceDescription>{description}</TraceDescription>}
     </TraceLine>
   );
-  // A command with no output yet is a plain line, no caret (shadcn).
+  // A command with no output yet is a plain line, no caret.
   if (!output) return <Trace className={className}>{line}</Trace>;
   return (
     <Trace className={className}>
