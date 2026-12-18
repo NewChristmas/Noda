@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section } from '../../../.storybook/blocks';
+import * as Stories from './Lumen.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Lumen"
+  description="A neon tube on the edge flickers on, runs across and pours coloured light over the content. Click to ignite it again."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+A capsule-shaped tube sits on one edge. On mount (or a click) it stutters on, the lit part grows from the centre or one end, and the light it pours runs from the tube colour through the light colour into a deep shade of it. A second tube can mirror it on the opposite edge. Lumen is built on `ShaderBackground`, the base every Noda background shares: it renders at a capped pixel ratio, holds a WebGL context only while near the viewport, pauses off screen and in hidden tabs, holds a still frame under reduced motion and shows a CSS gradient without WebGL.
+
+</Section>
+
+<Section title="Variants" description="A few settings worth trying.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Decoration behind heroes, cards and empty canvases.">
+
+- Use Lumen to **reveal a headline or a product shot** as the page opens.
+- Clicks on links and buttons inside it are left alone; a click on the stage ignites it again.
+- One animated background per view. Several at once compete and cost battery.
+- For large areas lower `dpr` to 1: the picture is soft, so the difference is barely visible and rendering is four times cheaper.
+
+</Section>
+
+<Section title="Content on top" description="Keep text where the background is darkest.">
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Give the container `role="img"` and an `aria-label` only if the background carries meaning.
+- Content inside Lumen is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce` time stops and the tube is simply lit, without the reveal or flicker. The picture stays, so the design does not change.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the brightest part of the background it can sit on while it moves, or add a scrim.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
