@@ -76,6 +76,10 @@ Bar width shows nesting (16, 13, 10 px); the active bar is 24 px and blue and fo
 
 <Frame of={Stories.OpenLeft} />
 
+`align` moves the TOC along the edge: `center` by default, or `top` and `bottom`, 24 px from the edge; the open list lines up with it. By default the TOC is fixed to the screen. When the content scrolls inside its own box, such as a side panel or a preview, set `strategy="absolute"` and give that box `position: relative`: the TOC then stays with the box instead of the window.
+
+<Frame of={Stories.AlignTop} />
+
 <Frame of={Stories.PressMode} />
 
 </Section>

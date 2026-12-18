@@ -6,7 +6,7 @@ import * as Stories from './GlowFrame.stories';
 
 <Hero
   title="Glow Frame"
-  description="A spinning multicolour edge with a soft glow, for “AI is working” and “listening” states."
+  description="A box lit from its edges by soft, shifting colour, for “AI is working” and “listening” states."
   status="beta"
   updated="December 2026"
   of={Stories.Playground}
@@ -16,17 +16,19 @@ import * as Stories from './GlowFrame.stories';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Anatomy" description="A ring and a blurred copy of it.">
+<Section title="Anatomy" description="Four layers of light along the edge: a faint halo outside, a wide breathing wash and a closer light inside, and a bright edge.">
 
 <MeasureTable rows={[
-  ['Colours', 'blue/500 · purple/500 · magenta/500 · orange/500', 'Conic gradient'],
-  ['Ring', '—', '`width`, 2 px by default'],
-  ['Glow blur', '—', 'sm 6 px · md 12 px · lg 24 px'],
-  ['Spin', '—', '4 s per turn, linear'],
+  ['Colours', 'orange/400 · magenta/400 · purple/400 · blue/400 · purple/300 · red/400', 'Conic gradient'],
+  ['Edge', '—', '`width`, 2 px by default'],
+  ['Depth of light', '—', '`intensity`: sm 12 px · md 24 px · lg 40 px into the box'],
+  ['Motion', '—', 'Edge and light turn every 6 s; the wash turns the other way every 9 s and breathes every 3.2 s'],
   ['Fade in / out', 'duration/slower · ease/standard', 'When `active` changes'],
 ]} />
 
 <Frame of={Stories.Intensities} />
+
+<Frame of={Stories.Screen} />
 
 </Section>
 

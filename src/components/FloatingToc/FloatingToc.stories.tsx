@@ -8,6 +8,8 @@ const meta = {
   args: { placement: 'right', triggerMode: 'hover', heading: 'Contents', 'aria-label': 'Table of contents', items: [] },
   argTypes: {
     placement: { control: 'inline-radio', options: ['right', 'left'] },
+    align: { control: 'inline-radio', options: ['top', 'center', 'bottom'] },
+    strategy: { control: 'inline-radio', options: ['fixed', 'absolute'] },
     triggerMode: { control: 'inline-radio', options: ['hover', 'press'] },
     open: { control: 'boolean' },
     heading: { control: 'text' },
@@ -35,8 +37,10 @@ const items: FloatingTocItem[] = [
 /** A long page: the headings are the targets of the TOC. */
 const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof FloatingToc>> & { compact?: boolean }) => {
   const list = compact ? items.slice(0, 3) : items;
+  // The page scrolls inside its own box and the TOC is pinned to that box, so it stays with the preview, not the window.
   return (
-  <>
+  <div className="relative h-screen">
+    <div className="h-full overflow-y-auto">
     <article className="mx-auto max-w-560 space-y-16 px-24 py-32 text-p2 text-secondary">
       {list.map((i, n) => (
         <section key={i.id} className="space-y-12">
@@ -46,8 +50,9 @@ const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof Floatin
         </section>
       ))}
     </article>
-    <FloatingToc {...props} items={list} />
-  </>
+    </div>
+    <FloatingToc strategy="absolute" {...props} items={list} />
+  </div>
   );
 };
 
@@ -56,6 +61,8 @@ export const Preview: Story = { render: () => <Page compact defaultOpen />, para
 export const Playground: Story = { render: (args) => <Page {...args} /> };
 export const Right: Story = { render: () => <Page /> };
 export const Left: Story = { render: () => <Page placement="left" /> };
+/** Pinned near the top of the edge instead of the middle. */
+export const AlignTop: Story = { render: () => <Page align="top" defaultOpen /> };
 export const OpenRight: Story = { render: () => <Page compact defaultOpen /> };
 export const OpenLeft: Story = { render: () => <Page compact placement="left" defaultOpen /> };
 export const PressMode: Story = { render: () => <Page compact triggerMode="press" /> };

@@ -28,6 +28,10 @@ export interface FloatingTocProps {
   heading?: string | false;
   /** Accessible name of the trigger and of the `<nav>`. */
   'aria-label'?: string;
+  /** Where the TOC sits along the edge: `center` (default), `top` or `bottom` (24 px from the edge). The open list lines up with it. */
+  align?: 'top' | 'center' | 'bottom';
+  /** `fixed` (default) pins it to the screen. `absolute` pins it to the nearest positioned box, for a TOC inside a panel or a preview that scrolls on its own. */
+  strategy?: 'fixed' | 'absolute';
   /** Controlled active section id. By default it follows the page scroll. */
   activeId?: string;
   className?: string;
@@ -36,9 +40,9 @@ export interface FloatingTocProps {
 const barWidth = { 1: 'w-16', 2: 'w-13', 3: 'w-10' };
 const indent = { 1: 'pl-8', 2: 'pl-20', 3: 'pl-32' };
 
-/** Figma Floating TOC: a column of bars that opens into a list of the page sections. Fixed to the screen edge; override with `className`. */
+/** Figma Floating TOC: a column of bars that opens into a list of the page sections. Fixed to the screen edge by default; `strategy="absolute"` keeps it inside its own box, `align` moves it along the edge. */
 export function FloatingToc({
-  items, placement = 'right', open: openProp, defaultOpen = false, onOpenChange, triggerMode = 'hover', heading = 'Contents', 'aria-label': label = 'Table of contents', activeId, className,
+  items, placement = 'right', open: openProp, defaultOpen = false, onOpenChange, triggerMode = 'hover', heading = 'Contents', 'aria-label': label = 'Table of contents', activeId, align = 'center', strategy = 'fixed', className,
 }: FloatingTocProps) {
   const [openState, setOpenState] = useState(defaultOpen);
   const open = openProp ?? openState;
@@ -121,7 +125,7 @@ export function FloatingToc({
       ref={root}
       data-placement={placement}
       data-open={open || undefined}
-      className={`fixed top-1/2 z-20 -translate-y-1/2 ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
+      className={`${strategy === 'absolute' ? 'absolute' : 'fixed'} z-20 ${{ top: 'top-24', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-24' }[align]} ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
       onPointerEnter={mouse(() => schedule(true, 200))}
       onPointerLeave={mouse(() => schedule(false, 300))}
       onKeyDown={(e) => {
@@ -162,7 +166,7 @@ export function FloatingToc({
       <nav
         id={panelId}
         aria-label={label}
-        className={`absolute top-1/2 flex w-232 -translate-y-1/2 flex-col gap-4 rounded-(--shape-floating-toc-content-container) border border-secondary bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`absolute ${{ top: 'top-0', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-0' }[align]} flex w-232 flex-col gap-4 rounded-(--shape-floating-toc-content-container) border border-secondary bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       >
         {heading && <div className="px-8 text-c3 uppercase text-tertiary">{heading}</div>}
         <ul className="flex flex-col">
