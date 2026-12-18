@@ -30,6 +30,7 @@ export * from './components/NumberStepper/NumberStepper';
 export * from './components/SearchField/SearchField';
 export * from './components/InputOtp/InputOtp';
 export * from './components/Slider/Slider';
+export * from './components/SliderField/SliderField';
 export * from './components/Rating/Rating';
 export * from './components/CheckboxButton/CheckboxButton';
 export * from './components/RadioButton/RadioButton';
