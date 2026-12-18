@@ -49,7 +49,7 @@ export const FirstLevel: Story = {
           <TabBar>
             <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
             <TabBarItem href="#cards" icon={<CreditCard />} notification={2}>Cards</TabBarItem>
-            <TabBarItem href="#payments" icon={<ArrowsLeftRight />} selectedIcon={<ArrowsLeftRight weight="fill" />} isSelected>Payments</TabBarItem>
+            <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected>Payments</TabBarItem>
             <TabBarItem href="#more" icon={<DotsThree />}>More</TabBarItem>
           </TabBar>
         </div>

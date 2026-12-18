@@ -23,8 +23,9 @@ import * as Stories from './TabBar.stories';
   ['Bar shape, with labels', 'shape/surface/container', 'radius/20 in the default shape mode'],
   ['Bar shape, icons only', 'shape/tabs/container-pill', 'Fully rounded'],
   ['Item', ['text/secondary', 'icon/secondary'], 'Caption/C1, medium; hover turns `text/primary`'],
-  ['Selected item', ['text/accent', 'icon/accent'], 'Fill icon from `selectedIcon`; `aria-current="page"`'],
-  ['Item shape', ['shape/navbar-link/container', 'shape/tab/container-pill'], 'With labels · icons only; visible with the focus ring'],
+  ['Selected item', ['bg/accent-muted', 'text/primary', 'icon/primary'], 'A fill behind the tab, as in a segmented control; the icon stays the same; `aria-current="page"`'],
+  ['Hovered item', 'bg/state/hover', 'Pointer devices'],
+  ['Item shape', ['shape/surface/container', 'shape/tab/container-pill'], 'With labels: the bar radius minus the 4 px padding · icons only: fully rounded'],
 ]} />
 
 </Section>
@@ -43,7 +44,7 @@ import * as Stories from './TabBar.stories';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected`, Icon → `icon`, Icon (Fill when selected) → `selectedIcon`, notification mark → `notification` on `TabBarItem`.
+Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected`, Icon → `icon`, notification mark → `notification` on `TabBarItem`.
 
 <Controls of={Stories.Playground} />
 
@@ -61,7 +62,7 @@ Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected
 | Mobile screens | [Navbar](?path=/docs/navigation-navbar--docs) or [Sidebar](?path=/docs/navigation-sidebar--docs) on desktop |
 | Switching sections of the app | [Tabs](?path=/docs/navigation-tabs--docs) for views inside one page |
 
-- Use a Regular icon and a Fill icon for the selected tab.
+- Use Regular icons. The selected tab gets a fill behind it; the icon stays the same.
 - Keep labels to one word. Hide them only when every icon is obvious.
 - Show the tab bar on first-level screens only; from the second level on there is “Back”.
 - Leave room at the bottom of scrolling content so the bar does not cover the last items.
@@ -90,7 +91,7 @@ Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected
 
 - The bar is translucent with a strong blur: content scrolling under it reads only as soft colour, and the labels stay clear.
 - Browsers without backdrop blur get a solid `bg/overlay`.
-- Selection only changes the colour and the icon (Regular → Fill); there is no movement.
+- Selection moves the fill to the new tab instantly; there is no movement of the icons.
 
 </Section>
 

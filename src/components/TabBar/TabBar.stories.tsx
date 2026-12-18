@@ -21,7 +21,7 @@ interface DemoProps {
 
 const rows = ['bg-accent', 'bg-status-success', 'bg-status-warning', 'bg-status-danger', 'bg-status-info', 'bg-accent', 'bg-status-success'];
 
-/** A phone-sized screen: the content scrolls under the bar and shows through it, blurred. Tap a tab: its icon turns filled. */
+/** A phone-sized screen: the content scrolls under the bar and shows through it, blurred. Tap a tab: the fill moves to it. */
 function Demo({ count = 5, showLabels = true, notifications = false }: DemoProps) {
   const [selected, setSelected] = useState('home');
   return (
@@ -42,7 +42,6 @@ function Demo({ count = 5, showLabels = true, notifications = false }: DemoProps
               key={id}
               href={`#${id}`}
               icon={<Icon />}
-              selectedIcon={<Icon weight="fill" />}
               isSelected={selected === id}
               onPress={() => setSelected(id)}
               notification={notifications ? (id === 'history' ? 3 : id === 'cards') || undefined : undefined}

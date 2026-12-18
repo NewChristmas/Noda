@@ -8,5 +8,5 @@ New Tab Bar component, and the tab bar leaves Navbar (breaking).
 
 Migration:
 - `<Navbar variant="tab-bar">…</Navbar>` → `<TabBar>…</TabBar>`.
-- Import `TabBarItem` and its props from `TabBar` (still exported from `noda-ui`); its props are the same. The selected icon no longer pops.
+- Import `TabBarItem` and its props from `TabBar` (still exported from `noda-ui`); `selectedIcon` is removed: the selected tab keeps its icon and gets a fill behind it, as in a segmented control.
 - `NavbarVariant` is now `'desktop' | 'mobile'`.
