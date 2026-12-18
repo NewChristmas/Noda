@@ -44,6 +44,9 @@ export function FloatingToc({
   const open = openProp ?? openState;
   const [seen, setSeen] = useState(items[0]?.id);
   const active = activeId ?? seen;
+  const activeIndex = items.findIndex((i) => i.id === active);
+  const seenRef = useRef(seen);
+  seenRef.current = seen;
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
   const timer = useRef<number>(undefined);
@@ -73,6 +76,33 @@ export function FloatingToc({
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
   }, [ids]);
+
+  // How far the reader is through the active section (0–1): the active bar fills with it, so the TOC moves with every scroll.
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const els = items.map((i) => document.getElementById(i.id));
+      const first = els.find(Boolean);
+      if (!first) return;
+      let sc: HTMLElement | null = first.parentElement;
+      while (sc && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+      const box = sc ? sc.getBoundingClientRect() : { top: 0, height: innerHeight };
+      const line = box.top + box.height * 0.4;
+      const i = items.findIndex((x) => x.id === (activeId ?? seenRef.current));
+      const top = els[i]?.getBoundingClientRect().top;
+      if (top === undefined) return;
+      const end = els[i + 1]?.getBoundingClientRect().top ?? top + Math.max(1, (sc?.scrollHeight ?? document.documentElement.scrollHeight) - ((sc?.scrollTop ?? scrollY) + (top - box.top)));
+      setProgress(Math.min(1, Math.max(0, (line - top) / Math.max(1, end - top))));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    addEventListener('scroll', onScroll, { capture: true, passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', onScroll, { capture: true }); removeEventListener('resize', onScroll); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
+  }, [ids, activeId]);
 
   const schedule = (o: boolean, ms: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(o), ms); };
   const mouse = (fn: () => void) => (e: React.PointerEvent) => { if (triggerMode === 'hover' && e.pointerType === 'mouse') fn(); };
@@ -116,8 +146,17 @@ export function FloatingToc({
         }}
         className={`flex w-32 cursor-pointer flex-col gap-12 rounded-(--shape-floating-toc-trigger-container) px-4 py-8 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
       >
-        {items.map((i) => (
-          <span key={i.id} aria-hidden className={`h-2 rounded-2 transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${i.id === active ? 'w-24 bg-accent' : `${barWidth[i.level ?? 1]} bg-(--border-color-strong)`}`} />
+        {items.map((i, idx) => (
+          // Passed sections stay lit, the active bar widens and fills with the reading progress, the rest stay quiet.
+          <span
+            key={i.id}
+            aria-hidden
+            className={`relative h-2 overflow-hidden rounded-2 transition-[width,background-color] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${
+              i.id === active ? 'w-24 bg-(--border-color-strong)' : `${barWidth[i.level ?? 1]} ${idx < activeIndex ? 'bg-(--color-icon-secondary)' : 'bg-(--border-color-strong)'}`
+            }`}
+          >
+            {i.id === active && <span className={`absolute inset-y-0 bg-accent ${left ? 'left-0' : 'right-0'}`} style={{ width: `${Math.max(12, progress * 100)}%` }} />}
+          </span>
         ))}
       </AriaButton>
       <nav

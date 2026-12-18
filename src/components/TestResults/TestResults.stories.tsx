@@ -48,7 +48,7 @@ export const Running: Story = { args: { status: 'running', summary: 'Running pnp
 
 export const Collapsed: Story = { args: { defaultOpen: false }, render: Playground.render };
 
-/** The shadcn Test Results preview. */
+/** Preview. */
 export const Checkout: Story = {
   args: { summary: 'Ran 5 tests, 1 failed' },
   render: (args) => (

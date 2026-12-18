@@ -14,7 +14,7 @@ import {
   toCalendarDateTime,
   today as getToday,
 } from '@internationalized/date';
-import { CaretLeft, CaretRight } from 'lucevias';
+import { CaretLeft, CaretRight, Plus } from 'lucevias';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { SegmentedControl, SegmentedControlItem } from '../SegmentedControl/SegmentedControl';
@@ -96,7 +96,7 @@ const hues: Record<AgendaColor, Hue> = {
   },
 };
 
-const HOUR = 48; // px per hour in the time grid
+const HOUR = 40; // px per hour in the time grid
 const GUTTER = 64; // px, hour labels
 const isTimed = (e: AgendaEventData) => 'hour' in e.start;
 const minutes = (d: CalendarDate | CalendarDateTime) => ('hour' in d ? d.hour * 60 + d.minute : 0);
@@ -197,9 +197,9 @@ export function AgendaMonthEvent({ event, isSelected, onChange }: { event: Agend
 export function AgendaDayHeader({ date, isToday, isWeekend: weekend }: { date: CalendarDate; isToday?: boolean; isWeekend?: boolean }) {
   const { locale } = useLocale();
   return (
-    <div className={`flex flex-col items-center gap-2 py-8 ${weekend ? 'bg-secondary' : ''}`}>
+    <div className={`flex flex-col items-center gap-2 py-4 ${weekend ? 'bg-secondary' : ''}`}>
       <span className={`text-c2 ${isToday ? 'text-accent' : 'text-secondary'}`}>{new DateFormatter(locale, { weekday: 'short' }).format(date.toDate('UTC'))}</span>
-      <span aria-current={isToday ? 'date' : undefined} className={`flex size-32 items-center justify-center rounded-full text-p2 font-medium ${isToday ? 'bg-accent text-on-color' : 'text-primary'}`}>{date.day}</span>
+      <span aria-current={isToday ? 'date' : undefined} className={`flex size-28 items-center justify-center rounded-full text-p3 font-medium ${isToday ? 'bg-accent text-on-color' : 'text-primary'}`}>{date.day}</span>
     </div>
   );
 }
@@ -219,7 +219,7 @@ export function AgendaMonthCell({ date, isToday, isOutside, isWeekend: weekend, 
   date: CalendarDate; isToday?: boolean; isOutside?: boolean; isWeekend?: boolean; hidden?: number; onMore?: () => void; children?: ReactNode;
 }) {
   return (
-    <div role="gridcell" className={`flex min-h-112 min-w-0 flex-col gap-2 border-r border-b border-secondary p-4 ${weekend ? 'bg-secondary' : 'bg-primary'}`}>
+    <div role="gridcell" className={`flex min-h-96 min-w-0 flex-col gap-2 border-r border-b border-secondary p-4 ${weekend ? 'bg-secondary' : 'bg-primary'}`}>
       <span aria-current={isToday ? 'date' : undefined} className={`flex size-24 items-center justify-center self-start rounded-full text-c1 ${isToday ? 'bg-accent text-on-color' : isOutside ? 'text-tertiary' : 'text-primary'}`}>{date.day}</span>
       <ul className="flex flex-col gap-2">{children}</ul>
       {hidden !== undefined && hidden > 0 && (
@@ -230,14 +230,14 @@ export function AgendaMonthCell({ date, isToday, isOutside, isWeekend: weekend, 
 }
 
 /** Figma "Agenda Header": heading, view selector, previous / next and Today. */
-export function AgendaHeader({ heading, view, onViewChange, onPrevious, onNext, onToday }: {
-  heading: string; view: AgendaView; onViewChange: (view: AgendaView) => void; onPrevious: () => void; onNext: () => void; onToday: () => void;
+export function AgendaHeader({ heading, view, onViewChange, onPrevious, onNext, onToday, onAdd }: {
+  heading: string; view: AgendaView; onViewChange: (view: AgendaView) => void; onPrevious: () => void; onNext: () => void; onToday: () => void; /** Shows a "New event" button. */ onAdd?: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between px-16 py-12">
+    <div className="flex items-center justify-between gap-12 px-12 py-8">
       <Heading level={2} aria-live="polite" className="font-heading text-h4 text-primary">{heading}</Heading>
       <div className="flex items-center gap-8">
-        <div className="w-320">
+        <div className="w-240">
           <SegmentedControl size="sm" aria-label="View" selectedKey={view} onSelectionChange={(k) => onViewChange(k as AgendaView)}>
             <SegmentedControlItem value="day">Day</SegmentedControlItem>
             <SegmentedControlItem value="week">Week</SegmentedControlItem>
@@ -248,6 +248,7 @@ export function AgendaHeader({ heading, view, onViewChange, onPrevious, onNext, 
           <IconButton variant="ghost" size="sm" aria-label={`Previous ${view}`} icon={<CaretLeft aria-hidden />} onPress={onPrevious} />
           <IconButton variant="ghost" size="sm" aria-label={`Next ${view}`} icon={<CaretRight aria-hidden />} onPress={onNext} />
           <Button variant="secondary" size="sm" onPress={onToday}>Today</Button>
+          {onAdd && <IconButton variant="primary" size="sm" aria-label="New event" icon={<Plus aria-hidden />} onPress={onAdd} className="press-scale" />}
         </div>
       </div>
     </div>
@@ -312,6 +313,8 @@ export interface AgendaProps {
   onEventChange?: (event: AgendaEventData) => void;
   /** Step of keyboard and pointer moves and resizes, in minutes. Default 15. Pointer drag (move within and across days, resize by the bottom edge) is on whenever `onEventChange` is set. */
   slotMinutes?: number;
+  /** Adding events: drag over empty time in the day or week grid to draw one (a click makes a one-hour event), or press the "New event" button in the header. Receives the range; the consumer adds the event to `events`. */
+  onEventCreate?: (range: { start: CalendarDateTime; end: CalendarDateTime }) => void;
   /** Events shown per month cell before "N more". Default 2. */
   maxEventsPerCell?: number;
   firstDayOfWeek?: 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
@@ -326,7 +329,7 @@ const heading = (locale: string, view: AgendaView, d: CalendarDate) =>
 /** Day, week and month calendar with events, an all-day section and a current-time line. */
 export function Agenda({
   view: viewProp, defaultView = 'week', onViewChange, date: dateProp, defaultDate, onDateChange, events = [], AllDaySection = true, showCurrentTime = true,
-  now: nowProp, onEventDelete, onEventChange, slotMinutes = 15, selectedEventId, onSelectedEventIdChange, startHour = 8, maxEventsPerCell = 2, firstDayOfWeek, 'aria-label': ariaLabel = 'Calendar', className = '',
+  now: nowProp, onEventDelete, onEventChange, onEventCreate, slotMinutes = 15, selectedEventId, onSelectedEventIdChange, startHour = 8, maxEventsPerCell = 2, firstDayOfWeek, 'aria-label': ariaLabel = 'Calendar', className = '',
 }: AgendaProps) {
   const { locale } = useLocale();
   const [clock, setClock] = useState(() => toCalendarDateTime(getNow(getLocalTimeZone())));
@@ -397,6 +400,7 @@ export function Agenda({
   const colsRef = useRef<HTMLDivElement>(null);
   const justDragged = useRef(false);
   const [drag, setDrag] = useState<{ id: string; start: CalendarDateTime; end: CalendarDateTime } | null>(null);
+  const NEW = '\u0000new'; // drag id of an event being drawn
   const hm = useTime();
 
   // Pointer drag: move (within a day and across days) or resize by the bottom edge. Snaps to `slotMinutes`; commits through onEventChange on release, Escape cancels.
@@ -404,6 +408,7 @@ export function Agenda({
   const onGridPointerDown = (ev: React.PointerEvent<HTMLDivElement>) => {
     const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-agenda-event]');
     const e = events.find((x) => x.id === btn?.dataset.agendaEvent);
+    if (!btn && onEventCreate && ev.button === 0 && colsRef.current?.contains(ev.target as Node)) return startCreate(ev);
     if (!onEventChange || !btn || !e || !isTimed(e) || ev.button !== 0 || !isSameDay(toCalendarDate(e.start), toCalendarDate(e.end))) return;
     const resize = !!(ev.target as HTMLElement).closest('[data-agenda-resize]');
     const minAt = (y: number) => ((y - colsRef.current!.getBoundingClientRect().top) / HOUR) * 60;
@@ -453,6 +458,53 @@ export function Agenda({
     addEventListener('pointercancel', cancel);
     addEventListener('keydown', key);
   };
+  // Draw a new event over empty time: the range follows the pointer from where it went down, snapped to `slotMinutes`.
+  const startCreate = (ev: React.PointerEvent<HTMLDivElement>) => {
+    const r0 = colsRef.current!.getBoundingClientRect();
+    const day = visible[Math.min(visible.length - 1, Math.max(0, Math.floor(((ev.clientX - r0.left) / r0.width) * visible.length)))];
+    const minAt = (y: number) => ((y - colsRef.current!.getBoundingClientRect().top) / HOUR) * 60;
+    const clamp = (m: number) => Math.min(1439, Math.max(0, m));
+    const anchor = clamp(Math.floor(minAt(ev.clientY) / slotMinutes) * slotMinutes);
+    const at = (m: number) => toCalendarDateTime(day).set({ hour: Math.floor(m / 60), minute: m % 60 });
+    const y0 = ev.clientY;
+    let moved = false;
+    let range = { start: at(anchor), end: at(clamp(anchor + 60)) };
+    const move = (m: PointerEvent) => {
+      if (!moved && Math.abs(m.clientY - y0) < 4) return;
+      moved = true;
+      const cur = clamp(Math.round(minAt(m.clientY) / slotMinutes) * slotMinutes);
+      const a = Math.min(anchor, cur), b = Math.max(anchor + slotMinutes, cur);
+      range = { start: at(a), end: at(clamp(b)) };
+      setDrag({ id: NEW, ...range });
+    };
+    const finish = (commit: boolean) => {
+      removeEventListener('pointermove', move);
+      removeEventListener('pointerup', up);
+      removeEventListener('pointercancel', cancel);
+      removeEventListener('keydown', key);
+      setDrag(null);
+      if (commit) {
+        onEventCreate!(range);
+        setStatus(`New event, ${hm(range.start)} to ${hm(range.end)}`);
+      }
+    };
+    const up = () => finish(true);
+    const cancel = () => finish(false);
+    const key = (k: globalThis.KeyboardEvent) => { if (k.key === 'Escape') finish(false); };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', cancel);
+    addEventListener('keydown', key);
+  };
+  // Header button: one hour at the next free slot of the visible day (today if it is visible, else the first visible day at startHour).
+  const addFromHeader = () => {
+    const day = view === 'month' ? date : visible.find((d) => isSameDay(d, todayDate)) ?? visible[0];
+    const base = isSameDay(day, todayDate) ? Math.ceil(minutes(now) / slotMinutes) * slotMinutes : startHour * 60;
+    const s = Math.min(base, 1380);
+    const at = (m: number) => toCalendarDateTime(day).set({ hour: Math.floor(m / 60), minute: m % 60 });
+    onEventCreate!({ start: at(s), end: at(Math.min(1439, s + 60)) });
+    setStatus(`New event, ${hm(at(s))}`);
+  };
   useEffect(() => { if (gridRef.current) gridRef.current.scrollTop = startHour * HOUR - 24; }, [view, startHour]);
 
   const first = view === 'month' ? startOfWeek(startOfMonth(date), locale, firstDayOfWeek) : startOfWeek(date, locale, firstDayOfWeek);
@@ -474,7 +526,7 @@ export function Agenda({
         className={`flex w-full flex-col overflow-hidden rounded-(--shape-agenda-container) border border-secondary bg-primary text-primary ${className}`}
       >
         <span role="status" aria-live="polite" className="sr-only">{status}</span>
-        <AgendaHeader heading={heading(locale, view, date)} view={view} onViewChange={setView} onPrevious={() => step(-1)} onNext={() => step(1)} onToday={() => setDate(todayDate)} />
+        <AgendaHeader heading={heading(locale, view, date)} view={view} onViewChange={setView} onPrevious={() => step(-1)} onNext={() => step(1)} onToday={() => setDate(todayDate)} onAdd={onEventCreate ? addFromHeader : undefined} />
         {view !== 'month' ? (
           <>
             <div className="grid border-b border-secondary" style={cols}>
@@ -484,7 +536,7 @@ export function Agenda({
             {AllDaySection && (
               <div className="relative grid border-b border-secondary py-4" style={{ ...cols, gridAutoRows: 24, rowGap: 4, minHeight: 64 }}>
                 <span className="col-start-1 row-start-1 pr-8 text-right text-c2 text-tertiary">all-day</span>
-                {visible.map((d, i) => <div key={d.toString()} aria-hidden style={{ gridColumn: i + 2, gridRow: '1 / -1' }} className={`-my-4 border-l border-secondary ${isWeekend(d, locale) ? 'bg-secondary' : ''}`} />)}
+                {visible.map((d, i) => <div key={d.toString()} aria-hidden style={{ gridColumn: i + 2, gridRow: `1 / span ${Math.max(2, allDay.filter((e) => visible.some((x) => covers(e, x))).length)}` }} className={`-my-4 border-l border-secondary ${isWeekend(d, locale) ? 'bg-secondary' : ''}`} />)}
                 <ul className="contents">
                   {allDay.filter((e) => visible.some((d) => covers(e, d))).map((e, row) => {
                     const idx = visible.map((d, i) => (covers(e, d) ? i : -1)).filter((i) => i >= 0);
@@ -497,8 +549,8 @@ export function Agenda({
                 </ul>
               </div>
             )}
-            <div ref={gridRef} className="h-480 overflow-y-auto">
-              <div className={`relative ${onEventChange ? 'touch-none' : ''}`} style={{ height: 24 * HOUR }} onPointerDownCapture={onGridPointerDown}>
+            <div ref={gridRef} className="h-400 overflow-y-auto overscroll-contain">
+              <div className={`relative ${onEventChange || onEventCreate ? 'touch-none select-none' : ''}`} style={{ height: 24 * HOUR }} onPointerDownCapture={onGridPointerDown}>
                 <div aria-hidden className="absolute inset-0 grid" style={cols}>
                   <div />
                   {visible.map((d) => <div key={d.toString()} className={`border-l border-secondary ${isWeekend(d, locale) ? 'bg-secondary' : ''}`} />)}
@@ -509,7 +561,7 @@ export function Agenda({
                     <div className="ml-64 h-px bg-(--border-color-secondary)" />
                   </div>
                 ))}
-                <div ref={colsRef} className="absolute inset-y-0 right-0 grid" style={{ left: GUTTER, gridTemplateColumns: `repeat(${visible.length}, minmax(0, 1fr))` }}>
+                <div ref={colsRef} className={`absolute inset-y-0 right-0 grid ${onEventCreate ? 'cursor-cell' : ''}`} style={{ left: GUTTER, gridTemplateColumns: `repeat(${visible.length}, minmax(0, 1fr))` }}>
                   {visible.map((d) => (
                     <ul key={d.toString()} aria-label={heading(locale, 'day', d)} className="relative">
                       {lanes(events.filter((e) => isTimed(e) && covers(e, d)).map((e) => segment(e, d))).map(({ e, s, en, lane, of }) => {
@@ -534,10 +586,10 @@ export function Agenda({
                   ))}
                   {drag && (() => {
                     const col = visible.findIndex((d) => isSameDay(d, toCalendarDate(drag.start)));
-                    const ev = events.find((x) => x.id === drag.id)!;
-                    const c = hues[ev.color ?? 'blue'];
+                    const ev = events.find((x) => x.id === drag.id);
+                    const c = hues[ev?.color ?? 'blue'];
                     return col < 0 ? null : (
-                      <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ gridColumn: col + 1, gridRow: 1, width: '100%' }}>
+                      <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ left: `${(col / visible.length) * 100}%`, width: `${100 / visible.length}%` }}>
                         <div
                           className={`absolute flex flex-col rounded-(--shape-agenda-event-container) border-2 border-dashed bg-primary/70 px-8 py-4 motion-safe:transition-[top,height] motion-safe:duration-100 ${c.dash.split(' ')[0]}`}
                           style={{ top: (minutes(drag.start) / 60) * HOUR, height: Math.max(((minutes(drag.end) - minutes(drag.start)) / 60) * HOUR - 2, 22), left: 3, right: 3 }}

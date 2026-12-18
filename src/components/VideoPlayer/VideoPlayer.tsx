@@ -61,7 +61,7 @@ export function VideoPlayer({ src, poster, 'aria-label': label, children, wrappe
       <video
         {...props}
         ref={ref}
-        src={src}
+        src={src || undefined}
         poster={poster}
         playsInline
         onClick={() => (isPlaying ? setShown((s) => !s) : toggle())}

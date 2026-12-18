@@ -31,7 +31,7 @@ export interface StackTraceProps {
 const frameText = (f: StackFrame) => (f.fn ? `at ${f.fn} (${where(f, true)})` : `at ${where(f, true)}`);
 const isFramework = (f: StackFrame) => f.file.includes('node_modules');
 const where = (f: StackFrame, withColumn = false) => `${f.file}${f.line != null ? `:${f.line}` : ''}${withColumn && f.line != null && f.column != null ? `:${f.column}` : ''}`;
-/** shadcn `text-xs` mono: error and frames are 12 px, 16 px line height. */
+/** Mono: error and frames are 12 px, 16 px line height. */
 const code = 'font-code text-[12px]/16px';
 
 function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?: (f: StackFrame) => void }) {

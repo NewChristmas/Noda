@@ -26,8 +26,9 @@ export function Card({ variant = 'outline', orientation = 'vertical', isPressabl
     <article
       {...props}
       data-selected={isSelected || undefined}
+      data-orientation={orientation}
       className={[
-        'relative flex overflow-hidden rounded-(--shape-card-container) text-primary',
+        'group/card relative flex overflow-hidden rounded-(--shape-card-container) text-primary',
         'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         orientation === 'vertical' ? 'flex-col' : 'flex-row',
         variants[variant],
@@ -39,9 +40,17 @@ export function Card({ variant = 'outline', orientation = 'vertical', isPressabl
   );
 }
 
-/** Figma "Media": clipped by the card. Size it with `className` (a width for horizontal cards); an Image inside should use `radius="0"`. */
+/**
+ * Figma "Media": inset 8 px from the card's edges (top and sides; top, bottom and start in a horizontal card), rounded on all
+ * corners, concentric with the card. Size it with `className` (a width for horizontal cards); an Image inside should use `radius="0"`.
+ */
 Card.Media = function CardMedia({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={`shrink-0 overflow-hidden [&_img]:size-full [&_img]:object-cover ${className}`} />;
+  return (
+    <div
+      {...props}
+      className={`m-8 shrink-0 overflow-hidden rounded-[max(0px,calc(var(--shape-card-container)-8px))] group-data-[orientation=vertical]/card:mb-0 group-data-[orientation=horizontal]/card:me-0 [&_img]:size-full [&_img]:object-cover ${className}`}
+    />
+  );
 };
 
 /** The padded column that holds Header, content and Footer. */

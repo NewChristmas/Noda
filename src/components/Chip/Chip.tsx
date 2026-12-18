@@ -69,6 +69,8 @@ export function Chip({ variant = 'soft', color = 'default', size = 'md', startCo
       data-disabled={isDisabled || undefined}
       className={[
         chipClasses(variant, color, size),
+        // With a remove button the end padding shrinks, so the label sits in the optical centre of the chip.
+        onRemove ? { sm: 'pe-4', md: 'pe-6', lg: 'pe-10' }[size] : '',
         onPress ? 'has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring' : '',
         className,
       ].join(' ')}

@@ -294,9 +294,11 @@ function useMeasured<T>(compute: (root: HTMLElement, rel: (el: Element) => Rect)
 }
 
 const px = (v: number) => `${Math.round(v * 10) / 10}`;
-// Annotation magenta is the same in both themes (Figma "Specs & accessibility").
+// Annotation magenta is the same in both themes (Figma "Specs & accessibility"). Pills carry white text; bare values use the
+// 400 step, readable on both the light and the dark page (700 vanished on dark).
 const magenta = 'var(--noda-magenta-500)';
-const magentaText = 'var(--noda-magenta-700)';
+const magentaText = 'var(--noda-magenta-400)';
+const onMagenta = 'var(--noda-neutral-50)';
 
 /** A rounded label centered on (x, y) inside an overlay `<svg>`. */
 function Pill({ x, y, text, fill, color, stroke }: { x: number; y: number; text: string; fill: string; color: string; stroke?: string }) {
@@ -394,8 +396,8 @@ export function Anatomy({ children, parts, redlines = [] }: { children: ReactNod
                   const { x, y, w, h } = s.area;
                   return (
                     <g key={i}>
-                      <rect x={x} y={y} width={w} height={h} style={{ fill: `color-mix(in srgb, ${magenta} 16%, transparent)` }} />
-                      {token ? <Pill {...pillAt(redlines[i].kind, s.area, text)} text={text} fill={magenta} color="var(--text-color-on-color)" /> : <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central" className="font-code" style={{ fill: magentaText, fontSize: 11 }}>{px(s.value)}</text>}
+                      <rect x={x} y={y} width={w} height={h} style={{ fill: `color-mix(in srgb, ${magenta} 24%, transparent)` }} />
+                      {token ? <Pill {...pillAt(redlines[i].kind, s.area, text)} text={text} fill={magenta} color={onMagenta} /> : <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central" className="font-code" style={{ fill: magentaText, fontSize: 11 }}>{px(s.value)}</text>}
                     </g>
                   );
                 }
@@ -405,7 +407,7 @@ export function Anatomy({ children, parts, redlines = [] }: { children: ReactNod
                   <g key={i} style={{ stroke: magenta }}>
                     <line x1={x1} y1={y1} x2={x2} y2={y2} />
                     {ticks.map(([a, b, c, d], k) => <line key={k} x1={a} y1={b} x2={c} y2={d} />)}
-                    <Pill x={s.dir === 'x' ? (x1 + x2) / 2 : x1 + 14 + (text.length * 7 + 16) / 2} y={s.dir === 'x' ? y1 + 18 : (y1 + y2) / 2} text={text} fill={magenta} color="var(--text-color-on-color)" stroke="none" />
+                    <Pill x={s.dir === 'x' ? (x1 + x2) / 2 : x1 + 14 + (text.length * 7 + 16) / 2} y={s.dir === 'x' ? y1 + 18 : (y1 + y2) / 2} text={text} fill={magenta} color={onMagenta} stroke="none" />
                   </g>
                 );
               })}

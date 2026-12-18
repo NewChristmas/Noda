@@ -33,21 +33,23 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isPressed, isDisabled, isFocusVisible }) => {
-        // Figma: no track stroke; off states stack bg/state/* layers on bg/control/off.
+        // The two states swap colours, not just brightness: off is a quiet outlined track with a secondary knob,
+        // on is the filled accent track with a knob in the page colour. Hover and press stack bg/state/* layers.
         const fill = isDisabled
           ? isSelected ? 'bg-accent-muted' : 'bg-tertiary'
           : isSelected
             ? isHovered || isPressed ? 'bg-state-accent-hover' : 'bg-accent'
-            : `bg-control-off ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+            : `bg-tertiary shadow-[inset_0_0_0_2px_var(--border-color-strong)] ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+        const knob = isDisabled ? 'bg-primary' : isSelected ? 'bg-primary' : 'bg-(--color-icon-secondary)';
         return (
           <>
             <span
               className={`relative shrink-0 rounded-(--shape-switch-track) transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard ${s.track} ${fill} ${isFocusVisible ? 'focus-ring' : ''}`}
             >
               <span
-                className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) bg-primary transition-[width,translate] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled ? '' : s.shadow}`}
+                className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) ${knob} transition-[width,translate,background-color]  duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled || !isSelected ? '' : s.shadow}`}
               >
-                {thumbIcon && (isSelected ? <Check aria-hidden className={`${s.icon} text-icon-accent`} /> : <X aria-hidden className={`${s.icon} text-icon-secondary`} />)}
+                {thumbIcon && (isSelected ? <Check aria-hidden className={`${s.icon} text-icon-accent`} /> : <X aria-hidden className={`${s.icon} text-(--background-color-primary)`} />)}
               </span>
             </span>
             {(kids || description) && (

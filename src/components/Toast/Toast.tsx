@@ -90,7 +90,15 @@ function StackItem({ id, index, count, offset, front, onHeight, children }: { id
         'group-data-hovered/region:translate-y-(--ye) group-data-hovered/region:scale-100 group-has-focus-visible/region:translate-y-(--ye) group-has-focus-visible/region:scale-100',
         // Layers 4+ stay hidden until expanded; back layers are clipped to the front toast's height so taller ones do not poke out.
         index >= 3 ? 'pointer-events-none opacity-0 group-data-hovered/region:pointer-events-auto group-data-hovered/region:opacity-100 group-has-focus-visible/region:pointer-events-auto group-has-focus-visible/region:opacity-100' : '',
-        !front ? 'max-h-(--hf) overflow-hidden group-data-hovered/region:max-h-none group-data-hovered/region:overflow-visible group-has-focus-visible/region:max-h-none group-has-focus-visible/region:overflow-visible' : '',
+        // Back layers while collapsed: the toast itself is cut to the front toast's height (its own shadow and hairline stay whole),
+        // its content fades out and it dims a little, so the stack reads as cards behind one another instead of stacked outlines.
+        !front
+          ? [
+              '[&>*]:max-h-(--hf) [&>*]:overflow-hidden [&>*]:brightness-[.82] [&>*]:transition-[filter,max-height] [&>*>*]:opacity-0 [&>*>*]:transition-opacity',
+              'group-data-hovered/region:[&>*]:max-h-none group-data-hovered/region:[&>*]:brightness-100 group-data-hovered/region:[&>*>*]:opacity-100',
+              'group-has-focus-visible/region:[&>*]:max-h-none group-has-focus-visible/region:[&>*]:brightness-100 group-has-focus-visible/region:[&>*>*]:opacity-100',
+            ].join(' ')
+          : '',
       ].join(' ')}
     >
       {children}

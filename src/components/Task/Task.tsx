@@ -30,7 +30,7 @@ export function Task({ children, ...props }: TaskProps) {
 export interface TaskStepProps {
   /** Figma "Steps": `running`, `error`, done (omitted). */
   status?: TraceStatus;
-  /** Leading icon (the shadcn usage shows a search or file icon). Default none. */
+  /** Leading icon (a search or file icon). Default none. */
   icon?: ReactNode;
   /** Makes the step a link, for example "Read app/page.tsx". */
   href?: string;

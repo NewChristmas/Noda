@@ -41,7 +41,7 @@ import * as Stories from './Agenda.stories';
 
 <Section title="Props" description="Figma properties map to code props and subcomponents.">
 
-Figma View → `view`; All-day section → `AllDaySection`; Current time → `showCurrentTime`; Color → `event.color`; Status → `event.status`; State → `selectedEventId`; Title, Time label → `event.title` and the event times. Editing: `onEventDelete`, `onEventChange`, `slotMinutes`. With `onEventChange` set, timed events also drag with the pointer: move within a day or to another day, resize by the bottom edge. A dashed ghost snaps to the slot grid and shows the new time; Escape cancels. Parts are available as `Agenda.Header`, `Agenda.Event`, `Agenda.AllDayEvent`, `Agenda.MonthEvent`, `Agenda.DayHeader`, `Agenda.MonthCell` and `Agenda.CurrentTime`.
+Figma View → `view`; All-day section → `AllDaySection`; Current time → `showCurrentTime`; Color → `event.color`; Status → `event.status`; State → `selectedEventId`; Title, Time label → `event.title` and the event times. Editing: `onEventDelete`, `onEventChange`, `slotMinutes`. With `onEventChange` set, timed events also drag with the pointer: move within a day or to another day, resize by the bottom edge. A dashed ghost snaps to the slot grid and shows the new time; Escape cancels. With `onEventCreate` set, people add events: drag over empty time in the day or week grid to draw one (a click makes a one-hour event), or press + in the header. The consumer receives the range and adds the event to `events`. Parts are available as `Agenda.Header`, `Agenda.Event`, `Agenda.AllDayEvent`, `Agenda.MonthEvent`, `Agenda.DayHeader`, `Agenda.MonthCell` and `Agenda.CurrentTime`.
 
 <Controls of={Stories.Playground} />
 
@@ -123,6 +123,8 @@ Agenda does not edit `events` itself: update your list in `onEventDelete` and `o
 <Frame of={Stories.KeyboardEditing} />
 
 <Frame of={Stories.DragAndDrop} />
+
+<Frame of={Stories.AddingEvents} />
 
 </Section>
 

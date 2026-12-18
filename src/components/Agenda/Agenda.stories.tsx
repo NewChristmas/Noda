@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarDate, CalendarDateTime } from '@internationalized/date';
@@ -49,7 +49,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { args: { selectedEventId: 'sprint' } };
+/** Editable state for stories: drag to move or resize, draw on empty time or press + to add, Delete to remove. */
+function Editable(args: ComponentProps<typeof Agenda>) {
+  const [list, setList] = useState(args.events ?? events);
+  const [selected, setSelected] = useState<string | null>(args.selectedEventId ?? null);
+  return (
+    <Agenda
+      {...args}
+      events={list}
+      selectedEventId={selected}
+      onSelectedEventIdChange={setSelected}
+      onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))}
+      onEventDelete={(id) => setList((l) => l.filter((e) => e.id !== id))}
+      onEventCreate={({ start, end }) => {
+        const id = `new-${Date.now()}`;
+        setList((l) => [...l, { id, title: 'New event', start, end, color: 'purple' }]);
+        setSelected(id);
+      }}
+    />
+  );
+}
+
+export const Playground: Story = { args: { selectedEventId: 'sprint' }, render: (args) => <Editable {...args} /> };
 
 /** Docs preview: the day view, scaled down so the whole agenda fits the frame. */
 export const Preview: Story = {
@@ -97,6 +118,23 @@ export const DragAndDrop: Story = {
   render: (args) => {
     const [list, setList] = useState(events);
     return <Agenda {...args} events={list} onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))} />;
+  },
+};
+
+/** Draw over empty time to add an event (a click makes a one-hour one), or press + in the header. Escape cancels a drawing. */
+export const AddingEvents: Story = {
+  args: { defaultView: 'week', defaultDate: DATE },
+  render: (args) => <Editable {...args} />,
+};
+
+/** Test-only: runs the interaction of AddingEvents; hidden from the sidebar and docs. */
+export const AddingEventsInteraction: Story = {
+  ...AddingEvents,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: 'New event' }));
+    await expect(c.getByRole('button', { name: /New event, 10:30\sAM to 11:30\sAM/ })).toHaveAttribute('aria-pressed', 'true');
   },
 };
 

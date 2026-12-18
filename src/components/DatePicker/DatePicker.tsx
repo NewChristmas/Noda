@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import {
   Button as AriaButton,
   DatePicker as AriaDatePicker,
@@ -21,6 +21,7 @@ import { Button } from '../Button/Button';
 import { Calendar, RangeCalendar } from '../Calendar/Calendar';
 import { DateFieldBody, DateSegments, segmentRadius, type DateFieldChromeProps } from '../DateField/DateField';
 import { PopoverSurface } from '../Popover/Popover';
+import { useIsDesktop } from '../ResponsiveDialog/ResponsiveDialog';
 import { Sheet } from '../Sheet/Sheet';
 
 interface Extras {
@@ -34,17 +35,8 @@ export interface DateRangePickerProps<T extends DateValue = DateValue>
 
 const popover = 'rounded-(--shape-date-picker-popover)! overflow-hidden';
 
-// Same breakpoint as App Layout: below 768 px the calendar opens in a bottom sheet.
-const useMobile = () =>
-  useSyncExternalStore(
-    (cb) => {
-      const m = matchMedia('(max-width: 767px)');
-      m.addEventListener('change', cb);
-      return () => m.removeEventListener('change', cb);
-    },
-    () => matchMedia('(max-width: 767px)').matches,
-    () => false,
-  );
+// Phones get the calendar in a bottom sheet; desktops and tablets keep the popover (see useIsDesktop).
+const useMobile = () => !useIsDesktop();
 
 /** The popover body. A plain dialog element does not grab focus on mount; React Aria's Dialog does. */
 const KeyboardOpen = createContext(true);

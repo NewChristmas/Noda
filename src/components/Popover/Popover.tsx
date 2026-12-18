@@ -56,7 +56,9 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
                     viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
                     width={horizontal ? 6 : 12}
                     height={horizontal ? 12 : 6}
-                    className="block fill-(--background-color-overlay)"
+                    // In dark the surface has a hairline: the arrow continues it on its two sides and overlaps the surface by 1 px, so the joint has no line.
+                    className="block overflow-visible fill-(--background-color-overlay) dark:stroke-(--border-color-secondary) dark:[stroke-width:1px]"
+                    style={{ translate: { top: '0 -1px', bottom: '0 1px', left: '-1px 0', right: '1px 0' }[side === 'center' || !side ? 'bottom' : side] }}
                   >
                     <path d={d} />
                   </svg>

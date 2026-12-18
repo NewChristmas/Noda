@@ -7,7 +7,7 @@ export { ModalTrigger as DrawerTrigger };
 export type DrawerPlacement = 'right' | 'left';
 export type DrawerSize = 'sm' | 'md' | 'lg';
 
-// Floating panel: 16 from the viewport edges (rule 6), rounded on all corners, like shadcn's Drawer.
+// Floating panel: 16 from the viewport edges (rule 6), rounded on all corners. Radius capped at 32 px: larger curves eat into the content.
 const place: Record<DrawerPlacement, { layout: string; from: string }> = {
   right: {
     layout: 'items-stretch justify-end overflow-hidden bg-scrim p-16',
@@ -40,7 +40,7 @@ export function Drawer({ placement = 'right', size = 'md', className, children, 
   const p = place[placement];
   return (
     <ModalOverlay isDismissable {...props} layout={p.layout}>
-      <ModalContainer size="none" shape="rounded-(--shape-drawer-container)" motion={`${slide} ${p.from}`} className={`${width[size]} h-full ${className ?? ''}`}>
+      <ModalContainer size="none" shape="rounded-[min(var(--shape-drawer-container),32px)]" motion={`${slide} ${p.from}`} className={`${width[size]} h-full ${className ?? ''}`}>
         <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
           {children}
         </Dialog>

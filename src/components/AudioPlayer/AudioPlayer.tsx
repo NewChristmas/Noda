@@ -116,7 +116,7 @@ export function AudioPlayer({ src, title, onMenu, preload = 'metadata', classNam
   const started = time > 0 || isPlaying;
   return (
     <div {...props} className={`flex items-center gap-12 rounded-16 bg-secondary p-12 ${className}`}>
-      <audio ref={ref} src={src} preload={preload} />
+      <audio ref={ref} src={src || undefined} preload={preload} />
       <IconButton
         size="md"
         icon={isPlaying ? <Pause weight="fill" /> : <Play weight="fill" />}

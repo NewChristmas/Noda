@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { flagLoaders } from './flags';
 
-// Lazy on purpose: every flag is its own chunk (4.8 MB in all). Raw text, shown through <img>, so ids inside SVGs never clash.
-const loaders = import.meta.glob<string>('./flags/*.svg', { query: '?raw', import: 'default' });
+// Lazy on purpose: every flag is its own chunk (4.8 MB in all). Plain string modules, so any bundler can load them.
+// Shown through <img>, so ids inside SVGs never clash.
 const cache = new Map<string, string>();
 
 const toSrc = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -14,7 +15,7 @@ export function Flag({ name, size = 20, className = '' }: { name: string; size?:
     if (hit) return setSrc(hit);
     setSrc(undefined);
     let live = true;
-    loaders[`./flags/${name}.svg`]?.().then((svg) => {
+    flagLoaders[name]?.().then(({ default: svg }) => {
       const s = toSrc(svg);
       cache.set(name, s);
       if (live) setSrc(s);
