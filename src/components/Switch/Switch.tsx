@@ -33,13 +33,13 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isPressed, isDisabled, isFocusVisible }) => {
-        // The two states swap colours, not just brightness: off is a quiet outlined track with a secondary knob,
+        // The two states swap colours, not just brightness: off is a quiet grey track with a secondary knob,
         // on is the filled accent track with a knob in the page colour. Hover and press stack bg/state/* layers.
         const fill = isDisabled
           ? isSelected ? 'bg-accent-muted' : 'bg-tertiary'
           : isSelected
             ? isHovered || isPressed ? 'bg-state-accent-hover' : 'bg-accent'
-            : `bg-tertiary shadow-[inset_0_0_0_2px_var(--border-color-strong)] ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+            : `bg-tertiary ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
         const knob = isDisabled ? 'bg-primary' : isSelected ? 'bg-primary' : 'bg-(--color-icon-secondary)';
         return (
           <>
