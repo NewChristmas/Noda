@@ -1,0 +1,131 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './TabBar.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Tab Bar"
+  description="The mobile bottom navigation for 3–5 main sections. A frosted bar that floats above the page."
+  status="stable"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A frosted floating bar with a border and a shadow.">
+
+<TokenTable rows={[
+  ['Bar', ['bg/overlay', 'border/secondary', 'effect/shadow-key', 'effect/shadow-ambient'], 'bg/overlay at 72 % with a 24 px backdrop blur; solid where blur is not supported. Shadow 3'],
+  ['Bar shape, with labels', 'shape/surface/container', 'radius/20 in the default shape mode'],
+  ['Bar shape, icons only', 'shape/tabs/container-pill', 'Fully rounded'],
+  ['Item', ['text/secondary', 'icon/secondary'], 'Caption/C1, medium; hover turns `text/primary`'],
+  ['Selected item', ['bg/accent-muted', 'text/primary', 'icon/primary'], 'A fill behind the tab, as in a segmented control; the icon stays the same; `aria-current="page"`'],
+  ['Hovered item', 'bg/state/hover', 'Pointer devices'],
+  ['Item shape', ['shape/surface/container', 'shape/tab/container-pill'], 'With labels: the bar radius minus the 4 px padding · icons only: fully rounded'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="Sizes of the bar and its items.">
+
+<MeasureTable rows={[
+  ['Bar inset', 'spacing/16', 'From the sides and the bottom edge; more if the safe area is larger'],
+  ['Bar padding', 'spacing/4', 'Inside the border'],
+  ['Item, with labels', '—', '64 px tall; 28 px icon, 4 px gap, label'],
+  ['Item, icons only', '—', '48 px tall; 28 px icon'],
+  ['Max width', '—', '480 px, centred'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected`, Icon → `icon`, notification mark → `notification` on `TabBarItem`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="The main sections of a mobile app.">
+
+| Use | Instead of |
+|---|---|
+| 3–5 first-level sections; the fifth can be “More” | A hamburger menu for the main sections |
+| Mobile screens | [Navbar](?path=/docs/navigation-navbar--docs) or [Sidebar](?path=/docs/navigation-sidebar--docs) on desktop |
+| Switching sections of the app | [Tabs](?path=/docs/navigation-tabs--docs) for views inside one page |
+
+- Use Regular icons. The selected tab gets a fill behind it; the icon stays the same.
+- Keep labels to one word. Hide them only when every icon is obvious.
+- Show the tab bar on first-level screens only; from the second level on there is “Back”.
+- Leave room at the bottom of scrolling content so the bar does not cover the last items.
+
+</Section>
+
+<Section title="Number of tabs" description="Three to five tabs share the width evenly.">
+
+<Frame of={Stories.FourTabs} />
+
+</Section>
+
+<Section title="Icons only" description="`showLabels={false}` makes the bar fully rounded and lower.">
+
+<Frame of={Stories.IconsOnly} />
+
+</Section>
+
+<Section title="Notifications" description="A count or a dot on the icon.">
+
+<Frame of={Stories.Notifications} />
+
+</Section>
+
+<Section title="Background" description="The page shows through the bar, softly.">
+
+- The bar is translucent with a strong blur: content scrolling under it reads only as soft colour, and the labels stay clear.
+- Browsers without backdrop blur get a solid `bg/overlay`.
+- Selection moves the fill to the new tab instantly; there is no movement of the icons.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Items are real links.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the tabs'],
+  ['Enter', 'Opens the section'],
+]} />
+
+</Section>
+
+<Section title="Screen readers" description="A landmark with links, not a tablist.">
+
+- The bar is a `<nav aria-label="Sections">`; change the name with `aria-label`.
+- Items are `<a href>` links; the current one has `aria-current="page"`.
+- With `showLabels={false}` the labels stay in the link name.
+- A notification adds “N new” or “new” to the link name.
+
+</Section>
+
+<Section title="Contrast" description="Label pairs pass WCAG 2.2 AA in both themes. The values below are measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+  { fg: 'text/accent', bg: 'bg/overlay' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

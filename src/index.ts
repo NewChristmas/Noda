@@ -83,7 +83,8 @@ export { SegmentedControl, SegmentedControlItem, SegmentedControlSeparator, type
 export * from './components/Breadcrumbs/Breadcrumbs';
 export * from './components/Pagination/Pagination';
 export * from './components/Stepper/Stepper';
-export { Navbar, NavbarBrand, NavbarLink, TabBarItem, type NavbarProps, type NavbarVariant, type NavbarLinkProps, type TabBarItemProps } from './components/Navbar/Navbar';
+export { Navbar, NavbarBrand, NavbarLink, type NavbarProps, type NavbarVariant, type NavbarLinkProps } from './components/Navbar/Navbar';
+export { TabBar, TabBarItem, type TabBarProps, type TabBarItemProps } from './components/TabBar/TabBar';
 export { Sidebar, SidebarGroup, SidebarProfile, NavItem, type SidebarProps, type SidebarGroupProps, type SidebarProfileProps, type NavItemProps, type NavItemLevel } from './components/Sidebar/Sidebar';
 export { FloatingToc, type FloatingTocProps, type FloatingTocItem, type FloatingTocPlacement, type FloatingTocTriggerMode } from './components/FloatingToc/FloatingToc';
 // Phase 6: date, time and colour.

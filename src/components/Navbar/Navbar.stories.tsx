@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Bell, ChartLine, CreditCard, DotsThree, House, List, ArrowsLeftRight } from 'lucevias';
+import { Bell, List } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { Drawer, DrawerBody, DrawerHeader, DrawerTrigger } from '../Drawer/Drawer';
 import { IconButton } from '../IconButton/IconButton';
 import { Link } from '../Link/Link';
 import { SearchField } from '../SearchField/SearchField';
-import { Navbar, NavbarBrand, NavbarLink, TabBarItem } from './Navbar';
+import { Navbar, NavbarBrand, NavbarLink } from './Navbar';
 
 const meta = {
   title: 'Navigation/Navbar',
   component: Navbar,
   args: { variant: 'desktop' },
-  argTypes: { variant: { control: 'inline-radio', options: ['desktop', 'mobile', 'tab-bar'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['desktop', 'mobile'] } },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Navbar>;
 export default meta;
@@ -61,21 +61,13 @@ export const Playground: Story = {
   ),
 };
 
-/** Compact, fully visible version for the docs Hero: the mobile bar over the tab bar. */
+/** Compact, fully visible version for the docs Hero: the mobile top bar. */
 export const Preview: Story = {
-  parameters: { docs: { story: { inline: false, iframeHeight: 200 } } },
+  parameters: { docs: { story: { inline: false, iframeHeight: 120 } } },
   render: () => (
-    <div className="flex w-390 max-w-full flex-col gap-16 p-8">
+    <div className="flex w-390 max-w-full flex-col p-8">
       <div className="border border-secondary">
         <Navbar variant="mobile" start="Payments" menu={<IconButton variant="ghost" icon={<List />} aria-label="Menu" />} endContent={bell} />
-      </div>
-      <div className="border border-secondary">
-        <Navbar variant="tab-bar">
-          <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
-          <TabBarItem href="#cards" icon={<CreditCard />}>Cards</TabBarItem>
-          <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected>Payments</TabBarItem>
-          <TabBarItem href="#more" icon={<DotsThree />}>More</TabBarItem>
-        </Navbar>
       </div>
     </div>
   ),
@@ -112,46 +104,3 @@ export const Mobile: Story = {
   ),
 };
 
-export const TabBar: Story = {
-  args: { variant: 'tab-bar' },
-  parameters: { layout: 'padded' },
-  render: (args) => (
-    <div className="mx-auto w-390 border border-secondary">
-      <Navbar {...args}>
-        <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
-        <TabBarItem href="#cards" icon={<CreditCard />}>Cards</TabBarItem>
-        <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected>Payments</TabBarItem>
-        <TabBarItem href="#analytics" icon={<ChartLine />}>Analytics</TabBarItem>
-        <TabBarItem href="#more" icon={<DotsThree />}>More</TabBarItem>
-      </Navbar>
-    </div>
-  ),
-};
-
-/** `notification` on a Tab Bar Item: a number shows a count, `true` a dot. Screen readers hear “Payments 3 new”. */
-export const TabBarNotifications: Story = {
-  args: { variant: 'tab-bar' },
-  parameters: { layout: 'padded' },
-  render: (args) => (
-    <div className="mx-auto w-390 border border-secondary">
-      <Navbar {...args}>
-        <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
-        <TabBarItem href="#cards" icon={<CreditCard />} notification>Cards</TabBarItem>
-        <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected notification={3}>Payments</TabBarItem>
-        <TabBarItem href="#analytics" icon={<ChartLine />}>Analytics</TabBarItem>
-        <TabBarItem href="#more" icon={<DotsThree />} notification={120}>More</TabBarItem>
-      </Navbar>
-    </div>
-  ),
-};
-
-/** Test-only: the count reaches screen readers through the link name. */
-export const TabBarNotificationsNames: Story = {
-  ...TabBarNotifications,
-  tags: ['!dev', '!autodocs'],
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: 'Payments 3 new' })).toBeVisible();
-    await expect(canvas.getByRole('link', { name: 'Cards new' })).toBeVisible();
-    await expect(canvas.getByText('99+')).toBeVisible();
-  },
-};

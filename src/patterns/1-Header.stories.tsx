@@ -3,8 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowsLeftRight, Bell, CaretLeft, CreditCard, DotsThree, House, MagnifyingGlass, PencilSimple, PlusCircle } from 'lucevias';
 import { Button } from '../components/Button/Button';
 import { IconButton } from '../components/IconButton/IconButton';
-import { Navbar, TabBarItem } from '../components/Navbar/Navbar';
+import { Navbar } from '../components/Navbar/Navbar';
 import { SearchField } from '../components/SearchField/SearchField';
+import { TabBar, TabBarItem } from '../components/TabBar/TabBar';
 import { Tab, TabList, TabPanel, Tabs } from '../components/Tabs/Tabs';
 import { Tag, TagGroup } from '../components/TagGroup/TagGroup';
 import { Island, Screen } from './Screen';
@@ -45,12 +46,12 @@ export const FirstLevel: Story = {
       }
       footer={
         <div className="-mx-16 -mb-16">
-          <Navbar variant="tab-bar">
+          <TabBar>
             <TabBarItem href="#home" icon={<House />}>Home</TabBarItem>
             <TabBarItem href="#cards" icon={<CreditCard />} notification={2}>Cards</TabBarItem>
             <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected>Payments</TabBarItem>
             <TabBarItem href="#more" icon={<DotsThree />}>More</TabBarItem>
-          </Navbar>
+          </TabBar>
         </div>
       }
     >

@@ -1,14 +1,13 @@
 import { useId, type ReactNode } from 'react';
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
-import { Notification, NotificationAnchor } from '../Notification/Notification';
 
-export type NavbarVariant = 'desktop' | 'mobile' | 'tab-bar';
+export type NavbarVariant = 'desktop' | 'mobile';
 
 export interface NavbarProps {
-  /** Figma "Type": desktop bar, mobile top bar or mobile tab bar. */
+  /** Figma "Type": desktop bar or mobile top bar. For the mobile bottom bar use `TabBar`. */
   variant?: NavbarVariant;
-  /** Accessible name of the `<nav>` landmark (default "Main"; "Sections" for the tab bar). */
+  /** Accessible name of the `<nav>` landmark (default "Main"). */
   'aria-label'?: string;
   /** desktop: `NavbarBrand`. mobile: the page title. */
   start?: ReactNode;
@@ -16,7 +15,7 @@ export interface NavbarProps {
   menu?: ReactNode;
   /** Figma "Actions": search, notifications, avatar. */
   endContent?: ReactNode;
-  /** desktop: `NavbarLink`s. tab bar: `TabBarItem`s. */
+  /** desktop: `NavbarLink`s. */
   children?: ReactNode;
   className?: string;
 }
@@ -24,13 +23,6 @@ export interface NavbarProps {
 /** Figma Navbar. Sticky: it stays on screen while the page scrolls. */
 export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, endContent, children, className }: NavbarProps) {
   const group = useId();
-  if (variant === 'tab-bar') {
-    return (
-      <nav aria-label={label ?? 'Sections'} className={`sticky bottom-0 z-10 border-t border-secondary bg-primary pt-4 pb-20 ${className ?? ''}`}>
-        <ul className="flex">{children}</ul>
-      </nav>
-    );
-  }
   const mobile = variant === 'mobile';
   return (
     <header className={`sticky top-0 z-10 flex items-center border-b border-secondary bg-primary ${mobile ? 'h-56 gap-8 px-12' : 'h-64 gap-32 px-24'} ${className ?? ''}`}>
@@ -87,40 +79,6 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
       >
         {children}
         {isActive && <motion.span layoutId="navbar-active" transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
-      </AriaLink>
-    </li>
-  );
-}
-
-export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'className'> {
-  /** Figma "Icon": use a Regular icon. */
-  icon: ReactNode;
-  /** Figma "Icon (Fill when selected)". Falls back to `icon`. */
-  selectedIcon?: ReactNode;
-  /** Figma "Selected". Sets `aria-current="page"`. */
-  isSelected?: boolean;
-  /** Figma "Label". */
-  children: ReactNode;
-  /** Unread mark on the icon: a number shows a count (99+ above 99), `true` a dot. Screen readers hear “Label N new”. */
-  notification?: number | boolean;
-}
-
-/** Figma Tab Bar Item. */
-export function TabBarItem({ icon, selectedIcon, isSelected, notification, children, ...props }: TabBarItemProps) {
-  // Selecting a tab pops its (filled) icon.
-  const glyph = <span key={isSelected ? 'on' : 'off'} aria-hidden className={`flex ${isSelected ? 'enter-pop' : ''}`}>{isSelected && selectedIcon ? selectedIcon : icon}</span>;
-  const count = typeof notification === 'number' && notification > 0 ? notification : null;
-  const shown = count !== null || notification === true;
-  return (
-    <li className="flex-1">
-      <AriaLink
-        {...props}
-        aria-current={isSelected ? 'page' : undefined}
-        className={`flex h-56 cursor-pointer flex-col items-center justify-center gap-2 rounded-(--shape-navbar-link-container) text-c2 outline-none transition-[color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring [&_svg]:size-24 ${isSelected ? 'text-accent' : 'text-secondary data-hovered:text-primary'}`}
-      >
-        {shown ? <NotificationAnchor notification={<Notification color="danger" size="sm">{count === null ? undefined : count > 99 ? '99+' : count}</Notification>}>{glyph}</NotificationAnchor> : glyph}
-        {children}
-        {shown && <span className="sr-only">{count === null ? 'new' : `${count} new`}</span>}
       </AriaLink>
     </li>
   );
