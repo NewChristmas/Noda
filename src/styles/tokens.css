@@ -75,7 +75,7 @@
   --noda-red-100: #fee8e8;
   --noda-red-200: #ffc8c8;
   --noda-red-300: #fe9b9d;
-  --noda-red-400: #f64c5e;
+  --noda-red-400: #e3636a;
   --noda-red-500: #cb173c;
   --noda-red-600: #99132c;
   --noda-red-700: #6a0c1c;
@@ -319,6 +319,7 @@
   --text-color-accent: var(--noda-neutral-900);
   --color-icon-accent: var(--noda-neutral-900);
   --border-color-accent: var(--noda-neutral-900);
+  --border-color-overlay: #00000000;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -334,6 +335,7 @@
   --radius-16: 16px;
   --radius-20: 20px;
   --radius-24: 24px;
+  --radius-28: 28px;
   --radius-32: 32px;
   --radius-36: 36px;
   --radius-40: 40px;
@@ -606,6 +608,7 @@
   --text-color-accent: var(--noda-neutral-50);
   --color-icon-accent: var(--noda-neutral-50);
   --border-color-accent: var(--noda-neutral-50);
+  --border-color-overlay: color-mix(in srgb, var(--noda-neutral-50) 20%, transparent);
 }
 
 /* Shape: per-component corner radius, 4 modes, switched by data-shape on any ancestor. */
@@ -683,7 +686,7 @@
   --shape-command-container: var(--radius-24);
   --shape-command-overlay-page: var(--radius-16);
   --shape-context-menu-trigger-area: var(--radius-16);
-  --shape-drawer-container: var(--radius-36);
+  --shape-drawer-container: var(--radius-32);
   --shape-hover-card-container: var(--radius-20);
   --shape-menu-container: var(--radius-16);
   --shape-menu-item-container: var(--radius-12);
@@ -868,6 +871,8 @@
   --shape-stack-trace-frames: var(--radius-8);
   --shape-inline-citation-content: var(--radius-10);
   --shape-model-selector-input-group: var(--radius-10);
+  --shape-card-media: var(--radius-12);
+  --shape-tab-bar-item: var(--radius-16);
 }
 
 [data-shape="sharp"] {
@@ -1129,6 +1134,8 @@
   --shape-stack-trace-frames: var(--radius-2);
   --shape-inline-citation-content: var(--radius-2);
   --shape-model-selector-input-group: var(--radius-2);
+  --shape-card-media: var(--radius-0);
+  --shape-tab-bar-item: var(--radius-0);
 }
 
 [data-shape="rounded"] {
@@ -1205,7 +1212,7 @@
   --shape-command-container: var(--radius-36);
   --shape-command-overlay-page: var(--radius-24);
   --shape-context-menu-trigger-area: var(--radius-24);
-  --shape-drawer-container: var(--radius-48);
+  --shape-drawer-container: var(--radius-32);
   --shape-hover-card-container: var(--radius-32);
   --shape-menu-container: var(--radius-24);
   --shape-menu-item-container: var(--radius-20);
@@ -1390,6 +1397,8 @@
   --shape-stack-trace-frames: var(--radius-12);
   --shape-inline-citation-content: var(--radius-16);
   --shape-model-selector-input-group: var(--radius-16);
+  --shape-card-media: var(--radius-24);
+  --shape-tab-bar-item: var(--radius-28);
 }
 
 [data-shape="pill"] {
@@ -1466,7 +1475,7 @@
   --shape-command-container: var(--radius-48);
   --shape-command-overlay-page: var(--radius-32);
   --shape-context-menu-trigger-area: var(--radius-32);
-  --shape-drawer-container: var(--radius-48);
+  --shape-drawer-container: var(--radius-32);
   --shape-hover-card-container: var(--radius-40);
   --shape-menu-container: var(--radius-32);
   --shape-menu-item-container: var(--radius-80);
@@ -1651,4 +1660,6 @@
   --shape-stack-trace-frames: var(--radius-16);
   --shape-inline-citation-content: var(--radius-24);
   --shape-model-selector-input-group: var(--radius-24);
+  --shape-card-media: var(--radius-32);
+  --shape-tab-bar-item: var(--radius-36);
 }
