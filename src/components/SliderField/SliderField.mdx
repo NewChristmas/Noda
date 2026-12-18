@@ -1,0 +1,103 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SliderField.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Slider Field"
+  description="A field-sized slider: the label and the value sit inside the field, and the field is the track."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The fill grows from the start to just past the handle; the handle is a thin line at the value.">
+
+<TokenTable rows={[
+  ['Field', 'bg/secondary', 'shape/input/container'],
+  ['Fill', 'bg/state/selected', 'From the start to the handle'],
+  ['Handle', ['icon/secondary 50%', 'icon/secondary', 'icon/primary'], 'Rest · hover · dragged or focused (also 125% taller)'],
+  ['Label', 'text/secondary', 'P2 (P1 in lg)'],
+  ['Value', 'text/primary', 'Tabular figures'],
+  ['Unit', 'text/secondary', ''],
+  ['Ticks', 'icon/secondary 40%', '1 × 8 px'],
+  ['Focus ring', 'border/focus', 'Around the field, keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 40 px · md 48 px · lg 56 px; +20 px with ticks'],
+  ['Padding', '—', 'sm 12 px · md and lg 16 px'],
+  ['Handle', '—', '2 px wide; sm 14 · md 16 · lg 20 px tall'],
+  ['Handle travel', '—', 'Inset 8 / 10 / 12 px from the edges, so it never touches a rounded corner'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+Slider Field accepts every standard `Slider` prop for a single value: `value`, `defaultValue`, `onChange`, `onChangeEnd`, `minValue`, `maxValue`, `step`, `formatOptions`, `isDisabled`. Add `unit` for static text after the value and `ticks` for marks along the bottom.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Settings panels and inspectors where many values are tuned in a small space.">
+
+- Use it for one value between a minimum and a maximum, when the label should stay with the value: sizes, opacity, blur, durations.
+- For a range (minimum and maximum), use Slider.
+- For an exact number someone types, use Number Field.
+- Put the unit in `unit` rather than in the label.
+
+</Section>
+
+<Section title="Ticks" description="Ticks show the steps; with more than 40 steps they mark every 5%.">
+
+<Frame of={Stories.WithTicks} />
+
+</Section>
+
+<Section title="Sizes">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The handle is a native range input.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the field'],
+  ['← / → / ↑ / ↓', 'Change the value by one step'],
+  ['Page Up / Page Down', 'Change the value by 10%'],
+  ['Home / End', 'Jump to the minimum or maximum'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The slider is named by the label; without a visible label pass `aria-label`.
+- The value is read with `formatOptions`; the unit is visual only, so for units that matter use `formatOptions` (`{ style: 'unit', unit: 'pixel' }`).
+- Ticks are hidden from assistive technology.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
