@@ -198,6 +198,7 @@ export { ResponsiveDialog, useIsDesktop, type ResponsiveDialogProps } from './co
 export { Passcode, type PasscodeProps, type PasscodeState, type PasscodeLength } from './components/Passcode/Passcode';
 export { PhoneField, type PhoneFieldProps } from './components/PhoneField/PhoneField';
 export { Flag } from './components/PhoneField/Flag';
+export { CurrencySelect, CurrencyMark, commonCurrencies, type Currency, type CurrencySelectProps, type CurrencySelectSize, type CurrencySelectVariant } from './components/CurrencySelect/CurrencySelect';
 export { countries, countryByIso, formatPhone, parseInternational, type Country } from './components/PhoneField/countries';
 export { ThemeToggle, type ThemeToggleProps, type ThemeToggleVariant, type ThemeToggleSize } from './components/ThemeToggle/ThemeToggle';
 export { useThemeTransition, type ThemeTransitionOptions } from './components/ThemeToggle/useThemeTransition';
