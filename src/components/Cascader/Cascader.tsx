@@ -12,6 +12,7 @@ import {
 } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { PopoverSurface } from '../Popover/Popover';
+import { cx } from '../../utils/cx';
 
 export interface CascaderOption {
   /** Unique among siblings; the value is the path of ids. */
@@ -167,7 +168,7 @@ export function Cascader({
             toggle(true);
           }
         }}
-        className={[
+        className={cx(
           fieldBase,
           'w-full cursor-default items-center text-left',
           variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
@@ -175,7 +176,7 @@ export function Cascader({
           s.icon,
           buttonFieldVariants[variant],
           open && fieldOpen[variant],
-        ].join(' ')}
+        )}
       >
         <span
           className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}

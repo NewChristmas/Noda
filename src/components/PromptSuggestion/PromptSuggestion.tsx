@@ -1,5 +1,6 @@
 import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type PromptSuggestionLayout = 'chips' | 'cards';
 
@@ -82,14 +83,14 @@ function Item({ title, description, icon, tags, meta, isDisabled, onPress, class
       <AriaButton
         isDisabled={isDisabled}
         onPress={onPress}
-        className={[
+        className={cx(
           'cursor-default border border-secondary bg-primary text-left text-primary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:text-disabled',
           card
             ? 'flex w-full flex-col items-start gap-12 rounded-(--shape-prompt-suggestion-item-container-card) p-16'
             : 'inline-flex items-center gap-8 rounded-(--shape-prompt-suggestion-item-container-chip) px-16 py-8 text-p2',
           className ?? '',
-        ].join(' ')}
+        )}
       >
         {card ? (
           <>

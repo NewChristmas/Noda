@@ -1,6 +1,7 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaretLeft, CaretRight } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
+import { cx } from '../../utils/cx';
 
 export type CarouselType = 'hero' | 'cards';
 
@@ -44,7 +45,7 @@ function Dots({
           aria-current={i === active || undefined}
           onClick={() => onGo(i)}
           // A 6 px dot with a larger hit area; the active one is a 20 × 6 pill.
-          className={[
+          className={cx(
             'relative h-6 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none transition-[width,background-color] duration-(--duration-medium) ease-standard before:absolute before:-inset-8 motion-reduce:transition-none focus-visible:focus-ring',
             i === active ? 'w-20' : 'w-6',
             inverse
@@ -54,7 +55,7 @@ function Dots({
               : i === active
                 ? 'bg-accent'
                 : 'bg-(--border-color-strong)',
-          ].join(' ')}
+          )}
         />
       ))}
     </div>

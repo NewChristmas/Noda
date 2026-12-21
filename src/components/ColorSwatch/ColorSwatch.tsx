@@ -1,4 +1,5 @@
 import { ColorSwatch as AriaColorSwatch, type ColorSwatchProps as AriaColorSwatchProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ColorSwatchShape = 'circle' | 'square';
 export type ColorSwatchSize = 'sm' | 'md' | 'lg';
@@ -33,7 +34,7 @@ export function ColorSwatch({ shape = 'circle', size = 'md', isDisabled, classNa
     <AriaColorSwatch
       {...props}
       data-disabled={isDisabled || undefined}
-      className={[
+      className={cx(
         'relative block shrink-0',
         s.box,
         shape === 'circle' ? 'rounded-full' : s.square,
@@ -42,7 +43,7 @@ export function ColorSwatch({ shape = 'circle', size = 'md', isDisabled, classNa
         'before:absolute before:inset-0 before:rounded-[inherit] before:bg-state-hover before:opacity-0 group-data-hovered/item:before:opacity-100',
         'data-disabled:before:bg-primary data-disabled:before:opacity-45 group-data-disabled/item:before:bg-primary group-data-disabled/item:before:opacity-45',
         className,
-      ].join(' ')}
+      )}
       style={({ defaultStyle, color }) => {
         const css = color.toString('css');
         return {

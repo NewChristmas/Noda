@@ -8,6 +8,7 @@ import { CloseButton } from '../CloseButton/CloseButton';
 import { IconButton } from '../IconButton/IconButton';
 import { Separator } from '../Separator/Separator';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type MapMarkerType = 'dot' | 'pin' | 'cluster';
 export type MapMarkerColor = 'blue' | 'green' | 'orange' | 'red' | 'purple';
@@ -172,10 +173,10 @@ function PriceMarker({ lngLat, price, isSelected, 'aria-label': ariaLabel, onPre
       <AriaButton
         aria-label={ariaLabel}
         onPress={onPress}
-        className={[
+        className={cx(
           'group/marker relative inline-flex h-24 cursor-default items-center px-8 text-c2 font-medium whitespace-nowrap shadow-2 outline-none rounded-(--shape-map-price-marker-container) data-focus-visible:focus-ring',
           isSelected ? 'bg-inverse text-inverse' : 'border border-secondary bg-primary text-primary',
-        ].join(' ')}
+        )}
       >
         {price}
       </AriaButton>
@@ -231,12 +232,12 @@ function MarkerTooltip({ children, isOpen, className = '' }: MapMarkerTooltipPro
   return (
     <span
       aria-hidden
-      className={[
+      className={cx(
         'pointer-events-none absolute bottom-full left-1/2 mb-8 -translate-x-1/2 whitespace-nowrap bg-inverse px-8 py-4 text-c2 text-inverse shadow-2 rounded-(--shape-map-tooltip-container)',
         'transition-opacity duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         isOpen ? 'opacity-100' : 'opacity-0 group-hover/marker:opacity-100 group-focus-within/marker:opacity-100',
         className,
-      ].join(' ')}
+      )}
     >
       {children}
     </span>

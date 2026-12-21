@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type IconButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -34,14 +35,14 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
     <AriaButton
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ isPending }) =>

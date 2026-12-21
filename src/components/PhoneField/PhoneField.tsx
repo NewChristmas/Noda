@@ -20,6 +20,7 @@ import { SearchField } from '../SearchField/SearchField';
 import { Sheet } from '../Sheet/Sheet';
 import { countries, countryByIso, formatPhone, maxDigits, parseInternational, type Country } from './countries';
 import { Flag } from './Flag';
+import { cx } from '../../utils/cx';
 
 export interface PhoneFieldProps
   extends Omit<
@@ -160,13 +161,13 @@ export function PhoneField({
       )}
       <Group
         ref={group}
-        className={[
+        className={cx(
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
           variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         <AriaButton
           aria-label={`Country: ${country.name}, +${country.dial}`}

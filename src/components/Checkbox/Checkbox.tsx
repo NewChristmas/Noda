@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { focusRingDanger } from '../Input/Input';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type CheckboxSize = 'sm' | 'md';
 
@@ -101,7 +102,7 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
     <AriaCheckbox
       {...props}
       className={composeRenderProps(className, (cn) =>
-        ['group/cb inline-flex cursor-default items-start gap-8 outline-none', cn].join(' '),
+        cx('group/cb inline-flex cursor-default items-start gap-8 outline-none', cn),
       )}
     >
       {composeRenderProps(
@@ -150,10 +151,7 @@ export function CheckboxGroup({
   ...props
 }: CheckboxGroupProps) {
   return (
-    <AriaCheckboxGroup
-      {...props}
-      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
-    >
+    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}>
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}

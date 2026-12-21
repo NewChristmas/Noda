@@ -8,6 +8,7 @@ import {
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export interface TextAreaProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
   /** Figma "Label". */
@@ -110,7 +111,7 @@ export function TextArea({
         </Label>
       )}
       <Group
-        className={[
+        className={cx(
           fieldBase.replace('gap-8', 'gap-2'),
           'relative flex-col overflow-hidden',
           // The box itself resizes, so the handle stays in its bottom-right corner; the native grip is hidden under our icon.
@@ -119,7 +120,7 @@ export function TextArea({
           underlined ? 'pr-2' : `rounded-(--shape-text-area-field) ${s.pl} ${s.pr}`,
           inside ? s.pt : '',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
         style={autoGrow ? { maxHeight } : undefined}
       >
         {inside && (
@@ -132,14 +133,14 @@ export function TextArea({
           ref={autoGrow && !supportsFieldSizing ? growToContent : undefined}
           onInput={autoGrow && !supportsFieldSizing ? (e) => growToContent(e.currentTarget) : undefined}
           style={minRows ? { minHeight: `calc(${minRows}lh + ${inside ? s.pb : s.pb * 2}px)` } : undefined}
-          className={[
+          className={cx(
             fieldText,
             `min-h-0 resize-none [scrollbar-gutter:stable] ${autoGrow ? '[field-sizing:content]' : 'flex-1'}`,
             // Figma scrollbar: 4px from the right edge, 12px from top and bottom.
             inside ? `pt-0 ${s.py.replace('py', 'pb')}` : `${s.py} [&::-webkit-scrollbar-track]:my-11`,
             underlined ? 'pr-0' : 'pr-1',
             inside ? 'text-p1' : s.text,
-          ].join(' ')}
+          )}
         />
         {/* Figma: 8px from the outer edge; absolute offsets start inside the 1px border. */}
         {resize && (

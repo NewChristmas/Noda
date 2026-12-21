@@ -15,6 +15,7 @@ import {
 import { getLocalTimeZone, today as getToday, type CalendarDate } from '@internationalized/date';
 import { CaretLeft, CaretRight } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
+import { cx } from '../../utils/cx';
 
 interface Extras {
   /** Day that gets the "today" marker. Default: the real current day. Pin it in tests and stories. */
@@ -67,20 +68,20 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                 <CalendarCell
                   date={date}
                   className={({ isSelected, isSelectionStart, isSelectionEnd }) =>
-                    [
+                    cx(
                       'group/cell relative flex size-40 cursor-default items-center justify-center outline-none',
                       multi ? 'data-outside-month:invisible' : '',
                       range && isSelected
                         ? "before:absolute before:inset-y-2 before:bg-accent-muted before:content-[''] " +
-                          (isSelectionStart && isSelectionEnd
-                            ? 'before:hidden'
-                            : isSelectionStart
-                              ? 'before:inset-x-0 before:left-1/2'
-                              : isSelectionEnd
-                                ? 'before:inset-x-0 before:right-1/2'
-                                : 'before:inset-x-0')
+                            (isSelectionStart && isSelectionEnd
+                              ? 'before:hidden'
+                              : isSelectionStart
+                                ? 'before:inset-x-0 before:left-1/2'
+                                : isSelectionEnd
+                                  ? 'before:inset-x-0 before:right-1/2'
+                                  : 'before:inset-x-0')
                         : '',
-                    ].join(' ')
+                    )
                   }
                 >
                   {({ formattedDate, date: d, isSelected, isSelectionStart, isSelectionEnd }) => {
@@ -88,18 +89,18 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                     const isToday = !!today && d.compare(today) === 0;
                     return (
                       <span
-                        className={[
+                        className={cx(
                           'relative flex size-36 items-center justify-center rounded-full text-p2',
                           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                           'group-data-outside-month/cell:text-tertiary group-data-disabled/cell:not-group-data-outside-month/cell:text-disabled group-data-unavailable/cell:text-disabled',
                           'group-data-focus-visible/cell:focus-ring',
                           filled
                             ? 'bg-accent font-medium text-on-color'
-                            : [
+                            : cx(
                                 'group-data-hovered/cell:not-group-data-disabled/cell:bg-state-hover group-data-focused/cell:bg-primary',
                                 isToday && !isSelected ? 'border border-accent font-medium text-accent' : '',
-                              ].join(' '),
-                        ].join(' ')}
+                              ),
+                        )}
                       >
                         {formattedDate}
                       </span>

@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, type Key, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { ChatCircle } from 'lucevias';
+import { cx } from '../../utils/cx';
 
 export type ChatListViewVariant = 'default' | 'compact';
 
@@ -92,14 +93,14 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
           onSelectionChange?.(id);
           onPress?.(e);
         }}
-        className={[
+        className={cx(
           'group grid cursor-default grid-cols-[auto_1fr_auto] items-center gap-x-12 text-left no-underline outline-none',
           'data-[variant=default]:rounded-(--shape-chat-list-view-item-container-default) data-[variant=default]:px-12 data-[variant=default]:py-8',
           'data-[variant=compact]:gap-x-8 data-[variant=compact]:rounded-(--shape-chat-list-view-item-container-compact) data-[variant=compact]:px-8 data-[variant=compact]:py-8',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-hovered:bg-state-hover data-pressed:bg-state-pressed data-active:bg-state-selected data-focus-visible:focus-ring',
           className,
-        ].join(' ')}
+        )}
       >
         {children}
       </AriaLink>

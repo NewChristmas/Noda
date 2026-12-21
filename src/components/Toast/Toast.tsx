@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type ToastType = 'default' | 'success' | 'warning' | 'danger' | 'loading';
 export type ToastVariant = 'surface' | 'inverse';
@@ -120,7 +121,7 @@ function StackItem({
           '--ye': `${-offset}px`,
         } as CSSProperties
       }
-      className={[
+      className={cx(
         'absolute inset-x-0 bottom-0 origin-bottom translate-y-(--yc) scale-(--sc)',
         'transition-[translate,scale,opacity] duration-(--duration-medium) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
         // Expanded = region hovered or focus inside. Class names are written out in full so Tailwind can see them.
@@ -133,13 +134,13 @@ function StackItem({
         // Back layers while collapsed: the toast itself is cut to the front toast's height (its own shadow and hairline stay whole),
         // its content fades out and it dims a little, so the stack reads as cards behind one another instead of stacked outlines.
         !front
-          ? [
+          ? cx(
               '[&>*]:max-h-(--hf) [&>*]:overflow-hidden [&>*]:brightness-[.82] [&>*]:transition-[filter,max-height] [&>*>*]:opacity-0 [&>*>*]:transition-opacity',
               'group-data-hovered/region:[&>*]:max-h-none group-data-hovered/region:[&>*]:brightness-100 group-data-hovered/region:[&>*>*]:opacity-100',
               'group-has-focus-visible/region:[&>*]:max-h-none group-has-focus-visible/region:[&>*]:brightness-100 group-has-focus-visible/region:[&>*>*]:opacity-100',
-            ].join(' ')
+            )
           : '',
-      ].join(' ')}
+      )}
     >
       {children}
     </div>
@@ -197,7 +198,7 @@ export function ToastRegion({
         return wrap(
           <AriaToast
             toast={t}
-            className={[
+            className={cx(
               // Figma: pl-16 pr-12 py-12, centred, 58 px. Radius capped at half the two-line height (34 px): 1-2 lines stay a pill as in Figma, taller toasts get corners instead of an oval.
               'flex w-full items-center gap-12 rounded-[min(var(--shape-toast-container),34px)] py-12 pr-12 pl-16 shadow-3 outline-none',
               inverse
@@ -205,7 +206,7 @@ export function ToastRegion({
                 : 'bg-overlay text-primary dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
               'transition-[opacity,translate] duration-(--duration-medium) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
               'data-focus-visible:focus-ring',
-            ].join(' ')}
+            )}
           >
             {icon !== false && (
               <span

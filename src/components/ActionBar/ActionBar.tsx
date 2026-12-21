@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Toolbar, type ToolbarProps } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
+import { cx } from '../../utils/cx';
 
 export type ActionBarVariant = 'default' | 'inverse';
 
@@ -38,14 +39,14 @@ export function ActionBar({
       aria-label="Bulk actions"
       aria-live="polite"
       {...props}
-      className={[
+      className={cx(
         'flex items-center gap-4 py-8 pr-8 pl-16',
         variants[variant],
         isAttached
           ? `w-full rounded-b-(--shape-action-bar-container) ${isDefault ? 'border' : ''}`
           : `inline-flex rounded-(--shape-action-bar-container) shadow-3 ${isDefault ? 'border' : ''}`,
         typeof className === 'string' ? className : '',
-      ].join(' ')}
+      )}
     >
       <span className="text-p2 font-medium">{selectedCount} selected</span>
       {onClear && (

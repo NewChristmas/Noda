@@ -9,6 +9,7 @@ import {
 import { Minus, Plus } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type NumberStepperVariant = 'secondary' | 'bordered';
 export type NumberStepperSize = 'sm' | 'md' | 'lg';
@@ -63,12 +64,12 @@ export function NumberStepper({
     <AriaNumberField maxValue={100} {...props} className={`group inline-flex w-fit flex-col gap-8 ${className ?? ''}`}>
       {label && <Label size={size === 'lg' ? 'md' : 'sm'}>{label}</Label>}
       <div
-        className={[
+        className={cx(
           'flex items-center',
           isReversed && 'flex-row-reverse',
           variant === 'bordered' &&
             'w-fit rounded-(--shape-number-stepper-control) border border-strong bg-primary p-4 group-data-disabled:border-disabled',
-        ].join(' ')}
+        )}
       >
         <Button slot="decrement" className={button}>
           <Minus aria-hidden />

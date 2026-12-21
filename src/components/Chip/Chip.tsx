@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { X } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ChipVariant = 'soft' | 'outline' | 'solid';
 export type ChipColor =
@@ -73,14 +74,14 @@ export const chipSizes: Record<ChipSize, string> = {
 
 /** Shared by Chip and Tag. Disabled replaces the fill, stroke and label (Figma: bg, border, fg /disabled). */
 export const chipClasses = (variant: ChipVariant, color: ChipColor, size: ChipSize) =>
-  [
+  cx(
     'inline-flex shrink-0 items-center whitespace-nowrap rounded-(--shape-chip-container) outline-none',
     'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
     chipColors[color][variant],
     chipSizes[size],
     variant === 'outline' ? 'data-disabled:border-disabled' : 'data-disabled:bg-state-disabled',
     'data-disabled:text-disabled',
-  ].join(' ');
+  );
 
 export const chipRemoveClasses =
   'flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
@@ -124,13 +125,13 @@ export function Chip({
     <span
       {...props}
       data-disabled={isDisabled || undefined}
-      className={[
+      className={cx(
         chipClasses(variant, color, size),
         // With a remove button the end padding shrinks, so the label sits in the optical centre of the chip.
         onRemove ? { sm: 'pe-4', md: 'pe-6', lg: 'pe-10' }[size] : '',
         onPress ? 'has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring' : '',
         className,
-      ].join(' ')}
+      )}
     >
       {onPress ? (
         <AriaButton

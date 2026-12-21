@@ -21,6 +21,7 @@ import {
 import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
+import { cx } from '../../utils/cx';
 
 export interface ComboBoxProps<T extends object> extends Omit<AriaComboBoxProps<T>, 'children' | 'className'> {
   /** Figma "Label". */
@@ -141,7 +142,7 @@ export function ComboBox<T extends object>({
             </Label>
           )}
           <Group
-            className={[
+            className={cx(
               fieldBase,
               'items-center [--pad:6px] [--radius-outer:var(--shape-combo-box-field)]',
               variant !== 'underlined' && `${px} rounded-(--shape-combo-box-field)`,
@@ -149,7 +150,7 @@ export function ComboBox<T extends object>({
               s.icon,
               fieldVariants[variant],
               isOpen && fieldOpen[variant],
-            ].join(' ')}
+            )}
           >
             {startContent}
             <AriaInput placeholder={placeholder} className={`${fieldText} flex-1 ${s.text}`} />

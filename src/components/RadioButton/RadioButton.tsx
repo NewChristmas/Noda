@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { RadioIndicator } from '../Radio/Radio';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type RadioButtonLayout = 'row' | 'card';
 
@@ -40,9 +41,7 @@ export function RadioButton({
   return (
     <AriaRadio
       {...props}
-      className={composeRenderProps(className, (cn) =>
-        [card, layout === 'card' ? 'flex-col' : 'items-start', cn].join(' '),
-      )}
+      className={composeRenderProps(className, (cn) => cx(card, layout === 'card' ? 'flex-col' : 'items-start', cn))}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid }) => (
         <>
@@ -90,7 +89,7 @@ export function RadioButtonGroup({
     <AriaRadioGroup
       {...props}
       orientation={orientation}
-      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
+      className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}
     >
       {composeRenderProps(children, (kids) => (
         <>

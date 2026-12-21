@@ -3,6 +3,7 @@ import type { ThemedToken } from 'shiki/core';
 import { Check, Copy } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
 import { highlight } from './highlight';
+import { cx } from '../../utils/cx';
 
 export { preloadLanguage, resolveLanguage, type CodeLanguage } from './highlight';
 
@@ -100,11 +101,11 @@ export function CodeBlock({
   return (
     <div
       data-highlighted={tokens ? '' : undefined}
-      className={[
+      className={cx(
         'relative overflow-hidden rounded-(--shape-code-block-container) bg-secondary text-primary',
         syntaxColors,
         className ?? '',
-      ].join(' ')}
+      )}
     >
       {header ? (
         <Header language={language}>{copyButton && copy}</Header>
@@ -121,12 +122,12 @@ export function CodeBlock({
           {lines.map((line, i) => (
             <span
               key={i}
-              className={[
+              className={cx(
                 'block min-h-20 whitespace-pre [counter-increment:line]',
                 showLineNumbers
                   ? "before:sticky before:left-0 before:mr-16 before:inline-block before:w-[calc(var(--digits)*1ch)] before:bg-secondary before:text-right before:text-secondary before:content-[counter(line)_/_'']"
                   : '',
-              ].join(' ')}
+              )}
             >
               {line.map((t, j) => (
                 <span key={j} style={t.color ? { color: t.color } : undefined}>

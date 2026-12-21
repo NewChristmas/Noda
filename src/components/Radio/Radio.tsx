@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { focusRingDanger } from '../Input/Input';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type RadioSize = 'sm' | 'md';
 
@@ -82,7 +83,7 @@ export function Radio({ size = 'md', description, className, children, ...props 
     <AriaRadio
       {...props}
       className={composeRenderProps(className, (cn) =>
-        ['group/radio inline-flex cursor-default items-start gap-8 outline-none', cn].join(' '),
+        cx('group/radio inline-flex cursor-default items-start gap-8 outline-none', cn),
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
@@ -123,7 +124,7 @@ export function RadioGroup({
     <AriaRadioGroup
       {...props}
       orientation={orientation}
-      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
+      className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}
     >
       {composeRenderProps(children, (kids) => (
         <>

@@ -1,6 +1,7 @@
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -40,7 +41,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
     <AriaButton
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
@@ -48,7 +49,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
           sizes[size].root,
           fullWidth ? 'w-full' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {composeRenderProps(children, (kids, { isPending }) => {

@@ -10,6 +10,7 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
+import { cx } from '../../utils/cx';
 
 export { PopoverTrigger };
 
@@ -47,11 +48,11 @@ export function PopoverSurface({
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
           motion,
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {composeRenderProps(children, (kids) => (

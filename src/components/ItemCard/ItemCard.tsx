@@ -1,5 +1,6 @@
 import { createContext, use, Children, type HTMLAttributes, type ReactNode } from 'react';
 import { Button, Link } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ItemCardVariant = 'default' | 'secondary' | 'tertiary' | 'outline' | 'transparent';
 export type ItemCardGroupLayout = 'list' | 'grid';
@@ -67,7 +68,7 @@ export function ItemCard({
   return (
     <div
       {...props}
-      className={[
+      className={cx(
         'relative flex items-center gap-12 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         surfaces[v],
         isPressable && !isDisabled
@@ -75,7 +76,7 @@ export function ItemCard({
           : '',
         isDisabled ? 'opacity-50' : '',
         className,
-      ].join(' ')}
+      )}
     >
       {isPressable ? (
         href !== undefined ? (
@@ -120,12 +121,12 @@ export function ItemCardGroup({
       <div
         role="list"
         {...props}
-        className={[
+        className={cx(
           list
             ? `flex flex-col rounded-(--shape-item-card-group-container) [&>*>*]:rounded-none [&>:first-child>*]:rounded-t-(--shape-item-card-group-container) [&>:last-child>*]:rounded-b-(--shape-item-card-group-container) [&>*+*]:border-t [&>*+*]:border-secondary ${surfaces[variant]}`
             : 'grid grid-cols-2 gap-8',
           className,
-        ].join(' ')}
+        )}
       >
         {Children.map(children, (c) => (
           <div role="listitem">{c}</div>

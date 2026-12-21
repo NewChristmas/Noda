@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as AriaLink, composeRenderProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type LinkSize = 'sm' | 'md' | 'lg';
 
@@ -60,7 +61,7 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
     <AriaLink
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/link cursor-pointer rounded-(--shape-link-container) text-link-default outline-none',
           underline === 'animated' ? '' : 'transition-[color,box-shadow] duration-(--duration-fast)',
           'ease-standard motion-reduce:transition-none',
@@ -68,7 +69,7 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
           underline === 'animated' ? animatedUnderline : underline ? 'underline' : roll ? '' : 'data-hovered:underline',
           size ? sizes[size] : '[&_svg]:size-16',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {roll ? <Roll text={children as string} /> : children}

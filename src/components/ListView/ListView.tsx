@@ -11,6 +11,7 @@ import { DotsThree } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { RadioIndicator } from '../Radio/Radio';
+import { cx } from '../../utils/cx';
 
 export type ListViewVariant = 'default' | 'secondary';
 
@@ -50,7 +51,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
       {...props}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
-        [
+        cx(
           'group relative grid cursor-default grid-cols-[auto_auto_1fr_auto] items-center gap-x-12 rounded-(--shape-list-view-item-container) px-12 py-8 outline-none',
           'after:pointer-events-none after:absolute after:inset-x-12 after:bottom-0 after:h-px after:bg-(--border-color-secondary) last:after:hidden data-selected:after:hidden has-[+[data-selected]]:after:hidden',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
@@ -58,7 +59,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
           isSelected && !isDisabled ? 'bg-state-selected' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ selectionMode, isSelected, isHovered, isDisabled }) => (

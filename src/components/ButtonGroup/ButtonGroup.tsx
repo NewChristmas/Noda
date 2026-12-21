@@ -1,4 +1,5 @@
-import { Group, type GroupProps } from 'react-aria-components';
+import { composeRenderProps, Group, type GroupProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export interface ButtonGroupProps extends Omit<GroupProps, 'children'> {
   /** Figma "Attached": one shape with merged borders (true) or spaced buttons (false). */
@@ -20,13 +21,13 @@ export function ButtonGroup({ isAttached = true, orientation = 'horizontal', cla
     <Group
       role="group"
       {...props}
-      className={[
-        'inline-flex [--r:var(--shape-button-group-container)] [&>*]:relative [&>*]:data-focus-visible:z-10',
-        isAttached ? attached[orientation] : `gap-8 ${orientation === 'vertical' ? 'flex-col' : ''}`,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={composeRenderProps(className, (cn) =>
+        cx(
+          'inline-flex [--r:var(--shape-button-group-container)] [&>*]:relative [&>*]:data-focus-visible:z-10',
+          isAttached ? attached[orientation] : `gap-8 ${orientation === 'vertical' ? 'flex-col' : ''}`,
+          cn,
+        ),
+      )}
     />
   );
 }

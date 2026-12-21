@@ -18,6 +18,7 @@ import { Smiley } from 'lucevias';
 import { PopoverSurface } from '../Popover/Popover';
 import { SearchField } from '../SearchField/SearchField';
 import { defaultCategories, defaultEmojis, type EmojiCategory, type EmojiData } from './emojis';
+import { cx } from '../../utils/cx';
 
 export { defaultCategories, defaultEmojis, type EmojiCategory, type EmojiData };
 
@@ -110,14 +111,14 @@ function Trigger({
         {...props}
         aria-label={value ? `${label}, current: ${value}` : label}
         className={composeRenderProps(className, (cn) =>
-          [
+          cx(
             'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-trigger-container) bg-secondary outline-none',
             'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
             'data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring data-disabled:opacity-50 data-disabled:not-data-hovered:bg-secondary',
             dim[size].trigger,
             dim[size].icon,
             cn,
-          ].join(' '),
+          ),
         )}
       >
         <Value>{value}</Value>

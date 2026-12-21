@@ -11,6 +11,7 @@ import {
   type TabProps as AriaTabProps,
   type TabsProps as AriaTabsProps,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type TabsVariant = 'underline' | 'pill' | 'segmented';
 export type TabsSize = 'sm' | 'md' | 'lg';
@@ -79,9 +80,7 @@ export function TabList<T extends object>({ className, ...props }: AriaTabListPr
     <AriaTabList
       {...props}
       // Long lists scroll horizontally instead of wrapping.
-      className={composeRenderProps(className, (cn) =>
-        ['flex max-w-full overflow-x-auto', list[variant], cn].join(' '),
-      )}
+      className={composeRenderProps(className, (cn) => cx('flex max-w-full overflow-x-auto', list[variant], cn))}
     />
   );
 }
@@ -92,14 +91,14 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
     <AriaTab
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'relative isolate flex shrink-0 cursor-default items-center justify-center gap-8 whitespace-nowrap outline-none',
           'text-secondary transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-selected:text-primary data-disabled:text-disabled',
           tab[variant],
           sizes[size],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ isSelected, isHovered, isDisabled }) => (
@@ -139,7 +138,7 @@ export function TabPanel({ className, ...props }: AriaTabPanelProps) {
     <AriaTabPanel
       {...props}
       className={composeRenderProps(className, (cn) =>
-        ['mt-16 rounded-8 outline-none data-focus-visible:focus-ring', cn].join(' '),
+        cx('mt-16 rounded-8 outline-none data-focus-visible:focus-ring', cn),
       )}
     />
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type PointerEvent } from 'react';
 import { HoloCardShader } from './HoloCardShader';
+import { cx } from '../../utils/cx';
 
 export type HoloCardOrientation = 'portrait' | 'landscape';
 
@@ -94,13 +95,13 @@ export function HoloCard({
         ...({ '--hc-pattern': patternSrc ? `url("${patternSrc}")` : 'none' } as CSSProperties),
         ...style,
       }}
-      className={[
+      className={cx(
         'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
         orientation === 'portrait' ? 'h-453 w-302' : 'h-286 w-453',
         // Tilt, lift and glare are decoration: they collapse under reduced motion.
         '[transform:perspective(900px)_rotateX(var(--hc-rx,0deg))_rotateY(var(--hc-ry,0deg))_scale(var(--hc-s,1))] motion-reduce:transform-none',
         className,
-      ].join(' ')}
+      )}
     >
       {children}
     </div>

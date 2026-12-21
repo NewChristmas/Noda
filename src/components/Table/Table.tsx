@@ -20,6 +20,7 @@ import {
 import { ArrowDown, ArrowUp, CaretUpDown } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
+import { cx } from '../../utils/cx';
 
 export type TableVariant = 'plain' | 'striped' | 'grouped';
 export type TableSize = 'sm' | 'md' | 'lg';
@@ -60,7 +61,7 @@ const alignClass: Record<TableAlign, string> = { start: 'text-start', center: 't
 const justify: Record<TableAlign, string> = { start: 'justify-start', center: 'justify-center', end: 'justify-end' };
 
 // Rounds the corners of the body card (first and last row) with the shape token.
-const body = [
+const body = cx(
   '[&_tbody>tr:first-child>td:first-child]:rounded-tl-(--shape-table-body)',
   '[&_tbody>tr:first-child>td:last-child]:rounded-tr-(--shape-table-body)',
   '[&_tbody>tr:last-child>td:first-child]:rounded-bl-(--shape-table-body)',
@@ -69,7 +70,7 @@ const body = [
   // The header row sits on the container card: its outer cells follow the card's inner curve so nothing pokes past the rounded edge.
   '[&_thead>tr>th:first-child]:rounded-tl-[calc(var(--shape-table-container)-4px)]',
   '[&_thead>tr>th:last-child]:rounded-tr-[calc(var(--shape-table-container)-4px)]',
-].join(' ');
+);
 
 /** Tracks whether the scroller can still scroll sideways at each edge (drives the end fade and the pinned-column shadow). */
 function useScrollX() {
@@ -194,13 +195,13 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
     <AriaColumn
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/col sticky top-0 z-1 relative bg-secondary px-16 text-p3 font-medium text-secondary outline-none',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           headHeight[header],
           alignClass[align],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {composeRenderProps(children, (kids, { allowsSorting, sortDirection }) => (
@@ -261,11 +262,11 @@ function Row<T extends object>({ children, className = '', ...props }: TableRowP
     <AriaRow
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/row cursor-default outline-none',
           'data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-(color:--border-color-focus)',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {selectionBehavior === 'toggle' && (
@@ -290,7 +291,7 @@ function Cell({ align = 'start', className = '', ...props }: TableCellProps) {
     <AriaCell
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'border-b border-secondary bg-primary px-16 text-p2 text-primary outline-none',
           // Selected rows: accent-subtle in light; in dark it equals the card colour, so the row steps up to accent-muted to stay visible.
           'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle dark:group-data-selected/row:bg-accent-muted group-data-disabled/row:opacity-50',
@@ -299,7 +300,7 @@ function Cell({ align = 'start', className = '', ...props }: TableCellProps) {
           rowHeight[size],
           alignClass[align],
           cn,
-        ].join(' '),
+        ),
       )}
     />
   );

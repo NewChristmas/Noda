@@ -7,6 +7,7 @@ import {
   SliderTrack,
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type SliderFieldSize = 'sm' | 'md' | 'lg';
 
@@ -100,13 +101,13 @@ export function SliderField({
           <SliderTrack
             ref={trackRef}
             className={({ isDisabled }) =>
-              [
+              cx(
                 'group/track relative block cursor-ew-resize touch-none select-none overflow-hidden rounded-(--shape-input-container) bg-secondary',
                 'transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                 'has-data-focus-visible:focus-ring',
                 isDisabled ? 'cursor-default bg-state-disabled! opacity-50' : '',
                 count ? 'pb-20' : '',
-              ].join(' ')
+              )
             }
           >
             {/* Fill: from the start to just past the handle. */}
@@ -164,13 +165,13 @@ export function SliderField({
               >
                 {({ isDragging, isFocusVisible }) => (
                   <span
-                    className={[
+                    className={cx(
                       'w-2 rounded-full transition-[background-color,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                       s.line,
                       isDragging || isFocusVisible
                         ? 'scale-y-125 bg-icon-primary'
                         : 'bg-icon-secondary/50 group-data-hovered/track:bg-icon-secondary',
-                    ].join(' ')}
+                    )}
                   />
                 )}
               </SliderThumb>

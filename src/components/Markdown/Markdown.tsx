@@ -5,6 +5,7 @@ import { ArrowSquareOut } from 'lucevias';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Link } from '../Link/Link';
 import { repairMarkdown } from './repairMarkdown';
+import { cx } from '../../utils/cx';
 
 export { repairMarkdown };
 
@@ -104,13 +105,13 @@ export const Markdown = memo(function Markdown({ children, streaming, className 
   return (
     <div
       aria-busy={streaming || undefined}
-      className={[
+      className={cx(
         'flex flex-col gap-12 text-p2 text-primary',
         streaming
           ? "[&>:last-child]:after:ml-2 [&>:last-child]:after:inline-block [&>:last-child]:after:h-16 [&>:last-child]:after:w-2 [&>:last-child]:after:translate-y-2 [&>:last-child]:after:animate-pulse [&>:last-child]:after:bg-icon-primary [&>:last-child]:after:content-[''] motion-reduce:[&>:last-child]:after:animate-none"
           : '',
         className ?? '',
-      ].join(' ')}
+      )}
     >
       <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>
         {source}

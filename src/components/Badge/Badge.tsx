@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { cx } from '../../utils/cx';
 
 export type BadgeVariant = 'soft' | 'solid' | 'outline';
 export type BadgeColor = 'default' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
@@ -57,14 +58,12 @@ export function Badge({
   return (
     <span
       {...props}
-      className={[
+      className={cx(
         'inline-flex shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
         colors[variant][color],
         sizes[size],
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
     >
       {dot && <span className="size-6 rounded-full bg-current" aria-hidden />}
       {startContent}

@@ -11,6 +11,7 @@ import {
   type ModalOverlayProps,
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
+import { cx } from '../../utils/cx';
 
 export { ModalTrigger };
 
@@ -33,13 +34,13 @@ export function ModalOverlay({
     <AriaModalOverlay
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           // No z-index: the portal is last in <body>, so it paints above the page and earlier popovers.
           'fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
           layout,
           'transition-opacity duration-(--duration-medium) ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:ease-exit',
           cn,
-        ].join(' '),
+        ),
       )}
     />
   );
@@ -69,13 +70,13 @@ export function ModalContainer({
     <AriaModal
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'flex max-h-full w-full flex-col overflow-hidden bg-overlay text-primary shadow-4 outline-none',
           shape,
           motion,
           size === 'none' ? '' : sizes[size],
           cn,
-        ].join(' '),
+        ),
       )}
     />
   );

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Group, Input as AriaInput, type InputProps as AriaInputProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type InputVariant = 'outline' | 'filled' | 'underlined';
 export type InputSize = 'sm' | 'md' | 'lg';
@@ -81,7 +82,7 @@ export function Input({
   const [h, px] = (insideLabel ? s.inside : s.box).split(' ');
   return (
     <Group
-      className={[
+      className={cx(
         fieldBase,
         'items-center',
         variant !== 'underlined' && `${px} rounded-(--shape-input-container)`,
@@ -89,7 +90,7 @@ export function Input({
         s.icon,
         fieldVariants[variant],
         className,
-      ].join(' ')}
+      )}
     >
       {startContent}
       <div className="flex min-w-0 flex-1 flex-col">

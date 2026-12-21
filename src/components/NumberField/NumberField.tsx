@@ -10,6 +10,7 @@ import { CaretDown, CaretUp, Minus, Plus } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type NumberFieldLayout = 'split' | 'stacked';
 
@@ -76,7 +77,7 @@ export function NumberField({
         </Label>
       )}
       <Group
-        className={[
+        className={cx(
           fieldBase,
           'gap-0! items-stretch p-4 [--pad:5px]',
           s.h,
@@ -87,7 +88,7 @@ export function NumberField({
             ? '[--radius-outer:0px]'
             : 'rounded-(--shape-number-field-field) [--radius-outer:var(--shape-number-field-field)]',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {!hideStepper && split && (
           <Button slot="decrement" className={`${stepButton} aspect-square bg-tertiary`}>

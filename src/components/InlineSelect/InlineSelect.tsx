@@ -9,6 +9,7 @@ import {
 import { CaretUpDown } from 'lucevias';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
+import { cx } from '../../utils/cx';
 
 export interface InlineSelectProps<T extends object, M extends 'single' | 'multiple' = 'single'>
   extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'> {
@@ -44,12 +45,12 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
   return (
     <AriaSelect {...(props as AriaSelectProps<T, M>)} className={`inline-flex self-start ${className ?? ''}`}>
       <AriaButton
-        className={[
+        className={cx(
           'group inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-inline-select-trigger-container) px-4 py-2 text-p2 font-medium text-secondary outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-hovered:bg-state-hover data-hovered:text-primary data-pressed:bg-state-pressed data-focus-visible:focus-ring data-focus-visible:text-primary',
           'data-pressed:text-primary data-open:bg-state-hover data-open:text-primary data-disabled:bg-transparent data-disabled:text-disabled',
-        ].join(' ')}
+        )}
       >
         {startContent && (
           <span aria-hidden className="flex shrink-0 [&_svg]:size-20">

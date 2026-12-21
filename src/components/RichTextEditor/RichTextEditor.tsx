@@ -45,6 +45,7 @@ import { ToggleButton } from '../ToggleButton/ToggleButton';
 import { ScrollShadow } from '../ScrollShadow/ScrollShadow';
 import { Toolbar } from '../Toolbar/Toolbar';
 import { Tooltip } from '../Tooltip/Tooltip';
+import { cx } from '../../utils/cx';
 
 export type RichTextEditorVariant = 'primary' | 'secondary';
 
@@ -714,7 +715,7 @@ const shell: Record<RichTextEditorVariant, string> = {
 };
 
 // Content styling from the Figma anatomy: H5 headings, 3 px quote rule, bg/tertiary code on the code-block shape.
-const content = [
+const content = cx(
   '[&_.ProseMirror]:min-h-(--rte-min) [&_.ProseMirror]:px-16 [&_.ProseMirror]:py-12 [&_.ProseMirror]:text-p2 [&_.ProseMirror]:text-primary [&_.ProseMirror]:outline-none',
   '[&_.ProseMirror>*+*]:mt-8 [&_.ProseMirror_li>*+*]:mt-4',
   '[&_h1]:font-heading [&_h1]:text-h4 [&_h2]:font-heading [&_h2]:text-h5 [&_h3]:text-p1 [&_h3]:font-semibold',
@@ -725,7 +726,7 @@ const content = [
   '[&_code]:font-code [&_code]:text-c1 [&_:not(pre)>code]:rounded-4 [&_:not(pre)>code]:bg-tertiary [&_:not(pre)>code]:px-4',
   '[&_.is-editor-empty]:before:pointer-events-none [&_.is-editor-empty]:before:float-left [&_.is-editor-empty]:before:h-0 [&_.is-editor-empty]:before:text-placeholder [&_.is-editor-empty]:before:content-[attr(data-placeholder)]',
   'group-data-disabled:[&_.ProseMirror]:text-disabled group-data-disabled:[&_.is-editor-empty]:before:text-disabled',
-].join(' ');
+);
 
 const fmt = new Intl.NumberFormat('en-US');
 
@@ -836,13 +837,13 @@ function RichTextEditorRoot({
           {label && <Label isRequired={isRequired}>{label}</Label>}
           <div
             data-invalid={isInvalid || undefined}
-            className={[
+            className={cx(
               'overflow-hidden border rounded-(--shape-rich-text-editor-container)',
               'transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
               'has-[.ProseMirror-focused]:border-focus has-[.ProseMirror-focused]:outline-1 has-[.ProseMirror-focused]:-outline-offset-1 has-[.ProseMirror-focused]:outline-(--border-color-focus)',
               'data-invalid:border-status-danger group-data-disabled:shadow-none',
               shell[variant],
-            ].join(' ')}
+            )}
           >
             {toolbar && (
               <RteToolbar

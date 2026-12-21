@@ -12,6 +12,7 @@ import { X } from 'lucevias';
 import { chipClasses, chipRemoveClasses, type ChipColor, type ChipSize, type ChipVariant } from '../Chip/Chip';
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type TagGroupSize = Exclude<ChipSize, 'lg'>;
 
@@ -70,7 +71,7 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
       textValue={typeof children === 'string' ? children : undefined}
       {...props}
       className={({ isSelected, allowsRemoving }) =>
-        [
+        cx(
           chipClasses(isSelected ? 'solid' : variant, color, size),
           'cursor-default data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
           // A new tag pops in; a pressed one squeezes. The chip's own transition list already covers colours.
@@ -78,7 +79,7 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
           // Remove button is 16: equal gap above and to its right (sm 4, md 8).
           allowsRemoving ? (size === 'sm' ? 'pr-4!' : 'pr-8!') : '',
           className,
-        ].join(' ')
+        )
       }
     >
       {({ allowsRemoving }) => (

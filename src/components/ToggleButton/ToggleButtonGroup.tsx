@@ -4,6 +4,7 @@ import {
   composeRenderProps,
 } from 'react-aria-components';
 import { ToggleGroupContext, type ToggleButtonSize, type ToggleButtonVariant } from './ToggleButton';
+import { cx } from '../../utils/cx';
 
 export interface ToggleButtonGroupProps extends AriaToggleButtonGroupProps {
   /** Figma "Attached": ghost toggles inside one bordered container (true) or spaced outline toggles (false). */
@@ -36,11 +37,11 @@ export function ToggleButtonGroup({
         {...props}
         orientation={orientation}
         className={composeRenderProps(className, (cn) =>
-          [
+          cx(
             'inline-flex',
             isAttached ? attached[orientation] : `gap-8 ${orientation === 'vertical' ? 'flex-col' : ''}`,
             cn,
-          ].join(' '),
+          ),
         )}
       />
     </ToggleGroupContext>

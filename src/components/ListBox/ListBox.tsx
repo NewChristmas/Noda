@@ -14,6 +14,7 @@ import { Check } from 'lucevias';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type ListBoxVariant = 'plain' | 'bordered';
 export type ListBoxSize = 'sm' | 'md';
@@ -60,13 +61,11 @@ export function ListBox<T extends object>({
               <EmptyState variant="no-results" size="sm" title={emptyLabel} />
             ))
         }
-        className={[
+        className={cx(
           `flex max-h-[inherit] flex-col overflow-auto p-4 outline-none ${size === 'sm' ? 'gap-4' : 'gap-2'}`,
           variant === 'bordered' && 'rounded-(--shape-list-box-container) border border-secondary bg-primary',
           className,
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        )}
       />
     </SizeContext.Provider>
   );
@@ -93,7 +92,7 @@ export function ListBoxItem({ children, description, startContent, className, ..
       {...props}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
-        [
+        cx(
           'flex w-full cursor-default items-center gap-8 px-12 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
@@ -101,7 +100,7 @@ export function ListBoxItem({ children, description, startContent, className, ..
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
           isSelected && !isDisabled ? 'bg-state-selected' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ selectionMode, isSelected, isHovered, isDisabled }) => (

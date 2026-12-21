@@ -18,6 +18,7 @@ import { CaretDown } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type AddonType = 'text' | 'icon' | 'select' | 'button';
 
@@ -142,13 +143,13 @@ export function InputGroup({
         </Label>
       )}
       <Group
-        className={[
+        className={cx(
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
           variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {slots.filter((e) => e.type === Prefix).map(place)}
         <Input placeholder={placeholder} className={`${fieldText} px-12`} />

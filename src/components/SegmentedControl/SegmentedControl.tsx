@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, type Key } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { Radio, RadioGroup, composeRenderProps, type RadioGroupProps, type RadioProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg';
 export type SegmentedControlVariant = 'default' | 'ghost';
@@ -74,14 +75,14 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
     <Radio
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/segment relative isolate flex min-w-0 flex-1 cursor-default items-center justify-center gap-4 whitespace-nowrap outline-none',
           'text-secondary transition-[color,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-selected:text-primary data-hovered:not-data-selected:not-data-disabled:bg-state-hover data-hovered:not-data-selected:not-data-disabled:text-primary',
           'data-disabled:text-disabled data-disabled:data-selected:text-disabled data-focus-visible:focus-ring',
           item[size],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {(rp) => (

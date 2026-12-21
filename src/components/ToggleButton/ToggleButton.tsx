@@ -4,6 +4,7 @@ import {
   type ToggleButtonProps as AriaToggleButtonProps,
   composeRenderProps,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ToggleButtonVariant = 'outline' | 'ghost';
 export type ToggleButtonSize = 'sm' | 'md' | 'lg';
@@ -39,7 +40,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, ...props }:
     <AriaToggleButton
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-toggle-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
@@ -48,7 +49,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, ...props }:
           variants[v],
           isIconOnly ? sizes[s].icon : sizes[s].label,
           cn,
-        ].join(' '),
+        ),
       )}
     />
   );

@@ -12,6 +12,7 @@ import { CalendarBlank } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 /** Segment radii from the shape tokens. Shared by Date Field, Date Range Field, Time Field and (later) Date Picker. */
 export const segmentRadius = {
@@ -108,7 +109,7 @@ export function DateFieldBody({
       ref={chromeRef}
       isInvalid={isInvalid}
       isDisabled={isDisabled}
-      className={[
+      className={cx(
         fieldBase,
         'items-center',
         variant !== 'underlined' && `${px} ${fieldRadius}`,
@@ -116,7 +117,7 @@ export function DateFieldBody({
         s.icon,
         s.text,
         fieldVariants[variant],
-      ].join(' ')}
+      )}
     >
       <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled">{inner}</div>
       {endContent}

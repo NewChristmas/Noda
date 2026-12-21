@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { Button, Link, composeRenderProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ListItemLines = 1 | 2 | 3;
 export type ListVariant = 'plain' | 'inset';
@@ -69,14 +70,14 @@ export function ListItem({
   const base = `relative flex w-full items-center gap-16 px-16 py-8 text-start outline-none ${heights[lines]}`;
   const surface = isSelected ? 'bg-accent-subtle' : 'bg-primary';
   const interactive = composeRenderProps(className, (cn) =>
-    [
+    cx(
       base,
       surface,
       'cursor-default transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
       'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:cursor-not-allowed',
       isDisabled ? '' : 'data-hovered:state-hover data-pressed:state-pressed',
       cn,
-    ].join(' '),
+    ),
   );
   const aria = { 'aria-current': isSelected ? ('true' as const) : undefined };
   return (

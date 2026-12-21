@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { Notification, NotificationAnchor } from '../Notification/Notification';
+import { cx } from '../../utils/cx';
 
 export interface TabBarProps {
   /** Accessible name of the `<nav>` landmark (default "Sections"). */
@@ -64,14 +65,14 @@ export function TabBarItem({ icon, isSelected, notification, children, ...props 
       <AriaLink
         {...props}
         aria-current={isSelected ? 'page' : undefined}
-        className={[
+        className={cx(
           'flex cursor-pointer flex-col items-center justify-center gap-4 text-c1 outline-none [&_svg]:size-28',
           labels ? 'h-64 nested-radius' : 'h-48 rounded-(--shape-tab-container-pill)',
           'transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring',
           isSelected
             ? 'bg-accent-muted font-medium text-primary'
             : 'font-medium text-secondary data-hovered:bg-state-hover data-hovered:text-primary',
-        ].join(' ')}
+        )}
       >
         {shown ? (
           <NotificationAnchor

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Check, X } from 'lucevias';
 import { Switch as AriaSwitch, composeRenderProps, type SwitchProps as AriaSwitchProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type SwitchSize = 'sm' | 'md' | 'lg';
 
@@ -60,11 +61,11 @@ export function Switch({
     <AriaSwitch
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/sw inline-flex cursor-default items-start gap-8 rounded-(--shape-switch-container) outline-none',
           labelPlacement === 'start' ? 'flex-row-reverse justify-end' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isPressed, isDisabled, isFocusVisible }) => {

@@ -1,4 +1,5 @@
 import { cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from 'react';
+import { cx } from '../../utils/cx';
 
 export type BubbleVariant = 'default' | 'secondary' | 'muted' | 'tinted' | 'outline' | 'ghost' | 'destructive';
 
@@ -23,7 +24,7 @@ export function Bubble({ variant = 'default', align = 'start', className = '', .
   );
 }
 
-const content = [
+const content = cx(
   'w-fit max-w-full min-w-0 overflow-hidden rounded-(--shape-bubble-container) border border-transparent px-12 py-8 text-p2 wrap-break-word group-data-[align=end]/bubble:self-end',
   'group-data-[variant=default]/bubble:bg-accent group-data-[variant=default]/bubble:text-on-color',
   'group-data-[variant=secondary]/bubble:bg-secondary group-data-[variant=secondary]/bubble:text-primary',
@@ -34,7 +35,7 @@ const content = [
   'group-data-[variant=destructive]/bubble:bg-status-danger-subtle group-data-[variant=destructive]/bubble:text-status-danger',
   // Pressable bubbles (`render={<button />}` or `<a />`): state layer and focus ring, no layout change.
   '[&:is(button,a)]:cursor-default [&:is(button,a)]:text-left [&:is(button,a)]:outline-none [&:is(button,a)]:transition-[background-color] [&:is(button,a)]:duration-(--duration-fast) [&:is(button,a)]:hover:state-hover [&:is(button,a)]:active:state-pressed [&:is(button,a)]:focus-visible:focus-ring',
-].join(' ');
+);
 
 export interface BubbleContentProps extends ComponentPropsWithoutRef<'div'> {
   /** Render as another element, for example `<button type="button" />` or `<a href="..." />`. Its props are merged. */

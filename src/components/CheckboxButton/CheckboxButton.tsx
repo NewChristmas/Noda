@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type CheckboxButtonLayout = 'row' | 'card';
 
@@ -40,9 +41,7 @@ export function CheckboxButton({
   return (
     <AriaCheckbox
       {...props}
-      className={composeRenderProps(className, (cn) =>
-        [card, layout === 'card' ? 'flex-col' : 'items-start', cn].join(' '),
-      )}
+      className={composeRenderProps(className, (cn) => cx(card, layout === 'card' ? 'flex-col' : 'items-start', cn))}
     >
       {composeRenderProps(children, (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isInvalid }) => (
         <>
@@ -88,10 +87,7 @@ export function CheckboxButtonGroup({
   ...props
 }: CheckboxButtonGroupProps) {
   return (
-    <AriaCheckboxGroup
-      {...props}
-      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
-    >
+    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}>
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}

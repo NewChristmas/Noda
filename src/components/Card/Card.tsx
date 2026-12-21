@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type CardVariant = 'outline' | 'filled' | 'elevated';
 export type CardOrientation = 'vertical' | 'horizontal';
@@ -34,7 +35,7 @@ export function Card({
       {...props}
       data-selected={isSelected || undefined}
       data-orientation={orientation}
-      className={[
+      className={cx(
         'group/card relative flex overflow-hidden rounded-(--shape-card-container) text-primary',
         'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         orientation === 'vertical' ? 'flex-col' : 'flex-row',
@@ -44,7 +45,7 @@ export function Card({
           : '',
         isSelected ? 'border-accent bg-accent-subtle' : '',
         className,
-      ].join(' ')}
+      )}
     />
   );
 }

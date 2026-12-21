@@ -2,6 +2,7 @@ import { createContext, useContext, useId, useState, type ReactNode } from 'reac
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Button, composeRenderProps, type ButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, DotsThree } from 'lucevias';
+import { cx } from '../../utils/cx';
 
 export type PaginationVariant = 'pages' | 'compact';
 export type PaginationSize = 'sm' | 'md';
@@ -128,14 +129,14 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
       {...aria}
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           base,
           'relative isolate cursor-default px-8 outline-none transition-[background-color,color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring',
           isSelected
             ? 'text-on-color'
             : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {isSelected && (

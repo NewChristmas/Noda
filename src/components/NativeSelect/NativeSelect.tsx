@@ -4,6 +4,7 @@ import { CaretUpDown, WarningCircle } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'className'> {
   label?: ReactNode;
@@ -57,14 +58,14 @@ export function NativeSelect({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={[
+        className={cx(
           fieldBase,
           'relative items-center',
           variant !== 'underlined' && `${px} rounded-(--shape-native-select-field)`,
           h,
           s.icon,
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {startContent}
         <select

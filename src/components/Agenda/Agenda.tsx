@@ -17,6 +17,7 @@ import { CaretLeft, CaretRight, Plus } from 'lucevias';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { SegmentedControl, SegmentedControlItem } from '../SegmentedControl/SegmentedControl';
+import { cx } from '../../utils/cx';
 
 export type AgendaView = 'day' | 'week' | 'month';
 export type AgendaColor = 'blue' | 'green' | 'orange' | 'red' | 'purple';
@@ -166,7 +167,7 @@ export function AgendaEvent({
       onChange={onChange}
       style={style}
       data-short={short || undefined}
-      className={[
+      className={cx(
         'group/ev absolute flex overflow-hidden rounded-(--shape-agenda-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
         short ? 'items-center gap-4 py-2' : 'flex-col gap-2 py-4',
         status === 'confirmed'
@@ -177,7 +178,7 @@ export function AgendaEvent({
         isPast ? 'opacity-55' : '',
         editable ? 'cursor-grab' : '',
         isDragging ? 'opacity-40' : '',
-      ].join(' ')}
+      )}
     >
       <span
         className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-tertiary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}
@@ -218,7 +219,7 @@ export function AgendaAllDayEvent({
       isSelected={isSelected}
       onChange={onChange}
       style={style}
-      className={[
+      className={cx(
         'group/ev flex h-24 min-w-0 items-center rounded-(--shape-agenda-all-day-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
         status === 'confirmed'
           ? h.allDay
@@ -226,7 +227,7 @@ export function AgendaAllDayEvent({
             ? `border border-dashed bg-primary ${h.dash}`
             : 'border border-primary bg-primary',
         className,
-      ].join(' ')}
+      )}
     >
       <span
         className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-tertiary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}

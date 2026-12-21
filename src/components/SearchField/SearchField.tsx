@@ -8,6 +8,7 @@ import {
 import { MagnifyingGlass } from 'lucevias';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { fieldBase, fieldText, fieldVariants, type InputSize } from '../Input/Input';
+import { cx } from '../../utils/cx';
 
 export type SearchFieldVariant = 'filled' | 'outline';
 
@@ -46,14 +47,14 @@ export function SearchField({
           <Group
             isDisabled={isDisabled}
             isInvalid={isInvalid}
-            className={[
+            className={cx(
               fieldBase,
               'items-center rounded-(--shape-search-field-container)',
               s.box,
               s.icon,
               s.text,
               fieldVariants[variant],
-            ].join(' ')}
+            )}
           >
             <MagnifyingGlass aria-hidden />
             <Input

@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type NavbarVariant = 'desktop' | 'mobile';
 
@@ -94,12 +95,12 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
       <AriaLink
         {...props}
         aria-current={isActive ? 'page' : undefined}
-        className={[
+        className={cx(
           'relative flex h-full cursor-pointer items-center rounded-(--shape-navbar-link-container) px-12 text-p2 outline-none',
           'transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-focus-visible:focus-ring data-hovered:text-primary',
           isActive ? 'font-medium text-primary' : 'text-secondary',
-        ].join(' ')}
+        )}
       >
         {children}
         {isActive && (

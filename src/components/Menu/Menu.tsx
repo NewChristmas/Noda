@@ -17,6 +17,7 @@ import { Check, CaretRight } from 'lucevias';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
 import { PopoverSurface, type PopoverSurfaceProps } from '../Popover/Popover';
 import { Separator } from '../Separator/Separator';
+import { cx } from '../../utils/cx';
 
 export { MenuTrigger };
 
@@ -86,7 +87,7 @@ export function MenuItem({
     <AriaMenuItem
       {...props}
       className={composeRenderProps(className, (cn, { isDisabled }) =>
-        [
+        cx(
           'flex w-full cursor-default items-center gap-8 rounded-(--shape-menu-item-container) px-12 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           height[size],
@@ -96,7 +97,7 @@ export function MenuItem({
               ? 'data-focused:bg-status-danger-subtle data-pressed:bg-status-danger-subtle'
               : 'data-focused:bg-state-hover data-pressed:bg-state-pressed',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ selectionMode, isSelected, isFocused, isDisabled, hasSubmenu }) => {

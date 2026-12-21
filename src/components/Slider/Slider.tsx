@@ -9,6 +9,7 @@ import {
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type SliderSize = 'sm' | 'md';
 
@@ -62,10 +63,10 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
     <AriaSlider
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/slider grid w-full grid-cols-[1fr_auto] gap-8 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:grid-cols-[auto_auto] data-[orientation=vertical]:grid-rows-[auto_auto_1fr] data-[orientation=vertical]:justify-items-start',
           cn,
-        ].join(' '),
+        ),
       )}
       style={({ state }) =>
         ({ '--inset': `${(state.values.length > 1 ? s.range : s.single).inset}px` }) as CSSProperties

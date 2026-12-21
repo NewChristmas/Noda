@@ -21,6 +21,7 @@ import {
 } from 'react-aria-components';
 import { CaretRight, File, Folder, FolderOpen } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
+import { cx } from '../../utils/cx';
 
 export type TreeSize = 'sm' | 'md' | 'lg';
 
@@ -251,7 +252,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
       {...props}
       textValue={textValue ?? title}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
-        [
+        cx(
           'group relative flex cursor-default items-center rounded-(--shape-tree-item-container) pe-8 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
@@ -259,7 +260,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
           isDisabled ? 'text-disabled' : 'data-hovered:bg-state-hover',
           isSelected && !isDisabled ? 'bg-accent-subtle' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       <TreeItemContent>

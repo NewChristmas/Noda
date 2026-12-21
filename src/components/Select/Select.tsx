@@ -20,6 +20,7 @@ import {
 import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
+import { cx } from '../../utils/cx';
 
 export interface SelectProps<T extends object, M extends 'single' | 'multiple' = 'single'>
   extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'> {
@@ -94,7 +95,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
           <AriaButton
             data-invalid={isInvalid || undefined}
             className={composeRenderProps('', () =>
-              [
+              cx(
                 fieldBase,
                 'w-full cursor-default items-center text-left',
                 variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
@@ -103,7 +104,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
                 buttonFieldVariants[variant],
 
                 isOpen && fieldOpen[variant],
-              ].join(' '),
+              ),
             )}
           >
             {startContent}
