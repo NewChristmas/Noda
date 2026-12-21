@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NumberField } from './NumberField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Number Field',
@@ -64,4 +65,22 @@ export const CurrencyWithUnit: Story = {
 
 export const MinMax: Story = {
   args: { label: 'Guests', defaultValue: 1, minValue: 1, maxValue: 4, description: '1 to 4 guests.' },
+};
+
+export const NumberFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const input = c.getByRole('textbox', { name: 'Quantity' });
+    await userEvent.click(c.getByRole('button', { name: /Increase/ }));
+    await expect(input).toHaveValue('3');
+    await expect(args.onChange).toHaveBeenLastCalledWith(3);
+    await userEvent.click(c.getByRole('button', { name: /Decrease/ }));
+    await userEvent.click(c.getByRole('button', { name: /Decrease/ }));
+    await expect(input).toHaveValue('1');
+    await userEvent.click(input);
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(input).toHaveValue('2');
+  },
 };

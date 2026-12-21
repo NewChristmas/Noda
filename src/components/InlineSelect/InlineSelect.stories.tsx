@@ -3,6 +3,7 @@ import { Buildings } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { ListBoxItem } from '../ListBox/ListBox';
 import { InlineSelect } from './InlineSelect';
+import { expect, fn, screen, userEvent, within, type Mock } from 'storybook/test';
 
 const meta = {
   title: 'Selection/Inline Select',
@@ -46,4 +47,18 @@ export const InSentence: Story = {
   render: (args) => (
     <p className="text-p2 text-secondary">Showing reports for <InlineSelect {...args}>{options}</InlineSelect> this month.</p>
   ),
+};
+
+export const InlineSelectInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onSelectionChange: fn() },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: /Workspace|Northwind/ });
+    await expect(trigger).toHaveTextContent('Northwind Labs');
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole('option', { name: /Acme Corp/ }));
+    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('acme');
+    await expect(trigger).toHaveTextContent('Acme Corp');
+  },
 };

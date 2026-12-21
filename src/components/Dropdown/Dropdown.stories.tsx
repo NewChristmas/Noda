@@ -4,6 +4,7 @@ import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { MenuItem, MenuSeparator } from '../Menu/Menu';
 import { Dropdown, type DropdownPlacement } from './Dropdown';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Dropdown',
@@ -66,4 +67,15 @@ export const IconButtonTrigger: Story = {
       {menu}
     </Dropdown>
   ),
+};
+
+export const DropdownInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Card/ }));
+    const menu = await screen.findByRole('menu');
+    await userEvent.click(within(menu).getByRole('menuitem', { name: /Copy number/ }));
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  },
 };

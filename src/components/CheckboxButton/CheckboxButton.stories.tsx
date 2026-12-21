@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CreditCard, Cloud, Lightning } from 'lucevias';
 import { CheckboxButton, CheckboxButtonGroup } from './CheckboxButton';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Checkbox Button',
@@ -52,4 +53,17 @@ export const GroupGrid: StoryObj<typeof CheckboxButtonGroup> = {
       </CheckboxButtonGroup>
     </div>
   ),
+};
+
+export const CheckboxButtonInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: /Debit card/ });
+    await userEvent.click(box);
+    await expect(box).toBeChecked();
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
+    await userEvent.click(box);
+    await expect(box).not.toBeChecked();
+  },
 };

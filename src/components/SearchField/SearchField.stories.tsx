@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SearchField } from './SearchField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const kbd = <kbd className="rounded-4 bg-tertiary px-4 text-c2 text-secondary">⌘K</kbd>;
 
@@ -42,4 +43,16 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+export const SearchFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn(), onSubmit: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('searchbox', { name: 'Search transactions' });
+    await userEvent.type(input, 'coffee{Enter}');
+    await expect(args.onSubmit).toHaveBeenCalledWith('coffee');
+    await userEvent.keyboard('{Escape}');
+    await expect(input).toHaveValue('');
+  },
 };

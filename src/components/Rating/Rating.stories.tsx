@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Rating, type RatingIcon, type RatingSize } from './Rating';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Rating',
@@ -32,4 +33,26 @@ export const AllSizes: Story = {
       )}
     </div>
   ),
+};
+
+export const RatingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('radio', { name: '4 stars' })).toBeChecked();
+    await userEvent.click(c.getByRole('radio', { name: '2 stars' }));
+    await expect(c.getByRole('radio', { name: '2 stars' })).toBeChecked();
+    await expect(args.onChange).toHaveBeenLastCalledWith(2);
+  },
+};
+
+export const RatingReadOnlyInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isReadOnly: true, defaultValue: 3 },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.queryByRole('radio')).toBeNull();
+    await expect(c.getByRole('img')).toBeInTheDocument();
+  },
 };

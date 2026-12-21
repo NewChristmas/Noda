@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio, RadioGroup, type RadioSize } from './Radio';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Radio',
@@ -38,3 +39,18 @@ export const AllStates: Story = {
 export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Choose a period.' } };
 
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
+
+export const RadioInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const radios = c.getAllByRole('radio');
+    await expect(c.getByRole('radio', { checked: true })).toBe(radios[0]);
+    await userEvent.click(radios[1]);
+    await expect(radios[1]).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(c.getByRole('radio', { checked: true })).not.toBe(radios[1]);
+  },
+};

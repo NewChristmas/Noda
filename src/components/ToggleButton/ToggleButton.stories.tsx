@@ -4,6 +4,7 @@ import { Tooltip, TooltipTrigger } from 'react-aria-components';
 import { Heart, TextB, TextItalic, TextUnderline } from 'lucevias';
 import { ToggleButton } from './ToggleButton';
 import { ToggleButtonGroup } from './ToggleButtonGroup';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Toggle Button',
@@ -83,5 +84,19 @@ export const Controlled: Story = {
   render: () => {
     const [on, setOn] = useState(false);
     return <ToggleButton isSelected={on} onChange={setOn}>{on ? 'On' : 'Off'}</ToggleButton>;
+  },
+};
+
+export const ToggleButtonInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Grid view' });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
   },
 };

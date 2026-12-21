@@ -4,6 +4,7 @@ import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { HoverCard } from './HoverCard';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Hover Card',
@@ -76,3 +77,17 @@ export const Top: Story = { ...open(profile, '@anna.k'), args: { placement: 'top
 export const Left: Story = { ...open(profile, '@anna.k'), args: { placement: 'left' } };
 export const Right: Story = { ...open(profile, '@anna.k'), args: { placement: 'right' } };
 export const NoArrow: Story = { ...open(profile, '@anna.k'), args: { showArrow: false } };
+
+export const HoverCardInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link', { name: '@anna.k' });
+    // Keyboard focus opens the card after the delay; moving focus away closes it.
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await screen.findByRole('button', { name: 'Follow' }, { timeout: 3000 });
+    link.blur();
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Follow' })).toBeNull(), { timeout: 3000 });
+  },
+};

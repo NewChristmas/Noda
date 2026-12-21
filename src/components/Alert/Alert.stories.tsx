@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, type AlertColor, type AlertVariant } from './Alert';
 import { Button } from '../Button/Button';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Feedback/Alert',
@@ -49,3 +50,12 @@ export const WithActions: Story = {
 export const Closable: Story = { args: { color: 'success', title: 'Transfer sent', description: '12 500 ₽ was sent to Anna K.', isClosable: true } };
 
 export const Small: Story = { args: { size: 'sm', color: 'warning', title: 'Limit almost reached', description: 'You have used 90 % of your monthly limit.', isClosable: true } };
+
+export const AlertCloseInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isClosable: true, onClose: fn() },
+  play: async ({ canvasElement, args }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Dismiss' }));
+    await expect(args.onClose).toHaveBeenCalledTimes(1);
+  },
+};

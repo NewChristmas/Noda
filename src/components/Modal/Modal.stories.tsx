@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button/Button';
 import { Modal, ModalBody, ModalFooter, ModalHeader, ModalTrigger, type ModalSize } from './Modal';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Modal',
@@ -61,3 +62,25 @@ export const WithExtraAction: Story = open('md', { extra: true });
 export const WithoutDescription: Story = open('md', { description: false });
 export const WithoutCloseButton: Story = open('md', { hideCloseButton: true });
 export const WithoutFooter: Story = open('md', { footer: false });
+
+export const ModalInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Open modal' });
+    await userEvent.click(trigger);
+    const dialog = await screen.findByRole('dialog');
+    await expect(dialog).toHaveTextContent('Close the account?');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    // Escape and the close button also close it; focus returns to the trigger.
+    await userEvent.click(trigger);
+    await screen.findByRole('dialog');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await expect(trigger).toHaveFocus();
+    await userEvent.click(trigger);
+    await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};

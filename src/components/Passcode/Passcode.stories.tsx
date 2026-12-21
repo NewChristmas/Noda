@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Passcode, type PasscodeState } from './Passcode';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Passcode',
@@ -37,3 +38,30 @@ export const Flow: Story = {
 };
 
 export const Locked: Story = { args: { state: 'locked', message: 'Too many tries. Wait 30 seconds' } };
+
+export const PasscodeInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onComplete: fn(), onBiometric: fn(), onForgot: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: '1' }));
+    await userEvent.click(c.getByRole('button', { name: '2' }));
+    await expect(c.getByRole('img', { name: '2 of 4 digits entered' })).toBeInTheDocument();
+    await userEvent.click(c.getByRole('button', { name: 'Delete' }));
+    await expect(c.getByRole('img', { name: '1 of 4 digits entered' })).toBeInTheDocument();
+    for (const d of ['3', '4', '0']) await userEvent.click(c.getByRole('button', { name: d }));
+    await expect(args.onComplete).toHaveBeenCalledWith('1340');
+    await userEvent.click(c.getByRole('button', { name: 'Use biometrics' }));
+    await expect(args.onBiometric).toHaveBeenCalledTimes(1);
+    await userEvent.click(c.getByRole('button', { name: 'Forgot passcode?' }));
+    await expect(args.onForgot).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const PasscodeLockedInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { state: 'locked', onComplete: fn() },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: '1' })).toBeDisabled();
+  },
+};

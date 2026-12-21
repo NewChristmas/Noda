@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TextArea, type TextAreaProps } from './TextArea';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Text Area',
@@ -68,3 +69,14 @@ export const AutoGrow: Story = {
 };
 
 export const WithLabelInfo: Story = { args: { labelInfo: 'Visible to the support team only.' } };
+
+export const TextAreaInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const area = within(canvasElement).getByRole('textbox', { name: 'Label' });
+    await userEvent.type(area, 'First line{Enter}Second');
+    await expect(area).toHaveValue('First line\nSecond');
+    await expect(args.onChange).toHaveBeenLastCalledWith('First line\nSecond');
+  },
+};

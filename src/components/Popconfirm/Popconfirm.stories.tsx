@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button/Button';
 import { Popconfirm } from './Popconfirm';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Popconfirm',
@@ -32,3 +33,23 @@ export const Bottom: Story = open({ placement: 'bottom' });
 export const Left: Story = open({ placement: 'left' });
 export const Right: Story = open({ placement: 'right' });
 export const TitleOnly: Story = open({ description: undefined, icon: false });
+
+export const PopconfirmInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { onConfirm: fn(), onCancel: fn() },
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Delete' });
+    await userEvent.click(trigger);
+    let dialog = await screen.findByRole('dialog');
+    await expect(dialog).toHaveTextContent('Delete this template?');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await expect(args.onCancel).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(trigger);
+    dialog = await screen.findByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
+    await expect(args.onConfirm).toHaveBeenCalledTimes(1);
+    await expect(args.onCancel).toHaveBeenCalledTimes(1);
+  },
+};

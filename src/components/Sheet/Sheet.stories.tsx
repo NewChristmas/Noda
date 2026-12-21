@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button/Button';
 import { Sheet, SheetTrigger, type SheetDetent, type SheetVariant } from './Sheet';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Sheet',
@@ -66,3 +67,14 @@ export const InsetFit: Story = open('inset', ['fit']);
 export const MediumAndLarge: Story = open('attached', ['medium', 'large']);
 export const WithoutHandle: Story = open('attached', ['medium'], { isDraggable: false });
 export const WithoutFooter: Story = open('attached', ['medium'], {}, false);
+
+export const SheetInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open sheet' }));
+    await screen.findByRole('dialog');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};

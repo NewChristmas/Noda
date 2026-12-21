@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip, type ChipColor, type ChipSize, type ChipVariant } from './Chip';
 import { Tag } from 'lucevias';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const colors: ChipColor[] = ['default', 'blue', 'teal', 'green', 'lime', 'yellow', 'orange', 'red', 'magenta', 'purple', 'indigo'];
 
@@ -47,3 +48,16 @@ export const Sizes: Story = {
 export const Removable: Story = { args: { children: 'anna@mail.com', onRemove: () => {} } };
 export const Pressable: Story = { args: { children: 'Last 30 days', onPress: () => {} } };
 export const Disabled: Story = { args: { children: 'Disabled', onPress: () => {}, onRemove: () => {}, isDisabled: true } };
+
+export const ChipInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onPress: fn(), onRemove: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: 'Design' }));
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    await userEvent.click(c.getByRole('button', { name: 'Remove Design' }));
+    await expect(args.onRemove).toHaveBeenCalledTimes(1);
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+  },
+};

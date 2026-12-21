@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ResponsiveDialog } from './ResponsiveDialog';
 import { Button } from '../Button/Button';
 import { ModalTrigger } from '../Modal/Modal';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Responsive Dialog',
@@ -24,4 +25,16 @@ export const Playground: Story = {
       </ResponsiveDialog>
     </ModalTrigger>
   ),
+};
+
+export const ResponsiveDialogInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Rename' }));
+    const dialog = await screen.findByRole('dialog');
+    await expect(dialog).toHaveTextContent('Rename list');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
 };

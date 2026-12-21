@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CreditCard, Cloud, Lightning } from 'lucevias';
 import { RadioButton, RadioButtonGroup, type RadioButtonProps } from './RadioButton';
+import { expect, userEvent, within } from 'storybook/test';
 
 type Args = RadioButtonProps & { isSelected?: boolean };
 
@@ -60,4 +61,22 @@ export const GroupGrid: StoryObj<typeof RadioButtonGroup> = {
       </RadioButtonGroup>
     </div>
   ),
+};
+
+export const RadioButtonInteraction: StoryObj<typeof RadioButtonGroup> = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="w-320">
+      <RadioButtonGroup label="Cards" defaultValue="debit">
+        {cards.map((c) => <RadioButton key={c.value} value={c.value} description={c.description} icon={c.icon}>{c.label}</RadioButton>)}
+      </RadioButtonGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('radio', { name: /Debit card/ })).toBeChecked();
+    await userEvent.click(c.getByRole('radio', { name: /Credit card/ }));
+    await expect(c.getByRole('radio', { name: /Credit card/ })).toBeChecked();
+    await expect(c.getByRole('radio', { name: /Debit card/ })).not.toBeChecked();
+  },
 };

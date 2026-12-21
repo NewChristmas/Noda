@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Accordion, AccordionItem } from './Accordion';
 import { Clock } from 'lucevias';
+import { expect, userEvent, within } from 'storybook/test';
 
 const icon = <Clock aria-hidden />;
 
@@ -64,4 +65,31 @@ export const BouncyGroupedList: Story = {
       ))}
     </Accordion>
   ),
+};
+
+export const AccordionInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const [first, second] = within(canvasElement).getAllByRole('button');
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(second);
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+    // Single mode: opening one item closes the other.
+    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(second);
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+  },
+};
+
+export const AccordionMultipleInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { allowsMultipleExpanded: true, defaultExpandedKeys: [] },
+  play: async ({ canvasElement }) => {
+    const [first, second] = within(canvasElement).getAllByRole('button');
+    await userEvent.click(first);
+    await userEvent.click(second);
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+  },
 };

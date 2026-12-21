@@ -4,6 +4,7 @@ import type { Selection } from 'react-aria-components';
 import { Copy, Eye, Trash, Link } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Menu, MenuItem, MenuPopover, MenuSection, MenuSeparator, MenuSubmenu, MenuTrigger, type MenuProps } from './Menu';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Menu',
@@ -105,5 +106,26 @@ export const Controlled: Story = {
         </MenuPopover>
       </MenuTrigger>
     );
+  },
+};
+
+export const MenuInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { onAction: fn() },
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Card' });
+    await userEvent.click(trigger);
+    const menu = await screen.findByRole('menu');
+    await expect(within(menu).getByRole('menuitem', { name: /Set limit/ })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(within(menu).getByRole('menuitem', { name: /Show details/ }));
+    await expect(args.onAction).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    // Keyboard: open with Enter, move with arrows, Escape closes.
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    await screen.findByRole('menu');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
   },
 };

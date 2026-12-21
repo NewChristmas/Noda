@@ -4,6 +4,7 @@ import type { Key } from 'react-aria-components';
 import { MagnifyingGlass } from 'lucevias';
 import { ListBoxItem, ListBoxSection } from '../ListBox/ListBox';
 import { ComboBox } from './ComboBox';
+import { expect, fn, screen, userEvent, within, type Mock } from 'storybook/test';
 
 const meta = {
   title: 'Selection/Combo Box',
@@ -62,5 +63,20 @@ export const Controlled: Story = {
   render: (args) => {
     const [key, setKey] = useState<Key | null>('tinkoff');
     return <ComboBox {...args} selectedKey={key} onSelectionChange={setKey}>{options}</ComboBox>;
+  },
+};
+
+export const ComboBoxInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onSelectionChange: fn() },
+  render: (args) => <ComboBox {...args}>{options}</ComboBox>,
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: 'Recipient bank' });
+    await userEvent.type(input, 'Sb');
+    const listbox = await screen.findByRole('listbox');
+    await expect(within(listbox).getAllByRole('option')).toHaveLength(2);
+    await userEvent.click(within(listbox).getByRole('option', { name: 'SBI Bank' }));
+    await expect(input).toHaveValue('SBI Bank');
+    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('sbi');
   },
 };

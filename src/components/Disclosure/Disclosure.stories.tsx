@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Disclosure, DisclosureGroup } from './Disclosure';
+import { expect, userEvent, within } from 'storybook/test';
 
 const body = 'Cashback arrives on the 5th day of the next month, to the card you paid with.';
 
@@ -39,4 +40,17 @@ export const Group: Story = {
       ))}
     </DisclosureGroup>
   ),
+};
+
+export const DisclosureInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultExpanded: false },
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'How is cashback paid?' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Enter}');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  },
 };

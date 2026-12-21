@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SliderField, type SliderFieldProps } from './SliderField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Slider Field',
@@ -51,3 +52,18 @@ export const Settings: Story = {
   ),
 };
 export const Disabled: Story = { args: { isDisabled: true } };
+
+export const SliderFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const thumb = within(canvasElement).getByRole('slider');
+    await expect(thumb).toHaveValue('65');
+    thumb.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(thumb).toHaveValue('64');
+    await expect(args.onChange).toHaveBeenLastCalledWith(64);
+    await userEvent.keyboard('{Home}');
+    await expect(thumb).toHaveValue('0');
+  },
+};

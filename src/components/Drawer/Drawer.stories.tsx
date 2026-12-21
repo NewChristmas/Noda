@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button/Button';
 import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, DrawerTrigger, type DrawerPlacement, type DrawerSize } from './Drawer';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Drawer',
@@ -61,3 +62,19 @@ export const Left: Story = open('left');
 export const Small: Story = open('right', 'sm');
 export const Large: Story = open('right', 'lg');
 export const WithoutFooter: Story = open('right', 'md', false);
+
+export const DrawerInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Open drawer' });
+    await userEvent.click(trigger);
+    const dialog = await screen.findByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Dispute' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(trigger);
+    await screen.findByRole('dialog');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};

@@ -4,6 +4,7 @@ import type { Key } from 'react-aria-components';
 import { CreditCard } from 'lucevias';
 import { ListBoxItem, ListBoxSection } from '../ListBox/ListBox';
 import { Select } from './Select';
+import { expect, fn, screen, userEvent, within, waitFor, type Mock } from 'storybook/test';
 
 const meta = {
   title: 'Selection/Select',
@@ -65,5 +66,22 @@ export const Controlled: Story = {
   render: (args) => {
     const [key, setKey] = useState<Key | null>('mir');
     return <Select {...args} selectedKey={key} onSelectionChange={(k) => setKey(k as Key | null)}>{options}</Select>;
+  },
+};
+
+export const SelectInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onSelectionChange: fn() },
+  render: (args) => <Select {...args}>{options}</Select>,
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: /Account/ });
+    await expect(trigger).toHaveTextContent('Select an account');
+    await userEvent.click(trigger);
+    const listbox = await screen.findByRole('listbox');
+    await expect(within(listbox).getByRole('option', { name: /Old card/ })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(within(listbox).getByRole('option', { name: /Mir/ }));
+    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('mir');
+    await expect(trigger).toHaveTextContent('Mir •• 0712');
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   },
 };

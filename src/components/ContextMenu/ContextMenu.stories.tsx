@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuItem, MenuSection, MenuSeparator, MenuSubmenu } from '../Menu/Menu';
 import { ContextMenu } from './ContextMenu';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Context Menu',
@@ -51,4 +52,16 @@ export const Open: Story = {
       <ContextMenu.Menu aria-label="File actions">{items}</ContextMenu.Menu>
     </ContextMenu>
   ),
+};
+
+export const ContextMenuInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const area = within(canvasElement).getByLabelText(/Report\.pdf/);
+    await userEvent.pointer({ keys: '[MouseRight]', target: area });
+    const menu = await screen.findByRole('menu', { name: 'File actions' });
+    await userEvent.click(within(menu).getByRole('menuitem', { name: /Rename/ }));
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  },
 };

@@ -4,6 +4,7 @@ import { Input } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { TextField, type TextFieldProps } from './TextField';
 import { MagnifyingGlass } from 'lucevias';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Text Field',
@@ -71,3 +72,24 @@ export const StandaloneInput: Story = {
 
 /** Info icon after the label: a focusable button that opens a tooltip. */
 export const WithLabelInfo: Story = { args: { label: 'Card number', labelInfo: 'The 16 digits on the front of your card.' } };
+
+export const TextFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Label' });
+    await userEvent.type(input, 'Hello');
+    await expect(input).toHaveValue('Hello');
+    await expect(args.onChange).toHaveBeenLastCalledWith('Hello');
+    await userEvent.clear(input);
+    await expect(input).toHaveValue('');
+  },
+};
+
+export const TextFieldDisabledInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isDisabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('textbox')).toBeDisabled();
+  },
+};

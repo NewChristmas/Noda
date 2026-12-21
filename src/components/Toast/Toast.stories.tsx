@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components';
 import { Button } from '../Button/Button';
 import { MAX_VISIBLE, toast, ToastRegion, type ToastContent, type ToastType, type ToastVariant } from './Toast';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 type Args = ToastContent & { timeout: number };
 
@@ -90,4 +91,17 @@ export const LoadingToResult: Story = {
       <ToastRegion />
     </>
   ),
+};
+
+export const ToastInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { timeout: 0 },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Show toast' }));
+    const toastEl = await screen.findByRole('alertdialog');
+    await expect(toastEl).toHaveTextContent('Payment sent');
+    await userEvent.click(within(toastEl).getByRole('button', { name: /Close/ }));
+    await waitFor(() => expect(screen.queryByText('Payment sent')).toBeNull());
+  },
 };

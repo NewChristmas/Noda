@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link, type LinkSize } from './Link';
 import { ArrowUpRight, Info } from 'lucevias';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Navigation/Link',
@@ -60,4 +61,15 @@ export const RollOnHover: Story = {
       {['Pricing', 'Docs', 'Changelog', 'Contact'].map((l) => <Link key={l} href={`#${l.toLowerCase()}`} hoverEffect="roll" size="md">{l}</Link>)}
     </nav>
   ),
+};
+
+export const LinkInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onPress: fn() },
+  play: async ({ canvasElement, args }) => {
+    const link = within(canvasElement).getByRole('link', { name: /Pricing/ });
+    await expect(link).toHaveAttribute('href', '#pricing');
+    await userEvent.click(link);
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+  },
 };

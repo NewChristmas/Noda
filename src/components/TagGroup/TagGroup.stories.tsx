@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tag, TagGroup } from './TagGroup';
 import type { ChipColor } from '../Chip/Chip';
+import { expect, userEvent, within } from 'storybook/test';
 
 const items: { id: string; name: string; color: ChipColor }[] = [
   { id: 'groceries', name: 'Groceries', color: 'green' },
@@ -50,3 +51,30 @@ export const Removable: Story = {
 export const Selectable: Story = { args: { selectionMode: 'multiple', label: 'Filter by category', description: undefined } };
 export const Small: Story = { args: { size: 'sm' } };
 export const WithoutLabel: Story = { args: { label: undefined, description: undefined, 'aria-label': 'Categories' } };
+
+export const TagGroupRemoveInteraction: Story = {
+  ...Removable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getAllByRole('row')).toHaveLength(6);
+    await userEvent.click(c.getAllByRole('button', { name: /Remove/ })[0]);
+    await expect(c.queryByText('Groceries')).toBeNull();
+    await expect(c.getAllByRole('row')).toHaveLength(5);
+  },
+};
+
+export const TagGroupSelectInteraction: Story = {
+  ...Selectable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const transport = c.getByRole('row', { name: 'Transport' });
+    await userEvent.click(transport);
+    await expect(transport).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(c.getByRole('row', { name: 'Health' }));
+    await expect(transport).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(transport);
+    await expect(transport).toHaveAttribute('aria-selected', 'false');
+  },
+};
