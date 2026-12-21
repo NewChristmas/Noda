@@ -33,6 +33,7 @@ export * from './components/Slider/Slider';
 export * from './components/SliderField/SliderField';
 export * from './components/Rating/Rating';
 export * from './components/CheckboxButton/CheckboxButton';
+export * from './components/Checklist/Checklist';
 export * from './components/RadioButton/RadioButton';
 export { Cell, CellSwitch, CellSelect, CellSlider, CellColor, type CellVariant, type CellSwitchProps, type CellSelectProps, type CellSliderProps, type CellColorProps } from './components/Cell/Cell';
 export * from './components/Form/Form';
