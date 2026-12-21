@@ -39,7 +39,10 @@ export function TransferList({ title, items, selectedKeys, onSelectionChange, is
   const all = selectable.length > 0 && picked === selectable.length;
   const toggleAll = (on: boolean) => {
     const next = new Set(selectedKeys);
-    selectable.forEach((k) => (on ? next.add(k) : next.delete(k)));
+    for (const k of selectable) {
+      if (on) next.add(k);
+      else next.delete(k);
+    }
     onSelectionChange(next);
   };
 

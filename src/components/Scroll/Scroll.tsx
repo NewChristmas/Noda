@@ -19,7 +19,7 @@ export function Scroll({ orientation = 'vertical', visibility = 'none', size, cl
   const [thumb, setThumb] = useState<{ len: number; pos: number } | null>(null);
   const v = orientation === 'vertical';
 
-  const scroller = () => root.current?.firstElementChild as HTMLElement;
+  const scroller = useCallback(() => root.current?.firstElementChild as HTMLElement, []);
   const measure = useCallback(() => {
     const el = root.current?.firstElementChild as HTMLElement | null;
     if (!el) return;
@@ -36,7 +36,7 @@ export function Scroll({ orientation = 'vertical', visibility = 'none', size, cl
     ro.observe(el);
     if (el.firstElementChild) ro.observe(el.firstElementChild);
     return () => ro.disconnect();
-  }, [measure]);
+  }, [measure, scroller]);
 
   // Scroll so the thumb start sits `pointer - grab` px into the track.
   const moveTo = (e: PointerEvent<HTMLDivElement>) => {

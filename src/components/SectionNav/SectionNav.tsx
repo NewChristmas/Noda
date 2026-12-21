@@ -30,6 +30,7 @@ export function SectionNav({ items, activeId, onActiveChange, root, 'aria-label'
   const group = useId();
 
   const ids = items.map((i) => i.id).join();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
   useEffect(() => {
     const visible = new Map<string, number>();
     const io = new IntersectionObserver(
@@ -52,7 +53,6 @@ export function SectionNav({ items, activeId, onActiveChange, root, 'aria-label'
       if (el) io.observe(el);
     }
     return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
   }, [ids, root]);
 
   const go = (id: string) => {

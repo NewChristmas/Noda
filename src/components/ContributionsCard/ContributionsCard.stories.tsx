@@ -4,7 +4,10 @@ import { ContributionsCard, type ContributionLevel } from './ContributionsCard';
 
 // Deterministic pseudo-random levels (linear congruential generator).
 let seed = 7;
-const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+const next = () => {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  return seed / 2147483648;
+};
 const weeks = Array.from({ length: 53 }, () => Array.from({ length: 7 }, () => Math.floor(next() ** 1.4 * 5) as ContributionLevel));
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const stats = [

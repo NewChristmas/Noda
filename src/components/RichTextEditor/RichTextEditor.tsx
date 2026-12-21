@@ -375,7 +375,10 @@ const Slash = Extension.create<{ items: SuggestionItem[]; onChange: (s: SlashSta
   addProseMirrorPlugins() {
     const { items, onChange } = this.options;
     let cur: SlashState | null = null;
-    const set = (s: SlashState | null) => onChange((cur = s));
+    const set = (s: SlashState | null) => {
+      cur = s;
+      onChange(s);
+    };
     return [
       Suggestion<SuggestionItem, SuggestionItem>({
         editor: this.editor,
@@ -504,6 +507,7 @@ function RichTextEditorRoot({
   useEffect(() => {
     if (editor && value !== undefined && value !== (editor.isEmpty ? '' : editor.getHTML())) editor.commands.setContent(value, { emitUpdate: false });
   }, [editor, value]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the label element is re-read when the label changes.
   useEffect(() => {
     setLabelId(root.current?.querySelector('label')?.id);
   }, [label]);

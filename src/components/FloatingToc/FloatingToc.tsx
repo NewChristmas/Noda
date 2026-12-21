@@ -59,6 +59,7 @@ export function FloatingToc({
 
   // The section in the upper part of the viewport is active. IntersectionObserver, no scroll listeners.
   const ids = items.map((i) => i.id).join();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
   useEffect(() => {
     const inView = new Set<string>();
     const io = new IntersectionObserver(
@@ -78,11 +79,11 @@ export function FloatingToc({
     );
     for (const i of items) { const el = document.getElementById(i.id); if (el) io.observe(el); }
     return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
   }, [ids]);
 
   // How far the reader is through the active section (0–1): the active bar fills with it, so the TOC moves with every scroll.
   const [progress, setProgress] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
   useEffect(() => {
     let raf = 0;
     const measure = () => {
@@ -105,7 +106,6 @@ export function FloatingToc({
     addEventListener('resize', onScroll);
     onScroll();
     return () => { cancelAnimationFrame(raf); removeEventListener('scroll', onScroll, { capture: true }); removeEventListener('resize', onScroll); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
   }, [ids, activeId]);
 
   const schedule = (o: boolean, ms: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(o), ms); };

@@ -44,6 +44,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome ci .",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "vite build && tsc -p tsconfig.build.json",
@@ -75,6 +78,7 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@changesets/cli": "^3.0.3",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "^10.6.9",

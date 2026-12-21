@@ -24,6 +24,7 @@ const prefersReduced = () => typeof matchMedia !== 'undefined' && matchMedia('(p
 function usePlay(delay = 300) {
   const [on, setOn] = useState(false);
   const [run, setRun] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `run` restarts the demo on replay.
   useEffect(() => {
     setOn(false);
     const t = setTimeout(() => setOn(true), delay);

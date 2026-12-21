@@ -55,12 +55,12 @@ function OpenSync({ isOpen }: { isOpen?: boolean }) {
   const state = useContext(ComboBoxStateContext);
   const ref = useRef(state);
   ref.current = state;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the controlled `isOpen` only; `state` is read at that moment.
   useEffect(() => {
     if (isOpen === undefined || !state) return;
     // Deferred: the collection and focus are not ready in the first effect.
     const id = setTimeout(() => (isOpen ? ref.current?.open(null, 'input') : ref.current?.close()), 50);
     return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
   return null;
 }

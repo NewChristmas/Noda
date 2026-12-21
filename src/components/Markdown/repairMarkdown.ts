@@ -27,7 +27,7 @@ export function repairMarkdown(src: string): string {
   // Text ending in a blank line has no open block: nothing to repair (rejoining would add a newline).
   if (blockStart >= lines.length) return src;
   const head = lines.slice(0, blockStart);
-  let block = lines.slice(blockStart);
+  const block = lines.slice(blockStart);
 
   // Table: a lone header row is hidden, a partial delimiter row is completed.
   if (block[0]?.trimStart().startsWith('|')) {

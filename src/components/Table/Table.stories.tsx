@@ -192,7 +192,7 @@ export const RowSelection: Story = {
 
 export const StickyHeader: Story = {
   args: { selectionMode: 'none' },
-  render: (args) => <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: t.id + '2' }))]} maxHeight={220} />,
+  render: (args) => <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: `${t.id}2` }))]} maxHeight={220} />,
 };
 
 export const Empty: Story = {

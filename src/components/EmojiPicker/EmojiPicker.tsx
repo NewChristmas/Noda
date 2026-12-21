@@ -94,7 +94,7 @@ export interface EmojiPickerSkinToneOptionProps {
 }
 
 /** Figma Emoji Picker Skin Tone: one swatch; use inside `SkinTonePicker`. */
-function SkinToneOption({ tone, size = 'md' }: EmojiPickerSkinToneOptionProps) {
+function SkinToneOption({ tone }: EmojiPickerSkinToneOptionProps) {
   return (
     <Radio
       value={tone}

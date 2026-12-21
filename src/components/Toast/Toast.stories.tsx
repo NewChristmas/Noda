@@ -36,7 +36,7 @@ export const Playground: Story = {
 // Own queue per story with no timeout, so the toasts render open for tests.
 const open = (toasts: ToastContent[]) => {
   const queue = new ToastQueue<ToastContent>({ maxVisibleToasts: MAX_VISIBLE });
-  toasts.forEach((t) => queue.add(t));
+  for (const t of toasts) queue.add(t);
   return queue;
 };
 

@@ -164,7 +164,7 @@ export const BulkActions: Story = {
   },
 };
 
-export const StickyHeader: Story = { args: { rows: [...payments, ...payments.map((p) => ({ ...p, id: p.id + '2' }))], maxHeight: 260 } };
+export const StickyHeader: Story = { args: { rows: [...payments, ...payments.map((p) => ({ ...p, id: `${p.id}2` }))], maxHeight: 260 } };
 
 export const Empty: Story = {
   args: { rows: [], emptyState: { title: 'No payments yet', description: 'Payments you make will appear here.', actions: <Button size="sm">Make a payment</Button> } },

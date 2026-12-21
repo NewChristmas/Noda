@@ -33,7 +33,8 @@ const unit = new Set(['currency', 'percentSign', 'unit', 'compact', 'literal']);
 export function NumberValue({ value, size = 'md', locale, formatOptions, minimumFractionDigits, signDisplay, animated, className, ...props }: NumberValueProps) {
   const options = { ...formatOptions, ...(minimumFractionDigits !== undefined && { minimumFractionDigits }), ...(signDisplay && { signDisplay }) };
   const key = JSON.stringify(options);
-  const parts = useMemo(() => new Intl.NumberFormat(locale, options).formatToParts(value), [value, locale, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is `options` serialised to a string, so a new object with the same values does not reformat.
+  const parts = useMemo(() => new Intl.NumberFormat(locale, options).formatToParts(value), [value, locale, key]);
   const s = sizes[size];
   // Consecutive parts of one tone are merged into a segment, keyed from the right, so animated digits keep their places.
   const segments: { tone: 'primary' | 'secondary' | 'unit'; value: string }[] = [];

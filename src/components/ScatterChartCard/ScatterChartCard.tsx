@@ -95,6 +95,7 @@ export function ScatterChartCard({ series, bubble = true, active, defaultActive 
   const avg = (s: ScatterSeries) => Math.round(s.points.reduce((a, q) => a + q.y, 0) / (s.points.length || 1));
   const rows = series.flatMap((s) => s.points.map((q) => ({ point: q.name ?? s.name, series: s.name, x: q.x, y: format(q.y) })));
   // Memoised so a hover re-renders only the dots (through context): a re-render of the plot would remount them and drop keyboard focus.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the chart is rebuilt only when its data changes, not on hover.
   const plotEl = useMemo(
     () => (
       <Chart label={label} height={200} fallback={<ChartDataTable caption={label} data={rows} xKey="point" xLabel="Point" series={[{ key: 'series', name: 'Series' }, { key: 'x', name: 'X' }, { key: 'y', name: 'Y' }]} />}>
@@ -115,7 +116,6 @@ export function ScatterChartCard({ series, bubble = true, active, defaultActive 
         </ScatterChart>
       </Chart>
     ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [plot, bubble, label, format, series],
   );
   return (

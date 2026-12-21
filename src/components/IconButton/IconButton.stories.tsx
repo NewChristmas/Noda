@@ -25,7 +25,7 @@ export const AllVariants: Story = {
       {(['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'] as IconButtonVariant[]).flatMap((variant) =>
         (['sm', 'md', 'lg'] as IconButtonSize[])
           .map((size) => <IconButton key={variant + size} variant={variant} size={size} aria-label="Add" icon={plus} />)
-          .concat(<IconButton key={variant + 'd'} variant={variant} isDisabled aria-label="Add" icon={plus} />),
+          .concat(<IconButton key={`${variant}d`} variant={variant} isDisabled aria-label="Add" icon={plus} />),
       )}
     </div>
   ),

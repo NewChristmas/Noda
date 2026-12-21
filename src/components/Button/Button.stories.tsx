@@ -25,7 +25,7 @@ export const AllVariants: Story = {
       {(['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'] as ButtonVariant[]).flatMap((variant) =>
         (['sm', 'md', 'lg'] as ButtonSize[])
           .map((size) => <Button key={variant + size} variant={variant} size={size}>Button Title</Button>)
-          .concat(<Button key={variant + 'states'} variant={variant} isPending>Pending</Button>),
+          .concat(<Button key={`${variant}states`} variant={variant} isPending>Pending</Button>),
       )}
     </div>
   ),

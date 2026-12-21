@@ -36,12 +36,13 @@ export function ChatConversation({ children, isEmpty, empty, composer, showScrol
   const stick = useRef(initialScroll === 'bottom');
   const [away, setAway] = useState(initialScroll === 'top');
 
-  const scroller = () => root.current?.querySelector<HTMLElement>('[data-chat-scroller]');
+  const scroller = useCallback(() => root.current?.querySelector<HTMLElement>('[data-chat-scroller]'), []);
   const toBottom = useCallback((smooth = false) => {
     const el = scroller();
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-  }, []);
+  }, [scroller]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll to the bottom again when the first message replaces the empty state.
   useEffect(() => {
     if (stick.current) toBottom();
     const ro = new ResizeObserver(() => stick.current && toBottom());

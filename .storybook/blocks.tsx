@@ -286,7 +286,7 @@ function useMeasured<T>(compute: (root: HTMLElement, rel: (el: Element) => Rect)
     run();
     const ro = new ResizeObserver(run);
     ro.observe(root);
-    root.querySelectorAll('*').forEach((el) => ro.observe(el));
+    for (const el of root.querySelectorAll('*')) ro.observe(el);
     void document.fonts?.ready.then(run);
     return () => ro.disconnect();
   }, []);

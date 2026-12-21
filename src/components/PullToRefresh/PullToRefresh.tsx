@@ -39,6 +39,7 @@ export function PullToRefreshIndicator({ state, progress = 0.6, className = '' }
 
 export interface PullToRefreshProps extends HTMLAttributes<HTMLDivElement> {
   /** Called when the pull passes the threshold and is released. The indicator spins until the promise settles. */
+  // biome-ignore lint/suspicious/noConfusingVoidType: the callback may return nothing.
   onRefresh: () => Promise<unknown> | void;
   /** Pull distance that arms the refresh, px. Figma: 64. */
   threshold?: number;

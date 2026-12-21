@@ -28,7 +28,7 @@ export interface SankeyChartCardProps extends Omit<ChartCardProps, 'children'> {
   formatLink?: (link: SankeyLink, source: SankeyNode, target: SankeyNode) => string;
 }
 
-const W = 640, H = 320, X0 = 92, X1 = 492, NODE = 8, SOURCE_GAP = 12, TARGET_GAP = 8;
+const W = 640, H = 320, X0 = 92, X1 = 492, SOURCE_GAP = 12, TARGET_GAP = 8;
 const text = (n: ReactNode) => (typeof n === 'string' || typeof n === 'number' ? String(n) : '');
 
 /** Flow chart of a total split into parts. Hover or focus a source to follow its flows. */

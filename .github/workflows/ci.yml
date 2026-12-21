@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
+      # Lint and formatting (Biome): fails on errors and on unformatted files.
+      - run: npm run check
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook

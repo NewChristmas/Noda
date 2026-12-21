@@ -101,10 +101,10 @@ function ResizableGroup({ orientation = 'horizontal', autoSaveId, onResize, chil
   const [sizes, setSizesState] = useState(initial);
   const [collapsed, setCollapsed] = useState(() => cfg.map(() => false));
   // Restore after mount (before paint), so server and client render the same markup.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: restores the saved layout once, on mount.
   useLayoutEffect(() => {
     const saved = load(autoSaveId, cfg.length);
     if (saved) { setSizesState(saved.sizes); setCollapsed(saved.collapsed); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoSaveId]);
   const save = (s: number[], c: boolean[]) => {
     if (!autoSaveId) return;

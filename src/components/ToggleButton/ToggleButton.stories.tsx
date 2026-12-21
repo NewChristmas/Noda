@@ -28,10 +28,10 @@ export const AllVariants: Story = {
     <div className="grid grid-cols-[repeat(4,auto)] items-center justify-start gap-16">
       {(['outline', 'ghost'] as const).flatMap((variant) =>
         (['sm', 'md', 'lg'] as const).flatMap((size) => [
-          <ToggleButton key={variant + size + 'off'} variant={variant} size={size}>Grid view</ToggleButton>,
-          <ToggleButton key={variant + size + 'on'} variant={variant} size={size} defaultSelected>Grid view</ToggleButton>,
-          <ToggleButton key={variant + size + 'dis'} variant={variant} size={size} isDisabled>Grid view</ToggleButton>,
-          <ToggleButton key={variant + size + 'icon'} variant={variant} size={size} isIconOnly aria-label="Favorite"><Heart aria-hidden /></ToggleButton>,
+          <ToggleButton key={`${variant + size}off`} variant={variant} size={size}>Grid view</ToggleButton>,
+          <ToggleButton key={`${variant + size}on`} variant={variant} size={size} defaultSelected>Grid view</ToggleButton>,
+          <ToggleButton key={`${variant + size}dis`} variant={variant} size={size} isDisabled>Grid view</ToggleButton>,
+          <ToggleButton key={`${variant + size}icon`} variant={variant} size={size} isIconOnly aria-label="Favorite"><Heart aria-hidden /></ToggleButton>,
         ]),
       )}
     </div>

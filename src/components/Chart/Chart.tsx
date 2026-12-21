@@ -37,7 +37,9 @@ export function usePrefersReducedMotion(): boolean {
  * Recharts paints the final state at once when it is off.
  */
 export function useChartAnimation(animate = true): boolean {
-  return animate && !usePrefersReducedMotion();
+  // Call the hook on every render, before the `animate` check: hooks must run in the same order each time.
+  const reduced = usePrefersReducedMotion();
+  return animate && !reduced;
 }
 
 /** Axis label style: Caption C2, text/secondary. Used inside `tick`. */
@@ -219,6 +221,7 @@ export function legendItems(series: CartesianSeries[], marker?: LegendItem['mark
  * `shape` for `<Bar>` (pass as an element: `shape={<DimmedBar xKey={xKey} />}`): while a category is active (hover, `activeIndex` or arrow keys)
  * every other bar drops to 40% opacity (Figma "Hover"). Recharts passes the rest.
  */
+// biome-ignore lint/suspicious/noExplicitAny: Recharts passes untyped shape props straight through to <Rectangle>.
 export function DimmedBar({ xKey, ...props }: { xKey: string } & Record<string, any>) {
   const active = useActiveTooltipLabel();
   const dim = active != null && props.payload?.[xKey] !== active;

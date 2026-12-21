@@ -69,6 +69,7 @@ export function AmountInput({
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const [fontSize, setFontSize] = useState(maxFontSize);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refit the font size whenever the shown text changes.
   useLayoutEffect(() => {
     const fit = () => {
       if (!box.current || !probe.current) return;

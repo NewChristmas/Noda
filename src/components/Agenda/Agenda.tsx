@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Heading, I18nProvider, ToggleButton, useLocale } from 'react-aria-components';
 import {
-  CalendarDate,
+  type CalendarDate,
   CalendarDateTime,
   DateFormatter,
   getLocalTimeZone,
@@ -12,7 +12,6 @@ import {
   startOfWeek,
   toCalendarDate,
   toCalendarDateTime,
-  today as getToday,
 } from '@internationalized/date';
 import { CaretLeft, CaretRight, Plus } from 'lucevias';
 import { Button } from '../Button/Button';
@@ -270,7 +269,7 @@ function lanes(segs: Seg[]) {
   let clusterEnd = -1;
   const flush = () => {
     const of = Math.max(...cluster.map((c) => c.lane)) + 1;
-    cluster.forEach((c) => out.push({ ...c, of }));
+    for (const c of cluster) out.push({ ...c, of });
     cluster = [];
     ends = [];
   };
@@ -505,6 +504,7 @@ export function Agenda({
     onEventCreate!({ start: at(s), end: at(Math.min(1439, s + 60)) });
     setStatus(`New event, ${hm(at(s))}`);
   };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll back to the start hour whenever the view changes.
   useEffect(() => { if (gridRef.current) gridRef.current.scrollTop = startHour * HOUR - 24; }, [view, startHour]);
 
   const first = view === 'month' ? startOfWeek(startOfMonth(date), locale, firstDayOfWeek) : startOfWeek(date, locale, firstDayOfWeek);

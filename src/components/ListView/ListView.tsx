@@ -1,4 +1,4 @@
-import { createContext, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   GridList,
   GridListItem,

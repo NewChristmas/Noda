@@ -27,7 +27,7 @@ export function Confirmation({ state = 'requested', icon, className = '', childr
   );
 }
 
-const when = (match: ConfirmationState) => ({ children }: { children?: ReactNode }) => (useContext(StateContext).state === match ? <>{children}</> : null);
+const when = (match: ConfirmationState) => ({ children }: { children?: ReactNode }) => (useContext(StateContext).state === match ? children : null);
 
 /** Content shown only while the request is open: icon, title and actions. */
 export const ConfirmationRequest = when('requested');

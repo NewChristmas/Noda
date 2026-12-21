@@ -124,6 +124,7 @@ function useZoom(index: number) {
   const pts = useRef(new Map<number, Pt>());
   const g = useRef<{ start: Pt; dist: number; base: typeof t; moved: boolean } | null>(null);
   const lastTap = useRef<{ time: number; at: Pt } | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: moving to another photo resets the zoom.
   useEffect(() => { setT({ scale: 1, x: 0, y: 0 }); }, [index]);
 
   // Keep the photo covering its box: no empty band at the edges while zoomed.

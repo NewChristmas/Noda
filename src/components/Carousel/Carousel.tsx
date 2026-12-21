@@ -60,19 +60,21 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
     const first = el?.firstElementChild as HTMLElement | null;
     return first ? first.offsetWidth + GAP : 0;
   };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the track is a ref; only the number of slides changes the bounds.
   const go = useCallback((i: number) => {
     const el = track.current;
     if (!el) return;
     const max = slides.length - 1;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo({ left: Math.min(Math.max(i, 0), max) * step(), behavior: reduce ? 'auto' : 'smooth' });
-  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [slides.length]);
   // Arrows step from where the track really is. At the end `active` jumps to the last dot, but the track sits
   // between slides when several fit in view, so stepping back from `active` would aim past the end and not move.
   const pos = () => { const el = track.current; return el ? el.scrollLeft / (step() || 1) : 0; };
   const prev = () => go(Math.ceil(pos() - 0.05) - 1);
   const next = () => go(Math.floor(pos() + 0.05) + 1);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the track is a ref; listeners are reattached only when the number of slides changes.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -84,7 +86,7 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
     onScroll();
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => el.removeEventListener('scroll', onScroll);
-  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [slides.length]);
 
   const arrows = (
     <div className={hero ? 'contents' : 'flex gap-8'}>

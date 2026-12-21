@@ -32,10 +32,11 @@ const webglAvailable = () => {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl2') || c.getContext('webgl');
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return (webgl = Boolean(gl));
+    webgl = Boolean(gl);
   } catch {
-    return (webgl = false);
+    webgl = false;
   }
+  return webgl;
 };
 
 const useDark = () => {
@@ -98,12 +99,12 @@ function MarkerHost({ lngLat, raised, children }: { lngLat: LngLatLike; raised?:
   const map = useMap();
   const el = useMemo(() => document.createElement('div'), []);
   const marker = useRef<maplibregl.Marker | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the marker is created once per map; its position is updated by a separate effect.
   useEffect(() => {
     if (!map) return;
     marker.current = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
     return () => void marker.current?.remove();
     // lngLat is synced below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, el]);
   const [lng, lat] = Array.isArray(lngLat) ? lngLat : 'lng' in lngLat ? [lngLat.lng, lngLat.lat] : [lngLat.lon, lngLat.lat];
   useEffect(() => void marker.current?.setLngLat([lng, lat]), [lng, lat]);
@@ -257,6 +258,7 @@ function useGeoLayer(
   const latest = useRef(build);
   latest.current = build;
   const key = JSON.stringify(props);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the data serialised to a string; the layer is rebuilt only when it changes.
   useEffect(() => {
     if (!map) return;
     const ids: string[] = [];
@@ -287,7 +289,7 @@ function useGeoLayer(
         /* nothing left to clean */
       }
     };
-  }, [map, id, key, dark]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [map, id, key, dark]);
 }
 
 export interface MapRouteProps {
@@ -593,16 +595,24 @@ function MapRoot({
   }, [supported]);
 
   const didStyle = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reacts to the style only; the map instance is created with it.
   useEffect(() => {
-    if (!didStyle.current) return void (didStyle.current = true);
+    // Skip the first run: the map is created with this style already.
+    if (!didStyle.current) {
+      didStyle.current = true;
+      return;
+    }
     map?.setStyle(style);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [style]);
   const didView = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reacts to the view props only; the map instance is created with them.
   useEffect(() => {
-    if (!didView.current) return void (didView.current = true);
+    // Skip the first run: the map is created at this view already.
+    if (!didView.current) {
+      didView.current = true;
+      return;
+    }
     map?.easeTo({ center, zoom, bearing, pitch });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [center[0], center[1], zoom, bearing, pitch]);
 
   const shellCls = `relative overflow-hidden border border-secondary bg-secondary rounded-(--shape-map-container) ${className}`;

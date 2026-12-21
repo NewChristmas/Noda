@@ -61,6 +61,7 @@ export interface ShaderBackgroundProps extends Omit<HTMLAttributes<HTMLDivElemen
   /** Fragment shader source. Start it with `SHADER_HEADER` (and `SHADER_NOISE` if you need noise). */
   fragment: string;
   /** Called before every draw to set uniforms. Return `true` to ask for another frame while motion is reduced (for example while a trail settles). */
+  // biome-ignore lint/suspicious/noConfusingVoidType: the callback may return nothing.
   onFrame?: (frame: ShaderFrame) => boolean | void;
   /** Animation speed multiplier; 0 holds the picture still. */
   speed?: number;
@@ -90,6 +91,7 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
   live.current = { onFrame, speed, paused, dpr };
   const kick = useRef<() => void>(() => {});
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the WebGL context is rebuilt only when the shader changes; other props are read through refs.
   useEffect(() => {
     const box = host.current;
     if (!box) return;
@@ -169,6 +171,7 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
         ctx.getExtension('WEBGL_lose_context')?.loseContext();
         return false;
       }
+      // biome-ignore lint/correctness/useHookAtTopLevel: WebGL's useProgram, not a React hook.
       ctx.useProgram(pr);
       // One triangle that covers the whole viewport.
       ctx.bindBuffer(ctx.ARRAY_BUFFER, ctx.createBuffer());
@@ -247,7 +250,7 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
       reduce.removeEventListener('change', wake);
       release();
     };
-  }, [fragment]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fragment]);
 
   // Any prop change redraws (needed when the loop is idle: paused, speed 0 or reduced motion).
   useEffect(() => kick.current());

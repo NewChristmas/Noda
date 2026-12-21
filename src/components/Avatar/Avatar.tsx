@@ -56,6 +56,7 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'colo
 
 export function Avatar({ src, name, icon, shape = 'circle', color = 'default', size = 40, status, className, ...props }: AvatarProps) {
   const [failed, setFailed] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new image source gets a fresh load attempt.
   useEffect(() => setFailed(false), [src]);
   const s = sizes[size];
   const initials = name ? getInitials(name) : '';

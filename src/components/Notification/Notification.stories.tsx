@@ -48,7 +48,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
       {sizes.map((s) => <Notification key={s} size={s} color="accent">99+</Notification>)}
-      {sizes.map((s) => <Notification key={s + 'd'} size={s} color="accent" />)}
+      {sizes.map((s) => <Notification key={`${s}d`} size={s} color="accent" />)}
     </div>
   ),
 };

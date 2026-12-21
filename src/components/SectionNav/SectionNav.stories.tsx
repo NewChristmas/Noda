@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionNav } from './SectionNav';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 
 const items = [
   { id: 'sn-acceptance', label: 'Acceptance of terms' },

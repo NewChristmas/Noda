@@ -97,7 +97,12 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
     });
     Promise.all(runs).catch(() => {}).finally(() => {
       commitExpanded(next);
-      requestAnimationFrame(() => rows.forEach((r) => { r.style.overflow = ''; r.getAnimations().forEach((a) => a.cancel()); }));
+      requestAnimationFrame(() => {
+        for (const r of rows) {
+          r.style.overflow = '';
+          for (const a of r.getAnimations()) a.cancel();
+        }
+      });
     });
   };
   useLayoutEffect(() => {
@@ -138,7 +143,7 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
   let indeterminate = new Set<Key>();
   if (cascade && given !== 'all') {
     const leafSet = new Set<Key>(given);
-    for (const k of given) leaves(k).forEach((l) => leafSet.add(l));
+    for (const k of given) for (const l of leaves(k)) leafSet.add(l);
     ({ sel: value, indeterminate } = derive(leafSet));
   }
   const change = (picked: Selection) => {
@@ -149,7 +154,12 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
       const leafSet = new Set<Key>([...nx].filter((k) => !parents.includes(k)));
       for (const k of parents) {
         // A toggled parent sets all its leaves; an untouched one follows its leaves.
-        if (nx.has(k) !== prev.has(k)) leaves(k).forEach((l) => (nx.has(k) ? leafSet.add(l) : leafSet.delete(l)));
+        if (nx.has(k) !== prev.has(k)) {
+          for (const l of leaves(k)) {
+            if (nx.has(k)) leafSet.add(l);
+            else leafSet.delete(l);
+          }
+        }
       }
       next = derive(leafSet).sel;
     }
