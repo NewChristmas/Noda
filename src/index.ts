@@ -202,6 +202,7 @@ export { CurrencySelect, CurrencyMark, commonCurrencies, type Currency, type Cur
 export { CurrencyExchange, type CurrencyExchangeProps, type CurrencyExchangeDetail, type CurrencyExchangeSubmit } from './components/CurrencyExchange/CurrencyExchange';
 export { BalanceCard, type BalanceCardProps, type BalanceCardTone, type BalanceCardVariant } from './components/BalanceCard/BalanceCard';
 export { QuickActions, QuickAction, type QuickActionsProps, type QuickActionProps, type QuickActionsVariant } from './components/QuickActions/QuickActions';
+export { PaymentCard, PaymentCardStack, type PaymentCardProps, type PaymentCardStackProps, type PaymentCardAppearance } from './components/PaymentCard/PaymentCard';
 export { countries, countryByIso, formatPhone, parseInternational, type Country } from './components/PhoneField/countries';
 export { ThemeToggle, type ThemeToggleProps, type ThemeToggleVariant, type ThemeToggleSize } from './components/ThemeToggle/ThemeToggle';
 export { useThemeTransition, type ThemeTransitionOptions } from './components/ThemeToggle/useThemeTransition';
