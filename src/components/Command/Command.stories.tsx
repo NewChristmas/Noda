@@ -4,6 +4,7 @@ import { ArrowsLeftRight, CreditCard, Gear, Moon, SignOut, User } from 'lucevias
 import { Button } from '../Button/Button';
 import { Kbd } from '../Kbd/Kbd';
 import { Command, CommandTrigger, type CommandBackdrop, type CommandSize } from './Command';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Command',
@@ -96,3 +97,19 @@ export const Large = open({ size: 'lg' as CommandSize });
 export const BlurBackdrop = open({ backdrop: 'blur' as CommandBackdrop });
 export const TransparentBackdrop = open({ backdrop: 'transparent' as CommandBackdrop });
 export const WithoutFooter = open({ hideFooter: true });
+
+export const CommandInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open command menu' }));
+    const dialog = await screen.findByRole('dialog');
+    const input = within(dialog).getByRole('searchbox');
+    await expect(input).toHaveFocus();
+    await userEvent.type(input, 'card');
+    await waitFor(() => expect(within(dialog).getAllByRole('option')).toHaveLength(1));
+    await expect(within(dialog).getByRole('option')).toHaveTextContent('Add a card');
+    await userEvent.keyboard('{Escape}{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};

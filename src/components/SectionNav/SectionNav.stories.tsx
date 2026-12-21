@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionNav } from './SectionNav';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const items = [
   { id: 'sn-acceptance', label: 'Acceptance of terms' },
@@ -36,3 +37,14 @@ export const Playground: Story = {
 };
 
 export const Static: Story = { args: { activeId: 'sn-payments' } };
+
+export const SectionNavInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { activeId: 'sn-payments', onActiveChange: fn() },
+  play: async ({ canvasElement }) => {
+    const nav = within(canvasElement).getByRole('navigation', { name: 'On this page' });
+    await expect(within(nav).getByRole('link', { name: 'Payments' })).toHaveAttribute('aria-current', 'location');
+    await expect(within(nav).getByRole('link', { name: 'License' })).not.toHaveAttribute('aria-current');
+    await expect(within(nav).getByRole('link', { name: 'Refunds' })).toHaveAttribute('href', '#sn-refunds');
+  },
+};

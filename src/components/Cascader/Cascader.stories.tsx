@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Key } from 'react-aria-components';
 import { Cascader, type CascaderOption } from './Cascader';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const options: CascaderOption[] = [
   {
@@ -53,5 +54,19 @@ export const Controlled: Story = {
   render: (args) => {
     const [path, setPath] = useState<Key[]>(['kz', 'ast']);
     return <Cascader {...args} value={path} onChange={setPath} />;
+  },
+};
+
+export const CascaderInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { expandTrigger: 'click', onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: /Branch|Select a branch/ });
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByText('Russia'));
+    await userEvent.click(await screen.findByText('Moscow'));
+    await userEvent.click(await screen.findByText('Arbat st., 4'));
+    await expect(args.onChange).toHaveBeenLastCalledWith(['ru', 'msk', 'arbat']);
+    await waitFor(() => expect(trigger).toHaveTextContent(/Arbat st\., 4/));
   },
 };

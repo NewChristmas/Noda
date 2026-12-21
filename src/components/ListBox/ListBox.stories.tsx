@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { CreditCard, Bank } from 'lucevias';
 import { ListBox, ListBoxItem, ListBoxSection } from './ListBox';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Selection/List Box',
@@ -76,5 +77,22 @@ export const Controlled: Story = {
         <span className="text-p3 text-secondary">Selected: {keys === 'all' ? 'all' : [...keys].join(', ')}</span>
       </div>
     );
+  },
+};
+
+export const ListBoxInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { defaultSelectedKeys: ['visa'], onSelectionChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('option', { name: /Visa/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(c.getByRole('option', { name: /Mir/ }));
+    await expect(c.getByRole('option', { name: /Mir/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(c.getByRole('option', { name: /Visa/ })).toHaveAttribute('aria-selected', 'false');
+    await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
+    await expect(c.getByRole('option', { name: /Credit card/ })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(c.getByRole('option', { name: /Mastercard/ })).toHaveFocus();
   },
 };

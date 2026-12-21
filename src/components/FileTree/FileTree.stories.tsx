@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileTree, FileTreeFile, FileTreeFolder } from './FileTree';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'AI/File Tree',
@@ -43,4 +44,20 @@ export const Collapsed: Story = {
       <FileTreeFolder name="components"><FileTreeFile name="login-form.tsx" path="components/login-form.tsx" /></FileTreeFolder>
     </FileTree>
   ),
+};
+
+export const FileTreeInteraction: Story = {
+  ...Selectable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const app = c.getByRole('button', { name: 'app' });
+    await expect(app).toHaveAttribute('aria-expanded', 'true');
+    const page = c.getByRole('button', { name: 'page.tsx' });
+    await userEvent.click(page);
+    await expect(page).toHaveAttribute('aria-current', 'true');
+    await userEvent.click(app);
+    await expect(app).toHaveAttribute('aria-expanded', 'false');
+    await expect(c.queryByRole('button', { name: 'page.tsx' })).toBeNull();
+  },
 };

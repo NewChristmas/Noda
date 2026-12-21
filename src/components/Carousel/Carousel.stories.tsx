@@ -3,6 +3,7 @@ import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { Card } from '../Card/Card';
 import { Image } from '../Image/Image';
 import { Carousel } from './Carousel';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 const offers = [
   ['Travel card', 'No fees abroad, 3 % cashback on hotels.'],
@@ -48,3 +49,18 @@ export const Cards: Story = { render: (args) => <Carousel {...args} type="cards"
 export const Hero: Story = { args: { type: 'hero', title: undefined, 'aria-label': 'Promotions' }, render: (args) => <Carousel {...args}>{hero}</Carousel> };
 
 export const NoChrome: Story = { render: (args) => <Carousel {...args} navigation={false} pagination={false}>{cards}</Carousel> };
+
+export const CarouselInteraction: Story = {
+  ...Cards,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const prev = c.getByRole('button', { name: 'Previous slide' });
+    const next = c.getByRole('button', { name: 'Next slide' });
+    await expect(prev).toBeDisabled();
+    await userEvent.click(next);
+    await waitFor(() => expect(prev).toBeEnabled());
+    await userEvent.click(prev);
+    await waitFor(() => expect(prev).toBeDisabled());
+  },
+};

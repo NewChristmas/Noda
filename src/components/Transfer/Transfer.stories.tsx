@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Key } from 'react-aria-components';
 import { Transfer, type TransferItem } from './Transfer';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const items: TransferItem[] = [
   { id: 1, label: 'Card •• 4821', meta: 'Visa' },
@@ -44,5 +45,25 @@ export const Controlled: Story = {
         <p className="text-p2 text-secondary">Target ids: {ids.join(', ') || 'none'}</p>
       </div>
     );
+  },
+};
+
+export const TransferInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const available = within(c.getByRole('region', { name: 'Available' }));
+    const toTarget = c.getByRole('button', { name: /Move to in budget/ });
+    await expect(toTarget).toBeDisabled();
+    await userEvent.click(available.getByText('Card •• 4821'));
+    await expect(toTarget).toBeEnabled();
+    await userEvent.click(toTarget);
+    await expect(args.onChange).toHaveBeenLastCalledWith(expect.arrayContaining([6, 1]));
+    const target = within(c.getByRole('region', { name: 'In budget "Travel"' }));
+    await expect(target.getByText('Card •• 4821')).toBeInTheDocument();
+    await userEvent.type(available.getByRole('searchbox'), '5544');
+    await expect(available.queryByText('Card •• 1029')).toBeNull();
+    await expect(available.getByText('Card •• 5544')).toBeInTheDocument();
   },
 };
