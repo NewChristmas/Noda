@@ -81,3 +81,33 @@ export const Controlled: Story = {
     );
   },
 };
+
+/** Drag a row by its grip, or focus a row and press Alt + Up / Down. */
+export const Reorderable: Story = {
+  args: { selectionMode: 'none', defaultSelectedKeys: [], disabledKeys: [] },
+  render: function Render(args) {
+    const [list, setList] = useState(rows);
+    return (
+      <ListView
+        {...args}
+        aria-label="Pinned folders"
+        onReorder={({ keys, target }) =>
+          setList((items) => {
+            const moving = items.filter((i) => keys.has(i.id));
+            const rest = items.filter((i) => !keys.has(i.id));
+            const at = rest.findIndex((i) => i.id === target.key) + (target.dropPosition === 'after' ? 1 : 0);
+            return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
+          })
+        }
+      >
+        {list.map((r) => (
+          <ListView.Item key={r.id} id={r.id} textValue={r.title}>
+            <ListView.Icon>{r.icon}</ListView.Icon>
+            <ListView.Title>{r.title}</ListView.Title>
+            <ListView.Description>{r.description}</ListView.Description>
+          </ListView.Item>
+        ))}
+      </ListView>
+    );
+  },
+};

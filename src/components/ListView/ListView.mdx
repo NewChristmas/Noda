@@ -56,6 +56,12 @@ import { ListView } from './ListView';
 
 </Section>
 
+<Section title="Reorder" description="`onReorder` adds a grip to every row. Drag the grip: the row lifts (103 %, shadow), the rows it passes make way on a short spring, and on release it settles into place with a small overshoot. From the keyboard, focus a row and press Alt + Up or Alt + Down; a screen reader hears the new position. Move the row in your data inside `onReorder`.">
+
+<Frame of={Stories.Reorderable} />
+
+</Section>
+
 <Section title="Props" description="Figma properties map to code props and subcomponents.">
 
 Figma Variant → `variant`, Selection → `selectionMode`, Selected → `selectedKeys`, State → `disabledKeys`, Title, Description, Icon and Action → `ListView.Title`, `ListView.Description`, `ListView.Icon` and `ListView.Action` inside `ListView.Item`. `ListView` accepts every standard `GridList` prop, such as `onAction` and `onSelectionChange`.
@@ -122,6 +128,7 @@ It needs an `aria-label` that names the row.
   ['Shift + ↑', 'Extends the selection up'],
   ['Shift + ↓', 'Extends the selection down'],
   ['→', 'Moves focus into the row action'],
+  ['Alt + ↑ / ↓', 'Moves the focused row up or down (with `onReorder`)'],
 ]} />
 
 </Section>
