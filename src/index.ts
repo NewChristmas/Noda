@@ -111,6 +111,7 @@ export { PhotoGrid, type PhotoGridProps, type PhotoGridItem } from './components
 export { AudioPlayer, MediaSeekBar, formatMediaTime, type AudioPlayerProps, type MediaSeekBarProps } from './components/AudioPlayer/AudioPlayer';
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
+export { PageDots, type PageDotsProps, type PageDotsSize } from './components/PageDots/PageDots';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
 export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
 export { ShaderBackground, SHADER_HEADER, SHADER_NOISE, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from './components/ShaderBackground/ShaderBackground';
