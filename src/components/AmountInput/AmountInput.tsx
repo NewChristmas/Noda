@@ -21,6 +21,8 @@ export interface AmountInputProps extends Omit<AriaTextFieldProps, 'value' | 'de
   minFontSize?: number;
   /** Text shown while empty. Default "0". */
   placeholder?: string;
+  /** Where the number sits in the field. Default `center`. */
+  align?: 'center' | 'start';
   className?: string;
 }
 
@@ -53,7 +55,7 @@ function separators(locale?: string) {
  */
 export function AmountInput({
   value: valueProp, defaultValue = '', onChange, prefix, suffix, locale, maxFractionDigits = 2, maxFontSize = 64, minFontSize = 24,
-  placeholder = '0', className, ...props
+  placeholder = '0', align = 'center', className, ...props
 }: AmountInputProps) {
   const sep = useMemo(() => separators(locale), [locale]);
   const [inner, setInner] = useState(() => normalizeAmount(defaultValue, maxFractionDigits, { group: '', decimal: '.' }));
@@ -109,7 +111,7 @@ export function AmountInput({
           {row(display || placeholder)}
         </span>
         <div
-          className="flex items-baseline justify-center font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none"
+          className={`flex items-baseline ${align === 'start' ? 'justify-start' : 'justify-center'} font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none`}
           style={{ fontSize }}
         >
           {row(
