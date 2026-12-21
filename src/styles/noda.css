@@ -1,0 +1,121 @@
+/* Noda tokens, base styles and utilities. Imported by index.css (Storybook, docs site) and library.css (the npm build). */
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-primary font-body text-p2 text-primary;
+  }
+
+  /* Figma Scrollbar: 6px thumb bg/strong on no track; on hover a 10px bg/secondary track and an icon/tertiary thumb. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: var(--radius-80);
+  }
+  ::-webkit-scrollbar-track:hover {
+    background: var(--background-color-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--background-color-strong) padding-box;
+    border: 2px solid transparent;
+    border-radius: var(--radius-80);
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-icon-tertiary);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* Firefox: standard properties only there, since in Chrome they would switch off the styles above. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--background-color-strong) transparent;
+    }
+  }
+}
+
+/* State layers: Figma stacks bg/state/* on top of the component fill. */
+@utility state-hover {
+  background-image: linear-gradient(var(--background-color-state-hover), var(--background-color-state-hover));
+}
+@utility state-pressed {
+  background-image: linear-gradient(var(--background-color-state-pressed), var(--background-color-state-pressed));
+}
+/* Focus ring: 2px bg/primary gap + 2px border/focus, as in Figma focus states. */
+@utility focus-ring {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background-color-primary),
+    0 0 0 4px var(--border-color-focus);
+}
+
+/* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */
+@utility nested-radius {
+  border-radius: max(0px, calc(var(--radius-outer) - var(--pad)));
+}
+
+/*
+ * Motion helpers (see Foundations → Motion). Each one has a reduced-motion fallback.
+ * press-scale: a short squeeze while a pressable is held. The element's transition list must include `scale`.
+ */
+@utility press-scale {
+  &[data-pressed] {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &[data-pressed] {
+      scale: none;
+    }
+  }
+}
+/* Enter keyframes start at 1% opacity, not 0, so testing tools treat a just-mounted element as visible. */
+@keyframes noda-enter-rise {
+  from {
+    opacity: 0.01;
+    translate: 0 4px;
+  }
+}
+@keyframes noda-enter-pop {
+  from {
+    opacity: 0.01;
+    scale: 0.6;
+  }
+}
+@keyframes noda-enter-fade {
+  from {
+    opacity: 0.01;
+  }
+}
+/* A field that turns invalid shakes once, 3 px each way. */
+@keyframes noda-shake {
+  20%,
+  60% {
+    translate: -3px 0;
+  }
+  40%,
+  80% {
+    translate: 3px 0;
+  }
+}
+/* enter-rise: fades in and rises 4 px when the element mounts (alerts, errors, new rows). */
+@utility enter-rise {
+  animation: noda-enter-rise var(--duration-medium) var(--ease-enter) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: noda-enter-fade;
+  }
+}
+/* enter-pop: grows from 60 % when the element mounts (spinners in buttons, badges, check marks). */
+@utility enter-pop {
+  animation: noda-enter-pop var(--duration-medium) var(--ease-enter) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: noda-enter-fade;
+  }
+}

@@ -27,8 +27,10 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | Path | What lives there |
 |---|---|
 | `src/components/<Name>/` | One folder per component: code, stories, docs page. |
-| `src/index.ts` | The public API. Anything not exported here is internal. |
-| `src/styles/index.css` | Tailwind setup and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
+| `src/index.ts` | The public API (`noda-ui`). Anything not exported here or in the entries below is internal. |
+| `src/charts.ts`, `src/map.ts`, `src/editor.ts` | Separate entries `noda-ui/charts`, `noda-ui/map`, `noda-ui/editor` for parts built on large libraries. A new chart goes in `charts.ts`, not `index.ts`. |
+| `src/styles/noda.css` | Tokens import, base styles and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
+| `src/styles/index.css`, `library.css` | Tailwind entry points: `index.css` for Storybook and the docs site (scans stories too), `library.css` for the npm build (components only). |
 | `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
 | `src/utils/` | Small helpers shared by components, such as `cx()`. |
 | `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
@@ -77,7 +79,8 @@ Rules:
 - **Props mirror Figma.** Use the Figma property name in camelCase and say where it comes from in the JSDoc: `/** Figma "Full width": stretch to the container. */`. The JSDoc becomes the description in the docs Props table.
 - **Build on React Aria.** Interactive parts use `react-aria-components` (`Button`, `ListBox`, `Dialog`…), which bring keyboard, focus and screen-reader behaviour. Don't hand-roll `onClick` on a `div`.
 - **Compound components** use `Object.assign`: `export const Map = Object.assign(MapRoot, { Marker, Popup })`, so `<Map.Marker>` works.
-- **Export from `src/index.ts`.** Export the component, its props type and its public union types. Keep helpers internal.
+- **Export from `src/index.ts`** (or `charts.ts`, `map.ts`, `editor.ts` for those parts). Export the component, its props type and its public union types. Keep helpers internal.
+- **Heavy libraries stay out of the main entry.** A component that needs a large library goes into its own entry, and the library becomes an optional peer dependency.
 - **One file is one idea.** When a file grows past about 300 lines, move a sub-part or a hook into its own file in the same folder.
 
 ## Styling
