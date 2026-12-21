@@ -26,14 +26,26 @@ export const AllVariants: Story = {
   render: () => (
     <div className="grid grid-cols-[repeat(3,auto)] items-center justify-start gap-24">
       {(['primary', 'secondary', 'surface'] as const).flatMap((variant) =>
-        (['sm', 'md', 'lg'] as const).map((size) => <Fab key={variant + size} variant={variant} size={size} icon={icon} aria-label="Compose" />),
+        (['sm', 'md', 'lg'] as const).map((size) => (
+          <Fab key={variant + size} variant={variant} size={size} icon={icon} aria-label="Compose" />
+        )),
       )}
     </div>
   ),
 };
 
 export const Extended: Story = { args: { children: 'Compose', 'aria-label': undefined } };
-export const WithNotification: Story = { args: { badge: true, 'aria-describedby': 'fab-note' }, render: (args) => (<><Fab {...args} /><span id="fab-note" hidden>3 new</span></>) };
+export const WithNotification: Story = {
+  args: { badge: true, 'aria-describedby': 'fab-note' },
+  render: (args) => (
+    <>
+      <Fab {...args} />
+      <span id="fab-note" hidden>
+        3 new
+      </span>
+    </>
+  ),
+};
 export const Disabled: Story = { args: { isDisabled: true } };
 
 export const FabInteraction: Story = {

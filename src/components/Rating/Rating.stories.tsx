@@ -5,7 +5,15 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Rating',
   component: Rating,
-  args: { defaultValue: 4, size: 'md', icon: 'star', showValue: false, isDisabled: false, isReadOnly: false, 'aria-label': 'Rating' },
+  args: {
+    defaultValue: 4,
+    size: 'md',
+    icon: 'star',
+    showValue: false,
+    isDisabled: false,
+    isReadOnly: false,
+    'aria-label': 'Rating',
+  },
   argTypes: {
     value: { control: { type: 'number', min: 0, max: 5, step: 0.5 } },
     defaultValue: { control: { type: 'number', min: 0, max: 5, step: 0.5 } },
@@ -18,7 +26,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-export const Review: Story = { args: { isReadOnly: true, defaultValue: 4.5, showValue: true, count: 128, 'aria-label': undefined } };
+export const Review: Story = {
+  args: { isReadOnly: true, defaultValue: 4.5, showValue: true, count: 128, 'aria-label': undefined },
+};
 export const Interactive: Story = { args: { label: 'How was it?', defaultValue: 0, 'aria-label': undefined } };
 export const Hearts: Story = { args: { icon: 'heart', isReadOnly: true, defaultValue: 3.5, showValue: true } };
 export const Disabled: Story = { args: { isDisabled: true } };

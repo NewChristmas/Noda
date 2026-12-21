@@ -7,7 +7,10 @@ const meta = {
   title: 'Forms/Passcode',
   component: Passcode,
   args: { title: 'Enter passcode', length: 4, onComplete: () => {}, onBiometric: () => {}, onForgot: () => {} },
-  argTypes: { length: { control: 'inline-radio', options: [4, 5, 6] }, state: { control: 'inline-radio', options: ['default', 'error', 'success', 'locked'] } },
+  argTypes: {
+    length: { control: 'inline-radio', options: [4, 5, 6] },
+    state: { control: 'inline-radio', options: ['default', 'error', 'success', 'locked'] },
+  },
 } satisfies Meta<typeof Passcode>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -19,7 +22,12 @@ export const Flow: Story = {
   render: function Render(args) {
     const [state, setState] = useState<PasscodeState>('default');
     const [tries, setTries] = useState(0);
-    const message = { default: '', success: 'Unlocked', error: `Wrong passcode. ${3 - tries} tries left`, locked: 'Too many tries. Wait 30 seconds' }[state];
+    const message = {
+      default: '',
+      success: 'Unlocked',
+      error: `Wrong passcode. ${3 - tries} tries left`,
+      locked: 'Too many tries. Wait 30 seconds',
+    }[state];
     return (
       <Passcode
         {...args}

@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 
 const TRAIL = 10;
 const SWIRLS = 4;
@@ -218,7 +225,10 @@ export function Velour({
     // Pointer position in the shader's space: centred, y up, height = 1.
     const toSpace = (e: PointerEvent) => {
       const r = self.getBoundingClientRect();
-      return { x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height), y: 0.5 - (e.clientY - r.top) / r.height };
+      return {
+        x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height),
+        y: 0.5 - (e.clientY - r.top) / r.height,
+      };
     };
     const move = (e: PointerEvent) => {
       if (!opts.current.interactive || reduced()) return;
@@ -299,5 +309,14 @@ export function Velour({
     return active || bloom < 1;
   };
 
-  return <ShaderBackground {...props} containerRef={box} wakeRef={kick} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      containerRef={box}
+      wakeRef={kick}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

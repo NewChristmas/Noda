@@ -8,7 +8,12 @@ import { expect, fn, screen, userEvent, within, type Mock } from 'storybook/test
 const meta = {
   title: 'Selection/Inline Select',
   component: InlineSelect,
-  args: { 'aria-label': 'Workspace', defaultSelectedKey: 'northwind', placement: 'bottom end', selectionMode: 'single' },
+  args: {
+    'aria-label': 'Workspace',
+    defaultSelectedKey: 'northwind',
+    placement: 'bottom end',
+    selectionMode: 'single',
+  },
   argTypes: {
     placement: { control: 'inline-radio', options: ['bottom end', 'bottom start', 'top end', 'top start'] },
     selectionMode: { control: 'inline-radio', options: ['single', 'multiple'] },
@@ -16,7 +21,13 @@ const meta = {
     startContent: { control: false },
     indicator: { control: false },
   },
-  decorators: [(Story) => <div className="flex min-h-240 w-320 justify-center pt-16"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-240 w-320 justify-center pt-16">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
 } satisfies Meta;
 export default meta;
@@ -27,25 +38,64 @@ const options = (
     <ListBoxItem id="northwind">Northwind Labs</ListBoxItem>
     <ListBoxItem id="acme">Acme Corp</ListBoxItem>
     <ListBoxItem id="maple">Maple Studio</ListBoxItem>
-    <ListBoxItem id="old" isDisabled>Archived team</ListBoxItem>
+    <ListBoxItem id="old" isDisabled>
+      Archived team
+    </ListBoxItem>
   </>
 );
 
 export const Playground: Story = { render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const Open: Story = { args: { defaultOpen: true }, render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const OpenBottomStart: Story = { args: { defaultOpen: true, placement: 'bottom start' }, render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const OpenTopEnd: Story = { args: { defaultOpen: true, placement: 'top end' }, decorators: [(Story) => <div className="flex min-h-240 w-320 items-end justify-center"><Story /></div>], render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const OpenTopStart: Story = { args: { defaultOpen: true, placement: 'top start' }, decorators: [(Story) => <div className="flex min-h-240 w-320 items-end justify-center"><Story /></div>], render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const WithAvatar: Story = { args: { startContent: <Avatar size={20} shape="square" name="Northwind Labs" /> }, render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const WithIcon: Story = { args: { startContent: <Buildings /> }, render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
-export const Disabled: Story = { args: { isDisabled: true }, render: (args) => <InlineSelect {...args}>{options}</InlineSelect> };
+export const Open: Story = {
+  args: { defaultOpen: true },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const OpenBottomStart: Story = {
+  args: { defaultOpen: true, placement: 'bottom start' },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const OpenTopEnd: Story = {
+  args: { defaultOpen: true, placement: 'top end' },
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-240 w-320 items-end justify-center">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const OpenTopStart: Story = {
+  args: { defaultOpen: true, placement: 'top start' },
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-240 w-320 items-end justify-center">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const WithAvatar: Story = {
+  args: { startContent: <Avatar size={20} shape="square" name="Northwind Labs" /> },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const WithIcon: Story = {
+  args: { startContent: <Buildings /> },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
+};
 export const Multiple: Story = {
   args: { selectionMode: 'multiple', defaultValue: ['northwind', 'acme'], defaultOpen: true },
   render: (args) => <InlineSelect {...args}>{options}</InlineSelect>,
 };
 export const InSentence: Story = {
   render: (args) => (
-    <p className="text-p2 text-secondary">Showing reports for <InlineSelect {...args}>{options}</InlineSelect> this month.</p>
+    <p className="text-p2 text-secondary">
+      Showing reports for <InlineSelect {...args}>{options}</InlineSelect> this month.
+    </p>
   ),
 };
 

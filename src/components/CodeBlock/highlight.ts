@@ -21,8 +21,15 @@ const loaders = {
 export type CodeLanguage = keyof typeof loaders;
 
 const aliases: Record<string, CodeLanguage> = {
-  sh: 'bash', shell: 'bash', zsh: 'bash', shellscript: 'bash',
-  js: 'javascript', ts: 'typescript', py: 'python', yml: 'yaml', md: 'markdown',
+  sh: 'bash',
+  shell: 'bash',
+  zsh: 'bash',
+  shellscript: 'bash',
+  js: 'javascript',
+  ts: 'typescript',
+  py: 'python',
+  yml: 'yaml',
+  md: 'markdown',
 };
 
 /** Maps a fence label (`ts`, `sh`, ...) to a supported grammar; `undefined` renders plain text. */
@@ -36,7 +43,9 @@ let highlighter: Promise<HighlighterCore> | undefined;
 const getHighlighter = () =>
   (highlighter ??= createHighlighterCore({
     // Colors are CSS variables (--shiki-*, set in CodeBlock.tsx from accent tokens), so theme switches never re-highlight.
-    themes: [createCssVariablesTheme({ name: 'noda', variablePrefix: '--shiki-', variableDefaults: {}, fontStyle: false })],
+    themes: [
+      createCssVariablesTheme({ name: 'noda', variablePrefix: '--shiki-', variableDefaults: {}, fontStyle: false }),
+    ],
     langs: [],
     engine: createJavaScriptRegexEngine(),
   }));

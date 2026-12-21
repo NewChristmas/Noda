@@ -14,7 +14,13 @@ const meta = {
     children: { control: false },
     startContent: { control: false },
   },
-  decorators: [(Story) => <div className="min-h-320 w-320"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="min-h-320 w-320">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 420 } } },
 } satisfies Meta;
 export default meta;
@@ -27,17 +33,42 @@ const cards = [
   { id: 'mir', name: 'Mir •• 0712', description: 'Savings' },
 ];
 
-const options = cards.map((c) => <ListBoxItem key={c.id} id={c.id} description={c.description}>{c.name}</ListBoxItem>);
+const options = cards.map((c) => (
+  <ListBoxItem key={c.id} id={c.id} description={c.description}>
+    {c.name}
+  </ListBoxItem>
+));
 
 export const Playground: Story = { render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
 
-export const Open: Story = { args: { defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const Empty: Story = { args: { defaultInputValue: 'Vxz', defaultOpen: true, autoFocus: true, emptyContent: 'No cards match “Vxz”' }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const Small: Story = { args: { size: 'sm', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const Large: Story = { args: { size: 'lg', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const StartIcon: Story = { args: { startContent: <CreditCard /> }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const Disabled: Story = { args: { isDisabled: true, defaultInputValue: 'Visa' }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
-export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Choose a card.' }, render: (args) => <Autocomplete {...args}>{options}</Autocomplete> };
+export const Open: Story = {
+  args: { defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const Empty: Story = {
+  args: { defaultInputValue: 'Vxz', defaultOpen: true, autoFocus: true, emptyContent: 'No cards match “Vxz”' },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const Small: Story = {
+  args: { size: 'sm', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const Large: Story = {
+  args: { size: 'lg', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const StartIcon: Story = {
+  args: { startContent: <CreditCard /> },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const Disabled: Story = {
+  args: { isDisabled: true, defaultInputValue: 'Visa' },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
+export const Invalid: Story = {
+  args: { isInvalid: true, errorMessage: 'Choose a card.' },
+  render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
+};
 
 /** Suggestions come from a fake server with a 600 ms delay; the popover shows a spinner meanwhile. */
 export const Async: Story = {
@@ -55,8 +86,19 @@ export const Async: Story = {
       return () => clearTimeout(t);
     }, [text]);
     return (
-      <Autocomplete {...args} items={items} inputValue={text} onInputChange={setText} isLoading={loading} defaultFilter={() => true}>
-        {(c: (typeof cards)[number]) => <ListBoxItem id={c.id} description={c.description}>{c.name}</ListBoxItem>}
+      <Autocomplete
+        {...args}
+        items={items}
+        inputValue={text}
+        onInputChange={setText}
+        isLoading={loading}
+        defaultFilter={() => true}
+      >
+        {(c: (typeof cards)[number]) => (
+          <ListBoxItem id={c.id} description={c.description}>
+            {c.name}
+          </ListBoxItem>
+        )}
       </Autocomplete>
     );
   },

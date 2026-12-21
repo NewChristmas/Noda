@@ -11,11 +11,17 @@ const meta = {
   render: (args) => (
     <div className="flex h-480 w-375 flex-col overflow-auto border border-secondary bg-secondary">
       <div className="flex flex-col gap-8 p-16">
-        {Array.from({ length: 12 }, (_, i) => <div key={i} className="h-48 rounded-12 bg-primary" />)}
+        {Array.from({ length: 12 }, (_, i) => (
+          <div key={i} className="h-48 rounded-12 bg-primary" />
+        ))}
       </div>
       <BottomActionBar {...args}>
         <Button size="lg">Continue</Button>
-        {args.layout !== 'single' && <Button size="lg" variant="secondary">Later</Button>}
+        {args.layout !== 'single' && (
+          <Button size="lg" variant="secondary">
+            Later
+          </Button>
+        )}
       </BottomActionBar>
     </div>
   ),

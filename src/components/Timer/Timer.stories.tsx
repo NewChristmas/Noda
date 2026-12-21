@@ -16,7 +16,9 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-end gap-48">
-      {(['md', 'lg', 'xl'] as const).map((size) => <Timer key={size} size={size} duration={90} hideControls aria-label={`Timer ${size}`} />)}
+      {(['md', 'lg', 'xl'] as const).map((size) => (
+        <Timer key={size} size={size} duration={90} hideControls aria-label={`Timer ${size}`} />
+      ))}
     </div>
   ),
 };

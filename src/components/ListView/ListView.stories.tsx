@@ -27,7 +27,13 @@ const meta = {
     variant: { control: 'inline-radio', options: ['default', 'secondary'] },
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
   },
-  decorators: [(Story) => <div className="w-[360px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[360px]">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <ListView {...args}>
       {rows.map((r) => (

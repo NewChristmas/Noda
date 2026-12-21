@@ -9,7 +9,15 @@ import {
 } from 'react-aria-components';
 import { CaretDown, CaretUp, X } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
-import { fieldBase, fieldOpen, fieldSizes, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
+import {
+  fieldBase,
+  fieldOpen,
+  fieldSizes,
+  fieldText,
+  fieldVariants,
+  type InputSize,
+  type InputVariant,
+} from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
@@ -66,7 +74,8 @@ function OpenSync({ isOpen }: { isOpen?: boolean }) {
 }
 
 /** Ghost icon button shared by Clear and the toggle: same icon size as the field icons, hover chip nested in the field radius. */
-const iconBtn = 'flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
+const iconBtn =
+  'flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
 
 function Clear() {
   const state = useContext(ComboBoxStateContext);
@@ -89,19 +98,45 @@ function Clear() {
 
 /** Figma Combo Box: the Text Field chrome with a clear button and a list toggle over a ListBox in a popover as wide as the field. */
 export function ComboBox<T extends object>({
-  label, labelInfo, description, errorMessage, isOptional, variant = 'outline', size = 'md', startContent, showToggle = true,
-  showClear = true, isOpen: isOpenProp, defaultOpen, items, children, listBoxProps, popoverClassName, className, placeholder, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  startContent,
+  showToggle = true,
+  showClear = true,
+  isOpen: isOpenProp,
+  defaultOpen,
+  items,
+  children,
+  listBoxProps,
+  popoverClassName,
+  className,
+  placeholder,
+  ...props
 }: ComboBoxProps<T>) {
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
   return (
     // Figma designs empty and loading popups, so the list opens even when it has no options.
-    <AriaComboBox allowsEmptyCollection {...(props as AriaComboBoxProps<T>)} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaComboBox
+      allowsEmptyCollection
+      {...(props as AriaComboBoxProps<T>)}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isOpen }) => (
         <>
           <OpenSync isOpen={isOpenProp ?? (defaultOpen || undefined)} />
           {label && (
-            <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+            <Label
+              size={size === 'sm' ? 'sm' : 'md'}
+              isRequired={props.isRequired}
+              isOptional={isOptional}
+              info={labelInfo}
+            >
               {label}
             </Label>
           )}
@@ -121,19 +156,30 @@ export function ComboBox<T extends object>({
             {showClear && <Clear />}
             {showToggle && (
               <AriaButton aria-label="Show options" className={iconBtn}>
-                {isOpen ? <CaretUp aria-hidden className="text-icon-primary!" /> : <CaretDown aria-hidden className="text-icon-primary!" />}
+                {isOpen ? (
+                  <CaretUp aria-hidden className="text-icon-primary!" />
+                ) : (
+                  <CaretDown aria-hidden className="text-icon-primary!" />
+                )}
               </AriaButton>
             )}
           </Group>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
           <PopoverSurface
             placement="bottom start"
             offset={4}
             showArrow={false}
             className={`w-(--trigger-width) max-w-none! overflow-hidden rounded-(--shape-combo-box-field)! ${popoverClassName ?? ''}`}
           >
-            <ListBox aria-label={typeof label === 'string' ? label : 'Options'} items={items} size={size === 'sm' ? 'sm' : 'md'} {...listBoxProps}>
+            <ListBox
+              aria-label={typeof label === 'string' ? label : 'Options'}
+              items={items}
+              size={size === 'sm' ? 'sm' : 'md'}
+              {...listBoxProps}
+            >
               {children}
             </ListBox>
           </PopoverSurface>

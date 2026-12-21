@@ -32,7 +32,14 @@ const motion =
  * The popover surface without any dialog semantics: bg/primary (no stroke), shape token, Elevation/Level 3, arrow, motion.
  * Reuse it for Menu, Dropdown, Hover Card, Popconfirm: `<PopoverSurface><Menu/></PopoverSurface>`.
  */
-export function PopoverSurface({ placement = 'bottom', showArrow, offset, className, children, ...props }: PopoverSurfaceProps) {
+export function PopoverSurface({
+  placement = 'bottom',
+  showArrow,
+  offset,
+  className,
+  children,
+  ...props
+}: PopoverSurfaceProps) {
   const arrow = showArrow ?? placement !== 'none';
   return (
     <AriaPopover
@@ -40,7 +47,11 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
-        ['box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]', motion, cn].join(' '),
+        [
+          'box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
+          motion,
+          cn,
+        ].join(' '),
       )}
     >
       {composeRenderProps(children, (kids) => (
@@ -50,7 +61,12 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
               {({ placement: side }) => {
                 // The arrow points away from the surface; left/right need a 6 x 12 box (a rotated 12 x 6 one leaves a 12 x 6 layout box and drifts off the edge).
                 const horizontal = side === 'left' || side === 'right';
-                const d = { top: 'M0 0 L6 6 L12 0', bottom: 'M0 6 L6 0 L12 6', left: 'M0 0 L6 6 L0 12', right: 'M6 0 L0 6 L6 12' }[side === 'center' || !side ? 'bottom' : side];
+                const d = {
+                  top: 'M0 0 L6 6 L12 0',
+                  bottom: 'M0 6 L6 0 L12 6',
+                  left: 'M0 0 L6 6 L0 12',
+                  right: 'M6 0 L0 6 L6 12',
+                }[side === 'center' || !side ? 'bottom' : side];
                 return (
                   <svg
                     viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
@@ -58,7 +74,11 @@ export function PopoverSurface({ placement = 'bottom', showArrow, offset, classN
                     height={horizontal ? 12 : 6}
                     // In dark the surface has a hairline: the arrow continues it on its two sides and overlaps the surface by 1 px, so the joint has no line.
                     className="block overflow-visible fill-(--background-color-overlay) dark:stroke-(--border-color-secondary) dark:[stroke-width:1px]"
-                    style={{ translate: { top: '0 -1px', bottom: '0 1px', left: '-1px 0', right: '1px 0' }[side === 'center' || !side ? 'bottom' : side] }}
+                    style={{
+                      translate: { top: '0 -1px', bottom: '0 1px', left: '-1px 0', right: '1px 0' }[
+                        side === 'center' || !side ? 'bottom' : side
+                      ],
+                    }}
                   >
                     <path d={d} />
                   </svg>
@@ -82,10 +102,19 @@ export interface PopoverProps extends PopoverSurfaceProps {
   dialogProps?: Omit<DialogProps, 'children'>;
 }
 
-function PopoverRoot({ children, dialogProps, 'aria-label': ariaLabel, ...props }: PopoverProps & { children?: DialogProps['children'] }) {
+function PopoverRoot({
+  children,
+  dialogProps,
+  'aria-label': ariaLabel,
+  ...props
+}: PopoverProps & { children?: DialogProps['children'] }) {
   return (
     <PopoverSurface {...props}>
-      <AriaDialog aria-label={ariaLabel} {...dialogProps} className="flex w-280 max-w-full flex-col gap-12 p-16 outline-none">
+      <AriaDialog
+        aria-label={ariaLabel}
+        {...dialogProps}
+        className="flex w-280 max-w-full flex-col gap-12 p-16 outline-none"
+      >
         {children}
       </AriaDialog>
     </PopoverSurface>
@@ -120,4 +149,3 @@ function Footer({ children }: { children: ReactNode }) {
 
 /** Figma Popover: `<Popover placement>` with `Popover.Header`, `Popover.Body` and `Popover.Footer`; put it inside `<PopoverTrigger>` after the trigger. */
 export const Popover = Object.assign(PopoverRoot, { Header, Body, Footer });
-

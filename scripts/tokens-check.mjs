@@ -11,7 +11,14 @@ const fnv = (s) => {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
   return h.toString(36);
 };
-const lines = (text) => [...new Set(text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('/*')))];
+const lines = (text) => [
+  ...new Set(
+    text
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('/*')),
+  ),
+];
 
 const fileLines = lines(readFileSync('src/styles/tokens.css', 'utf8'));
 if (process.argv[2] === 'stale') {

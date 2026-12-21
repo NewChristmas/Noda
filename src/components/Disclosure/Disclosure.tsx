@@ -17,8 +17,14 @@ export type DisclosureSize = 'sm' | 'md';
 const motion = 'transition-[height,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
 
 const sizes: Record<DisclosureSize, { trigger: string; panel: string }> = {
-  sm: { trigger: 'gap-8 rounded-(--shape-disclosure-trigger-sm) p-8 text-p2 font-medium [&_svg]:size-16', panel: 'pl-32 text-p3' },
-  md: { trigger: 'gap-8 rounded-(--shape-disclosure-trigger-md) p-12 text-p1 font-medium [&_svg]:size-20', panel: 'pl-40 text-p2' },
+  sm: {
+    trigger: 'gap-8 rounded-(--shape-disclosure-trigger-sm) p-8 text-p2 font-medium [&_svg]:size-16',
+    panel: 'pl-32 text-p3',
+  },
+  md: {
+    trigger: 'gap-8 rounded-(--shape-disclosure-trigger-md) p-12 text-p1 font-medium [&_svg]:size-20',
+    panel: 'pl-40 text-p2',
+  },
 };
 
 const SizeCtx = createContext<DisclosureSize>('md');
@@ -33,7 +39,11 @@ export interface DisclosureProps extends Omit<AriaDisclosureProps, 'className' |
 export function Disclosure({ size = 'md', className, children, ...props }: DisclosureProps) {
   return (
     <SizeCtx.Provider value={size}>
-      <AriaDisclosure {...props} style={{ '--accordion-spring': SPRING } as CSSProperties} className={`group flex flex-col ${className ?? ''}`}>
+      <AriaDisclosure
+        {...props}
+        style={{ '--accordion-spring': SPRING } as CSSProperties}
+        className={`group flex flex-col ${className ?? ''}`}
+      >
         {children}
       </AriaDisclosure>
     </SizeCtx.Provider>
@@ -57,7 +67,10 @@ Disclosure.Trigger = function DisclosureTrigger({ level = 3, className, children
         slot="trigger"
         className={`flex w-full cursor-default items-center text-left text-primary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:text-disabled ${s.trigger} ${className ?? ''}`}
       >
-        <CaretRight aria-hidden className={`shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled group-data-expanded:rotate-90 ${motion}`} />
+        <CaretRight
+          aria-hidden
+          className={`shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled group-data-expanded:rotate-90 ${motion}`}
+        />
         <span className="min-w-0 flex-1">{children}</span>
       </AriaButton>
     </Heading>
@@ -69,7 +82,9 @@ Disclosure.Panel = function DisclosurePanelSlot({ className, children }: { child
   const s = sizes[useContext(SizeCtx)];
   return (
     <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-      <div className={`pt-4 text-secondary group-data-disabled:text-disabled ${s.panel} ${className ?? ''}`}>{children}</div>
+      <div className={`pt-4 text-secondary group-data-disabled:text-disabled ${s.panel} ${className ?? ''}`}>
+        {children}
+      </div>
     </DisclosurePanel>
   );
 };

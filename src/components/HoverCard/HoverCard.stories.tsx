@@ -15,13 +15,20 @@ const meta = {
     showArrow: { control: 'boolean' },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="flex min-h-320 items-center justify-center p-64"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-320 items-center justify-center p-64">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof HoverCard.Content>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const linkClass = 'cursor-default rounded-4 text-p2 font-medium text-primary underline outline-none data-focus-visible:focus-ring';
+const linkClass =
+  'cursor-default rounded-4 text-p2 font-medium text-primary underline outline-none data-focus-visible:focus-ring';
 
 const profile = (
   <div className="flex flex-col gap-12">
@@ -31,12 +38,18 @@ const profile = (
         <span className="text-p1 font-medium text-primary">Anna Kuznetsova</span>
         <span className="text-p3 text-secondary">@anna.k</span>
       </div>
-      <Button size="sm" variant="secondary">Follow</Button>
+      <Button size="sm" variant="secondary">
+        Follow
+      </Button>
     </div>
     <p className="text-p2 text-primary">Product designer at Perfect Bank. Writes about money and interfaces.</p>
     <div className="flex gap-16 text-p3 text-secondary">
-      <span><b className="font-medium text-primary">128</b> Following</span>
-      <span><b className="font-medium text-primary">2.4K</b> Followers</span>
+      <span>
+        <b className="font-medium text-primary">128</b> Following
+      </span>
+      <span>
+        <b className="font-medium text-primary">2.4K</b> Followers
+      </span>
     </div>
   </div>
 );
@@ -47,7 +60,9 @@ const link = (
     <div className="flex flex-col gap-4 p-16">
       <span className="text-p3 text-secondary">perfectbank.ru</span>
       <span className="text-p1 font-medium text-primary">Cashback rules for November</span>
-      <span className="text-p2 text-secondary">Which categories pay 5 %, how the limit works and when the money arrives.</span>
+      <span className="text-p2 text-secondary">
+        Which categories pay 5 %, how the limit works and when the money arrives.
+      </span>
     </div>
   </div>
 );
@@ -55,7 +70,9 @@ const link = (
 export const Playground: Story = {
   render: (args) => (
     <HoverCard>
-      <AriaLink href="#anna" className={linkClass}>@anna.k</AriaLink>
+      <AriaLink href="#anna" className={linkClass}>
+        @anna.k
+      </AriaLink>
       <HoverCard.Content {...args}>{profile}</HoverCard.Content>
     </HoverCard>
   ),
@@ -65,7 +82,9 @@ export const Playground: Story = {
 const open = (content: React.ReactNode, label: string): Story => ({
   render: (args) => (
     <HoverCard defaultOpen>
-      <AriaLink href="#trigger" className={linkClass}>{label}</AriaLink>
+      <AriaLink href="#trigger" className={linkClass}>
+        {label}
+      </AriaLink>
       <HoverCard.Content {...args}>{content}</HoverCard.Content>
     </HoverCard>
   ),

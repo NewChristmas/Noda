@@ -15,17 +15,31 @@ const meta = {
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="w-320"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ListBox>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const cards = (
   <>
-    <ListBoxItem id="visa" description="Main card" startContent={<CreditCard />}>Visa ·· 4821</ListBoxItem>
-    <ListBoxItem id="mc" description="Travel" startContent={<CreditCard />}>Mastercard ·· 1190</ListBoxItem>
-    <ListBoxItem id="mir" description="Salary" startContent={<CreditCard />}>Mir ·· 0042</ListBoxItem>
-    <ListBoxItem id="credit" isDisabled description="Limit 150 000 ₽" startContent={<CreditCard />}>Credit card ·· 7712</ListBoxItem>
+    <ListBoxItem id="visa" description="Main card" startContent={<CreditCard />}>
+      Visa ·· 4821
+    </ListBoxItem>
+    <ListBoxItem id="mc" description="Travel" startContent={<CreditCard />}>
+      Mastercard ·· 1190
+    </ListBoxItem>
+    <ListBoxItem id="mir" description="Salary" startContent={<CreditCard />}>
+      Mir ·· 0042
+    </ListBoxItem>
+    <ListBoxItem id="credit" isDisabled description="Limit 150 000 ₽" startContent={<CreditCard />}>
+      Credit card ·· 7712
+    </ListBoxItem>
   </>
 );
 
@@ -58,14 +72,22 @@ export const Sections: Story = {
         <ListBoxItem id="mir">Mir ·· 0042</ListBoxItem>
       </ListBoxSection>
       <ListBoxSection title="Accounts">
-        <ListBoxItem id="savings" startContent={<Bank />}>Savings account</ListBoxItem>
+        <ListBoxItem id="savings" startContent={<Bank />}>
+          Savings account
+        </ListBoxItem>
       </ListBoxSection>
     </ListBox>
   ),
 };
 
 export const Empty: Story = { render: (args) => <ListBox {...args}>{[]}</ListBox> };
-export const Loading: Story = { render: (args) => <ListBox {...args} isLoading>{[]}</ListBox> };
+export const Loading: Story = {
+  render: (args) => (
+    <ListBox {...args} isLoading>
+      {[]}
+    </ListBox>
+  ),
+};
 
 export const Controlled: Story = {
   args: { selectionMode: 'multiple' },
@@ -73,7 +95,9 @@ export const Controlled: Story = {
     const [keys, setKeys] = useState<Selection>(new Set(['mc']));
     return (
       <div className="flex flex-col gap-8">
-        <ListBox {...args} selectedKeys={keys} onSelectionChange={setKeys}>{cards}</ListBox>
+        <ListBox {...args} selectedKeys={keys} onSelectionChange={setKeys}>
+          {cards}
+        </ListBox>
         <span className="text-p3 text-secondary">Selected: {keys === 'all' ? 'all' : [...keys].join(', ')}</span>
       </div>
     );

@@ -13,7 +13,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-interface Row { id: number; name: string; text: string; color: AvatarColor; fresh: boolean }
+interface Row {
+  id: number;
+  name: string;
+  text: string;
+  color: AvatarColor;
+  fresh: boolean;
+}
 const people: Omit<Row, 'id' | 'fresh'>[] = [
   { name: 'Anna Kuznetsova', text: 'Sent you 12 500 ₽', color: 'blue' },
   { name: 'Coffee Lab', text: 'Cashback 45 ₽ credited', color: 'orange' },
@@ -29,25 +35,35 @@ function Inbox(args: Partial<PullToRefreshProps>) {
   const [updated, setUpdated] = useState('Updated 5 min ago');
   const refresh = async () => {
     await args.onRefresh?.();
-    setRows((r) => [{ name: incoming[r.length % incoming.length], text: 'New transaction', color: 'blue', id: r.length, fresh: true }, ...r.map((x) => ({ ...x, fresh: false }))]);
+    setRows((r) => [
+      { name: incoming[r.length % incoming.length], text: 'New transaction', color: 'blue', id: r.length, fresh: true },
+      ...r.map((x) => ({ ...x, fresh: false })),
+    ]);
     setUpdated('Updated just now');
   };
   return (
     <div className="flex w-375 flex-col overflow-hidden rounded-24 border border-secondary bg-secondary">
       <div className="flex items-baseline justify-between px-16 pt-16 pb-8">
         <h3 className="text-p1 font-medium text-primary">Activity</h3>
-        <span className="text-p3 text-secondary" aria-live="polite">{updated}</span>
+        <span className="text-p3 text-secondary" aria-live="polite">
+          {updated}
+        </span>
       </div>
       <PullToRefresh {...args} onRefresh={refresh} className="h-480" aria-label="Activity">
         <ul className="flex flex-col gap-8 px-16 pb-16">
           {rows.map((r) => (
-            <li key={r.id} className={`flex items-center gap-12 rounded-16 bg-primary p-12 ${r.fresh ? 'enter-rise' : ''}`}>
+            <li
+              key={r.id}
+              className={`flex items-center gap-12 rounded-16 bg-primary p-12 ${r.fresh ? 'enter-rise' : ''}`}
+            >
               <Avatar name={r.name} color={r.color} size={40} />
               <div className="flex min-w-0 flex-col">
                 <span className="truncate text-p2 font-medium text-primary">{r.name}</span>
                 <span className="truncate text-p3 text-secondary">{r.text}</span>
               </div>
-              {r.fresh && <span className="ms-auto size-8 shrink-0 rounded-full bg-accent enter-pop" aria-label="New" />}
+              {r.fresh && (
+                <span className="ms-auto size-8 shrink-0 rounded-full bg-accent enter-pop" aria-label="New" />
+              )}
             </li>
           ))}
         </ul>

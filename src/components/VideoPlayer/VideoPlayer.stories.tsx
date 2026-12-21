@@ -7,7 +7,13 @@ const meta = {
   component: VideoPlayer,
   // No video asset in the repo: the poster shows the Controls=visible state.
   args: { src: '', poster: placeholder, 'aria-label': 'Mountain lake timelapse' },
-  decorators: [(Story) => <div className="w-358"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-358">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof VideoPlayer>;
 export default meta;
 type Story = StoryObj<typeof meta>;

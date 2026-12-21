@@ -30,7 +30,11 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
   const more = images.length - shown.length;
   if (!shown.length) return null;
   return (
-    <div {...props} role="group" className={`grid w-full gap-2 overflow-hidden rounded-16 ${layouts[shown.length]} ${className}`}>
+    <div
+      {...props}
+      role="group"
+      className={`grid w-full gap-2 overflow-hidden rounded-16 ${layouts[shown.length]} ${className}`}
+    >
       {shown.map((img, i) => {
         const isMore = more > 0 && i === shown.length - 1;
         return (
@@ -38,13 +42,20 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
             key={i}
             type="button"
             onClick={() => onOpen?.(i)}
-            aria-label={isMore ? `Show ${more} more photos` : `Photo ${i + 1} of ${images.length}${img.alt ? `, ${img.alt}` : ''}, open`}
+            aria-label={
+              isMore
+                ? `Show ${more} more photos`
+                : `Photo ${i + 1} of ${images.length}${img.alt ? `, ${img.alt}` : ''}, open`
+            }
             className="relative min-h-0 min-w-0 cursor-default outline-none focus-visible:z-10 focus-visible:focus-ring"
           >
             <Image src={img.src} alt="" radius="0" wrapperClassName="h-full" />
             {isMore && (
               // Pinned to light primitives like the Figma tile: white on the 60 % scrim reads on any photo.
-              <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-(--noda-neutral-800)/60 text-h3 text-(--noda-neutral-50)">
+              <span
+                aria-hidden
+                className="absolute inset-0 flex items-center justify-center bg-(--noda-neutral-800)/60 text-h3 text-(--noda-neutral-50)"
+              >
                 +{more}
               </span>
             )}

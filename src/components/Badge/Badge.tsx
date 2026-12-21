@@ -44,11 +44,27 @@ const sizes: Record<BadgeSize, string> = {
   md: 'h-24 px-8 [&_svg]:size-16',
 };
 
-export function Badge({ variant = 'soft', color = 'default', size = 'md', dot, startContent, className, children, ...props }: BadgeProps) {
+export function Badge({
+  variant = 'soft',
+  color = 'default',
+  size = 'md',
+  dot,
+  startContent,
+  className,
+  children,
+  ...props
+}: BadgeProps) {
   return (
     <span
       {...props}
-      className={['inline-flex shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2', colors[variant][color], sizes[size], className].filter(Boolean).join(' ')}
+      className={[
+        'inline-flex shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
+        colors[variant][color],
+        sizes[size],
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {dot && <span className="size-6 rounded-full bg-current" aria-hidden />}
       {startContent}

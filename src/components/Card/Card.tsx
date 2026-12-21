@@ -21,7 +21,14 @@ const variants: Record<CardVariant, string> = {
 };
 
 /** A container for one item: media, a title, content and actions. An `<article>` with a heading inside. */
-export function Card({ variant = 'outline', orientation = 'vertical', isPressable, isSelected, className = '', ...props }: CardProps) {
+export function Card({
+  variant = 'outline',
+  orientation = 'vertical',
+  isPressable,
+  isSelected,
+  className = '',
+  ...props
+}: CardProps) {
   return (
     <article
       {...props}
@@ -32,7 +39,9 @@ export function Card({ variant = 'outline', orientation = 'vertical', isPressabl
         'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         orientation === 'vertical' ? 'flex-col' : 'flex-row',
         variants[variant],
-        isPressable ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100 has-focus-visible:focus-ring' : '',
+        isPressable
+          ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100 has-focus-visible:focus-ring'
+          : '',
         isSelected ? 'border-accent bg-accent-subtle' : '',
         className,
       ].join(' ')}
@@ -72,7 +81,11 @@ Card.Header = function CardHeader({ title, description, href, onPress, className
     <div {...props} className={`flex flex-col gap-4 ${className}`}>
       <h3 className="text-p1 font-medium">
         {linked ? (
-          <Link href={href} onPress={onPress} className="cursor-pointer outline-none after:absolute after:inset-0 data-focus-visible:after:rounded-(--shape-card-container)">
+          <Link
+            href={href}
+            onPress={onPress}
+            className="cursor-pointer outline-none after:absolute after:inset-0 data-focus-visible:after:rounded-(--shape-card-container)"
+          >
             {title}
           </Link>
         ) : (

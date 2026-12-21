@@ -16,7 +16,8 @@ const variants: Record<IconButtonVariant, string> = {
   primary: 'bg-accent text-on-color data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed',
   secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
   tertiary: 'bg-secondary text-primary data-hovered:state-hover data-pressed:state-pressed',
-  outline: 'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
+  outline:
+    'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
   'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
@@ -43,7 +44,15 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
         ].join(' '),
       )}
     >
-      {({ isPending }) => (isPending ? <span className="inline-flex enter-pop"><Spinner size={sizes[size].icon} aria-label="Pending" /></span> : icon)}
+      {({ isPending }) =>
+        isPending ? (
+          <span className="inline-flex enter-pop">
+            <Spinner size={sizes[size].icon} aria-label="Pending" />
+          </span>
+        ) : (
+          icon
+        )
+      }
     </AriaButton>
   );
 }

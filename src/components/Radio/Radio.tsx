@@ -18,8 +18,20 @@ export interface RadioProps extends AriaRadioProps {
 }
 
 const sizes: Record<RadioSize, { control: string; circle: string; dot: string; label: string; desc: string }> = {
-  sm: { control: 'h-20', circle: 'size-16', dot: 'scale-[0.571] group-data-pressed/radio:scale-[0.762]', label: 'text-p2', desc: 'text-p3' },
-  md: { control: 'h-24', circle: 'size-20', dot: 'scale-[0.556] group-data-pressed/radio:scale-[0.741]', label: 'text-p1', desc: 'text-p2' },
+  sm: {
+    control: 'h-20',
+    circle: 'size-16',
+    dot: 'scale-[0.571] group-data-pressed/radio:scale-[0.762]',
+    label: 'text-p2',
+    desc: 'text-p3',
+  },
+  md: {
+    control: 'h-24',
+    circle: 'size-20',
+    dot: 'scale-[0.556] group-data-pressed/radio:scale-[0.741]',
+    label: 'text-p1',
+    desc: 'text-p2',
+  },
 };
 
 export interface RadioIndicatorProps {
@@ -32,10 +44,19 @@ export interface RadioIndicatorProps {
 }
 
 /** The circle with HeroUI motion. Also used by Radio Button. Needs a `group/radio` ancestor for the pressed state. */
-export function RadioIndicator({ size = 'md', isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }: RadioIndicatorProps) {
+export function RadioIndicator({
+  size = 'md',
+  isSelected,
+  isHovered,
+  isDisabled,
+  isInvalid,
+  isFocusVisible,
+}: RadioIndicatorProps) {
   const s = sizes[size];
   const fill = isDisabled
-    ? isSelected ? 'bg-tertiary border-transparent' : 'bg-state-disabled border-disabled'
+    ? isSelected
+      ? 'bg-tertiary border-transparent'
+      : 'bg-state-disabled border-disabled'
     : isSelected
       ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent'}`
       : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
@@ -47,9 +68,7 @@ export function RadioIndicator({ size = 'md', isSelected, isHovered, isDisabled,
         {/* HeroUI motion: a full-size disc shrinks into Figma's 8 / 10 px dot (inner box 14 / 18 px; grows a third while pressed). */}
         <span
           className={`size-full rounded-full transition-[scale,background-color] duration-200 ease-out motion-reduce:transition-none ${
-            isSelected
-              ? `${isDisabled ? 'bg-icon-disabled' : 'bg-icon-on-color'} ${s.dot}`
-              : 'scale-100 bg-transparent'
+            isSelected ? `${isDisabled ? 'bg-icon-disabled' : 'bg-icon-on-color'} ${s.dot}` : 'scale-100 bg-transparent'
           }`}
         />
       </span>
@@ -73,7 +92,9 @@ export function Radio({ size = 'md', description, className, children, ...props 
             {(kids || description) && (
               <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''}`}>
                 <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
-                {description && <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>}
+                {description && (
+                  <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
+                )}
               </span>
             )}
           </>
@@ -89,15 +110,29 @@ export interface RadioGroupProps extends AriaRadioGroupProps {
   errorMessage?: HelperTextProps['children'];
 }
 
-export function RadioGroup({ label, description, errorMessage, orientation = 'vertical', className, children, ...props }: RadioGroupProps) {
+export function RadioGroup({
+  label,
+  description,
+  errorMessage,
+  orientation = 'vertical',
+  className,
+  children,
+  ...props
+}: RadioGroupProps) {
   return (
-    <AriaRadioGroup {...props} orientation={orientation} className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}>
+    <AriaRadioGroup
+      {...props}
+      orientation={orientation}
+      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
+    >
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
           <div className={`flex ${orientation === 'vertical' ? 'flex-col gap-12' : 'flex-wrap gap-24'}`}>{kids}</div>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </>
       ))}
     </AriaRadioGroup>

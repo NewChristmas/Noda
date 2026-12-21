@@ -56,11 +56,34 @@ const iconColors: Record<AlertColor, string> = {
 };
 
 const sizes: Record<AlertSize, { root: string; icon: string; title: string; text: string }> = {
-  md: { root: 'gap-12 p-16 rounded-(--shape-alert-container-md)', icon: 'size-20', title: 'text-p2 font-medium', text: 'text-p2' },
-  sm: { root: 'items-center gap-8 px-12 py-8 rounded-(--shape-alert-container-sm)', icon: 'size-16', title: 'text-p3 font-medium', text: 'text-p3' },
+  md: {
+    root: 'gap-12 p-16 rounded-(--shape-alert-container-md)',
+    icon: 'size-20',
+    title: 'text-p2 font-medium',
+    text: 'text-p2',
+  },
+  sm: {
+    root: 'items-center gap-8 px-12 py-8 rounded-(--shape-alert-container-sm)',
+    icon: 'size-16',
+    title: 'text-p3 font-medium',
+    text: 'text-p3',
+  },
 };
 
-export function Alert({ color = 'default', variant = 'soft', size = 'md', title, description, endContent, isClosable, onClose, hideIcon, role, className = '', ...props }: AlertProps) {
+export function Alert({
+  color = 'default',
+  variant = 'soft',
+  size = 'md',
+  title,
+  description,
+  endContent,
+  isClosable,
+  onClose,
+  hideIcon,
+  role,
+  className = '',
+  ...props
+}: AlertProps) {
   const Icon = icons[color];
   const s = sizes[size];
   const solid = variant === 'solid';
@@ -75,11 +98,15 @@ export function Alert({ color = 'default', variant = 'soft', size = 'md', title,
       {!hideIcon && <Icon aria-hidden className={`shrink-0 ${s.icon} ${solid ? '' : iconColors[color]}`} />}
       <div className={`flex min-w-0 flex-1 ${sm ? 'items-center gap-4' : 'flex-col gap-4'}`}>
         {title && <div className={`${s.title} ${solid ? '' : 'text-primary'} ${sm ? 'shrink-0' : ''}`}>{title}</div>}
-        {description && <div className={`${s.text} ${solid ? '' : 'text-secondary'} ${sm ? 'truncate' : ''}`}>{description}</div>}
+        {description && (
+          <div className={`${s.text} ${solid ? '' : 'text-secondary'} ${sm ? 'truncate' : ''}`}>{description}</div>
+        )}
         {endContent && !sm && <div className="flex gap-8 pt-8">{endContent}</div>}
       </div>
       {endContent && sm && <div className="flex shrink-0 gap-8">{endContent}</div>}
-      {isClosable && <CloseButton size="sm" aria-label="Dismiss" onPress={onClose} className={solid ? 'text-current' : ''} />}
+      {isClosable && (
+        <CloseButton size="sm" aria-label="Dismiss" onPress={onClose} className={solid ? 'text-current' : ''} />
+      )}
     </div>
   );
 }

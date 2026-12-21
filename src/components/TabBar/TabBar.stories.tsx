@@ -19,7 +19,15 @@ interface DemoProps {
   notifications?: boolean;
 }
 
-const rows = ['bg-accent', 'bg-status-success', 'bg-status-warning', 'bg-status-danger', 'bg-status-info', 'bg-accent', 'bg-status-success'];
+const rows = [
+  'bg-accent',
+  'bg-status-success',
+  'bg-status-warning',
+  'bg-status-danger',
+  'bg-status-info',
+  'bg-accent',
+  'bg-status-success',
+];
 
 /** A phone-sized screen: the content scrolls under the bar and shows through it, blurred. Tap a tab: the fill moves to it. */
 function Demo({ count = 5, showLabels = true, notifications = false }: DemoProps) {

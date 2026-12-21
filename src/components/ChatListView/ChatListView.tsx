@@ -24,10 +24,19 @@ export interface ChatListViewProps {
 }
 
 /** Figma Chat List View: thread rows grouped by date, for chat sidebars and pickers. A `nav` of links. */
-export function ChatListView({ variant = 'default', selectedKey, onSelectionChange, children, className = '', 'aria-label': label = 'Chats' }: ChatListViewProps) {
+export function ChatListView({
+  variant = 'default',
+  selectedKey,
+  onSelectionChange,
+  children,
+  className = '',
+  'aria-label': label = 'Chats',
+}: ChatListViewProps) {
   return (
     <ListCtx.Provider value={{ variant, selectedKey, onSelectionChange }}>
-      <nav aria-label={label} className={`flex flex-col gap-16 ${className}`}>{children}</nav>
+      <nav aria-label={label} className={`flex flex-col gap-16 ${className}`}>
+        {children}
+      </nav>
     </ListCtx.Provider>
   );
 }
@@ -41,13 +50,21 @@ export interface SectionProps {
 /** Figma "Section / Today": a titled group of rows. */
 function Section({ title, children }: SectionProps) {
   const id = useId();
-  const list = <ul aria-labelledby={title ? id : undefined} className="m-0 flex list-none flex-col gap-2 p-0">{children}</ul>;
+  const list = (
+    <ul aria-labelledby={title ? id : undefined} className="m-0 flex list-none flex-col gap-2 p-0">
+      {children}
+    </ul>
+  );
   return title ? (
     <section className="flex flex-col gap-4">
-      <h3 id={id} className="m-0 px-12 text-c2 font-medium text-secondary">{title}</h3>
+      <h3 id={id} className="m-0 px-12 text-c2 font-medium text-secondary">
+        {title}
+      </h3>
       {list}
     </section>
-  ) : list;
+  ) : (
+    list
+  );
 }
 
 export interface ItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'id'> {
@@ -71,7 +88,10 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
         aria-current={active ? 'page' : undefined}
         data-active={active || undefined}
         data-variant={variant}
-        onPress={(e) => { onSelectionChange?.(id); onPress?.(e); }}
+        onPress={(e) => {
+          onSelectionChange?.(id);
+          onPress?.(e);
+        }}
         className={[
           'group grid cursor-default grid-cols-[auto_1fr_auto] items-center gap-x-12 text-left no-underline outline-none',
           'data-[variant=default]:rounded-(--shape-chat-list-view-item-container-default) data-[variant=default]:px-12 data-[variant=default]:py-8',
@@ -83,7 +103,14 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
       >
         {children}
       </AriaLink>
-      {actions && <span data-actions className="absolute inset-y-0 right-8 flex items-center [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/row:opacity-100 [@media(hover:hover)]:group-hover/row:opacity-100">{actions}</span>}
+      {actions && (
+        <span
+          data-actions
+          className="absolute inset-y-0 right-8 flex items-center [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/row:opacity-100 [@media(hover:hover)]:group-hover/row:opacity-100"
+        >
+          {actions}
+        </span>
+      )}
     </li>
   );
 }
@@ -91,7 +118,14 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
 /** Figma "Icon": the leading glyph (default: a chat bubble). Turns `icon/status/info` on the active row. */
 function Icon({ children = <ChatCircle /> }: { children?: ReactNode }) {
   const span = useContext(ListCtx).variant === 'compact' ? '' : 'row-span-2';
-  return <span aria-hidden className={`col-start-1 ${span} row-start-1 flex text-icon-secondary group-data-active:text-icon-accent [&_svg]:size-16`}>{children}</span>;
+  return (
+    <span
+      aria-hidden
+      className={`col-start-1 ${span} row-start-1 flex text-icon-secondary group-data-active:text-icon-accent [&_svg]:size-16`}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** Figma "Title": Paragraph P3 Medium, one line. */
@@ -102,13 +136,21 @@ function Title({ children }: { children: ReactNode }) {
 /** Figma "Preview": one line of the last message. Hidden in the compact variant. */
 function Preview({ children }: { children: ReactNode }) {
   const { variant } = useContext(ListCtx);
-  return variant === 'compact' ? null : <span className="col-start-2 row-start-2 truncate text-p3 text-secondary">{children}</span>;
+  return variant === 'compact' ? null : (
+    <span className="col-start-2 row-start-2 truncate text-p3 text-secondary">{children}</span>
+  );
 }
 
 /** Figma "Meta": relative time, Caption C2. */
 function Meta({ children }: { children: ReactNode }) {
   const span = useContext(ListCtx).variant === 'compact' ? '' : 'row-span-2';
-  return <span className={`col-start-3 ${span} row-start-1 text-c2 text-tertiary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}>{children}</span>;
+  return (
+    <span
+      className={`col-start-3 ${span} row-start-1 text-c2 text-tertiary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}
+    >
+      {children}
+    </span>
+  );
 }
 
 ChatListView.Section = Section;

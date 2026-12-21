@@ -1,7 +1,16 @@
 import type { ReactNode } from 'react';
 import { Check, CircleDashed, FileCode, Flask, X } from 'lucevias';
 import { TerminalOutput } from '../Terminal/Terminal';
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+  type TraceStatus,
+} from '../Trace/Trace';
 
 interface OpenProps {
   /** Figma "Expanded". Controlled. */
@@ -24,16 +33,22 @@ export interface TestResultsProps extends OpenProps {
 export function TestResults({ status = 'complete', summary, children, className, ...open }: TestResultsProps) {
   const line = (
     <TraceLine status={status}>
-      <TraceIcon><Flask /></TraceIcon>
+      <TraceIcon>
+        <Flask />
+      </TraceIcon>
       <TraceTitle>{summary}</TraceTitle>
     </TraceLine>
   );
   return (
     <Trace className={className}>
-      {status === 'running' ? line : (
+      {status === 'running' ? (
+        line
+      ) : (
         <TraceCollapsible {...open}>
           <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-          <TraceCollapsibleContent><Trace>{children}</Trace></TraceCollapsibleContent>
+          <TraceCollapsibleContent>
+            <Trace>{children}</Trace>
+          </TraceCollapsibleContent>
         </TraceCollapsible>
       )}
     </Trace>
@@ -55,11 +70,15 @@ export function TestSuite({ status = 'complete', name, children, ...open }: Test
     <TraceCollapsible {...open}>
       <TraceCollapsibleTrigger>
         <TraceLine status={status}>
-          <TraceIcon><FileCode /></TraceIcon>
+          <TraceIcon>
+            <FileCode />
+          </TraceIcon>
           <TraceTitle>{name}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent><Trace>{children}</Trace></TraceCollapsibleContent>
+      <TraceCollapsibleContent>
+        <Trace>{children}</Trace>
+      </TraceCollapsibleContent>
     </TraceCollapsible>
   );
 }
@@ -87,7 +106,9 @@ export function Test({ status = 'passed', name, error, ...open }: TestProps) {
   return (
     <TraceCollapsible {...open}>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-      <TraceCollapsibleContent><TerminalOutput code={error} /></TraceCollapsibleContent>
+      <TraceCollapsibleContent>
+        <TerminalOutput code={error} />
+      </TraceCollapsibleContent>
     </TraceCollapsible>
   );
 }

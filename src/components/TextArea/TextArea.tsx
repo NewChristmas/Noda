@@ -1,5 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { Group, TextArea as AriaTextArea, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
+import {
+  Group,
+  TextArea as AriaTextArea,
+  TextField as AriaTextField,
+  type TextFieldProps as AriaTextFieldProps,
+} from 'react-aria-components';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
@@ -30,14 +35,26 @@ export interface TextAreaProps extends Omit<AriaTextFieldProps, 'children' | 'cl
 }
 
 // Figma field: height, padding, value text style. The textarea scrolls edge to edge, so the vertical padding lives on it.
-const sizes: Record<InputSize, { box: string; py: string; pt: string; pb: number; pl: string; pr: string; text: string }> = {
+const sizes: Record<
+  InputSize,
+  { box: string; py: string; pt: string; pb: number; pl: string; pr: string; text: string }
+> = {
   sm: { box: 'h-80 min-h-80', py: 'py-8', pt: 'pt-8', pb: 8, pl: 'pl-12', pr: 'pr-1', text: 'text-p2' },
   md: { box: 'h-120 min-h-120', py: 'py-8', pt: 'pt-8', pb: 8, pl: 'pl-12', pr: 'pr-1', text: 'text-p2' },
   lg: { box: 'h-144 min-h-144', py: 'py-12', pt: 'pt-12', pb: 12, pl: 'pl-16', pr: 'pr-5', text: 'text-p1' },
 };
 
 const resizeIcon = (
-  <svg width="6" height="6" viewBox="0 0 6 6" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden className="block">
+  <svg
+    width="6"
+    height="6"
+    viewBox="0 0 6 6"
+    fill="none"
+    stroke="currentColor"
+    strokeLinecap="round"
+    aria-hidden
+    className="block"
+  >
     <path d="M6 0 0 6M6 3 3 6" />
   </svg>
 );
@@ -51,8 +68,21 @@ const growToContent = (el: HTMLTextAreaElement | null) => {
 };
 
 export function TextArea({
-  label, labelInfo, labelPlacement = 'outside', description, errorMessage, placeholder, isOptional,
-  variant = 'outline', size = 'md', resize = true, minRows, autoGrow = false, maxHeight = 320, className, ...props
+  label,
+  labelInfo,
+  labelPlacement = 'outside',
+  description,
+  errorMessage,
+  placeholder,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  resize = true,
+  minRows,
+  autoGrow = false,
+  maxHeight = 320,
+  className,
+  ...props
 }: TextAreaProps) {
   const s = sizes[size];
   const inside = Boolean(label) && labelPlacement === 'inside';
@@ -63,11 +93,19 @@ export function TextArea({
   return (
     <AriaTextField
       {...props}
-      onChange={(v) => { setLength(v.length); props.onChange?.(v); }}
+      onChange={(v) => {
+        setLength(v.length);
+        props.onChange?.(v);
+      }}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {label && !inside && (
-        <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+        <Label
+          size={size === 'sm' ? 'sm' : 'md'}
+          isRequired={props.isRequired}
+          isOptional={isOptional}
+          info={labelInfo}
+        >
           {label}
         </Label>
       )}
@@ -105,7 +143,9 @@ export function TextArea({
         />
         {/* Figma: 8px from the outer edge; absolute offsets start inside the 1px border. */}
         {resize && (
-          <span className={`pointer-events-none absolute bottom-7 text-icon-secondary group-data-disabled:text-icon-disabled ${underlined ? 'right-1' : 'right-7'}`}>
+          <span
+            className={`pointer-events-none absolute bottom-7 text-icon-secondary group-data-disabled:text-icon-disabled ${underlined ? 'right-1' : 'right-7'}`}
+          >
             {resizeIcon}
           </span>
         )}
@@ -114,7 +154,9 @@ export function TextArea({
         <div className="flex gap-8">
           <div className="flex min-w-0 flex-1 flex-col">
             {description && <HelperText size="sm">{description}</HelperText>}
-            <HelperText type="error" size="sm">{errorMessage}</HelperText>
+            <HelperText type="error" size="sm">
+              {errorMessage}
+            </HelperText>
           </div>
           {props.maxLength && (
             <span className="text-p3 text-secondary tabular-nums group-data-disabled:text-disabled">

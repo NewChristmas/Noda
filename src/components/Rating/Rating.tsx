@@ -46,8 +46,13 @@ function Glyph({ icon, px }: { icon: RatingIcon; px: number }) {
 function Icon({ icon, px, fill }: { icon: RatingIcon; px: number; fill: number }) {
   return (
     <span className="relative inline-flex shrink-0" style={{ width: px, height: px }}>
-      <span className="text-(--background-color-strong)"><Glyph icon={icon} px={px} /></span>
-      <span className={`absolute inset-y-0 left-0 overflow-hidden ${icon === 'heart' ? 'text-accent-red-500' : 'text-icon-rating'}`} style={{ width: `${fill * 100}%` }}>
+      <span className="text-(--background-color-strong)">
+        <Glyph icon={icon} px={px} />
+      </span>
+      <span
+        className={`absolute inset-y-0 left-0 overflow-hidden ${icon === 'heart' ? 'text-accent-red-500' : 'text-icon-rating'}`}
+        style={{ width: `${fill * 100}%` }}
+      >
         <Glyph icon={icon} px={px} />
       </span>
       {/* Hearts: red fill, dark outline drawn on top of both layers. */}
@@ -57,7 +62,19 @@ function Icon({ icon, px, fill }: { icon: RatingIcon; px: number; fill: number }
 }
 
 export function Rating({
-  value, defaultValue = 0, onChange, size = 'md', showValue, count, icon = 'star', isDisabled, isReadOnly, label, name, className, ...props
+  value,
+  defaultValue = 0,
+  onChange,
+  size = 'md',
+  showValue,
+  count,
+  icon = 'star',
+  isDisabled,
+  isReadOnly,
+  label,
+  name,
+  className,
+  ...props
 }: RatingProps) {
   const [inner, setInner] = useState(defaultValue);
   const v = Math.min(5, Math.max(0, value ?? inner));
@@ -79,7 +96,9 @@ export function Rating({
         {label && <span className="text-p2 font-medium text-primary">{label}</span>}
         <div className={`${row} ${isDisabled ? 'opacity-50' : ''}`}>
           <div role="img" aria-label={props['aria-label'] ?? summary} className={`flex ${s.gap}`}>
-            {[0, 1, 2, 3, 4].map((i) => <Icon key={i} icon={icon} px={s.px} fill={fillOf(i)} />)}
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Icon key={i} icon={icon} px={s.px} fill={fillOf(i)} />
+            ))}
           </div>
           {text}
         </div>

@@ -1,6 +1,27 @@
-import { CartesianGrid, Line, LineChart as RLineChart, AreaChart as RAreaChart, Area, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import {
-  Chart, ChartDataTable, ChartLegend, activeDot, chartMargin, gridProps, legendItems, seriesColor, tooltipProps, useChartAnimation, xAxisProps, yAxisProps,
+  CartesianGrid,
+  Line,
+  LineChart as RLineChart,
+  AreaChart as RAreaChart,
+  Area,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import {
+  Chart,
+  ChartDataTable,
+  ChartLegend,
+  activeDot,
+  chartMargin,
+  gridProps,
+  legendItems,
+  seriesColor,
+  tooltipProps,
+  useChartAnimation,
+  xAxisProps,
+  yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
@@ -9,7 +30,19 @@ export type LineChartProps = CartesianChartProps;
 
 /** Change over time for one to three series on one y-axis (y starts at zero). */
 export function LineChart({
-  data, series, xKey = 'x', activeIndex, legend = true, grid = true, label, height, valueFormatter, labelFormatter, tickFormatter, animate, className,
+  data,
+  series,
+  xKey = 'x',
+  activeIndex,
+  legend = true,
+  grid = true,
+  label,
+  height,
+  valueFormatter,
+  labelFormatter,
+  tickFormatter,
+  animate,
+  className,
 }: LineChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   return (
@@ -18,13 +51,19 @@ export function LineChart({
       height={height}
       className={className}
       legend={legend && <ChartLegend items={legendItems(series)} />}
-      fallback={<ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />}
+      fallback={
+        <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
+      }
     >
       <RLineChart data={data} margin={chartMargin}>
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis {...xAxisProps} dataKey={xKey} />
         <YAxis {...yAxisProps} tickFormatter={tickFormatter ?? yAxisProps.tickFormatter} />
-        <Tooltip {...tooltipProps} defaultIndex={activeIndex} content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />} />
+        <Tooltip
+          {...tooltipProps}
+          defaultIndex={activeIndex}
+          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />}
+        />
         {series.map((s, i) => {
           const color = s.color ?? seriesColor(i);
           return (
@@ -73,7 +112,14 @@ export interface SparklineProps {
 }
 
 /** Tiny trend line or area for KPIs and tables: no axes, grid, legend or tooltip. */
-export function Sparkline({ data, type = 'line', trend = 'neutral', label, animate, className = 'h-40 w-120' }: SparklineProps) {
+export function Sparkline({
+  data,
+  type = 'line',
+  trend = 'neutral',
+  label,
+  animate,
+  className = 'h-40 w-120',
+}: SparklineProps) {
   const isAnimationActive = useChartAnimation(animate);
   const color = trendColor[trend];
   const rows = data.map((v, i) => ({ i, v }));
@@ -86,12 +132,31 @@ export function Sparkline({ data, type = 'line', trend = 'neutral', label, anima
         {type === 'area' ? (
           <RAreaChart {...common}>
             <YAxis hide domain={domain} />
-            <Area dataKey="v" type="linear" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill={color} fillOpacity={0.16} isAnimationActive={isAnimationActive} />
+            <Area
+              dataKey="v"
+              type="linear"
+              stroke={color}
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill={color}
+              fillOpacity={0.16}
+              isAnimationActive={isAnimationActive}
+            />
           </RAreaChart>
         ) : (
           <RLineChart {...common}>
             <YAxis hide domain={domain} />
-            <Line dataKey="v" type="linear" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" dot={false} isAnimationActive={isAnimationActive} />
+            <Line
+              dataKey="v"
+              type="linear"
+              stroke={color}
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              dot={false}
+              isAnimationActive={isAnimationActive}
+            />
           </RLineChart>
         )}
       </ResponsiveContainer>

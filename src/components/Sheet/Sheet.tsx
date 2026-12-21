@@ -1,6 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { Dialog, type ModalOverlayProps } from 'react-aria-components';
-import { ModalBody, ModalContainer, ModalHeader, ModalOverlay, ModalTrigger, type ModalHeaderProps } from '../Modal/Modal';
+import {
+  ModalBody,
+  ModalContainer,
+  ModalHeader,
+  ModalOverlay,
+  ModalTrigger,
+  type ModalHeaderProps,
+} from '../Modal/Modal';
 
 export { ModalTrigger as SheetTrigger };
 
@@ -9,8 +16,14 @@ export type SheetDetent = 'fit' | 'medium' | 'large';
 
 const heights: Record<SheetDetent, string> = { fit: 'h-auto max-h-760', medium: 'h-440', large: 'h-760' };
 const variants: Record<SheetVariant, { layout: string; shape: string }> = {
-  attached: { layout: 'items-end justify-center overflow-hidden bg-scrim', shape: 'rounded-t-(--shape-sheet-container)' },
-  inset: { layout: 'items-end justify-center overflow-hidden bg-scrim p-8', shape: 'rounded-(--shape-sheet-container)' },
+  attached: {
+    layout: 'items-end justify-center overflow-hidden bg-scrim',
+    shape: 'rounded-t-(--shape-sheet-container)',
+  },
+  inset: {
+    layout: 'items-end justify-center overflow-hidden bg-scrim p-8',
+    shape: 'rounded-(--shape-sheet-container)',
+  },
 };
 
 export interface SheetProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
@@ -26,7 +39,14 @@ export interface SheetProps extends Omit<ModalOverlayProps, 'children' | 'classN
 }
 
 /** Figma Sheet: a bottom panel for mobile. Compose with `Sheet.Header`, `Sheet.Body`, `Sheet.Footer`; open via `SheetTrigger` or `isOpen`. */
-export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable = true, children, 'aria-label': ariaLabel, ...props }: SheetProps) {
+export function Sheet({
+  variant = 'attached',
+  detents = ['medium'],
+  isDraggable = true,
+  children,
+  'aria-label': ariaLabel,
+  ...props
+}: SheetProps) {
   const [step, setStep] = useState(0);
   const [drag, setDrag] = useState<{ from: number; dy: number } | null>(null);
   const v = variants[variant];
@@ -50,7 +70,10 @@ export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable 
                     type="button"
                     aria-label={step < last ? 'Expand' : 'Collapse'}
                     onClick={() => setStep(step < last ? step + 1 : step - 1)}
-                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: e.clientY, dy: 0 }); }}
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      setDrag({ from: e.clientY, dy: 0 });
+                    }}
                     onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
                     onPointerUp={() => {
                       if (drag && drag.dy > 60) step > 0 ? setStep(step - 1) : close();
@@ -64,9 +87,15 @@ export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable 
                 ) : (
                   <span
                     aria-hidden
-                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: e.clientY, dy: 0 }); }}
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      setDrag({ from: e.clientY, dy: 0 });
+                    }}
                     onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
-                    onPointerUp={() => { if (drag && drag.dy > 60) close(); setDrag(null); }}
+                    onPointerUp={() => {
+                      if (drag && drag.dy > 60) close();
+                      setDrag(null);
+                    }}
                     className="touch-none mx-auto flex shrink-0 py-8"
                   >
                     <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
@@ -83,7 +112,14 @@ export function Sheet({ variant = 'attached', detents = ['medium'], isDraggable 
 
 /** Figma "Title" and close; padding 12 / 16 / 16 / 24. Same props as `ModalHeader` (`hideCloseButton` is Figma "Close"). */
 Sheet.Header = function SheetHeader(props: ModalHeaderProps) {
-  return <div className="pt-12 pr-16 pb-16 pl-24"><ModalHeader closeClassName="rounded-full bg-secondary dark:bg-tertiary data-hovered:bg-tertiary! data-pressed:bg-tertiary! dark:data-hovered:bg-strong! dark:data-pressed:bg-strong!" {...props} /></div>;
+  return (
+    <div className="pt-12 pr-16 pb-16 pl-24">
+      <ModalHeader
+        closeClassName="rounded-full bg-secondary dark:bg-tertiary data-hovered:bg-tertiary! data-pressed:bg-tertiary! dark:data-hovered:bg-strong! dark:data-pressed:bg-strong!"
+        {...props}
+      />
+    </div>
+  );
 };
 
 /** Figma "Slot". */

@@ -24,7 +24,11 @@ export interface QueueSectionProps {
 export function QueueSection({ type, count, children, ...props }: QueueSectionProps) {
   const n = count ?? Children.count(children);
   return (
-    <StatusCollapsible {...props} icon={type === 'todo' ? <ListDashes /> : <ListChecks />} title={`${n} ${type === 'todo' ? 'to do' : 'completed'}`}>
+    <StatusCollapsible
+      {...props}
+      icon={type === 'todo' ? <ListDashes /> : <ListChecks />}
+      title={`${n} ${type === 'todo' ? 'to do' : 'completed'}`}
+    >
       <Trace>{children}</Trace>
     </StatusCollapsible>
   );
@@ -49,7 +53,11 @@ export function QueueItem({ status = 'pending', description, children }: QueueIt
       line={
         <TraceLine status={lineStatus}>
           {/* A status change (pending → running → done) pops the new icon in. */}
-          <TraceIcon><span key={status} className="inline-flex enter-pop">{icons[status]}</span></TraceIcon>
+          <TraceIcon>
+            <span key={status} className="inline-flex enter-pop">
+              {icons[status]}
+            </span>
+          </TraceIcon>
           <TraceTitle>{children}</TraceTitle>
         </TraceLine>
       }

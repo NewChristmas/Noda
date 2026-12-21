@@ -33,10 +33,20 @@ const squareRadius = {
 };
 const boxes = { sm: 'size-16', md: 'size-24', lg: 'size-32' };
 
-function ColorSwatchPickerRoot({ layout = 'stack', shape = 'circle', size = 'md', className, ...props }: ColorSwatchPickerProps) {
+function ColorSwatchPickerRoot({
+  layout = 'stack',
+  shape = 'circle',
+  size = 'md',
+  className,
+  ...props
+}: ColorSwatchPickerProps) {
   return (
     <Look.Provider value={{ shape, size }}>
-      <AriaColorSwatchPicker {...props} layout={layout} className={`${layouts[layout][size]} w-fit ${className ?? ''}`} />
+      <AriaColorSwatchPicker
+        {...props}
+        layout={layout}
+        className={`${layouts[layout][size]} w-fit ${className ?? ''}`}
+      />
     </Look.Provider>
   );
 }
@@ -58,7 +68,11 @@ function Item({ colorName, ...props }: ColorSwatchPickerItemProps) {
       aria-label={colorName}
       className={({ isFocusVisible, isSelected }) =>
         `group/item block cursor-default outline-none transition-[box-shadow,scale] duration-(--duration-fast) ease-standard press-scale motion-reduce:transition-none ${boxes[size]} ${shape === 'circle' ? 'rounded-full' : squareRadius[size]} data-disabled:cursor-not-allowed ${
-          isFocusVisible ? 'focus-ring' : isSelected ? 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-selected)]' : ''
+          isFocusVisible
+            ? 'focus-ring'
+            : isSelected
+              ? 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-selected)]'
+              : ''
         }`
       }
     >
@@ -69,4 +83,3 @@ function Item({ colorName, ...props }: ColorSwatchPickerItemProps) {
 
 /** Figma Color Swatch Picker: a single-choice set of swatches. Use `<ColorSwatchPicker.Item color="#0071c3" colorName="Blue" />`. */
 export const ColorSwatchPicker = Object.assign(ColorSwatchPickerRoot, { Item });
-

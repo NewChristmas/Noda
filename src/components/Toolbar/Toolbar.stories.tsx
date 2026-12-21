@@ -16,9 +16,20 @@ const meta = {
   },
   render: (args) => (
     <Toolbar {...args}>
-      <ToggleButton variant="ghost" isIconOnly aria-label="Bold"><TextB aria-hidden /></ToggleButton>
-      <ToggleButton variant="ghost" isIconOnly aria-label="Italic"><TextItalic aria-hidden /></ToggleButton>
-      <Separator orientation={args.orientation === 'vertical' ? 'horizontal' : 'vertical'} className={args.orientation === 'vertical' ? 'h-1 w-20 bg-(--border-color-secondary)' : 'h-20 w-1 bg-(--border-color-secondary)'} />
+      <ToggleButton variant="ghost" isIconOnly aria-label="Bold">
+        <TextB aria-hidden />
+      </ToggleButton>
+      <ToggleButton variant="ghost" isIconOnly aria-label="Italic">
+        <TextItalic aria-hidden />
+      </ToggleButton>
+      <Separator
+        orientation={args.orientation === 'vertical' ? 'horizontal' : 'vertical'}
+        className={
+          args.orientation === 'vertical'
+            ? 'h-1 w-20 bg-(--border-color-secondary)'
+            : 'h-20 w-1 bg-(--border-color-secondary)'
+        }
+      />
       <IconButton variant="ghost" aria-label="Align left" icon={<AlignLeft aria-hidden />} />
       <IconButton variant="ghost" aria-label="Align center" icon={<AlignCenterHorizontal aria-hidden />} />
       <IconButton variant="ghost" aria-label="Align right" icon={<AlignRight aria-hidden />} />

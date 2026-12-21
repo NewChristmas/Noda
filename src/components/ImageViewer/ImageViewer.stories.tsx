@@ -5,7 +5,11 @@ import { ImageViewer } from './ImageViewer';
 import { PhotoGrid } from '../PhotoGrid/PhotoGrid';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
-const images = Array.from({ length: 12 }, (_, i) => ({ src: placeholder, alt: `Mountain lake ${i + 1}`, caption: 'Coffee Lab, 14 March' }));
+const images = Array.from({ length: 12 }, (_, i) => ({
+  src: placeholder,
+  alt: `Mountain lake ${i + 1}`,
+  caption: 'Coffee Lab, 14 March',
+}));
 
 const meta = {
   title: 'Data Display/Image Viewer',
@@ -20,7 +24,16 @@ export const Playground: Story = {
   render: function Render(args) {
     const [index, setIndex] = useState(args.index);
     const [open, setOpen] = useState(args.isOpen);
-    return <ImageViewer {...args} index={index} onIndexChange={setIndex} isOpen={open} onOpenChange={setOpen} onShare={() => {}} />;
+    return (
+      <ImageViewer
+        {...args}
+        index={index}
+        onIndexChange={setIndex}
+        isOpen={open}
+        onOpenChange={setOpen}
+        onShare={() => {}}
+      />
+    );
   },
 };
 
@@ -32,7 +45,13 @@ export const FromPhotoGrid: Story = {
     return (
       <div className="w-358 p-16">
         <PhotoGrid images={images} onOpen={setIndex} aria-label="Photos" />
-        <ImageViewer {...args} index={index ?? 0} onIndexChange={setIndex} isOpen={index !== null} onOpenChange={(o) => !o && setIndex(null)} />
+        <ImageViewer
+          {...args}
+          index={index ?? 0}
+          onIndexChange={setIndex}
+          isOpen={index !== null}
+          onOpenChange={(o) => !o && setIndex(null)}
+        />
       </div>
     );
   },

@@ -20,19 +20,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const cmd = (key: string) => <Kbd><Kbd.Abbr title="Command">⌘</Kbd.Abbr><Kbd.Content>{key}</Kbd.Content></Kbd>;
+const cmd = (key: string) => (
+  <Kbd>
+    <Kbd.Abbr title="Command">⌘</Kbd.Abbr>
+    <Kbd.Content>{key}</Kbd.Content>
+  </Kbd>
+);
 
 const body = (
   <>
     <Command.Input />
     <Command.List>
       <Command.Group title="Suggestions">
-        <Command.Item icon={<ArrowsLeftRight />} shortcut={cmd('T')}>Transfer money</Command.Item>
-        <Command.Item icon={<CreditCard />} shortcut={cmd('B')}>Pay bills</Command.Item>
-        <Command.Item icon={<CreditCard />} shortcut={cmd('N')}>Add a card</Command.Item>
+        <Command.Item icon={<ArrowsLeftRight />} shortcut={cmd('T')}>
+          Transfer money
+        </Command.Item>
+        <Command.Item icon={<CreditCard />} shortcut={cmd('B')}>
+          Pay bills
+        </Command.Item>
+        <Command.Item icon={<CreditCard />} shortcut={cmd('N')}>
+          Add a card
+        </Command.Item>
       </Command.Group>
       <Command.Group title="Settings">
-        <Command.Item icon={<User />} shortcut={cmd('P')}>Profile</Command.Item>
+        <Command.Item icon={<User />} shortcut={cmd('P')}>
+          Profile
+        </Command.Item>
         <Command.Item icon={<Moon />}>Dark theme</Command.Item>
         <Command.Item icon={<Gear />}>Settings</Command.Item>
         <Command.Item icon={<SignOut />}>Sign out</Command.Item>
@@ -46,15 +59,22 @@ export const Playground: Story = {
     const [isOpen, setOpen] = useState(false);
     useEffect(() => {
       const onKey = (e: KeyboardEvent) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o); }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          setOpen((o) => !o);
+        }
       };
       window.addEventListener('keydown', onKey);
       return () => window.removeEventListener('keydown', onKey);
     }, []);
     return (
       <>
-        <Button variant="secondary" aria-keyshortcuts="Meta+K" onPress={() => setOpen(true)}>Open command menu</Button>
-        <Command {...args} isOpen={isOpen} onOpenChange={setOpen}>{body}</Command>
+        <Button variant="secondary" aria-keyshortcuts="Meta+K" onPress={() => setOpen(true)}>
+          Open command menu
+        </Button>
+        <Command {...args} isOpen={isOpen} onOpenChange={setOpen}>
+          {body}
+        </Command>
       </>
     );
   },
@@ -64,7 +84,9 @@ const open = (extra: Partial<Story['args']> = {}): Story => ({
   render: (args) => (
     <CommandTrigger defaultOpen>
       <Button>Open</Button>
-      <Command {...args} {...extra}>{body}</Command>
+      <Command {...args} {...extra}>
+        {body}
+      </Command>
     </CommandTrigger>
   ),
 });
@@ -80,9 +102,15 @@ export const Preview: Story = {
         <Command.Input />
         <Command.List>
           <Command.Group title="Suggestions">
-            <Command.Item icon={<ArrowsLeftRight />} shortcut={cmd('T')}>Transfer money</Command.Item>
-            <Command.Item icon={<CreditCard />} shortcut={cmd('B')}>Pay bills</Command.Item>
-            <Command.Item icon={<User />} shortcut={cmd('P')}>Profile</Command.Item>
+            <Command.Item icon={<ArrowsLeftRight />} shortcut={cmd('T')}>
+              Transfer money
+            </Command.Item>
+            <Command.Item icon={<CreditCard />} shortcut={cmd('B')}>
+              Pay bills
+            </Command.Item>
+            <Command.Item icon={<User />} shortcut={cmd('P')}>
+              Profile
+            </Command.Item>
           </Command.Group>
         </Command.List>
       </Command>

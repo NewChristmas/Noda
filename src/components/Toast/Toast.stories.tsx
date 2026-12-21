@@ -9,7 +9,15 @@ type Args = ToastContent & { timeout: number };
 
 const meta = {
   title: 'Feedback/Toast',
-  args: { type: 'success', variant: 'surface', title: 'Payment sent', description: '12 500 ₽ to Anna K.', closeButton: true, icon: true, timeout: 4000 },
+  args: {
+    type: 'success',
+    variant: 'surface',
+    title: 'Payment sent',
+    description: '12 500 ₽ to Anna K.',
+    closeButton: true,
+    icon: true,
+    timeout: 4000,
+  },
   argTypes: {
     type: { control: 'select', options: ['default', 'success', 'warning', 'danger', 'loading'] },
     variant: { control: 'inline-radio', options: ['surface', 'inverse'] },
@@ -27,7 +35,9 @@ type Story = StoryObj<Args>;
 export const Playground: Story = {
   render: ({ timeout, ...content }) => (
     <div className="p-16">
-      <Button onPress={() => toast(content.title, { ...content }, { timeout: timeout || undefined })}>Show toast</Button>
+      <Button onPress={() => toast(content.title, { ...content }, { timeout: timeout || undefined })}>
+        Show toast
+      </Button>
       <ToastRegion />
     </div>
   ),
@@ -44,13 +54,25 @@ function Static({ toasts, stacked = false }: { toasts: ToastContent[]; stacked?:
   const [queue] = useState(() => open(toasts));
   return (
     <div className={stacked ? 'relative m-16 h-320' : 'p-16'}>
-      <ToastRegion queue={queue} stacked={stacked} className={stacked ? 'fixed! bottom-16! left-16! translate-x-0! md:w-360' : 'static! translate-x-0! max-w-full! md:w-360'} />
+      <ToastRegion
+        queue={queue}
+        stacked={stacked}
+        className={
+          stacked ? 'fixed! bottom-16! left-16! translate-x-0! md:w-360' : 'static! translate-x-0! max-w-full! md:w-360'
+        }
+      />
     </div>
   );
 }
 
 const types: ToastType[] = ['default', 'success', 'warning', 'danger', 'loading'];
-const copy: Record<ToastType, string> = { default: 'Card number copied', success: 'Payment sent', warning: 'Connection is unstable', danger: 'Could not send payment', loading: 'Sending payment…' };
+const copy: Record<ToastType, string> = {
+  default: 'Card number copied',
+  success: 'Payment sent',
+  warning: 'Connection is unstable',
+  danger: 'Could not send payment',
+  loading: 'Sending payment…',
+};
 
 const all = (variant: ToastVariant): ToastContent[] => types.map((type) => ({ type, variant, title: copy[type] }));
 
@@ -71,7 +93,9 @@ export const WithAction: Story = {
 /** Hover or Tab into the stack to spread it out. */
 export const Stack: Story = { render: () => <Static stacked toasts={all('surface')} /> };
 
-export const Minimal: Story = { render: () => <Static toasts={[{ title: 'Link copied', icon: false, closeButton: false }]} /> };
+export const Minimal: Story = {
+  render: () => <Static toasts={[{ title: 'Link copied', icon: false, closeButton: false }]} />,
+};
 
 /** Loading, then the same message becomes the result. */
 export const LoadingToResult: Story = {

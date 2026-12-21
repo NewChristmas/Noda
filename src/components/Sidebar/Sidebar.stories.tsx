@@ -41,12 +41,16 @@ const Demo = ({ isCollapsed: initial = false }: { isCollapsed?: boolean }) => {
         <NavItem label="Analytics" icon={<ChartLine />} href="#analytics" />
         <NavItem label="Notifications" icon={<Bell />} badge={3} href="#notifications" />
       </Sidebar>
-      <main className="flex-1 p-24 text-p2 text-secondary">Page content. Use the button in the sidebar header to collapse it to the rail.</main>
+      <main className="flex-1 p-24 text-p2 text-secondary">
+        Page content. Use the button in the sidebar header to collapse it to the rail.
+      </main>
     </div>
   );
 };
 
-export const Playground: Story = { render: (args) => <Demo key={String(args.isCollapsed)} isCollapsed={args.isCollapsed} /> };
+export const Playground: Story = {
+  render: (args) => <Demo key={String(args.isCollapsed)} isCollapsed={args.isCollapsed} />,
+};
 /** Compact, fully visible version for the docs Hero. */
 export const Preview: Story = {
   parameters: { docs: { story: { inline: false, iframeHeight: 400 } } },

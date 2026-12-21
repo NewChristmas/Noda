@@ -1,5 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
-import { SHADER_HEADER, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 
 const FRAGMENT = `${SHADER_HEADER}
 uniform vec3 uTube, uLight, uBack;
@@ -194,5 +200,14 @@ export function Lumen({
   };
 
   const fallback = `linear-gradient(to bottom, ${colors[1]}55, ${backgroundColor} 70%), ${backgroundColor}`;
-  return <ShaderBackground {...props} wakeRef={wake} onPointerDown={ignite} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      wakeRef={wake}
+      onPointerDown={ignite}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

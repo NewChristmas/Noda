@@ -76,7 +76,18 @@ export interface MarkerDotProps {
 /** The marker artwork on its own (Figma "Map Marker"): no map and no interaction. `Map.Marker` wraps it. */
 function MarkerDot({ type = 'dot', color = 'blue', isSelected, label, count }: MarkerDotProps) {
   const h = hues[color];
-  const size = type === 'dot' ? (isSelected ? 'size-16' : 'size-12') : type === 'pin' ? (isSelected ? 'size-28' : 'size-24') : isSelected ? 'size-40' : 'size-32';
+  const size =
+    type === 'dot'
+      ? isSelected
+        ? 'size-16'
+        : 'size-12'
+      : type === 'pin'
+        ? isSelected
+          ? 'size-28'
+          : 'size-24'
+        : isSelected
+          ? 'size-40'
+          : 'size-32';
   return (
     <span className="relative inline-flex flex-col items-center">
       <span
@@ -106,7 +117,11 @@ function MarkerHost({ lngLat, raised, children }: { lngLat: LngLatLike; raised?:
     return () => void marker.current?.remove();
     // lngLat is synced below
   }, [map, el]);
-  const [lng, lat] = Array.isArray(lngLat) ? lngLat : 'lng' in lngLat ? [lngLat.lng, lngLat.lat] : [lngLat.lon, lngLat.lat];
+  const [lng, lat] = Array.isArray(lngLat)
+    ? lngLat
+    : 'lng' in lngLat
+      ? [lngLat.lng, lngLat.lat]
+      : [lngLat.lon, lngLat.lat];
   useEffect(() => void marker.current?.setLngLat([lng, lat]), [lng, lat]);
   useEffect(() => {
     el.style.zIndex = raised ? '2' : '';
@@ -114,7 +129,8 @@ function MarkerHost({ lngLat, raised, children }: { lngLat: LngLatLike; raised?:
   return createPortal(children, el);
 }
 
-const markerButton = 'group/marker relative inline-flex cursor-default rounded-full outline-none data-focus-visible:focus-ring';
+const markerButton =
+  'group/marker relative inline-flex cursor-default rounded-full outline-none data-focus-visible:focus-ring';
 
 export interface MapMarkerProps extends MarkerDotProps {
   /** Position, `[longitude, latitude]`. */
@@ -250,7 +266,10 @@ const tokenColor = (name: string, alpha = 1) => {
  */
 function useGeoLayer(
   props: { color: MapMarkerColor; [prop: string]: unknown },
-  build: (tone: Tone) => { data: GeoJSONSourceSpecification['data']; layers: Omit<LayerSpecification, 'id' | 'source'>[] },
+  build: (tone: Tone) => {
+    data: GeoJSONSourceSpecification['data'];
+    layers: Omit<LayerSpecification, 'id' | 'source'>[];
+  },
 ) {
   const map = useMap();
   const id = useId();
@@ -269,7 +288,9 @@ function useGeoLayer(
     };
     const apply = () => {
       clear();
-      const { data, layers } = latest.current((shade, alpha = 1) => tokenColor(`--color-accent-${props.color}-${shade}`, alpha));
+      const { data, layers } = latest.current((shade, alpha = 1) =>
+        tokenColor(`--color-accent-${props.color}-${shade}`, alpha),
+      );
       map.addSource(id, { type: 'geojson', data });
       layers.forEach((l, i) => {
         ids.push(`${id}-${i}`);
@@ -307,7 +328,13 @@ export interface MapRouteProps {
 function Route({ coordinates, color = 'blue', width = 4, isDashed }: MapRouteProps) {
   useGeoLayer({ coordinates, color, width, isDashed }, (tone) => ({
     data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } },
-    layers: [{ type: 'line', layout: { 'line-cap': isDashed ? 'butt' : 'round', 'line-join': 'round' }, paint: { 'line-color': tone(500), 'line-width': width, ...(isDashed && { 'line-dasharray': [2, 2] }) } }],
+    layers: [
+      {
+        type: 'line',
+        layout: { 'line-cap': isDashed ? 'butt' : 'round', 'line-join': 'round' },
+        paint: { 'line-color': tone(500), 'line-width': width, ...(isDashed && { 'line-dasharray': [2, 2] }) },
+      },
+    ],
   }));
   return null;
 }
@@ -325,18 +352,27 @@ export interface MapZoneProps {
 /** Figma "Example: zones": a polygon with a translucent fill and a solid outline. */
 function Zone({ coordinates, color = 'blue', fillOpacity = 0.2, label }: MapZoneProps) {
   useGeoLayer({ coordinates, color, fillOpacity }, (tone) => ({
-    data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...coordinates, coordinates[0]]] } },
+    data: {
+      type: 'Feature',
+      properties: {},
+      geometry: { type: 'Polygon', coordinates: [[...coordinates, coordinates[0]]] },
+    },
     layers: [
       { type: 'fill', paint: { 'fill-color': tone(500, fillOpacity) } },
       { type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': tone(500), 'line-width': 2 } },
     ],
   }));
   // shortcut: vertex average, not the true centroid; fine for convex zones.
-  const at = coordinates.reduce<LngLat>((a, c) => [a[0] + c[0] / coordinates.length, a[1] + c[1] / coordinates.length], [0, 0]);
+  const at = coordinates.reduce<LngLat>(
+    (a, c) => [a[0] + c[0] / coordinates.length, a[1] + c[1] / coordinates.length],
+    [0, 0],
+  );
   const map = useMap();
   return map && label ? (
     <MarkerHost lngLat={at}>
-      <span className="pointer-events-none whitespace-nowrap border border-secondary bg-primary px-8 py-2 text-c2 font-medium text-primary shadow-1 rounded-(--shape-map-marker-label)">{label}</span>
+      <span className="pointer-events-none whitespace-nowrap border border-secondary bg-primary px-8 py-2 text-c2 font-medium text-primary shadow-1 rounded-(--shape-map-marker-label)">
+        {label}
+      </span>
     </MarkerHost>
   ) : null;
 }
@@ -354,7 +390,14 @@ export interface MapHeatmapProps {
 /** Figma "Example: heatmap": density of weighted points, fading from transparent through `accent/<color>/200` to `accent/<color>/500`. */
 function Heatmap({ points, color = 'orange', radius = 28, intensity = 1 }: MapHeatmapProps) {
   useGeoLayer({ points, color, radius, intensity }, (tone) => ({
-    data: { type: 'FeatureCollection', features: points.map((p) => ({ type: 'Feature', properties: { weight: p.weight ?? 1 }, geometry: { type: 'Point', coordinates: p.lngLat } })) },
+    data: {
+      type: 'FeatureCollection',
+      features: points.map((p) => ({
+        type: 'Feature',
+        properties: { weight: p.weight ?? 1 },
+        geometry: { type: 'Point', coordinates: p.lngLat },
+      })),
+    },
     layers: [
       {
         type: 'heatmap',
@@ -362,7 +405,17 @@ function Heatmap({ points, color = 'orange', radius = 28, intensity = 1 }: MapHe
           'heatmap-weight': ['get', 'weight'],
           'heatmap-radius': radius,
           'heatmap-intensity': intensity,
-          'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, tone(200, 0), 0.4, tone(200, 0.7), 1, tone(500, 0.9)],
+          'heatmap-color': [
+            'interpolate',
+            ['linear'],
+            ['heatmap-density'],
+            0,
+            tone(200, 0),
+            0.4,
+            tone(200, 0.7),
+            1,
+            tone(500, 0.9),
+          ],
         },
       },
     ],
@@ -373,11 +426,19 @@ function Heatmap({ points, color = 'orange', radius = 28, intensity = 1 }: MapHe
 const rad = Math.PI / 180;
 /** Points along the great circle between two positions (slerp). shortcut: ignores the antimeridian. */
 const greatCircle = ([lo1, la1]: LngLat, [lo2, la2]: LngLat, n: number): LngLat[] => {
-  const p = (lo: number, la: number) => [Math.cos(la * rad) * Math.cos(lo * rad), Math.cos(la * rad) * Math.sin(lo * rad), Math.sin(la * rad)];
+  const p = (lo: number, la: number) => [
+    Math.cos(la * rad) * Math.cos(lo * rad),
+    Math.cos(la * rad) * Math.sin(lo * rad),
+    Math.sin(la * rad),
+  ];
   const a = p(lo1, la1);
   const b = p(lo2, la2);
   const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-  if (d < 1e-9) return [[lo1, la1], [lo2, la2]];
+  if (d < 1e-9)
+    return [
+      [lo1, la1],
+      [lo2, la2],
+    ];
   return Array.from({ length: n + 1 }, (_, i) => {
     const t = i / n;
     const [x, y, z] = a.map((v, k) => (Math.sin((1 - t) * d) * v + Math.sin(t * d) * b[k]) / Math.sin(d));
@@ -407,7 +468,9 @@ export interface MapArcProps extends Omit<MapRouteProps, 'coordinates'> {
 
 /** Figma "Example: arcs": a curved line between two points, computed in the browser. */
 function Arc({ from, to, curve = 'quadratic', bend = 0.25, ...line }: MapArcProps) {
-  return <Route {...line} coordinates={curve === 'quadratic' ? quadratic(from, to, bend, 48) : greatCircle(from, to, 64)} />;
+  return (
+    <Route {...line} coordinates={curve === 'quadratic' ? quadratic(from, to, bend, 48) : greatCircle(from, to, 64)} />
+  );
 }
 
 // ---------------------------------------------------------------- Controls
@@ -437,7 +500,15 @@ export interface MapControlsProps {
 }
 
 /** Figma "Map Controls": zoom, compass, locate and fullscreen as token buttons in any corner. Used inside `Map`; `Map` renders it from its `controls` props. */
-function Controls({ position = 'bottom-right', showZoom = true, showLocate = true, showCompass = false, showFullscreen = false, onLocate, className = '' }: MapControlsProps) {
+function Controls({
+  position = 'bottom-right',
+  showZoom = true,
+  showLocate = true,
+  showCompass = false,
+  showFullscreen = false,
+  onLocate,
+  className = '',
+}: MapControlsProps) {
   const map = useMap();
   const [bearing, setBearing] = useState(0);
   const [full, setFull] = useState(false);
@@ -456,19 +527,27 @@ function Controls({ position = 'bottom-right', showZoom = true, showLocate = tru
   return (
     <div className={`absolute z-10 flex flex-col items-center gap-8 ${positions[position]} ${className}`}>
       {showFullscreen && (
-        <div className={`${box} rounded-(--shape-map-controls-fullscreen) [--radius-outer:var(--shape-map-controls-fullscreen)]`}>
+        <div
+          className={`${box} rounded-(--shape-map-controls-fullscreen) [--radius-outer:var(--shape-map-controls-fullscreen)]`}
+        >
           <IconButton
             variant="ghost"
             size="sm"
             aria-label={full ? 'Exit fullscreen' : 'Enter fullscreen'}
             isDisabled={off}
             icon={full ? <CornersIn aria-hidden /> : <CornersOut aria-hidden />}
-            onPress={() => (document.fullscreenElement ? document.exitFullscreen() : map?.getContainer().closest<HTMLElement>('[data-map-root]')?.requestFullscreen())}
+            onPress={() =>
+              document.fullscreenElement
+                ? document.exitFullscreen()
+                : map?.getContainer().closest<HTMLElement>('[data-map-root]')?.requestFullscreen()
+            }
           />
         </div>
       )}
       {showCompass && (
-        <div className={`${box} rounded-(--shape-map-controls-compass) [--radius-outer:var(--shape-map-controls-compass)]`}>
+        <div
+          className={`${box} rounded-(--shape-map-controls-compass) [--radius-outer:var(--shape-map-controls-compass)]`}
+        >
           <IconButton
             variant="ghost"
             size="sm"
@@ -480,7 +559,9 @@ function Controls({ position = 'bottom-right', showZoom = true, showLocate = tru
         </div>
       )}
       {showLocate && (
-        <div className={`${box} rounded-(--shape-map-controls-locate) [--radius-outer:var(--shape-map-controls-locate)]`}>
+        <div
+          className={`${box} rounded-(--shape-map-controls-locate) [--radius-outer:var(--shape-map-controls-locate)]`}
+        >
           <IconButton
             variant="ghost"
             size="sm"
@@ -497,10 +578,26 @@ function Controls({ position = 'bottom-right', showZoom = true, showLocate = tru
         </div>
       )}
       {showZoom && (
-        <div className={`${box} flex flex-col rounded-(--shape-map-controls-zoom) [--radius-outer:var(--shape-map-controls-zoom)]`}>
-          <IconButton variant="ghost" size="sm" aria-label="Zoom in" isDisabled={off} icon={<MagnifyingGlassPlus aria-hidden />} onPress={() => map?.zoomIn()} />
+        <div
+          className={`${box} flex flex-col rounded-(--shape-map-controls-zoom) [--radius-outer:var(--shape-map-controls-zoom)]`}
+        >
+          <IconButton
+            variant="ghost"
+            size="sm"
+            aria-label="Zoom in"
+            isDisabled={off}
+            icon={<MagnifyingGlassPlus aria-hidden />}
+            onPress={() => map?.zoomIn()}
+          />
           <Separator variant="secondary" isDecorative />
-          <IconButton variant="ghost" size="sm" aria-label="Zoom out" isDisabled={off} icon={<MagnifyingGlassMinus aria-hidden />} onPress={() => map?.zoomOut()} />
+          <IconButton
+            variant="ghost"
+            size="sm"
+            aria-label="Zoom out"
+            isDisabled={off}
+            icon={<MagnifyingGlassMinus aria-hidden />}
+            onPress={() => map?.zoomOut()}
+          />
         </div>
       )}
     </div>
@@ -544,23 +641,49 @@ export interface MapProps {
 
 const defaultAttribution = (
   <>
-    <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="underline">OpenFreeMap</a>{' '}
-    <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer" className="underline">© OpenMapTiles</a>{' '}
-    Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap</a>
+    <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="underline">
+      OpenFreeMap
+    </a>{' '}
+    <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer" className="underline">
+      © OpenMapTiles
+    </a>{' '}
+    Data from{' '}
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
+      OpenStreetMap
+    </a>
   </>
 );
 
 const cartoAttribution = (
   <>
-    <a href="https://carto.com/attributions" target="_blank" rel="noreferrer" className="underline">© CARTO</a>{' '}
-    Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap</a>
+    <a href="https://carto.com/attributions" target="_blank" rel="noreferrer" className="underline">
+      © CARTO
+    </a>{' '}
+    Data from{' '}
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
+      OpenStreetMap
+    </a>
   </>
 );
 
 function MapRoot({
-  center = [-122.68, 45.52], zoom = 11, bearing = 0, pitch = 0, mapStyle = LIBERTY_STYLE, darkMapStyle = DARK_STYLE, controls = true,
-  controlsPosition = 'bottom-right', controlsProps, 'aria-label': ariaLabel = 'Map', isLoading, attribution, fallback,
-  forceFallback, onMoveEnd, children, className = 'h-400',
+  center = [-122.68, 45.52],
+  zoom = 11,
+  bearing = 0,
+  pitch = 0,
+  mapStyle = LIBERTY_STYLE,
+  darkMapStyle = DARK_STYLE,
+  controls = true,
+  controlsPosition = 'bottom-right',
+  controlsProps,
+  'aria-label': ariaLabel = 'Map',
+  isLoading,
+  attribution,
+  fallback,
+  forceFallback,
+  onMoveEnd,
+  children,
+  className = 'h-400',
 }: MapProps) {
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<maplibregl.Map | null>(null);
@@ -578,7 +701,15 @@ function MapRoot({
     let m: maplibregl.Map;
     try {
       // Attribution and controls are our own React components, so MapLibre's default control CSS is not used.
-      m = new maplibregl.Map({ container: host.current, style: s, center: c, zoom: z, bearing: b, pitch: p, attributionControl: false });
+      m = new maplibregl.Map({
+        container: host.current,
+        style: s,
+        center: c,
+        zoom: z,
+        bearing: b,
+        pitch: p,
+        attributionControl: false,
+      });
     } catch {
       return;
     }
@@ -618,8 +749,16 @@ function MapRoot({
   const shellCls = `relative overflow-hidden border border-secondary bg-secondary rounded-(--shape-map-container) ${className}`;
   if (!supported) {
     return (
-      <div role="region" aria-label={ariaLabel} className={`${shellCls} flex items-center justify-center p-24 text-center`}>
-        {fallback ?? <p className="max-w-280 text-p2 text-secondary">The map cannot be shown because WebGL is not available in this browser. Use the list of places instead.</p>}
+      <div
+        role="region"
+        aria-label={ariaLabel}
+        className={`${shellCls} flex items-center justify-center p-24 text-center`}
+      >
+        {fallback ?? (
+          <p className="max-w-280 text-p2 text-secondary">
+            The map cannot be shown because WebGL is not available in this browser. Use the list of places instead.
+          </p>
+        )}
       </div>
     );
   }
@@ -632,7 +771,9 @@ function MapRoot({
         {children}
         {controls && <Controls position={controlsPosition} {...controlsProps} />}
       </MapCtx.Provider>
-      <p className={`absolute bottom-0 ${attrSide} z-10 max-w-full bg-overlay/80 px-8 py-2 text-c2 text-secondary`}>{credit}</p>
+      <p className={`absolute bottom-0 ${attrSide} z-10 max-w-full bg-overlay/80 px-8 py-2 text-c2 text-secondary`}>
+        {credit}
+      </p>
       {isLoading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/60 rounded-(--shape-map-overlay)">
           <Spinner size="lg" aria-label="Loading map" />
@@ -644,4 +785,16 @@ function MapRoot({
 
 /** Figma Map, built on MapLibre GL. Parts: `.Marker`, `.MarkerDot`, `.PriceMarker`, `.MarkerPopup`, `.MarkerTooltip`, `.Controls`, and the layers `.Route`, `.Zone`, `.Heatmap`, `.Arc`. */
 // `MarkerContent` is the Figma Code name of the price marker; `PriceMarker` reads better in code.
-export const Map = Object.assign(MapRoot, { Marker, MarkerDot, PriceMarker, MarkerContent: PriceMarker, MarkerPopup, MarkerTooltip, Controls, Route, Zone, Heatmap, Arc });
+export const Map = Object.assign(MapRoot, {
+  Marker,
+  MarkerDot,
+  PriceMarker,
+  MarkerContent: PriceMarker,
+  MarkerPopup,
+  MarkerTooltip,
+  Controls,
+  Route,
+  Zone,
+  Heatmap,
+  Arc,
+});

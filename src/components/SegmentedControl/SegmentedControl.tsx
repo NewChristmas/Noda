@@ -1,12 +1,6 @@
 import { createContext, useContext, useId, type Key } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import {
-  Radio,
-  RadioGroup,
-  composeRenderProps,
-  type RadioGroupProps,
-  type RadioProps,
-} from 'react-aria-components';
+import { Radio, RadioGroup, composeRenderProps, type RadioGroupProps, type RadioProps } from 'react-aria-components';
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg';
 export type SegmentedControlVariant = 'default' | 'ghost';
@@ -23,7 +17,11 @@ export interface SegmentedControlProps extends Omit<RadioGroupProps, 'orientatio
 /** One option. Icon-only segments need `aria-label`. */
 export type SegmentedControlItemProps = RadioProps;
 
-const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedControlVariant; id: string }>({ size: 'md', variant: 'default', id: '' });
+const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedControlVariant; id: string }>({
+  size: 'md',
+  variant: 'default',
+  id: '',
+});
 
 const track: Record<SegmentedControlSize, string> = {
   sm: 'h-32 rounded-(--shape-segmented-control-container-sm)',
@@ -37,22 +35,35 @@ const item: Record<SegmentedControlSize, string> = {
   lg: 'px-16 text-p2 font-medium [&_svg]:size-16 rounded-(--shape-segment-container-lg)',
 };
 
-export function SegmentedControl({ size = 'md', variant = 'default', selectedKey, defaultSelectedKey, onSelectionChange, className, ...props }: SegmentedControlProps) {
+export function SegmentedControl({
+  size = 'md',
+  variant = 'default',
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
+  className,
+  ...props
+}: SegmentedControlProps) {
   const id = useId();
   return (
     <MotionConfig reducedMotion="user">
-    <Ctx.Provider value={{ size, variant, id }}>
-      <RadioGroup
-        {...props}
-        orientation="horizontal"
-        value={selectedKey}
-        defaultValue={defaultSelectedKey}
-        onChange={(v) => { props.onChange?.(v); onSelectionChange?.(v); }}
-        className={composeRenderProps(className, (cn) =>
-          ['flex w-full items-stretch gap-2 p-2', variant === 'default' ? 'bg-secondary' : '', track[size], cn].join(' '),
-        )}
-      />
-    </Ctx.Provider>
+      <Ctx.Provider value={{ size, variant, id }}>
+        <RadioGroup
+          {...props}
+          orientation="horizontal"
+          value={selectedKey}
+          defaultValue={defaultSelectedKey}
+          onChange={(v) => {
+            props.onChange?.(v);
+            onSelectionChange?.(v);
+          }}
+          className={composeRenderProps(className, (cn) =>
+            ['flex w-full items-stretch gap-2 p-2', variant === 'default' ? 'bg-secondary' : '', track[size], cn].join(
+              ' ',
+            ),
+          )}
+        />
+      </Ctx.Provider>
     </MotionConfig>
   );
 }

@@ -7,7 +7,14 @@ const columns: KanbanColumnData[] = [
     title: 'Backlog',
     color: 'neutral',
     cards: [
-      { id: 'c1', title: 'Research competitor onboarding', label: 'Research', labelColor: 'purple', assignees: ['Anna K', 'Max S', 'Julia L', 'Ivan P', 'Olga N', 'Pavel D'], date: 'Jun 12' },
+      {
+        id: 'c1',
+        title: 'Research competitor onboarding',
+        label: 'Research',
+        labelColor: 'purple',
+        assignees: ['Anna K', 'Max S', 'Julia L', 'Ivan P', 'Olga N', 'Pavel D'],
+        date: 'Jun 12',
+      },
       { id: 'c2', title: 'Audit analytics event naming', label: 'Engineering', labelColor: 'blue', date: 'Jun 14' },
     ],
   },
@@ -25,12 +32,27 @@ const columns: KanbanColumnData[] = [
     title: 'In progress',
     color: 'orange',
     cards: [
-      { id: 'c5', title: 'Redesign onboarding flow', label: 'UX', labelColor: 'red', progress: { value: 3, max: 7 }, assignees: ['Anna K', 'Max S'], date: 'Jun 15' },
+      {
+        id: 'c5',
+        title: 'Redesign onboarding flow',
+        label: 'UX',
+        labelColor: 'red',
+        progress: { value: 3, max: 7 },
+        assignees: ['Anna K', 'Max S'],
+        date: 'Jun 15',
+      },
       { id: 'c6', title: 'API rate limiting', label: 'Engineering', labelColor: 'blue', date: 'Jun 17' },
       { id: 'c7', title: 'Interview script for v2.5', label: 'Research', labelColor: 'purple' },
     ],
   },
-  { id: 'review', title: 'In review', color: 'green', cards: [{ id: 'c8', title: 'Push notification settings', label: 'Engineering', labelColor: 'blue', date: 'Jun 21' }] },
+  {
+    id: 'review',
+    title: 'In review',
+    color: 'green',
+    cards: [
+      { id: 'c8', title: 'Push notification settings', label: 'Engineering', labelColor: 'blue', date: 'Jun 21' },
+    ],
+  },
   { id: 'done', title: 'Done', color: 'purple', cards: [] },
 ];
 
@@ -53,7 +75,11 @@ export const Playground: Story = {};
 /** Docs preview: two columns at the small size, scaled down, so the board fits the frame. */
 export const Preview: Story = {
   args: { size: 'sm', defaultColumns: columns.slice(0, 2) },
-  render: (args) => <div style={{ zoom: 0.8 }}><Kanban {...args} /></div>,
+  render: (args) => (
+    <div style={{ zoom: 0.8 }}>
+      <Kanban {...args} />
+    </div>
+  ),
 };
 
 export const Tinted: Story = { args: { variant: 'tinted' } };
@@ -61,7 +87,9 @@ export const Tinted: Story = { args: { variant: 'tinted' } };
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
-      {(['sm', 'md', 'lg'] as const).map((size) => <Kanban key={size} {...args} size={size} aria-label={`Board ${size}`} defaultColumns={columns.slice(1, 4)} />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Kanban key={size} {...args} size={size} aria-label={`Board ${size}`} defaultColumns={columns.slice(1, 4)} />
+      ))}
     </div>
   ),
 };
@@ -88,4 +116,6 @@ export const CardStates: Story = {
   },
 };
 
-export const EmptyColumn: Story = { args: { defaultColumns: [columns[0], { id: 'empty', title: 'To do', color: 'blue', cards: [] }] } };
+export const EmptyColumn: Story = {
+  args: { defaultColumns: [columns[0], { id: 'empty', title: 'To do', color: 'blue', cards: [] }] },
+};

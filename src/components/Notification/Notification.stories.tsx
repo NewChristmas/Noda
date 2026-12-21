@@ -3,7 +3,13 @@ import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { Bell } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { IconButton } from '../IconButton/IconButton';
-import { Notification, type NotificationColor, type NotificationPlacement, type NotificationSize, type NotificationVariant } from './Notification';
+import {
+  Notification,
+  type NotificationColor,
+  type NotificationPlacement,
+  type NotificationSize,
+  type NotificationVariant,
+} from './Notification';
 
 const colors: NotificationColor[] = ['default', 'accent', 'success', 'warning', 'danger'];
 const variants: NotificationVariant[] = ['primary', 'secondary', 'soft'];
@@ -37,7 +43,11 @@ export const Variants: Story = {
     <div className="flex flex-col gap-12">
       {variants.map((v) => (
         <div key={v} className="flex items-center gap-12">
-          {colors.map((c) => <Notification key={c} variant={v} color={c}>{v === 'primary' ? '12' : '5'}</Notification>)}
+          {colors.map((c) => (
+            <Notification key={c} variant={v} color={c}>
+              {v === 'primary' ? '12' : '5'}
+            </Notification>
+          ))}
         </div>
       ))}
     </div>
@@ -47,8 +57,14 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {sizes.map((s) => <Notification key={s} size={s} color="accent">99+</Notification>)}
-      {sizes.map((s) => <Notification key={`${s}d`} size={s} color="accent" />)}
+      {sizes.map((s) => (
+        <Notification key={s} size={s} color="accent">
+          99+
+        </Notification>
+      ))}
+      {sizes.map((s) => (
+        <Notification key={`${s}d`} size={s} color="accent" />
+      ))}
     </div>
   ),
 };
@@ -67,7 +83,13 @@ export const Anchored: Story = {
 
 export const OnIconButton: Story = {
   render: () => (
-    <Notification.Anchor notification={<Notification color="danger" size="sm">3</Notification>}>
+    <Notification.Anchor
+      notification={
+        <Notification color="danger" size="sm">
+          3
+        </Notification>
+      }
+    >
       <IconButton aria-label="Inbox, 3 unread" variant="secondary" icon={<Bell />} />
     </Notification.Anchor>
   ),

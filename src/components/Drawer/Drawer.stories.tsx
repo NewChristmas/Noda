@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button/Button';
-import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, DrawerTrigger, type DrawerPlacement, type DrawerSize } from './Drawer';
+import {
+  Drawer,
+  DrawerBody,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTrigger,
+  type DrawerPlacement,
+  type DrawerSize,
+} from './Drawer';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
@@ -18,7 +26,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const rows = [['Merchant', 'Coffee Lab'], ['Amount', '−450 ₽'], ['Card', '•• 4821'], ['Date', '14 March 2026, 09:12'], ['Category', 'Cafes and restaurants']];
+const rows = [
+  ['Merchant', 'Coffee Lab'],
+  ['Amount', '−450 ₽'],
+  ['Card', '•• 4821'],
+  ['Date', '14 March 2026, 09:12'],
+  ['Category', 'Cafes and restaurants'],
+];
 
 const content = (footer = true) => (
   <>
@@ -26,13 +40,18 @@ const content = (footer = true) => (
     <DrawerBody>
       <dl className="flex flex-col gap-12">
         {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-16"><dt>{k}</dt><dd className="text-primary">{v}</dd></div>
+          <div key={k} className="flex justify-between gap-16">
+            <dt>{k}</dt>
+            <dd className="text-primary">{v}</dd>
+          </div>
         ))}
       </dl>
     </DrawerBody>
     {footer && (
       <DrawerFooter>
-        <Button slot="close" variant="secondary">Dispute</Button>
+        <Button slot="close" variant="secondary">
+          Dispute
+        </Button>
         <Button slot="close">Repeat payment</Button>
       </DrawerFooter>
     )}
@@ -52,7 +71,9 @@ const open = (placement: DrawerPlacement, size: DrawerSize = 'md', footer = true
   render: (args) => (
     <DrawerTrigger defaultOpen>
       <Button>Open drawer</Button>
-      <Drawer {...args} placement={placement} size={size}>{content(footer)}</Drawer>
+      <Drawer {...args} placement={placement} size={size}>
+        {content(footer)}
+      </Drawer>
     </DrawerTrigger>
   ),
 });

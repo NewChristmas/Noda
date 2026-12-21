@@ -2,11 +2,29 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BarChart } from './BarChart';
 
-const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 const spending = [42, 48, 45, 56, 61, 58, 67, 72, 68.4, 78, 84, 88];
 const income = [30, 34, 38, 36, 41, 47, 44, 50, 52.1, 53, 58, 62];
 const savings = [18, 22, 20, 27, 25, 31, 35, 33, 31.8, 42, 40, 46];
-const data = months.map((m, i) => ({ x: m.slice(0, 3), spending: Math.round(spending[i] * 1000), income: Math.round(income[i] * 1000), savings: Math.round(savings[i] * 1000) }));
+const data = months.map((m, i) => ({
+  x: m.slice(0, 3),
+  spending: Math.round(spending[i] * 1000),
+  income: Math.round(income[i] * 1000),
+  savings: Math.round(savings[i] * 1000),
+}));
 const categories = [
   { x: 'Groceries', spending: 68400, income: 52100 },
   { x: 'Cafes', spending: 41200, income: 36800 },
@@ -47,18 +65,38 @@ const meta = {
     labelFormatter: { control: false },
     tickFormatter: { control: false },
   },
-  decorators: [(Story) => <div className="w-480"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BarChart>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const Single: Story = { args: { layout: 'single', label: 'Spending rose from 42 thousand in January to 88 thousand in December.' } };
+export const Single: Story = {
+  args: { layout: 'single', label: 'Spending rose from 42 thousand in January to 88 thousand in December.' },
+};
 
-export const Stacked: Story = { args: { layout: 'stacked', series: all, label: 'Spending, income and savings stacked: the total grew through the year.' } };
+export const Stacked: Story = {
+  args: {
+    layout: 'stacked',
+    series: all,
+    label: 'Spending, income and savings stacked: the total grew through the year.',
+  },
+};
 
-export const Hover: Story = { args: { layout: 'single', activeIndex: 8, label: 'Spending rose from 42 thousand in January to 88 thousand in December.' } };
+export const Hover: Story = {
+  args: {
+    layout: 'single',
+    activeIndex: 8,
+    label: 'Spending rose from 42 thousand in January to 88 thousand in December.',
+  },
+};
 
 export const Horizontal: Story = {
   args: {

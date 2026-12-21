@@ -1,5 +1,13 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { Button as AriaButton, Tag as AriaTag, TagGroup as AriaTagGroup, TagList, type TagGroupProps as AriaTagGroupProps, type TagListProps, type TagProps as AriaTagProps } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  Tag as AriaTag,
+  TagGroup as AriaTagGroup,
+  TagList,
+  type TagGroupProps as AriaTagGroupProps,
+  type TagListProps,
+  type TagProps as AriaTagProps,
+} from 'react-aria-components';
 import { X } from 'lucevias';
 import { chipClasses, chipRemoveClasses, type ChipColor, type ChipSize, type ChipVariant } from '../Chip/Chip';
 import { HelperText } from '../HelperText/HelperText';
@@ -9,7 +17,9 @@ export type TagGroupSize = Exclude<ChipSize, 'lg'>;
 
 const SizeCtx = createContext<TagGroupSize>('md');
 
-export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps, 'children' | 'className'>, Pick<TagListProps<T>, 'items' | 'renderEmptyState'> {
+export interface TagGroupProps<T extends object>
+  extends Omit<AriaTagGroupProps, 'children' | 'className'>,
+    Pick<TagListProps<T>, 'items' | 'renderEmptyState'> {
   size?: TagGroupSize;
   /** Figma "Label". */
   label?: ReactNode;
@@ -20,7 +30,16 @@ export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps,
   className?: string;
 }
 
-export function TagGroup<T extends object>({ size = 'md', label, description, items, renderEmptyState, children, className, ...props }: TagGroupProps<T>) {
+export function TagGroup<T extends object>({
+  size = 'md',
+  label,
+  description,
+  items,
+  renderEmptyState,
+  children,
+  className,
+  ...props
+}: TagGroupProps<T>) {
   return (
     <AriaTagGroup {...props} className={`group flex w-full flex-col gap-8 ${className ?? ''}`}>
       {label && <Label size={size}>{label}</Label>}

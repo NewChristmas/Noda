@@ -19,8 +19,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const face = 'linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #0f172a 100%)';
-const aurora = 'radial-gradient(120% 80% at 20% 100%, #8b5cf6 0%, transparent 60%), radial-gradient(100% 70% at 100% 70%, #2563eb 0%, transparent 60%), #0f172a';
-const grid = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M48 0H0V48' fill='none' stroke='white' stroke-width='1'/></svg>";
+const aurora =
+  'radial-gradient(120% 80% at 20% 100%, #8b5cf6 0%, transparent 60%), radial-gradient(100% 70% at 100% 70%, #2563eb 0%, transparent 60%), #0f172a';
+const grid =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M48 0H0V48' fill='none' stroke='white' stroke-width='1'/></svg>";
 
 const meta2 = (
   <div className="absolute inset-0 z-2 flex flex-col p-32 text-center">
@@ -28,8 +30,14 @@ const meta2 = (
     <h3 className="mt-auto font-heading text-h5">Marcus Wong</h3>
     <p className="mt-4 mb-auto text-p3 text-(--noda-neutral-300)">Lifetime member since 2026</p>
     <dl className="flex justify-between text-left text-c2">
-      <div><dt className="text-(--noda-neutral-400)">Joined</dt><dd>Mar 12, 2026</dd></div>
-      <div className="text-right"><dt className="text-(--noda-neutral-400)">Member</dt><dd>#0999</dd></div>
+      <div>
+        <dt className="text-(--noda-neutral-400)">Joined</dt>
+        <dd>Mar 12, 2026</dd>
+      </div>
+      <div className="text-right">
+        <dt className="text-(--noda-neutral-400)">Member</dt>
+        <dd>#0999</dd>
+      </div>
     </dl>
   </div>
 );
@@ -76,9 +84,15 @@ export const Credit: Story = {
       <HoloCard.Shader colors={['#0b1530', '#2563eb', '#0e7490']} />
       <HoloCard.Shine />
       <div className="absolute inset-0 z-2 flex flex-col justify-between p-24">
-        <div className="flex justify-between text-c2"><span>Perfect Bank</span><span>PLATINUM</span></div>
+        <div className="flex justify-between text-c2">
+          <span>Perfect Bank</span>
+          <span>PLATINUM</span>
+        </div>
         <p className="text-h5 font-heading tabular-nums">4242 •••• •••• 0999</p>
-        <div className="flex justify-between text-c2"><span>Marcus Wong</span><span>09/29</span></div>
+        <div className="flex justify-between text-c2">
+          <span>Marcus Wong</span>
+          <span>09/29</span>
+        </div>
       </div>
     </HoloCard>
   ),

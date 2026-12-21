@@ -19,7 +19,13 @@ const meta = {
     maxValue: { control: 'number' },
     step: { control: 'number' },
   },
-  decorators: [(Story) => <div className="w-280 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-280 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof NumberField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -51,15 +57,21 @@ export const AllStates: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
-      {(['sm', 'md', 'lg'] as const).map((size) => <NumberField key={size} {...args} size={size} />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <NumberField key={size} {...args} size={size} />
+      ))}
     </div>
   ),
 };
 
 export const CurrencyWithUnit: Story = {
   args: {
-    label: 'Amount', defaultValue: 12500, hideStepper: true, unit: '₽',
-    formatOptions: { maximumFractionDigits: 0 }, description: 'Thousands are separated as you type.',
+    label: 'Amount',
+    defaultValue: 12500,
+    hideStepper: true,
+    unit: '₽',
+    formatOptions: { maximumFractionDigits: 0 },
+    description: 'Thousands are separated as you type.',
   },
 };
 

@@ -13,7 +13,8 @@ import { checkerboard } from '../ColorSwatch/ColorSwatch';
 
 export type ColorSliderChannel = 'hue' | 'saturation' | 'lightness' | 'alpha';
 
-export interface ColorSliderProps extends Omit<AriaColorSliderProps, 'className' | 'style' | 'children' | 'orientation' | 'channel'> {
+export interface ColorSliderProps
+  extends Omit<AriaColorSliderProps, 'className' | 'style' | 'children' | 'orientation' | 'channel'> {
   /** Figma "Channel". Others (red, green, blue, brightness) also work with the matching `colorSpace`. */
   channel: ColorSliderChannel | NonNullable<AriaColorSliderProps['channel']>;
   /** Figma "Label". Without one the slider is named after its channel. */
@@ -24,10 +25,14 @@ export interface ColorSliderProps extends Omit<AriaColorSliderProps, 'className'
 }
 
 const outline = 'shadow-[0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_50%,transparent)]';
-const focusRing = 'shadow-[0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_50%,transparent),0_0_0_3px_var(--noda-neutral-50),0_0_0_5px_var(--border-color-focus)]';
+const focusRing =
+  'shadow-[0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_50%,transparent),0_0_0_3px_var(--noda-neutral-50),0_0_0_5px_var(--border-color-focus)]';
 
 /** Figma Color Thumb, shared by Color Slider and Color Area: the current colour in a white 2 px ring with a 50 % black outline. */
-export function ColorThumb({ className, ...props }: Omit<AriaColorThumbProps, 'className' | 'style'> & { className?: string }) {
+export function ColorThumb({
+  className,
+  ...props
+}: Omit<AriaColorThumbProps, 'className' | 'style'> & { className?: string }) {
   return (
     <AriaColorThumb
       {...props}
@@ -48,7 +53,10 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
         const stops = Array.from({ length: STOPS + 1 }, (_, i) => {
           const v = minValue + ((maxValue - minValue) * i) / STOPS;
           // The hue track is the full spectrum at S=100% L=50%, independent of the current colour.
-          const colour = props.channel === 'hue' ? parseColor(`hsl(${v}, 100%, 50%)`) : state.value.withChannelValue(props.channel, v);
+          const colour =
+            props.channel === 'hue'
+              ? parseColor(`hsl(${v}, 100%, 50%)`)
+              : state.value.withChannelValue(props.channel, v);
           return `${colour.toString('css')} calc(${THUMB / 2}px + (100% - ${THUMB}px) * ${i / STOPS})`;
         });
         const gradient = `linear-gradient(to right, ${stops.join(', ')})`;
@@ -60,7 +68,10 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
                 {showValue && <SliderOutput className="ml-auto text-p2 text-secondary" />}
               </div>
             )}
-            <SliderTrack className="relative mx-16 h-24 data-disabled:opacity-50" style={({ defaultStyle }) => ({ ...defaultStyle, background: undefined })}>
+            <SliderTrack
+              className="relative mx-16 h-24 data-disabled:opacity-50"
+              style={({ defaultStyle }) => ({ ...defaultStyle, background: undefined })}
+            >
               <div
                 aria-hidden
                 className="absolute inset-x-[-16px] inset-y-0 rounded-(--shape-color-slider-track) shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_10%,transparent)]"

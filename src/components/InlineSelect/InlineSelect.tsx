@@ -32,7 +32,14 @@ export interface InlineSelectProps<T extends object, M extends 'single' | 'multi
  * `selectionMode` "Selection". Multiple selection shows "First, Second +N".
  */
 export function InlineSelect<T extends object, M extends 'single' | 'multiple' = 'single'>({
-  startContent, indicator, placement = 'bottom end', items, children, listBoxProps, className, ...props
+  startContent,
+  indicator,
+  placement = 'bottom end',
+  items,
+  children,
+  listBoxProps,
+  className,
+  ...props
 }: InlineSelectProps<T, M>) {
   return (
     <AriaSelect {...(props as AriaSelectProps<T, M>)} className={`inline-flex self-start ${className ?? ''}`}>
@@ -44,15 +51,24 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
           'data-pressed:text-primary data-open:bg-state-hover data-open:text-primary data-disabled:bg-transparent data-disabled:text-disabled',
         ].join(' ')}
       >
-        {startContent && <span aria-hidden className="flex shrink-0 [&_svg]:size-20">{startContent}</span>}
+        {startContent && (
+          <span aria-hidden className="flex shrink-0 [&_svg]:size-20">
+            {startContent}
+          </span>
+        )}
         <SelectValue className="max-w-192 truncate">
           {({ isPlaceholder, state, defaultChildren }) => {
             if (isPlaceholder || props.selectionMode !== 'multiple') return defaultChildren;
-            const names = [...state.selectionManager.selectedKeys].map((k) => state.collection.getItem(k)?.textValue ?? String(k));
+            const names = [...state.selectionManager.selectedKeys].map(
+              (k) => state.collection.getItem(k)?.textValue ?? String(k),
+            );
             return names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0];
           }}
         </SelectValue>
-        <span aria-hidden className="flex shrink-0 text-icon-tertiary group-data-disabled:text-icon-disabled group-data-hovered:text-icon-primary group-data-open:text-icon-primary [&_svg]:size-12">
+        <span
+          aria-hidden
+          className="flex shrink-0 text-icon-tertiary group-data-disabled:text-icon-disabled group-data-hovered:text-icon-primary group-data-open:text-icon-primary [&_svg]:size-12"
+        >
           {indicator ?? <CaretUpDown />}
         </span>
       </AriaButton>

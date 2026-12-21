@@ -1,4 +1,8 @@
-import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps, composeRenderProps } from 'react-aria-components';
+import {
+  ToggleButton as AriaToggleButton,
+  type ToggleButtonProps as AriaToggleButtonProps,
+  composeRenderProps,
+} from 'react-aria-components';
 
 export type EmojiReactionButtonSize = 'sm' | 'md' | 'lg';
 
@@ -19,7 +23,15 @@ const sizes: Record<EmojiReactionButtonSize, string> = {
   lg: 'h-32 px-12 gap-8 text-[18px]',
 };
 
-export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isDisabled, className, ...props }: EmojiReactionButtonProps) {
+export function EmojiReactionButton({
+  size = 'md',
+  emoji,
+  count,
+  isReadOnly,
+  isDisabled,
+  className,
+  ...props
+}: EmojiReactionButtonProps) {
   return (
     <AriaToggleButton
       {...props}
@@ -42,8 +54,12 @@ export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isD
     >
       {({ isSelected }) => (
         <>
-          <span aria-hidden className="leading-none">{emoji}</span>
-          {count !== undefined && <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>}
+          <span aria-hidden className="leading-none">
+            {emoji}
+          </span>
+          {count !== undefined && (
+            <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>
+          )}
         </>
       )}
     </AriaToggleButton>

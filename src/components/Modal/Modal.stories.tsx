@@ -19,18 +19,35 @@ type Story = StoryObj<typeof meta>;
 
 const body = 'You will not be able to open this account again. Cards linked to it will stop working today.';
 
-const content = (opts: { description?: boolean; hideCloseButton?: boolean; footer?: boolean; extra?: boolean } = {}) => {
+const content = (
+  opts: { description?: boolean; hideCloseButton?: boolean; footer?: boolean; extra?: boolean } = {},
+) => {
   const { description = true, hideCloseButton, footer = true, extra } = opts;
   return (
     <>
-      <ModalHeader description={description ? 'The balance will be moved to your main account.' : undefined} hideCloseButton={hideCloseButton}>
+      <ModalHeader
+        description={description ? 'The balance will be moved to your main account.' : undefined}
+        hideCloseButton={hideCloseButton}
+      >
         Close the account?
       </ModalHeader>
       <ModalBody>{body}</ModalBody>
       {footer && (
-        <ModalFooter extra={extra ? <Button slot="close" variant="ghost">Learn more</Button> : undefined}>
-          <Button slot="close" variant="secondary">Cancel</Button>
-          <Button slot="close" variant="danger">Close account</Button>
+        <ModalFooter
+          extra={
+            extra ? (
+              <Button slot="close" variant="ghost">
+                Learn more
+              </Button>
+            ) : undefined
+          }
+        >
+          <Button slot="close" variant="secondary">
+            Cancel
+          </Button>
+          <Button slot="close" variant="danger">
+            Close account
+          </Button>
         </ModalFooter>
       )}
     </>
@@ -50,7 +67,9 @@ const open = (size: ModalSize, opts?: Parameters<typeof content>[0]): Story => (
   render: (args) => (
     <ModalTrigger defaultOpen>
       <Button>Open modal</Button>
-      <Modal {...args} size={size}>{content(opts)}</Modal>
+      <Modal {...args} size={size}>
+        {content(opts)}
+      </Modal>
     </ModalTrigger>
   ),
 });

@@ -1,5 +1,12 @@
 import { useMemo, useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 import { useShaderPointer } from '../ShaderBackground/useShaderPointer';
 
 const MAX = 6;
@@ -199,5 +206,15 @@ export function Boreal({
   };
 
   const fallback = `linear-gradient(to top, ${skyColor}, ${backgroundColor} 70%)`;
-  return <ShaderBackground {...props} speed={speed} containerRef={box} wakeRef={wake} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      speed={speed}
+      containerRef={box}
+      wakeRef={wake}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

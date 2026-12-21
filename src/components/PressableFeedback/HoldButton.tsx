@@ -130,7 +130,13 @@ export function HoldButton({
     }, doneDuration);
     run();
   }
-  useEffect(() => () => { cancelAnimationFrame(sim.raf); clearTimeout(sim.reset); }, [sim]);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(sim.raf);
+      clearTimeout(sim.reset);
+    },
+    [sim],
+  );
 
   const content = (
     <>
@@ -138,7 +144,8 @@ export function HoldButton({
       {label}
     </>
   );
-  const labelCls = 'absolute inset-0 flex items-center justify-center gap-8 whitespace-nowrap transition-[opacity,filter] duration-200 ';
+  const labelCls =
+    'absolute inset-0 flex items-center justify-center gap-8 whitespace-nowrap transition-[opacity,filter] duration-200 ';
 
   return (
     <>
@@ -148,24 +155,61 @@ export function HoldButton({
         disabled={isDisabled}
         aria-label={done ? doneLabel : label}
         data-done={done || undefined}
-        onPointerDown={(e) => { start(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not capturable */ } }}
+        onPointerDown={(e) => {
+          start();
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            /* not capturable */
+          }
+        }}
         onPointerUp={stop}
         onPointerCancel={stop}
         onLostPointerCapture={stop}
-        onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } }}
-        onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') stop(); }}
+        onKeyDown={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (!e.repeat) start();
+          }
+        }}
+        onKeyUp={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') stop();
+        }}
         onContextMenu={(e) => e.preventDefault()}
         style={{ width: FULL }}
         className={`relative inline-block h-56 touch-none select-none overflow-hidden rounded-full bg-secondary text-p1 font-medium text-primary shadow-[inset_0_0_0_1px_var(--border-color-secondary)] outline-none will-change-[width,transform] focus-visible:focus-ring enabled:cursor-pointer disabled:opacity-50 data-done:bg-status-success ${className ?? ''}`}
       >
         <span className={`${labelCls}${done ? 'opacity-0 blur-[4px]' : ''}`}>{content}</span>
-        <span ref={fill} aria-hidden className={`absolute inset-y-0 left-0 w-0 rounded-[inherit] bg-inverse ${done ? 'opacity-0' : ''}`} />
-        <span ref={top} aria-hidden style={{ clipPath: "inset(0 100% 0 0)" }} className={`${labelCls}text-inverse ${done ? 'opacity-0 blur-[4px]' : ''}`}>{content}</span>
-        <Check aria-hidden className={`absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 text-on-color transition-opacity ${done ? 'opacity-100 delay-100' : 'opacity-0'}`} />
+        <span
+          ref={fill}
+          aria-hidden
+          className={`absolute inset-y-0 left-0 w-0 rounded-[inherit] bg-inverse ${done ? 'opacity-0' : ''}`}
+        />
+        <span
+          ref={top}
+          aria-hidden
+          style={{ clipPath: 'inset(0 100% 0 0)' }}
+          className={`${labelCls}text-inverse ${done ? 'opacity-0 blur-[4px]' : ''}`}
+        >
+          {content}
+        </span>
+        <Check
+          aria-hidden
+          className={`absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 text-on-color transition-opacity ${done ? 'opacity-100 delay-100' : 'opacity-0'}`}
+        />
       </button>
       {/* Progress for assistive tech: stepped, not per frame. */}
-      <span role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={done ? 100 : percent} className="sr-only" />
-      <span aria-live="polite" className="sr-only">{done ? doneLabel : ''}</span>
+      <span
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={done ? 100 : percent}
+        className="sr-only"
+      />
+      <span aria-live="polite" className="sr-only">
+        {done ? doneLabel : ''}
+      </span>
     </>
   );
 }

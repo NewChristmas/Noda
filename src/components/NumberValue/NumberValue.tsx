@@ -30,8 +30,22 @@ const secondary = new Set(['decimal', 'fraction']);
 const unit = new Set(['currency', 'percentSign', 'unit', 'compact', 'literal']);
 
 /** A formatted number: the digits are primary, the fraction and the unit are muted. Reads as one number. */
-export function NumberValue({ value, size = 'md', locale, formatOptions, minimumFractionDigits, signDisplay, animated, className, ...props }: NumberValueProps) {
-  const options = { ...formatOptions, ...(minimumFractionDigits !== undefined && { minimumFractionDigits }), ...(signDisplay && { signDisplay }) };
+export function NumberValue({
+  value,
+  size = 'md',
+  locale,
+  formatOptions,
+  minimumFractionDigits,
+  signDisplay,
+  animated,
+  className,
+  ...props
+}: NumberValueProps) {
+  const options = {
+    ...formatOptions,
+    ...(minimumFractionDigits !== undefined && { minimumFractionDigits }),
+    ...(signDisplay && { signDisplay }),
+  };
   const key = JSON.stringify(options);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is `options` serialised to a string, so a new object with the same values does not reformat.
   const parts = useMemo(() => new Intl.NumberFormat(locale, options).formatToParts(value), [value, locale, key]);

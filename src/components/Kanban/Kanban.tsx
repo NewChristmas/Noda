@@ -1,6 +1,13 @@
 import { useState, type Key, type ReactNode } from 'react';
 import { DotsSixVertical, PlusCircle } from 'lucevias';
-import { Button as AriaButton, DropIndicator, GridList, GridListItem, useDragAndDrop, type Selection } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  DropIndicator,
+  GridList,
+  GridListItem,
+  useDragAndDrop,
+  type Selection,
+} from 'react-aria-components';
 import { Avatar, AvatarGroup } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -63,17 +70,47 @@ const cards: Record<KanbanSize, { root: string; title: string }> = {
 };
 const colors: Record<KanbanColor, { dot: string; pill: string; count: string; tint: string }> = {
   neutral: { dot: 'bg-strong', pill: 'bg-tertiary text-primary', count: 'text-tertiary', tint: 'bg-secondary' },
-  blue: { dot: 'bg-accent-blue-500', pill: 'bg-accent-blue-100 text-accent-blue-800', count: 'text-accent-blue-600', tint: 'bg-accent-blue-50' },
-  orange: { dot: 'bg-accent-orange-500', pill: 'bg-accent-orange-100 text-accent-orange-800', count: 'text-accent-orange-600', tint: 'bg-accent-orange-50' },
-  red: { dot: 'bg-accent-red-500', pill: 'bg-accent-red-100 text-accent-red-800', count: 'text-accent-red-600', tint: 'bg-accent-red-50' },
-  green: { dot: 'bg-accent-green-500', pill: 'bg-accent-green-100 text-accent-green-800', count: 'text-accent-green-600', tint: 'bg-accent-green-50' },
-  purple: { dot: 'bg-accent-purple-500', pill: 'bg-accent-purple-100 text-accent-purple-800', count: 'text-accent-purple-600', tint: 'bg-accent-purple-50' },
+  blue: {
+    dot: 'bg-accent-blue-500',
+    pill: 'bg-accent-blue-100 text-accent-blue-800',
+    count: 'text-accent-blue-600',
+    tint: 'bg-accent-blue-50',
+  },
+  orange: {
+    dot: 'bg-accent-orange-500',
+    pill: 'bg-accent-orange-100 text-accent-orange-800',
+    count: 'text-accent-orange-600',
+    tint: 'bg-accent-orange-50',
+  },
+  red: {
+    dot: 'bg-accent-red-500',
+    pill: 'bg-accent-red-100 text-accent-red-800',
+    count: 'text-accent-red-600',
+    tint: 'bg-accent-red-50',
+  },
+  green: {
+    dot: 'bg-accent-green-500',
+    pill: 'bg-accent-green-100 text-accent-green-800',
+    count: 'text-accent-green-600',
+    tint: 'bg-accent-green-50',
+  },
+  purple: {
+    dot: 'bg-accent-purple-500',
+    pill: 'bg-accent-purple-100 text-accent-purple-800',
+    count: 'text-accent-purple-600',
+    tint: 'bg-accent-purple-50',
+  },
 };
 
 const DRAG_TYPE = 'kanban-card';
 
 /** Removes the cards from every column and inserts them in `toId`, before/after the target card (or at the end). */
-function moveCards(cols: KanbanColumnData[], ids: string[], toId: string, target?: { key: Key; dropPosition: string }): KanbanColumnData[] {
+function moveCards(
+  cols: KanbanColumnData[],
+  ids: string[],
+  toId: string,
+  target?: { key: Key; dropPosition: string },
+): KanbanColumnData[] {
   if (target && ids.includes(String(target.key))) return cols;
   const moved = ids.flatMap((id) => cols.flatMap((c) => c.cards).filter((c) => c.id === id));
   return cols.map((c) => {
@@ -98,17 +135,30 @@ function CardContent({ card, size }: { card: KanbanCardData; size: KanbanSize })
       )}
       {progress && (
         <div className="flex items-center gap-8 text-c1 text-secondary">
-          <Progress size="sm" className="min-w-0 flex-1" aria-label="Progress" value={progress.value} maxValue={progress.max} valueLabel={`${progress.value} of ${progress.max}`} />
-          <span aria-hidden>{progress.value}/{progress.max}</span>
+          <Progress
+            size="sm"
+            className="min-w-0 flex-1"
+            aria-label="Progress"
+            value={progress.value}
+            maxValue={progress.max}
+            valueLabel={`${progress.value} of ${progress.max}`}
+          />
+          <span aria-hidden>
+            {progress.value}/{progress.max}
+          </span>
         </div>
       )}
       {(card.assignees?.length || card.date) && (
         <div className="flex items-center justify-between gap-8">
           {card.assignees?.length ? (
             <AvatarGroup size={24} max={3} aria-label="Assignees" className="p-2">
-              {card.assignees.map((n) => <Avatar key={n} name={n} />)}
+              {card.assignees.map((n) => (
+                <Avatar key={n} name={n} />
+              ))}
             </AvatarGroup>
-          ) : <span />}
+          ) : (
+            <span />
+          )}
           {card.date && <span className="text-c1 text-secondary">{card.date}</span>}
         </div>
       )}
@@ -116,12 +166,35 @@ function CardContent({ card, size }: { card: KanbanCardData; size: KanbanSize })
   );
 }
 
-interface ColumnProps extends Required<Pick<KanbanProps, 'size' | 'variant'>>, Pick<KanbanProps, 'onAddCard' | 'addLabel' | 'renderColumnActions' | 'renderEmptyState' | 'selectionMode' | 'selectedKeys' | 'onSelectionChange'> {
+interface ColumnProps
+  extends Required<Pick<KanbanProps, 'size' | 'variant'>>,
+    Pick<
+      KanbanProps,
+      | 'onAddCard'
+      | 'addLabel'
+      | 'renderColumnActions'
+      | 'renderEmptyState'
+      | 'selectionMode'
+      | 'selectedKeys'
+      | 'onSelectionChange'
+    > {
   column: KanbanColumnData;
   onMove: (ids: string[], toId: string, target?: { key: Key; dropPosition: string }) => void;
 }
 
-function Column({ column, size, variant, onAddCard, addLabel, renderColumnActions, renderEmptyState, selectionMode, selectedKeys, onSelectionChange, onMove }: ColumnProps) {
+function Column({
+  column,
+  size,
+  variant,
+  onAddCard,
+  addLabel,
+  renderColumnActions,
+  renderEmptyState,
+  selectionMode,
+  selectedKeys,
+  onSelectionChange,
+  onMove,
+}: ColumnProps) {
   const color = colors[column.color ?? 'neutral'];
   const tinted = variant === 'tinted';
   const titleId = `kanban-${column.id}`;
@@ -131,8 +204,14 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
     getAllowedDropOperations: () => ['move'],
     getDropOperation: () => 'move',
     onReorder: (e) => onMove([...e.keys].map(String), column.id, e.target),
-    onInsert: async (e) => onMove(await Promise.all(e.items.filter((i) => i.kind === 'text').map((i) => i.getText(DRAG_TYPE))), column.id, e.target),
-    onRootDrop: async (e) => onMove(await Promise.all(e.items.filter((i) => i.kind === 'text').map((i) => i.getText(DRAG_TYPE))), column.id),
+    onInsert: async (e) =>
+      onMove(
+        await Promise.all(e.items.filter((i) => i.kind === 'text').map((i) => i.getText(DRAG_TYPE))),
+        column.id,
+        e.target,
+      ),
+    onRootDrop: async (e) =>
+      onMove(await Promise.all(e.items.filter((i) => i.kind === 'text').map((i) => i.getText(DRAG_TYPE))), column.id),
     renderDropIndicator: (target) => (
       <DropIndicator
         target={target}
@@ -141,15 +220,29 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
     ),
   });
   return (
-    <section aria-labelledby={titleId} className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 py-8 ${color.tint}` : ''}`}>
+    <section
+      aria-labelledby={titleId}
+      className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 py-8 ${color.tint}` : ''}`}
+    >
       <header className="group/header flex h-32 items-center justify-between px-4">
-        <h2 id={titleId} className={`m-0 flex items-center gap-8 py-4 text-p2 font-medium ${tinted ? `rounded-(--shape-kanban-column-header-label) px-8 ${color.pill}` : 'text-primary'}`}>
+        <h2
+          id={titleId}
+          className={`m-0 flex items-center gap-8 py-4 text-p2 font-medium ${tinted ? `rounded-(--shape-kanban-column-header-label) px-8 ${color.pill}` : 'text-primary'}`}
+        >
           <span aria-hidden className={`size-8 rounded-full ${color.dot}`} />
           {column.title}
           <span className={`text-c1 font-normal ${tinted ? color.count : 'text-tertiary'}`}>{column.cards.length}</span>
         </h2>
         <div className="flex gap-2 opacity-0 transition-opacity duration-(--duration-fast) group-focus-within/header:opacity-100 group-hover/header:opacity-100 motion-reduce:transition-none">
-          {onAddCard && <IconButton variant="ghost" size="sm" aria-label={`Add task to ${column.title}`} icon={<PlusCircle />} onPress={() => onAddCard(column.id)} />}
+          {onAddCard && (
+            <IconButton
+              variant="ghost"
+              size="sm"
+              aria-label={`Add task to ${column.title}`}
+              icon={<PlusCircle />}
+              onPress={() => onAddCard(column.id)}
+            />
+          )}
           {renderColumnActions?.(column)}
         </div>
       </header>
@@ -199,7 +292,16 @@ function Column({ column, size, variant, onAddCard, addLabel, renderColumnAction
 }
 
 /** A board of columns. Cards move between and within columns by pointer or keyboard (Enter picks up, arrows move, Enter drops). */
-export function Kanban({ size = 'md', variant = 'plain', columns, defaultColumns = [], onColumnsChange, className = '', 'aria-label': label = 'Board', ...rest }: KanbanProps) {
+export function Kanban({
+  size = 'md',
+  variant = 'plain',
+  columns,
+  defaultColumns = [],
+  onColumnsChange,
+  className = '',
+  'aria-label': label = 'Board',
+  ...rest
+}: KanbanProps) {
   const [state, setState] = useState(defaultColumns);
   const cols = columns ?? state;
   const onMove: ColumnProps['onMove'] = (ids, toId, target) => {
@@ -210,7 +312,9 @@ export function Kanban({ size = 'md', variant = 'plain', columns, defaultColumns
   };
   return (
     <div role="group" aria-label={label} className={`flex items-start overflow-x-auto ${boardGap[size]} ${className}`}>
-      {cols.map((column) => <Column key={column.id} column={column} size={size} variant={variant} onMove={onMove} {...rest} />)}
+      {cols.map((column) => (
+        <Column key={column.id} column={column} size={size} variant={variant} onMove={onMove} {...rest} />
+      ))}
     </div>
   );
 }

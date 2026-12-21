@@ -5,9 +5,49 @@ import { ScatterChartCard, type ScatterSeries } from './ScatterChartCard';
 const pts = (rows: number[][], names: string[]) => rows.map(([x, y, z], i) => ({ x, y, z, name: names[i] }));
 
 const series: ScatterSeries[] = [
-  { name: 'Starter', color: 'var(--color-chart-series-3)', points: pts([[12, 180, 3], [18, 230, 6], [24, 200, 3], [30, 280, 5], [36, 250, 4], [42, 310, 4]], ['Acme', 'Birch', 'Cobalt', 'Delta', 'Ember', 'Fjord']) },
-  { name: 'Growth', color: 'var(--color-chart-series-1)', points: pts([[46, 690, 5], [55, 840, 6], [62, 780, 4], [68, 960, 7], [75, 910, 5], [84, 1030, 6]], ['Garnet', 'Harbor', 'Indigo', 'Juniper', 'Kestrel', 'Lumen']) },
-  { name: 'Scale', color: 'var(--color-chart-series-4)', points: pts([[80, 1350, 6], [86, 1550, 8], [92, 1400, 6], [97, 1650, 8]], ['Meridian', 'Nimbus', 'Orbit', 'Northwind']) },
+  {
+    name: 'Starter',
+    color: 'var(--color-chart-series-3)',
+    points: pts(
+      [
+        [12, 180, 3],
+        [18, 230, 6],
+        [24, 200, 3],
+        [30, 280, 5],
+        [36, 250, 4],
+        [42, 310, 4],
+      ],
+      ['Acme', 'Birch', 'Cobalt', 'Delta', 'Ember', 'Fjord'],
+    ),
+  },
+  {
+    name: 'Growth',
+    color: 'var(--color-chart-series-1)',
+    points: pts(
+      [
+        [46, 690, 5],
+        [55, 840, 6],
+        [62, 780, 4],
+        [68, 960, 7],
+        [75, 910, 5],
+        [84, 1030, 6],
+      ],
+      ['Garnet', 'Harbor', 'Indigo', 'Juniper', 'Kestrel', 'Lumen'],
+    ),
+  },
+  {
+    name: 'Scale',
+    color: 'var(--color-chart-series-4)',
+    points: pts(
+      [
+        [80, 1350, 6],
+        [86, 1550, 8],
+        [92, 1400, 6],
+        [97, 1650, 8],
+      ],
+      ['Meridian', 'Nimbus', 'Orbit', 'Northwind'],
+    ),
+  },
 ];
 
 const meta = {
@@ -23,7 +63,8 @@ const meta = {
     xLabel: 'Sessions',
     yLabel: 'Revenue',
     format: (y: number) => `$${y.toLocaleString('en')}`,
-    label: 'Revenue per account against sessions for three plans: Starter up to 310 dollars, Growth up to 1,030, Scale up to 1,650.',
+    label:
+      'Revenue per account against sessions for three plans: Starter up to 310 dollars, Growth up to 1,030, Scale up to 1,650.',
   },
   argTypes: {
     series: { control: 'object' },
@@ -31,7 +72,13 @@ const meta = {
     format: { control: false },
     onActiveChange: { control: false },
   },
-  decorators: [(Story) => <div className="w-576 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-576 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 440 } } },
 } satisfies Meta<typeof ScatterChartCard>;
 export default meta;

@@ -32,7 +32,9 @@ export const States: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {(['sm', 'md', 'lg'] as const).map((size) => <ThemeToggle key={size} size={size} aria-label={`Dark theme ${size}`} variant="outline" />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <ThemeToggle key={size} size={size} aria-label={`Dark theme ${size}`} variant="outline" />
+      ))}
     </div>
   ),
 };
@@ -49,10 +51,13 @@ export const WithThemeTransition: Story = {
           variant="outline"
           isSelected={dark}
           onChange={(next) =>
-            transition(() => {
-              setDark(next);
-              document.documentElement.dataset.theme = next ? 'dark' : 'light';
-            }, { origin: ref.current?.querySelector('button') })
+            transition(
+              () => {
+                setDark(next);
+                document.documentElement.dataset.theme = next ? 'dark' : 'light';
+              },
+              { origin: ref.current?.querySelector('button') },
+            )
           }
         />
         Switch the theme

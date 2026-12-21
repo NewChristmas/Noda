@@ -7,7 +7,13 @@ const meta = {
   title: 'AI/Checkpoint',
   component: Checkpoint,
   args: { label: 'Checkpoint 3', onRestore: () => {} },
-  decorators: [(Story) => <div className="w-420 p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-420 p-24">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Checkpoint>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -15,7 +21,16 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const WithIcon: Story = {
-  args: { label: <><CheckpointIcon><Flag /></CheckpointIcon>Before refactor</> },
+  args: {
+    label: (
+      <>
+        <CheckpointIcon>
+          <Flag />
+        </CheckpointIcon>
+        Before refactor
+      </>
+    ),
+  },
 };
 
 export const LabelOnly: Story = { args: { onRestore: undefined } };

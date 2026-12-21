@@ -15,11 +15,33 @@ const meta = {
   component: CodeBlock,
   args: { code: sample, language: 'tsx', showLineNumbers: true, header: true },
   argTypes: {
-    language: { control: 'select', options: ['tsx', 'typescript', 'javascript', 'json', 'bash', 'css', 'html', 'python', 'yaml', 'sql', 'diff', 'text'] },
+    language: {
+      control: 'select',
+      options: [
+        'tsx',
+        'typescript',
+        'javascript',
+        'json',
+        'bash',
+        'css',
+        'html',
+        'python',
+        'yaml',
+        'sql',
+        'diff',
+        'text',
+      ],
+    },
     showLineNumbers: { control: 'boolean' },
     header: { control: 'boolean' },
   },
-  decorators: [(Story) => <div className="w-560 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-560 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   // Snapshots and tests wait for the highlighted state.
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull(), { timeout: 5000 });
@@ -38,16 +60,29 @@ export const CopiedState: Story = {
       <CodeBlock.Header language="bash">
         <CodeBlock.CopyButton code="npm install shiki" isCopied />
       </CodeBlock.Header>
-      <pre className="m-0 p-16 font-code text-[13px]/20px"><code>npm install shiki</code></pre>
+      <pre className="m-0 p-16 font-code text-[13px]/20px">
+        <code>npm install shiki</code>
+      </pre>
     </div>
   ),
   play: async () => {},
 };
 export const LongLines: Story = {
-  args: { code: `const veryLongLine = "${'a-token-that-must-not-wrap-mid-token-'.repeat(8)}";`, language: 'typescript' },
-  decorators: [(Story) => <div className="w-400 max-w-full"><Story /></div>],
+  args: {
+    code: `const veryLongLine = "${'a-token-that-must-not-wrap-mid-token-'.repeat(8)}";`,
+    language: 'typescript',
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-400 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 };
-export const Json: Story = { args: { code: '{\n  "name": "noda-ui",\n  "private": true,\n  "version": "0.1.0"\n}', language: 'json' } };
+export const Json: Story = {
+  args: { code: '{\n  "name": "noda-ui",\n  "private": true,\n  "version": "0.1.0"\n}', language: 'json' },
+};
 export const PlainText: Story = {
   args: { code: 'No grammar for this label,\nso it stays plain text.', language: 'text' },
   play: async () => {},

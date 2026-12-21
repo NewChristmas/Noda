@@ -62,7 +62,19 @@ const percent = (v: number, total: number) => `${Math.round((v / total) * 100)}%
 
 /** One total split into parts; the donut puts the total in the centre. */
 export function PieChart({
-  data, innerRadius = 0, nested, centerValue, centerLabel, activeIndex, legend = true, label, height = 200, valueFormatter, shareOf = 'total', animate, className = '',
+  data,
+  innerRadius = 0,
+  nested,
+  centerValue,
+  centerLabel,
+  activeIndex,
+  legend = true,
+  label,
+  height = 200,
+  valueFormatter,
+  shareOf = 'total',
+  animate,
+  className = '',
 }: PieChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   const [hovered, setHovered] = useState<number>();
@@ -72,7 +84,13 @@ export function PieChart({
   const rows = data.map((d) => ({ ...d, share: percent(d.value, total) }));
   const cells = (slices: PieSlice[], dim = 1) =>
     slices.map((s, i) => (
-      <Cell key={s.name} fill={s.color ?? seriesColor(i)} stroke="var(--background-color-primary)" strokeWidth={2} fillOpacity={(active == null || active === i ? 1 : 0.4) * dim} />
+      <Cell
+        key={s.name}
+        fill={s.color ?? seriesColor(i)}
+        stroke="var(--background-color-primary)"
+        strokeWidth={2}
+        fillOpacity={(active == null || active === i ? 1 : 0.4) * dim}
+      />
     ));
   const pie = (slices: PieSlice[], inner: number | string, outer: string, dim?: number) => (
     <Pie
@@ -96,7 +114,19 @@ export function PieChart({
         <Chart
           label={label}
           height={height}
-          fallback={<ChartDataTable caption={label} data={rows} xKey="name" xLabel="Category" series={[{ key: 'value', name: 'Amount' }, { key: 'share', name: 'Share' }]} format={((v: unknown) => (typeof v === 'string' ? v : fmt(v as number))) as never} />}
+          fallback={
+            <ChartDataTable
+              caption={label}
+              data={rows}
+              xKey="name"
+              xLabel="Category"
+              series={[
+                { key: 'value', name: 'Amount' },
+                { key: 'share', name: 'Share' },
+              ]}
+              format={((v: unknown) => (typeof v === 'string' ? v : fmt(v as number))) as never}
+            />
+          }
         >
           <RPieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
             <Tooltip
@@ -108,7 +138,19 @@ export function PieChart({
                 if (!on || !p) return null;
                 const slice = p.payload as PieSlice;
                 const i = data.findIndex((d) => d.name === slice.name);
-                return <ChartTooltip label={slice.name} payload={[{ name: `${percent(slice.value, total)} of ${shareOf}`, value: slice.value, color: data[i]?.color ?? seriesColor(i) }]} formatter={fmt as never} />;
+                return (
+                  <ChartTooltip
+                    label={slice.name}
+                    payload={[
+                      {
+                        name: `${percent(slice.value, total)} of ${shareOf}`,
+                        value: slice.value,
+                        color: data[i]?.color ?? seriesColor(i),
+                      },
+                    ]}
+                    formatter={fmt as never}
+                  />
+                );
               }}
             />
             {pie(data, nested ? '82%' : innerRadius, '100%')}
@@ -116,13 +158,25 @@ export function PieChart({
           </RPieChart>
         </Chart>
         {(centerValue != null || centerLabel != null) && (
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center justify-center" style={{ height }}>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center justify-center"
+            style={{ height }}
+          >
             <span className="font-heading text-h5 text-primary">{centerValue}</span>
             <span className="text-p3 text-secondary">{centerLabel}</span>
           </div>
         )}
       </div>
-      {legend && <ShareLegend items={data.map((d, i) => ({ name: d.name, color: d.color ?? seriesColor(i), share: percent(d.value, total) }))} />}
+      {legend && (
+        <ShareLegend
+          items={data.map((d, i) => ({
+            name: d.name,
+            color: d.color ?? seriesColor(i),
+            share: percent(d.value, total),
+          }))}
+        />
+      )}
     </div>
   );
 }

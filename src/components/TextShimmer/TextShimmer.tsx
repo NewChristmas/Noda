@@ -20,7 +20,11 @@ const pos: Record<TextShimmerPhase, string> = { start: '100% 0', middle: '50% 0'
 /** Animated status label for active work ("Thinking…"). A polite live region; under reduced motion the text is solid. */
 export function TextShimmer({ children, tone = 'default', size = 'md', phase, className = '' }: TextShimmerProps) {
   return (
-    <span role="status" aria-live="polite" className={`inline-block ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}>
+    <span
+      role="status"
+      aria-live="polite"
+      className={`inline-block ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
+    >
       <span
         data-tone={tone}
         data-animated={!phase}

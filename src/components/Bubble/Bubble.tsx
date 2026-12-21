@@ -9,7 +9,8 @@ export interface BubbleProps extends ComponentPropsWithoutRef<'div'> {
   align?: 'start' | 'end';
 }
 
-const root = 'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-4 data-[align=end]:self-end data-[variant=ghost]:max-w-full';
+const root =
+  'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-4 data-[align=end]:self-end data-[variant=ghost]:max-w-full';
 
 /** Several bubbles of one sender, 8 px apart. Put `align` on each Bubble, not on the group. */
 export function BubbleGroup({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
@@ -17,7 +18,9 @@ export function BubbleGroup({ className = '', ...props }: ComponentPropsWithoutR
 }
 
 export function Bubble({ variant = 'default', align = 'start', className = '', ...props }: BubbleProps) {
-  return <div data-slot="bubble" data-variant={variant} data-align={align} className={`${root} ${className}`} {...props} />;
+  return (
+    <div data-slot="bubble" data-variant={variant} data-align={align} className={`${root} ${className}`} {...props} />
+  );
 }
 
 const content = [
@@ -40,7 +43,12 @@ export interface BubbleContentProps extends ComponentPropsWithoutRef<'div'> {
 
 export function BubbleContent({ render, className = '', ...props }: BubbleContentProps) {
   const cls = `${content} ${className}`;
-  if (isValidElement(render)) return cloneElement(render, { ...props, className: `${cls} ${render.props.className ?? ''}`, 'data-slot': 'bubble-content' } as object);
+  if (isValidElement(render))
+    return cloneElement(render, {
+      ...props,
+      className: `${cls} ${render.props.className ?? ''}`,
+      'data-slot': 'bubble-content',
+    } as object);
   return <div data-slot="bubble-content" className={cls} {...props} />;
 }
 

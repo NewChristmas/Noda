@@ -20,7 +20,12 @@ function Dots({ size = 'md', className = '', 'aria-label': label = 'Assistant is
   return (
     <span role="status" aria-label={label} className={`inline-flex items-center gap-4 ${className}`}>
       {[1, 0.6, 0.3].map((o, i) => (
-        <span key={i} aria-hidden className={`noda-chat-dot ${dot} rounded-full bg-icon-tertiary`} style={{ opacity: o, animationDelay: `${i * 150}ms` }} />
+        <span
+          key={i}
+          aria-hidden
+          className={`noda-chat-dot ${dot} rounded-full bg-icon-tertiary`}
+          style={{ opacity: o, animationDelay: `${i * 150}ms` }}
+        />
       ))}
     </span>
   );
@@ -31,7 +36,11 @@ function Pulse({ size = 'md', className = '', 'aria-label': label = 'Assistant i
   const box = size === 'sm' ? 'size-16' : 'size-24';
   const core = size === 'sm' ? 'size-8' : 'size-12';
   return (
-    <span role="status" aria-label={label} className={`relative inline-flex items-center justify-center ${box} ${className}`}>
+    <span
+      role="status"
+      aria-label={label}
+      className={`relative inline-flex items-center justify-center ${box} ${className}`}
+    >
       <span aria-hidden className="noda-chat-pulse-ring absolute inset-0 rounded-full bg-icon-tertiary/25" />
       <span aria-hidden className={`${core} rounded-full bg-icon-secondary`} />
     </span>
@@ -44,10 +53,20 @@ export interface ChatLoaderSpinnerProps extends LoaderProps {
 }
 
 /** Spinner with a label, for tool work. */
-function SpinnerLoader({ size = 'md', className = '', children = 'Generating…', 'aria-label': label }: ChatLoaderSpinnerProps) {
+function SpinnerLoader({
+  size = 'md',
+  className = '',
+  children = 'Generating…',
+  'aria-label': label,
+}: ChatLoaderSpinnerProps) {
   return (
-    <span className={`inline-flex items-center gap-8 text-secondary ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}>
-      <Spinner size={size === 'sm' ? 'sm' : 'md'} aria-label={label ?? (typeof children === 'string' ? children : 'Loading')} />
+    <span
+      className={`inline-flex items-center gap-8 text-secondary ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
+    >
+      <Spinner
+        size={size === 'sm' ? 'sm' : 'md'}
+        aria-label={label ?? (typeof children === 'string' ? children : 'Loading')}
+      />
       {children}
     </span>
   );
@@ -60,7 +79,14 @@ function SkeletonLoader({ size = 'md', className = '', 'aria-label': label = 'Lo
     <div role="status" aria-label={label} className={`flex items-start ${sm ? 'gap-8' : 'gap-12'} ${className}`}>
       <Skeleton shape="circle" className={sm ? 'size-24' : 'size-32'} />
       <div className={`flex flex-col ${sm ? 'gap-6 pt-4' : 'gap-8 pt-6'}`}>
-        {[280, 240, 160].map((w) => <Skeleton key={w} shape="text" className={sm ? 'h-8' : 'h-12'} style={{ width: sm ? w * 0.75 : w } as CSSProperties} />)}
+        {[280, 240, 160].map((w) => (
+          <Skeleton
+            key={w}
+            shape="text"
+            className={sm ? 'h-8' : 'h-12'}
+            style={{ width: sm ? w * 0.75 : w } as CSSProperties}
+          />
+        ))}
       </div>
     </div>
   );
@@ -79,4 +105,9 @@ function ChatLoaderRoot({ type = 'dots', ...props }: ChatLoaderProps) {
   return <Dots {...props} />;
 }
 
-export const ChatLoader = Object.assign(ChatLoaderRoot, { Dots, Pulse, Spinner: SpinnerLoader, Skeleton: SkeletonLoader });
+export const ChatLoader = Object.assign(ChatLoaderRoot, {
+  Dots,
+  Pulse,
+  Spinner: SpinnerLoader,
+  Skeleton: SkeletonLoader,
+});

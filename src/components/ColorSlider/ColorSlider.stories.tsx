@@ -6,7 +6,13 @@ import { ColorSlider } from './ColorSlider';
 const meta = {
   title: 'Color/Color Slider',
   component: ColorSlider,
-  args: { channel: 'hue', label: 'Hue', showValue: true, colorSpace: 'hsl', defaultValue: parseColor('hsl(210, 85%, 45%)') },
+  args: {
+    channel: 'hue',
+    label: 'Hue',
+    showValue: true,
+    colorSpace: 'hsl',
+    defaultValue: parseColor('hsl(210, 85%, 45%)'),
+  },
   argTypes: {
     channel: { control: 'select', options: ['hue', 'saturation', 'lightness', 'alpha'] },
     colorSpace: { control: 'inline-radio', options: ['hsl', 'hsb', 'rgb'] },
@@ -31,7 +37,9 @@ export const Channels: Story = {
     </div>
   ),
 };
-export const Alpha: Story = { args: { channel: 'alpha', label: 'Opacity', defaultValue: parseColor('hsla(210, 85%, 45%, 0.6)') } };
+export const Alpha: Story = {
+  args: { channel: 'alpha', label: 'Opacity', defaultValue: parseColor('hsla(210, 85%, 45%, 0.6)') },
+};
 export const WithoutLabel: Story = { args: { label: undefined, showValue: false } };
 
 /** Figma `State=disabled`: 50% opacity, no interaction. */

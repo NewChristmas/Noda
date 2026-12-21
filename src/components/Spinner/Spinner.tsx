@@ -21,15 +21,33 @@ const colors: Record<SpinnerColor, string> = {
   danger: 'text-(color:--background-color-status-danger)',
 };
 
-export function Spinner({ size = 'md', color = 'current', className = '', 'aria-label': label = 'Loading' }: SpinnerProps) {
+export function Spinner({
+  size = 'md',
+  color = 'current',
+  className = '',
+  'aria-label': label = 'Loading',
+}: SpinnerProps) {
   const px = typeof size === 'number' ? size : boxes[size];
   // Stroke grows with the size: 2 px up to 16, 3 px up to 32, 4 px above. Drawn in a 24 viewBox, so scale it.
   const sw = ((px <= 16 ? 2 : px <= 32 ? 3 : 4) * 24) / px;
   const r = 12 - sw / 2;
   return (
-    <svg width={px} height={px} viewBox="0 0 24 24" fill="none" role="status" aria-label={label} className={`shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-pulse ${colors[color]} ${className}`}>
+    <svg
+      width={px}
+      height={px}
+      viewBox="0 0 24 24"
+      fill="none"
+      role="status"
+      aria-label={label}
+      className={`shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-pulse ${colors[color]} ${className}`}
+    >
       <circle cx="12" cy="12" r={r} className="stroke-(--border-color-secondary)" strokeWidth={sw} />
-      <path d={`M${12 + r} 12A${r} ${r} 0 0 0 12 ${12 - r}`} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" />
+      <path
+        d={`M${12 + r} 12A${r} ${r} 0 0 0 12 ${12 - r}`}
+        stroke="currentColor"
+        strokeWidth={sw}
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

@@ -45,9 +45,16 @@ function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
         size="sm"
         aria-label="Copy code"
         icon={shown ? <Check aria-hidden /> : <Copy aria-hidden />}
-        onPress={() => navigator.clipboard?.writeText(code).then(() => setCopied(true), () => {})}
+        onPress={() =>
+          navigator.clipboard?.writeText(code).then(
+            () => setCopied(true),
+            () => {},
+          )
+        }
       />
-      <span role="status" className="sr-only">{shown ? 'Copied' : ''}</span>
+      <span role="status" className="sr-only">
+        {shown ? 'Copied' : ''}
+      </span>
     </>
   );
 }
@@ -66,13 +73,25 @@ function Header({ language, children }: CodeBlockHeaderProps) {
   );
 }
 
-export function CodeBlock({ code, language = 'text', showLineNumbers, header = true, copyButton = true, className }: CodeBlockProps) {
+export function CodeBlock({
+  code,
+  language = 'text',
+  showLineNumbers,
+  header = true,
+  copyButton = true,
+  className,
+}: CodeBlockProps) {
   const [tokens, setTokens] = useState<ThemedToken[][]>();
   useEffect(() => {
     let live = true;
     setTokens(undefined);
-    highlight(code, language).then((t) => live && setTokens(t), () => {});
-    return () => { live = false; };
+    highlight(code, language).then(
+      (t) => live && setTokens(t),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
   }, [code, language]);
 
   // Plain text renders with the same line structure, so highlighting never shifts the layout.
@@ -87,7 +106,11 @@ export function CodeBlock({ code, language = 'text', showLineNumbers, header = t
         className ?? '',
       ].join(' ')}
     >
-      {header ? <Header language={language}>{copyButton && copy}</Header> : copyButton && <div className="absolute top-4 right-4 z-1 rounded-8 bg-secondary">{copy}</div>}
+      {header ? (
+        <Header language={language}>{copyButton && copy}</Header>
+      ) : (
+        copyButton && <div className="absolute top-4 right-4 z-1 rounded-8 bg-secondary">{copy}</div>
+      )}
       <pre
         tabIndex={0}
         lang={language}
@@ -106,7 +129,9 @@ export function CodeBlock({ code, language = 'text', showLineNumbers, header = t
               ].join(' ')}
             >
               {line.map((t, j) => (
-                <span key={j} style={t.color ? { color: t.color } : undefined}>{t.content}</span>
+                <span key={j} style={t.color ? { color: t.color } : undefined}>
+                  {t.content}
+                </span>
               ))}
             </span>
           ))}

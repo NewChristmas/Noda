@@ -1,5 +1,15 @@
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart as RRadarChart, Tooltip } from 'recharts';
-import { Chart, ChartDataTable, ChartLegend, axisTick, legendItems, seriesColor, tooltipProps, useChartAnimation, type CartesianChartProps } from '../Chart/Chart';
+import {
+  Chart,
+  ChartDataTable,
+  ChartLegend,
+  axisTick,
+  legendItems,
+  seriesColor,
+  tooltipProps,
+  useChartAnimation,
+  type CartesianChartProps,
+} from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 
 export type RadarChartProps = Omit<CartesianChartProps, 'grid' | 'tickFormatter' | 'labelFormatter'>;
@@ -8,7 +18,17 @@ export type RadarChartProps = Omit<CartesianChartProps, 'grid' | 'tickFormatter'
 const outerRing = '[&_.recharts-polar-grid-concentric-polygon:last-of-type]:stroke-(--border-color-primary)';
 
 /** One or two profiles over the same axes (Figma shows six). */
-export function RadarChart({ data, series, xKey = 'x', legend = true, label, height = 320, valueFormatter, animate, className = '' }: RadarChartProps) {
+export function RadarChart({
+  data,
+  series,
+  xKey = 'x',
+  legend = true,
+  label,
+  height = 320,
+  valueFormatter,
+  animate,
+  className = '',
+}: RadarChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   return (
     <Chart
@@ -16,7 +36,9 @@ export function RadarChart({ data, series, xKey = 'x', legend = true, label, hei
       height={height}
       className={`${outerRing} ${className}`}
       legend={legend && <ChartLegend items={legendItems(series, 'square')} />}
-      fallback={<ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />}
+      fallback={
+        <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
+      }
     >
       <RRadarChart data={data} outerRadius={120}>
         <PolarGrid gridType="polygon" stroke="var(--border-color-secondary)" />

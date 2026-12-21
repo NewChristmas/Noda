@@ -14,7 +14,14 @@ export interface CheckpointProps extends Omit<ComponentPropsWithoutRef<'div'>, '
 }
 
 /** A point in the conversation the user can go back to: a Marker separator with a label and a Restore button. */
-export function Checkpoint({ label, onRestore, restoreLabel = 'Restore', children, className = '', ...props }: CheckpointProps) {
+export function Checkpoint({
+  label,
+  onRestore,
+  restoreLabel = 'Restore',
+  children,
+  className = '',
+  ...props
+}: CheckpointProps) {
   return (
     <Marker variant="separator" className={className} {...props}>
       <MarkerContent className="inline-flex items-center gap-8">
@@ -30,5 +37,9 @@ export const CheckpointIcon = MarkerIcon;
 
 /** Figma "Restore": Button outline sm. */
 export function CheckpointTrigger({ children, ...props }: ButtonProps) {
-  return <Button variant="outline" size="sm" {...props}>{children}</Button>;
+  return (
+    <Button variant="outline" size="sm" {...props}>
+      {children}
+    </Button>
+  );
 }

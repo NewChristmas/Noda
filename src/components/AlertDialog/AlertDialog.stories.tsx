@@ -7,7 +7,12 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 const meta = {
   title: 'Overlays/Alert Dialog',
   component: AlertDialog,
-  args: { status: 'danger', title: 'Delete the card?', children: 'Payments set up with this card will stop. You cannot undo this.', confirmLabel: 'Delete card' },
+  args: {
+    status: 'danger',
+    title: 'Delete the card?',
+    children: 'Payments set up with this card will stop. You cannot undo this.',
+    confirmLabel: 'Delete card',
+  },
   argTypes: {
     status: { control: 'inline-radio', options: ['default', 'warning', 'danger'] },
     icon: { control: 'boolean', mapping: { true: undefined, false: false } },
@@ -36,8 +41,16 @@ const open = (status: AlertDialogStatus, extra: Partial<Story['args']> = {}): St
   ),
 });
 
-export const Default: Story = open('default', { title: 'Save the changes?', children: 'The template will be updated for everyone.', confirmLabel: 'Save' });
-export const Warning: Story = open('warning', { title: 'Pay a bill over the limit?', children: 'This payment is above your monthly limit of 100 000 ₽.', confirmLabel: 'Pay anyway' });
+export const Default: Story = open('default', {
+  title: 'Save the changes?',
+  children: 'The template will be updated for everyone.',
+  confirmLabel: 'Save',
+});
+export const Warning: Story = open('warning', {
+  title: 'Pay a bill over the limit?',
+  children: 'This payment is above your monthly limit of 100 000 ₽.',
+  confirmLabel: 'Pay anyway',
+});
 export const Danger: Story = open('danger');
 export const WithoutIcon: Story = open('danger', { icon: false });
 

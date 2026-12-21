@@ -38,7 +38,14 @@ function RippleDot({ r, onDone }: { r: Ripple; onDone: () => void }) {
     anim.onfinish = onDone;
     return () => anim.cancel();
   }, [onDone]);
-  return <span ref={ref} aria-hidden className="pointer-events-none absolute rounded-full bg-state-pressed" style={{ left: r.x - r.size / 2, top: r.y - r.size / 2, width: r.size, height: r.size }} />;
+  return (
+    <span
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none absolute rounded-full bg-state-pressed"
+      style={{ left: r.x - r.size / 2, top: r.y - r.size / 2, width: r.size, height: r.size }}
+    />
+  );
 }
 
 export function PressableFeedback({
@@ -60,8 +67,7 @@ export function PressableFeedback({
   const hintId = useId();
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const phase: PressableFeedbackPhase =
-    variant === 'hold-to-confirm' ? holdPhase : 'idle';
+  const phase: PressableFeedbackPhase = variant === 'hold-to-confirm' ? holdPhase : 'idle';
 
   return (
     <AriaButton
@@ -77,7 +83,10 @@ export function PressableFeedback({
         if (variant === 'ripple') {
           const rect = e.target.getBoundingClientRect();
           // Keyboard presses have no pointer position: ripple from the center.
-          const o = e.pointerType === 'keyboard' || !origin.current ? { x: rect.width / 2, y: rect.height / 2 } : origin.current;
+          const o =
+            e.pointerType === 'keyboard' || !origin.current
+              ? { x: rect.width / 2, y: rect.height / 2 }
+              : origin.current;
           setRipples((r) => [...r, { id: performance.now(), ...o, size: Math.max(rect.width, rect.height) }]);
         }
         if (variant === 'hold-to-confirm') {
@@ -106,19 +115,36 @@ export function PressableFeedback({
       )}
     >
       {variant === 'highlight' && (
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-state-hover opacity-0 transition-opacity duration-150 group-data-hovered:opacity-100 group-data-pressed:bg-state-pressed group-data-pressed:opacity-100" />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-state-hover opacity-0 transition-opacity duration-150 group-data-hovered:opacity-100 group-data-pressed:bg-state-pressed group-data-pressed:opacity-100"
+        />
       )}
-      {variant === 'ripple' && ripples.map((r) => <RippleDot key={r.id} r={r} onDone={() => setRipples((all) => all.filter((x) => x.id !== r.id))} />)}
+      {variant === 'ripple' &&
+        ripples.map((r) => (
+          <RippleDot key={r.id} r={r} onDone={() => setRipples((all) => all.filter((x) => x.id !== r.id))} />
+        ))}
       {variant === 'hold-to-confirm' && (
         <span
           aria-hidden
           className="pointer-events-none absolute inset-y-0 left-0 bg-status-danger-muted ease-linear"
-          style={{ width: phase === 'idle' ? '0%' : '100%', transition: phase === 'pressed' ? `width ${holdDuration}ms linear` : 'width 150ms' }}
+          style={{
+            width: phase === 'idle' ? '0%' : '100%',
+            transition: phase === 'pressed' ? `width ${holdDuration}ms linear` : 'width 150ms',
+          }}
         />
       )}
-      <span className="relative inline-flex items-center gap-8 [&_svg]:size-20">{typeof children === 'function' ? children(phase) : children}</span>
-      {hint && <span id={hintId} className="sr-only">{hint}</span>}
-      <span aria-live="polite" className="sr-only">{phase === 'complete' ? announcement : ''}</span>
+      <span className="relative inline-flex items-center gap-8 [&_svg]:size-20">
+        {typeof children === 'function' ? children(phase) : children}
+      </span>
+      {hint && (
+        <span id={hintId} className="sr-only">
+          {hint}
+        </span>
+      )}
+      <span aria-live="polite" className="sr-only">
+        {phase === 'complete' ? announcement : ''}
+      </span>
     </AriaButton>
   );
 }

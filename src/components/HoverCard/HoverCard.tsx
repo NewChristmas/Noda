@@ -20,7 +20,9 @@ function Content({ children, placement = 'bottom', className, ...props }: HoverC
     <PopoverSurface
       {...props}
       placement={placement}
-      className={(r) => `rounded-(--shape-hover-card-container)! ${typeof className === 'function' ? className(r) : (className ?? '')}`}
+      className={(r) =>
+        `rounded-(--shape-hover-card-container)! ${typeof className === 'function' ? className(r) : (className ?? '')}`
+      }
     >
       <div className="w-320 max-w-full p-16">{children}</div>
     </PopoverSurface>

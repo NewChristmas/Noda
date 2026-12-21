@@ -15,7 +15,15 @@ const meta = {
     value: { control: false },
     defaultValue: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><div className="w-240"><Story /></div></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <div className="w-240">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
 } satisfies Meta<typeof DateField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -30,9 +38,15 @@ export const Small: Story = { args: { size: 'sm', defaultValue: value } };
 export const Large: Story = { args: { size: 'lg', defaultValue: value } };
 export const Required: Story = { args: { isRequired: true, defaultValue: value } };
 export const Disabled: Story = { args: { isDisabled: true, defaultValue: value } };
-export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Enter a past date', defaultValue: parseDate('2030-01-01') } };
+export const Invalid: Story = {
+  args: { isInvalid: true, errorMessage: 'Enter a past date', defaultValue: parseDate('2030-01-01') },
+};
 export const MaxValue: Story = {
-  args: { maxValue: parseDate('2026-12-31'), defaultValue: parseDate('2027-01-05'), errorMessage: 'Enter a date in 2026 or earlier' },
+  args: {
+    maxValue: parseDate('2026-12-31'),
+    defaultValue: parseDate('2027-01-05'),
+    errorMessage: 'Enter a date in 2026 or earlier',
+  },
 };
 export const NoIcon: Story = { args: { endContent: null, defaultValue: value } };
 

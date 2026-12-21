@@ -1,5 +1,11 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { Breadcrumb, Breadcrumbs as AriaBreadcrumbs, Button, composeRenderProps, type BreadcrumbsProps as AriaBreadcrumbsProps } from 'react-aria-components';
+import {
+  Breadcrumb,
+  Breadcrumbs as AriaBreadcrumbs,
+  Button,
+  composeRenderProps,
+  type BreadcrumbsProps as AriaBreadcrumbsProps,
+} from 'react-aria-components';
 import { CaretRight, DotsThree } from 'lucevias';
 import { Link, type LinkProps } from '../Link/Link';
 import { Menu, MenuPopover, MenuTrigger, type MenuProps } from '../Menu/Menu';
@@ -7,7 +13,10 @@ import { Menu, MenuPopover, MenuTrigger, type MenuProps } from '../Menu/Menu';
 export type BreadcrumbsSize = 'sm' | 'md';
 export type BreadcrumbsSeparator = 'chevron' | 'slash';
 
-const Context = createContext<{ size: BreadcrumbsSize; separator: BreadcrumbsSeparator }>({ size: 'md', separator: 'chevron' });
+const Context = createContext<{ size: BreadcrumbsSize; separator: BreadcrumbsSeparator }>({
+  size: 'md',
+  separator: 'chevron',
+});
 
 export interface BreadcrumbsProps<T> extends Omit<AriaBreadcrumbsProps<T>, 'className'> {
   /** Figma "Size": md uses Paragraph/P2, sm Paragraph/P3. */
@@ -22,7 +31,13 @@ export interface BreadcrumbsProps<T> extends Omit<AriaBreadcrumbsProps<T>, 'clas
 const text = { sm: 'text-p3 [&_svg]:size-14', md: 'text-p2 [&_svg]:size-16' };
 
 /** The trail to the current page. Put `Breadcrumbs.Item`s inside; the last one is the current page. */
-export function Breadcrumbs<T extends object>({ size = 'md', separator = 'chevron', 'aria-label': label = 'Breadcrumb', className = '', ...props }: BreadcrumbsProps<T>) {
+export function Breadcrumbs<T extends object>({
+  size = 'md',
+  separator = 'chevron',
+  'aria-label': label = 'Breadcrumb',
+  className = '',
+  ...props
+}: BreadcrumbsProps<T>) {
   return (
     <Context.Provider value={{ size, separator }}>
       <nav aria-label={label} className={className}>
@@ -42,7 +57,8 @@ function Divider() {
   );
 }
 
-const item = 'inline-flex items-center gap-4 rounded-(--shape-breadcrumb-item-container) py-2 outline-none data-focus-visible:focus-ring';
+const item =
+  'inline-flex items-center gap-4 rounded-(--shape-breadcrumb-item-container) py-2 outline-none data-focus-visible:focus-ring';
 
 export interface BreadcrumbsItemProps extends Omit<LinkProps, 'size' | 'children'> {
   /** The label. */
@@ -56,11 +72,17 @@ function BreadcrumbsItem({ children, startContent, className, ...props }: Breadc
     <Breadcrumb className="group/crumb flex items-center">
       <Link
         {...props}
-        className={composeRenderProps(className, (cn) =>
-          `${item} text-secondary! visited:text-secondary! data-hovered:text-primary! data-current:text-primary! data-current:font-medium data-current:no-underline ${cn}`,
+        className={composeRenderProps(
+          className,
+          (cn) =>
+            `${item} text-secondary! visited:text-secondary! data-hovered:text-primary! data-current:text-primary! data-current:font-medium data-current:no-underline ${cn}`,
         )}
       >
-        {startContent && <span aria-hidden className="flex">{startContent}</span>}
+        {startContent && (
+          <span aria-hidden className="flex">
+            {startContent}
+          </span>
+        )}
         {children}
       </Link>
       <Divider />

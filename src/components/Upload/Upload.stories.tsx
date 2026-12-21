@@ -18,13 +18,29 @@ const photos: UploadFile[] = [
 const meta = {
   title: 'Forms/Upload',
   component: Upload,
-  args: { type: 'dropzone', size: 'md', label: 'Documents', hint: 'PDF, JPG or PNG, up to 10 MB', files, accept: ['.pdf', '.jpg', '.png'], allowsMultiple: true, isDisabled: false, isInvalid: false },
+  args: {
+    type: 'dropzone',
+    size: 'md',
+    label: 'Documents',
+    hint: 'PDF, JPG or PNG, up to 10 MB',
+    files,
+    accept: ['.pdf', '.jpg', '.png'],
+    allowsMultiple: true,
+    isDisabled: false,
+    isInvalid: false,
+  },
   argTypes: {
     type: { control: 'inline-radio', options: ['dropzone', 'button', 'pictures'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     files: { control: 'object' },
   },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Upload>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -43,7 +59,17 @@ export const Interactive: Story = {
       <Upload
         {...args}
         files={list}
-        onSelect={(picked) => setList((l) => [...l, ...picked.map((f, i) => ({ id: `${l.length + i}-${f.name}`, name: f.name, size: f.size, status: 'complete' as const }))])}
+        onSelect={(picked) =>
+          setList((l) => [
+            ...l,
+            ...picked.map((f, i) => ({
+              id: `${l.length + i}-${f.name}`,
+              name: f.name,
+              size: f.size,
+              status: 'complete' as const,
+            })),
+          ])
+        }
         onRemove={(f) => setList((l) => l.filter((x) => x.id !== f.id))}
       />
     );
@@ -64,7 +90,9 @@ export const DropzoneStates: Story = {
 export const FileItems: Story = {
   render: () => (
     <div className="flex flex-col gap-12">
-      {files.map((f) => <FileItem key={f.id} file={f} onRetry={() => {}} />)}
+      {files.map((f) => (
+        <FileItem key={f.id} file={f} onRetry={() => {}} />
+      ))}
       <FileItem file={{ ...files[1], id: 'img', previewSrc: placeholder }} />
       <FileItem size="sm" file={files[1]} />
     </div>
@@ -73,20 +101,26 @@ export const FileItems: Story = {
 
 export const Button: Story = { args: { type: 'button', label: 'Attach file' } };
 
-export const Pictures: Story = { args: { type: 'pictures', label: 'Photos of the document', files: photos, accept: ['image/*'], hint: undefined } };
+export const Pictures: Story = {
+  args: { type: 'pictures', label: 'Photos of the document', files: photos, accept: ['image/*'], hint: undefined },
+};
 
 export const PictureCards: Story = {
   render: () => (
     <div className="flex gap-12">
       <PictureCard />
-      {photos.map((p) => <PictureCard key={p.id} file={p} onRetry={() => {}} />)}
+      {photos.map((p) => (
+        <PictureCard key={p.id} file={p} onRetry={() => {}} />
+      ))}
     </div>
   ),
 };
 
 export const Compact: Story = { args: { size: 'sm' } };
 
-export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'This file type is not supported. Use PDF, JPG or PNG.', files: [] } };
+export const Invalid: Story = {
+  args: { isInvalid: true, errorMessage: 'This file type is not supported. Use PDF, JPG or PNG.', files: [] },
+};
 
 export const UploadInteraction: Story = {
   ...Interactive,
@@ -94,7 +128,10 @@ export const UploadInteraction: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const input = canvasElement.querySelector('input[type=file]') as HTMLInputElement;
-    await userEvent.upload(input, [new File(['a'], 'passport.pdf', { type: 'application/pdf' }), new File(['b'], 'photo.png', { type: 'image/png' })]);
+    await userEvent.upload(input, [
+      new File(['a'], 'passport.pdf', { type: 'application/pdf' }),
+      new File(['b'], 'photo.png', { type: 'image/png' }),
+    ]);
     await expect(c.getByText('passport.pdf')).toBeInTheDocument();
     await expect(c.getByText('photo.png')).toBeInTheDocument();
     await userEvent.click(c.getByRole('button', { name: 'Remove passport.pdf' }));

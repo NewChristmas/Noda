@@ -5,15 +5,31 @@
 .noda-theme-toggle-svg :is(.noda-tt-disc, .noda-tt-rays, .noda-tt-cut) {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform var(--duration-slower) var(--ease-standard), opacity var(--duration-slow) var(--ease-standard);
+  transition:
+    transform var(--duration-slower) var(--ease-standard),
+    opacity var(--duration-slow) var(--ease-standard);
 }
-.noda-theme-toggle-svg .noda-tt-disc { transform: scale(0.55); }
-.noda-theme-toggle-svg .noda-tt-rays { transform: rotate(0deg) scale(1); opacity: 1; }
-.noda-theme-toggle-svg .noda-tt-cut { transform: translate(10px, -10px); }
+.noda-theme-toggle-svg .noda-tt-disc {
+  transform: scale(0.55);
+}
+.noda-theme-toggle-svg .noda-tt-rays {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+.noda-theme-toggle-svg .noda-tt-cut {
+  transform: translate(10px, -10px);
+}
 
-[data-selected] > .noda-theme-toggle-svg .noda-tt-disc { transform: scale(1); }
-[data-selected] > .noda-theme-toggle-svg .noda-tt-rays { transform: rotate(-90deg) scale(0.5); opacity: 0; }
-[data-selected] > .noda-theme-toggle-svg .noda-tt-cut { transform: translate(0, 0); }
+[data-selected] > .noda-theme-toggle-svg .noda-tt-disc {
+  transform: scale(1);
+}
+[data-selected] > .noda-theme-toggle-svg .noda-tt-rays {
+  transform: rotate(-90deg) scale(0.5);
+  opacity: 0;
+}
+[data-selected] > .noda-theme-toggle-svg .noda-tt-cut {
+  transform: translate(0, 0);
+}
 
 /* On every switch: a ring bursts out of the button and fades. */
 .noda-tt-burst {
@@ -25,13 +41,23 @@
   animation: noda-tt-burst var(--duration-slower) var(--ease-exit) forwards;
 }
 @keyframes noda-tt-burst {
-  from { scale: 0.7; opacity: 0.55; }
-  to { scale: 1.6; opacity: 0; }
+  from {
+    scale: 0.7;
+    opacity: 0.55;
+  }
+  to {
+    scale: 1.6;
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .noda-tt-burst { display: none; }
-  .noda-theme-toggle-svg :is(.noda-tt-disc, .noda-tt-rays, .noda-tt-cut) { transition: opacity var(--duration-fast) linear; }
+  .noda-tt-burst {
+    display: none;
+  }
+  .noda-theme-toggle-svg :is(.noda-tt-disc, .noda-tt-rays, .noda-tt-cut) {
+    transition: opacity var(--duration-fast) linear;
+  }
 }
 
 /* useThemeTransition: the new theme is revealed by a growing circle; the old snapshot stays still under it. */
@@ -40,5 +66,9 @@ html.noda-theme-transition::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-html.noda-theme-transition::view-transition-old(root) { z-index: 1; }
-html.noda-theme-transition::view-transition-new(root) { z-index: 2; }
+html.noda-theme-transition::view-transition-old(root) {
+  z-index: 1;
+}
+html.noda-theme-transition::view-transition-new(root) {
+  z-index: 2;
+}

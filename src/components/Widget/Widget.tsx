@@ -16,11 +16,19 @@ export interface WidgetProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> 
 }
 
 /** Header with the title, description and trend. Normally rendered by `Widget`; use it alone to build a custom tile. */
-function WidgetHeader({ title, description, trend, titleId, ...props }: Omit<WidgetProps, 'variant' | 'children'> & { titleId?: string }) {
+function WidgetHeader({
+  title,
+  description,
+  trend,
+  titleId,
+  ...props
+}: Omit<WidgetProps, 'variant' | 'children'> & { titleId?: string }) {
   return (
     <div {...props} className="flex items-start justify-between gap-12 px-16 py-12">
       <div className="flex min-w-0 flex-col">
-        <h3 id={titleId} className="text-p2 font-medium text-primary">{title}</h3>
+        <h3 id={titleId} className="text-p2 font-medium text-primary">
+          {title}
+        </h3>
         {description && <p className="text-p3 text-secondary">{description}</p>}
       </div>
       {trend}
@@ -29,11 +37,21 @@ function WidgetHeader({ title, description, trend, titleId, ...props }: Omit<Wid
 }
 
 function WidgetContent({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={`flex flex-col gap-12 rounded-(--shape-widget-slot) bg-primary p-16 ${className}`} />;
+  return (
+    <div {...props} className={`flex flex-col gap-12 rounded-(--shape-widget-slot) bg-primary p-16 ${className}`} />
+  );
 }
 
 /** A dashboard tile: header with title and trend, content in the slot. A region named by its title. */
-export function Widget({ variant = 'secondary', title, description, trend, children, className = '', ...props }: WidgetProps) {
+export function Widget({
+  variant = 'secondary',
+  title,
+  description,
+  trend,
+  children,
+  className = '',
+  ...props
+}: WidgetProps) {
   const id = useId();
   return (
     <section

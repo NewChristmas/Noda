@@ -31,12 +31,27 @@ export interface ItemCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
 }
 
 /** A row-shaped card: icon, title, description and a trailing slot. */
-export function ItemCard({ variant, title, description, icon, endContent, isPressable, isDisabled, href, onPress, className = '', ...props }: ItemCardProps) {
+export function ItemCard({
+  variant,
+  title,
+  description,
+  icon,
+  endContent,
+  isPressable,
+  isDisabled,
+  href,
+  onPress,
+  className = '',
+  ...props
+}: ItemCardProps) {
   const v = variant ?? use(GroupVariant) ?? 'default';
   const main = (
     <>
       {icon && (
-        <span aria-hidden className={`flex size-40 shrink-0 items-center justify-center rounded-(--shape-item-card-icon-box) text-icon-primary [&_svg]:size-20 ${v === 'default' || v === 'transparent' ? 'bg-secondary' : 'bg-primary'}`}>
+        <span
+          aria-hidden
+          className={`flex size-40 shrink-0 items-center justify-center rounded-(--shape-item-card-icon-box) text-icon-primary [&_svg]:size-20 ${v === 'default' || v === 'transparent' ? 'bg-secondary' : 'bg-primary'}`}
+        >
           {icon}
         </span>
       )}
@@ -47,28 +62,39 @@ export function ItemCard({ variant, title, description, icon, endContent, isPres
     </>
   );
   // The press target covers the whole card (::after); the trailing slot sits above it as its own focus stop.
-  const press = 'flex min-w-0 flex-1 cursor-default items-center gap-12 rounded-[inherit] outline-none after:absolute after:inset-0 after:rounded-[inherit] data-focus-visible:after:focus-ring';
+  const press =
+    'flex min-w-0 flex-1 cursor-default items-center gap-12 rounded-[inherit] outline-none after:absolute after:inset-0 after:rounded-[inherit] data-focus-visible:after:focus-ring';
   return (
     <div
       {...props}
       className={[
         'relative flex items-center gap-12 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         surfaces[v],
-        isPressable && !isDisabled ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100' : '',
+        isPressable && !isDisabled
+          ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100'
+          : '',
         isDisabled ? 'opacity-50' : '',
         className,
       ].join(' ')}
     >
       {isPressable ? (
         href !== undefined ? (
-          <Link href={href} isDisabled={isDisabled} className={press}>{main}</Link>
+          <Link href={href} isDisabled={isDisabled} className={press}>
+            {main}
+          </Link>
         ) : (
-          <Button onPress={onPress} isDisabled={isDisabled} className={press}>{main}</Button>
+          <Button onPress={onPress} isDisabled={isDisabled} className={press}>
+            {main}
+          </Button>
         )
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-12">{main}</div>
       )}
-      {endContent && <div className="relative flex shrink-0 items-center gap-4 text-p2 text-secondary [&_svg]:size-16">{endContent}</div>}
+      {endContent && (
+        <div className="relative flex shrink-0 items-center gap-4 text-p2 text-secondary [&_svg]:size-16">
+          {endContent}
+        </div>
+      )}
     </div>
   );
 }
@@ -81,7 +107,13 @@ export interface ItemCardGroupProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** Item Cards inside one surface with dividers (`list`), or as separate cards (`grid`). Children: `ItemCard`. */
-export function ItemCardGroup({ variant = 'default', layout = 'list', className = '', children, ...props }: ItemCardGroupProps) {
+export function ItemCardGroup({
+  variant = 'default',
+  layout = 'list',
+  className = '',
+  children,
+  ...props
+}: ItemCardGroupProps) {
   const list = layout === 'list';
   return (
     <GroupVariant value={list ? 'transparent' : variant}>
@@ -89,11 +121,15 @@ export function ItemCardGroup({ variant = 'default', layout = 'list', className 
         role="list"
         {...props}
         className={[
-          list ? `flex flex-col rounded-(--shape-item-card-group-container) [&>*>*]:rounded-none [&>:first-child>*]:rounded-t-(--shape-item-card-group-container) [&>:last-child>*]:rounded-b-(--shape-item-card-group-container) [&>*+*]:border-t [&>*+*]:border-secondary ${surfaces[variant]}` : 'grid grid-cols-2 gap-8',
+          list
+            ? `flex flex-col rounded-(--shape-item-card-group-container) [&>*>*]:rounded-none [&>:first-child>*]:rounded-t-(--shape-item-card-group-container) [&>:last-child>*]:rounded-b-(--shape-item-card-group-container) [&>*+*]:border-t [&>*+*]:border-secondary ${surfaces[variant]}`
+            : 'grid grid-cols-2 gap-8',
           className,
         ].join(' ')}
       >
-        {Children.map(children, (c) => <div role="listitem">{c}</div>)}
+        {Children.map(children, (c) => (
+          <div role="listitem">{c}</div>
+        ))}
       </div>
     </GroupVariant>
   );

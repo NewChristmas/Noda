@@ -42,4 +42,3 @@ export const dark = create({
   barTextColor: '#d4d4d4',
   barSelectedColor: '#f5f5f5',
 });
-

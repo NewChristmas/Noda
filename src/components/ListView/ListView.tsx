@@ -27,12 +27,14 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
 export function ListView<T extends object>({ variant = 'default', className = '', ...props }: ListViewProps<T>) {
   return (
     <GridList
-        {...props}
-        selectionBehavior="toggle"
-        className={`flex flex-col p-4 outline-none ${
-          variant === 'default' ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary' : 'rounded-(--shape-list-view-container) bg-secondary'
-        } ${className}`}
-      />
+      {...props}
+      selectionBehavior="toggle"
+      className={`flex flex-col p-4 outline-none ${
+        variant === 'default'
+          ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary'
+          : 'rounded-(--shape-list-view-container) bg-secondary'
+      } ${className}`}
+    />
   );
 }
 
@@ -80,21 +82,39 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
 
 /** Figma "Icon": the leading glyph. */
 function Icon({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="col-start-2 row-span-2 row-start-1 flex text-icon-secondary [&_svg]:size-20">{children}</span>;
+  return (
+    <span aria-hidden className="col-start-2 row-span-2 row-start-1 flex text-icon-secondary [&_svg]:size-20">
+      {children}
+    </span>
+  );
 }
 
 /** Figma "Title". */
 function Title({ children }: { children: ReactNode }) {
-  return <span className="col-start-3 row-start-1 truncate text-p2 font-medium text-primary group-data-disabled:text-disabled">{children}</span>;
+  return (
+    <span className="col-start-3 row-start-1 truncate text-p2 font-medium text-primary group-data-disabled:text-disabled">
+      {children}
+    </span>
+  );
 }
 
 /** Figma "Description". */
 function Description({ children }: { children: ReactNode }) {
-  return <Text slot="description" className="col-start-3 row-start-2 truncate text-p3 text-secondary group-data-disabled:text-disabled">{children}</Text>;
+  return (
+    <Text
+      slot="description"
+      className="col-start-3 row-start-2 truncate text-p3 text-secondary group-data-disabled:text-disabled"
+    >
+      {children}
+    </Text>
+  );
 }
 
 /** Figma "Action": one row action, an icon button (ghost, sm) that usually opens a menu. */
-function Action({ icon = <DotsThree />, ...props }: Partial<Pick<IconButtonProps, 'icon'>> & Omit<IconButtonProps, 'icon' | 'variant' | 'size'>) {
+function Action({
+  icon = <DotsThree />,
+  ...props
+}: Partial<Pick<IconButtonProps, 'icon'>> & Omit<IconButtonProps, 'icon' | 'variant' | 'size'>) {
   return (
     <span className="col-start-4 row-span-2 row-start-1 ms-12 flex">
       <IconButton {...props} icon={icon} variant="ghost" size="sm" />

@@ -6,9 +6,23 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Amount Input',
   component: AmountInput,
-  args: { 'aria-label': 'Amount', prefix: '$', defaultValue: '', locale: 'en-US', maxFractionDigits: 2, maxFontSize: 64, minFontSize: 24 },
+  args: {
+    'aria-label': 'Amount',
+    prefix: '$',
+    defaultValue: '',
+    locale: 'en-US',
+    maxFractionDigits: 2,
+    maxFontSize: 64,
+    minFontSize: 24,
+  },
   argTypes: { prefix: { control: 'text' }, suffix: { control: 'text' } },
-  decorators: [(Story) => <div className="w-320"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof AmountInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;

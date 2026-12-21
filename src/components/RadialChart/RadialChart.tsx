@@ -36,7 +36,17 @@ const thicknessBySize = { single: { md: 14, lg: 18 }, multi: { md: 10, lg: 14 } 
 const gap = 4;
 
 /** Progress toward a goal as rings, from 12 o'clock clockwise. */
-export function RadialChart({ data, size = 'md', legend = true, gauge = false, thickness, centerLabel = 'of limit', label, animate, className = '' }: RadialChartProps) {
+export function RadialChart({
+  data,
+  size = 'md',
+  legend = true,
+  gauge = false,
+  thickness,
+  centerLabel = 'of limit',
+  label,
+  animate,
+  className = '',
+}: RadialChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   const d = diameter[size];
   const t = thickness ?? thicknessBySize[data.length > 1 ? 'multi' : 'single'][size];
@@ -51,7 +61,15 @@ export function RadialChart({ data, size = 'md', legend = true, gauge = false, t
         <Chart
           label={label}
           height={height}
-          fallback={<ChartDataTable caption={label} data={data as unknown as Record<string, unknown>[]} xKey="name" xLabel="Ring" series={[{ key: 'value', name: 'Used (%)' }]} />}
+          fallback={
+            <ChartDataTable
+              caption={label}
+              data={data as unknown as Record<string, unknown>[]}
+              xKey="name"
+              xLabel="Ring"
+              series={[{ key: 'value', name: 'Used (%)' }]}
+            />
+          }
         >
           <RRadialBarChart
             data={rows}
@@ -65,17 +83,31 @@ export function RadialChart({ data, size = 'md', legend = true, gauge = false, t
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
           >
             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
-            <RadialBar dataKey="value" background={{ fill: 'var(--background-color-secondary)' }} isAnimationActive={isAnimationActive} />
+            <RadialBar
+              dataKey="value"
+              background={{ fill: 'var(--background-color-secondary)' }}
+              isAnimationActive={isAnimationActive}
+            />
           </RRadialBarChart>
         </Chart>
         {single && (
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 flex flex-col items-center justify-center" style={gauge ? { bottom: 0, height: r * 0.6 } : { top: 0, height: d }}>
-            <span className={`font-heading text-primary ${size === 'lg' ? 'text-h4' : 'text-h5'}`}>{data[0].value}%</span>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 flex flex-col items-center justify-center"
+            style={gauge ? { bottom: 0, height: r * 0.6 } : { top: 0, height: d }}
+          >
+            <span className={`font-heading text-primary ${size === 'lg' ? 'text-h4' : 'text-h5'}`}>
+              {data[0].value}%
+            </span>
             <span className={`text-secondary ${size === 'lg' ? 'text-p3' : 'text-c2'}`}>{centerLabel}</span>
           </div>
         )}
       </div>
-      {legend && <ShareLegend items={data.map((x, i) => ({ name: x.name, color: x.color ?? seriesColor(i), share: `${x.value}%` }))} />}
+      {legend && (
+        <ShareLegend
+          items={data.map((x, i) => ({ name: x.name, color: x.color ?? seriesColor(i), share: `${x.value}%` }))}
+        />
+      )}
     </div>
   );
 }

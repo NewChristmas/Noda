@@ -1,14 +1,38 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Dialog, DialogTrigger, TextField as AriaTextField } from 'react-aria-components';
-import { EditorContent, EditorContext, Extension, useEditor, useEditorState, type Editor, type ChainedCommands } from '@tiptap/react';
+import {
+  EditorContent,
+  EditorContext,
+  Extension,
+  useEditor,
+  useEditorState,
+  type Editor,
+  type ChainedCommands,
+} from '@tiptap/react';
 import { BubbleMenu as TiptapBubbleMenu, FloatingMenu as TiptapFloatingMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import Suggestion from '@tiptap/suggestion';
 import {
-  ArrowClockwise, ArrowCounterClockwise, Code, CodeBlock, Eraser, Link as LinkIcon, ListBullets, ListNumbers, TextB, TextH, TextHOne, TextHThree, TextHTwo,
-  TextIndent, TextItalic, TextStrikethrough, TextUnderline, TrashSimple,
+  ArrowClockwise,
+  ArrowCounterClockwise,
+  Code,
+  CodeBlock,
+  Eraser,
+  Link as LinkIcon,
+  ListBullets,
+  ListNumbers,
+  TextB,
+  TextH,
+  TextHOne,
+  TextHThree,
+  TextHTwo,
+  TextIndent,
+  TextItalic,
+  TextStrikethrough,
+  TextUnderline,
+  TrashSimple,
 } from 'lucevias';
 import { Button } from '../Button/Button';
 import { HelperText } from '../HelperText/HelperText';
@@ -65,24 +89,108 @@ interface Command {
 }
 
 const marks: Command[] = [
-  { id: 'bold', label: 'Bold', shortcut: `${mod}B`, icon: <TextB />, active: (a) => a.bold, run: (c) => c.toggleBold() },
-  { id: 'italic', label: 'Italic', shortcut: `${mod}I`, icon: <TextItalic />, active: (a) => a.italic, run: (c) => c.toggleItalic() },
-  { id: 'underline', label: 'Underline', shortcut: `${mod}U`, icon: <TextUnderline />, active: (a) => a.underline, run: (c) => c.toggleUnderline() },
-  { id: 'strike', label: 'Strikethrough', shortcut: `${mod}⇧S`, icon: <TextStrikethrough />, active: (a) => a.strike, run: (c) => c.toggleStrike() },
-  { id: 'code', label: 'Inline code', shortcut: `${mod}E`, icon: <Code />, active: (a) => a.code, run: (c) => c.toggleCode() },
+  {
+    id: 'bold',
+    label: 'Bold',
+    shortcut: `${mod}B`,
+    icon: <TextB />,
+    active: (a) => a.bold,
+    run: (c) => c.toggleBold(),
+  },
+  {
+    id: 'italic',
+    label: 'Italic',
+    shortcut: `${mod}I`,
+    icon: <TextItalic />,
+    active: (a) => a.italic,
+    run: (c) => c.toggleItalic(),
+  },
+  {
+    id: 'underline',
+    label: 'Underline',
+    shortcut: `${mod}U`,
+    icon: <TextUnderline />,
+    active: (a) => a.underline,
+    run: (c) => c.toggleUnderline(),
+  },
+  {
+    id: 'strike',
+    label: 'Strikethrough',
+    shortcut: `${mod}⇧S`,
+    icon: <TextStrikethrough />,
+    active: (a) => a.strike,
+    run: (c) => c.toggleStrike(),
+  },
+  {
+    id: 'code',
+    label: 'Inline code',
+    shortcut: `${mod}E`,
+    icon: <Code />,
+    active: (a) => a.code,
+    run: (c) => c.toggleCode(),
+  },
 ];
 const headings: Command[] = [
-  { id: 'h1', label: 'Heading 1', shortcut: `${mod}⌥1`, icon: <TextHOne />, active: (a) => a.h1, run: (c) => c.toggleHeading({ level: 1 }) },
-  { id: 'h2', label: 'Heading 2', shortcut: `${mod}⌥2`, icon: <TextHTwo />, active: (a) => a.h2, run: (c) => c.toggleHeading({ level: 2 }) },
-  { id: 'h3', label: 'Heading 3', shortcut: `${mod}⌥3`, icon: <TextHThree />, active: (a) => a.h3, run: (c) => c.toggleHeading({ level: 3 }) },
+  {
+    id: 'h1',
+    label: 'Heading 1',
+    shortcut: `${mod}⌥1`,
+    icon: <TextHOne />,
+    active: (a) => a.h1,
+    run: (c) => c.toggleHeading({ level: 1 }),
+  },
+  {
+    id: 'h2',
+    label: 'Heading 2',
+    shortcut: `${mod}⌥2`,
+    icon: <TextHTwo />,
+    active: (a) => a.h2,
+    run: (c) => c.toggleHeading({ level: 2 }),
+  },
+  {
+    id: 'h3',
+    label: 'Heading 3',
+    shortcut: `${mod}⌥3`,
+    icon: <TextHThree />,
+    active: (a) => a.h3,
+    run: (c) => c.toggleHeading({ level: 3 }),
+  },
 ];
 const blocks: Command[] = [
-  { id: 'quote', label: 'Quote', shortcut: `${mod}⇧B`, icon: <TextIndent />, active: (a) => a.quote, run: (c) => c.toggleBlockquote() },
-  { id: 'codeBlock', label: 'Code block', shortcut: `${mod}⌥C`, icon: <CodeBlock />, active: (a) => a.codeBlock, run: (c) => c.toggleCodeBlock() },
+  {
+    id: 'quote',
+    label: 'Quote',
+    shortcut: `${mod}⇧B`,
+    icon: <TextIndent />,
+    active: (a) => a.quote,
+    run: (c) => c.toggleBlockquote(),
+  },
+  {
+    id: 'codeBlock',
+    label: 'Code block',
+    shortcut: `${mod}⌥C`,
+    icon: <CodeBlock />,
+    active: (a) => a.codeBlock,
+    run: (c) => c.toggleCodeBlock(),
+  },
 ];
 const lists: Command[] = [
-  { id: 'bullet', label: 'Bullet list', shortcut: `${mod}⇧8`, icon: <ListBullets />, active: (a) => a.bullet, run: (c) => c.toggleBulletList() },
-  { id: 'ordered', label: 'Numbered list', shortcut: `${mod}⇧7`, icon: <ListNumbers />, active: (a) => a.ordered, run: (c) => c.toggleOrderedList() },
+  {
+    id: 'bullet',
+    label: 'Bullet list',
+    shortcut: `${mod}⇧8`,
+    icon: <ListBullets />,
+    active: (a) => a.bullet,
+    run: (c) => c.toggleBulletList(),
+  },
+  {
+    id: 'ordered',
+    label: 'Numbered list',
+    shortcut: `${mod}⇧7`,
+    icon: <ListNumbers />,
+    active: (a) => a.ordered,
+    run: (c) => c.toggleOrderedList(),
+  },
 ];
 
 function Tool({ editor, cmd, active, disabled }: { editor: Editor; cmd: Command; active: Active; disabled?: boolean }) {
@@ -105,7 +213,9 @@ function Tool({ editor, cmd, active, disabled }: { editor: Editor; cmd: Command;
   );
 }
 
-const Divider = () => <Separator orientation="vertical" variant="secondary" isDecorative className="h-20! self-center" />;
+const Divider = () => (
+  <Separator orientation="vertical" variant="secondary" isDecorative className="h-20! self-center" />
+);
 
 // ---------------------------------------------------------------- Link popover
 
@@ -122,7 +232,14 @@ export interface LinkPopoverProps {
 }
 
 /** Figma Rich Text Editor Link Popover: URL field with Apply and Remove link. The content only: place it in a popover. */
-function LinkPopover({ defaultUrl = '', isRemovable = true, onApply, onRemove, onClose, className = '' }: LinkPopoverProps) {
+function LinkPopover({
+  defaultUrl = '',
+  isRemovable = true,
+  onApply,
+  onRemove,
+  onClose,
+  className = '',
+}: LinkPopoverProps) {
   const [url, setUrl] = useState(defaultUrl);
   return (
     <form
@@ -157,7 +274,8 @@ function LinkPopover({ defaultUrl = '', isRemovable = true, onApply, onRemove, o
   );
 }
 
-const setLink = (editor: Editor, href: string) => editor.chain().focus().extendMarkRange('link').setLink({ href }).run();
+const setLink = (editor: Editor, href: string) =>
+  editor.chain().focus().extendMarkRange('link').setLink({ href }).run();
 const unsetLink = (editor: Editor) => editor.chain().focus().extendMarkRange('link').unsetLink().run();
 
 const linkProps = (editor: Editor, active: Active) => ({
@@ -188,55 +306,95 @@ const useEd = (editor?: Editor | null) => {
   return editor ?? ctx;
 };
 
-function ToolbarInner({ editor, showHistory, showClear, isDisabled, className }: Required<Pick<ToolbarProps, 'showHistory' | 'showClear'>> & Pick<ToolbarProps, 'isDisabled' | 'className'> & { editor: Editor }) {
+function ToolbarInner({
+  editor,
+  showHistory,
+  showClear,
+  isDisabled,
+  className,
+}: Required<Pick<ToolbarProps, 'showHistory' | 'showClear'>> &
+  Pick<ToolbarProps, 'isDisabled' | 'className'> & { editor: Editor }) {
   const a = useActive(editor);
   const off = isDisabled || !a.editable;
-  const group = (cmds: Command[]) => cmds.map((c) => <Tool key={c.id} editor={editor} cmd={c} active={a} disabled={off} />);
+  const group = (cmds: Command[]) =>
+    cmds.map((c) => <Tool key={c.id} editor={editor} cmd={c} active={a} disabled={off} />);
   return (
     // Figma comment: one row that scrolls sideways and fades at the cut edge, instead of wrapping.
     <ScrollShadow orientation="horizontal" tabIndex={-1} className={`[scrollbar-width:none] ${className ?? ''}`}>
-    <Toolbar aria-label="Formatting" variant="plain" className="w-max flex-nowrap">
-      {showHistory && (
-        <>
-          <Tooltip content="Undo" shortcut={`${mod}Z`}>
-            <IconButton variant="ghost" size="sm" aria-label="Undo" icon={<ArrowCounterClockwise aria-hidden />} isDisabled={off || !a.canUndo} onPress={() => editor.chain().focus().undo().run()} />
+      <Toolbar aria-label="Formatting" variant="plain" className="w-max flex-nowrap">
+        {showHistory && (
+          <>
+            <Tooltip content="Undo" shortcut={`${mod}Z`}>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Undo"
+                icon={<ArrowCounterClockwise aria-hidden />}
+                isDisabled={off || !a.canUndo}
+                onPress={() => editor.chain().focus().undo().run()}
+              />
+            </Tooltip>
+            <Tooltip content="Redo" shortcut={`${mod}⇧Z`}>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Redo"
+                icon={<ArrowClockwise aria-hidden />}
+                isDisabled={off || !a.canRedo}
+                onPress={() => editor.chain().focus().redo().run()}
+              />
+            </Tooltip>
+            <Divider />
+          </>
+        )}
+        {group(marks)}
+        <Divider />
+        {group(headings)}
+        {group(blocks)}
+        <Divider />
+        {group(lists)}
+        <DialogTrigger>
+          <Tooltip content="Link" shortcut={`${mod}K`}>
+            <ToggleButton variant="ghost" size="sm" isIconOnly aria-label="Link" isDisabled={off} isSelected={a.link}>
+              <LinkIcon aria-hidden />
+            </ToggleButton>
           </Tooltip>
-          <Tooltip content="Redo" shortcut={`${mod}⇧Z`}>
-            <IconButton variant="ghost" size="sm" aria-label="Redo" icon={<ArrowClockwise aria-hidden />} isDisabled={off || !a.canRedo} onPress={() => editor.chain().focus().redo().run()} />
-          </Tooltip>
-          <Divider />
-        </>
-      )}
-      {group(marks)}
-      <Divider />
-      {group(headings)}
-      {group(blocks)}
-      <Divider />
-      {group(lists)}
-      <DialogTrigger>
-        <Tooltip content="Link" shortcut={`${mod}K`}>
-          <ToggleButton variant="ghost" size="sm" isIconOnly aria-label="Link" isDisabled={off} isSelected={a.link}>
-            <LinkIcon aria-hidden />
-          </ToggleButton>
-        </Tooltip>
-        <PopoverSurface showArrow={false} placement="bottom start" className="rounded-(--shape-rich-text-editor-link-popover-container)!">
-          <Dialog aria-label="Link" className="outline-none">
-            {({ close }) => <LinkPopover {...linkProps(editor, a)} onClose={close} />}
-          </Dialog>
-        </PopoverSurface>
-      </DialogTrigger>
-      {showClear && (
-        <>
-          <Divider />
-          <Tooltip content="Clear formatting">
-            <IconButton variant="ghost" size="sm" aria-label="Clear formatting" icon={<Eraser aria-hidden />} isDisabled={off} onPress={() => editor.chain().focus().unsetAllMarks().clearNodes().run()} />
-          </Tooltip>
-          <Tooltip content="Clear content">
-            <IconButton variant="ghost" size="sm" aria-label="Clear content" icon={<TrashSimple aria-hidden />} isDisabled={off} onPress={() => editor.chain().focus().clearContent().run()} />
-          </Tooltip>
-        </>
-      )}
-    </Toolbar>
+          <PopoverSurface
+            showArrow={false}
+            placement="bottom start"
+            className="rounded-(--shape-rich-text-editor-link-popover-container)!"
+          >
+            <Dialog aria-label="Link" className="outline-none">
+              {({ close }) => <LinkPopover {...linkProps(editor, a)} onClose={close} />}
+            </Dialog>
+          </PopoverSurface>
+        </DialogTrigger>
+        {showClear && (
+          <>
+            <Divider />
+            <Tooltip content="Clear formatting">
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Clear formatting"
+                icon={<Eraser aria-hidden />}
+                isDisabled={off}
+                onPress={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}
+              />
+            </Tooltip>
+            <Tooltip content="Clear content">
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Clear content"
+                icon={<TrashSimple aria-hidden />}
+                isDisabled={off}
+                onPress={() => editor.chain().focus().clearContent().run()}
+              />
+            </Tooltip>
+          </>
+        )}
+      </Toolbar>
     </ScrollShadow>
   );
 }
@@ -263,11 +421,24 @@ function BubbleBody({ editor }: { editor: Editor }) {
   }, [a.selectionEmpty]);
   if (linking) return <LinkPopover {...linkProps(editor, a)} onClose={() => setLinking(false)} />;
   return (
-    <Toolbar aria-label="Selection formatting" className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!">
-      {marks.slice(0, 4).map((c) => <Tool key={c.id} editor={editor} cmd={c} active={a} />)}
+    <Toolbar
+      aria-label="Selection formatting"
+      className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
+    >
+      {marks.slice(0, 4).map((c) => (
+        <Tool key={c.id} editor={editor} cmd={c} active={a} />
+      ))}
       <Divider />
       <Tooltip content="Link" shortcut={`${mod}K`}>
-        <ToggleButton variant="ghost" size="sm" isIconOnly aria-label="Link" isSelected={a.link} onChange={() => setLinking(true)} onMouseDown={(e) => e.preventDefault()}>
+        <ToggleButton
+          variant="ghost"
+          size="sm"
+          isIconOnly
+          aria-label="Link"
+          isSelected={a.link}
+          onChange={() => setLinking(true)}
+          onMouseDown={(e) => e.preventDefault()}
+        >
           <LinkIcon aria-hidden />
         </ToggleButton>
       </Tooltip>
@@ -279,15 +450,27 @@ function BubbleBody({ editor }: { editor: Editor }) {
 function BubbleMenu({ editor: prop, isStatic }: MenuProps) {
   const editor = useEd(prop);
   if (!editor) return null;
-  const body = <div className={`z-10 w-max ${menuSurface}`}><BubbleBody editor={editor} /></div>;
-  return isStatic ? body : <TiptapBubbleMenu editor={editor} options={{ placement: 'top', offset: 8 }}>{body}</TiptapBubbleMenu>;
+  const body = (
+    <div className={`z-10 w-max ${menuSurface}`}>
+      <BubbleBody editor={editor} />
+    </div>
+  );
+  return isStatic ? (
+    body
+  ) : (
+    <TiptapBubbleMenu editor={editor} options={{ placement: 'top', offset: 8 }}>
+      {body}
+    </TiptapBubbleMenu>
+  );
 }
 
 function FloatingBody({ editor }: { editor: Editor }) {
   const a = useActive(editor);
   return (
     <Toolbar aria-label="Insert" className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!">
-      {[...headings.slice(0, 2), ...lists, ...blocks].map((c) => <Tool key={c.id} editor={editor} cmd={c} active={a} />)}
+      {[...headings.slice(0, 2), ...lists, ...blocks].map((c) => (
+        <Tool key={c.id} editor={editor} cmd={c} active={a} />
+      ))}
     </Toolbar>
   );
 }
@@ -296,8 +479,18 @@ function FloatingBody({ editor }: { editor: Editor }) {
 function FloatingMenu({ editor: prop, isStatic }: MenuProps) {
   const editor = useEd(prop);
   if (!editor) return null;
-  const body = <div className={`z-10 w-max ${menuSurface} [&]:rounded-(--shape-rich-text-editor-floating-menu-container)`}><FloatingBody editor={editor} /></div>;
-  return isStatic ? body : <TiptapFloatingMenu editor={editor} options={{ placement: 'left-start', offset: 8 }}>{body}</TiptapFloatingMenu>;
+  const body = (
+    <div className={`z-10 w-max ${menuSurface} [&]:rounded-(--shape-rich-text-editor-floating-menu-container)`}>
+      <FloatingBody editor={editor} />
+    </div>
+  );
+  return isStatic ? (
+    body
+  ) : (
+    <TiptapFloatingMenu editor={editor} options={{ placement: 'left-start', offset: 8 }}>
+      {body}
+    </TiptapFloatingMenu>
+  );
 }
 
 // ---------------------------------------------------------------- Suggestion (slash) menu
@@ -311,13 +504,55 @@ export interface SuggestionItem {
 }
 
 export const defaultSuggestionItems: SuggestionItem[] = [
-  { id: 'h1', label: 'Heading 1', description: 'Large section heading', icon: <TextHOne />, run: (c) => c.setHeading({ level: 1 }) },
-  { id: 'h2', label: 'Heading 2', description: 'Medium section heading', icon: <TextHTwo />, run: (c) => c.setHeading({ level: 2 }) },
-  { id: 'h3', label: 'Heading 3', description: 'Small section heading', icon: <TextH />, run: (c) => c.setHeading({ level: 3 }) },
-  { id: 'bullet', label: 'Bullet list', description: 'Simple bulleted list', icon: <ListBullets />, run: (c) => c.toggleBulletList() },
-  { id: 'ordered', label: 'Numbered list', description: 'List with numbering', icon: <ListNumbers />, run: (c) => c.toggleOrderedList() },
-  { id: 'quote', label: 'Quote', description: 'Capture a quotation', icon: <TextIndent />, run: (c) => c.setBlockquote() },
-  { id: 'code', label: 'Code block', description: 'Monospaced code snippet', icon: <CodeBlock />, run: (c) => c.setCodeBlock() },
+  {
+    id: 'h1',
+    label: 'Heading 1',
+    description: 'Large section heading',
+    icon: <TextHOne />,
+    run: (c) => c.setHeading({ level: 1 }),
+  },
+  {
+    id: 'h2',
+    label: 'Heading 2',
+    description: 'Medium section heading',
+    icon: <TextHTwo />,
+    run: (c) => c.setHeading({ level: 2 }),
+  },
+  {
+    id: 'h3',
+    label: 'Heading 3',
+    description: 'Small section heading',
+    icon: <TextH />,
+    run: (c) => c.setHeading({ level: 3 }),
+  },
+  {
+    id: 'bullet',
+    label: 'Bullet list',
+    description: 'Simple bulleted list',
+    icon: <ListBullets />,
+    run: (c) => c.toggleBulletList(),
+  },
+  {
+    id: 'ordered',
+    label: 'Numbered list',
+    description: 'List with numbering',
+    icon: <ListNumbers />,
+    run: (c) => c.toggleOrderedList(),
+  },
+  {
+    id: 'quote',
+    label: 'Quote',
+    description: 'Capture a quotation',
+    icon: <TextIndent />,
+    run: (c) => c.setBlockquote(),
+  },
+  {
+    id: 'code',
+    label: 'Code block',
+    description: 'Monospaced code snippet',
+    icon: <CodeBlock />,
+    run: (c) => c.setCodeBlock(),
+  },
 ];
 
 export interface SuggestionMenuProps {
@@ -330,13 +565,28 @@ export interface SuggestionMenuProps {
 }
 
 /** Figma Rich Text Editor Suggestion Menu: slash command list with descriptions and an empty state. */
-function SuggestionMenu({ items = defaultSuggestionItems, selectedIndex = 0, onSelect, emptyText = 'No results', className = '' }: SuggestionMenuProps) {
+function SuggestionMenu({
+  items = defaultSuggestionItems,
+  selectedIndex = 0,
+  onSelect,
+  emptyText = 'No results',
+  className = '',
+}: SuggestionMenuProps) {
   return (
-    <div className={`w-280 max-w-full border border-secondary bg-overlay p-4 shadow-3 [&]:rounded-(--shape-rich-text-editor-suggestion-menu-container) ${className}`}>
+    <div
+      className={`w-280 max-w-full border border-secondary bg-overlay p-4 shadow-3 [&]:rounded-(--shape-rich-text-editor-suggestion-menu-container) ${className}`}
+    >
       {items.length === 0 ? (
-        <p role="status" className="px-12 py-8 text-p2 text-secondary">{emptyText}</p>
+        <p role="status" className="px-12 py-8 text-p2 text-secondary">
+          {emptyText}
+        </p>
       ) : (
-        <div role="listbox" id="rte-suggestions" aria-label="Commands" className="flex max-h-280 flex-col overflow-auto">
+        <div
+          role="listbox"
+          id="rte-suggestions"
+          aria-label="Commands"
+          className="flex max-h-280 flex-col overflow-auto"
+        >
           {items.map((item, i) => (
             <div
               key={item.id}
@@ -348,7 +598,9 @@ function SuggestionMenu({ items = defaultSuggestionItems, selectedIndex = 0, onS
               onClick={() => onSelect?.(item)}
               className="flex cursor-default items-center gap-8 rounded-(--shape-menu-item-container) px-12 py-8 text-primary transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-state-hover aria-selected:bg-state-hover"
             >
-              <span aria-hidden className="flex shrink-0 text-icon-secondary [&_svg]:size-20">{item.icon}</span>
+              <span aria-hidden className="flex shrink-0 text-icon-secondary [&_svg]:size-20">
+                {item.icon}
+              </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-p2">{item.label}</span>
                 <span className="truncate text-p3 text-secondary">{item.description}</span>
@@ -478,9 +730,31 @@ const content = [
 const fmt = new Intl.NumberFormat('en-US');
 
 function RichTextEditorRoot({
-  variant = 'primary', value, defaultValue = '', onChange, isDisabled, isReadOnly, isInvalid, isRequired, maxLength, placeholder = 'Start writing…',
-  label, 'aria-label': ariaLabel, description, errorMessage, toolbar = true, showHistory = true, showClear = true, footer = true, footerText,
-  bubbleMenu = true, floatingMenu = false, suggestions, minHeight = 120, autoFocus, className = '',
+  variant = 'primary',
+  value,
+  defaultValue = '',
+  onChange,
+  isDisabled,
+  isReadOnly,
+  isInvalid,
+  isRequired,
+  maxLength,
+  placeholder = 'Start writing…',
+  label,
+  'aria-label': ariaLabel,
+  description,
+  errorMessage,
+  toolbar = true,
+  showHistory = true,
+  showClear = true,
+  footer = true,
+  footerText,
+  bubbleMenu = true,
+  floatingMenu = false,
+  suggestions,
+  minHeight = 120,
+  autoFocus,
+  className = '',
 }: RichTextEditorProps) {
   const [slash, setSlash] = useState<SlashState | null>(null);
   const [labelId, setLabelId] = useState<string>();
@@ -492,7 +766,9 @@ function RichTextEditorRoot({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] }, link: { openOnClick: false } }),
       Placeholder.configure({ placeholder }),
-      ...(suggestions === false ? [] : [Slash.configure({ items: suggestions ?? defaultSuggestionItems, onChange: setSlash })]),
+      ...(suggestions === false
+        ? []
+        : [Slash.configure({ items: suggestions ?? defaultSuggestionItems, onChange: setSlash })]),
     ],
     content: value ?? defaultValue,
     autofocus: autoFocus ?? false,
@@ -505,7 +781,8 @@ function RichTextEditorRoot({
   }, [editor, editable]);
   // Controlled value: only touch the document when it really differs from the outside.
   useEffect(() => {
-    if (editor && value !== undefined && value !== (editor.isEmpty ? '' : editor.getHTML())) editor.commands.setContent(value, { emitUpdate: false });
+    if (editor && value !== undefined && value !== (editor.isEmpty ? '' : editor.getHTML()))
+      editor.commands.setContent(value, { emitUpdate: false });
   }, [editor, value]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the label element is re-read when the label changes.
   useEffect(() => {
@@ -522,7 +799,14 @@ function RichTextEditorRoot({
           ...(isReadOnly ? { 'aria-readonly': 'true' } : {}),
           ...(isInvalid ? { 'aria-invalid': 'true' } : {}),
           ...(isRequired ? { 'aria-required': 'true' } : {}),
-          ...(slash ? { 'aria-controls': 'rte-suggestions', 'aria-activedescendant': slash.items[slash.index] ? `rte-suggestion-${slash.items[slash.index].id}` : '' } : {}),
+          ...(slash
+            ? {
+                'aria-controls': 'rte-suggestions',
+                'aria-activedescendant': slash.items[slash.index]
+                  ? `rte-suggestion-${slash.items[slash.index].id}`
+                  : '',
+              }
+            : {}),
         },
       },
     });
@@ -541,7 +825,14 @@ function RichTextEditorRoot({
   return (
     <EditorCtx.Provider value={editor}>
       <EditorContext.Provider value={{ editor }}>
-        <AriaTextField ref={root} aria-label={label ? undefined : (ariaLabel ?? 'Rich text editor')} isDisabled={isDisabled} isInvalid={isInvalid} isRequired={isRequired} className={`group flex flex-col gap-8 ${className}`}>
+        <AriaTextField
+          ref={root}
+          aria-label={label ? undefined : (ariaLabel ?? 'Rich text editor')}
+          isDisabled={isDisabled}
+          isInvalid={isInvalid}
+          isRequired={isRequired}
+          className={`group flex flex-col gap-8 ${className}`}
+        >
           {label && <Label isRequired={isRequired}>{label}</Label>}
           <div
             data-invalid={isInvalid || undefined}
@@ -553,13 +844,22 @@ function RichTextEditorRoot({
               shell[variant],
             ].join(' ')}
           >
-            {toolbar && <RteToolbar showHistory={showHistory} showClear={showClear} isDisabled={isDisabled} className="w-full border-b border-secondary" />}
+            {toolbar && (
+              <RteToolbar
+                showHistory={showHistory}
+                showClear={showClear}
+                isDisabled={isDisabled}
+                className="w-full border-b border-secondary"
+              />
+            )}
             <EditorContent editor={editor} className={content} style={{ ['--rte-min' as string]: `${minHeight}px` }} />
             {footer && (
               <div className="flex items-center justify-between gap-12 px-16 pb-12 text-c2 text-secondary group-data-disabled:text-disabled">
                 <span>{footerText ?? (isReadOnly ? 'Read only' : null)}</span>
                 <span aria-live={nearLimit ? 'polite' : undefined} className={over ? 'text-status-danger' : ''}>
-                  {maxLength !== undefined ? `${fmt.format(stats.chars)} / ${fmt.format(maxLength)} characters` : `${fmt.format(stats.chars)} characters, ${fmt.format(stats.words)} ${stats.words === 1 ? "word" : "words"}`}
+                  {maxLength !== undefined
+                    ? `${fmt.format(stats.chars)} / ${fmt.format(maxLength)} characters`
+                    : `${fmt.format(stats.chars)} characters, ${fmt.format(stats.words)} ${stats.words === 1 ? 'word' : 'words'}`}
                 </span>
               </div>
             )}
@@ -574,7 +874,9 @@ function RichTextEditorRoot({
               document.body,
             )}
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </AriaTextField>
       </EditorContext.Provider>
     </EditorCtx.Provider>

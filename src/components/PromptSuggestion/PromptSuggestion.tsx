@@ -14,7 +14,12 @@ export interface PromptSuggestionProps {
   className?: string;
 }
 
-export function PromptSuggestion({ layout = 'chips', children, className, 'aria-label': label = 'Suggested prompts' }: PromptSuggestionProps) {
+export function PromptSuggestion({
+  layout = 'chips',
+  children,
+  className,
+  'aria-label': label = 'Suggested prompts',
+}: PromptSuggestionProps) {
   const kids = Children.toArray(children);
   const header = kids.filter((c) => isValidElement(c) && c.type === Header);
   const items = kids.filter((c) => !(isValidElement(c) && c.type === Header));
@@ -22,7 +27,13 @@ export function PromptSuggestion({ layout = 'chips', children, className, 'aria-
     <LayoutCtx.Provider value={layout}>
       <div className={`flex flex-col gap-12 ${className ?? ''}`}>
         {header}
-        <div role="list" aria-label={label} className={layout === 'cards' ? 'grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-12' : 'flex flex-wrap gap-8'}>
+        <div
+          role="list"
+          aria-label={label}
+          className={
+            layout === 'cards' ? 'grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-12' : 'flex flex-wrap gap-8'
+          }
+        >
           {items}
         </div>
       </div>
@@ -82,7 +93,11 @@ function Item({ title, description, icon, tags, meta, isDisabled, onPress, class
       >
         {card ? (
           <>
-            {icon && <span className="flex rounded-(--shape-prompt-suggestion-item-icon-box) bg-secondary p-8 text-icon-secondary [&_svg]:size-20">{icon}</span>}
+            {icon && (
+              <span className="flex rounded-(--shape-prompt-suggestion-item-icon-box) bg-secondary p-8 text-icon-secondary [&_svg]:size-20">
+                {icon}
+              </span>
+            )}
             <span className="flex flex-col gap-2">
               <span className="font-heading text-h5">{title}</span>
               {description && <span className="text-p3 text-secondary">{description}</span>}

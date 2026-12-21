@@ -5,7 +5,12 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Radio',
   component: RadioGroup,
-  args: { label: 'Payment period', description: 'You can change it later.', defaultValue: 'monthly', orientation: 'vertical' },
+  args: {
+    label: 'Payment period',
+    description: 'You can change it later.',
+    defaultValue: 'monthly',
+    orientation: 'vertical',
+  },
   argTypes: { orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] } },
   render: (args) => (
     <RadioGroup {...args}>
@@ -26,8 +31,15 @@ export const AllStates: Story = {
       {(['sm', 'md'] as RadioSize[]).flatMap((size) =>
         ['unselected', 'selected'].flatMap((sel) =>
           [{}, { isInvalid: true }, { isDisabled: true }].map((state, j) => (
-            <RadioGroup key={`${size}${sel}${j}`} aria-label="state" defaultValue={sel === 'selected' ? 'a' : undefined} {...state}>
-              <Radio value="a" size={size}>Label</Radio>
+            <RadioGroup
+              key={`${size}${sel}${j}`}
+              aria-label="state"
+              defaultValue={sel === 'selected' ? 'a' : undefined}
+              {...state}
+            >
+              <Radio value="a" size={size}>
+                Label
+              </Radio>
             </RadioGroup>
           )),
         ),

@@ -15,7 +15,17 @@ const variants: Record<SeparatorVariant, string> = {
   tertiary: 'bg-secondary',
 };
 
-export function Separator({ variant = 'default', orientation = 'horizontal', isDecorative, className = '', ...props }: SeparatorProps & { className?: string }) {
+export function Separator({
+  variant = 'default',
+  orientation = 'horizontal',
+  isDecorative,
+  className = '',
+  ...props
+}: SeparatorProps & { className?: string }) {
   const cn = `shrink-0 ${orientation === 'vertical' ? 'w-1 self-stretch' : 'h-1 w-full'} ${variants[variant]} ${className}`;
-  return isDecorative ? <div role="none" className={cn} /> : <AriaSeparator {...props} orientation={orientation} className={cn} />;
+  return isDecorative ? (
+    <div role="none" className={cn} />
+  ) : (
+    <AriaSeparator {...props} orientation={orientation} className={cn} />
+  );
 }

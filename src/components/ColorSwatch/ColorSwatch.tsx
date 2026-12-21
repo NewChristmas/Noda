@@ -45,7 +45,11 @@ export function ColorSwatch({ shape = 'circle', size = 'md', isDisabled, classNa
       ].join(' ')}
       style={({ defaultStyle, color }) => {
         const css = color.toString('css');
-        return { ...defaultStyle, backgroundColor: undefined, background: `linear-gradient(${css}, ${css}), ${checkerboard(size === 'sm' ? 4 : 8)}` };
+        return {
+          ...defaultStyle,
+          backgroundColor: undefined,
+          background: `linear-gradient(${css}, ${css}), ${checkerboard(size === 'sm' ? 4 : 8)}`,
+        };
       }}
     />
   );

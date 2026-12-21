@@ -11,7 +11,8 @@ export interface ButtonGroupProps extends Omit<GroupProps, 'children'> {
 // Attached: inner buttons are square and overlap by 1px so borders merge; the focused one is raised so its ring stays visible.
 const attached = {
   horizontal: '[&>*+*]:-ms-1 [&>*]:rounded-none [&>:first-child]:rounded-s-(--r) [&>:last-child]:rounded-e-(--r)',
-  vertical: 'flex-col [&>*+*]:-mt-1 [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
+  vertical:
+    'flex-col [&>*+*]:-mt-1 [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
 };
 
 export function ButtonGroup({ isAttached = true, orientation = 'horizontal', className, ...props }: ButtonGroupProps) {

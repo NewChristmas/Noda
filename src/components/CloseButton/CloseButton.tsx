@@ -31,9 +31,7 @@ export function CloseButton({ size = 'md', className, children, ...props }: Clos
         ].join(' '),
       )}
     >
-      {children ?? (
-        <X aria-hidden weight="light" />
-      )}
+      {children ?? <X aria-hidden weight="light" />}
     </AriaButton>
   );
 }

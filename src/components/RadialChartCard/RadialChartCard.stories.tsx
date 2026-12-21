@@ -7,8 +7,16 @@ const rings = [
   { name: 'Firefox', value: 68 },
 ];
 const single = [{ name: 'Visitors', value: 63 }];
-const goalTiles = [{ label: 'Visitors', value: '1,260' }, { label: 'Goal', value: '2,000' }];
-const goal = { headline: '1,260', data: single, tiles: goalTiles, chartLabel: '1,260 of 2,000 visitors, 63% of the goal.' };
+const goalTiles = [
+  { label: 'Visitors', value: '1,260' },
+  { label: 'Goal', value: '2,000' },
+];
+const goal = {
+  headline: '1,260',
+  data: single,
+  tiles: goalTiles,
+  chartLabel: '1,260 of 2,000 visitors, 63% of the goal.',
+};
 
 const meta = {
   title: 'Charts/Radial Chart Card',
@@ -20,7 +28,11 @@ const meta = {
     ranges: ['Last 7 days', 'Last 30 days'],
     variant: 'rings',
     data: rings,
-    tiles: [{ label: 'Chrome', value: '275' }, { label: 'Safari', value: '200' }, { label: 'Firefox', value: '187' }],
+    tiles: [
+      { label: 'Chrome', value: '275' },
+      { label: 'Safari', value: '200' },
+      { label: 'Firefox', value: '187' },
+    ],
     centerLabel: 'of goal',
     chartLabel: 'Chrome 275 visitors, Safari 200, Firefox 187.',
   },
@@ -29,7 +41,13 @@ const meta = {
     data: { control: 'object' },
     tiles: { control: 'object' },
   },
-  decorators: [(Story) => <div className="w-448 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-448 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 420 } } },
 } satisfies Meta<typeof RadialChartCard>;
 export default meta;

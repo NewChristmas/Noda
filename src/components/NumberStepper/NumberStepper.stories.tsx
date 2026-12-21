@@ -47,7 +47,14 @@ export const States: Story = {
 };
 
 export const WithLabel: Story = {
-  args: { 'aria-label': undefined, label: 'Guests', description: 'Up to 8 guests.', variant: 'bordered', maxValue: 8, defaultValue: 2 },
+  args: {
+    'aria-label': undefined,
+    label: 'Guests',
+    description: 'Up to 8 guests.',
+    variant: 'bordered',
+    maxValue: 8,
+    defaultValue: 2,
+  },
 };
 
 /** Above 99 the value box shows “99+”. */

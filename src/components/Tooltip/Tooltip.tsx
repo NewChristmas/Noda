@@ -16,7 +16,10 @@ export type TooltipProviderProps = TooltipProviderRootProps;
 function tooltipTransition(reduce: boolean | null): Transition {
   if (typeof document === 'undefined') return { duration: 0.1 };
   const css = getComputedStyle(document.documentElement);
-  const curve = css.getPropertyValue(reduce ? '--ease-linear' : '--ease-enter').match(/[\d.]+/g)?.map(Number);
+  const curve = css
+    .getPropertyValue(reduce ? '--ease-linear' : '--ease-enter')
+    .match(/[\d.]+/g)
+    ?.map(Number);
   const ease = curve?.length === 4 ? (curve as [number, number, number, number]) : 'linear';
   return { type: 'tween', duration: parseFloat(css.getPropertyValue('--duration-fast')) / 1000 || 0.1, ease };
 }
@@ -28,7 +31,8 @@ export function TooltipProvider({ openDelay = 500, closeDelay = 300, ...props }:
   return <TooltipProviderRoot openDelay={openDelay} closeDelay={closeDelay} transition={transition} {...props} />;
 }
 
-export type TooltipColor = 'default' | 'blue' | 'teal' | 'green' | 'lime' | 'yellow' | 'orange' | 'red' | 'magenta' | 'purple' | 'indigo';
+export type TooltipColor =
+  'default' | 'blue' | 'teal' | 'green' | 'lime' | 'yellow' | 'orange' | 'red' | 'magenta' | 'purple' | 'indigo';
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export interface TooltipProps {
@@ -59,7 +63,16 @@ const colors: Record<TooltipColor, string> = {
   indigo: 'bg-accent-indigo-500 text-on-color [--tip:var(--color-accent-indigo-500)]',
 };
 
-export function Tooltip({ children, content, shortcut, color = 'default', placement = 'top', offset = 8, showArrow = true, className }: TooltipProps) {
+export function Tooltip({
+  children,
+  content,
+  shortcut,
+  color = 'default',
+  placement = 'top',
+  offset = 8,
+  showArrow = true,
+  className,
+}: TooltipProps) {
   return (
     <TooltipRoot side={placement} sideOffset={offset}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>

@@ -4,7 +4,11 @@ import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import type { InputSize } from '../Input/Input';
 import { Label } from '../Label/Label';
 
-export interface InputOtpProps extends Omit<AriaTextFieldProps, 'children' | 'className' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'inputMode'> {
+export interface InputOtpProps
+  extends Omit<
+    AriaTextFieldProps,
+    'children' | 'className' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'inputMode'
+  > {
   /** Figma "Length": number of digits. 6 is split 3 + 3. */
   maxLength?: number;
   size?: InputSize;
@@ -19,8 +23,13 @@ export interface InputOtpProps extends Omit<AriaTextFieldProps, 'children' | 'cl
   className?: string;
 }
 
-const sizes: Record<InputSize, string> = { sm: 'size-32 text-p2', md: 'size-40 text-p1', lg: 'size-48 font-heading text-h5' };
-const slotBase = 'relative flex items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
+const sizes: Record<InputSize, string> = {
+  sm: 'size-32 text-p2',
+  md: 'size-40 text-p1',
+  lg: 'size-48 font-heading text-h5',
+};
+const slotBase =
+  'relative flex items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
 
 /**
  * One visually hidden input draws the slots, so it behaves as a single field: typing, Backspace, arrows,
@@ -28,7 +37,17 @@ const slotBase = 'relative flex items-center justify-center rounded-(--shape-otp
  * shortcut: no letters or custom charset, add a `pattern` prop when codes can contain letters.
  */
 export function InputOtp({
-  maxLength = 6, size = 'md', value: valueProp, defaultValue = '', onChange, onComplete, label, description, errorMessage, className, ...props
+  maxLength = 6,
+  size = 'md',
+  value: valueProp,
+  defaultValue = '',
+  onChange,
+  onComplete,
+  label,
+  description,
+  errorMessage,
+  className,
+  ...props
 }: InputOtpProps) {
   const [inner, setInner] = useState(defaultValue);
   const [focused, setFocused] = useState(false);
@@ -59,7 +78,11 @@ export function InputOtp({
     >
       {({ isInvalid, isDisabled }) => (
         <>
-          {label && <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired}>{label}</Label>}
+          {label && (
+            <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired}>
+              {label}
+            </Label>
+          )}
           <div className="relative flex items-center gap-8">
             {Array.from({ length: maxLength }, (_, i) => {
               const isActive = focused && i === active && !isDisabled;
@@ -67,7 +90,9 @@ export function InputOtp({
                 ? 'border border-disabled bg-state-disabled text-disabled'
                 : isInvalid
                   ? `border border-status-danger ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`
-                  : isActive ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)]' : 'border border-strong';
+                  : isActive
+                    ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)]'
+                    : 'border border-strong';
               return (
                 <span key={i} className="contents">
                   {maxLength === 6 && i === 3 && (
@@ -75,10 +100,12 @@ export function InputOtp({
                   )}
                   <span aria-hidden className={`${slotBase} ${sizes[size]} ${border}`}>
                     {/* Each typed character pops into its slot. */}
-                    {value[i] && <span key={value[i]} className="enter-pop">{value[i]}</span>}
-                    {isActive && !value[i] && (
-                      <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />
+                    {value[i] && (
+                      <span key={value[i]} className="enter-pop">
+                        {value[i]}
+                      </span>
                     )}
+                    {isActive && !value[i] && <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />}
                   </span>
                 </span>
               );
@@ -97,7 +124,9 @@ export function InputOtp({
             />
           </div>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </>
       )}
     </AriaTextField>

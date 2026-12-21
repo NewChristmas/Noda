@@ -30,8 +30,17 @@ const meta = {
   title: 'AI/Terminal',
   component: Terminal,
   args: { title: 'Ran pnpm build', output: build, status: 'complete', defaultOpen: true },
-  argTypes: { status: { control: 'inline-radio', options: ['complete', 'running', 'error'] }, open: { control: 'boolean' } },
-  decorators: [(Story) => <div className="w-384 max-w-full"><Story /></div>],
+  argTypes: {
+    status: { control: 'inline-radio', options: ['complete', 'running', 'error'] },
+    open: { control: 'boolean' },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-384 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Terminal>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -50,8 +59,14 @@ export const Failed: Story = { args: { status: 'error', title: 'pnpm lint exited
 export const MultipleCommands: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
-      <Terminal title="Ran pnpm lint" output={"> acme-chat@0.1.0 lint\n> eslint ."} defaultOpen />
-      <Terminal title="Ran pnpm test" output={"> acme-chat@0.1.0 test\n> vitest run\n\n ✓ lib/ai.test.ts (6 tests) 41ms\n ✓ components/chat.test.tsx (9 tests) 212ms\n\n Test Files  2 passed (2)\n      Tests  15 passed (15)"} defaultOpen />
+      <Terminal title="Ran pnpm lint" output={'> acme-chat@0.1.0 lint\n> eslint .'} defaultOpen />
+      <Terminal
+        title="Ran pnpm test"
+        output={
+          '> acme-chat@0.1.0 test\n> vitest run\n\n ✓ lib/ai.test.ts (6 tests) 41ms\n ✓ components/chat.test.tsx (9 tests) 212ms\n\n Test Files  2 passed (2)\n      Tests  15 passed (15)'
+        }
+        defaultOpen
+      />
       <Terminal title="Ran pnpm build" output={build} defaultOpen />
     </div>
   ),

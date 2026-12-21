@@ -21,11 +21,27 @@ export const Playground: Story = {
     <PromptSuggestion {...args}>
       {args.layout === 'cards' ? (
         <>
-          <PromptSuggestion.Item icon={<FileText aria-hidden />} title="Summarize this document" description="Key points, decisions and open questions." tags={<Chip size="sm">Writing</Chip>} meta="~10 s" />
-          <PromptSuggestion.Item icon={<Code aria-hidden />} title="Explain this code" description="Walk through what the function does." />
-          <PromptSuggestion.Item icon={<Globe aria-hidden />} title="Globe to Spanish" description="Keep the tone and formatting." />
+          <PromptSuggestion.Item
+            icon={<FileText aria-hidden />}
+            title="Summarize this document"
+            description="Key points, decisions and open questions."
+            tags={<Chip size="sm">Writing</Chip>}
+            meta="~10 s"
+          />
+          <PromptSuggestion.Item
+            icon={<Code aria-hidden />}
+            title="Explain this code"
+            description="Walk through what the function does."
+          />
+          <PromptSuggestion.Item
+            icon={<Globe aria-hidden />}
+            title="Globe to Spanish"
+            description="Keep the tone and formatting."
+          />
         </>
-      ) : chips.map((c) => <PromptSuggestion.Item key={c} title={c} />)}
+      ) : (
+        chips.map((c) => <PromptSuggestion.Item key={c} title={c} />)
+      )}
     </PromptSuggestion>
   ),
 };
@@ -34,7 +50,9 @@ export const Chips: Story = {
   render: () => (
     <PromptSuggestion>
       <PromptSuggestion.Header title="What can I help with?" description="Pick a starter or type your own prompt." />
-      {chips.map((c) => <PromptSuggestion.Item key={c} title={c} />)}
+      {chips.map((c) => (
+        <PromptSuggestion.Item key={c} title={c} />
+      ))}
     </PromptSuggestion>
   ),
 };
@@ -54,9 +72,29 @@ export const Cards: Story = {
     <div style={{ width: 820 }}>
       <PromptSuggestion layout="cards">
         <PromptSuggestion.Header title="What can I help with?" description="Pick a starter or type your own prompt." />
-        <PromptSuggestion.Item icon={<FileText aria-hidden />} title="Summarize this document" description="Key points, decisions and open questions." tags={<><Chip size="sm">Writing</Chip><Chip size="sm">PDF</Chip></>} meta="~10 s" />
-        <PromptSuggestion.Item icon={<Code aria-hidden />} title="Explain this code" description="Walk through what the function does." />
-        <PromptSuggestion.Item icon={<ChartBar aria-hidden />} title="Analyze sales data" description="Trends and outliers by region." isDisabled />
+        <PromptSuggestion.Item
+          icon={<FileText aria-hidden />}
+          title="Summarize this document"
+          description="Key points, decisions and open questions."
+          tags={
+            <>
+              <Chip size="sm">Writing</Chip>
+              <Chip size="sm">PDF</Chip>
+            </>
+          }
+          meta="~10 s"
+        />
+        <PromptSuggestion.Item
+          icon={<Code aria-hidden />}
+          title="Explain this code"
+          description="Walk through what the function does."
+        />
+        <PromptSuggestion.Item
+          icon={<ChartBar aria-hidden />}
+          title="Analyze sales data"
+          description="Trends and outliers by region."
+          isDisabled
+        />
       </PromptSuggestion>
     </div>
   ),

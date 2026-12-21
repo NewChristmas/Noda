@@ -32,7 +32,12 @@ export function RollingText({ text, enter = true, className }: RollingTextProps)
         const key = keys[i];
         const animateIn = born.current.get(key) ? ' noda-roll-enter' : '';
         const d = DIGITS.indexOf(ch);
-        if (d < 0) return <span key={key} className={`inline-block${animateIn}`}>{ch}</span>;
+        if (d < 0)
+          return (
+            <span key={key} className={`inline-block${animateIn}`}>
+              {ch}
+            </span>
+          );
         return (
           <span key={key} className={`noda-roll${animateIn}`}>
             <span className="noda-roll-column" style={{ transform: `translateY(-${d * 10}%)` }}>

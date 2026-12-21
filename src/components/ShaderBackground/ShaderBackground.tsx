@@ -1,4 +1,12 @@
-import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type MutableRefObject, type ReactNode, type Ref } from 'react';
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type HTMLAttributes,
+  type MutableRefObject,
+  type ReactNode,
+  type Ref,
+} from 'react';
 
 /** Header every background fragment starts with: precision, canvas size in device pixels, time in seconds. */
 export const SHADER_HEADER = `#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -84,7 +92,20 @@ export interface ShaderBackgroundProps extends Omit<HTMLAttributes<HTMLDivElemen
  * It renders at a capped pixel ratio, pauses while off screen or in a hidden tab, holds a WebGL context only while near the viewport, holds a still frame under
  * reduced motion, and falls back to a CSS background without WebGL. Backgrounds supply a fragment shader and set uniforms in `onFrame`.
  */
-export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false, dpr = 2, fallback, className = '', style, children, containerRef, wakeRef, ...props }: ShaderBackgroundProps) {
+export function ShaderBackground({
+  fragment,
+  onFrame,
+  speed = 1,
+  paused = false,
+  dpr = 2,
+  fallback,
+  className = '',
+  style,
+  children,
+  containerRef,
+  wakeRef,
+  ...props
+}: ShaderBackgroundProps) {
   const host = useRef<HTMLDivElement>(null);
   // The loop reads the latest props through this ref, so changing a prop never rebuilds the GL context.
   const live = useRef({ onFrame, speed, paused, dpr });
@@ -154,13 +175,19 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
       const canvas = document.createElement('canvas');
       canvas.setAttribute('aria-hidden', 'true');
       canvas.className = 'pointer-events-none absolute inset-0 block size-full';
-      const ctx = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+      const ctx = canvas.getContext('webgl', {
+        antialias: false,
+        alpha: false,
+        premultipliedAlpha: false,
+        powerPreference: 'low-power',
+      });
       if (!ctx || ctx.isContextLost()) return false;
       const compile = (type: number, src: string) => {
         const sh = ctx.createShader(type)!;
         ctx.shaderSource(sh, src);
         ctx.compileShader(sh);
-        if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS) && !ctx.isContextLost()) console.error('[noda] shader:', ctx.getShaderInfoLog(sh));
+        if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS) && !ctx.isContextLost())
+          console.error('[noda] shader:', ctx.getShaderInfoLog(sh));
         return sh;
       };
       const pr = ctx.createProgram()!;
@@ -211,7 +238,19 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
       set('uResolution', cv.width, cv.height);
       set('uTime', time);
       set('uPixelRatio', ratio);
-      const more = frame?.({ gl, set, setArray, setInt, time, delta, elapsed: (now - start) / 1000, width: cv.width, height: cv.height, still }) === true;
+      const more =
+        frame?.({
+          gl,
+          set,
+          setArray,
+          setInt,
+          time,
+          delta,
+          elapsed: (now - start) / 1000,
+          width: cv.width,
+          height: cv.height,
+          still,
+        }) === true;
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!cv.dataset.ready) cv.dataset.ready = '';
       const running = !still && !p && sp !== 0;
@@ -256,7 +295,12 @@ export function ShaderBackground({ fragment, onFrame, speed = 1, paused = false,
   useEffect(() => kick.current());
 
   return (
-    <div {...props} ref={containerRef} className={`relative isolate overflow-hidden ${className}`} style={{ background: fallback, ...style } as CSSProperties}>
+    <div
+      {...props}
+      ref={containerRef}
+      className={`relative isolate overflow-hidden ${className}`}
+      style={{ background: fallback, ...style } as CSSProperties}
+    >
       <div ref={host} aria-hidden className="pointer-events-none absolute inset-0 -z-1 rounded-[inherit]" />
       {children}
     </div>

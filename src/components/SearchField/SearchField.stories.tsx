@@ -14,7 +14,13 @@ const meta = {
     isDisabled: { control: 'boolean' },
     shortcut: { control: false },
   },
-  decorators: [(Story) => <div className="w-320 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SearchField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -27,9 +33,11 @@ export const AllStates: Story = {
   render: (args) => (
     <div className="flex flex-col gap-16">
       {(['filled', 'outline'] as const).flatMap((variant) =>
-        [{}, { defaultValue: 'Coffee' }, { isDisabled: true }, { isDisabled: true, defaultValue: 'Coffee' }].map((s, i) => (
-          <SearchField key={variant + i} {...args} aria-label={`Search ${variant} ${i}`} variant={variant} {...s} />
-        )),
+        [{}, { defaultValue: 'Coffee' }, { isDisabled: true }, { isDisabled: true, defaultValue: 'Coffee' }].map(
+          (s, i) => (
+            <SearchField key={variant + i} {...args} aria-label={`Search ${variant} ${i}`} variant={variant} {...s} />
+          ),
+        ),
       )}
     </div>
   ),

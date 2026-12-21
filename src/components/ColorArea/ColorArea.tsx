@@ -36,10 +36,14 @@ export function ColorArea({ className, colorSpace = 'hsb', xChannel: x, yChannel
             <div
               aria-hidden
               className={`absolute -inset-12 rounded-(--shape-color-area-container) shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_10%,transparent)] ${exact ? '' : '[background-blend-mode:inherit] [background:inherit]'}`}
-              style={exact ? {
-                // Colour-field math (not theme colours): black/white ramps over the pure hue, as React Aria draws it.
-                background: `linear-gradient(to top, #000 12px, transparent calc(100% - 12px)), linear-gradient(to right, #fff 12px, hsl(${state.value.toFormat('hsb').getChannelValue('hue')} 100% 50%) calc(100% - 12px))`,
-              } : undefined}
+              style={
+                exact
+                  ? {
+                      // Colour-field math (not theme colours): black/white ramps over the pure hue, as React Aria draws it.
+                      background: `linear-gradient(to top, #000 12px, transparent calc(100% - 12px)), linear-gradient(to right, #fff 12px, hsl(${state.value.toFormat('hsb').getChannelValue('hue')} 100% 50%) calc(100% - 12px))`,
+                    }
+                  : undefined
+              }
             />
             <ColorThumb />
           </>

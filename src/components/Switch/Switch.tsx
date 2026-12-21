@@ -13,13 +13,48 @@ export interface SwitchProps extends AriaSwitchProps {
 }
 
 // Thumb is inset 2px from the outer edge (left-2); on press it widens to Figma's 32/40/48 px (selected: grows leftwards, keeping the right inset).
-const sizes: Record<SwitchSize, { track: string; thumb: string; shadow: string; icon: string; label: string; desc: string }> = {
-  sm: { track: 'h-20 w-44', thumb: 'h-16 w-26 group-data-pressed/sw:w-32 group-data-selected/sw:translate-x-14 group-data-selected/sw:group-data-pressed/sw:translate-x-8', shadow: 'shadow-[0_1px_3px_var(--noda-shadow-key)]', icon: 'size-10', label: 'text-p2', desc: 'text-p3' },
-  md: { track: 'h-24 w-54', thumb: 'h-20 w-32 group-data-pressed/sw:w-40 group-data-selected/sw:translate-x-18 group-data-selected/sw:group-data-pressed/sw:translate-x-10', shadow: 'shadow-[0_1px_3px_var(--noda-shadow-key)]', icon: 'size-12', label: 'text-p1', desc: 'text-p2' },
-  lg: { track: 'h-28 w-64', thumb: 'h-24 w-38 group-data-pressed/sw:w-48 group-data-selected/sw:translate-x-22 group-data-selected/sw:group-data-pressed/sw:translate-x-12', shadow: 'shadow-[0_2px_6px_var(--noda-shadow-key)]', icon: 'size-14', label: 'text-p1', desc: 'text-p2' },
+const sizes: Record<
+  SwitchSize,
+  { track: string; thumb: string; shadow: string; icon: string; label: string; desc: string }
+> = {
+  sm: {
+    track: 'h-20 w-44',
+    thumb:
+      'h-16 w-26 group-data-pressed/sw:w-32 group-data-selected/sw:translate-x-14 group-data-selected/sw:group-data-pressed/sw:translate-x-8',
+    shadow: 'shadow-[0_1px_3px_var(--noda-shadow-key)]',
+    icon: 'size-10',
+    label: 'text-p2',
+    desc: 'text-p3',
+  },
+  md: {
+    track: 'h-24 w-54',
+    thumb:
+      'h-20 w-32 group-data-pressed/sw:w-40 group-data-selected/sw:translate-x-18 group-data-selected/sw:group-data-pressed/sw:translate-x-10',
+    shadow: 'shadow-[0_1px_3px_var(--noda-shadow-key)]',
+    icon: 'size-12',
+    label: 'text-p1',
+    desc: 'text-p2',
+  },
+  lg: {
+    track: 'h-28 w-64',
+    thumb:
+      'h-24 w-38 group-data-pressed/sw:w-48 group-data-selected/sw:translate-x-22 group-data-selected/sw:group-data-pressed/sw:translate-x-12',
+    shadow: 'shadow-[0_2px_6px_var(--noda-shadow-key)]',
+    icon: 'size-14',
+    label: 'text-p1',
+    desc: 'text-p2',
+  },
 };
 
-export function Switch({ size = 'md', labelPlacement = 'end', description, thumbIcon = false, className, children, ...props }: SwitchProps) {
+export function Switch({
+  size = 'md',
+  labelPlacement = 'end',
+  description,
+  thumbIcon = false,
+  className,
+  children,
+  ...props
+}: SwitchProps) {
   const s = sizes[size];
   return (
     <AriaSwitch
@@ -36,9 +71,13 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
         // The two states swap colours, not just brightness: off is a quiet grey track with a secondary knob,
         // on is the filled accent track with a knob in the page colour. Hover and press stack bg/state/* layers.
         const fill = isDisabled
-          ? isSelected ? 'bg-accent-muted' : 'bg-tertiary'
+          ? isSelected
+            ? 'bg-accent-muted'
+            : 'bg-tertiary'
           : isSelected
-            ? isHovered || isPressed ? 'bg-state-accent-hover' : 'bg-accent'
+            ? isHovered || isPressed
+              ? 'bg-state-accent-hover'
+              : 'bg-accent'
             : `bg-tertiary ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
         const knob = isDisabled ? 'bg-primary' : isSelected ? 'bg-primary' : 'bg-(--color-icon-secondary)';
         return (
@@ -49,13 +88,20 @@ export function Switch({ size = 'md', labelPlacement = 'end', description, thumb
               <span
                 className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) ${knob} transition-[width,translate,background-color]  duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled || !isSelected ? '' : s.shadow}`}
               >
-                {thumbIcon && (isSelected ? <Check aria-hidden className={`${s.icon} text-icon-accent`} /> : <X aria-hidden className={`${s.icon} text-(--background-color-primary)`} />)}
+                {thumbIcon &&
+                  (isSelected ? (
+                    <Check aria-hidden className={`${s.icon} text-icon-accent`} />
+                  ) : (
+                    <X aria-hidden className={`${s.icon} text-(--background-color-primary)`} />
+                  ))}
               </span>
             </span>
             {(kids || description) && (
               <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''} ${size === 'lg' ? 'pt-2' : ''}`}>
                 <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
-                {description && <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>}
+                {description && (
+                  <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
+                )}
               </span>
             )}
           </>

@@ -16,11 +16,19 @@ const meta = {
     variant: { control: 'inline-radio', options: ['plain', 'card', 'bordered'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
   },
-  decorators: [(Story) => <div className="w-400 p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-400 p-24">
+        <Story />
+      </div>
+    ),
+  ],
   render: ({ ...args }) => (
     <Accordion {...args}>
       {titles.map((t, i) => (
-        <AccordionItem key={i} id={String(i)} title={t} subtitle="Rates, limits and payout dates" startContent={icon}>{body}</AccordionItem>
+        <AccordionItem key={i} id={String(i)} title={t} subtitle="Rates, limits and payout dates" startContent={icon}>
+          {body}
+        </AccordionItem>
       ))}
     </Accordion>
   ),
@@ -30,12 +38,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Variants: Story = {
-  decorators: [(Story) => <div className="w-400 p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-400 p-24">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <div className="flex flex-col gap-24">
       {(['plain', 'bordered', 'card'] as const).map((variant) => (
         <Accordion key={variant} {...args} variant={variant}>
-          {titles.slice(0, 2).map((t, i) => <AccordionItem key={i} id={String(i)} title={t}>{body}</AccordionItem>)}
+          {titles.slice(0, 2).map((t, i) => (
+            <AccordionItem key={i} id={String(i)} title={t}>
+              {body}
+            </AccordionItem>
+          ))}
         </Accordion>
       ))}
     </div>
@@ -49,8 +67,12 @@ export const Multiple: Story = { args: { allowsMultipleExpanded: true, defaultEx
 export const WithDisabledItem: Story = {
   render: (args) => (
     <Accordion {...args}>
-      <AccordionItem id="0" title="Available">{body}</AccordionItem>
-      <AccordionItem id="1" title="Disabled" isDisabled>{body}</AccordionItem>
+      <AccordionItem id="0" title="Available">
+        {body}
+      </AccordionItem>
+      <AccordionItem id="1" title="Disabled" isDisabled>
+        {body}
+      </AccordionItem>
     </Accordion>
   ),
 };
@@ -61,7 +83,9 @@ export const BouncyGroupedList: Story = {
   render: (args) => (
     <Accordion {...args}>
       {['Account', 'Cards', 'Payments', 'Security', 'Notifications'].map((t, i) => (
-        <AccordionItem key={t} id={String(i)} title={t}>{body}</AccordionItem>
+        <AccordionItem key={t} id={String(i)} title={t}>
+          {body}
+        </AccordionItem>
       ))}
     </Accordion>
   ),

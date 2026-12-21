@@ -6,10 +6,28 @@ const error = "TypeError: Cannot read properties of undefined (reading 'total')"
 const frames: StackFrame[] = [
   { fn: 'formatInvoice', file: 'app/lib/billing.ts', line: 42, column: 31, href: '#billing' },
   { fn: 'InvoiceRow', file: 'app/components/invoice-row.tsx', line: 18, column: 12, href: '#invoice-row' },
-  { fn: 'renderWithHooks', file: 'node_modules/react-dom/cjs/react-dom.development.js', line: 14985, column: 18, href: '#a' },
+  {
+    fn: 'renderWithHooks',
+    file: 'node_modules/react-dom/cjs/react-dom.development.js',
+    line: 14985,
+    column: 18,
+    href: '#a',
+  },
   { fn: 'beginWork', file: 'node_modules/react-dom/cjs/react-dom.development.js', line: 19049, column: 16, href: '#b' },
-  { fn: 'performUnitOfWork', file: 'node_modules/react-dom/cjs/react-dom.development.js', line: 22776, column: 12, href: '#c' },
-  { fn: 'workLoopSync', file: 'node_modules/react-dom/cjs/react-dom.development.js', line: 22707, column: 5, href: '#d' },
+  {
+    fn: 'performUnitOfWork',
+    file: 'node_modules/react-dom/cjs/react-dom.development.js',
+    line: 22776,
+    column: 12,
+    href: '#c',
+  },
+  {
+    fn: 'workLoopSync',
+    file: 'node_modules/react-dom/cjs/react-dom.development.js',
+    line: 22707,
+    column: 5,
+    href: '#d',
+  },
 ];
 
 const meta = {
@@ -17,7 +35,13 @@ const meta = {
   component: StackTrace,
   args: { error, frames, layout: 'list', defaultOpen: true },
   argTypes: { layout: { control: 'inline-radio', options: ['list', 'links'] }, frames: { control: false } },
-  decorators: [(Story) => <div className="w-384 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-384 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof StackTrace>;
 export default meta;
 type Story = StoryObj<typeof meta>;

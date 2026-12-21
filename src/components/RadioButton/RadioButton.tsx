@@ -28,7 +28,15 @@ const card =
   'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] data-selected:bg-[color-mix(in_srgb,var(--background-color-accent)_10%,var(--background-color-primary))] ' +
   'data-invalid:border-status-danger data-invalid:data-selected:shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] data-disabled:border-secondary data-disabled:bg-secondary data-disabled:shadow-none data-focus-visible:focus-ring data-invalid:data-focus-visible:shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
-export function RadioButton({ description, icon, layout = 'row', indicator = true, className, children, ...props }: RadioButtonProps) {
+export function RadioButton({
+  description,
+  icon,
+  layout = 'row',
+  indicator = true,
+  className,
+  children,
+  ...props
+}: RadioButtonProps) {
   return (
     <AriaRadio
       {...props}
@@ -39,7 +47,11 @@ export function RadioButton({ description, icon, layout = 'row', indicator = tru
       {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid }) => (
         <>
           {icon && (
-            <span className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-accent' : 'text-secondary'}`}>{icon}</span>
+            <span
+              className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-accent' : 'text-secondary'}`}
+            >
+              {icon}
+            </span>
           )}
           <span className={`flex min-w-0 flex-1 flex-col ${isDisabled ? 'text-disabled' : ''}`}>
             <span className={`text-p1 ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
@@ -64,15 +76,38 @@ export interface RadioButtonGroupProps extends AriaRadioGroupProps {
   layout?: 'grid';
 }
 
-export function RadioButtonGroup({ label, description, errorMessage, orientation = 'vertical', layout, className, children, ...props }: RadioButtonGroupProps) {
+export function RadioButtonGroup({
+  label,
+  description,
+  errorMessage,
+  orientation = 'vertical',
+  layout,
+  className,
+  children,
+  ...props
+}: RadioButtonGroupProps) {
   return (
-    <AriaRadioGroup {...props} orientation={orientation} className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}>
+    <AriaRadioGroup
+      {...props}
+      orientation={orientation}
+      className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}
+    >
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
-          <div className={layout === 'grid' ? 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-8' : `flex gap-8 ${orientation === 'vertical' ? 'flex-col' : 'flex-row [&>*]:flex-1'}`}>{kids}</div>
+          <div
+            className={
+              layout === 'grid'
+                ? 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-8'
+                : `flex gap-8 ${orientation === 'vertical' ? 'flex-col' : 'flex-row [&>*]:flex-1'}`
+            }
+          >
+            {kids}
+          </div>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </>
       ))}
     </AriaRadioGroup>

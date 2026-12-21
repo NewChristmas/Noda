@@ -5,7 +5,17 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Color/Color Field',
   component: ColorField,
-  args: { label: 'Brand color', defaultValue: '#0A6CD6', description: 'Hex, 6 digits', variant: 'outline', size: 'md', isRequired: false, isInvalid: false, isDisabled: false, errorMessage: 'Enter 6 hex digits' },
+  args: {
+    label: 'Brand color',
+    defaultValue: '#0A6CD6',
+    description: 'Hex, 6 digits',
+    variant: 'outline',
+    size: 'md',
+    isRequired: false,
+    isInvalid: false,
+    isDisabled: false,
+    errorMessage: 'Enter 6 hex digits',
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },

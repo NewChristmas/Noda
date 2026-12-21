@@ -19,7 +19,9 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-24">
-      {(['sm', 'md', 'lg', 'xl'] as SpinnerSize[]).map((size) => <Spinner key={size} size={size} color="accent" aria-label={`Loading ${size}`} />)}
+      {(['sm', 'md', 'lg', 'xl'] as SpinnerSize[]).map((size) => (
+        <Spinner key={size} size={size} color="accent" aria-label={`Loading ${size}`} />
+      ))}
     </div>
   ),
 };
@@ -27,7 +29,9 @@ export const Sizes: Story = {
 export const Colors: Story = {
   render: () => (
     <div className="flex items-center gap-24">
-      {(['current', 'accent', 'success', 'warning', 'danger'] as SpinnerColor[]).map((color) => <Spinner key={color} color={color} aria-label={`Loading ${color}`} />)}
+      {(['current', 'accent', 'success', 'warning', 'danger'] as SpinnerColor[]).map((color) => (
+        <Spinner key={color} color={color} aria-label={`Loading ${color}`} />
+      ))}
     </div>
   ),
 };

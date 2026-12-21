@@ -16,7 +16,13 @@ const meta = {
     legend: true,
   },
   argTypes: { data: { control: 'object' }, series: { control: 'object' }, valueFormatter: { control: false } },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof RadarChart>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -25,7 +31,10 @@ export const Playground: Story = {};
 
 export const TwoSeries: Story = {
   args: {
-    series: [{ key: 'october', name: 'October' }, { key: 'november', name: 'November' }],
+    series: [
+      { key: 'october', name: 'October' },
+      { key: 'november', name: 'November' },
+    ],
     label: 'October is strongest in groceries and shopping; November in cafes and health.',
   },
 };

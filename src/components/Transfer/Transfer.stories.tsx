@@ -27,9 +27,20 @@ export const Playground: Story = {};
 
 /** Compact, fully visible version for the docs Hero: narrow lists, no search, fewer items. */
 export const Preview: Story = {
-  args: { items: items.slice(0, 4).map((i) => ({ ...i, label: String(i.label).replace('Virtual card', 'Card').replace('Card ', '') })), defaultValue: [3], isSearchable: false, titles: ['From', 'To'] },
+  args: {
+    items: items
+      .slice(0, 4)
+      .map((i) => ({ ...i, label: String(i.label).replace('Virtual card', 'Card').replace('Card ', '') })),
+    defaultValue: [3],
+    isSearchable: false,
+    titles: ['From', 'To'],
+  },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 240 } } },
-  render: (args) => <div className="flex justify-center p-4"><Transfer {...args} className="gap-8! [&_section]:h-224! [&_section]:w-112!" /></div>,
+  render: (args) => (
+    <div className="flex justify-center p-4">
+      <Transfer {...args} className="gap-8! [&_section]:h-224! [&_section]:w-112!" />
+    </div>
+  ),
 };
 export const WithoutSearch: Story = { args: { isSearchable: false } };
 export const EmptyTarget: Story = { args: { defaultValue: [] } };

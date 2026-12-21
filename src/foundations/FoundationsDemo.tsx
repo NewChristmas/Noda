@@ -10,16 +10,22 @@ const block = (selector: string) => {
   return css.slice(i, css.indexOf('\n}', i));
 };
 const vars = (b: string, prefix: string) =>
-  [...b.matchAll(/--([\w-]+):\s*([^;]+);/g)].filter((m) => m[1].startsWith(prefix)).map((m) => [m[1], m[2].trim()] as const);
+  [...b.matchAll(/--([\w-]+):\s*([^;]+);/g)]
+    .filter((m) => m[1].startsWith(prefix))
+    .map((m) => [m[1], m[2].trim()] as const);
 const theme = block('@theme static');
 const dark = Object.fromEntries(vars(block('[data-theme="dark"], .dark'), ''));
 /** `var(--noda-blue-600)` → `blue-600`; anything else as written. */
-const short = (v = '—') => v.replace(/var\(--noda-([\w-]+)\)/g, '$1').replace(/color-mix\(in srgb, (\S+) (\d+%), transparent\)/, '$1 at $2');
+const short = (v = '—') =>
+  v.replace(/var\(--noda-([\w-]+)\)/g, '$1').replace(/color-mix\(in srgb, (\S+) (\d+%), transparent\)/, '$1 at $2');
 
 function Swatch({ value, mode }: { value: string; mode: 'light' | 'dark' }) {
   return (
     <span data-theme={mode} className="inline-flex size-32 shrink-0 rounded-8 bg-primary p-4">
-      <span className="size-full rounded-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_12%,transparent)]" style={{ background: value, color: 'var(--text-color-primary)' }} />
+      <span
+        className="size-full rounded-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_12%,transparent)]"
+        style={{ background: value, color: 'var(--text-color-primary)' }}
+      />
     </span>
   );
 }
@@ -40,7 +46,15 @@ export function SemanticColors({ group }: { group: keyof typeof groups }) {
       kinds={['text', 'text', 'text', 'muted', 'muted']}
       rows={vars(theme, `${group}-`).map(([name, value]) => {
         const v = `var(--${name})`;
-        return [<Swatch value={v} mode="light" />, <Swatch value={v} mode="dark" />, <span className="whitespace-nowrap"><Token>{cls + name.slice(group.length + 1)}</Token></span>, short(value), short(dark[name])];
+        return [
+          <Swatch value={v} mode="light" />,
+          <Swatch value={v} mode="dark" />,
+          <span className="whitespace-nowrap">
+            <Token>{cls + name.slice(group.length + 1)}</Token>
+          </span>,
+          short(value),
+          short(dark[name]),
+        ];
       })}
     />
   );
@@ -56,9 +70,16 @@ export function Palette() {
         <div key={hue} className="flex items-center gap-12">
           <span className="w-80 shrink-0 text-p2 text-secondary">{hue}</span>
           <div className="flex flex-1 gap-4">
-            {prims.filter(([n]) => n.replace(/^noda-|-\d+$/g, '') === hue).map(([n, v]) => (
-              <span key={n} title={`${n.slice(5)} ${v}`} className="h-40 flex-1 rounded-8 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_8%,transparent)]" style={{ background: v }} />
-            ))}
+            {prims
+              .filter(([n]) => n.replace(/^noda-|-\d+$/g, '') === hue)
+              .map(([n, v]) => (
+                <span
+                  key={n}
+                  title={`${n.slice(5)} ${v}`}
+                  className="h-40 flex-1 rounded-8 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_8%,transparent)]"
+                  style={{ background: v }}
+                />
+              ))}
           </div>
         </div>
       ))}
@@ -75,7 +96,11 @@ export function TypeScale() {
       kinds={['text', 'token', 'muted', 'muted']}
       rows={styles.map(([n, size]) => {
         const get = (k: string) => vars(theme, `${n}--${k}`)[0]?.[1];
-        const sample = <span className={`${n} ${n.startsWith('text-h') ? 'font-heading' : ''} text-primary`}>{n.startsWith('text-h') ? 'Payments' : 'Paid to Coffee Lab, $12.40'}</span>;
+        const sample = (
+          <span className={`${n} ${n.startsWith('text-h') ? 'font-heading' : ''} text-primary`}>
+            {n.startsWith('text-h') ? 'Payments' : 'Paid to Coffee Lab, $12.40'}
+          </span>
+        );
         return [sample, n, `${size} / ${get('line-height')}`, get('font-weight') ?? '400'];
       })}
     />
@@ -89,7 +114,12 @@ export function SpacingScale() {
     <DocTable
       head={['Step', 'Figma', 'Class', 'Size']}
       kinds={['text', 'token', 'token', 'text']}
-      rows={spacing.map((s) => [`${s}`, `spacing/${s}`, `p-${s}, gap-${s}`, <span className="block h-12 rounded-2 bg-(--noda-neutral-900)" style={{ width: Math.max(s, 1) * 2 }} />])}
+      rows={spacing.map((s) => [
+        `${s}`,
+        `spacing/${s}`,
+        `p-${s}, gap-${s}`,
+        <span className="block h-12 rounded-2 bg-(--noda-neutral-900)" style={{ width: Math.max(s, 1) * 2 }} />,
+      ])}
     />
   );
 }
@@ -97,13 +127,15 @@ export function SpacingScale() {
 export function RadiusScale() {
   return (
     <div className="sb-unstyled grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-16">
-      {vars(theme, 'radius-').filter(([n]) => n !== 'radius-*').map(([n, v]) => (
-        <div key={n} className="flex flex-col gap-8">
-          <span className="h-64 border border-primary bg-secondary" style={{ borderRadius: `min(${v}, 32px)` }} />
-          <Token>{n.replace('radius-', 'rounded-')}</Token>
-          <span className="text-p3 text-tertiary">{v === '9999px' ? 'full' : v}</span>
-        </div>
-      ))}
+      {vars(theme, 'radius-')
+        .filter(([n]) => n !== 'radius-*')
+        .map(([n, v]) => (
+          <div key={n} className="flex flex-col gap-8">
+            <span className="h-64 border border-primary bg-secondary" style={{ borderRadius: `min(${v}, 32px)` }} />
+            <Token>{n.replace('radius-', 'rounded-')}</Token>
+            <span className="text-p3 text-tertiary">{v === '9999px' ? 'full' : v}</span>
+          </div>
+        ))}
     </div>
   );
 }
@@ -111,12 +143,14 @@ export function RadiusScale() {
 export function ElevationLevels() {
   return (
     <div className="sb-unstyled grid grid-cols-2 gap-24 rounded-24 bg-secondary p-32 md:grid-cols-4">
-      {vars(theme, 'shadow-').filter(([n]) => n !== 'shadow-*').map(([n]) => (
-        <div key={n} className={`flex h-112 flex-col justify-end gap-4 rounded-16 bg-primary p-16 ${n}`}>
-          <span className="text-p2 font-medium text-primary">Level {n.slice(7)}</span>
-          <Token>{n}</Token>
-        </div>
-      ))}
+      {vars(theme, 'shadow-')
+        .filter(([n]) => n !== 'shadow-*')
+        .map(([n]) => (
+          <div key={n} className={`flex h-112 flex-col justify-end gap-4 rounded-16 bg-primary p-16 ${n}`}>
+            <span className="text-p2 font-medium text-primary">Level {n.slice(7)}</span>
+            <Token>{n}</Token>
+          </div>
+        ))}
     </div>
   );
 }
@@ -145,7 +179,9 @@ export function Mapping({ figma, code }: { figma: string; code: string }) {
   return (
     <span className="sb-unstyled inline-flex items-center gap-8 font-code text-p2">
       <span className="text-secondary">{figma}</span>
-      <span aria-hidden className="text-tertiary">→</span>
+      <span aria-hidden className="text-tertiary">
+        →
+      </span>
       <span className="text-primary">{code}</span>
     </span>
   );

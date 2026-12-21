@@ -5,7 +5,15 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Buttons/Emoji Reaction Button',
   component: EmojiReactionButton,
-  args: { emoji: '👍', count: 12, 'aria-label': 'Thumbs up, 12 reactions', size: 'md', isSelected: undefined, isReadOnly: false, isDisabled: false },
+  args: {
+    emoji: '👍',
+    count: 12,
+    'aria-label': 'Thumbs up, 12 reactions',
+    size: 'md',
+    isSelected: undefined,
+    isReadOnly: false,
+    isDisabled: false,
+  },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     isSelected: { control: 'boolean' },

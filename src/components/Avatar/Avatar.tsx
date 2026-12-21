@@ -1,4 +1,14 @@
-import { Children, cloneElement, isValidElement, useEffect, useState, type CSSProperties, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { User } from 'lucevias';
 
 export type AvatarShape = 'circle' | 'square';
@@ -17,14 +27,62 @@ const colors: Record<AvatarColor, string> = {
 
 // Square radius per size comes from the shape tokens, so data-shape restyles it; circle is always full.
 const sizes: Record<AvatarSize, { box: string; square: string; text: string; icon: string; dot: string }> = {
-  20: { box: 'size-20', square: 'rounded-(--shape-avatar-container-20)', text: 'text-c4', icon: '[&_svg]:size-10', dot: 'size-8' },
-  24: { box: 'size-24', square: 'rounded-(--shape-avatar-container-24)', text: 'text-c3', icon: '[&_svg]:size-12', dot: 'size-8' },
-  32: { box: 'size-32', square: 'rounded-(--shape-avatar-container-32)', text: 'text-c2', icon: '[&_svg]:size-16', dot: 'size-12' },
-  40: { box: 'size-40', square: 'rounded-(--shape-avatar-container-40)', text: 'text-c1', icon: '[&_svg]:size-20', dot: 'size-12' },
-  48: { box: 'size-48', square: 'rounded-(--shape-avatar-container-48)', text: 'text-p1 font-medium', icon: '[&_svg]:size-24', dot: 'size-12' },
-  56: { box: 'size-56', square: 'rounded-(--shape-avatar-container-56)', text: 'font-heading text-h4', icon: '[&_svg]:size-28', dot: 'size-16' },
-  72: { box: 'size-72', square: 'rounded-(--shape-avatar-container-72)', text: 'font-heading text-h3', icon: '[&_svg]:size-36', dot: 'size-16' },
-  96: { box: 'size-96', square: 'rounded-(--shape-avatar-container-96)', text: 'font-heading text-h1', icon: '[&_svg]:size-48', dot: 'size-20' },
+  20: {
+    box: 'size-20',
+    square: 'rounded-(--shape-avatar-container-20)',
+    text: 'text-c4',
+    icon: '[&_svg]:size-10',
+    dot: 'size-8',
+  },
+  24: {
+    box: 'size-24',
+    square: 'rounded-(--shape-avatar-container-24)',
+    text: 'text-c3',
+    icon: '[&_svg]:size-12',
+    dot: 'size-8',
+  },
+  32: {
+    box: 'size-32',
+    square: 'rounded-(--shape-avatar-container-32)',
+    text: 'text-c2',
+    icon: '[&_svg]:size-16',
+    dot: 'size-12',
+  },
+  40: {
+    box: 'size-40',
+    square: 'rounded-(--shape-avatar-container-40)',
+    text: 'text-c1',
+    icon: '[&_svg]:size-20',
+    dot: 'size-12',
+  },
+  48: {
+    box: 'size-48',
+    square: 'rounded-(--shape-avatar-container-48)',
+    text: 'text-p1 font-medium',
+    icon: '[&_svg]:size-24',
+    dot: 'size-12',
+  },
+  56: {
+    box: 'size-56',
+    square: 'rounded-(--shape-avatar-container-56)',
+    text: 'font-heading text-h4',
+    icon: '[&_svg]:size-28',
+    dot: 'size-16',
+  },
+  72: {
+    box: 'size-72',
+    square: 'rounded-(--shape-avatar-container-72)',
+    text: 'font-heading text-h3',
+    icon: '[&_svg]:size-36',
+    dot: 'size-16',
+  },
+  96: {
+    box: 'size-96',
+    square: 'rounded-(--shape-avatar-container-96)',
+    text: 'font-heading text-h1',
+    icon: '[&_svg]:size-48',
+    dot: 'size-20',
+  },
 };
 
 const statuses: Record<AvatarStatus, string> = {
@@ -54,7 +112,17 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'colo
   status?: AvatarStatus;
 }
 
-export function Avatar({ src, name, icon, shape = 'circle', color = 'default', size = 40, status, className, ...props }: AvatarProps) {
+export function Avatar({
+  src,
+  name,
+  icon,
+  shape = 'circle',
+  color = 'default',
+  size = 40,
+  status,
+  className,
+  ...props
+}: AvatarProps) {
   const [failed, setFailed] = useState(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new image source gets a fresh load attempt.
   useEffect(() => setFailed(false), [src]);
@@ -75,9 +143,19 @@ export function Avatar({ src, name, icon, shape = 'circle', color = 'default', s
         aria-hidden
         className={`flex size-full select-none items-center justify-center overflow-hidden ${radius} ${showImage ? 'border border-secondary' : `${colors[color]} ${s.text} ${s.icon}`}`}
       >
-        {showImage ? <img src={src} alt="" onError={() => setFailed(true)} className="size-full object-cover" /> : initials || icon || <User />}
+        {showImage ? (
+          <img src={src} alt="" onError={() => setFailed(true)} className="size-full object-cover" />
+        ) : (
+          initials || icon || <User />
+        )}
       </span>
-      {status && <span aria-hidden data-status={status} className={`absolute right-0 bottom-0 rounded-full border-2 border-surface ${s.dot} ${statuses[status]}`} />}
+      {status && (
+        <span
+          aria-hidden
+          data-status={status}
+          className={`absolute right-0 bottom-0 rounded-full border-2 border-surface ${s.dot} ${statuses[status]}`}
+        />
+      )}
     </span>
   );
 }
@@ -105,7 +183,14 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   'aria-label'?: string;
 }
 
-export function AvatarGroup({ size = 32, max, renderCount = (n) => `+${n}`, children, className, ...props }: AvatarGroupProps) {
+export function AvatarGroup({
+  size = 32,
+  max,
+  renderCount = (n) => `+${n}`,
+  children,
+  className,
+  ...props
+}: AvatarGroupProps) {
   const all = Children.toArray(children).filter(isValidElement) as ReactElement<AvatarProps>[];
   const shown = max === undefined ? all : all.slice(0, max);
   const hidden = all.length - shown.length;
@@ -113,7 +198,14 @@ export function AvatarGroup({ size = 32, max, renderCount = (n) => `+${n}`, chil
   return (
     <div aria-label={`${all.length} people`} {...props} role="group" className={`inline-flex ${className ?? ''}`}>
       {shown.map((a, i) =>
-        cloneElement(a, { size, style: { ...(i < last ? cutout(size) : {}), ...(i > 0 ? { marginInlineStart: -overlap[size] } : {}), ...a.props.style } }),
+        cloneElement(a, {
+          size,
+          style: {
+            ...(i < last ? cutout(size) : {}),
+            ...(i > 0 ? { marginInlineStart: -overlap[size] } : {}),
+            ...a.props.style,
+          },
+        }),
       )}
       {hidden > 0 && (
         <span

@@ -1,5 +1,12 @@
 import { useMemo, useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 import { useShaderPointer } from '../ShaderBackground/useShaderPointer';
 
 const FRAGMENT = `${SHADER_HEADER}${SHADER_NOISE}
@@ -131,5 +138,14 @@ export function Drape({
   };
 
   const fallback = `linear-gradient(120deg, ${backgroundColor} 20%, ${colors[2] ?? colors[0]} 55%, ${backgroundColor} 85%)`;
-  return <ShaderBackground {...props} containerRef={box} wakeRef={wake} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      containerRef={box}
+      wakeRef={wake}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

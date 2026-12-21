@@ -44,8 +44,12 @@ function Roll({ text }: { text: string }) {
   return (
     <span className="relative inline-flex overflow-hidden align-bottom">
       <span className="sr-only">{text}</span>
-      <span aria-hidden className="inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
-      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
+      <span aria-hidden className="inline-flex">
+        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
+      </span>
+      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">
+        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
+      </span>
     </span>
   );
 }
@@ -74,5 +78,9 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
 
 /** Figma "Start icon" / "End icon": a decorative icon with a 4 px gap to the label. */
 Link.Icon = function LinkIcon({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="mx-4 inline-block align-text-bottom first:ml-0 last:mr-0">{children}</span>;
+  return (
+    <span aria-hidden className="mx-4 inline-block align-text-bottom first:ml-0 last:mr-0">
+      {children}
+    </span>
+  );
 };

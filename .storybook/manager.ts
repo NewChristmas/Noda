@@ -10,7 +10,8 @@ addons.setConfig({
 
 // The shell follows the Theme toolbar switch, so the sidebar and the page are never in two different themes.
 addons.register('noda/theme', (api) => {
-  const apply = ({ globals }: { globals?: { theme?: string } }) => api.setOptions({ theme: globals?.theme === 'dark' ? dark : light });
+  const apply = ({ globals }: { globals?: { theme?: string } }) =>
+    api.setOptions({ theme: globals?.theme === 'dark' ? dark : light });
   api.on(SET_GLOBALS, apply);
   api.on(GLOBALS_UPDATED, apply);
 });

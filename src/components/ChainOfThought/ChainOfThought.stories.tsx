@@ -3,7 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowUpRight, Globe } from 'lucevias';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Trace, TraceIcon, TraceLine, TraceTitle } from '../Trace/Trace';
-import { ChainOfThought, ChainOfThoughtSearchResult, ChainOfThoughtSearchResults, ChainOfThoughtStep } from './ChainOfThought';
+import {
+  ChainOfThought,
+  ChainOfThoughtSearchResult,
+  ChainOfThoughtSearchResults,
+  ChainOfThoughtStep,
+} from './ChainOfThought';
 import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
@@ -14,7 +19,13 @@ const meta = {
     status: { control: 'inline-radio', options: ['complete', 'running', 'error'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ChainOfThought>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -26,9 +37,16 @@ const files = ['next.config.ts', 'scripts/optimize-images.ts'];
 const WebLink = ({ title }: { title: string }) => (
   <a href="https://nextjs.org" target="_blank" rel="noreferrer">
     <TraceLine>
-      <TraceIcon><Globe /></TraceIcon>
-      <TraceTitle>{title}<span className="sr-only"> (opens in a new tab)</span></TraceTitle>
-      <TraceIcon><ArrowUpRight /></TraceIcon>
+      <TraceIcon>
+        <Globe />
+      </TraceIcon>
+      <TraceTitle>
+        {title}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </TraceTitle>
+      <TraceIcon>
+        <ArrowUpRight />
+      </TraceIcon>
     </TraceLine>
   </a>
 );
@@ -47,15 +65,32 @@ const Steps = () => (
     </ChainOfThoughtStep>
     <ChainOfThoughtStep title="Searched the code for cacheKey" defaultOpen>
       <ChainOfThoughtSearchResults>
-        {files.map((f) => <ChainOfThoughtSearchResult key={f} className="font-code">{f}</ChainOfThoughtSearchResult>)}
+        {files.map((f) => (
+          <ChainOfThoughtSearchResult key={f} className="font-code">
+            {f}
+          </ChainOfThoughtSearchResult>
+        ))}
       </ChainOfThoughtSearchResults>
     </ChainOfThoughtStep>
   </>
 );
 
-export const Playground: Story = { render: (args) => <ChainOfThought {...args}><Steps /></ChainOfThought> };
+export const Playground: Story = {
+  render: (args) => (
+    <ChainOfThought {...args}>
+      <Steps />
+    </ChainOfThought>
+  ),
+};
 
-export const Collapsed: Story = { args: { defaultOpen: false }, render: (args) => <ChainOfThought {...args}><Steps /></ChainOfThought> };
+export const Collapsed: Story = {
+  args: { defaultOpen: false },
+  render: (args) => (
+    <ChainOfThought {...args}>
+      <Steps />
+    </ChainOfThought>
+  ),
+};
 
 export const Running: Story = {
   args: { status: 'running', title: 'Researching' },
@@ -85,7 +120,9 @@ export const SearchResults: Story = {
     <ChainOfThought {...args}>
       <ChainOfThoughtStep title="Searched the web for cacheKey" defaultOpen>
         <ChainOfThoughtSearchResults>
-          {hosts.map((h) => <ChainOfThoughtSearchResult key={h}>{h}</ChainOfThoughtSearchResult>)}
+          {hosts.map((h) => (
+            <ChainOfThoughtSearchResult key={h}>{h}</ChainOfThoughtSearchResult>
+          ))}
         </ChainOfThoughtSearchResults>
       </ChainOfThoughtStep>
     </ChainOfThought>
@@ -97,7 +134,12 @@ export const Controlled: Story = {
   render: () => {
     const [open, setOpen] = useState(true);
     return (
-      <ChainOfThought open={open} onOpenChange={setOpen} title={open ? 'Researching' : 'Researched in 3 steps'} status={open ? 'running' : undefined}>
+      <ChainOfThought
+        open={open}
+        onOpenChange={setOpen}
+        title={open ? 'Researching' : 'Researched in 3 steps'}
+        status={open ? 'running' : undefined}
+      >
         <Steps />
       </ChainOfThought>
     );

@@ -31,7 +31,12 @@ export const Sizes: Story = {
 };
 
 export const Invalid: Story = {
-  args: { defaultValue: '123456', isInvalid: true, description: undefined, errorMessage: 'The code is wrong. Check it and try again.' },
+  args: {
+    defaultValue: '123456',
+    isInvalid: true,
+    description: undefined,
+    errorMessage: 'The code is wrong. Check it and try again.',
+  },
 };
 
 export const Disabled: Story = { args: { defaultValue: '1234', isDisabled: true } };

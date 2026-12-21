@@ -12,7 +12,13 @@ const meta = {
     variant: { control: 'inline-radio', options: ['default', 'ghost'] },
     isDisabled: { control: 'boolean' },
   },
-  decorators: [(Story) => <div className="w-320 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SegmentedControl>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -45,10 +51,18 @@ export const AllVariants: Story = {
     <div className="flex w-320 flex-col gap-16">
       {(['default', 'ghost'] as SegmentedControlVariant[]).flatMap((variant) =>
         (['sm', 'md', 'lg'] as SegmentedControlSize[]).map((size) => (
-          <SegmentedControl key={variant + size} variant={variant} size={size} aria-label={`${variant} ${size}`} defaultSelectedKey="day">
+          <SegmentedControl
+            key={variant + size}
+            variant={variant}
+            size={size}
+            aria-label={`${variant} ${size}`}
+            defaultSelectedKey="day"
+          >
             <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
             <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
-            <SegmentedControl.Item value="month" isDisabled>Month</SegmentedControl.Item>
+            <SegmentedControl.Item value="month" isDisabled>
+              Month
+            </SegmentedControl.Item>
           </SegmentedControl>
         )),
       )}
@@ -60,8 +74,12 @@ export const IconOnly: Story = {
   args: { defaultSelectedKey: 'list', 'aria-label': 'Layout' },
   render: (args) => (
     <SegmentedControl {...args}>
-      <SegmentedControl.Item value="list" aria-label="List"><ListBullets aria-hidden /></SegmentedControl.Item>
-      <SegmentedControl.Item value="grid" aria-label="Grid"><GridFour aria-hidden /></SegmentedControl.Item>
+      <SegmentedControl.Item value="list" aria-label="List">
+        <ListBullets aria-hidden />
+      </SegmentedControl.Item>
+      <SegmentedControl.Item value="grid" aria-label="Grid">
+        <GridFour aria-hidden />
+      </SegmentedControl.Item>
     </SegmentedControl>
   ),
 };
@@ -69,8 +87,14 @@ export const IconOnly: Story = {
 export const WithIcons: Story = {
   render: (args) => (
     <SegmentedControl {...args} defaultSelectedKey="list">
-      <SegmentedControl.Item value="list"><ListBullets aria-hidden />List</SegmentedControl.Item>
-      <SegmentedControl.Item value="grid"><GridFour aria-hidden />Grid</SegmentedControl.Item>
+      <SegmentedControl.Item value="list">
+        <ListBullets aria-hidden />
+        List
+      </SegmentedControl.Item>
+      <SegmentedControl.Item value="grid">
+        <GridFour aria-hidden />
+        Grid
+      </SegmentedControl.Item>
     </SegmentedControl>
   ),
 };

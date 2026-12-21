@@ -8,13 +8,34 @@ import { Agenda, type AgendaEventData } from './Agenda';
 const NOW = new CalendarDateTime(2026, 5, 13, 10, 30);
 const DATE = new CalendarDate(2026, 5, 13);
 const d = (day: number, h: number, m = 0) => new CalendarDateTime(2026, 5, day, h, m);
-const timed = (id: string, title: string, day: number, h: number, m: number, eh: number, em: number, extra: Partial<AgendaEventData> = {}): AgendaEventData =>
-  ({ id, title, start: d(day, h, m), end: d(day, eh, em), ...extra });
+const timed = (
+  id: string,
+  title: string,
+  day: number,
+  h: number,
+  m: number,
+  eh: number,
+  em: number,
+  extra: Partial<AgendaEventData> = {},
+): AgendaEventData => ({ id, title, start: d(day, h, m), end: d(day, eh, em), ...extra });
 
 const events: AgendaEventData[] = [
   { id: 'release', title: 'Release v2.4', start: new CalendarDate(2026, 5, 11), end: new CalendarDate(2026, 5, 11) },
-  { id: 'travel', title: 'Travel', start: new CalendarDate(2026, 5, 12), end: new CalendarDate(2026, 5, 13), color: 'orange', status: 'unconfirmed' },
-  { id: 'offsite', title: 'Company offsite', start: new CalendarDate(2026, 5, 14), end: new CalendarDate(2026, 5, 15), color: 'green' },
+  {
+    id: 'travel',
+    title: 'Travel',
+    start: new CalendarDate(2026, 5, 12),
+    end: new CalendarDate(2026, 5, 13),
+    color: 'orange',
+    status: 'unconfirmed',
+  },
+  {
+    id: 'offsite',
+    title: 'Company offsite',
+    start: new CalendarDate(2026, 5, 14),
+    end: new CalendarDate(2026, 5, 15),
+    color: 'green',
+  },
   ...[11, 12, 13, 14].map((day) => timed(`standup-${day}`, 'Standup', day, 9, 0, 9, 30)),
   timed('review', 'Design review', 11, 10, 0, 11, 30, { color: 'purple' }),
   timed('lunch-ana', 'Lunch with Ana', 12, 12, 0, 13, 0, { color: 'green' }),
@@ -33,7 +54,18 @@ const meta = {
   title: 'Date & Time/Agenda',
   component: Agenda,
   parameters: { layout: 'padded' },
-  args: { events, now: NOW, defaultDate: DATE, defaultView: 'week', AllDaySection: true, showCurrentTime: true, firstDayOfWeek: 'mon', startHour: 8, maxEventsPerCell: 2, 'aria-label': 'Team calendar' },
+  args: {
+    events,
+    now: NOW,
+    defaultDate: DATE,
+    defaultView: 'week',
+    AllDaySection: true,
+    showCurrentTime: true,
+    firstDayOfWeek: 'mon',
+    startHour: 8,
+    maxEventsPerCell: 2,
+    'aria-label': 'Team calendar',
+  },
   argTypes: {
     view: { control: 'inline-radio', options: ['day', 'week', 'month'] },
     defaultView: { control: 'inline-radio', options: ['day', 'week', 'month'] },
@@ -44,7 +76,13 @@ const meta = {
     defaultDate: { control: false },
     selectedEventId: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><Story /></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <Story />
+      </I18nProvider>
+    ),
+  ],
 } satisfies Meta<typeof Agenda>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -75,7 +113,11 @@ export const Playground: Story = { args: { selectedEventId: 'sprint' }, render: 
 /** Docs preview: the day view, scaled down so the whole agenda fits the frame. */
 export const Preview: Story = {
   args: { defaultView: 'day', selectedEventId: 'sprint' },
-  render: (args) => <div style={{ zoom: 0.65, width: 640 }}><Agenda {...args} /></div>,
+  render: (args) => (
+    <div style={{ zoom: 0.65, width: 640 }}>
+      <Agenda {...args} />
+    </div>
+  ),
 };
 export const Day: Story = { args: { defaultView: 'day', selectedEventId: 'sprint' } };
 export const Week: Story = { args: { selectedEventId: 'sprint' } };
@@ -108,7 +150,14 @@ export const KeyboardEditing: Story = {
   args: { defaultView: 'day', defaultDate: DATE },
   render: (args) => {
     const [list, setList] = useState(events);
-    return <Agenda {...args} events={list} onEventDelete={(id) => setList((l) => l.filter((e) => e.id !== id))} onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))} />;
+    return (
+      <Agenda
+        {...args}
+        events={list}
+        onEventDelete={(id) => setList((l) => l.filter((e) => e.id !== id))}
+        onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))}
+      />
+    );
   },
 };
 
@@ -117,7 +166,9 @@ export const DragAndDrop: Story = {
   args: { defaultView: 'week', defaultDate: DATE },
   render: (args) => {
     const [list, setList] = useState(events);
-    return <Agenda {...args} events={list} onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))} />;
+    return (
+      <Agenda {...args} events={list} onEventChange={(ev) => setList((l) => l.map((e) => (e.id === ev.id ? ev : e)))} />
+    );
   },
 };
 
@@ -134,7 +185,10 @@ export const AddingEventsInteraction: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(c.getByRole('button', { name: 'New event' }));
-    await expect(c.getByRole('button', { name: /New event, 10:30\sAM to 11:30\sAM/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(c.getByRole('button', { name: /New event, 10:30\sAM to 11:30\sAM/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   },
 };
 

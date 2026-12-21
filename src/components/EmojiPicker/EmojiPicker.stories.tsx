@@ -11,9 +11,18 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     isOpen: { control: 'boolean' },
     isDisabled: { control: 'boolean' },
-    defaultSkinTone: { control: 'select', options: ['default', 'light', 'medium-light', 'medium', 'medium-dark', 'dark'] },
+    defaultSkinTone: {
+      control: 'select',
+      options: ['default', 'light', 'medium-light', 'medium', 'medium-dark', 'dark'],
+    },
   },
-  decorators: [(Story) => <div className="flex min-h-320 items-start p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-320 items-start p-24">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 560 } } },
 } satisfies Meta<typeof EmojiPicker>;
 export default meta;
@@ -24,7 +33,10 @@ export const Playground: Story = {};
 export const Open: Story = { args: { defaultOpen: true } };
 export const Chosen: Story = { args: { defaultValue: '🎉' } };
 export const Small: Story = { args: { defaultOpen: true, size: 'sm' } };
-export const Large: Story = { args: { defaultOpen: true, size: 'lg' }, parameters: { docs: { story: { inline: false, iframeHeight: 680 } } } };
+export const Large: Story = {
+  args: { defaultOpen: true, size: 'lg' },
+  parameters: { docs: { story: { inline: false, iframeHeight: 680 } } },
+};
 export const Disabled: Story = { args: { isDisabled: true } };
 export const RecentlyUsed: Story = { args: { defaultOpen: true, recent: ['👍', '🎉', '❤️'] } };
 

@@ -80,9 +80,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "src/foundations/**"
-      ],
+      "includes": ["src/foundations/**"],
       "linter": {
         "rules": {
           "correctness": {

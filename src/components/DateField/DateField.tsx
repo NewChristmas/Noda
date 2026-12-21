@@ -83,24 +83,39 @@ export interface DateFieldBodyProps extends Omit<DateFieldChromeProps, 'classNam
 
 /** Label, field chrome (Input.tsx shell), segments, end icon, helper text. */
 export function DateFieldBody({
-  label, labelInfo, description, errorMessage, isOptional, variant = 'outline', size = 'md', endContent, fieldRadius,
-  isRequired, isInvalid, isDisabled, isolateChrome, chromeRef, children,
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  endContent,
+  fieldRadius,
+  isRequired,
+  isInvalid,
+  isDisabled,
+  isolateChrome,
+  chromeRef,
+  children,
 }: DateFieldBodyProps) {
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
   const inherited = useContext(GroupContext);
-  const inner = isolateChrome ? (
-    <GroupContext.Provider value={inherited}>{children}</GroupContext.Provider>
-  ) : (
-    children
-  );
+  const inner = isolateChrome ? <GroupContext.Provider value={inherited}>{children}</GroupContext.Provider> : children;
   const chrome = (
     <Group
       ref={chromeRef}
       isInvalid={isInvalid}
       isDisabled={isDisabled}
       className={[
-        fieldBase, 'items-center', variant !== 'underlined' && `${px} ${fieldRadius}`, h, s.icon, s.text, fieldVariants[variant],
+        fieldBase,
+        'items-center',
+        variant !== 'underlined' && `${px} ${fieldRadius}`,
+        h,
+        s.icon,
+        s.text,
+        fieldVariants[variant],
       ].join(' ')}
     >
       <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled">{inner}</div>
@@ -116,17 +131,29 @@ export function DateFieldBody({
       )}
       {isolateChrome ? <GroupContext.Provider value={null}>{chrome}</GroupContext.Provider> : chrome}
       {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <HelperText type="error" size="sm">
+        {errorMessage}
+      </HelperText>
     </>
   );
 }
 
 export interface DateFieldProps<T extends DateValue = DateValue>
-  extends Omit<AriaDateFieldProps<T>, 'children' | 'className'>, DateFieldChromeProps {}
+  extends Omit<AriaDateFieldProps<T>, 'children' | 'className'>,
+    DateFieldChromeProps {}
 
 /** Figma Date Field: the Text Field frame with the value split into day, month and year segments. */
 export function DateField<T extends DateValue>({
-  label, labelInfo, description, errorMessage, isOptional, variant, size, endContent, className, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant,
+  size,
+  endContent,
+  className,
+  ...props
 }: DateFieldProps<T>) {
   return (
     <AriaDateField shouldForceLeadingZeros {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>

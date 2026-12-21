@@ -7,7 +7,9 @@ import { Progress } from '../Progress/Progress';
 /** 135 → "2:15"; 3725 → "1:02:05". */
 export function formatMediaTime(s: number) {
   if (!Number.isFinite(s) || s < 0) s = 0;
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+  const h = Math.floor(s / 3600),
+    m = Math.floor((s % 3600) / 60),
+    sec = Math.floor(s % 60);
   const mm = h ? String(m).padStart(2, '0') : String(m);
   return `${h ? `${h}:` : ''}${mm}:${String(sec).padStart(2, '0')}`;
 }
@@ -22,7 +24,13 @@ export interface MediaSeekBarProps {
 }
 
 /** 4 px seek track from Figma Progress Bar sm, with a thumb that appears on hover and focus. Shared by Audio and Video Player. */
-export function MediaSeekBar({ value, duration, onSeek, tone = 'default', 'aria-label': label = 'Seek' }: MediaSeekBarProps) {
+export function MediaSeekBar({
+  value,
+  duration,
+  onSeek,
+  tone = 'default',
+  'aria-label': label = 'Seek',
+}: MediaSeekBarProps) {
   const inv = tone === 'inverse';
   // The slider snaps its value to `step` (1 s for the arrow keys); draw fill and thumb from the exact time so they move smoothly.
   const pct = `${duration ? Math.min(value / duration, 1) * 100 : 0}%`;
@@ -40,7 +48,9 @@ export function MediaSeekBar({ value, duration, onSeek, tone = 'default', 'aria-
       <SliderTrack className="relative flex h-16 w-full items-center">
         {() => (
           <>
-            <div className={`h-4 w-full overflow-hidden rounded-full ${inv ? 'bg-(--noda-neutral-50)/32' : 'bg-(--border-color-primary)'}`}>
+            <div
+              className={`h-4 w-full overflow-hidden rounded-full ${inv ? 'bg-(--noda-neutral-50)/32' : 'bg-(--border-color-primary)'}`}
+            >
               <div className={`h-full ${inv ? 'bg-(--noda-neutral-50)' : 'bg-accent'}`} style={{ width: pct }} />
             </div>
             <SliderThumb
@@ -75,7 +85,10 @@ export function useMediaState(ref: React.RefObject<HTMLMediaElement | null>) {
       timeupdate: () => setTime(el.currentTime),
       durationchange: () => setDuration(el.duration),
       loadedmetadata: () => setDuration(el.duration),
-      play: () => { claimPlayback(el); setPlaying(true); },
+      play: () => {
+        claimPlayback(el);
+        setPlaying(true);
+      },
       pause: () => setPlaying(false),
       ended: () => setPlaying(false),
       waiting: () => setLoading(true),
@@ -84,19 +97,36 @@ export function useMediaState(ref: React.RefObject<HTMLMediaElement | null>) {
     };
     for (const [k, f] of Object.entries(on)) el.addEventListener(k, f);
     if (el.readyState >= 1) setDuration(el.duration);
-    return () => { for (const [k, f] of Object.entries(on)) el.removeEventListener(k, f); };
+    return () => {
+      for (const [k, f] of Object.entries(on)) el.removeEventListener(k, f);
+    };
   }, [ref]);
   // timeupdate fires only ~4 times a second, so the bar jumps; while playing, read the time every frame instead.
   useEffect(() => {
     const el = ref.current;
     if (!el || !isPlaying) return;
     let id = 0;
-    const tick = () => { setTime(el.currentTime); id = requestAnimationFrame(tick); };
+    const tick = () => {
+      setTime(el.currentTime);
+      id = requestAnimationFrame(tick);
+    };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
   }, [ref, isPlaying]);
-  const toggle = () => { const el = ref.current; if (!el) return; if (el.paused) { setLoading(el.readyState < 3); void el.play().catch(() => setLoading(false)); } else el.pause(); };
-  const seek = (t: number) => { if (ref.current) { ref.current.currentTime = t; setTime(t); } };
+  const toggle = () => {
+    const el = ref.current;
+    if (!el) return;
+    if (el.paused) {
+      setLoading(el.readyState < 3);
+      void el.play().catch(() => setLoading(false));
+    } else el.pause();
+  };
+  const seek = (t: number) => {
+    if (ref.current) {
+      ref.current.currentTime = t;
+      setTime(t);
+    }
+  };
   return { time, duration, isPlaying, isLoading, toggle, seek };
 }
 
@@ -126,12 +156,18 @@ export function AudioPlayer({ src, title, onMenu, preload = 'metadata', classNam
       />
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p className="truncate text-p2 font-medium text-primary">{title}</p>
-        {isLoading ? <Progress size="sm" isIndeterminate aria-label="Loading" /> : <MediaSeekBar value={time} duration={duration} onSeek={seek} aria-label={`Seek ${title}`} />}
+        {isLoading ? (
+          <Progress size="sm" isIndeterminate aria-label="Loading" />
+        ) : (
+          <MediaSeekBar value={time} duration={duration} onSeek={seek} aria-label={`Seek ${title}`} />
+        )}
       </div>
       <span className="shrink-0 text-p3 text-secondary tabular-nums">
         {started ? `${formatMediaTime(time)} / ${formatMediaTime(duration)}` : formatMediaTime(duration)}
       </span>
-      {onMenu && <IconButton variant="ghost" size="sm" icon={<DotsThree />} aria-label="More options" onPress={onMenu} />}
+      {onMenu && (
+        <IconButton variant="ghost" size="sm" icon={<DotsThree />} aria-label="More options" onPress={onMenu} />
+      )}
     </div>
   );
 }

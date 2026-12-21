@@ -1,4 +1,13 @@
-import { Children, createContext, isValidElement, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   Button,
   Tree as AriaTree,
@@ -15,7 +24,11 @@ import { Checkbox } from '../Checkbox/Checkbox';
 
 export type TreeSize = 'sm' | 'md' | 'lg';
 
-interface Ctx { size: TreeSize; showGuides: boolean; indeterminate: Set<Key> }
+interface Ctx {
+  size: TreeSize;
+  showGuides: boolean;
+  indeterminate: Set<Key>;
+}
 const TreeContext = createContext<Ctx>({ size: 'md', showGuides: false, indeterminate: new Set() });
 
 const toSel = (k?: 'all' | Iterable<Key>): Selection => (k === 'all' ? 'all' : new Set(k));
@@ -69,9 +82,23 @@ function subtreeRows(root: HTMLElement | null, key: Key) {
 }
 
 const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cssVar = (el: Element, name: string, fallback: string) => getComputedStyle(el).getPropertyValue(name).trim() || fallback;
+const cssVar = (el: Element, name: string, fallback: string) =>
+  getComputedStyle(el).getPropertyValue(name).trim() || fallback;
 
-export function Tree<T extends object>({ size = 'md', showGuides = false, className = '', selectedKeys, defaultSelectedKeys, onSelectionChange, disabledKeys, expandedKeys, defaultExpandedKeys, onExpandedChange, children, ...props }: TreeProps<T>) {
+export function Tree<T extends object>({
+  size = 'md',
+  showGuides = false,
+  className = '',
+  selectedKeys,
+  defaultSelectedKeys,
+  onSelectionChange,
+  disabledKeys,
+  expandedKeys,
+  defaultExpandedKeys,
+  onExpandedChange,
+  children,
+  ...props
+}: TreeProps<T>) {
   const [own, setOwn] = useState<Selection>(() => toSel(defaultSelectedKeys));
   // Expand and collapse are animated: opening rows grow from 0 and fade in; closing rows shrink and fade out first,
   // and only then leave the tree. Off under reduced motion.
@@ -93,17 +120,25 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
     const easing = cssVar(rows[0], '--ease-exit', 'ease-in');
     const runs = rows.map((r) => {
       r.style.overflow = 'hidden';
-      return r.animate([{ height: `${r.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration, easing, fill: 'forwards' }).finished;
+      return r.animate(
+        [
+          { height: `${r.offsetHeight}px`, opacity: 1 },
+          { height: '0px', opacity: 0 },
+        ],
+        { duration, easing, fill: 'forwards' },
+      ).finished;
     });
-    Promise.all(runs).catch(() => {}).finally(() => {
-      commitExpanded(next);
-      requestAnimationFrame(() => {
-        for (const r of rows) {
-          r.style.overflow = '';
-          for (const a of r.getAnimations()) a.cancel();
-        }
+    Promise.all(runs)
+      .catch(() => {})
+      .finally(() => {
+        commitExpanded(next);
+        requestAnimationFrame(() => {
+          for (const r of rows) {
+            r.style.overflow = '';
+            for (const a of r.getAnimations()) a.cancel();
+          }
+        });
       });
-    });
   };
   useLayoutEffect(() => {
     const keys = opened.current;
@@ -113,11 +148,21 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
       for (const r of subtreeRows(root.current, k)) {
         const h = r.offsetHeight;
         r.style.overflow = 'hidden';
-        const a = r.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], {
-          duration: parseFloat(cssVar(r, '--duration-medium', '200ms')),
-          easing: cssVar(r, '--ease-enter', 'ease-out'),
-        });
-        a.finished.catch(() => {}).finally(() => { r.style.overflow = ''; });
+        const a = r.animate(
+          [
+            { height: '0px', opacity: 0 },
+            { height: `${h}px`, opacity: 1 },
+          ],
+          {
+            duration: parseFloat(cssVar(r, '--duration-medium', '200ms')),
+            easing: cssVar(r, '--ease-enter', 'ease-out'),
+          },
+        );
+        a.finished
+          .catch(() => {})
+          .finally(() => {
+            r.style.overflow = '';
+          });
       }
     }
   });
@@ -125,7 +170,8 @@ export function Tree<T extends object>({ size = 'md', showGuides = false, classN
   const map = cascade ? childMap(children as ReactNode) : new Map<Key, Key[]>();
   const off = new Set<Key>(disabledKeys);
   // Enabled leaves under `k`; `[]` for a leaf.
-  const leaves = (k: Key): Key[] => (map.get(k) ?? []).flatMap((c) => (map.get(c)!.length ? leaves(c) : off.has(c) ? [] : [c]));
+  const leaves = (k: Key): Key[] =>
+    (map.get(k) ?? []).flatMap((c) => (map.get(c)!.length ? leaves(c) : off.has(c) ? [] : [c]));
   const parents = [...map.keys()].filter((k) => leaves(k).length);
   // Leaves decide everything: a parent is selected when all its leaves are, indeterminate when only some are.
   const derive = (leafSet: Set<Key>) => {
@@ -221,20 +267,44 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
           <div className="flex min-w-0 flex-1 items-center gap-8" style={{ paddingInlineStart: 8 + (level - 1) * 20 }}>
             {showGuides &&
               Array.from({ length: level - 1 }, (_, i) => (
-                <span key={i} aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-(--border-color-secondary)" style={{ insetInlineStart: 16 + i * 20 }} />
+                <span
+                  key={i}
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 w-px bg-(--border-color-secondary)"
+                  style={{ insetInlineStart: 16 + i * 20 }}
+                />
               ))}
             {hasChildItems ? (
-              <Button slot="chevron" className={`flex size-16 shrink-0 items-center justify-center outline-none ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`}>
-                <CaretRight aria-hidden className={`size-16 transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none ${isExpanded ? 'rotate-90' : ''}`} />
+              <Button
+                slot="chevron"
+                className={`flex size-16 shrink-0 items-center justify-center outline-none ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`}
+              >
+                <CaretRight
+                  aria-hidden
+                  className={`size-16 transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none ${isExpanded ? 'rotate-90' : ''}`}
+                />
               </Button>
             ) : (
               <span aria-hidden className="size-16 shrink-0" />
             )}
-            {selectionMode === 'multiple' && <Checkbox slot="selection" size="sm" isIndeterminate={props.id !== undefined && indeterminate.has(props.id)} />}
-            <span aria-hidden className={`flex shrink-0 [&_svg]:size-16 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}>
+            {selectionMode === 'multiple' && (
+              <Checkbox
+                slot="selection"
+                size="sm"
+                isIndeterminate={props.id !== undefined && indeterminate.has(props.id)}
+              />
+            )}
+            <span
+              aria-hidden
+              className={`flex shrink-0 [&_svg]:size-16 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}
+            >
               {icon ?? (hasChildItems ? isExpanded ? <FolderOpen /> : <Folder /> : <File />)}
             </span>
-            <span className={`min-w-0 flex-1 truncate ${s.label} ${isDisabled ? '' : 'text-primary'} ${isSelected ? 'font-medium' : ''}`}>{title}</span>
+            <span
+              className={`min-w-0 flex-1 truncate ${s.label} ${isDisabled ? '' : 'text-primary'} ${isSelected ? 'font-medium' : ''}`}
+            >
+              {title}
+            </span>
             {meta != null && <span className={`shrink-0 ${s.meta} ${isDisabled ? '' : 'text-secondary'}`}>{meta}</span>}
           </div>
         )}

@@ -39,25 +39,37 @@ const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof Floatin
   const list = compact ? items.slice(0, 3) : items;
   // The page scrolls inside its own box and the TOC is pinned to that box, so it stays with the preview, not the window.
   return (
-  <div className="relative h-screen">
-    <div className="h-full overflow-y-auto">
-    <article className="mx-auto max-w-560 space-y-16 px-24 py-32 text-p2 text-secondary">
-      {list.map((i, n) => (
-        <section key={i.id} className="space-y-12">
-          <h2 id={i.id} className="scroll-mt-24 font-heading text-h4 text-primary">{i.label}</h2>
-          {!compact && n % 3 === 0 && <img src={placeholder} alt="" className="h-160 w-full rounded-12 object-cover" />}
-          {[0, 1, 2].slice(0, compact ? 1 : 3).map((p) => <p key={p}>Section {n + 1}, paragraph {p + 1}. The table of contents highlights the section that is in view while you scroll, and smooth scrolling is skipped when reduced motion is on.</p>)}
-        </section>
-      ))}
-    </article>
+    <div className="relative h-screen">
+      <div className="h-full overflow-y-auto">
+        <article className="mx-auto max-w-560 space-y-16 px-24 py-32 text-p2 text-secondary">
+          {list.map((i, n) => (
+            <section key={i.id} className="space-y-12">
+              <h2 id={i.id} className="scroll-mt-24 font-heading text-h4 text-primary">
+                {i.label}
+              </h2>
+              {!compact && n % 3 === 0 && (
+                <img src={placeholder} alt="" className="h-160 w-full rounded-12 object-cover" />
+              )}
+              {[0, 1, 2].slice(0, compact ? 1 : 3).map((p) => (
+                <p key={p}>
+                  Section {n + 1}, paragraph {p + 1}. The table of contents highlights the section that is in view while
+                  you scroll, and smooth scrolling is skipped when reduced motion is on.
+                </p>
+              ))}
+            </section>
+          ))}
+        </article>
+      </div>
+      <FloatingToc strategy="absolute" {...props} items={list} />
     </div>
-    <FloatingToc strategy="absolute" {...props} items={list} />
-  </div>
   );
 };
 
 /** Docs preview: a short page with the contents open, so the whole component fits the frame. */
-export const Preview: Story = { render: () => <Page compact defaultOpen />, parameters: { docs: { story: { inline: false, iframeHeight: 400 } } } };
+export const Preview: Story = {
+  render: () => <Page compact defaultOpen />,
+  parameters: { docs: { story: { inline: false, iframeHeight: 400 } } },
+};
 export const Playground: Story = { render: (args) => <Page {...args} /> };
 export const Right: Story = { render: () => <Page /> };
 export const Left: Story = { render: () => <Page placement="left" /> };

@@ -26,8 +26,20 @@ export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectE
 
 /** Figma Native Select: a real `<select>` in the shared field chrome. The system picker does the opening. */
 export function NativeSelect({
-  label, isRequired, isOptional, isDisabled, isInvalid, description, errorMessage, variant = 'outline', size = 'md',
-  startContent, children, className, id, ...props
+  label,
+  isRequired,
+  isOptional,
+  isDisabled,
+  isInvalid,
+  description,
+  errorMessage,
+  variant = 'outline',
+  size = 'md',
+  startContent,
+  children,
+  className,
+  id,
+  ...props
 }: NativeSelectProps) {
   const uid = useId();
   const selectId = id ?? `${uid}-select`;
@@ -72,7 +84,10 @@ export function NativeSelect({
       {message && (
         <div id={helpId}>
           {isInvalid && errorMessage ? (
-            <p className="m-0 flex items-center gap-4 text-p3 text-status-danger"><WarningCircle aria-hidden className="size-16 text-icon-status-danger" />{errorMessage}</p>
+            <p className="m-0 flex items-center gap-4 text-p3 text-status-danger">
+              <WarningCircle aria-hidden className="size-16 text-icon-status-danger" />
+              {errorMessage}
+            </p>
           ) : (
             <HelperText size="sm">{description}</HelperText>
           )}

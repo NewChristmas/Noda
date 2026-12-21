@@ -17,8 +17,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {
-};
+export const Playground: Story = {};
 
 /** Test-only: runs the interaction of Playground; hidden from the sidebar and docs. */
 export const PlaygroundInteraction: Story = {
@@ -55,12 +54,24 @@ export const Controlled: Story = {
 export const CustomItems: Story = {
   render: (args) => (
     <Pagination {...args}>
-      <li><Pagination.Item type="previous" isDisabled /></li>
-      <li><Pagination.Item page={1} isSelected /></li>
-      <li><Pagination.Item page={2} /></li>
-      <li><Pagination.Item type="ellipsis" /></li>
-      <li><Pagination.Item page={9} /></li>
-      <li><Pagination.Item type="next" /></li>
+      <li>
+        <Pagination.Item type="previous" isDisabled />
+      </li>
+      <li>
+        <Pagination.Item page={1} isSelected />
+      </li>
+      <li>
+        <Pagination.Item page={2} />
+      </li>
+      <li>
+        <Pagination.Item type="ellipsis" />
+      </li>
+      <li>
+        <Pagination.Item page={9} />
+      </li>
+      <li>
+        <Pagination.Item type="next" />
+      </li>
     </Pagination>
   ),
 };

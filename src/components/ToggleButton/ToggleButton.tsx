@@ -1,5 +1,9 @@
 import { createContext, useContext } from 'react';
-import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps, composeRenderProps } from 'react-aria-components';
+import {
+  ToggleButton as AriaToggleButton,
+  type ToggleButtonProps as AriaToggleButtonProps,
+  composeRenderProps,
+} from 'react-aria-components';
 
 export type ToggleButtonVariant = 'outline' | 'ghost';
 export type ToggleButtonSize = 'sm' | 'md' | 'lg';

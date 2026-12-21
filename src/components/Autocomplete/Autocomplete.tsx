@@ -12,7 +12,12 @@ export interface AutocompleteProps<T extends object> extends Omit<ComboBoxProps<
  * Figma Autocomplete: a Combo Box field over a ListBox popover. Opens after the first character, accepts free text.
  * Figma "State = open" → `isOpen`, "Size" → `size`, nested ComboBox → `inputValue` and the field props, "Popover" → `children`.
  */
-export function Autocomplete<T extends object>({ emptyContent, isLoading, listBoxProps, ...props }: AutocompleteProps<T>) {
+export function Autocomplete<T extends object>({
+  emptyContent,
+  isLoading,
+  listBoxProps,
+  ...props
+}: AutocompleteProps<T>) {
   return (
     <ComboBox
       menuTrigger="input"

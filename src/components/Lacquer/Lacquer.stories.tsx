@@ -4,7 +4,26 @@ import { Lacquer } from './Lacquer';
 const meta = {
   title: 'Backgrounds/Lacquer',
   component: Lacquer,
-  args: { color1: '#3f1fe0', color2: '#8c84ff', backgroundColor: '#000000', speed: 0.2, frequency: 0.5, intensity: 3, complexity: 0.5, sharpness: 0.8, sheen: 0, depth: 0.15, grain: 0.15, grainSize: 1, opacity: 1, interactive: true, stir: 1, radius: 0.3, pointerLight: 0, paused: false },
+  args: {
+    color1: '#3f1fe0',
+    color2: '#8c84ff',
+    backgroundColor: '#000000',
+    speed: 0.2,
+    frequency: 0.5,
+    intensity: 3,
+    complexity: 0.5,
+    sharpness: 0.8,
+    sheen: 0,
+    depth: 0.15,
+    grain: 0.15,
+    grainSize: 1,
+    opacity: 1,
+    interactive: true,
+    stir: 1,
+    radius: 0.3,
+    pointerLight: 0,
+    paused: false,
+  },
   argTypes: {
     color1: { control: 'color' },
     color2: { control: 'color' },
@@ -41,7 +60,14 @@ export const Playground: Story = {
 export const Colours: Story = {
   render: (args) => (
     <div className={`grid ${w} grid-cols-2 gap-16 p-16 md:grid-cols-3`}>
-      {[['#4f2bff', '#8a80ff'], ['#0e7490', '#67e8f9'], ['#be123c', '#fda4af'], ['#15803d', '#bef264'], ['#c2410c', '#fed7aa'], ['#404040', '#f5f5f5']].map(([a, b]) => (
+      {[
+        ['#4f2bff', '#8a80ff'],
+        ['#0e7490', '#67e8f9'],
+        ['#be123c', '#fda4af'],
+        ['#15803d', '#bef264'],
+        ['#c2410c', '#fed7aa'],
+        ['#404040', '#f5f5f5'],
+      ].map(([a, b]) => (
         <Lacquer key={a} {...args} color1={a} color2={b} className="h-200 rounded-(--shape-card-container)" />
       ))}
     </div>

@@ -44,7 +44,8 @@ export const buttonFieldVariants: Record<InputVariant, string> = {
 };
 
 /** Rule 4: the focus ring of an invalid control is red, never blue. */
-export const focusRingDanger = 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
+export const focusRingDanger =
+  'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
 /** Open (popover shown) state for Select, ComboBox, Cascader: same ring, no border-width change. */
 export const fieldOpen: Record<InputVariant, string> = {
@@ -67,7 +68,15 @@ export const fieldSizes: Record<InputSize, { box: string; inside: string; text: 
   lg: { box: 'h-48 px-16', inside: 'h-64 px-16', text: 'text-p1', icon: '[&_svg]:size-20' },
 };
 
-export function Input({ variant = 'outline', size = 'md', startContent, endContent, insideLabel, className, ...props }: InputProps) {
+export function Input({
+  variant = 'outline',
+  size = 'md',
+  startContent,
+  endContent,
+  insideLabel,
+  className,
+  ...props
+}: InputProps) {
   const s = fieldSizes[size];
   const [h, px] = (insideLabel ? s.inside : s.box).split(' ');
   return (

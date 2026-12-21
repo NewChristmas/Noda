@@ -1,7 +1,18 @@
 import { useId } from 'react';
 import { Area, AreaChart as RAreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 import {
-  Chart, ChartDataTable, ChartLegend, activeDot, chartMargin, gridProps, legendItems, seriesColor, tooltipProps, useChartAnimation, xAxisProps, yAxisProps,
+  Chart,
+  ChartDataTable,
+  ChartLegend,
+  activeDot,
+  chartMargin,
+  gridProps,
+  legendItems,
+  seriesColor,
+  tooltipProps,
+  useChartAnimation,
+  xAxisProps,
+  yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
@@ -10,7 +21,19 @@ export type AreaChartProps = CartesianChartProps;
 
 /** A line with a soft fill: volume over time on one y-axis (y starts at zero). Use one or two series; the first is drawn at the back. */
 export function AreaChart({
-  data, series, xKey = 'x', activeIndex, legend = true, grid = true, label, height, valueFormatter, labelFormatter, tickFormatter, animate, className,
+  data,
+  series,
+  xKey = 'x',
+  activeIndex,
+  legend = true,
+  grid = true,
+  label,
+  height,
+  valueFormatter,
+  labelFormatter,
+  tickFormatter,
+  animate,
+  className,
 }: AreaChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   const id = useId().replace(/:/g, '');
@@ -22,7 +45,9 @@ export function AreaChart({
       height={height}
       className={className}
       legend={legend && <ChartLegend items={legendItems(series)} />}
-      fallback={<ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />}
+      fallback={
+        <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
+      }
     >
       <RAreaChart data={data} margin={chartMargin}>
         <defs>
@@ -36,7 +61,11 @@ export function AreaChart({
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis {...xAxisProps} dataKey={xKey} />
         <YAxis {...yAxisProps} tickFormatter={tickFormatter ?? yAxisProps.tickFormatter} />
-        <Tooltip {...tooltipProps} defaultIndex={activeIndex} content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />} />
+        <Tooltip
+          {...tooltipProps}
+          defaultIndex={activeIndex}
+          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />}
+        />
         {series.map((s, i) => {
           const color = s.color ?? seriesColor(i);
           return (

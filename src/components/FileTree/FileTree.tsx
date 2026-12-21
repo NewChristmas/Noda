@@ -3,7 +3,10 @@ import { Disclosure, DisclosurePanel } from 'react-aria-components';
 import { CaretRight, File, Folder } from 'lucevias';
 import { Button } from '../Button/Button';
 
-interface Ctx { selectedPath?: string; onSelect?: (path: string) => void }
+interface Ctx {
+  selectedPath?: string;
+  onSelect?: (path: string) => void;
+}
 const FileTreeContext = createContext<Ctx>({});
 
 export interface FileTreeProps extends Ctx {
@@ -17,7 +20,9 @@ export interface FileTreeProps extends Ctx {
 export function FileTree({ selectedPath, onSelect, className = '', children, ...props }: FileTreeProps) {
   return (
     <FileTreeContext.Provider value={{ selectedPath, onSelect }}>
-      <div {...props} className={`flex w-full min-w-0 flex-col ${className}`}>{children}</div>
+      <div {...props} className={`flex w-full min-w-0 flex-col ${className}`}>
+        {children}
+      </div>
     </FileTreeContext.Provider>
   );
 }
@@ -37,11 +42,19 @@ export interface FileTreeFolderProps {
 /** A folder: a Disclosure whose trigger is a ghost sm Button; children are indented 16 px. */
 export function FileTreeFolder({ name, open, defaultOpen, onOpenChange, children }: FileTreeFolderProps) {
   return (
-    <Disclosure isExpanded={open} defaultExpanded={defaultOpen} onExpandedChange={onOpenChange} className="group flex flex-col">
+    <Disclosure
+      isExpanded={open}
+      defaultExpanded={defaultOpen}
+      onExpandedChange={onOpenChange}
+      className="group flex flex-col"
+    >
       {({ isExpanded }) => (
         <>
           <Button slot="trigger" variant="ghost" size="sm" className={row}>
-            <CaretRight aria-hidden className={`transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none ${isExpanded ? 'rotate-90' : ''}`} />
+            <CaretRight
+              aria-hidden
+              className={`transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none ${isExpanded ? 'rotate-90' : ''}`}
+            />
             <Folder aria-hidden />
             <span className="min-w-0 truncate">{name}</span>
           </Button>
@@ -78,7 +91,9 @@ export function FileTreeFile({ name, path, icon, actions }: FileTreeFileProps) {
         onPress={() => onSelect?.(path)}
         className={`${row} ${selected ? 'bg-accent-subtle' : ''}`}
       >
-        <span aria-hidden className="flex">{icon ?? <File />}</span>
+        <span aria-hidden className="flex">
+          {icon ?? <File />}
+        </span>
         <span className="min-w-0 truncate">{name}</span>
       </Button>
       {actions}

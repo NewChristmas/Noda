@@ -25,8 +25,13 @@ export function TabBar({ 'aria-label': label, children, showLabels = true, class
   // Without backdrop-filter support the bar stays solid bg/overlay.
   // The selected tab sits on a fill, as in a segmented control; its corners follow the bar (outer radius minus the 4 px padding).
   return (
-    <nav aria-label={label ?? 'Sections'} className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}>
-      <ul className={`mx-auto flex max-w-480 border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150 [--pad:4px] ${showLabels ? 'rounded-(--shape-surface-container) [--radius-outer:var(--shape-surface-container)]' : 'rounded-(--shape-tabs-container-pill)'}`}>
+    <nav
+      aria-label={label ?? 'Sections'}
+      className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
+    >
+      <ul
+        className={`mx-auto flex max-w-480 border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150 [--pad:4px] ${showLabels ? 'rounded-(--shape-surface-container) [--radius-outer:var(--shape-surface-container)]' : 'rounded-(--shape-tabs-container-pill)'}`}
+      >
         <LabelsContext.Provider value={showLabels}>{children}</LabelsContext.Provider>
       </ul>
     </nav>
@@ -47,7 +52,11 @@ export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'class
 /** Figma Tab Bar Item. */
 export function TabBarItem({ icon, isSelected, notification, children, ...props }: TabBarItemProps) {
   const labels = useContext(LabelsContext);
-  const glyph = <span aria-hidden className="flex">{icon}</span>;
+  const glyph = (
+    <span aria-hidden className="flex">
+      {icon}
+    </span>
+  );
   const count = typeof notification === 'number' && notification > 0 ? notification : null;
   const shown = count !== null || notification === true;
   return (
@@ -59,10 +68,24 @@ export function TabBarItem({ icon, isSelected, notification, children, ...props 
           'flex cursor-pointer flex-col items-center justify-center gap-4 text-c1 outline-none [&_svg]:size-28',
           labels ? 'h-64 nested-radius' : 'h-48 rounded-(--shape-tab-container-pill)',
           'transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring',
-          isSelected ? 'bg-accent-muted font-medium text-primary' : 'font-medium text-secondary data-hovered:bg-state-hover data-hovered:text-primary',
+          isSelected
+            ? 'bg-accent-muted font-medium text-primary'
+            : 'font-medium text-secondary data-hovered:bg-state-hover data-hovered:text-primary',
         ].join(' ')}
       >
-        {shown ? <NotificationAnchor notification={<Notification color="danger" size="sm">{count === null ? undefined : count > 99 ? '99+' : count}</Notification>}>{glyph}</NotificationAnchor> : glyph}
+        {shown ? (
+          <NotificationAnchor
+            notification={
+              <Notification color="danger" size="sm">
+                {count === null ? undefined : count > 99 ? '99+' : count}
+              </Notification>
+            }
+          >
+            {glyph}
+          </NotificationAnchor>
+        ) : (
+          glyph
+        )}
         <span className={labels ? 'max-w-full truncate' : 'sr-only'}>{children}</span>
         {shown && <span className="sr-only">{count === null ? 'new' : `${count} new`}</span>}
       </AriaLink>

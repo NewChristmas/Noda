@@ -13,7 +13,13 @@ const meta = {
     isExpanded: { control: 'boolean' },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="w-360 p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-360 p-24">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <Disclosure {...args}>
       <Disclosure.Trigger>How is cashback paid?</Disclosure.Trigger>
@@ -32,7 +38,11 @@ export const Disabled: Story = { args: { isDisabled: true, defaultExpanded: fals
 export const Group: Story = {
   render: (args) => (
     <DisclosureGroup defaultExpandedKeys={['paid']}>
-      {[['paid', 'How is cashback paid?'], ['count', 'Which purchases count?'], ['limit', 'Is there a monthly limit?']].map(([id, title]) => (
+      {[
+        ['paid', 'How is cashback paid?'],
+        ['count', 'Which purchases count?'],
+        ['limit', 'Is there a monthly limit?'],
+      ].map(([id, title]) => (
         <Disclosure key={id} id={id} size={args.size}>
           <Disclosure.Trigger>{title}</Disclosure.Trigger>
           <Disclosure.Panel>{body}</Disclosure.Panel>

@@ -35,7 +35,13 @@ const meta = {
   component: Markdown,
   args: { children: answer, streaming: false },
   argTypes: { streaming: { control: 'boolean' } },
-  decorators: [(Story) => <div className="w-560 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-560 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   // Fenced code highlights asynchronously: snapshots wait for it.
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull(), { timeout: 5000 });
@@ -48,7 +54,10 @@ export const Playground: Story = {};
 
 /** Compact, fully visible version for the docs Hero. */
 export const Preview: Story = {
-  args: { children: '#### Streaming chat\n\nUse the `useChat` hook to stream tokens from the server.\n\n- Streams partial markdown safely\n- Works with any model provider\n\n> Tip: keep answers short.' },
+  args: {
+    children:
+      '#### Streaming chat\n\nUse the `useChat` hook to stream tokens from the server.\n\n- Streams partial markdown safely\n- Works with any model provider\n\n> Tip: keep answers short.',
+  },
   play: async () => {},
 };
 
@@ -63,7 +72,9 @@ export const StreamingInline: Story = {
 };
 
 export const Table: Story = {
-  args: { children: '| Model | Context | Streaming |\n| --- | --- | :---: |\n| Small | 32k | yes |\n| Large | 200k | yes |' },
+  args: {
+    children: '| Model | Context | Streaming |\n| --- | --- | :---: |\n| Small | 32k | yes |\n| Large | 200k | yes |',
+  },
   play: async () => {},
 };
 

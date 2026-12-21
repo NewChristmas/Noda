@@ -3,9 +3,18 @@ import { ColorSwatchPicker } from './ColorSwatchPicker';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 const colors = [
-  ['#0071c3', 'Blue'], ['#00835e', 'Teal'], ['#008622', 'Green'], ['#577d00', 'Lime'],
-  ['#af4e00', 'Orange'], ['#cb173c', 'Red'], ['#bc2285', 'Magenta'], ['#8346d1', 'Purple'],
-  ['#5a52e9', 'Indigo'], ['#64748b', 'Slate'], ['#1e293b', 'Ink'], ['#ffffff', 'White'],
+  ['#0071c3', 'Blue'],
+  ['#00835e', 'Teal'],
+  ['#008622', 'Green'],
+  ['#577d00', 'Lime'],
+  ['#af4e00', 'Orange'],
+  ['#cb173c', 'Red'],
+  ['#bc2285', 'Magenta'],
+  ['#8346d1', 'Purple'],
+  ['#5a52e9', 'Indigo'],
+  ['#64748b', 'Slate'],
+  ['#1e293b', 'Ink'],
+  ['#ffffff', 'White'],
 ] as const;
 
 const meta = {

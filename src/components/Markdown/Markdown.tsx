@@ -33,21 +33,43 @@ const components: Components = {
   h6: heading('h6', 'text-h5'),
   p: (props) => <p {...props} />,
   strong: (props) => <strong {...props} className="font-medium" />,
-  ul: ({ className, ...props }) => <ul {...props} className={`${className?.includes('contains-task-list') ? 'list-none pl-0' : 'list-disc pl-24'} [&_ul]:mt-4 [&_ol]:mt-4`} />,
+  ul: ({ className, ...props }) => (
+    <ul
+      {...props}
+      className={`${className?.includes('contains-task-list') ? 'list-none pl-0' : 'list-disc pl-24'} [&_ul]:mt-4 [&_ol]:mt-4`}
+    />
+  ),
   ol: (props) => <ol {...props} className="list-decimal pl-24 [&_ul]:mt-4 [&_ol]:mt-4" />,
-  li: ({ className, ...props }) => <li {...props} className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8' : ''} [&:not(:first-child)]:mt-4`} />,
-  input: ({ checked }) => <input type="checkbox" checked={checked} disabled aria-label={checked ? 'Done' : 'Not done'} className="size-16 shrink-0 translate-y-2 accent-(--background-color-accent)" />,
+  li: ({ className, ...props }) => (
+    <li
+      {...props}
+      className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8' : ''} [&:not(:first-child)]:mt-4`}
+    />
+  ),
+  input: ({ checked }) => (
+    <input
+      type="checkbox"
+      checked={checked}
+      disabled
+      aria-label={checked ? 'Done' : 'Not done'}
+      className="size-16 shrink-0 translate-y-2 accent-(--background-color-accent)"
+    />
+  ),
   blockquote: (props) => <blockquote {...props} className="border-l-2 border-strong pl-16 text-secondary" />,
   hr: () => <hr className="border-secondary" />,
   a: ({ href, children }) =>
     isExternal(href) ? (
       <Link href={href} target="_blank" rel="noopener noreferrer" underline>
         {children}
-        <Link.Icon><ArrowSquareOut /></Link.Icon>
+        <Link.Icon>
+          <ArrowSquareOut />
+        </Link.Icon>
         <span className="sr-only">(opens in new tab)</span>
       </Link>
     ) : (
-      <Link href={href} underline>{children}</Link>
+      <Link href={href} underline>
+        {children}
+      </Link>
     ),
   table: (props) => (
     <div className="overflow-x-auto rounded-(--shape-table-container) border border-secondary">
@@ -64,7 +86,13 @@ const components: Components = {
     if (!language && !text.includes('\n')) {
       return <code className="rounded-4 bg-secondary px-4 py-2 font-code text-[13px]">{children}</code>;
     }
-    return <CodeBlock code={text.replace(/\n$/, '')} language={language} showLineNumbers={text.trim().split('\n').length >= 5} />;
+    return (
+      <CodeBlock
+        code={text.replace(/\n$/, '')}
+        language={language}
+        showLineNumbers={text.trim().split('\n').length >= 5}
+      />
+    );
   },
 };
 
@@ -84,7 +112,9 @@ export const Markdown = memo(function Markdown({ children, streaming, className 
         className ?? '',
       ].join(' ')}
     >
-      <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>{source}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>
+        {source}
+      </ReactMarkdown>
     </div>
   );
 });

@@ -25,9 +25,14 @@ export const Playground: Story = {
       <div className="flex-1">
         {items.map((i) => (
           <section key={i.id} id={i.id} aria-labelledby={`${i.id}-h`} className="mb-32 outline-none">
-            <h2 id={`${i.id}-h`} className="mb-8 font-heading text-h5 text-primary">{i.label}</h2>
+            <h2 id={`${i.id}-h`} className="mb-8 font-heading text-h5 text-primary">
+              {i.label}
+            </h2>
             {Array.from({ length: 3 }, (_, k) => (
-              <p key={k} className="mb-8 text-p2 text-secondary">These terms apply to every account. Read them before you sign up; the section in view is highlighted on the left.</p>
+              <p key={k} className="mb-8 text-p2 text-secondary">
+                These terms apply to every account. Read them before you sign up; the section in view is highlighted on
+                the left.
+              </p>
             ))}
           </section>
         ))}

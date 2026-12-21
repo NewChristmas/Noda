@@ -12,7 +12,13 @@ const meta = {
     showArrow: { control: 'boolean' },
     offset: { control: 'number' },
   },
-  decorators: [(Story) => <div className="flex min-h-320 items-center justify-center p-64"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-320 items-center justify-center p-64">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Popover>;
 export default meta;
@@ -24,7 +30,9 @@ const content = (hideHeader?: boolean, hideFooter?: boolean) => (
     <Popover.Body>You get 5 % back on cafés and restaurants until the end of the month.</Popover.Body>
     {!hideFooter && (
       <Popover.Footer>
-        <Button slot="close" variant="secondary" size="sm">Later</Button>
+        <Button slot="close" variant="secondary" size="sm">
+          Later
+        </Button>
         <Button size="sm">Activate</Button>
       </Popover.Footer>
     )}
@@ -45,7 +53,9 @@ const open = (placement: PopoverPlacement, hideHeader?: boolean, hideFooter?: bo
   render: (args) => (
     <PopoverTrigger defaultOpen>
       <Button variant="secondary">Trigger</Button>
-      <Popover {...args} placement={placement} aria-label="Cashback">{content(hideHeader, hideFooter)}</Popover>
+      <Popover {...args} placement={placement} aria-label="Cashback">
+        {content(hideHeader, hideFooter)}
+      </Popover>
     </PopoverTrigger>
   ),
 });

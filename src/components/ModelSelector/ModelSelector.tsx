@@ -8,12 +8,19 @@ import { IconButton } from '../IconButton/IconButton';
 import { MenuItem, MenuSection, MenuSeparator } from '../Menu/Menu';
 
 /** Trigger: soft border, white fill, secondary text that turns primary on hover and while open. */
-const trigger = 'border-secondary! bg-primary! text-secondary! data-hovered:text-primary! data-pressed:text-primary! aria-expanded:text-primary!';
+const trigger =
+  'border-secondary! bg-primary! text-secondary! data-hovered:text-primary! data-pressed:text-primary! aria-expanded:text-primary!';
 /** Radio items: plain text and a plain check, no blue selected colour. */
 const radio = '[&_[slot=label]]:text-primary! [&_svg]:text-icon-primary!';
 
-export interface ModelOption { id: string; name: string }
-export interface ModelProvider { name: string; models: ModelOption[] }
+export interface ModelOption {
+  id: string;
+  name: string;
+}
+export interface ModelProvider {
+  name: string;
+  models: ModelOption[];
+}
 
 const defaultEfforts: ModelOption[] = [
   { id: 'low', name: 'Low' },
@@ -53,9 +60,25 @@ export interface ModelSelectorProps {
 
 /** A message box with a model menu and an effort menu: an input group (textarea and a bottom row) with Attach, Model, Effort and Send. */
 export function ModelSelector({
-  providers, efforts = defaultEfforts, model, defaultModel, onModelChange, effort, defaultEffort, onEffortChange,
-  value, defaultValue = '', onValueChange, placeholder = 'Ask the agent to change your code...', canSend,
-  open, defaultOpen = null, onOpenChange, onAttach, onSubmit, className = '',
+  providers,
+  efforts = defaultEfforts,
+  model,
+  defaultModel,
+  onModelChange,
+  effort,
+  defaultEffort,
+  onEffortChange,
+  value,
+  defaultValue = '',
+  onValueChange,
+  placeholder = 'Ask the agent to change your code...',
+  canSend,
+  open,
+  defaultOpen = null,
+  onOpenChange,
+  onAttach,
+  onSubmit,
+  className = '',
 }: ModelSelectorProps) {
   const models = providers.flatMap((p) => p.models);
   const [innerModel, setInnerModel] = useState(defaultModel ?? models[0]?.id);
@@ -71,8 +94,12 @@ export function ModelSelector({
   const currentEffort = efforts.find((e) => e.id === effortId) ?? efforts[0];
   const sendable = canSend ?? message.trim().length > 0;
   const openMenu = open === undefined ? innerOpen : open;
-  const setOpenMenu = (menu: ModelSelectorMenu) => { setInnerOpen(menu); onOpenChange?.(menu); };
-  const toggle = (menu: 'model' | 'effort') => (isOpen: boolean) => setOpenMenu(isOpen ? menu : openMenu === menu ? null : openMenu);
+  const setOpenMenu = (menu: ModelSelectorMenu) => {
+    setInnerOpen(menu);
+    onOpenChange?.(menu);
+  };
+  const toggle = (menu: 'model' | 'effort') => (isOpen: boolean) =>
+    setOpenMenu(isOpen ? menu : openMenu === menu ? null : openMenu);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -93,7 +120,10 @@ export function ModelSelector({
         <TextField
           aria-label="Message"
           value={message}
-          onChange={(v) => { setText(v); onValueChange?.(v); }}
+          onChange={(v) => {
+            setText(v);
+            onValueChange?.(v);
+          }}
           className="flex"
         >
           <TextArea
@@ -103,7 +133,14 @@ export function ModelSelector({
           />
         </TextField>
         <div className="flex items-center gap-8 px-8 pb-8">
-          <IconButton variant="outline" size="sm" icon={<Plus />} aria-label="Attach files" className={`rounded-16! ${trigger}`} onPress={onAttach} />
+          <IconButton
+            variant="outline"
+            size="sm"
+            icon={<Plus />}
+            aria-label="Attach files"
+            className={`rounded-16! ${trigger}`}
+            onPress={onAttach}
+          />
           <div className="ml-auto flex items-center gap-8">
             <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
               <Dropdown.Trigger>
@@ -118,14 +155,22 @@ export function ModelSelector({
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={[modelId]}
-                onSelectionChange={(keys) => { const id = [...keys][0] as string; setInnerModel(id); onModelChange?.(id); }}
+                onSelectionChange={(keys) => {
+                  const id = [...keys][0] as string;
+                  setInnerModel(id);
+                  onModelChange?.(id);
+                }}
                 className="w-192 min-w-0! [&_header]:font-normal"
               >
                 {providers.map((p, i) => (
                   <Fragment key={p.name}>
                     {i > 0 && <MenuSeparator />}
                     <MenuSection title={p.name}>
-                      {p.models.map((m) => <MenuItem key={m.id} id={m.id} className={radio}>{m.name}</MenuItem>)}
+                      {p.models.map((m) => (
+                        <MenuItem key={m.id} id={m.id} className={radio}>
+                          {m.name}
+                        </MenuItem>
+                      ))}
                     </MenuSection>
                   </Fragment>
                 ))}
@@ -145,15 +190,31 @@ export function ModelSelector({
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={[effortId]}
-                onSelectionChange={(keys) => { const id = [...keys][0] as string; setInnerEffort(id); onEffortChange?.(id); }}
+                onSelectionChange={(keys) => {
+                  const id = [...keys][0] as string;
+                  setInnerEffort(id);
+                  onEffortChange?.(id);
+                }}
                 className="w-144 min-w-0! [&_header]:font-normal"
               >
                 <MenuSection title="Effort">
-                  {efforts.map((m) => <MenuItem key={m.id} id={m.id} className={radio}>{m.name}</MenuItem>)}
+                  {efforts.map((m) => (
+                    <MenuItem key={m.id} id={m.id} className={radio}>
+                      {m.name}
+                    </MenuItem>
+                  ))}
                 </MenuSection>
               </Dropdown.Menu>
             </Dropdown>
-            <IconButton type="submit" variant="primary" size="sm" icon={<ArrowUp aria-hidden />} aria-label="Send" className="rounded-16!" isDisabled={!sendable} />
+            <IconButton
+              type="submit"
+              variant="primary"
+              size="sm"
+              icon={<ArrowUp aria-hidden />}
+              aria-label="Send"
+              className="rounded-16!"
+              isDisabled={!sendable}
+            />
           </div>
         </div>
       </div>

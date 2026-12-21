@@ -6,14 +6,23 @@ import { ChatMessageActions } from './ChatMessageActions';
 const more = (
   <>
     <MenuItem id="branch">Branch in new chat</MenuItem>
-    <MenuItem id="report" color="danger">Report</MenuItem>
+    <MenuItem id="report" color="danger">
+      Report
+    </MenuItem>
   </>
 );
 
 const meta = {
   title: 'AI/Chat Message Actions',
   component: ChatMessageActions,
-  args: { variant: 'full', defaultRating: null, copyText: 'Use a streaming route on the server.', showRetry: true, showShare: true, moreItems: more },
+  args: {
+    variant: 'full',
+    defaultRating: null,
+    copyText: 'Use a streaming route on the server.',
+    showRetry: true,
+    showShare: true,
+    moreItems: more,
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['full', 'minimal'] },
     rating: { control: 'inline-radio', options: [undefined, null, 'up', 'down'] },
@@ -21,7 +30,13 @@ const meta = {
     moreItems: { control: false },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="min-h-48 p-16"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="min-h-48 p-16">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ChatMessageActions>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -17,17 +17,27 @@ export interface ConfirmationProps extends Omit<ComponentPropsWithoutRef<'div'>,
 
 /** Asks the user to approve an action. While `requested` it is a 1 px card; once answered only a Trace line remains. Changes are announced politely. */
 export function Confirmation({ state = 'requested', icon, className = '', children, ...props }: ConfirmationProps) {
-  const card = 'flex flex-wrap items-center gap-16 rounded-(--shape-confirmation-container) border border-secondary px-16 py-12';
+  const card =
+    'flex flex-wrap items-center gap-16 rounded-(--shape-confirmation-container) border border-secondary px-16 py-12';
   return (
     <StateContext.Provider value={{ state, icon }}>
-      <div aria-live="polite" data-slot="confirmation" data-state={state} className={`${state === 'requested' ? card : ''} ${className}`} {...props}>
+      <div
+        aria-live="polite"
+        data-slot="confirmation"
+        data-state={state}
+        className={`${state === 'requested' ? card : ''} ${className}`}
+        {...props}
+      >
         {children}
       </div>
     </StateContext.Provider>
   );
 }
 
-const when = (match: ConfirmationState) => ({ children }: { children?: ReactNode }) => (useContext(StateContext).state === match ? children : null);
+const when =
+  (match: ConfirmationState) =>
+  ({ children }: { children?: ReactNode }) =>
+    useContext(StateContext).state === match ? children : null;
 
 /** Content shown only while the request is open: icon, title and actions. */
 export const ConfirmationRequest = when('requested');
@@ -55,24 +65,47 @@ export function ConfirmationRejected({ children }: { children?: ReactNode }) {
 
 /** Figma "Media": 16 px icon, nudged 2 px down to centre on the first title line. */
 export function ConfirmationIcon({ className = '', ...props }: ComponentPropsWithoutRef<'span'>) {
-  return <span aria-hidden data-slot="confirmation-icon" className={`mt-2 flex size-16 self-start shrink-0 items-center justify-center text-icon-primary [&_svg]:size-16 ${className}`} {...props} />;
+  return (
+    <span
+      aria-hidden
+      data-slot="confirmation-icon"
+      className={`mt-2 flex size-16 self-start shrink-0 items-center justify-center text-icon-primary [&_svg]:size-16 ${className}`}
+      {...props}
+    />
+  );
 }
 
 /** Title and description, stacked. */
 export function ConfirmationContent({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div data-slot="confirmation-content" className={`flex min-w-0 flex-1 flex-col gap-4 ${className}`} {...props} />;
+  return (
+    <div data-slot="confirmation-content" className={`flex min-w-0 flex-1 flex-col gap-4 ${className}`} {...props} />
+  );
 }
 
 export function ConfirmationTitle({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div data-slot="confirmation-title" className={`line-clamp-1 w-fit text-p2 font-medium text-primary ${className}`} {...props} />;
+  return (
+    <div
+      data-slot="confirmation-title"
+      className={`line-clamp-1 w-fit text-p2 font-medium text-primary ${className}`}
+      {...props}
+    />
+  );
 }
 
 export function ConfirmationDescription({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div data-slot="confirmation-description" className={`line-clamp-2 text-p2 text-secondary ${className}`} {...props} />;
+  return (
+    <div
+      data-slot="confirmation-description"
+      className={`line-clamp-2 text-p2 text-secondary ${className}`}
+      {...props}
+    />
+  );
 }
 
 export function ConfirmationActions({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div data-slot="confirmation-actions" className={`flex shrink-0 items-center gap-8 ${className}`} {...props} />;
+  return (
+    <div data-slot="confirmation-actions" className={`flex shrink-0 items-center gap-8 ${className}`} {...props} />
+  );
 }
 
 /** Button sm. Deny = `variant="outline"`, Approve = the default (primary). */

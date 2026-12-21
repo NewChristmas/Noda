@@ -7,9 +7,13 @@ import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
 
 // Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
 if (typeof document !== 'undefined') {
-  document.addEventListener('click', (e) => {
-    if ((e.target as Element | null)?.closest?.('a[href]:not([data-doc-link])')) e.preventDefault(); // docs links opt out
-  }, true);
+  document.addEventListener(
+    'click',
+    (e) => {
+      if ((e.target as Element | null)?.closest?.('a[href]:not([data-doc-link])')) e.preventDefault(); // docs links opt out
+    },
+    true,
+  );
   document.addEventListener('submit', (e) => e.preventDefault(), true);
 }
 
@@ -17,8 +21,22 @@ const preview: Preview = {
   // Every component gets a docs page: title, main example, then all stories with their code.
   tags: ['autodocs'],
   globalTypes: {
-    theme: { description: 'Semantic mode', toolbar: { title: 'Theme', icon: 'sun', items: [{ value: 'light', icon: 'sun', title: 'Light' }, { value: 'dark', icon: 'moon', title: 'Dark' }], dynamicTitle: true } },
-    shape: { description: 'Shape mode', toolbar: { title: 'Shape', items: ['default', 'sharp', 'rounded', 'pill'], dynamicTitle: true } },
+    theme: {
+      description: 'Semantic mode',
+      toolbar: {
+        title: 'Theme',
+        icon: 'sun',
+        items: [
+          { value: 'light', icon: 'sun', title: 'Light' },
+          { value: 'dark', icon: 'moon', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    shape: {
+      description: 'Shape mode',
+      toolbar: { title: 'Shape', items: ['default', 'sharp', 'rounded', 'pill'], dynamicTitle: true },
+    },
   },
   // Light by default; the Theme switch in the toolbar drives the whole site.
   initialGlobals: { theme: 'light', shape: 'default' },
@@ -37,7 +55,17 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     // Reading order: start, foundations, patterns, then components by purpose.
-    options: { storySort: { order: ['Getting started', 'Foundations', ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion'], 'Patterns', '*'] } },
+    options: {
+      storySort: {
+        order: [
+          'Getting started',
+          'Foundations',
+          ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion'],
+          'Patterns',
+          '*',
+        ],
+      },
+    },
     // axe violations fail the story tests (npm test).
     a11y: { test: 'error' },
     docs: {

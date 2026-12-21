@@ -19,7 +19,9 @@ export const AllStates: Story = {
       {(['sm', 'md'] as CheckboxSize[]).flatMap((size) =>
         [{}, { defaultSelected: true }, { isIndeterminate: true }].flatMap((value, i) =>
           [{}, { isInvalid: true }, { isDisabled: true }].map((state, j) => (
-            <Checkbox key={`${size}${i}${j}`} size={size} {...value} {...state}>Label</Checkbox>
+            <Checkbox key={`${size}${i}${j}`} size={size} {...value} {...state}>
+              Label
+            </Checkbox>
           )),
         ),
       )}
@@ -40,7 +42,13 @@ export const Group: StoryObj<typeof CheckboxGroup> = {
   render: () => (
     <div className="flex gap-48">
       {(['vertical', 'horizontal'] as const).map((orientation) => (
-        <CheckboxGroup key={orientation} label="Notifications" description="Choose at least one channel." orientation={orientation} defaultValue={['email']}>
+        <CheckboxGroup
+          key={orientation}
+          label="Notifications"
+          description="Choose at least one channel."
+          orientation={orientation}
+          defaultValue={['email']}
+        >
           <Checkbox value="email">Email</Checkbox>
           <Checkbox value="sms">SMS</Checkbox>
           <Checkbox value="push">Push</Checkbox>

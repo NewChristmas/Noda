@@ -24,7 +24,14 @@ export interface SectionNavProps {
  * An in-page table of contents for long pages (terms, docs, settings). The current section is highlighted and the
  * marker slides to it as the reader scrolls; a click scrolls smoothly to the section and moves focus there.
  */
-export function SectionNav({ items, activeId, onActiveChange, root, 'aria-label': label = 'On this page', className }: SectionNavProps) {
+export function SectionNav({
+  items,
+  activeId,
+  onActiveChange,
+  root,
+  'aria-label': label = 'On this page',
+  className,
+}: SectionNavProps) {
   const [seen, setSeen] = useState(items[0]?.id);
   const active = activeId ?? seen;
   const group = useId();
@@ -58,7 +65,10 @@ export function SectionNav({ items, activeId, onActiveChange, root, 'aria-label'
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
     if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     el.focus({ preventScroll: true });
     setSeen(id);

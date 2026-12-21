@@ -6,7 +6,13 @@ const meta = {
   component: Queue,
   args: { children: null },
   argTypes: { children: { control: false } },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Queue>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -30,12 +36,16 @@ export const Descriptions: Story = {
   render: (args) => (
     <Queue {...args}>
       <QueueSection type="todo" defaultOpen>
-        <QueueItem description="It is clipped by overflow-hidden on the field.">Fix the focus ring on the select trigger</QueueItem>
+        <QueueItem description="It is clipped by overflow-hidden on the field.">
+          Fix the focus ring on the select trigger
+        </QueueItem>
         <QueueItem>Update the registry snapshots</QueueItem>
         <QueueItem description="Typing, clearing and keyboard selection.">Add tests for the combobox</QueueItem>
       </QueueSection>
       <QueueSection type="completed" defaultOpen>
-        <QueueItem status="complete" description="Cover the renamed props and the new data attributes.">Write the migration guide</QueueItem>
+        <QueueItem status="complete" description="Cover the renamed props and the new data attributes.">
+          Write the migration guide
+        </QueueItem>
         <QueueItem status="complete">Add a changeset</QueueItem>
       </QueueSection>
     </Queue>

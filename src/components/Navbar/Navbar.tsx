@@ -21,13 +21,27 @@ export interface NavbarProps {
 }
 
 /** Figma Navbar. Sticky: it stays on screen while the page scrolls. */
-export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, endContent, children, className }: NavbarProps) {
+export function Navbar({
+  variant = 'desktop',
+  'aria-label': label,
+  start,
+  menu,
+  endContent,
+  children,
+  className,
+}: NavbarProps) {
   const group = useId();
   const mobile = variant === 'mobile';
   return (
-    <header className={`sticky top-0 z-10 flex items-center border-b border-secondary bg-primary ${mobile ? 'h-56 gap-8 px-12' : 'h-64 gap-32 px-24'} ${className ?? ''}`}>
+    <header
+      className={`sticky top-0 z-10 flex items-center border-b border-secondary bg-primary ${mobile ? 'h-56 gap-8 px-12' : 'h-64 gap-32 px-24'} ${className ?? ''}`}
+    >
       {mobile && menu}
-      {mobile ? <div className="min-w-0 flex-1 truncate text-center text-p1 font-medium text-primary">{start}</div> : start}
+      {mobile ? (
+        <div className="min-w-0 flex-1 truncate text-center text-p1 font-medium text-primary">{start}</div>
+      ) : (
+        start
+      )}
       {!mobile && (
         <nav aria-label={label ?? 'Main'} className="h-full">
           {/* The active underline slides from link to link when the page changes. */}
@@ -47,12 +61,24 @@ export function Navbar({ variant = 'desktop', 'aria-label': label, start, menu, 
 export function NavbarBrand({ mark, children, href }: { mark: ReactNode; children?: ReactNode; href?: string }) {
   const inner = (
     <>
-      <span aria-hidden className="grid size-32 place-items-center rounded-(--shape-navbar-logo) bg-accent text-p1 font-medium text-on-color">{mark}</span>
+      <span
+        aria-hidden
+        className="grid size-32 place-items-center rounded-(--shape-navbar-logo) bg-accent text-p1 font-medium text-on-color"
+      >
+        {mark}
+      </span>
       {children && <span className="text-p1 font-medium text-primary">{children}</span>}
     </>
   );
-  const cls = 'flex shrink-0 items-center gap-8 rounded-(--shape-navbar-link-container) outline-none data-focus-visible:focus-ring';
-  return href ? <AriaLink href={href} className={cls}>{inner}</AriaLink> : <div className={cls}>{inner}</div>;
+  const cls =
+    'flex shrink-0 items-center gap-8 rounded-(--shape-navbar-link-container) outline-none data-focus-visible:focus-ring';
+  return href ? (
+    <AriaLink href={href} className={cls}>
+      {inner}
+    </AriaLink>
+  ) : (
+    <div className={cls}>{inner}</div>
+  );
 }
 
 export interface NavbarLinkProps extends Omit<AriaLinkProps, 'children' | 'className'> {
@@ -68,17 +94,22 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
       <AriaLink
         {...props}
         aria-current={isActive ? 'page' : undefined}
-        className={
-          [
-            'relative flex h-full cursor-pointer items-center rounded-(--shape-navbar-link-container) px-12 text-p2 outline-none',
-            'transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-            'data-focus-visible:focus-ring data-hovered:text-primary',
-            isActive ? 'font-medium text-primary' : 'text-secondary',
-          ].join(' ')
-        }
+        className={[
+          'relative flex h-full cursor-pointer items-center rounded-(--shape-navbar-link-container) px-12 text-p2 outline-none',
+          'transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+          'data-focus-visible:focus-ring data-hovered:text-primary',
+          isActive ? 'font-medium text-primary' : 'text-secondary',
+        ].join(' ')}
       >
         {children}
-        {isActive && <motion.span layoutId="navbar-active" transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} aria-hidden className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
+        {isActive && (
+          <motion.span
+            layoutId="navbar-active"
+            transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent"
+          />
+        )}
       </AriaLink>
     </li>
   );

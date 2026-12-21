@@ -19,7 +19,14 @@ export const Playground: Story = {
       <Button>Rename</Button>
       <ResponsiveDialog
         {...args}
-        footer={<><Button variant="secondary" slot="close">Cancel</Button><Button slot="close">Save</Button></>}
+        footer={
+          <>
+            <Button variant="secondary" slot="close">
+              Cancel
+            </Button>
+            <Button slot="close">Save</Button>
+          </>
+        }
       >
         Lists you share keep their old name for others until they reopen them.
       </ResponsiveDialog>

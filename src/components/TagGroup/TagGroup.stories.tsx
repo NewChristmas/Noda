@@ -25,10 +25,20 @@ const meta = {
     children: { control: false },
     items: { control: false },
   },
-  decorators: [(Story) => <div className="w-400 max-w-full p-24"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-400 max-w-full p-24">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <TagGroup {...args} items={items}>
-      {(item: (typeof items)[number]) => <Tag id={item.id} color={item.color}>{item.name}</Tag>}
+      {(item: (typeof items)[number]) => (
+        <Tag id={item.id} color={item.color}>
+          {item.name}
+        </Tag>
+      )}
     </TagGroup>
   ),
 } satisfies Meta<typeof TagGroup>;
@@ -41,14 +51,25 @@ export const Removable: Story = {
   render: (args) => {
     const [list, setList] = useState(items);
     return (
-      <TagGroup {...args} items={list} onRemove={(keys) => setList((l) => l.filter((i) => !keys.has(i.id)))} renderEmptyState={() => 'No categories'}>
-        {(item: (typeof items)[number]) => <Tag id={item.id} color={item.color}>{item.name}</Tag>}
+      <TagGroup
+        {...args}
+        items={list}
+        onRemove={(keys) => setList((l) => l.filter((i) => !keys.has(i.id)))}
+        renderEmptyState={() => 'No categories'}
+      >
+        {(item: (typeof items)[number]) => (
+          <Tag id={item.id} color={item.color}>
+            {item.name}
+          </Tag>
+        )}
       </TagGroup>
     );
   },
 };
 
-export const Selectable: Story = { args: { selectionMode: 'multiple', label: 'Filter by category', description: undefined } };
+export const Selectable: Story = {
+  args: { selectionMode: 'multiple', label: 'Filter by category', description: undefined },
+};
 export const Small: Story = { args: { size: 'sm' } };
 export const WithoutLabel: Story = { args: { label: undefined, description: undefined, 'aria-label': 'Categories' } };
 

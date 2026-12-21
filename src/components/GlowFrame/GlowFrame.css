@@ -1,14 +1,23 @@
 @property --noda-glow-angle {
-  syntax: '<angle>';
+  syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 @keyframes noda-glow-spin {
-  to { --noda-glow-angle: 360deg; }
+  to {
+    --noda-glow-angle: 360deg;
+  }
 }
 @keyframes noda-glow-breathe {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.015); }
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.015);
+  }
 }
 
 /*
@@ -27,7 +36,9 @@
   opacity: 0;
   transition: opacity var(--duration-slower) var(--ease-standard);
 }
-.noda-glow-frame[data-active='true'] { opacity: 1; }
+.noda-glow-frame[data-active="true"] {
+  opacity: 1;
+}
 
 .noda-glow-inside {
   position: absolute;
@@ -47,16 +58,28 @@
   border-radius: inherit;
   padding: var(--noda-glow-width, 2px);
   background: conic-gradient(from var(--noda-glow-angle), var(--noda-glow-colors));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   animation: noda-glow-spin 6s linear infinite;
 }
 
-.noda-glow-edge { filter: blur(0.5px); }
+.noda-glow-edge {
+  filter: blur(0.5px);
+}
 
-.noda-glow-light { filter: blur(calc(var(--noda-glow-depth, 24px) / 3)); opacity: 0.85; }
-.noda-glow-light > span { padding: calc(var(--noda-glow-depth, 24px) / 2); animation-duration: 6s; }
+.noda-glow-light {
+  filter: blur(calc(var(--noda-glow-depth, 24px) / 3));
+  opacity: 0.85;
+}
+.noda-glow-light > span {
+  padding: calc(var(--noda-glow-depth, 24px) / 2);
+  animation-duration: 6s;
+}
 
 .noda-glow-wash {
   filter: blur(var(--noda-glow-depth, 24px));
@@ -68,18 +91,33 @@
   animation-direction: reverse;
 }
 
-.noda-glow-halo { inset: calc(var(--noda-glow-width, 2px) * -1); filter: blur(10px); opacity: 0.45; }
-.noda-glow-halo > span { padding: calc(var(--noda-glow-width, 2px) * 3); }
+.noda-glow-halo {
+  inset: calc(var(--noda-glow-width, 2px) * -1);
+  filter: blur(10px);
+  opacity: 0.45;
+}
+.noda-glow-halo > span {
+  padding: calc(var(--noda-glow-width, 2px) * 3);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .noda-glow-band > span, .noda-glow-wash { animation: none; }
-  .noda-glow-frame { transition-duration: var(--duration-fast); }
+  .noda-glow-band > span,
+  .noda-glow-wash {
+    animation: none;
+  }
+  .noda-glow-frame {
+    transition-duration: var(--duration-fast);
+  }
 }
 
 /* On dark surfaces the inner light adds up instead of covering, so the colours stay clean rather than muddy. */
-[data-theme='dark'] .noda-glow-inside { mix-blend-mode: plus-lighter; }
-[data-theme='dark'] .noda-glow-wash { opacity: 0.8; }
-[data-theme='dark'] .noda-glow-frame {
+[data-theme="dark"] .noda-glow-inside {
+  mix-blend-mode: plus-lighter;
+}
+[data-theme="dark"] .noda-glow-wash {
+  opacity: 0.8;
+}
+[data-theme="dark"] .noda-glow-frame {
   --noda-glow-colors:
     var(--noda-orange-300), var(--noda-magenta-300), var(--noda-purple-300), var(--noda-blue-300),
     var(--noda-purple-200), var(--noda-red-300), var(--noda-orange-300);

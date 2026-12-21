@@ -26,7 +26,11 @@ export type TableSize = 'sm' | 'md' | 'lg';
 export type TableHeaderSize = 'default' | 'compact';
 export type TableAlign = 'start' | 'center' | 'end';
 
-interface Ctx { size: TableSize; header: TableHeaderSize; pinSelection?: boolean }
+interface Ctx {
+  size: TableSize;
+  header: TableHeaderSize;
+  pinSelection?: boolean;
+}
 const TableContext = createContext<Ctx>({ size: 'md', header: 'default' });
 
 export interface TableProps extends Omit<AriaTableProps, 'className' | 'children'> {
@@ -91,7 +95,19 @@ function useScrollX() {
 }
 
 /** Figma Table: header, rows of typed cells, selection, sorting and a footer. Build it from `Table.Header`, `Table.Column`, `Table.Body`, `Table.Row` and `Table.Cell`. */
-export function Table({ variant = 'plain', size = 'md', header = 'default', footer, maxHeight, minWidth, isResizable, pinSelection, children, className = '', ...props }: TableProps) {
+export function Table({
+  variant = 'plain',
+  size = 'md',
+  header = 'default',
+  footer,
+  maxHeight,
+  minWidth,
+  isResizable,
+  pinSelection,
+  children,
+  className = '',
+  ...props
+}: TableProps) {
   const table = (
     <AriaTable
       {...props}
@@ -105,16 +121,35 @@ export function Table({ variant = 'plain', size = 'md', header = 'default', foot
   const { ref, edge, measure } = useScrollX();
   // Fade the edge that has more to scroll to (the ScrollShadow technique); the start edge is left alone when pinned columns cover it.
   const fadeStart = edge.start && !pinSelection ? 'transparent' : 'black';
-  const mask = edge.start || edge.end ? `linear-gradient(to right, ${fadeStart}, black 40px, black calc(100% - 40px), ${edge.end ? 'transparent' : 'black'})` : undefined;
+  const mask =
+    edge.start || edge.end
+      ? `linear-gradient(to right, ${fadeStart}, black 40px, black calc(100% - 40px), ${edge.end ? 'transparent' : 'black'})`
+      : undefined;
   // pb-12 keeps the sideways scrollbar below the last row, off the rounded corners of the body card. The Firefox rule styles its bar (it cannot start the vertical track under the header).
   const scroll = `group/scroll overflow-auto [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-color:var(--border-color-strong)_transparent] [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-width:thin] ${minWidth ? 'pb-12' : ''} ${maxHeight ? `[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong) ${header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44'}` : ''}`;
   return (
     <TableContext.Provider value={{ size, header, pinSelection }}>
       <div className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
         {isResizable ? (
-          <ResizableTableContainer ref={ref} onScroll={measure} data-scrolled-x={edge.start || undefined} className={scroll} style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}>{table}</ResizableTableContainer>
+          <ResizableTableContainer
+            ref={ref}
+            onScroll={measure}
+            data-scrolled-x={edge.start || undefined}
+            className={scroll}
+            style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}
+          >
+            {table}
+          </ResizableTableContainer>
         ) : (
-          <div ref={ref} onScroll={measure} data-scrolled-x={edge.start || undefined} className={scroll} style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}>{table}</div>
+          <div
+            ref={ref}
+            onScroll={measure}
+            data-scrolled-x={edge.start || undefined}
+            className={scroll}
+            style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}
+          >
+            {table}
+          </div>
         )}
         {footer}
       </div>
@@ -122,13 +157,20 @@ export function Table({ variant = 'plain', size = 'md', header = 'default', foot
   );
 }
 
-function Header({ children, ...props }: Omit<AriaTableHeaderProps<object>, 'children' | 'columns'> & { children?: ReactNode }) {
+function Header({
+  children,
+  ...props
+}: Omit<AriaTableHeaderProps<object>, 'children' | 'columns'> & { children?: ReactNode }) {
   const { selectionBehavior, selectionMode } = useTableOptions();
   const { header, pinSelection } = useContext(TableContext);
   return (
     <AriaTableHeader {...props}>
       {selectionBehavior === 'toggle' && (
-        <AriaColumn width={48} minWidth={48} className={`sticky top-0 ${pinSelection ? 'left-0 z-3' : 'z-2'} bg-secondary ps-16 text-start ${headHeight[header]}`}>
+        <AriaColumn
+          width={48}
+          minWidth={48}
+          className={`sticky top-0 ${pinSelection ? 'left-0 z-3' : 'z-2'} bg-secondary ps-16 text-start ${headHeight[header]}`}
+        >
           {selectionMode === 'multiple' && <Checkbox slot="selection" size="sm" />}
         </AriaColumn>
       )}
@@ -166,8 +208,17 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
           <span className={`flex items-center gap-4 ${justify[align]}`}>
             <span className="truncate">{kids}</span>
             {allowsSorting && (
-              <span aria-hidden className={`shrink-0 [&_svg]:size-12 ${sortDirection ? 'text-icon-primary' : 'text-icon-tertiary'}`}>
-                {sortDirection === 'ascending' ? <ArrowUp /> : sortDirection === 'descending' ? <ArrowDown /> : <CaretUpDown />}
+              <span
+                aria-hidden
+                className={`shrink-0 [&_svg]:size-12 ${sortDirection ? 'text-icon-primary' : 'text-icon-tertiary'}`}
+              >
+                {sortDirection === 'ascending' ? (
+                  <ArrowUp />
+                ) : sortDirection === 'descending' ? (
+                  <ArrowDown />
+                ) : (
+                  <CaretUpDown />
+                )}
               </span>
             )}
           </span>
@@ -185,13 +236,19 @@ function Body<T extends object>({ renderEmptyState, ...props }: AriaTableBodyPro
     <AriaTableBody
       {...props}
       renderEmptyState={
-        renderEmptyState ?? (() => <div className="flex justify-center rounded-(--shape-table-body) bg-primary"><EmptyState variant="no-data" size="sm" title="No data" /></div>)
+        renderEmptyState ??
+        (() => (
+          <div className="flex justify-center rounded-(--shape-table-body) bg-primary">
+            <EmptyState variant="no-data" size="sm" title="No data" />
+          </div>
+        ))
       }
     />
   );
 }
 
-export interface TableRowProps<T extends object = object> extends Omit<AriaRowProps<T>, 'className' | 'children' | 'columns'> {
+export interface TableRowProps<T extends object = object>
+  extends Omit<AriaRowProps<T>, 'className' | 'children' | 'columns'> {
   children?: ReactNode;
   className?: string;
 }
@@ -253,7 +310,10 @@ function GroupRow({ id, colSpan, children }: { id: string; colSpan: number; chil
   const { selectionBehavior } = useTableOptions();
   return (
     <AriaRow id={id} className="pointer-events-none">
-      <AriaCell colSpan={colSpan + (selectionBehavior === 'toggle' ? 1 : 0)} className="h-32 bg-primary px-16 text-p3 text-secondary [tr:first-child>&]:rounded-t-(--shape-table-body)">
+      <AriaCell
+        colSpan={colSpan + (selectionBehavior === 'toggle' ? 1 : 0)}
+        className="h-32 bg-primary px-16 text-p3 text-secondary [tr:first-child>&]:rounded-t-(--shape-table-body)"
+      >
         {children}
       </AriaCell>
     </AriaRow>

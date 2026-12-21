@@ -31,17 +31,39 @@ export interface ListItemProps {
 const heights: Record<ListItemLines, string> = { 1: 'min-h-56', 2: 'min-h-72', 3: 'min-h-88' };
 
 /** One row of a list: leading, title, subtitle, meta. Put it inside `List` (or any `<ul>`). */
-export function ListItem({ lines = 2, isSelected, isDisabled, title, description, endContent, startContent, showDivider, href, onPress, className = '' }: ListItemProps) {
+export function ListItem({
+  lines = 2,
+  isSelected,
+  isDisabled,
+  title,
+  description,
+  endContent,
+  startContent,
+  showDivider,
+  href,
+  onPress,
+  className = '',
+}: ListItemProps) {
   const body = (
     <>
-      {startContent && <span className={`flex shrink-0 items-center ${isDisabled ? 'text-icon-disabled' : ''}`}>{startContent}</span>}
+      {startContent && (
+        <span className={`flex shrink-0 items-center ${isDisabled ? 'text-icon-disabled' : ''}`}>{startContent}</span>
+      )}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className={`truncate text-p1 ${isDisabled ? 'text-disabled' : 'text-primary'}`}>{title}</span>
         {description && lines > 1 && (
-          <span className={`text-p2 ${isDisabled ? 'text-disabled' : 'text-secondary'} ${lines === 3 ? 'line-clamp-2' : 'truncate'}`}>{description}</span>
+          <span
+            className={`text-p2 ${isDisabled ? 'text-disabled' : 'text-secondary'} ${lines === 3 ? 'line-clamp-2' : 'truncate'}`}
+          >
+            {description}
+          </span>
         )}
       </span>
-      {endContent && <span className={`shrink-0 text-p2 font-medium ${isDisabled ? 'text-disabled' : 'text-primary'}`}>{endContent}</span>}
+      {endContent && (
+        <span className={`shrink-0 text-p2 font-medium ${isDisabled ? 'text-disabled' : 'text-primary'}`}>
+          {endContent}
+        </span>
+      )}
     </>
   );
   const base = `relative flex w-full items-center gap-16 px-16 py-8 text-start outline-none ${heights[lines]}`;
@@ -60,13 +82,24 @@ export function ListItem({ lines = 2, isSelected, isDisabled, title, description
   return (
     <li className="relative">
       {href ? (
-        <Link href={href} isDisabled={isDisabled} className={interactive} {...aria}>{body}</Link>
+        <Link href={href} isDisabled={isDisabled} className={interactive} {...aria}>
+          {body}
+        </Link>
       ) : onPress ? (
-        <Button onPress={onPress} isDisabled={isDisabled} className={interactive} {...aria}>{body}</Button>
+        <Button onPress={onPress} isDisabled={isDisabled} className={interactive} {...aria}>
+          {body}
+        </Button>
       ) : (
-        <div className={`${base} ${surface} ${className}`} {...aria}>{body}</div>
+        <div className={`${base} ${surface} ${className}`} {...aria}>
+          {body}
+        </div>
       )}
-      {showDivider && !isSelected && <span aria-hidden className={`pointer-events-none absolute right-0 bottom-0 h-px bg-(--border-color-secondary) ${startContent ? 'left-72' : 'left-16'}`} />}
+      {showDivider && !isSelected && (
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute right-0 bottom-0 h-px bg-(--border-color-secondary) ${startContent ? 'left-72' : 'left-16'}`}
+        />
+      )}
     </li>
   );
 }
@@ -89,8 +122,16 @@ export function List({ variant = 'plain', header, children, 'aria-label': label,
   const id = header ? uid : undefined;
   return (
     <div className={`${variant === 'inset' ? 'bg-secondary p-16' : ''} ${className}`}>
-      {header && <h3 id={id} className="px-16 pb-8 text-p2 font-medium text-secondary">{header}</h3>}
-      <ul aria-labelledby={id} aria-label={id ? undefined : label} className={`overflow-hidden ${variant === 'inset' ? 'rounded-(--shape-list-group)' : ''}`}>
+      {header && (
+        <h3 id={id} className="px-16 pb-8 text-p2 font-medium text-secondary">
+          {header}
+        </h3>
+      )}
+      <ul
+        aria-labelledby={id}
+        aria-label={id ? undefined : label}
+        className={`overflow-hidden ${variant === 'inset' ? 'rounded-(--shape-list-group)' : ''}`}
+      >
         {children}
       </ul>
     </div>

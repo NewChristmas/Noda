@@ -22,11 +22,15 @@ export const AllStates: Story = {
       {(['sm', 'md', 'lg'] as SwitchSize[]).flatMap((size) =>
         [{}, { defaultSelected: true }].flatMap((sel, i) =>
           [{}, { isDisabled: true }].map((state, j) => (
-            <Switch key={`${size}${i}${j}`} size={size} {...sel} {...state}>Label</Switch>
+            <Switch key={`${size}${i}${j}`} size={size} {...sel} {...state}>
+              Label
+            </Switch>
           )),
         ),
       )}
-      <Switch labelPlacement="start" defaultSelected>Label first</Switch>
+      <Switch labelPlacement="start" defaultSelected>
+        Label first
+      </Switch>
     </div>
   ),
 };

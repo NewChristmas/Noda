@@ -19,22 +19,48 @@ const targets = [
   { id: 'else', label: 'Everything else', detail: '· 14%' },
 ];
 const links = [
-  ['focus', 'browsing', 10], ['focus', 'writing', 6], ['focus', 'messaging', 3], ['focus', 'productivity', 7], ['focus', 'email', 2], ['focus', 'else', 4],
-  ['meetings', 'messaging', 2], ['meetings', 'email', 3], ['meetings', 'video', 8], ['meetings', 'else', 5],
-  ['breaks', 'browsing', 5], ['breaks', 'messaging', 4], ['breaks', 'else', 3],
-  ['admin', 'writing', 6], ['admin', 'messaging', 3], ['admin', 'productivity', 3], ['admin', 'email', 2],
-  ['learning', 'browsing', 4], ['learning', 'writing', 3], ['learning', 'video', 3],
+  ['focus', 'browsing', 10],
+  ['focus', 'writing', 6],
+  ['focus', 'messaging', 3],
+  ['focus', 'productivity', 7],
+  ['focus', 'email', 2],
+  ['focus', 'else', 4],
+  ['meetings', 'messaging', 2],
+  ['meetings', 'email', 3],
+  ['meetings', 'video', 8],
+  ['meetings', 'else', 5],
+  ['breaks', 'browsing', 5],
+  ['breaks', 'messaging', 4],
+  ['breaks', 'else', 3],
+  ['admin', 'writing', 6],
+  ['admin', 'messaging', 3],
+  ['admin', 'productivity', 3],
+  ['admin', 'email', 2],
+  ['learning', 'browsing', 4],
+  ['learning', 'writing', 3],
+  ['learning', 'video', 3],
 ].map(([source, target, value]) => ({ source, target, value })) as { source: string; target: string; value: number }[];
 
 const meta = {
   title: 'Charts/Sankey Chart Card',
   component: SankeyChartCard,
   args: {
-    title: 'Tracked time', headline: '86h', ranges: ['This week', 'This month'], defaultRange: 'This week',
-    sources, targets, links, axisLabels: true, sourceAxisLabel: 'Tracked time', targetAxisLabel: 'Share of tracked time',
+    title: 'Tracked time',
+    headline: '86h',
+    ranges: ['This week', 'This month'],
+    defaultRange: 'This week',
+    sources,
+    targets,
+    links,
+    axisLabels: true,
+    sourceAxisLabel: 'Tracked time',
+    targetAxisLabel: 'Share of tracked time',
   },
   argTypes: {
-    sources: { control: 'object' }, targets: { control: 'object' }, links: { control: 'object' }, ranges: { control: 'object' },
+    sources: { control: 'object' },
+    targets: { control: 'object' },
+    links: { control: 'object' },
+    ranges: { control: 'object' },
     active: { control: 'select', options: [null, ...sources.map((s) => s.id)] },
     axisLabels: { control: 'boolean' },
   },
@@ -48,7 +74,10 @@ export const Hover: Story = { args: { active: 'focus' } };
 export const NoAxisLabels: Story = { args: { axisLabels: false } };
 
 /** Compact preview for the docs hero. */
-export const Preview: Story = { args: { axisLabels: false }, render: (args) => <SankeyChartCard {...args} className="w-392" /> };
+export const Preview: Story = {
+  args: { axisLabels: false },
+  render: (args) => <SankeyChartCard {...args} className="w-392" />,
+};
 
 /** Test-only: hovering a source follows its flows. */
 export const HoverInteraction: Story = {

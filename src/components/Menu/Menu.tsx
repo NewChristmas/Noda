@@ -36,7 +36,10 @@ export function Menu<T extends object>({ size = 'md', className, ...props }: Men
     <SizeContext.Provider value={size}>
       <AriaMenu
         {...props}
-        className={composeRenderProps(className, (cn) => `max-h-[inherit] min-w-240 overflow-auto p-4 outline-none ${cn}`)}
+        className={composeRenderProps(
+          className,
+          (cn) => `max-h-[inherit] min-w-240 overflow-auto p-4 outline-none ${cn}`,
+        )}
       />
     </SizeContext.Provider>
   );
@@ -68,7 +71,15 @@ export interface MenuItemProps extends Omit<AriaMenuItemProps, 'children'> {
 
 const height = { sm: 'min-h-32 py-6', md: 'min-h-40 py-8' };
 
-export function MenuItem({ children, color = 'default', description, startContent, shortcut, className, ...props }: MenuItemProps) {
+export function MenuItem({
+  children,
+  color = 'default',
+  description,
+  startContent,
+  shortcut,
+  className,
+  ...props
+}: MenuItemProps) {
   const size = useContext(SizeContext);
   const danger = color === 'danger';
   return (
@@ -79,13 +90,23 @@ export function MenuItem({ children, color = 'default', description, startConten
           'flex w-full cursor-default items-center gap-8 rounded-(--shape-menu-item-container) px-12 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           height[size],
-          isDisabled ? '' : danger ? 'data-focused:bg-status-danger-subtle data-pressed:bg-status-danger-subtle' : 'data-focused:bg-state-hover data-pressed:bg-state-pressed',
+          isDisabled
+            ? ''
+            : danger
+              ? 'data-focused:bg-status-danger-subtle data-pressed:bg-status-danger-subtle'
+              : 'data-focused:bg-state-hover data-pressed:bg-state-pressed',
           cn,
         ].join(' '),
       )}
     >
       {({ selectionMode, isSelected, isFocused, isDisabled, hasSubmenu }) => {
-        const label = isDisabled ? 'text-disabled' : danger ? 'text-status-danger' : selectionMode === 'single' && isSelected ? 'text-accent' : 'text-primary';
+        const label = isDisabled
+          ? 'text-disabled'
+          : danger
+            ? 'text-status-danger'
+            : selectionMode === 'single' && isSelected
+              ? 'text-accent'
+              : 'text-primary';
         const meta = isDisabled ? 'text-disabled' : 'text-secondary';
         return (
           <>
@@ -95,17 +116,36 @@ export function MenuItem({ children, color = 'default', description, startConten
               </span>
             )}
             {startContent && (
-              <span aria-hidden className={`flex shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : danger ? 'text-icon-status-danger' : 'text-icon-secondary'}`}>
+              <span
+                aria-hidden
+                className={`flex shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : danger ? 'text-icon-status-danger' : 'text-icon-secondary'}`}
+              >
                 {startContent}
               </span>
             )}
             <span className="flex min-w-0 flex-1 flex-col">
-              <Text slot="label" className={`truncate text-p2 ${label}`}>{children}</Text>
-              {description && <Text slot="description" className={`text-p3 ${meta}`}>{description}</Text>}
+              <Text slot="label" className={`truncate text-p2 ${label}`}>
+                {children}
+              </Text>
+              {description && (
+                <Text slot="description" className={`text-p3 ${meta}`}>
+                  {description}
+                </Text>
+              )}
             </span>
             {shortcut && <Keyboard className={`shrink-0 font-body text-p3 ${meta}`}>{shortcut}</Keyboard>}
-            {selectionMode === 'single' && isSelected && <Check aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-accent'}`} />}
-            {hasSubmenu && <CaretRight aria-hidden className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`} />}
+            {selectionMode === 'single' && isSelected && (
+              <Check
+                aria-hidden
+                className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-accent'}`}
+              />
+            )}
+            {hasSubmenu && (
+              <CaretRight
+                aria-hidden
+                className={`size-16 shrink-0 ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`}
+              />
+            )}
           </>
         );
       }}
