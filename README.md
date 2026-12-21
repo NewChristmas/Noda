@@ -148,6 +148,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 |---|---|
 | `npm run storybook` | Docs dev server on port 6006 |
 | `npm run typecheck` | TypeScript, no emit |
+| `npm run check` | Lint and formatting check (Biome), as in CI |
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
 | `npm run build` | Library, types and `styles.css` in `dist/` |
@@ -162,7 +163,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 
 ### Contributing
 
-Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.mdx`, and is exported from [`src/index.ts`](src/index.ts). The rules every component meets are in [ROADMAP.md](ROADMAP.md) (Definition of Done). Animations are designed in the Figma timeline first; code follows its timing and easing.
+Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.mdx`, and is exported from [`src/index.ts`](src/index.ts). How the code is organised and the rules every change follows are in [CONTRIBUTING.md](CONTRIBUTING.md). Animations are designed in the Figma timeline first; code follows its timing and easing.
 
 ### Troubleshooting
 
@@ -177,7 +178,7 @@ Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stor
 ## What's next
 
 - [Documentation](https://newchristmas.github.io/Noda/) — every component with live examples, Specs, Guidelines and Accessibility.
-- [ROADMAP.md](ROADMAP.md) — phases, status and what comes next.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how the code is organised and how to make a change.
 - [Release notes](.changeset) — what changed in each release.
 
 ## License
