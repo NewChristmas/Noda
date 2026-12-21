@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseDate } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
 import { DateField } from './DateField';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Date & Time/Date Field',
@@ -34,3 +35,19 @@ export const MaxValue: Story = {
   args: { maxValue: parseDate('2026-12-31'), defaultValue: parseDate('2027-01-05'), errorMessage: 'Enter a date in 2026 or earlier' },
 };
 export const NoIcon: Story = { args: { endContent: null, defaultValue: value } };
+
+export const DateFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const [month, day, year] = c.getAllByRole('spinbutton');
+    await userEvent.click(month);
+    await userEvent.keyboard('04152024');
+    await expect(month).toHaveAttribute('aria-valuenow', '4');
+    await expect(day).toHaveAttribute('aria-valuenow', '15');
+    await expect(year).toHaveAttribute('aria-valuenow', '2024');
+    await userEvent.click(day);
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(day).toHaveAttribute('aria-valuenow', '16');
+  },
+};

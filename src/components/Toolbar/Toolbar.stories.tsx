@@ -4,6 +4,7 @@ import { AlignCenterHorizontal, AlignLeft, AlignRight, Copy, TextB, TextItalic, 
 import { IconButton } from '../IconButton/IconButton';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
 import { Toolbar } from './Toolbar';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Toolbar',
@@ -40,4 +41,17 @@ export const Actions: Story = {
       <IconButton variant="ghost" aria-label="Delete" icon={<TrashSimple aria-hidden />} />
     </Toolbar>
   ),
+};
+
+export const ToolbarInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const bold = c.getByRole('button', { name: 'Bold' });
+    await userEvent.click(bold);
+    await expect(bold).toHaveAttribute('aria-pressed', 'true');
+    // Arrow keys move focus between the toolbar's controls.
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(c.getByRole('button', { name: 'Italic' })).toHaveFocus();
+  },
 };

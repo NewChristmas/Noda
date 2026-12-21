@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ColorField } from './ColorField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Color/Color Field',
@@ -37,3 +38,15 @@ export const Variants: Story = {
 export const Invalid: Story = { args: { isInvalid: true, defaultValue: undefined } };
 export const Disabled: Story = { args: { isDisabled: true } };
 export const NoSwatch: Story = { args: { startContent: null } };
+
+export const ColorFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Brand color' });
+    await userEvent.clear(input);
+    await userEvent.type(input, '#FF0000{Enter}');
+    await expect(args.onChange).toHaveBeenCalled();
+    await expect(input).toHaveValue('#FF0000');
+  },
+};

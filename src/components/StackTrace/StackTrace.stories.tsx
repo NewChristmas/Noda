@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StackTrace, type StackFrame } from './StackTrace';
+import { expect, userEvent, within } from 'storybook/test';
 
 const error = "TypeError: Cannot read properties of undefined (reading 'total')";
 const frames: StackFrame[] = [
@@ -30,4 +31,16 @@ export const Links: Story = { args: { layout: 'links' } };
 export const LinksWithFrameworkOpen: Story = {
   args: { layout: 'links' },
   render: (args) => <StackTrace {...args} frames={frames.slice(0, 3)} />,
+};
+
+export const StackTraceInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultOpen: false },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const trigger = c.getAllByRole('button').find((b) => b.hasAttribute('aria-expanded'))!;
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  },
 };

@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChartBar, Code, FileText, Globe } from 'lucevias';
 import { Chip } from '../Chip/Chip';
 import { PromptSuggestion } from './PromptSuggestion';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'AI/Prompt Suggestion',
@@ -58,4 +60,27 @@ export const Cards: Story = {
       </PromptSuggestion>
     </div>
   ),
+};
+
+export const PromptSuggestionInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function Render() {
+    const [picked, setPicked] = useState('');
+    return (
+      <div>
+        <PromptSuggestion>
+          <PromptSuggestion.Item title="Summarize" onPress={() => setPicked('Summarize')} />
+          <PromptSuggestion.Item title="Translate" isDisabled onPress={() => setPicked('Translate')} />
+        </PromptSuggestion>
+        <output>{picked}</output>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('list', { name: 'Suggested prompts' })).toBeInTheDocument();
+    await expect(c.getByRole('button', { name: /Translate/ })).toBeDisabled();
+    await userEvent.click(c.getByRole('button', { name: /Summarize/ }));
+    await expect(c.getByRole('status')).toHaveTextContent('Summarize');
+  },
 };

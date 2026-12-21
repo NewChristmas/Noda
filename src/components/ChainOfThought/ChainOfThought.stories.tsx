@@ -4,6 +4,7 @@ import { ArrowUpRight, Globe } from 'lucevias';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Trace, TraceIcon, TraceLine, TraceTitle } from '../Trace/Trace';
 import { ChainOfThought, ChainOfThoughtSearchResult, ChainOfThoughtSearchResults, ChainOfThoughtStep } from './ChainOfThought';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'AI/Chain of Thought',
@@ -100,5 +101,16 @@ export const Controlled: Story = {
         <Steps />
       </ChainOfThought>
     );
+  },
+};
+
+export const ChainOfThoughtInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: /Researched in 3 steps/ });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   },
 };

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const colors = [
   ['#0071c3', 'Blue'], ['#00835e', 'Teal'], ['#008622', 'Green'], ['#577d00', 'Lime'],
@@ -39,4 +40,18 @@ export const DisabledItem: Story = {
       <ColorSwatchPicker.Item color="#cb173c" colorName="Red" />
     </ColorSwatchPicker>
   ),
+};
+
+export const ColorSwatchPickerInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const options = c.getAllByRole('option');
+    await expect(options[0]).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(options[1]);
+    await expect(options[1]).toHaveAttribute('aria-selected', 'true');
+    await expect(options[0]).toHaveAttribute('aria-selected', 'false');
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+  },
 };

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EmojiReactionButton } from './EmojiReactionButton';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Emoji Reaction Button',
@@ -35,3 +36,15 @@ export const Selected: Story = { args: { isSelected: true } };
 export const ReadOnly: Story = { args: { isReadOnly: true } };
 export const Disabled: Story = { args: { isDisabled: true } };
 export const WithoutCount: Story = { args: { count: undefined, 'aria-label': 'Thumbs up' } };
+
+export const EmojiReactionButtonInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button', { name: /Thumbs up/ });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
+  },
+};

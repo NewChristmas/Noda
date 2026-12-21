@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 import { useThemeTransition } from './useThemeTransition';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Theme Toggle',
@@ -57,5 +58,17 @@ export const WithThemeTransition: Story = {
         Switch the theme
       </div>
     );
+  },
+};
+
+export const ThemeToggleInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const toggle = within(canvasElement).getByRole('button', { name: 'Dark theme' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
   },
 };

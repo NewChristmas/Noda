@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Globe, MagnifyingGlass, Microphone, Paperclip } from 'lucevias';
 import { ChatAttachment } from '../ChatAttachment/ChatAttachment';
 import { PromptInput, type PromptInputLayout, type PromptInputStatus } from './PromptInput';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'AI/Prompt Input',
@@ -111,4 +112,27 @@ export const Tokens: Story = {
       <PromptInput.Token type="mention" isSelected>@design-team</PromptInput.Token>
     </div>
   ),
+};
+
+export const PromptInputInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultValue: '', onSubmit: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const send = c.getByRole('button', { name: 'Send' });
+    await expect(send).toBeDisabled();
+    await userEvent.type(c.getByRole('textbox', { name: 'Message' }), 'Hello');
+    await expect(send).toBeEnabled();
+    await userEvent.click(send);
+    await expect(args.onSubmit).toHaveBeenCalledWith('Hello');
+  },
+};
+
+export const PromptInputStreamingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { status: 'streaming', onStop: fn() },
+  play: async ({ canvasElement, args }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Stop generating' }));
+    await expect(args.onStop).toHaveBeenCalledTimes(1);
+  },
 };
