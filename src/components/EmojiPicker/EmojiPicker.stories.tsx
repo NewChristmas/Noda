@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EmojiPicker, type EmojiData } from './EmojiPicker';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Selection/Emoji Picker',
@@ -67,5 +68,20 @@ export const Controlled: Story = {
         <span className="text-p2 text-secondary">{value ?? 'Nothing chosen'}</span>
       </div>
     );
+  },
+};
+
+export const EmojiPickerInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Choose emoji' });
+    await userEvent.click(trigger);
+    const dialog = await screen.findByRole('dialog', { name: 'Emoji picker' });
+    await userEvent.type(within(dialog).getByRole('searchbox', { name: 'Search emoji' }), 'rocket');
+    const option = await within(dialog).findByRole('option', { name: /rocket/i });
+    await userEvent.click(option);
+    await expect(args.onChange).toHaveBeenCalledWith('🚀', expect.objectContaining({ category: 'travel' }));
+    await waitFor(() => expect(within(canvasElement).getByRole('button', { name: /current: 🚀/ })).toBeInTheDocument());
   },
 };

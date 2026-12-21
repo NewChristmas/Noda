@@ -6,6 +6,7 @@ import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableProps } from './Table';
+import { expect, userEvent, within } from 'storybook/test';
 
 interface Tx { id: string; merchant: string; sub: string; date: string; status: 'Completed' | 'Pending' | 'Declined' | 'Income'; amount: number; amountText: string; color: 'default' | 'blue' | 'teal' | 'orange' | 'magenta' | 'purple' }
 
@@ -225,4 +226,23 @@ export const Loading: Story = {
       </Table.Body>
     </Table>
   ),
+};
+
+export const TableInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const amount = c.getByRole('columnheader', { name: /Amount/ });
+    await userEvent.click(amount);
+    await expect(amount).toHaveAttribute('aria-sort', 'ascending');
+    await userEvent.click(amount);
+    await expect(amount).toHaveAttribute('aria-sort', 'descending');
+    // Ticking rows updates the footer count; the header checkbox selects all.
+    await expect(c.getByText(/1 selected/)).toBeInTheDocument();
+    const boxes = c.getAllByRole('checkbox');
+    await userEvent.click(boxes[2]);
+    await expect(c.getByText(/2 selected/)).toBeInTheDocument();
+    await userEvent.click(boxes[0]);
+    await expect(c.getByText(new RegExp(`${boxes.length - 1} selected`))).toBeInTheDocument();
+  },
 };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PhoneField } from './PhoneField';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Phone Field',
@@ -50,5 +51,16 @@ export const Controlled: Story = {
         <p className="m-0 text-p3 text-secondary">E.164: <span className="tabular-nums text-primary">{e164 || '—'}</span></p>
       </div>
     );
+  },
+};
+
+export const PhoneFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: /Country: Russia/ }));
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search country' }), 'Armenia');
+    await userEvent.click(await screen.findByRole('option', { name: /Armenia/ }));
+    await waitFor(() => expect(c.getByRole('button', { name: /Country: Armenia, \+374/ })).toBeInTheDocument());
   },
 };

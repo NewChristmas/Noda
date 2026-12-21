@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { Dropzone, FileItem, PictureCard, Upload, type UploadFile } from './Upload';
+import { expect, userEvent, within } from 'storybook/test';
 
 const files: UploadFile[] = [
   { id: 'f1', name: 'Statement March.pdf', size: 2_400_000, status: 'complete' },
@@ -86,3 +87,17 @@ export const PictureCards: Story = {
 export const Compact: Story = { args: { size: 'sm' } };
 
 export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'This file type is not supported. Use PDF, JPG or PNG.', files: [] } };
+
+export const UploadInteraction: Story = {
+  ...Interactive,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const input = canvasElement.querySelector('input[type=file]') as HTMLInputElement;
+    await userEvent.upload(input, [new File(['a'], 'passport.pdf', { type: 'application/pdf' }), new File(['b'], 'photo.png', { type: 'image/png' })]);
+    await expect(c.getByText('passport.pdf')).toBeInTheDocument();
+    await expect(c.getByText('photo.png')).toBeInTheDocument();
+    await userEvent.click(c.getByRole('button', { name: 'Remove passport.pdf' }));
+    await expect(c.queryByText('passport.pdf')).toBeNull();
+  },
+};
