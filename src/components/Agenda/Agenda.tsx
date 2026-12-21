@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { motion } from 'motion/react';
 import { Heading, I18nProvider, ToggleButton, useLocale } from 'react-aria-components';
 import {
   CalendarDate,
@@ -139,7 +140,8 @@ export function AgendaEvent({ event, isSelected, isPast, short, editable, isDrag
         status === 'confirmed' ? `border-l-3 ${h.fill}` : status === 'unconfirmed' ? `border border-dashed bg-primary ${h.dash}` : 'border border-primary bg-primary',
         isPast ? 'opacity-55' : '',
         editable ? 'cursor-grab' : '',
-        isDragging ? 'opacity-40' : '',
+        // While its copy is carried, the event leaves a dashed outline where it was.
+        isDragging ? `!border !border-dashed !bg-transparent ${h.dash.split(' ')[0]} [&>span]:invisible` : '',
       ].join(' ')}
     >
       <span className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-tertiary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}>{event.title}</span>
@@ -355,6 +357,17 @@ export function Agenda({
     if (refocus.current) rootRef.current?.querySelector<HTMLElement>(`[data-agenda-event="${CSS.escape(refocus.current)}"]`)?.focus();
     refocus.current = null;
   });
+  // A dropped event settles into its new slot with a small overshoot.
+  const landing = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const id = landing.current;
+    landing.current = null;
+    if (!id || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    rootRef.current?.querySelector<HTMLElement>(`[data-agenda-event="${CSS.escape(id)}"]`)?.animate(
+      [{ transform: 'scale(1.03)', boxShadow: 'var(--shadow-3)', zIndex: 2 }, { transform: 'none', boxShadow: 'none', zIndex: 2 }],
+      { duration: 480, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' },
+    );
+  });
 
   const onKeyDown = (ev: KeyboardEvent<HTMLElement>) => {
     const active = document.activeElement as HTMLElement;
@@ -446,6 +459,7 @@ export function Agenda({
       setTimeout(() => { justDragged.current = false; });
       if (commit && next && (next.start.compare(e.start) !== 0 || next.end.compare(e.end) !== 0)) {
         refocus.current = e.id;
+        landing.current = e.id;
         onEventChange({ ...e, ...next });
         setStatus(`${e.title}, ${hm(next.start)} to ${hm(next.end)}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`);
       }
@@ -588,14 +602,30 @@ export function Agenda({
                     const col = visible.findIndex((d) => isSameDay(d, toCalendarDate(drag.start)));
                     const ev = events.find((x) => x.id === drag.id);
                     const c = hues[ev?.color ?? 'blue'];
+                    const top = (minutes(drag.start) / 60) * HOUR;
+                    const height = Math.max(((minutes(drag.end) - minutes(drag.start)) / 60) * HOUR - 2, 22);
                     return col < 0 ? null : (
                       <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ left: `${(col / visible.length) * 100}%`, width: `${100 / visible.length}%` }}>
-                        <div
-                          className={`absolute flex flex-col rounded-(--shape-agenda-event-container) border-2 border-dashed bg-primary/70 px-8 py-4 motion-safe:transition-[top,height] motion-safe:duration-100 ${c.dash.split(' ')[0]}`}
-                          style={{ top: (minutes(drag.start) / 60) * HOUR, height: Math.max(((minutes(drag.end) - minutes(drag.start)) / 60) * HOUR - 2, 22), left: 3, right: 3 }}
-                        >
-                          <span className={`truncate text-c2 font-medium ${c.time}`}>{hm(drag.start)} – {hm(drag.end)}</span>
-                        </div>
+                        {drag.id === NEW || !ev ? (
+                          <div
+                            className={`absolute flex flex-col rounded-(--shape-agenda-event-container) border-2 border-dashed bg-primary/70 px-8 py-4 motion-safe:transition-[top,height] motion-safe:duration-100 ${c.dash.split(' ')[0]}`}
+                            style={{ top, height, left: 3, right: 3 }}
+                          >
+                            <span className={`truncate text-c2 font-medium ${c.time}`}>{hm(drag.start)} – {hm(drag.end)}</span>
+                          </div>
+                        ) : (
+                          // The carried copy: lifted above the grid, it snaps from slot to slot on a short spring and shows the time it would land on.
+                          <motion.div
+                            initial={{ scale: 1 }}
+                            animate={{ scale: 1.03 }}
+                            transition={{ type: 'spring', duration: 0.14, bounce: 0 }}
+                            className={`absolute z-2 flex flex-col gap-2 overflow-hidden rounded-(--shape-agenda-event-container) border-l-3 px-8 py-4 shadow-3 motion-safe:transition-[top,height] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.3,0.64,1)] ${c.fill.split(' ').slice(0, 2).join(' ')}`}
+                            style={{ top, height, left: 3, right: 3 }}
+                          >
+                            <span className={`truncate text-p3 font-medium ${c.title}`}>{ev.title}</span>
+                            <span className={`truncate text-c2 tabular-nums ${c.time}`}>{hm(drag.start)} – {hm(drag.end)}</span>
+                          </motion.div>
+                        )}
                       </div>
                     );
                   })()}
