@@ -19,7 +19,9 @@ export default defineConfig({
   // Missing baselines are written, existing ones are enforced; `npm run test:visual -- -u` updates them.
   updateSnapshots: 'missing',
   // Absolute pixel budget: a ratio of the 1280×720 frame would hide small changes, like a 1px border on a switch; 60 px is above text anti-aliasing noise (~25 px).
-  expect: { toHaveScreenshot: { maxDiffPixels: 60 } },
+  // The same machine takes both sides on a pull request, so a much smaller color difference counts there: a paler text or
+  // a slightly darker background passes the default threshold (0.2) unnoticed.
+  expect: { toHaveScreenshot: { maxDiffPixels: 60, ...(snapshots && { threshold: 0.03 }) } },
   // Reduced motion: JS-driven animations (Recharts draw-in) render their final frame at once.
   use: { baseURL: 'http://127.0.0.1:6007', browserName: 'chromium', contextOptions: { reducedMotion: 'reduce' } },
   webServer: {

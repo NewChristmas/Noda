@@ -150,7 +150,7 @@ export const CheckboxInteraction: Story = {
 
 ### Screenshots on a pull request
 
-The **Visual** workflow takes a screenshot of every story, light and dark, and of the main example and the edge cases at 320 px. It compares them with screenshots of the base branch taken in the same run, so there are no baselines to update.
+The **Visual** workflow takes a screenshot of every story, light and dark, and of the main example and the edge cases at 320 px. It compares them with screenshots of the base branch taken in the same run, so there are no baselines to update. Stories named `…Interaction` are left out: `npm test` covers them.
 
 - The run's summary lists what changed and what is new. The `visual-report` artifact shows before, after and the difference; new stories have their screenshot attached.
 - Look at every changed and new story. If all of it is intended, add the label `visual-approved`; the next push removes it.

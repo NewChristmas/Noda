@@ -10,8 +10,11 @@ const index = JSON.parse(readFileSync(`${process.env.STORYBOOK_DIR ?? 'storybook
 // lists differ (Playwright's own --shard splits by position).
 const [shard, shards] = (process.env.VISUAL_SHARD ?? '1/1').split('/').map(Number);
 const hash = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+// Interaction stories repeat the look of the others and end on a focus ring or a closing overlay that differs from run to
+// run; `npm test` checks them. A pull request comparison leaves them out.
+const compared = (id: string) => !process.env.VISUAL_SNAPSHOTS || !id.endsWith('-interaction');
 const stories = Object.values(index.entries).filter(
-  (e) => e.type === 'story' && !e.tags?.includes('skip-visual') && hash(e.id) % shards === shard - 1,
+  (e) => e.type === 'story' && !e.tags?.includes('skip-visual') && compared(e.id) && hash(e.id) % shards === shard - 1,
 );
 const docs = Object.values(index.entries).filter((e) => e.type === 'docs');
 
@@ -22,6 +25,13 @@ async function shoot(page: Page, info: TestInfo, id: string, theme: string, name
     .locator('#storybook-root > :visible, [data-react-aria-top-layer] > :visible, [role$="dialog"]:visible')
     .first()
     .waitFor();
+  // A story with a play function clicks and types first: take the picture after its last step, not in the middle.
+  await page.waitForFunction(() => {
+    const { __STORYBOOK_PREVIEW__: preview } = window as unknown as {
+      __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } };
+    };
+    return ['finished', 'errored', 'aborted'].includes(preview?.currentRender?.phase ?? '');
+  });
   // Fonts, images and one-time layout effects (scroll to the last message, fit to width) have to finish: a screenshot
   // taken a moment too early on one side looks like a change.
   await page.waitForFunction(
