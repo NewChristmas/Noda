@@ -77,3 +77,18 @@ export const PhoneFieldInteraction: Story = {
     await waitFor(() => expect(c.getByRole('button', { name: /Country: Armenia, \+374/ })).toBeInTheDocument());
   },
 };
+
+/** Test-only: when the popover is shorter than the list, only the list scrolls and the search stays put. */
+export const ScrollInsideList: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Country: Russia/ }));
+    const list = await screen.findByRole('listbox', { name: 'Countries' });
+    const scroller = screen.getByRole('dialog', { name: 'Country' }).parentElement!;
+    const popover = scroller.parentElement!;
+    popover.style.maxHeight = '240px';
+    await expect(scroller.scrollHeight).toBe(scroller.clientHeight);
+    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+    await expect(list.getBoundingClientRect().bottom).toBeLessThan(popover.getBoundingClientRect().bottom);
+  },
+};

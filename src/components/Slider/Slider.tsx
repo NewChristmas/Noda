@@ -94,10 +94,10 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
               <div
                 className={`absolute bg-accent ${s.fillRadius} ${vertical ? 'inset-x-0' : 'inset-y-0'}`}
                 style={{
-                  ...at(vertical, start * 100),
-                  [vertical ? 'height' : 'width']:
-                    `calc(${state.values.length > 1 ? '0px' : 'var(--inset)'} + ${(end - start) * 100}%)`,
-                  ...(state.values.length > 1 ? {} : { [vertical ? 'bottom' : 'left']: 'calc(var(--inset) * -1)' }),
+                  // From the outer edge of the first thumb (or the track start) to the outer edge of the last one: the fill is never
+                  // narrower than a thumb, so its corners keep their radius and stay hidden behind the thumb at the minimum.
+                  [vertical ? 'bottom' : 'left']: `calc(${start * 100}% - var(--inset))`,
+                  [vertical ? 'height' : 'width']: `calc(${(end - start) * 100}% + var(--inset) * 2)`,
                 }}
               />
               {state.values.map((_, i) => (

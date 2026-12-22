@@ -383,16 +383,21 @@ export function Agenda({
         />
         {view !== 'month' ? (
           <>
+            {/* Day view has no day header: the heading already names the date. The empty row keeps the divider. */}
             <div className="grid border-b border-secondary" style={cols}>
-              <div />
-              {visible.map((d) => (
-                <AgendaDayHeader
-                  key={d.toString()}
-                  date={d}
-                  isToday={isSameDay(d, todayDate)}
-                  isWeekend={isWeekend(d, locale)}
-                />
-              ))}
+              {view === 'week' && (
+                <>
+                  <div />
+                  {visible.map((d) => (
+                    <AgendaDayHeader
+                      key={d.toString()}
+                      date={d}
+                      isToday={isSameDay(d, todayDate)}
+                      isWeekend={isWeekend(d, locale)}
+                    />
+                  ))}
+                </>
+              )}
             </div>
             {AllDaySection && (
               <div

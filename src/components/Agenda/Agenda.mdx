@@ -61,7 +61,7 @@ Figma View → `view`; All-day section → `AllDaySection`; Current time → `sh
 
 <Section title="Views" description="Set `view` (or `defaultView`) to `day`, `week` or `month`.">
 
-The header has a view selector, previous / next buttons and Today. The heading shows the visible day or month. The time grid starts at `startHour` (8 by default) and scrolls through the whole day.
+The header has a view selector, previous / next buttons and Today. The heading shows the visible day or month; day view has no separate day header, because the heading already names the date. The time grid starts at `startHour` (8 by default) and scrolls through the whole day.
 
 <Frame of={Stories.Day} />
 
@@ -132,7 +132,7 @@ Agenda does not edit `events` itself: update your list in `onEventDelete` and `o
 
 - Each event is a button named “Title, 11:00 to 13:00” with `aria-pressed` for the selected state.
 - Day columns are lists named with their date; the month view is a grid with column headers.
-- Today carries `aria-current="date"`; the heading is a polite live region.
+- In week and month view today carries `aria-current="date"`; the heading is a polite live region.
 - Each change is announced in a polite live region (“Sprint planning, 11:15 AM to 1:15 PM, Wednesday, May 13”).
 - Pass an `aria-label` that says whose calendar it is.
 
