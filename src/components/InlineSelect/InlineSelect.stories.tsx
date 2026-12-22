@@ -93,9 +93,10 @@ export const Multiple: Story = {
 };
 export const InSentence: Story = {
   render: (args) => (
-    <p className="text-p2 text-secondary">
+    // Not a <p>: the select renders a <div>, which HTML doesn't allow in a paragraph.
+    <div className="text-p2 text-secondary">
       Showing reports for <InlineSelect {...args}>{options}</InlineSelect> this month.
-    </p>
+    </div>
   ),
 };
 

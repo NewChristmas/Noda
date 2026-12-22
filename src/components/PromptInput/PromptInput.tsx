@@ -1,6 +1,5 @@
 import {
   Children,
-  isValidElement,
   useRef,
   useState,
   type KeyboardEvent,
@@ -18,6 +17,7 @@ import {
 import { ArrowClockwise, ArrowUp, CaretDown, DotsSixVertical, PencilSimple, Stop, X } from 'lucevias';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
+import { isPart } from '../../utils/isPart';
 
 export type PromptInputVariant = 'primary' | 'secondary';
 export type PromptInputLayout = 'stacked' | 'compact' | 'inline';
@@ -33,8 +33,6 @@ const surfaces: Record<PromptInputVariant, string> = {
   primary: 'bg-primary border border-secondary shadow-2',
   secondary: 'bg-secondary border border-transparent',
 };
-
-const slotOf = (child: ReactNode, type: unknown) => isValidElement(child) && child.type === type;
 
 export interface PromptInputProps extends Omit<TextFieldProps, 'children' | 'className' | 'onSubmit'> {
   /** Figma "Variant". */
@@ -71,9 +69,9 @@ export function PromptInput({
   ...props
 }: PromptInputProps) {
   const kids = Children.toArray(children);
-  const attachments = kids.filter((c) => slotOf(c, PromptInputAttachments));
-  const footer = kids.filter((c) => slotOf(c, PromptInputFooter));
-  const actions = kids.filter((c) => slotOf(c, PromptInputAction)) as ReactElement<ActionProps>[];
+  const attachments = kids.filter((c) => isPart(c, PromptInputAttachments));
+  const footer = kids.filter((c) => isPart(c, PromptInputFooter));
+  const actions = kids.filter((c) => isPart(c, PromptInputAction)) as ReactElement<ActionProps>[];
   const startActions = actions.filter((a) => !a.props.end);
   const endActions = actions.filter((a) => a.props.end);
 

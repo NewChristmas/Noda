@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { DotsSixVertical } from 'lucevias';
+import { isPart } from '../../utils/isPart';
 
 export type ResizableOrientation = 'horizontal' | 'vertical';
 export type ResizableHandleType = 'line' | 'drag' | 'pill' | 'handle';
@@ -109,7 +110,7 @@ function ResizableGroup({
 }: ResizableProps) {
   const el = useRef<HTMLDivElement>(null);
   const items = Children.toArray(children).filter(isValidElement) as ReactElement<ResizablePanelProps>[];
-  const panels = items.filter((c) => c.type === ResizablePanel);
+  const panels = items.filter((c) => isPart(c, ResizablePanel));
   const cfg: PanelCfg[] = panels.map((p) => ({
     defaultSize: p.props.defaultSize,
     min: p.props.minSize ?? 10,
@@ -169,7 +170,7 @@ function ResizableGroup({
 
   let p = -1;
   const body = items.map((child, k) => {
-    if (child.type === ResizablePanel) p++;
+    if (isPart(child, ResizablePanel)) p++;
     // A handle belongs to the panel before it.
     return (
       <Idx.Provider key={child.key ?? k} value={Math.max(p, 0)}>

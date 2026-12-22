@@ -74,11 +74,12 @@ export function MarkerHost({
   children: ReactNode;
 }) {
   const map = useMap();
-  const el = useMemo(() => document.createElement('div'), []);
+  // No map yet (first render, or on the server): there is nowhere to put the marker.
+  const el = useMemo(() => map && document.createElement('div'), [map]);
   const marker = useRef<maplibregl.Marker | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the marker is created once per map; its position is updated by a separate effect.
   useEffect(() => {
-    if (!map) return;
+    if (!map || !el) return;
     marker.current = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
     return () => void marker.current?.remove();
     // lngLat is synced below
@@ -90,9 +91,9 @@ export function MarkerHost({
       : [lngLat.lon, lngLat.lat];
   useEffect(() => void marker.current?.setLngLat([lng, lat]), [lng, lat]);
   useEffect(() => {
-    el.style.zIndex = raised ? '2' : '';
+    if (el) el.style.zIndex = raised ? '2' : '';
   }, [el, raised]);
-  return createPortal(children, el);
+  return el && createPortal(children, el);
 }
 
 const markerButton =
