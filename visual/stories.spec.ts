@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { expect, type Page, type TestInfo, test } from '@playwright/test';
+import { type Browser, expect, type Page, type TestInfo, test } from '@playwright/test';
 
 // Built Storybook index: run `npm run build-storybook` first.
 const readIndex = (dir: string) =>
@@ -47,11 +47,14 @@ async function open(page: Page, id: string, theme: string, origin = '') {
 }
 
 /** Takes the reference from the base branch. False when the story is new or doesn't render there. */
-async function shootBase(page: Page, info: TestInfo, id: string, theme: string, name: string) {
+async function shootBase(browser: Browser, info: TestInfo, id: string, theme: string, name: string) {
   if (!base?.entries[id]) return false;
+  // Its own context: a second story in the same tab scrolls and smooths text a little differently from the first one.
+  const page = await browser.newContext().then((context) => context.newPage());
   try {
     await open(page, id, theme, 'http://127.0.0.1:6008');
   } catch {
+    await page.context().close();
     return false;
   }
   let shot = await page.screenshot(look);
@@ -60,6 +63,7 @@ async function shootBase(page: Page, info: TestInfo, id: string, theme: string, 
     if (next.equals(shot)) break;
     shot = next;
   }
+  await page.context().close();
   const file = info.snapshotPath(name, { kind: 'screenshot' });
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, shot);
@@ -69,7 +73,7 @@ async function shootBase(page: Page, info: TestInfo, id: string, theme: string, 
 // The browser now and then smooths the same letters differently, on either side. Both pictures are taken inside the test,
 // so a retry takes both again and only a difference that repeats is reported.
 async function shoot(page: Page, info: TestInfo, id: string, theme: string, name: string) {
-  const compare = !base || (await shootBase(page, info, id, theme, name));
+  const compare = !base || (await shootBase(page.context().browser()!, info, id, theme, name));
   await open(page, id, theme);
   if (compare) return expect(page).toHaveScreenshot(name, look);
   // Nothing to compare with: put the screenshot in the report to look at.
