@@ -161,7 +161,6 @@ npm run check     # what CI runs: lint + formatting check
   useEffect(() => setZoom(1), [index]);
   ```
 
-- `git blame` skips the formatting-only commit when you run once: `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
 ## Before you push
 
