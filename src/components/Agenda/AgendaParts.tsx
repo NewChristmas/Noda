@@ -51,7 +51,8 @@ export function AgendaEvent({
             : 'border border-primary bg-primary',
         isPast ? 'opacity-55' : '',
         editable ? 'cursor-grab' : '',
-        isDragging ? 'opacity-40' : '',
+        // While its copy is carried, the event leaves a dashed outline where it was.
+        isDragging ? `!border !border-dashed !bg-transparent ${h.dash.split(' ')[0]} [&>span]:invisible` : '',
       )}
     >
       <span

@@ -51,6 +51,7 @@ export * from './components/Slider/Slider';
 export * from './components/SliderField/SliderField';
 export * from './components/Rating/Rating';
 export * from './components/CheckboxButton/CheckboxButton';
+export * from './components/Checklist/Checklist';
 export * from './components/RadioButton/RadioButton';
 export {
   Cell,
@@ -324,6 +325,7 @@ export {
 } from './components/AudioPlayer/AudioPlayer';
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
+export { PageDots, type PageDotsProps, type PageDotsSize } from './components/PageDots/PageDots';
 export { HoloCard, type HoloCardProps, type HoloCardOrientation } from './components/HoloCard/HoloCard';
 export type { HoloCardShaderProps } from './components/HoloCard/HoloCardShader';
 export {
@@ -637,6 +639,41 @@ export {
 export { Passcode, type PasscodeProps, type PasscodeState, type PasscodeLength } from './components/Passcode/Passcode';
 export { PhoneField, type PhoneFieldProps } from './components/PhoneField/PhoneField';
 export { Flag } from './components/PhoneField/Flag';
+export {
+  CurrencySelect,
+  CurrencyMark,
+  commonCurrencies,
+  type Currency,
+  type CurrencySelectProps,
+  type CurrencySelectSize,
+  type CurrencySelectVariant,
+} from './components/CurrencySelect/CurrencySelect';
+export {
+  CurrencyExchange,
+  type CurrencyExchangeProps,
+  type CurrencyExchangeDetail,
+  type CurrencyExchangeSubmit,
+} from './components/CurrencyExchange/CurrencyExchange';
+export {
+  BalanceCard,
+  type BalanceCardProps,
+  type BalanceCardTone,
+  type BalanceCardVariant,
+} from './components/BalanceCard/BalanceCard';
+export {
+  QuickActions,
+  QuickAction,
+  type QuickActionsProps,
+  type QuickActionProps,
+  type QuickActionsVariant,
+} from './components/QuickActions/QuickActions';
+export {
+  PaymentCard,
+  PaymentCardStack,
+  type PaymentCardProps,
+  type PaymentCardStackProps,
+  type PaymentCardAppearance,
+} from './components/PaymentCard/PaymentCard';
 export {
   countries,
   countryByIso,

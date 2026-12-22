@@ -1,0 +1,97 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PaymentCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Payment Card"
+  description="A bank card on screen: the number stays masked until revealed, a flip shows the back with the CVV, and a frozen card frosts over. Payment Card Stack fans several cards."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Label** and the eye and flip buttons.
+2. **Number**: dots and the last four digits, or the full number.
+3. **Holder**, **Expires** and the **brand** slot for the network or bank logo.
+4. **Back**: stripe, signature strip and CVV.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Surface, dark', 'neutral/800 → neutral/900', 'With a soft light in the top corner'],
+  ['Surface, light', 'neutral/100 → neutral/300', ''],
+  ['Surface, accent', 'bg/status/success', 'Or any CSS background through `background`'],
+  ['Number', 'Code font', '17 px, wide tracking, tabular figures'],
+  ['Captions', 'Text at 60–70 %', 'C2'],
+  ['Card buttons', 'currentColor at 12 %', '32 px circles'],
+  ['Corner radius', 'shape/card/container', ''],
+  ['Shadow', 'shadow/3', ''],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Size', '—', '340 px wide by default (`width`), height at the bank-card ratio 1 : 1.586'],
+  ['Padding', '—', '20 px'],
+  ['Stack', '—', 'Cards behind step up 14 px and shrink 6 % each; two are visible'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="Reveal: each character drops in one after another (12 ms apart, short spring). Flip: the card turns over on a spring (0.7 s, small bounce). Freeze: frost fades in and the mark pops with a turn. Stack: the next card slides forward and the front one goes back (spring, 0.55 s); the front card follows a sideways swipe. Reduced motion: characters fade, the flip is instant, no swipe.">
+
+<Frame of={Stories.Stack} />
+
+</Section>
+
+<Section title="Props">
+
+Data: `label`, `number` or `last4`, `holder`, `expiry`, `cvv`, `brand`. Look: `appearance` or `background`, `width`. State: `isNumberVisible`, `isFlipped`, `isFrozen` (each with a default and a change handler). `showControls` hides the eye and flip buttons. `PaymentCardStack` takes the cards as children and `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Card management screens: show the card, reveal its details, freeze it.
+- Load the full number and CVV only after the person confirms who they are; until then pass `last4` alone.
+- Pass the real network or bank logo through `brand`.
+
+</Section>
+
+<Section title="States">
+
+<Frame of={Stories.Frozen} />
+
+</Section>
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Eye button → flip button'],
+  ['Enter / Space', 'Show or hide the number; turn the card over'],
+  ['← / → on a focused stack', 'Previous / next card'],
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

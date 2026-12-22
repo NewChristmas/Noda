@@ -1,0 +1,192 @@
+import { useId, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Eye, EyeSlash } from 'lucevias';
+import { IconButton } from '../IconButton/IconButton';
+import { NumberValue } from '../NumberValue/NumberValue';
+
+export type BalanceCardVariant = 'card' | 'plain';
+export type BalanceCardTone = 'neutral' | 'success' | 'danger';
+
+export interface BalanceCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** `card` sits on bg/secondary, `plain` has no surface (for a screen header). */
+  variant?: BalanceCardVariant;
+  /** "Total balance". Also names the region. */
+  title: ReactNode;
+  value: number;
+  /** ISO currency code; formats the value as money. */
+  currency?: string;
+  locale?: string;
+  /** A line under the value: "Updated 7 Aug", "+$120 today". */
+  caption?: ReactNode;
+  /** A TrendChip next to the caption. */
+  trend?: ReactNode;
+  /** Points of the sparkline at the end of the value row. */
+  chartData?: number[];
+  /** Colour of the sparkline. Default `success`. */
+  tone?: BalanceCardTone;
+  /** Hide the amount behind dots. Adds an eye button next to the title. */
+  isValueHidden?: boolean;
+  defaultValueHidden?: boolean;
+  onValueHiddenChange?: (hidden: boolean) => void;
+  /** Show the eye button. Default true when hiding is used (`isValueHidden`, `defaultValueHidden` or the handler). */
+  hideToggle?: boolean;
+  /** Content at the end of the title row, such as a Currency Select. */
+  headerEnd?: ReactNode;
+  /** Below everything, usually `QuickActions`. */
+  children?: ReactNode;
+}
+
+const tones: Record<BalanceCardTone, string> = {
+  neutral: 'text-(color:--color-chart-series-1)',
+  success: 'text-status-success',
+  danger: 'text-status-danger',
+};
+
+function points(data: number[], w: number, h: number, pad: number) {
+  const min = Math.min(...data),
+    span = Math.max(...data) - min || 1;
+  return data.map(
+    (v, i) =>
+      [pad + (i / Math.max(data.length - 1, 1)) * (w - pad * 2), pad + (1 - (v - min) / span) * (h - pad * 2)] as const,
+  );
+}
+
+/** The sparkline draws itself in, then its last point keeps a soft pulse. */
+function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
+  const reduce = useReducedMotion();
+  const w = 120,
+    h = 44,
+    pad = 6;
+  if (data.length < 2) return null;
+  const pts = points(data, w, h, pad);
+  const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const [ex, ey] = pts[pts.length - 1];
+  return (
+    <svg aria-hidden viewBox={`0 0 ${w} ${h}`} className={`h-44 w-120 shrink-0 overflow-visible ${tones[tone]}`}>
+      <motion.path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.9, ease: [0.2, 0, 0, 1] }}
+      />
+      {!reduce && (
+        <motion.circle
+          cx={ex}
+          cy={ey}
+          r="4"
+          fill="currentColor"
+          initial={{ scale: 1, opacity: 0 }}
+          animate={{ scale: [1, 2.6], opacity: [0.35, 0] }}
+          transition={{ delay: 0.9, duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+          style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        />
+      )}
+      <motion.circle
+        cx={ex}
+        cy={ey}
+        r="4"
+        fill="currentColor"
+        initial={reduce ? false : { scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 0.8, type: 'spring', duration: 0.4, bounce: 0.5 }}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+      />
+    </svg>
+  );
+}
+
+/** A balance at a glance: title, a large amount with a muted fraction, a caption and a sparkline, with the main actions below. */
+export function BalanceCard({
+  variant = 'card',
+  title,
+  value,
+  currency,
+  locale,
+  caption,
+  trend,
+  chartData,
+  tone = 'success',
+  isValueHidden,
+  defaultValueHidden = false,
+  onValueHiddenChange,
+  hideToggle,
+  headerEnd,
+  children,
+  className = '',
+  ...props
+}: BalanceCardProps) {
+  const id = useId();
+  const [innerHidden, setInnerHidden] = useState(defaultValueHidden);
+  const hidden = isValueHidden ?? innerHidden;
+  const showToggle = hideToggle ?? (isValueHidden !== undefined || defaultValueHidden || !!onValueHiddenChange);
+  const toggle = () => {
+    if (isValueHidden === undefined) setInnerHidden(!hidden);
+    onValueHiddenChange?.(!hidden);
+  };
+  const formatOptions: Intl.NumberFormatOptions | undefined = currency ? { style: 'currency', currency } : undefined;
+  return (
+    <section
+      {...props}
+      aria-labelledby={`${id}-title`}
+      // Quick Actions inside the card take the page colour, so the tiles stand off the card.
+      style={
+        variant === 'card'
+          ? ({ '--quick-action-surface': 'var(--background-color-primary)', ...props.style } as CSSProperties)
+          : props.style
+      }
+      className={`flex flex-col gap-16 ${variant === 'card' ? 'rounded-(--shape-card-container) bg-secondary p-16' : ''} ${className}`}
+    >
+      <div className="flex flex-col gap-4">
+        <div className="flex min-h-32 items-center gap-4">
+          <h2 id={`${id}-title`} className="m-0 text-p2 text-secondary">
+            {title}
+          </h2>
+          {showToggle && (
+            <IconButton
+              variant="ghost"
+              size="sm"
+              aria-label={hidden ? 'Show balance' : 'Hide balance'}
+              icon={hidden ? <Eye /> : <EyeSlash />}
+              onPress={toggle}
+              className="rounded-full"
+            />
+          )}
+          {headerEnd && <div className="ms-auto flex items-center">{headerEnd}</div>}
+        </div>
+        <div className="flex items-center justify-between gap-16">
+          <div className="relative min-w-0">
+            <NumberValue
+              value={value}
+              size="xl"
+              animated
+              locale={locale}
+              formatOptions={formatOptions}
+              minimumFractionDigits={currency ? undefined : 2}
+              aria-hidden={hidden || undefined}
+              className={`block truncate transition-[filter,opacity] duration-(--duration-slow) ease-standard motion-reduce:transition-none ${hidden ? 'opacity-0 blur-md' : ''}`}
+            />
+            {hidden && (
+              <span className="absolute inset-y-0 start-0 flex items-center font-heading text-h1 tracking-[0.1em] text-primary enter-pop">
+                <span className="sr-only">Balance hidden</span>
+                <span aria-hidden>••••</span>
+              </span>
+            )}
+          </div>
+          {chartData && <Sparkline data={chartData} tone={tone} />}
+        </div>
+        {(caption || trend) && (
+          <div className="flex items-center gap-8 text-p3 text-secondary">
+            {trend}
+            {caption && <span className="truncate">{caption}</span>}
+          </div>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}

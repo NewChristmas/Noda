@@ -1,0 +1,78 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Checklist.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Checklist"
+  description="A to-do list where finished items sink below a Done divider. The row is struck through first, then it moves and the rest close the gap."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Row', 'Checkbox', 'Same tokens as Checkbox'],
+  ['Finished text', 'text/secondary', 'With a 1 px strike in the same colour'],
+  ['Divider label', 'text/secondary', 'C1 · Medium'],
+  ['Divider line', 'border/primary', '1 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Row height', '—', 'At least 40 px; 8 px above and below the checkbox'],
+  ['Divider', '—', '12 px above, 4 px below, 8 px between label and line'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="Tick → strike draws from the start (200 ms) → hold (450 ms) → the row moves on a spring (0.55 s, small bounce). Rows that change place start 30 ms apart, up to eight rows. The divider fades in with the first finished item and out with the last. With reduced motion the hold is 150 ms and rows jump without sliding.">
+
+<Frame of={Stories.Playground} />
+
+</Section>
+
+<Section title="Props">
+
+`items` holds `id`, `title`, `description`, `done` and `isDisabled`. `onDoneChange(id, done)` reports a tick; update `done` and the list moves the row.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Short task lists, setup steps, shopping lists: places where finished items should get out of the way but stay visible.
+- For tasks with status, owner and dates, use Table or Kanban.
+- Keep `strikethrough` on unless the row shows completion itself.
+
+</Section>
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Move between checkboxes'],
+  ['Space', 'Tick or clear the focused item'],
+]} />
+
+Focus stays on the checkbox while its row moves.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

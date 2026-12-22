@@ -1,0 +1,94 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './CurrencyExchange.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Currency Exchange"
+  description="An exchange form: what you pay on top, what you get below, a swap button between them, the rate and fees, and the main action."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Pay card**: label, balance, Amount Input, Currency Select, equivalent line, Max.
+2. **Swap button** over the gap between the cards.
+3. **Receive card**: the same parts without Max.
+4. **Details**: rate and your rows (fee, arrival), collapsible.
+5. **Main button**.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Cards, details', 'bg/secondary', 'shape/card/container'],
+  ['Labels, balance, equivalent', 'text/secondary', 'P3'],
+  ['Amount', 'text/primary', 'Heading font, 40 px shrinking to 20 px to fit'],
+  ['Swap button', ['bg/accent', 'text/on-color'], '40 px circle, 4 px ring in bg/primary'],
+  ['Max', 'text/accent', 'P3 · Medium'],
+  ['Not enough balance', ['border/status/danger', 'text/status/danger'], 'Inner 1 px ring on the pay card'],
+  ['Detail rows', 'border/secondary', 'Dashed divider'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="Swap: the button turns over (spring, 0.5 s) and the two cards trade places (spring, 0.5 s, small bounce); the received amount becomes the paid one. Typed digits rise in and the other side rolls to its new value. Details open on the Accordion spring. With reduced motion cards and the button change at once.">
+
+<Frame of={Stories.DetailsOpen} />
+
+</Section>
+
+<Section title="Props">
+
+Currencies: `from` / `to` (or `defaultFrom` / `defaultTo`) and `onCurrenciesChange`. Amount paid: `amount` / `defaultAmount` and `onAmountChange`. `rate` is a number or a function of the pair. `balances` adds the balance, Max and the error; `formatEquivalent` adds the line under each amount; `details` adds rows after the rate. `onSubmit` shows the button and receives `from`, `to`, `amount` and `received`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Converting between two currencies or assets the person holds, when they decide on either the amount paid or the amount received.
+- For sending money to someone, use Amount Input on its own with a recipient.
+- Always show the rate. Put every fee in `details`, so the person sees the full cost before the main button.
+
+</Section>
+
+<Section title="Behaviour">
+
+- Either amount can be typed; the other follows the rate.
+- Picking the other card's currency swaps the two.
+- The button stays disabled while an amount is empty or the balance is too low; the error says which currency is short.
+
+</Section>
+
+<Section title="Not enough balance">
+
+<Frame of={Stories.NotEnoughBalance} />
+
+</Section>
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Pay amount → pay currency → Max → swap → receive amount → receive currency → details → button'],
+  ['Enter / Space on swap', 'Swap the currencies'],
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
