@@ -1,0 +1,130 @@
+name: Visual
+# Screenshots of every story, compared with the branch the pull request goes into.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  # Only the `visual-approved` label starts a new comparison; any other label gets its own group and does nothing.
+  group: visual-${{ github.event.pull_request.number }}-${{ github.event.action == 'labeled' && github.event.label.name != 'visual-approved' && github.run_id || 'run' }}
+  cancel-in-progress: true
+
+jobs:
+  # An approval covers the screenshots it was given for, not the next push.
+  reset-approval:
+    if: github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'visual-approved')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/visual-approved"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+
+  storybook:
+    if: github.event.action != 'labeled' || github.event.label.name == 'visual-approved'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        side: [base, head]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # GitHub checks out the pull request merged into its base: the first parent is the base itself.
+      - if: matrix.side == 'base'
+        run: git checkout HEAD^1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-storybook-${{ matrix.side }}
+          path: storybook-static
+          retention-days: 1
+
+  compare:
+    needs: storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      VISUAL_SNAPSHOTS: ${{ github.workspace }}/visual-base
+      VISUAL_SHARD: ${{ matrix.shard }}/4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-storybook-*
+      # The base sets the reference; a story that is already broken there must not stop the comparison.
+      - name: Screenshots of the base branch
+        continue-on-error: true
+        run: npx playwright test --trace off --grep-invert "docs " --update-snapshots=all --workers=4
+        env:
+          STORYBOOK_DIR: visual-storybook-base
+          VISUAL_RESULTS: /tmp/base.json
+      # Differences don't fail this job: the report job reads the results and decides.
+      - name: Compare the pull request
+        continue-on-error: true
+        run: npx playwright test --trace off --grep-invert "docs " --retries=1 --workers=4
+        env:
+          STORYBOOK_DIR: visual-storybook-head
+          VISUAL_RESULTS: visual-results/${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-results-${{ matrix.shard }}
+          path: visual-results
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-blob-${{ matrix.shard }}
+          path: blob-report
+          retention-days: 1
+
+  visual:
+    needs: compare
+    if: ${{ !cancelled() && needs.compare.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-results-*
+          path: visual-results
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-blob-*
+          path: blob-reports
+          merge-multiple: true
+      - run: npx playwright merge-reports --reporter html blob-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: playwright-report
+      - run: node scripts/visual-report.mjs visual-results
+        env:
+          VISUAL_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'visual-approved') && github.event.action != 'synchronize' }}

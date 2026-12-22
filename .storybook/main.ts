@@ -10,6 +10,7 @@ const config: StorybookConfig = {
       options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
     },
     '@storybook/addon-vitest',
+    '@storybook/addon-a11y',
   ],
   framework: '@storybook/react-vite',
   // Hide Storybook's own onboarding widgets in the sidebar and menu.

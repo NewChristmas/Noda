@@ -1,10 +1,21 @@
 import { defineConfig } from '@playwright/test';
 
-// Visual regression: every story, light and dark, against committed baselines (one set per OS: fonts render differently).
+// Visual regression: every story, light and dark.
+// Locally the baselines are the committed ones (one set per OS: fonts render differently).
+// On a pull request (.github/workflows/visual.yml) VISUAL_SNAPSHOTS points at screenshots of the base branch taken by the
+// same machine a minute earlier, so they never go stale and nothing has to be committed.
+const snapshots = process.env.VISUAL_SNAPSHOTS;
+const storybook = process.env.STORYBOOK_DIR ?? 'storybook-static';
+
 export default defineConfig({
   testDir: 'visual',
   fullyParallel: true,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  ...(snapshots
+    ? {
+        snapshotPathTemplate: `${snapshots}/{arg}{ext}`,
+        reporter: [['dot'], ['blob'], ['json', { outputFile: process.env.VISUAL_RESULTS ?? 'visual-results.json' }]],
+      }
+    : { reporter: [['list'], ['html', { open: 'never' }]] }),
   // Missing baselines are written, existing ones are enforced; `npm run test:visual -- -u` updates them.
   updateSnapshots: 'missing',
   // Absolute pixel budget: a ratio of the 1280×720 frame would hide small changes, like a 1px border on a switch; 60 px is above text anti-aliasing noise (~25 px).
@@ -12,7 +23,7 @@ export default defineConfig({
   // Reduced motion: JS-driven animations (Recharts draw-in) render their final frame at once.
   use: { baseURL: 'http://127.0.0.1:6007', browserName: 'chromium', contextOptions: { reducedMotion: 'reduce' } },
   webServer: {
-    command: 'npx vite preview --outDir storybook-static --host 127.0.0.1 --port 6007 --strictPort',
+    command: `npx vite preview --outDir ${storybook} --host 127.0.0.1 --port 6007 --strictPort`,
     url: 'http://127.0.0.1:6007/index.json',
     reuseExistingServer: !process.env.CI,
   },

@@ -40,12 +40,13 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 
 ## Anatomy of a component
 
-Every component folder has the same three files:
+Every component folder has the same four files:
 
 ```
 src/components/Button/
 ├── Button.tsx          # the component
 ├── Button.stories.tsx  # examples, also the tests
+├── Button.edge.stories.tsx  # edge cases: hidden from the docs, checked by the tests
 └── Button.mdx          # the docs page: Specs, Guidelines, Accessibility
 ```
 
@@ -105,7 +106,8 @@ Rules:
 
 ## Accessibility
 
-- Every story is checked with axe in a real browser (`npm test`). A story that fails the check fails the build.
+- Every story is checked with axe in a real browser, in the light theme (`npm test`) and in the dark one (`npm run test:dark`). A story that fails the check fails the build.
+- `.storybook/a11y-known.ts` lists violations that were there before the check worked. Fix a component, then delete its line; don't add new ones.
 - Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
 - Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
 - Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.
@@ -139,8 +141,16 @@ export const CheckboxInteraction: Story = {
 
 - Query by role and accessible name (`getByRole('button', { name: 'Close' })`), the way a screen reader sees the page, not by class or test id.
 - Overlays (menus, popovers, dialogs) render in a portal: query them with `screen`, and wait for exit animations with `waitFor`.
+- **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. `overflowsForNow` marks an overflow that waits for its fix. A new component without edge cases fails `npm test`.
 - **A refactor must not change a test.** If you change how a component works inside, the interaction stories should pass untouched.
 - Pure functions (parsers, formatters) get a unit test next to them: `csv.ts` and `csv.test.ts`.
+
+### Screenshots on a pull request
+
+The **Visual** workflow takes a screenshot of every story, light and dark, and of the main example and the edge cases at 320 px. It compares them with screenshots of the base branch taken in the same run, so there are no baselines to update.
+
+- The run's summary lists what changed and what is new. The `visual-report` artifact shows before, after and the difference; new stories have their screenshot attached.
+- Look at every changed and new story. If all of it is intended, add the label `visual-approved`; the next push removes it.
 
 ## Code style
 
@@ -170,6 +180,7 @@ Run every check that CI runs:
 npx tsc --noEmit -p .
 npm run check
 npm test
+npm run test:dark
 npm run build
 npm run build-storybook
 npx playwright test -g "docs "

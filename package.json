@@ -60,6 +60,7 @@
     "format": "biome format --write .",
     "check": "biome ci .",
     "test": "vitest run",
+    "test:dark": "STORYBOOK_THEME=dark vitest run --project storybook",
     "test:watch": "vitest",
     "build": "vite build && tsc -p tsconfig.build.json",
     "changeset": "changeset",

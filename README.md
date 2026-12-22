@@ -12,7 +12,7 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 - **Design tokens from Figma** — colors, spacing, radius, typography, elevation and motion, exported from the Figma variables. Light and dark themes, plus four shape modes (default, sharp, rounded, pill).
 - **AI components** — chat messages, prompt input, chain of thought, tools, sources, terminal, test results and more.
 - **Charts** — line, area, bar, composed, pie, radar and radial charts, themed by tokens, with keyboard navigation.
-- **Accessibility built in** — keyboard and screen-reader support, focus management, automated accessibility checks on every story, WCAG and APCA contrast on every docs page.
+- **Accessibility built in** — keyboard and screen-reader support, focus management, automated accessibility checks on every story in both themes, WCAG and APCA contrast on every docs page.
 - **Documentation** — a docs page per component on the Figma documentation template: Specs, Guidelines and Accessibility.
 - **Quality gates** — story tests with automated accessibility checks, visual regression in light and dark, type checks and CI on every push.
 
@@ -166,6 +166,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run check` | Lint and formatting check (Biome), as in CI |
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
+| `npm run test:dark` | The same story tests in the dark theme |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
 | `npm run build` | Library, types and `styles.css` in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
