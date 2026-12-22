@@ -8,7 +8,7 @@ export default meta;
 
 export const EdgeCases: StoryObj<typeof meta> = {
   render: () => (
-    <Edge>
+    <Edge width={240}>
       <CheckboxButton icon={<CreditCard aria-hidden />} description={long.text}>
         {long.label}
       </CheckboxButton>
