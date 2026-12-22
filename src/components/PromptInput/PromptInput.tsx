@@ -1,6 +1,20 @@
-import { Children, isValidElement, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  isValidElement,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { flushSync } from 'react-dom';
-import { TextArea as AriaTextArea, TextField as AriaTextField, Button as AriaButton, type TextFieldProps } from 'react-aria-components';
+import {
+  TextArea as AriaTextArea,
+  TextField as AriaTextField,
+  Button as AriaButton,
+  type TextFieldProps,
+} from 'react-aria-components';
 import { ArrowClockwise, ArrowUp, CaretDown, DotsSixVertical, PencilSimple, Stop, X } from 'lucevias';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -44,8 +58,17 @@ export interface PromptInputProps extends Omit<TextFieldProps, 'children' | 'cla
 }
 
 export function PromptInput({
-  variant = 'primary', layout = 'stacked', status, placeholder = 'What do you want to know?', onSubmit, onStop,
-  errorMessage = 'Couldn’t send your message. Try again.', maxHeight = 240, children, className, ...props
+  variant = 'primary',
+  layout = 'stacked',
+  status,
+  placeholder = 'What do you want to know?',
+  onSubmit,
+  onStop,
+  errorMessage = 'Couldn’t send your message. Try again.',
+  maxHeight = 240,
+  children,
+  className,
+  ...props
 }: PromptInputProps) {
   const kids = Children.toArray(children);
   const attachments = kids.filter((c) => slotOf(c, PromptInputAttachments));
@@ -59,7 +82,9 @@ export function PromptInput({
   const current = props.value ?? typed;
   const resolved: PromptInputStatus = status ?? (current.trim() ? 'filled' : 'empty');
   const busy = resolved === 'submitted' || resolved === 'streaming';
-  const send = () => { if (resolved === 'filled' || resolved === 'error') onSubmit?.(current); };
+  const send = () => {
+    if (resolved === 'filled' || resolved === 'error') onSubmit?.(current);
+  };
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -69,9 +94,20 @@ export function PromptInput({
   };
 
   const sendButton =
-    resolved === 'streaming' ? <IconButton size="sm" icon={<Stop aria-hidden />} aria-label="Stop generating" onPress={onStop} />
-    : resolved === 'error' ? <IconButton size="sm" icon={<ArrowClockwise aria-hidden />} aria-label="Retry" onPress={send} />
-    : <IconButton size="sm" icon={<ArrowUp aria-hidden />} aria-label="Send" isPending={resolved === 'submitted'} isDisabled={resolved === 'empty' || props.isDisabled} onPress={send} />;
+    resolved === 'streaming' ? (
+      <IconButton size="sm" icon={<Stop aria-hidden />} aria-label="Stop generating" onPress={onStop} />
+    ) : resolved === 'error' ? (
+      <IconButton size="sm" icon={<ArrowClockwise aria-hidden />} aria-label="Retry" onPress={send} />
+    ) : (
+      <IconButton
+        size="sm"
+        icon={<ArrowUp aria-hidden />}
+        aria-label="Send"
+        isPending={resolved === 'submitted'}
+        isDisabled={resolved === 'empty' || props.isDisabled}
+        onPress={send}
+      />
+    );
 
   const field = (
     <AriaTextArea
@@ -88,7 +124,10 @@ export function PromptInput({
       <AriaTextField
         aria-label="Message"
         {...props}
-        onChange={(v) => { setTyped(v); props.onChange?.(v); }}
+        onChange={(v) => {
+          setTyped(v);
+          props.onChange?.(v);
+        }}
         isInvalid={resolved === 'error' || props.isInvalid}
         aria-busy={resolved === 'submitted' || undefined}
         className={`group flex outline-none ${shells[layout]} ${surfaces[variant]} transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus]:border-focus has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-focus)] data-invalid:border-status-danger data-invalid:has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-status-danger)]`}
@@ -99,7 +138,10 @@ export function PromptInput({
             {field}
             <div className="flex items-center gap-4">
               <div className="flex min-w-0 flex-1 items-center gap-4">{startActions}</div>
-              <div className="flex items-center gap-4">{endActions}{sendButton}</div>
+              <div className="flex items-center gap-4">
+                {endActions}
+                {sendButton}
+              </div>
             </div>
           </>
         ) : (
@@ -133,7 +175,10 @@ export interface ActionProps {
 /** Figma "Search", "Model", "Voice": one toolbar action. */
 function PromptInputAction({ icon, label, end: _end, ...props }: ActionProps) {
   return label ? (
-    <Button variant="ghost" size="sm" {...props}>{label}<CaretDown aria-hidden /></Button>
+    <Button variant="ghost" size="sm" {...props}>
+      {label}
+      <CaretDown aria-hidden />
+    </Button>
   ) : (
     <IconButton variant="ghost" size="sm" icon={icon} {...props} />
   );
@@ -152,7 +197,10 @@ function PromptInputFooter({ children }: { children?: ReactNode }) {
 /** Queued follow-ups above the composer. */
 function PromptInputQueue({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <ul aria-label="Queued prompts" className={`m-0 flex list-none flex-col gap-2 rounded-(--shape-prompt-input-queue-container) border border-secondary bg-primary p-4 ${className ?? ''}`}>
+    <ul
+      aria-label="Queued prompts"
+      className={`m-0 flex list-none flex-col gap-2 rounded-(--shape-prompt-input-queue-container) border border-secondary bg-primary p-4 ${className ?? ''}`}
+    >
       {children}
     </ul>
   );
@@ -184,7 +232,10 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
       const el = li.current;
       const siblings = el ? [...el.parentElement!.children] : [];
       const from = siblings.indexOf(el!);
-      const to = siblings.findIndex((s) => { const r = s.getBoundingClientRect(); return ev.clientY >= r.top && ev.clientY < r.bottom; });
+      const to = siblings.findIndex((s) => {
+        const r = s.getBoundingClientRect();
+        return ev.clientY >= r.top && ev.clientY < r.bottom;
+      });
       if (to >= 0 && to !== from) flushSync(() => move.current?.(to > from ? 1 : -1));
     };
     const end = () => {
@@ -199,11 +250,19 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
   };
 
   return (
-    <li ref={li} className={`group flex items-center gap-8 rounded-(--shape-prompt-input-queue-item-container) p-4 text-p3 text-primary transition-colors duration-(--duration-fast) hover:state-hover ${isDragging || dragging ? 'bg-secondary shadow-2' : ''}`}>
+    <li
+      ref={li}
+      className={`group flex items-center gap-8 rounded-(--shape-prompt-input-queue-item-container) p-4 text-p3 text-primary transition-colors duration-(--duration-fast) hover:state-hover ${isDragging || dragging ? 'bg-secondary shadow-2' : ''}`}
+    >
       <AriaButton
         aria-label="Reorder (Alt + Arrow keys)"
         onPointerDown={startDrag}
-        onKeyDown={(e) => { if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); onMove?.(e.key === 'ArrowUp' ? -1 : 1); } }}
+        onKeyDown={(e) => {
+          if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            e.preventDefault();
+            onMove?.(e.key === 'ArrowUp' ? -1 : 1);
+          }
+        }}
         className="flex size-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-4 text-icon-secondary outline-none data-focus-visible:focus-ring [&_svg]:size-16"
       >
         <DotsSixVertical aria-hidden />
@@ -211,8 +270,24 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
       {icon && <span className="flex shrink-0 text-icon-secondary [&_svg]:size-16">{icon}</span>}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       <span className="flex gap-2">
-        {onEdit && <IconButton variant="ghost" size="sm" icon={<PencilSimple aria-hidden />} aria-label="Edit queued prompt" onPress={onEdit} />}
-        {onRemove && <IconButton variant="ghost" size="sm" icon={<X aria-hidden weight="light" />} aria-label="Remove queued prompt" onPress={onRemove} />}
+        {onEdit && (
+          <IconButton
+            variant="ghost"
+            size="sm"
+            icon={<PencilSimple aria-hidden />}
+            aria-label="Edit queued prompt"
+            onPress={onEdit}
+          />
+        )}
+        {onRemove && (
+          <IconButton
+            variant="ghost"
+            size="sm"
+            icon={<X aria-hidden weight="light" />}
+            aria-label="Remove queued prompt"
+            onPress={onRemove}
+          />
+        )}
       </span>
     </li>
   );
@@ -237,7 +312,9 @@ export interface TokenProps {
 /** Inline @mention, /command or file token. */
 function PromptInputToken({ type = 'mention', isSelected, children }: TokenProps) {
   return (
-    <span className={`inline-flex items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}>
+    <span
+      className={`inline-flex items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}
+    >
       {children}
     </span>
   );

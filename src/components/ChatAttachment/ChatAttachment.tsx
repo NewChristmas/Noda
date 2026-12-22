@@ -35,15 +35,34 @@ function Remove({ name, onPress, className = '' }: { name: string; onPress?: () 
 }
 
 /** An image or video as a 64 px thumbnail; any other file as a card with type icon, name and size. */
-function ChatAttachmentRoot({ mediaType = 'document', name, size, src, onRemove, isPdf, className = '' }: ChatAttachmentProps) {
+function ChatAttachmentRoot({
+  mediaType = 'document',
+  name,
+  size,
+  src,
+  onRemove,
+  isPdf,
+  className = '',
+}: ChatAttachmentProps) {
   const label = size ? `${name}, ${size}` : name;
   if (mediaType === 'image' || mediaType === 'video') {
     return (
       <div role="group" aria-label={label} className={`group/att relative size-64 shrink-0 ${className}`}>
         <div className="relative flex size-full items-center justify-center overflow-hidden rounded-(--shape-chat-attachment-preview) border border-secondary bg-tertiary text-icon-secondary">
-          {src ? <img src={src} alt="" className="absolute inset-0 size-full object-cover" /> : <span className="[&_svg]:size-20">{mediaType === 'video' ? <FileVideo aria-hidden /> : <FileImage aria-hidden />}</span>}
+          {src ? (
+            <img src={src} alt="" className="absolute inset-0 size-full object-cover" />
+          ) : (
+            <span className="[&_svg]:size-20">
+              {mediaType === 'video' ? <FileVideo aria-hidden /> : <FileImage aria-hidden />}
+            </span>
+          )}
           {mediaType === 'video' && (
-            <span aria-hidden className="relative flex size-24 items-center justify-center rounded-full bg-inverse text-icon-inverse [&_svg]:size-12"><Play /></span>
+            <span
+              aria-hidden
+              className="relative flex size-24 items-center justify-center rounded-full bg-inverse text-icon-inverse [&_svg]:size-12"
+            >
+              <Play />
+            </span>
           )}
           <span className="absolute inset-x-0 bottom-0 truncate bg-inverse px-8 py-2 text-c2 text-inverse opacity-0 transition-opacity duration-(--duration-fast) group-focus-within/att:opacity-100 group-hover/att:opacity-100 motion-reduce:transition-none">
             {name}
@@ -54,10 +73,23 @@ function ChatAttachmentRoot({ mediaType = 'document', name, size, src, onRemove,
     );
   }
   const Icon = isPdf ? FilePdf : mediaType === 'audio' ? MusicNote : FileIcon;
-  const box = isPdf ? 'bg-accent-red-100 text-accent-red-500' : mediaType === 'audio' ? 'bg-accent-subtle text-icon-accent' : 'bg-secondary text-icon-secondary';
+  const box = isPdf
+    ? 'bg-accent-red-100 text-accent-red-500'
+    : mediaType === 'audio'
+      ? 'bg-accent-subtle text-icon-accent'
+      : 'bg-secondary text-icon-secondary';
   return (
-    <div role="group" aria-label={label} className={`relative flex w-220 shrink-0 items-center gap-8 rounded-(--shape-chat-attachment-container) border border-secondary bg-primary p-8 ${className}`}>
-      <span aria-hidden className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-chat-attachment-icon-box) [&_svg]:size-16 ${box}`}><Icon /></span>
+    <div
+      role="group"
+      aria-label={label}
+      className={`relative flex w-220 shrink-0 items-center gap-8 rounded-(--shape-chat-attachment-container) border border-secondary bg-primary p-8 ${className}`}
+    >
+      <span
+        aria-hidden
+        className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-chat-attachment-icon-box) [&_svg]:size-16 ${box}`}
+      >
+        <Icon />
+      </span>
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-p3 font-medium text-primary">{name}</span>
         {size && <span className="truncate text-c2 text-tertiary">{size}</span>}
@@ -70,8 +102,20 @@ function ChatAttachmentRoot({ mediaType = 'document', name, size, src, onRemove,
 export const ChatAttachment = Object.assign(ChatAttachmentRoot, { Remove });
 
 /** A wrapping row of attachments. */
-export function ChatAttachmentGroup({ children, className = '', 'aria-label': label = 'Attachments' }: { children: ReactNode; className?: string; 'aria-label'?: string }) {
-  return <div role="group" aria-label={label} className={`flex flex-wrap gap-8 ${className}`}>{children}</div>;
+export function ChatAttachmentGroup({
+  children,
+  className = '',
+  'aria-label': label = 'Attachments',
+}: {
+  children: ReactNode;
+  className?: string;
+  'aria-label'?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className={`flex flex-wrap gap-8 ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 export interface ChatAttachmentDropzoneProps {
@@ -89,21 +133,38 @@ export interface ChatAttachmentDropzoneProps {
 }
 
 /** Drag-and-drop target for the composer, with a button that opens the file picker. */
-function Dropzone({ onSelect, accept, allowsMultiple = true, isDragging, title = 'Drop to attach', hint = 'Images, PDFs and audio up to 20 MB', className = '', 'aria-label': label = 'Attach files' }: ChatAttachmentDropzoneProps) {
+function Dropzone({
+  onSelect,
+  accept,
+  allowsMultiple = true,
+  isDragging,
+  title = 'Drop to attach',
+  hint = 'Images, PDFs and audio up to 20 MB',
+  className = '',
+  'aria-label': label = 'Attach files',
+}: ChatAttachmentDropzoneProps) {
   return (
     <DropZone
       aria-label={label}
       data-dragging={isDragging || undefined}
       onDrop={async (e) => {
-        const files = await Promise.all(e.items.filter((i): i is FileDropItem => i.kind === 'file').map((i) => i.getFile()));
+        const files = await Promise.all(
+          e.items.filter((i): i is FileDropItem => i.kind === 'file').map((i) => i.getFile()),
+        );
         if (files.length) onSelect?.(allowsMultiple ? files : files.slice(0, 1));
       }}
       className={`flex flex-col items-center justify-center gap-8 rounded-(--shape-chat-attachment-dropzone-container) border border-dashed border-strong bg-primary px-24 py-24 text-center transition-[background-color,border-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-drop-target:border-2 data-drop-target:border-accent data-drop-target:bg-state-selected data-[dragging]:border-2 data-[dragging]:border-accent data-[dragging]:bg-state-selected ${className}`}
     >
       <span className="text-p2 font-medium text-primary">{title}</span>
       <span className="text-p3 text-secondary">{hint}</span>
-      <FileTrigger acceptedFileTypes={accept} allowsMultiple={allowsMultiple} onSelect={(list) => onSelect?.(Array.from(list ?? []))}>
-        <Button variant="outline" size="sm">Browse files</Button>
+      <FileTrigger
+        acceptedFileTypes={accept}
+        allowsMultiple={allowsMultiple}
+        onSelect={(list) => onSelect?.(Array.from(list ?? []))}
+      >
+        <Button variant="outline" size="sm">
+          Browse files
+        </Button>
       </FileTrigger>
     </DropZone>
   );

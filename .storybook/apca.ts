@@ -3,6 +3,7 @@
 export function apcaLc(fg: number[], bg: number[]): number {
   const y = ([r, g, b]: number[]) => {
     const v = 0.2126729 * (r / 255) ** 2.4 + 0.7151522 * (g / 255) ** 2.4 + 0.072175 * (b / 255) ** 2.4;
+    // biome-ignore lint/suspicious/noApproximativeNumericConstant: 1.414 is the APCA constant, not √2.
     return v < 0.022 ? v + (0.022 - v) ** 1.414 : v; // soft clamp near black
   };
   const [yt, yb] = [y(fg), y(bg)];

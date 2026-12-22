@@ -15,7 +15,15 @@ const meta = {
     value: { control: false },
     defaultValue: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><div className="min-h-360 w-160"><Story /></div></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <div className="min-h-360 w-160">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 420 } } },
 } satisfies Meta<typeof TimePicker>;
 export default meta;
@@ -31,10 +39,19 @@ export const Large: Story = { args: { size: 'lg', defaultOpen: true, defaultValu
 export const Filled: Story = { args: { variant: 'filled', defaultValue: value } };
 export const QuarterHours: Story = { args: { minuteStep: 15, defaultOpen: true, defaultValue: new Time(9, 45) } };
 export const Disabled: Story = { args: { isDisabled: true, defaultValue: value } };
-export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Choose a time between 09:00 and 18:00', defaultValue: new Time(21, 0) } };
+export const Invalid: Story = {
+  args: { isInvalid: true, errorMessage: 'Choose a time between 09:00 and 18:00', defaultValue: new Time(21, 0) },
+};
 export const Controlled: Story = {
   render: (args) => {
     const [t, setT] = useState<Time | null>(new Time(9, 0));
-    return <TimePicker {...args} value={t} onChange={setT} description={t ? `Selected ${t.toString().slice(0, 5)}` : 'Nothing selected'} />;
+    return (
+      <TimePicker
+        {...args}
+        value={t}
+        onChange={setT}
+        description={t ? `Selected ${t.toString().slice(0, 5)}` : 'Nothing selected'}
+      />
+    );
   },
 };

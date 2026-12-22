@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 import { useThemeTransition } from './useThemeTransition';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Theme Toggle',
@@ -31,7 +32,9 @@ export const States: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {(['sm', 'md', 'lg'] as const).map((size) => <ThemeToggle key={size} size={size} aria-label={`Dark theme ${size}`} variant="outline" />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <ThemeToggle key={size} size={size} aria-label={`Dark theme ${size}`} variant="outline" />
+      ))}
     </div>
   ),
 };
@@ -48,14 +51,29 @@ export const WithThemeTransition: Story = {
           variant="outline"
           isSelected={dark}
           onChange={(next) =>
-            transition(() => {
-              setDark(next);
-              document.documentElement.dataset.theme = next ? 'dark' : 'light';
-            }, { origin: ref.current?.querySelector('button') })
+            transition(
+              () => {
+                setDark(next);
+                document.documentElement.dataset.theme = next ? 'dark' : 'light';
+              },
+              { origin: ref.current?.querySelector('button') },
+            )
           }
         />
         Switch the theme
       </div>
     );
+  },
+};
+
+export const ThemeToggleInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const toggle = within(canvasElement).getByRole('button', { name: 'Dark theme' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
   },
 };

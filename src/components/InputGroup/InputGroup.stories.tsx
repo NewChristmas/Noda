@@ -14,7 +14,13 @@ const meta = {
     isRequired: { control: 'boolean' },
     children: { control: false },
   },
-  decorators: [(Story) => <div style={{ width: 360 }}><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div style={{ width: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof InputGroup>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -32,7 +38,11 @@ export const AllStates: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
       {(['outline', 'filled', 'underlined'] as const).flatMap((variant) =>
-        [{}, { isInvalid: true, errorMessage: 'Enter a valid address.' }, { isDisabled: true, defaultValue: 'mybank' }].map((s, i) => (
+        [
+          {},
+          { isInvalid: true, errorMessage: 'Enter a valid address.' },
+          { isDisabled: true, defaultValue: 'mybank' },
+        ].map((s, i) => (
           <InputGroup key={variant + i} {...args} variant={variant} {...s}>
             <InputGroup.Prefix>https://</InputGroup.Prefix>
             <InputGroup.Suffix>.com</InputGroup.Suffix>
@@ -63,7 +73,9 @@ export const AddonTypes: Story = {
         <InputGroup.Suffix>%</InputGroup.Suffix>
       </InputGroup>
       <InputGroup label="Location" placeholder="City">
-        <InputGroup.Prefix type="icon"><MagnifyingGlass aria-hidden /></InputGroup.Prefix>
+        <InputGroup.Prefix type="icon">
+          <MagnifyingGlass aria-hidden />
+        </InputGroup.Prefix>
       </InputGroup>
       <InputGroup label="Amount" placeholder="12 500">
         <InputGroup.Prefix type="select" aria-label="Currency" defaultValue="RUB">
@@ -72,7 +84,9 @@ export const AddonTypes: Story = {
         </InputGroup.Prefix>
       </InputGroup>
       <InputGroup label="Promo code" placeholder="Enter code">
-        <InputGroup.Suffix type="button" onPress={() => {}}>Apply</InputGroup.Suffix>
+        <InputGroup.Suffix type="button" onPress={() => {}}>
+          Apply
+        </InputGroup.Suffix>
       </InputGroup>
     </div>
   ),

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PhoneField } from './PhoneField';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Phone Field',
@@ -10,7 +11,13 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
   },
-  decorators: [(Story) => <div className="w-360"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-360">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof PhoneField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -32,7 +39,12 @@ export const Sizes: Story = {
 export const States: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
-      <PhoneField {...args} defaultCountry="US" defaultValue="2025550123" description="We send a code to this number." />
+      <PhoneField
+        {...args}
+        defaultCountry="US"
+        defaultValue="2025550123"
+        description="We send a code to this number."
+      />
       <PhoneField {...args} defaultValue="91212" isInvalid errorMessage="The number has 10 digits. You entered 5." />
       <PhoneField {...args} defaultCountry="GB" defaultValue="2079460958" isDisabled />
     </div>
@@ -47,8 +59,21 @@ export const Controlled: Story = {
     return (
       <div className="flex flex-col gap-12">
         <PhoneField {...args} country={country} onCountryChange={setCountry} onChange={(_, full) => setE164(full)} />
-        <p className="m-0 text-p3 text-secondary">E.164: <span className="tabular-nums text-primary">{e164 || '—'}</span></p>
+        <p className="m-0 text-p3 text-secondary">
+          E.164: <span className="tabular-nums text-primary">{e164 || '—'}</span>
+        </p>
       </div>
     );
+  },
+};
+
+export const PhoneFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { name: /Country: Russia/ }));
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search country' }), 'Armenia');
+    await userEvent.click(await screen.findByRole('option', { name: /Armenia/ }));
+    await waitFor(() => expect(c.getByRole('button', { name: /Country: Armenia, \+374/ })).toBeInTheDocument());
   },
 };

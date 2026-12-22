@@ -9,6 +9,7 @@ import {
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type SliderSize = 'sm' | 'md';
 
@@ -24,21 +25,31 @@ export interface SliderProps extends Omit<AriaSliderProps<number | number[]>, 'c
 // Classes are spelled out in full so Tailwind can see them; `v` is the vertical swap of width and height.
 const sizes = {
   md: {
-    track: 'h-20 group-data-[orientation=vertical]/slider:h-auto group-data-[orientation=vertical]/slider:self-stretch group-data-[orientation=vertical]/slider:w-20',
+    track:
+      'h-20 group-data-[orientation=vertical]/slider:h-auto group-data-[orientation=vertical]/slider:self-stretch group-data-[orientation=vertical]/slider:w-20',
     trackRadius: 'rounded-(--shape-slider-track-md)',
     fillRadius: 'rounded-(--shape-slider-fill-md)',
     thumbRadius: 'rounded-(--shape-slider-thumb-container-md)',
     knobRadius: 'rounded-(--shape-slider-thumb-knob-md)',
-    single: { inset: 14, thumb: 'h-20 w-28 group-data-[orientation=vertical]/slider:h-28 group-data-[orientation=vertical]/slider:w-20', knob: 'h-16 w-24 group-data-[orientation=vertical]/slider:h-24 group-data-[orientation=vertical]/slider:w-16' },
+    single: {
+      inset: 14,
+      thumb: 'h-20 w-28 group-data-[orientation=vertical]/slider:h-28 group-data-[orientation=vertical]/slider:w-20',
+      knob: 'h-16 w-24 group-data-[orientation=vertical]/slider:h-24 group-data-[orientation=vertical]/slider:w-16',
+    },
     range: { inset: 10, thumb: 'size-20', knob: 'size-12' },
   },
   sm: {
-    track: 'h-12 group-data-[orientation=vertical]/slider:h-auto group-data-[orientation=vertical]/slider:self-stretch group-data-[orientation=vertical]/slider:w-12',
+    track:
+      'h-12 group-data-[orientation=vertical]/slider:h-auto group-data-[orientation=vertical]/slider:self-stretch group-data-[orientation=vertical]/slider:w-12',
     trackRadius: 'rounded-(--shape-slider-track-sm)',
     fillRadius: 'rounded-(--shape-slider-fill-sm)',
     thumbRadius: 'rounded-(--shape-slider-thumb-container-sm)',
     knobRadius: 'rounded-(--shape-slider-thumb-knob-sm)',
-    single: { inset: 11, thumb: 'h-12 w-22 group-data-[orientation=vertical]/slider:h-22 group-data-[orientation=vertical]/slider:w-12', knob: 'h-8 w-18 group-data-[orientation=vertical]/slider:h-18 group-data-[orientation=vertical]/slider:w-8' },
+    single: {
+      inset: 11,
+      thumb: 'h-12 w-22 group-data-[orientation=vertical]/slider:h-22 group-data-[orientation=vertical]/slider:w-12',
+      knob: 'h-8 w-18 group-data-[orientation=vertical]/slider:h-18 group-data-[orientation=vertical]/slider:w-8',
+    },
     range: { inset: 6, thumb: 'size-12', knob: 'size-6' },
   },
 } as const;
@@ -52,12 +63,14 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
     <AriaSlider
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/slider grid w-full grid-cols-[1fr_auto] gap-8 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:grid-cols-[auto_auto] data-[orientation=vertical]:grid-rows-[auto_auto_1fr] data-[orientation=vertical]:justify-items-start',
           cn,
-        ].join(' '),
+        ),
       )}
-      style={({ state }) => ({ '--inset': `${(state.values.length > 1 ? s.range : s.single).inset}px` }) as CSSProperties}
+      style={({ state }) =>
+        ({ '--inset': `${(state.values.length > 1 ? s.range : s.single).inset}px` }) as CSSProperties
+      }
     >
       {({ state, orientation }) => {
         const vertical = orientation === 'vertical';
@@ -66,17 +79,24 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
         const end = state.getThumbPercent(state.values.length - 1);
         return (
           <>
-            {label && <Label className="col-start-1 row-start-1 group-data-[orientation=vertical]/slider:col-span-2">{label}</Label>}
+            {label && (
+              <Label className="col-start-1 row-start-1 group-data-[orientation=vertical]/slider:col-span-2">
+                {label}
+              </Label>
+            )}
             {children}
             <SliderTrack
               className={`relative z-0 col-span-2 col-start-1 row-start-2 mx-(--inset) cursor-default group-data-[orientation=vertical]/slider:col-span-1 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-3 group-data-[orientation=vertical]/slider:mx-0 group-data-[orientation=vertical]/slider:my-(--inset) group-data-disabled/slider:opacity-50 ${s.track}`}
             >
-              <div className={`absolute inset-x-[calc(var(--inset)*-1)] inset-y-0 bg-strong group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:inset-y-[calc(var(--inset)*-1)] ${s.trackRadius}`} />
+              <div
+                className={`absolute inset-x-[calc(var(--inset)*-1)] inset-y-0 bg-strong group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:inset-y-[calc(var(--inset)*-1)] ${s.trackRadius}`}
+              />
               <div
                 className={`absolute bg-accent ${s.fillRadius} ${vertical ? 'inset-x-0' : 'inset-y-0'}`}
                 style={{
                   ...at(vertical, start * 100),
-                  [vertical ? 'height' : 'width']: `calc(${state.values.length > 1 ? '0px' : 'var(--inset)'} + ${(end - start) * 100}%)`,
+                  [vertical ? 'height' : 'width']:
+                    `calc(${state.values.length > 1 ? '0px' : 'var(--inset)'} + ${(end - start) * 100}%)`,
                   ...(state.values.length > 1 ? {} : { [vertical ? 'bottom' : 'left']: 'calc(var(--inset) * -1)' }),
                 }}
               />
@@ -107,7 +127,9 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
 /** Figma "Output": the live value, next to the label. */
 function Output({ className }: { className?: string }) {
   return (
-    <AriaSliderOutput className={`col-start-2 row-start-1 text-p2 text-primary group-data-[orientation=vertical]/slider:col-span-2 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-2 group-data-disabled/slider:opacity-50 ${className ?? ''}`} />
+    <AriaSliderOutput
+      className={`col-start-2 row-start-1 text-p2 text-primary group-data-[orientation=vertical]/slider:col-span-2 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-2 group-data-disabled/slider:opacity-50 ${className ?? ''}`}
+    />
   );
 }
 
@@ -134,7 +156,10 @@ function Steps() {
           <span
             key={i}
             className={`absolute size-3 rounded-full ${filled(state.values, v) ? 'bg-icon-on-color/40' : 'bg-icon-secondary/30'} ${vertical ? 'left-1/2' : 'top-1/2'}`}
-            style={{ ...at(vertical, state.getValuePercent(v) * 100), transform: vertical ? 'translate(-50%, 50%)' : 'translate(-50%, -50%)' }}
+            style={{
+              ...at(vertical, state.getValuePercent(v) * 100),
+              transform: vertical ? 'translate(-50%, 50%)' : 'translate(-50%, -50%)',
+            }}
           />
         );
       })}
@@ -166,7 +191,10 @@ function Marks({ marks }: SliderMarksProps) {
           <span
             key={value}
             className={`absolute whitespace-nowrap text-c2 ${filled(state.values, value) ? 'text-primary' : 'text-secondary'} ${vertical ? 'left-0' : 'top-0'}`}
-            style={{ ...at(vertical, state.getValuePercent(value) * 100), transform: vertical ? 'translateY(50%)' : 'translateX(-50%)' }}
+            style={{
+              ...at(vertical, state.getValuePercent(value) * 100),
+              transform: vertical ? 'translateY(50%)' : 'translateX(-50%)',
+            }}
           >
             {label}
           </span>

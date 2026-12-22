@@ -47,6 +47,10 @@ export const NestedDonut: Story = { args: { nested: lastMonth, centerValue: '124
 
 export const Hover: Story = { args: { activeIndex: 0 } };
 
-export const DonutHover: Story = { args: { innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent', activeIndex: 0 } };
+export const DonutHover: Story = {
+  args: { innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent', activeIndex: 0 },
+};
 
-export const NoLegend: Story = { args: { legend: false, innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent' } };
+export const NoLegend: Story = {
+  args: { legend: false, innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent' },
+};

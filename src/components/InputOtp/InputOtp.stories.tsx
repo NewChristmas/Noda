@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { InputOtp } from './InputOtp';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Input OTP',
@@ -30,7 +31,26 @@ export const Sizes: Story = {
 };
 
 export const Invalid: Story = {
-  args: { defaultValue: '123456', isInvalid: true, description: undefined, errorMessage: 'The code is wrong. Check it and try again.' },
+  args: {
+    defaultValue: '123456',
+    isInvalid: true,
+    description: undefined,
+    errorMessage: 'The code is wrong. Check it and try again.',
+  },
 };
 
 export const Disabled: Story = { args: { defaultValue: '1234', isDisabled: true } };
+
+export const InputOtpInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn(), onComplete: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('textbox');
+    await userEvent.click(input);
+    await userEvent.keyboard('12a3456');
+    await expect(input).toHaveValue('123456');
+    await expect(args.onComplete).toHaveBeenCalledWith('123456');
+    await userEvent.keyboard('{Backspace}');
+    await expect(input).toHaveValue('12345');
+  },
+};

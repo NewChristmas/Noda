@@ -4,7 +4,14 @@ import { Progress, ProgressCircle, type ProgressColor, type ProgressSize } from 
 const meta = {
   title: 'Feedback/Progress',
   component: Progress,
-  args: { value: 50, color: 'default', size: 'md', label: 'Uploading statement.pdf', showValueLabel: true, isIndeterminate: false },
+  args: {
+    value: 50,
+    color: 'default',
+    size: 'md',
+    label: 'Uploading statement.pdf',
+    showValueLabel: true,
+    isIndeterminate: false,
+  },
   argTypes: {
     value: { control: { type: 'range', min: 0, max: 100 } },
     color: { control: 'select', options: ['default', 'success', 'warning', 'danger'] },
@@ -12,7 +19,13 @@ const meta = {
     minValue: { control: 'number' },
     maxValue: { control: 'number' },
   },
-  decorators: [(Story) => <div className="w-360 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-360 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Progress>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -22,7 +35,9 @@ export const Playground: Story = {};
 export const Statuses: Story = {
   render: () => (
     <div className="flex flex-col gap-16">
-      {(['default', 'success', 'warning', 'danger'] as ProgressColor[]).map((color) => <Progress key={color} color={color} value={75} label={color} showValueLabel />)}
+      {(['default', 'success', 'warning', 'danger'] as ProgressColor[]).map((color) => (
+        <Progress key={color} color={color} value={75} label={color} showValueLabel />
+      ))}
     </div>
   ),
 };
@@ -30,7 +45,9 @@ export const Statuses: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-16">
-      {(['sm', 'md', 'lg'] as ProgressSize[]).map((size) => <Progress key={size} size={size} value={50} aria-label={`Size ${size}`} />)}
+      {(['sm', 'md', 'lg'] as ProgressSize[]).map((size) => (
+        <Progress key={size} size={size} value={50} aria-label={`Size ${size}`} />
+      ))}
     </div>
   ),
 };
@@ -42,7 +59,9 @@ export const CustomValueText: Story = { args: { value: 60, label: 'Uploading fil
 export const Circle: Story = {
   render: () => (
     <div className="flex items-center gap-24">
-      {(['sm', 'md', 'lg'] as ProgressSize[]).map((size) => <ProgressCircle key={size} size={size} value={65} showValueLabel aria-label={`Upload ${size}`} />)}
+      {(['sm', 'md', 'lg'] as ProgressSize[]).map((size) => (
+        <ProgressCircle key={size} size={size} value={65} showValueLabel aria-label={`Upload ${size}`} />
+      ))}
       <ProgressCircle isIndeterminate color="success" aria-label="Connecting" />
     </div>
   ),

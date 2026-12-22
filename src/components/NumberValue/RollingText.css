@@ -25,6 +25,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .noda-roll-column { transition: none; }
-  .noda-roll-enter { animation: none; }
+  .noda-roll-column {
+    transition: none;
+  }
+  .noda-roll-enter {
+    animation: none;
+  }
 }

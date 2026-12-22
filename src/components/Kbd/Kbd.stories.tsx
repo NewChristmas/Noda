@@ -21,8 +21,12 @@ export const Playground: Story = {};
 export const Variants: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      <Kbd><Kbd.Content>Esc</Kbd.Content></Kbd>
-      <Kbd variant="light"><Kbd.Content>Esc</Kbd.Content></Kbd>
+      <Kbd>
+        <Kbd.Content>Esc</Kbd.Content>
+      </Kbd>
+      <Kbd variant="light">
+        <Kbd.Content>Esc</Kbd.Content>
+      </Kbd>
     </div>
   ),
 };
@@ -30,9 +34,15 @@ export const Variants: Story = {
 export const Shortcut: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <Kbd><Kbd.Abbr title="Command">⌘</Kbd.Abbr></Kbd>
-      <Kbd><Kbd.Abbr title="Shift">⇧</Kbd.Abbr></Kbd>
-      <Kbd><Kbd.Content>P</Kbd.Content></Kbd>
+      <Kbd>
+        <Kbd.Abbr title="Command">⌘</Kbd.Abbr>
+      </Kbd>
+      <Kbd>
+        <Kbd.Abbr title="Shift">⇧</Kbd.Abbr>
+      </Kbd>
+      <Kbd>
+        <Kbd.Content>P</Kbd.Content>
+      </Kbd>
     </div>
   ),
 };

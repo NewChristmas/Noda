@@ -23,8 +23,15 @@ const icons: Record<StatusLineType, ReactNode> = {
 /** Figma Status Line: a quiet line above content saying the data may be out of date. Not for errors that block work (use Alert or Empty State). */
 export function StatusLine({ type = 'offline', children, action, className = '', ...props }: StatusLineProps) {
   return (
-    <p role="status" aria-live="polite" {...props} className={`m-0 flex items-center gap-8 text-p2 text-secondary ${className}`}>
-      <span aria-hidden className="flex shrink-0 text-icon-secondary [&_svg]:size-16">{icons[type]}</span>
+    <p
+      role="status"
+      aria-live="polite"
+      {...props}
+      className={`m-0 flex items-center gap-8 text-p2 text-secondary ${className}`}
+    >
+      <span aria-hidden className="flex shrink-0 text-icon-secondary [&_svg]:size-16">
+        {icons[type]}
+      </span>
       <span className="min-w-0">{children}</span>
       {action}
     </p>

@@ -4,6 +4,7 @@ import { CaretUpDown, WarningCircle } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'className'> {
   label?: ReactNode;
@@ -26,8 +27,20 @@ export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectE
 
 /** Figma Native Select: a real `<select>` in the shared field chrome. The system picker does the opening. */
 export function NativeSelect({
-  label, isRequired, isOptional, isDisabled, isInvalid, description, errorMessage, variant = 'outline', size = 'md',
-  startContent, children, className, id, ...props
+  label,
+  isRequired,
+  isOptional,
+  isDisabled,
+  isInvalid,
+  description,
+  errorMessage,
+  variant = 'outline',
+  size = 'md',
+  startContent,
+  children,
+  className,
+  id,
+  ...props
 }: NativeSelectProps) {
   const uid = useId();
   const selectId = id ?? `${uid}-select`;
@@ -45,14 +58,14 @@ export function NativeSelect({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={[
+        className={cx(
           fieldBase,
           'relative items-center',
           variant !== 'underlined' && `${px} rounded-(--shape-native-select-field)`,
           h,
           s.icon,
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {startContent}
         <select
@@ -72,7 +85,10 @@ export function NativeSelect({
       {message && (
         <div id={helpId}>
           {isInvalid && errorMessage ? (
-            <p className="m-0 flex items-center gap-4 text-p3 text-status-danger"><WarningCircle aria-hidden className="size-16 text-icon-status-danger" />{errorMessage}</p>
+            <p className="m-0 flex items-center gap-4 text-p3 text-status-danger">
+              <WarningCircle aria-hidden className="size-16 text-icon-status-danger" />
+              {errorMessage}
+            </p>
           ) : (
             <HelperText size="sm">{description}</HelperText>
           )}

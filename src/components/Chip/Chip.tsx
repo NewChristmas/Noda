@@ -1,23 +1,69 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { X } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ChipVariant = 'soft' | 'outline' | 'solid';
-export type ChipColor = 'default' | 'blue' | 'teal' | 'green' | 'lime' | 'yellow' | 'orange' | 'red' | 'magenta' | 'purple' | 'indigo';
+export type ChipColor =
+  'default' | 'blue' | 'teal' | 'green' | 'lime' | 'yellow' | 'orange' | 'red' | 'magenta' | 'purple' | 'indigo';
 export type ChipSize = 'sm' | 'md' | 'lg';
 
 export const chipColors: Record<ChipColor, Record<ChipVariant, string>> = {
-  default: { soft: 'bg-secondary text-primary', outline: 'border border-primary text-primary', solid: 'bg-inverse text-inverse' },
-  blue: { soft: 'bg-accent-blue-100 text-accent-blue-600', outline: 'border border-accent-blue-300 text-accent-blue-600', solid: 'bg-accent-blue-500 text-on-color' },
-  teal: { soft: 'bg-accent-teal-100 text-accent-teal-600', outline: 'border border-accent-teal-300 text-accent-teal-600', solid: 'bg-accent-teal-500 text-on-color' },
-  green: { soft: 'bg-accent-green-100 text-accent-green-600', outline: 'border border-accent-green-300 text-accent-green-600', solid: 'bg-accent-green-500 text-on-color' },
-  lime: { soft: 'bg-accent-lime-100 text-accent-lime-600', outline: 'border border-accent-lime-300 text-accent-lime-600', solid: 'bg-accent-lime-500 text-on-color' },
-  yellow: { soft: 'bg-accent-yellow-100 text-accent-yellow-600', outline: 'border border-accent-yellow-300 text-accent-yellow-600', solid: 'bg-accent-yellow-500 text-on-color' },
-  orange: { soft: 'bg-accent-orange-100 text-accent-orange-500', outline: 'border border-accent-orange-300 text-accent-orange-500', solid: 'bg-accent-orange-500 text-on-color' },
-  red: { soft: 'bg-accent-red-100 text-accent-red-500', outline: 'border border-accent-red-300 text-accent-red-500', solid: 'bg-accent-red-500 text-on-color' },
-  magenta: { soft: 'bg-accent-magenta-100 text-accent-magenta-500', outline: 'border border-accent-magenta-300 text-accent-magenta-500', solid: 'bg-accent-magenta-500 text-on-color' },
-  purple: { soft: 'bg-accent-purple-100 text-accent-purple-500', outline: 'border border-accent-purple-300 text-accent-purple-500', solid: 'bg-accent-purple-500 text-on-color' },
-  indigo: { soft: 'bg-accent-indigo-100 text-accent-indigo-500', outline: 'border border-accent-indigo-300 text-accent-indigo-500', solid: 'bg-accent-indigo-500 text-on-color' },
+  default: {
+    soft: 'bg-secondary text-primary',
+    outline: 'border border-primary text-primary',
+    solid: 'bg-inverse text-inverse',
+  },
+  blue: {
+    soft: 'bg-accent-blue-100 text-accent-blue-600',
+    outline: 'border border-accent-blue-300 text-accent-blue-600',
+    solid: 'bg-accent-blue-500 text-on-color',
+  },
+  teal: {
+    soft: 'bg-accent-teal-100 text-accent-teal-600',
+    outline: 'border border-accent-teal-300 text-accent-teal-600',
+    solid: 'bg-accent-teal-500 text-on-color',
+  },
+  green: {
+    soft: 'bg-accent-green-100 text-accent-green-600',
+    outline: 'border border-accent-green-300 text-accent-green-600',
+    solid: 'bg-accent-green-500 text-on-color',
+  },
+  lime: {
+    soft: 'bg-accent-lime-100 text-accent-lime-600',
+    outline: 'border border-accent-lime-300 text-accent-lime-600',
+    solid: 'bg-accent-lime-500 text-on-color',
+  },
+  yellow: {
+    soft: 'bg-accent-yellow-100 text-accent-yellow-600',
+    outline: 'border border-accent-yellow-300 text-accent-yellow-600',
+    solid: 'bg-accent-yellow-500 text-on-color',
+  },
+  orange: {
+    soft: 'bg-accent-orange-100 text-accent-orange-500',
+    outline: 'border border-accent-orange-300 text-accent-orange-500',
+    solid: 'bg-accent-orange-500 text-on-color',
+  },
+  red: {
+    soft: 'bg-accent-red-100 text-accent-red-500',
+    outline: 'border border-accent-red-300 text-accent-red-500',
+    solid: 'bg-accent-red-500 text-on-color',
+  },
+  magenta: {
+    soft: 'bg-accent-magenta-100 text-accent-magenta-500',
+    outline: 'border border-accent-magenta-300 text-accent-magenta-500',
+    solid: 'bg-accent-magenta-500 text-on-color',
+  },
+  purple: {
+    soft: 'bg-accent-purple-100 text-accent-purple-500',
+    outline: 'border border-accent-purple-300 text-accent-purple-500',
+    solid: 'bg-accent-purple-500 text-on-color',
+  },
+  indigo: {
+    soft: 'bg-accent-indigo-100 text-accent-indigo-500',
+    outline: 'border border-accent-indigo-300 text-accent-indigo-500',
+    solid: 'bg-accent-indigo-500 text-on-color',
+  },
 };
 
 export const chipSizes: Record<ChipSize, string> = {
@@ -28,14 +74,14 @@ export const chipSizes: Record<ChipSize, string> = {
 
 /** Shared by Chip and Tag. Disabled replaces the fill, stroke and label (Figma: bg, border, fg /disabled). */
 export const chipClasses = (variant: ChipVariant, color: ChipColor, size: ChipSize) =>
-  [
+  cx(
     'inline-flex shrink-0 items-center whitespace-nowrap rounded-(--shape-chip-container) outline-none',
     'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
     chipColors[color][variant],
     chipSizes[size],
     variant === 'outline' ? 'data-disabled:border-disabled' : 'data-disabled:bg-state-disabled',
     'data-disabled:text-disabled',
-  ].join(' ');
+  );
 
 export const chipRemoveClasses =
   'flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
@@ -55,7 +101,19 @@ export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'
   removeLabel?: string;
 }
 
-export function Chip({ variant = 'soft', color = 'default', size = 'md', startContent, onRemove, onPress, isDisabled, removeLabel, className, children, ...props }: ChipProps) {
+export function Chip({
+  variant = 'soft',
+  color = 'default',
+  size = 'md',
+  startContent,
+  onRemove,
+  onPress,
+  isDisabled,
+  removeLabel,
+  className,
+  children,
+  ...props
+}: ChipProps) {
   const [, , gap, , svg] = chipSizes[size].split(' ');
   const content = (
     <>
@@ -67,16 +125,20 @@ export function Chip({ variant = 'soft', color = 'default', size = 'md', startCo
     <span
       {...props}
       data-disabled={isDisabled || undefined}
-      className={[
+      className={cx(
         chipClasses(variant, color, size),
         // With a remove button the end padding shrinks, so the label sits in the optical centre of the chip.
         onRemove ? { sm: 'pe-4', md: 'pe-6', lg: 'pe-10' }[size] : '',
         onPress ? 'has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring' : '',
         className,
-      ].join(' ')}
+      )}
     >
       {onPress ? (
-        <AriaButton onPress={onPress} isDisabled={isDisabled} className={`flex cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg}`}>
+        <AriaButton
+          onPress={onPress}
+          isDisabled={isDisabled}
+          className={`flex cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg}`}
+        >
           {content}
         </AriaButton>
       ) : (

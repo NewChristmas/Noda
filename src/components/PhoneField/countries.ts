@@ -257,23 +257,33 @@ ZM|Zambia|260
 ZW|Zimbabwe|263
 `;
 
-const slug = (s: string) => s.normalize('NFKD').replace(/[^\x20-\x7e]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[^\x20-\x7e]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 /** 244 countries and territories with a flag in the set, sorted by name. Regional flags (Scotland, EU…) are not countries and are left out. */
-export const countries: Country[] = TABLE.trim().split('\n').map((line) => {
-  const [iso, name, dial, flag, mask] = line.split('|');
-  return { iso, name, dial, flag: flag || slug(name), mask: mask || undefined };
-}).sort((a, b) => a.name.localeCompare(b.name));
+export const countries: Country[] = TABLE.trim()
+  .split('\n')
+  .map((line) => {
+    const [iso, name, dial, flag, mask] = line.split('|');
+    return { iso, name, dial, flag: flag || slug(name), mask: mask || undefined };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 export const countryByIso = (iso: string) => countries.find((c) => c.iso === iso.toUpperCase());
 
 /** Digits that fit the country: the mask length, or 15 minus the dial code (E.164). */
-export const maxDigits = (c: Country) => c.mask ? c.mask.replace(/[^0]/g, '').length : 15 - c.dial.length;
+export const maxDigits = (c: Country) => (c.mask ? c.mask.replace(/[^0]/g, '').length : 15 - c.dial.length);
 
 /** "9121234567" + "000 000-00-00" → "912 123-45-67". Stops at the last typed digit, so no trailing separators. */
 export function formatPhone(digits: string, c: Country) {
   if (!c.mask) return digits;
-  let out = '', i = 0;
+  let out = '',
+    i = 0;
   for (const ch of c.mask) {
     if (i >= digits.length) break;
     out += ch === '0' ? digits[i++] : ch;
@@ -281,7 +291,20 @@ export function formatPhone(digits: string, c: Country) {
   return out;
 }
 
-const MAIN: Record<string, string> = { 1: 'US', 7: 'RU', 39: 'IT', 44: 'GB', 47: 'NO', 61: 'AU', 64: 'NZ', 212: 'MA', 262: 'RE', 358: 'FI', 590: 'GP', 599: 'CW' };
+const MAIN: Record<string, string> = {
+  1: 'US',
+  7: 'RU',
+  39: 'IT',
+  44: 'GB',
+  47: 'NO',
+  61: 'AU',
+  64: 'NZ',
+  212: 'MA',
+  262: 'RE',
+  358: 'FI',
+  590: 'GP',
+  599: 'CW',
+};
 /** "+7 912 123 45 67" → Russia and "9121234567". The longest matching dial code wins; on a shared code the current country stays, else the main one (+1 → USA, +7 → Russia). */
 export function parseInternational(text: string, current?: Country): { country: Country; digits: string } | null {
   const all = text.replace(/\D/g, '');

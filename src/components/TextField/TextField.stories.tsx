@@ -4,6 +4,7 @@ import { Input } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { TextField, type TextFieldProps } from './TextField';
 import { MagnifyingGlass } from 'lucevias';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Text Field',
@@ -14,7 +15,13 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     labelPlacement: { control: 'inline-radio', options: ['outside', 'inside'] },
   },
-  decorators: [(Story) => <div className="w-320 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof TextField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -48,7 +55,9 @@ export const InsideLabel: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-24">
-      {(['sm', 'md', 'lg'] as const).map((size) => <TextField key={size} {...args} size={size} />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <TextField key={size} {...args} size={size} />
+      ))}
     </div>
   ),
 };
@@ -56,11 +65,15 @@ export const Sizes: Story = {
 export const LabelAndHelperText: Story = {
   render: () => (
     <div className="flex flex-col gap-16">
-      <Label size="sm" isRequired>Label sm</Label>
+      <Label size="sm" isRequired>
+        Label sm
+      </Label>
       <Label isOptional>Label md</Label>
       <TextField label="Label" isRequired isOptional />
       <TextField label="Success" description="Looks good." />
-      <HelperText type="success" size="sm">Success helper text</HelperText>
+      <HelperText type="success" size="sm">
+        Success helper text
+      </HelperText>
     </div>
   ),
 };
@@ -70,4 +83,27 @@ export const StandaloneInput: Story = {
 };
 
 /** Info icon after the label: a focusable button that opens a tooltip. */
-export const WithLabelInfo: Story = { args: { label: 'Card number', labelInfo: 'The 16 digits on the front of your card.' } };
+export const WithLabelInfo: Story = {
+  args: { label: 'Card number', labelInfo: 'The 16 digits on the front of your card.' },
+};
+
+export const TextFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Label' });
+    await userEvent.type(input, 'Hello');
+    await expect(input).toHaveValue('Hello');
+    await expect(args.onChange).toHaveBeenLastCalledWith('Hello');
+    await userEvent.clear(input);
+    await expect(input).toHaveValue('');
+  },
+};
+
+export const TextFieldDisabledInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isDisabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('textbox')).toBeDisabled();
+  },
+};

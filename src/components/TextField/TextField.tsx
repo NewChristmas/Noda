@@ -21,12 +21,28 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, 'children' | 'c
 }
 
 export function TextField({
-  label, labelInfo, description, errorMessage, placeholder, isOptional, variant = 'outline', size = 'md',
-  labelPlacement = 'outside', startContent, endContent, className, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  placeholder,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  labelPlacement = 'outside',
+  startContent,
+  endContent,
+  className,
+  ...props
 }: TextFieldProps) {
   const inside = labelPlacement === 'inside' && !!label;
   const labelEl = label && (
-    <Label size={inside ? 'inside' : size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+    <Label
+      size={inside ? 'inside' : size === 'sm' ? 'sm' : 'md'}
+      isRequired={props.isRequired}
+      isOptional={isOptional}
+      info={labelInfo}
+    >
       {label}
     </Label>
   );
@@ -42,7 +58,9 @@ export function TextField({
         insideLabel={inside ? labelEl : undefined}
       />
       {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <HelperText type="error" size="sm">
+        {errorMessage}
+      </HelperText>
     </AriaTextField>
   );
 }

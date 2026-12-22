@@ -29,23 +29,53 @@ const tones: Record<AlertDialogStatus, { badge: string; icon: ReactNode }> = {
 };
 
 /** Figma Alert Dialog: a Modal without close icon or body slot. Open via `ModalTrigger` or `isOpen`. */
-export function AlertDialog({ status = 'default', title, children, icon, cancelLabel = 'Cancel', confirmLabel, onCancel, onConfirm, ...props }: AlertDialogProps) {
+export function AlertDialog({
+  status = 'default',
+  title,
+  children,
+  icon,
+  cancelLabel = 'Cancel',
+  confirmLabel,
+  onCancel,
+  onConfirm,
+  ...props
+}: AlertDialogProps) {
   const tone = tones[status];
   return (
     <ModalOverlay {...props} isDismissable={false}>
       <ModalContainer size="sm" shape="rounded-(--shape-alert-dialog-container)">
         <ModalDialog role="alertdialog">
           {icon !== false && (
-            <span aria-hidden className={`flex size-40 items-center justify-center rounded-full [&_svg]:size-20 ${tone.badge}`}>{icon ?? tone.icon}</span>
+            <span
+              aria-hidden
+              className={`flex size-40 items-center justify-center rounded-full [&_svg]:size-20 ${tone.badge}`}
+            >
+              {icon ?? tone.icon}
+            </span>
           )}
           <div className="flex flex-col gap-4">
-            <Heading slot="title" className="font-heading text-h5 text-primary">{title}</Heading>
-            {children && <Text slot="description" className="text-p2 text-secondary">{children}</Text>}
+            <Heading slot="title" className="font-heading text-h5 text-primary">
+              {title}
+            </Heading>
+            {children && (
+              <Text slot="description" className="text-p2 text-secondary">
+                {children}
+              </Text>
+            )}
           </div>
           <ModalFooter>
             {/* Initial focus: Cancel when the action is destructive, otherwise the action. */}
-            <Button slot="close" variant="secondary" autoFocus={status === 'danger'} onPress={onCancel}>{cancelLabel}</Button>
-            <Button slot="close" variant={status === 'danger' ? 'danger' : 'primary'} autoFocus={status !== 'danger'} onPress={onConfirm}>{confirmLabel}</Button>
+            <Button slot="close" variant="secondary" autoFocus={status === 'danger'} onPress={onCancel}>
+              {cancelLabel}
+            </Button>
+            <Button
+              slot="close"
+              variant={status === 'danger' ? 'danger' : 'primary'}
+              autoFocus={status !== 'danger'}
+              onPress={onConfirm}
+            >
+              {confirmLabel}
+            </Button>
           </ModalFooter>
         </ModalDialog>
       </ModalContainer>

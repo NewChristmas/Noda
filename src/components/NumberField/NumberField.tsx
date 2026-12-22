@@ -1,11 +1,16 @@
 import type { ReactNode } from 'react';
 import {
-  Button, Group, Input, NumberField as AriaNumberField, type NumberFieldProps as AriaNumberFieldProps,
+  Button,
+  Group,
+  Input,
+  NumberField as AriaNumberField,
+  type NumberFieldProps as AriaNumberFieldProps,
 } from 'react-aria-components';
 import { CaretDown, CaretUp, Minus, Plus } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type NumberFieldLayout = 'split' | 'stacked';
 
@@ -43,46 +48,80 @@ const caret =
   'min-h-0 flex-1 leading-none [&_svg]:text-icon-secondary! data-hovered:[&_svg]:text-icon-primary! data-pressed:[&_svg]:text-icon-primary! data-focus-visible:shadow-none data-focus-visible:[&_svg]:text-icon-primary! data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-(--border-color-focus)';
 
 export function NumberField({
-  label, labelInfo, description, errorMessage, placeholder, isOptional, variant = 'outline', size = 'md',
-  layout = 'split', hideStepper, unit, className, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  placeholder,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  layout = 'split',
+  hideStepper,
+  unit,
+  className,
+  ...props
 }: NumberFieldProps) {
   const s = sizes[size];
   const split = layout === 'split';
   return (
     <AriaNumberField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
       {label && (
-        <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+        <Label
+          size={size === 'sm' ? 'sm' : 'md'}
+          isRequired={props.isRequired}
+          isOptional={isOptional}
+          info={labelInfo}
+        >
           {label}
         </Label>
       )}
       <Group
-        className={[
-          fieldBase, 'gap-0! items-stretch p-4 [--pad:5px]', s.h, s.icon, s.text,
+        className={cx(
+          fieldBase,
+          'gap-0! items-stretch p-4 [--pad:5px]',
+          s.h,
+          s.icon,
+          s.text,
           // Rule 2: buttons sit inside the border (1px) and padding (4px), so their radius is the outer radius minus both.
-          variant === 'underlined' ? '[--radius-outer:0px]' : 'rounded-(--shape-number-field-field) [--radius-outer:var(--shape-number-field-field)]',
+          variant === 'underlined'
+            ? '[--radius-outer:0px]'
+            : 'rounded-(--shape-number-field-field) [--radius-outer:var(--shape-number-field-field)]',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {!hideStepper && split && (
-          <Button slot="decrement" className={`${stepButton} aspect-square bg-tertiary`}><Minus aria-hidden /></Button>
+          <Button slot="decrement" className={`${stepButton} aspect-square bg-tertiary`}>
+            <Minus aria-hidden />
+          </Button>
         )}
         <Input
           placeholder={placeholder}
           className={`${fieldText} px-8 tabular-nums ${split && !hideStepper ? 'text-center' : ''}`}
         />
-        {unit && <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>}
+        {unit && (
+          <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>
+        )}
         {!hideStepper && split && (
-          <Button slot="increment" className={`${stepButton} aspect-square bg-tertiary`}><Plus aria-hidden /></Button>
+          <Button slot="increment" className={`${stepButton} aspect-square bg-tertiary`}>
+            <Plus aria-hidden />
+          </Button>
         )}
         {!hideStepper && !split && (
           <div className="flex w-28 shrink-0 flex-col border-l border-primary [&_svg]:size-14">
-            <Button slot="increment" className={`${stepButton} ${caret}`}><CaretUp aria-hidden /></Button>
-            <Button slot="decrement" className={`${stepButton} ${caret}`}><CaretDown aria-hidden /></Button>
+            <Button slot="increment" className={`${stepButton} ${caret}`}>
+              <CaretUp aria-hidden />
+            </Button>
+            <Button slot="decrement" className={`${stepButton} ${caret}`}>
+              <CaretDown aria-hidden />
+            </Button>
           </div>
         )}
       </Group>
       {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <HelperText type="error" size="sm">
+        {errorMessage}
+      </HelperText>
     </AriaNumberField>
   );
 }

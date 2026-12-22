@@ -4,7 +4,27 @@ import { Boreal } from './Boreal';
 const meta = {
   title: 'Backgrounds/Boreal',
   component: Boreal,
-  args: {"scale": 3.5, "speed": 0.3, "movementX": -2, "movementY": -3, "fade": 0.75, "bloom": 2, "brightness": 0.8, "saturation": 1, "backgroundColor": "#0a0a0a", "skyColor": "#1b1440", "skyColor2": "#0d2230", "curtains": 0, "stars": 0, "grain": 0, "interactive": true, "glow": 0.5, "warp": 0.5, "radius": 0.3, "paused": false},
+  args: {
+    scale: 3.5,
+    speed: 0.3,
+    movementX: -2,
+    movementY: -3,
+    fade: 0.75,
+    bloom: 2,
+    brightness: 0.8,
+    saturation: 1,
+    backgroundColor: '#0a0a0a',
+    skyColor: '#1b1440',
+    skyColor2: '#0d2230',
+    curtains: 0,
+    stars: 0,
+    grain: 0,
+    interactive: true,
+    glow: 0.5,
+    warp: 0.5,
+    radius: 0.3,
+    paused: false,
+  },
   argTypes: {
     scale: { control: { type: 'range', min: 0.5, max: 8, step: 0.1 } },
     speed: { control: { type: 'range', min: 0, max: 2, step: 0.01 } },
@@ -45,8 +65,18 @@ export const Variants: Story = {
   render: (args) => (
     <div className={`grid ${w} grid-cols-2 gap-16 p-16 md:grid-cols-4`}>
       <Boreal {...args} className={tile} />
-      <Boreal {...args} layers={[{ color: '#f97316' }, { color: '#e11d48', speed: 1.2 }, { color: '#a21caf', intensity: 0.8 }]} skyColor="#2a0f12" className={tile} />
-      <Boreal {...args} layers={[{ color: '#38bdf8' }, { color: '#a5f3fc', speed: 1.3 }, { color: '#6366f1', intensity: 0.8 }]} curtains={0.7} className={tile} />
+      <Boreal
+        {...args}
+        layers={[{ color: '#f97316' }, { color: '#e11d48', speed: 1.2 }, { color: '#a21caf', intensity: 0.8 }]}
+        skyColor="#2a0f12"
+        className={tile}
+      />
+      <Boreal
+        {...args}
+        layers={[{ color: '#38bdf8' }, { color: '#a5f3fc', speed: 1.3 }, { color: '#6366f1', intensity: 0.8 }]}
+        curtains={0.7}
+        className={tile}
+      />
       <Boreal {...args} stars={1} bloom={1.4} className={tile} />
     </div>
   ),

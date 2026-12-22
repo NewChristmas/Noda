@@ -4,14 +4,27 @@ import { ColorPicker } from './ColorPicker';
 const meta = {
   title: 'Color/Color Picker',
   component: ColorPicker,
-  args: { label: 'Brand color', defaultValue: '#0A6CD6', size: 'md', isDisabled: false, showAlpha: true, isInvalid: false },
+  args: {
+    label: 'Brand color',
+    defaultValue: '#0A6CD6',
+    size: 'md',
+    isDisabled: false,
+    showAlpha: true,
+    isInvalid: false,
+  },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
     swatches: { control: 'object' },
   },
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
-  decorators: [(Story) => <div className="min-h-440"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="min-h-440">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ColorPicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

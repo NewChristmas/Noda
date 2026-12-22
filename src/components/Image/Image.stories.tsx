@@ -13,7 +13,13 @@ const meta = {
     state: { control: 'inline-radio', options: [undefined, 'loaded', 'loading', 'error'] },
     radius: { control: 'text' },
   },
-  decorators: [(Story) => <div className="w-240"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-240">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Image>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -51,7 +57,13 @@ export const BrokenSource: Story = { args: { src: '/does-not-exist.jpg', alt: 'V
 
 export const WithOverlay: Story = {
   args: { overlay: true, aspectRatio: '16/9' },
-  decorators: [(Story) => <div className="w-480"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <Image {...args}>
       <h3 className="font-heading text-h4">Cashback 10 % on travel</h3>

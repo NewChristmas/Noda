@@ -8,7 +8,13 @@ import { ColorSlider } from '../ColorSlider/ColorSlider';
 const meta = {
   title: 'Color/Color Area',
   component: ColorArea,
-  args: { colorSpace: 'hsb', xChannel: 'saturation', yChannel: 'brightness', defaultValue: parseColor('hsb(210, 90%, 85%)'), 'aria-label': 'Saturation and brightness' },
+  args: {
+    colorSpace: 'hsb',
+    xChannel: 'saturation',
+    yChannel: 'brightness',
+    defaultValue: parseColor('hsb(210, 90%, 85%)'),
+    'aria-label': 'Saturation and brightness',
+  },
   argTypes: { colorSpace: { control: 'inline-radio', options: ['hsb', 'hsl', 'rgb'] } },
 } satisfies Meta<typeof ColorArea>;
 export default meta;

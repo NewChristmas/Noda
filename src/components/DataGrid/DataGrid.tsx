@@ -12,7 +12,10 @@ import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableAlign, type TableProps } from '../Table/Table';
 
-export interface DataGridRow { id: string; /** Nested rows: they show under the row when it is expanded. */ children?: DataGridRow[] }
+export interface DataGridRow {
+  id: string /** Nested rows: they show under the row when it is expanded. */;
+  children?: DataGridRow[];
+}
 
 export type DataGridSkeleton = 'text' | 'number' | 'badge' | 'avatar';
 
@@ -22,7 +25,13 @@ function CellSkeleton({ type = 'text', row, align }: { type?: DataGridSkeleton; 
   const end = align === 'end' ? 'ms-auto' : align === 'center' ? 'mx-auto' : '';
   if (type === 'number') return <Skeleton width={56} className={end} aria-hidden />;
   if (type === 'badge') return <Skeleton width={64} height={20} className={`rounded-full! ${end}`} aria-hidden />;
-  if (type === 'avatar') return <div aria-hidden className="flex items-center gap-8"><Skeleton shape="circle" className="size-24! shrink-0" /><Skeleton width={lineWidths[row]} /></div>;
+  if (type === 'avatar')
+    return (
+      <div aria-hidden className="flex items-center gap-8">
+        <Skeleton shape="circle" className="size-24! shrink-0" />
+        <Skeleton width={lineWidths[row]} />
+      </div>
+    );
   return <Skeleton width={lineWidths[row]} className={end} aria-hidden />;
 }
 
@@ -53,9 +62,18 @@ export interface DataGridColumn<T extends DataGridRow> {
   exportHeader?: string;
 }
 
-export interface DataGridPagination { page: number; pageCount: number; onPageChange: (page: number) => void; /** "1–5 of 128 transactions". */ label?: ReactNode }
+export interface DataGridPagination {
+  page: number;
+  pageCount: number;
+  onPageChange: (page: number) => void /** "1–5 of 128 transactions". */;
+  label?: ReactNode;
+}
 
-export interface DataGridProps<T extends DataGridRow> extends Pick<TableProps, 'variant' | 'size' | 'header' | 'selectionMode' | 'disabledKeys' | 'maxHeight' | 'className' | 'aria-label'> {
+export interface DataGridProps<T extends DataGridRow>
+  extends Pick<
+    TableProps,
+    'variant' | 'size' | 'header' | 'selectionMode' | 'disabledKeys' | 'maxHeight' | 'className' | 'aria-label'
+  > {
   columns: DataGridColumn<T>[];
   rows: T[];
   /** Initially selected row ids (the grid keeps the selection itself and shows the bulk bar). */
@@ -88,10 +106,21 @@ export interface DataGridProps<T extends DataGridRow> extends Pick<TableProps, '
 const EXPAND = '__expand';
 
 function flatten<T extends DataGridRow>(rows: T[], open: Set<Key>, level = 0): { row: T; level: number }[] {
-  return rows.flatMap((row) => [{ row, level }, ...(row.children && open.has(row.id) ? flatten(row.children as T[], open, level + 1) : [])]);
+  return rows.flatMap((row) => [
+    { row, level },
+    ...(row.children && open.has(row.id) ? flatten(row.children as T[], open, level + 1) : []),
+  ]);
 }
 
-function EditCell<T extends DataGridRow>({ row, col, onCommit }: { row: T; col: DataGridColumn<T>; onCommit: (rowId: string, colId: string, v: string) => void }) {
+function EditCell<T extends DataGridRow>({
+  row,
+  col,
+  onCommit,
+}: {
+  row: T;
+  col: DataGridColumn<T>;
+  onCommit: (rowId: string, colId: string, v: string) => void;
+}) {
   const [editing, setEditing] = useState(false);
   const edit = col.editable!;
   const value = edit.value(row);
@@ -105,11 +134,31 @@ function EditCell<T extends DataGridRow>({ row, col, onCommit }: { row: T; col: 
   };
   if (editing) {
     return edit.type === 'select' ? (
-      <NativeSelect aria-label={`Edit ${String(col.header)}`} size="sm" defaultValue={value} autoFocus onKeyDown={keys} onBlur={(e) => done(e.target.value)} onChange={(e) => done(e.target.value)}>
-        {edit.options?.map((o) => <option key={o}>{o}</option>)}
+      <NativeSelect
+        aria-label={`Edit ${String(col.header)}`}
+        size="sm"
+        defaultValue={value}
+        autoFocus
+        onKeyDown={keys}
+        onBlur={(e) => done(e.target.value)}
+        onChange={(e) => done(e.target.value)}
+      >
+        {edit.options?.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
       </NativeSelect>
     ) : (
-      <Input aria-label={`Edit ${String(col.header)}`} size="sm" defaultValue={value} autoFocus onKeyDown={(e) => { keys(e); if (e.key === 'Enter') done(e.currentTarget.value); }} onBlur={(e) => done(e.target.value)} />
+      <Input
+        aria-label={`Edit ${String(col.header)}`}
+        size="sm"
+        defaultValue={value}
+        autoFocus
+        onKeyDown={(e) => {
+          keys(e);
+          if (e.key === 'Enter') done(e.currentTarget.value);
+        }}
+        onBlur={(e) => done(e.target.value)}
+      />
     );
   }
   return (
@@ -139,16 +188,36 @@ function useNarrower(px?: number) {
 }
 
 /** Narrow layout: one List View item per row. Expanded children show as plain rows; inline editing, sorting and resizing are table-only. */
-function GridList<T extends DataGridRow>({ columns, rows, isLoading, emptyState, selectionMode, selected, onSelect, 'aria-label': label }: {
-  columns: DataGridColumn<T>[]; rows: T[]; isLoading?: boolean; emptyState?: DataGridProps<T>['emptyState']; selectionMode?: DataGridProps<T>['selectionMode'];
-  selected: Selection; onSelect: (k: Selection) => void; 'aria-label'?: string;
+function GridList<T extends DataGridRow>({
+  columns,
+  rows,
+  isLoading,
+  emptyState,
+  selectionMode,
+  selected,
+  onSelect,
+  'aria-label': label,
+}: {
+  columns: DataGridColumn<T>[];
+  rows: T[];
+  isLoading?: boolean;
+  emptyState?: DataGridProps<T>['emptyState'];
+  selectionMode?: DataGridProps<T>['selectionMode'];
+  selected: Selection;
+  onSelect: (k: Selection) => void;
+  'aria-label'?: string;
 }) {
   const head = columns.find((c) => c.isRowHeader) ?? columns[0];
   const rest = columns.filter((c) => c !== head);
   if (isLoading)
     return (
       <div aria-busy className="flex flex-col gap-16 rounded-(--shape-data-grid-body) bg-primary p-16">
-        {lineWidths.map((w, i) => <div key={i} className="flex flex-col gap-8"><Skeleton width={w} aria-hidden /><Skeleton width="40%" aria-hidden /></div>)}
+        {lineWidths.map((w, i) => (
+          <div key={i} className="flex flex-col gap-8">
+            <Skeleton width={w} aria-hidden />
+            <Skeleton width="40%" aria-hidden />
+          </div>
+        ))}
       </div>
     );
   return (
@@ -158,7 +227,17 @@ function GridList<T extends DataGridRow>({ columns, rows, isLoading, emptyState,
       selectionMode={selectionMode}
       selectedKeys={selected}
       onSelectionChange={onSelect}
-      renderEmptyState={() => <div className="flex justify-center"><EmptyState variant="no-data" size="sm" title={emptyState?.title ?? 'No data'} description={emptyState?.description} actions={emptyState?.actions} /></div>}
+      renderEmptyState={() => (
+        <div className="flex justify-center">
+          <EmptyState
+            variant="no-data"
+            size="sm"
+            title={emptyState?.title ?? 'No data'}
+            description={emptyState?.description}
+            actions={emptyState?.actions}
+          />
+        </div>
+      )}
     >
       {(row) => (
         <ListView.Item id={row.id} textValue={String(head.exportValue?.(row) ?? row.id)}>
@@ -184,7 +263,22 @@ function GridList<T extends DataGridRow>({ columns, rows, isLoading, emptyState,
  * pinned columns, expandable rows, inline editing, a toolbar, a pagination footer, bulk actions and empty / loading states.
  */
 export function DataGrid<T extends DataGridRow>({
-  columns, rows, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, toolbar, bulkActions, pagination, isLoading, emptyState, onCellEdit, selectionMode, totalCount, onSelectAllMatching, listBelow, ...props
+  columns,
+  rows,
+  defaultSelectedKeys,
+  onSelectionChange,
+  defaultExpandedKeys,
+  toolbar,
+  bulkActions,
+  pagination,
+  isLoading,
+  emptyState,
+  onCellEdit,
+  selectionMode,
+  totalCount,
+  onSelectAllMatching,
+  listBelow,
+  ...props
 }: DataGridProps<T>) {
   const narrow = useNarrower(listBelow);
   const [selected, setSelected] = useState<Selection>(new Set(defaultSelectedKeys));
@@ -197,7 +291,11 @@ export function DataGrid<T extends DataGridRow>({
   const pageAll = selected === 'all' || (flat.length > 0 && selected.size === flat.length);
   const count = allMatching && totalCount ? totalCount : selected === 'all' ? flat.length : selected.size;
   const offerAll = !allMatching && pageAll && totalCount !== undefined && totalCount > flat.length;
-  const select = (k: Selection) => { setSelected(k); setAllMatching(false); onSelectionChange?.(k); };
+  const select = (k: Selection) => {
+    setSelected(k);
+    setAllMatching(false);
+    onSelectionChange?.(k);
+  };
   const selectable = selectionMode && selectionMode !== 'none';
   // Left offsets of pinned columns: selection (48) and expand (48) columns first, then the widths of earlier pinned columns.
   const base = (selectable ? 48 : 0) + (expandable ? 48 : 0);
@@ -207,7 +305,10 @@ export function DataGrid<T extends DataGridRow>({
     return { left };
   };
   const lastPinned = pinnedCols[pinnedCols.length - 1];
-  const pinClass = (c: DataGridColumn<T>, head?: boolean) => (c.pinned ? `sticky ${head ? 'z-3' : 'z-1'} ${c === lastPinned ? 'border-e border-primary group-data-scrolled-x/scroll:shadow-[6px_0_8px_-4px_rgb(0_0_0/0.12)]' : ''}` : '');
+  const pinClass = (c: DataGridColumn<T>, head?: boolean) =>
+    c.pinned
+      ? `sticky ${head ? 'z-3' : 'z-1'} ${c === lastPinned ? 'border-e border-primary group-data-scrolled-x/scroll:shadow-[6px_0_8px_-4px_rgb(0_0_0/0.12)]' : ''}`
+      : '';
   const hasPin = pinnedCols.length > 0;
 
   const footerText = [count > 0 ? `${count} selected` : null, pagination?.label].filter(Boolean).join(' · ');
@@ -216,93 +317,162 @@ export function DataGrid<T extends DataGridRow>({
     <div ref={narrow.ref} className="flex flex-col gap-12">
       {toolbar && <div className="flex items-center gap-8">{toolbar}</div>}
       {narrow.on ? (
-        <GridList columns={columns} rows={flat.map((f) => f.row)} isLoading={isLoading} emptyState={emptyState} selectionMode={selectionMode} selected={selected} onSelect={select} aria-label={props['aria-label']} />
+        <GridList
+          columns={columns}
+          rows={flat.map((f) => f.row)}
+          isLoading={isLoading}
+          emptyState={emptyState}
+          selectionMode={selectionMode}
+          selected={selected}
+          onSelect={select}
+          aria-label={props['aria-label']}
+        />
       ) : (
-      <Table
-        {...props}
-        selectionMode={selectionMode}
-        selectedKeys={selected}
-        onSelectionChange={select}
-        isResizable={resizable}
-        pinSelection={hasPin}
-        minWidth={hasPin ? base + columns.reduce((n, c) => n + (c.width ?? 0), 0) : undefined}
-        aria-busy={isLoading || undefined}
-        footer={
-          pagination && (
-            <Table.Footer pagination={<Pagination size="sm" page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.onPageChange} aria-label="Grid pagination" />}>
-              {footerText}
-            </Table.Footer>
-          )
-        }
-      >
-        <Table.Header>
-          {expandable && <Table.Column id={EXPAND} width={48} minWidth={48}><span className="sr-only">Expand</span></Table.Column>}
-          {columns.map((c) => (
-            <Table.Column
-              key={c.id}
-              id={c.id}
-              isRowHeader={c.isRowHeader}
-              align={c.align}
-              allowsSorting={c.allowsSorting}
-              allowsResizing={c.allowsResizing}
-              defaultWidth={c.width}
-              minWidth={c.minWidth}
-              className={pinClass(c, true)}
-              style={pin(c)}
-            >
-              {c.header}
-            </Table.Column>
-          ))}
-        </Table.Header>
-        <Table.Body
-          renderEmptyState={() => (
-            <div className="flex justify-center rounded-(--shape-data-grid-body) bg-primary">
-              <EmptyState variant="no-data" size="sm" title={emptyState?.title ?? 'No data'} description={emptyState?.description} actions={emptyState?.actions} />
-            </div>
-          )}
+        <Table
+          {...props}
+          selectionMode={selectionMode}
+          selectedKeys={selected}
+          onSelectionChange={select}
+          isResizable={resizable}
+          pinSelection={hasPin}
+          minWidth={hasPin ? base + columns.reduce((n, c) => n + (c.width ?? 0), 0) : undefined}
+          aria-busy={isLoading || undefined}
+          footer={
+            pagination && (
+              <Table.Footer
+                pagination={
+                  <Pagination
+                    size="sm"
+                    page={pagination.page}
+                    pageCount={pagination.pageCount}
+                    onPageChange={pagination.onPageChange}
+                    aria-label="Grid pagination"
+                  />
+                }
+              >
+                {footerText}
+              </Table.Footer>
+            )
+          }
         >
-          {isLoading
-            ? [0, 1, 2, 3, 4].map((i) => (
-                <Table.Row key={i} id={`skeleton-${i}`}>
-                  {columns.map((c) => <Table.Cell key={c.id} align={c.align}><CellSkeleton type={c.skeleton} row={i} align={c.align} /></Table.Cell>)}
-                </Table.Row>
-              ))
-            : flat.map(({ row, level }) => (
-                <Table.Row key={row.id} id={row.id} aria-level={level + 1}>
-                  {expandable && (
-                    <Table.Cell className="pe-0">
-                      {row.children?.length ? (
-                        <IconButton
-                          variant="ghost"
-                          size="sm"
-                          aria-label={`${open.has(row.id) ? 'Collapse' : 'Expand'} row`}
-                          aria-expanded={open.has(row.id)}
-                          icon={<CaretRight className={`transition-transform duration-(--duration-fast) motion-reduce:transition-none ${open.has(row.id) ? 'rotate-90' : ''}`} />}
-                          onPress={() => setOpen((s) => { const n = new Set(s); n.has(row.id) ? n.delete(row.id) : n.add(row.id); return n; })}
-                        />
-                      ) : null}
-                    </Table.Cell>
-                  )}
-                  {columns.map((c, i) => (
-                    <Table.Cell key={c.id} align={c.align} className={pinClass(c)} style={{ ...pin(c), ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}) }}>
-                      {c.editable ? <EditCell row={row} col={c} onCommit={(r, col, v) => onCellEdit?.(r, col, v)} /> : c.cell(row)}
-                    </Table.Cell>
-                  ))}
-                </Table.Row>
-              ))}
-        </Table.Body>
-      </Table>
+          <Table.Header>
+            {expandable && (
+              <Table.Column id={EXPAND} width={48} minWidth={48}>
+                <span className="sr-only">Expand</span>
+              </Table.Column>
+            )}
+            {columns.map((c) => (
+              <Table.Column
+                key={c.id}
+                id={c.id}
+                isRowHeader={c.isRowHeader}
+                align={c.align}
+                allowsSorting={c.allowsSorting}
+                allowsResizing={c.allowsResizing}
+                defaultWidth={c.width}
+                minWidth={c.minWidth}
+                className={pinClass(c, true)}
+                style={pin(c)}
+              >
+                {c.header}
+              </Table.Column>
+            ))}
+          </Table.Header>
+          <Table.Body
+            renderEmptyState={() => (
+              <div className="flex justify-center rounded-(--shape-data-grid-body) bg-primary">
+                <EmptyState
+                  variant="no-data"
+                  size="sm"
+                  title={emptyState?.title ?? 'No data'}
+                  description={emptyState?.description}
+                  actions={emptyState?.actions}
+                />
+              </div>
+            )}
+          >
+            {isLoading
+              ? [0, 1, 2, 3, 4].map((i) => (
+                  <Table.Row key={i} id={`skeleton-${i}`}>
+                    {columns.map((c) => (
+                      <Table.Cell key={c.id} align={c.align}>
+                        <CellSkeleton type={c.skeleton} row={i} align={c.align} />
+                      </Table.Cell>
+                    ))}
+                  </Table.Row>
+                ))
+              : flat.map(({ row, level }) => (
+                  <Table.Row key={row.id} id={row.id} aria-level={level + 1}>
+                    {expandable && (
+                      <Table.Cell className="pe-0">
+                        {row.children?.length ? (
+                          <IconButton
+                            variant="ghost"
+                            size="sm"
+                            aria-label={`${open.has(row.id) ? 'Collapse' : 'Expand'} row`}
+                            aria-expanded={open.has(row.id)}
+                            icon={
+                              <CaretRight
+                                className={`transition-transform duration-(--duration-fast) motion-reduce:transition-none ${open.has(row.id) ? 'rotate-90' : ''}`}
+                              />
+                            }
+                            onPress={() =>
+                              setOpen((s) => {
+                                const n = new Set(s);
+                                n.has(row.id) ? n.delete(row.id) : n.add(row.id);
+                                return n;
+                              })
+                            }
+                          />
+                        ) : null}
+                      </Table.Cell>
+                    )}
+                    {columns.map((c, i) => (
+                      <Table.Cell
+                        key={c.id}
+                        align={c.align}
+                        className={pinClass(c)}
+                        style={{ ...pin(c), ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}) }}
+                      >
+                        {c.editable ? (
+                          <EditCell row={row} col={c} onCommit={(r, col, v) => onCellEdit?.(r, col, v)} />
+                        ) : (
+                          c.cell(row)
+                        )}
+                      </Table.Cell>
+                    ))}
+                  </Table.Row>
+                ))}
+          </Table.Body>
+        </Table>
       )}
       {narrow.on && pagination && (
         <div className="flex flex-wrap items-center justify-between gap-8 px-4 text-p3 text-secondary">
           <span>{footerText}</span>
-          <Pagination size="sm" page={pagination.page} pageCount={pagination.pageCount} onPageChange={pagination.onPageChange} aria-label="Grid pagination" />
+          <Pagination
+            size="sm"
+            page={pagination.page}
+            pageCount={pagination.pageCount}
+            onPageChange={pagination.onPageChange}
+            aria-label="Grid pagination"
+          />
         </div>
       )}
       {count > 0 && bulkActions && (
         <div className="flex justify-center">
           <ActionBar selectedCount={count} onClear={() => select(new Set())}>
-            {offerAll && <Button size="sm" variant="ghost" onPress={() => { setAllMatching(true); onSelectAllMatching?.(); }}>Select all {totalCount}</Button>}
+            {offerAll && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onPress={() => {
+                  setAllMatching(true);
+                  onSelectAllMatching?.();
+                }}
+              >
+                Select all {totalCount}
+              </Button>
+            )}
             {bulkActions}
           </ActionBar>
         </div>

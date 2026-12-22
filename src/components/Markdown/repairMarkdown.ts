@@ -1,7 +1,11 @@
 const FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 
 const count = (s: string, re: RegExp) => s.match(re)?.length ?? 0;
-const cells = (row: string) => row.trim().replace(/^\||\|$/g, '').split('|').length;
+const cells = (row: string) =>
+  row
+    .trim()
+    .replace(/^\||\|$/g, '')
+    .split('|').length;
 
 /**
  * Closes the markdown constructs a streaming answer has opened but not finished yet, so partial text
@@ -16,7 +20,10 @@ export function repairMarkdown(src: string): string {
   lines.forEach((line, i) => {
     const m = FENCE.exec(line);
     if (fence) {
-      if (m && m[1][0] === fence[0] && m[1].length >= fence.length && line.trim() === m[1]) { fence = undefined; blockStart = i + 1; }
+      if (m && m[1][0] === fence[0] && m[1].length >= fence.length && line.trim() === m[1]) {
+        fence = undefined;
+        blockStart = i + 1;
+      }
     } else if (m) {
       fence = m[1];
     } else if (!line.trim()) blockStart = i + 1;
@@ -27,7 +34,7 @@ export function repairMarkdown(src: string): string {
   // Text ending in a blank line has no open block: nothing to repair (rejoining would add a newline).
   if (blockStart >= lines.length) return src;
   const head = lines.slice(0, blockStart);
-  let block = lines.slice(blockStart);
+  const block = lines.slice(blockStart);
 
   // Table: a lone header row is hidden, a partial delimiter row is completed.
   if (block[0]?.trimStart().startsWith('|')) {

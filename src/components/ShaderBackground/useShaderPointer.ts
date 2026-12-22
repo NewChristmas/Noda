@@ -31,7 +31,11 @@ interface Options {
  * Pointer tracking shared by the Noda backgrounds. Listens on the container (or its parent), keeps raw targets,
  * and `step(delta)` eases them every frame. Off under reduced motion. Returns `true` from `step` while anything still moves.
  */
-export function useShaderPointer(container: RefObject<HTMLElement | null>, wake: MutableRefObject<() => void>, { scope = 'self', enabled = true, onPress }: Options = {}) {
+export function useShaderPointer(
+  container: RefObject<HTMLElement | null>,
+  wake: MutableRefObject<() => void>,
+  { scope = 'self', enabled = true, onPress }: Options = {},
+) {
   const state = useRef<ShaderPointer>({ x: 0, y: 0, vx: 0, vy: 0, k: 0, press: 0, px: 0, py: 0, sincePress: 99 });
   const target = useRef({ x: 0, y: 0, vx: 0, vy: 0, inside: false, t: 0, seen: false });
   const opts = useRef({ enabled, onPress });
@@ -44,7 +48,10 @@ export function useShaderPointer(container: RefObject<HTMLElement | null>, wake:
     const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toSpace = (e: PointerEvent) => {
       const r = self.getBoundingClientRect();
-      return { x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height), y: 0.5 - (e.clientY - r.top) / r.height };
+      return {
+        x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height),
+        y: 0.5 - (e.clientY - r.top) / r.height,
+      };
     };
     const move = (e: PointerEvent) => {
       if (!opts.current.enabled || reduced()) return;

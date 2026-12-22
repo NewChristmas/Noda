@@ -1,10 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SliderField, type SliderFieldProps } from './SliderField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Slider Field',
   component: SliderField,
-  args: { label: 'Header gradient density', size: 'md', defaultValue: 65, minValue: 0, maxValue: 100, step: 1, isDisabled: false },
+  args: {
+    label: 'Header gradient density',
+    size: 'md',
+    defaultValue: 65,
+    minValue: 0,
+    maxValue: 100,
+    step: 1,
+    isDisabled: false,
+  },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     ticks: { control: 'object', description: '`true` for a tick per step, or a number of ticks.' },
@@ -21,7 +30,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-export const WithTicks: Story = { args: { label: 'Size', unit: 'px', defaultValue: 40, minValue: 16, maxValue: 64, step: 2, ticks: true } };
+export const WithTicks: Story = {
+  args: { label: 'Size', unit: 'px', defaultValue: 40, minValue: 16, maxValue: 64, step: 2, ticks: true },
+};
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex w-320 flex-col gap-12">
@@ -40,7 +51,16 @@ export const Detents: Story = {
     </div>
   ),
 };
-export const Formatted: Story = { args: { label: 'Opacity', defaultValue: 0.8, minValue: 0, maxValue: 1, step: 0.05, formatOptions: { style: 'percent' } } };
+export const Formatted: Story = {
+  args: {
+    label: 'Opacity',
+    defaultValue: 0.8,
+    minValue: 0,
+    maxValue: 1,
+    step: 0.05,
+    formatOptions: { style: 'percent' },
+  },
+};
 export const Settings: Story = {
   render: () => (
     <div className="flex w-320 flex-col gap-8">
@@ -51,3 +71,18 @@ export const Settings: Story = {
   ),
 };
 export const Disabled: Story = { args: { isDisabled: true } };
+
+export const SliderFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const thumb = within(canvasElement).getByRole('slider');
+    await expect(thumb).toHaveValue('65');
+    thumb.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(thumb).toHaveValue('64');
+    await expect(args.onChange).toHaveBeenLastCalledWith(64);
+    await userEvent.keyboard('{Home}');
+    await expect(thumb).toHaveValue('0');
+  },
+};

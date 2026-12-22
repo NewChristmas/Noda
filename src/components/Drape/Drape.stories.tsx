@@ -4,7 +4,22 @@ import { Drape } from './Drape';
 const meta = {
   title: 'Backgrounds/Drape',
   component: Drape,
-  args: {"backgroundColor": "#0a0a0a", "speed": 1, "scale": 2, "distortion": 1, "curve": 1, "contrast": 1, "rotation": 0, "offsetX": 0, "offsetY": 0, "brightness": 1, "complexity": 1, "frequency": 1, "interactive": true, "paused": false},
+  args: {
+    backgroundColor: '#0a0a0a',
+    speed: 1,
+    scale: 2,
+    distortion: 1,
+    curve: 1,
+    contrast: 1,
+    rotation: 0,
+    offsetX: 0,
+    offsetY: 0,
+    brightness: 1,
+    complexity: 1,
+    frequency: 1,
+    interactive: true,
+    paused: false,
+  },
   argTypes: {
     colors: { control: 'object' },
     backgroundColor: { control: 'color' },
@@ -40,8 +55,17 @@ export const Variants: Story = {
   render: (args) => (
     <div className={`grid ${w} grid-cols-2 gap-16 p-16 md:grid-cols-4`}>
       <Drape {...args} className={tile} />
-      <Drape {...args} colors={['#7c2d12', '#c2410c', '#f97316', '#fdba74', '#fb923c', '#ea580c', '#9a3412', '#7c2d12']} className={tile} />
-      <Drape {...args} colors={['#064e3b', '#047857', '#10b981', '#6ee7b7', '#34d399', '#059669', '#065f46', '#064e3b']} frequency={2} className={tile} />
+      <Drape
+        {...args}
+        colors={['#7c2d12', '#c2410c', '#f97316', '#fdba74', '#fb923c', '#ea580c', '#9a3412', '#7c2d12']}
+        className={tile}
+      />
+      <Drape
+        {...args}
+        colors={['#064e3b', '#047857', '#10b981', '#6ee7b7', '#34d399', '#059669', '#065f46', '#064e3b']}
+        frequency={2}
+        className={tile}
+      />
       <Drape {...args} rotation={90} distortion={2} className={tile} />
     </div>
   ),
@@ -53,7 +77,9 @@ export const WithContent: Story = {
     <Drape {...args} className={`flex h-480 ${w} items-end p-48`}>
       <div className="max-w-480 text-(--noda-neutral-50)">
         <h2 className="font-heading text-h3">Soft cloth behind your content</h2>
-        <p className="mt-8 text-p2 text-(--noda-neutral-300)">The folds settle slowly; the pointer lifts them a little.</p>
+        <p className="mt-8 text-p2 text-(--noda-neutral-300)">
+          The folds settle slowly; the pointer lifts them a little.
+        </p>
       </div>
     </Drape>
   ),

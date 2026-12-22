@@ -55,7 +55,11 @@ const page = (
     <h1 className="font-heading text-h4 text-primary">Overview</h1>
     <p className="mt-4 text-p2 text-secondary">Plays, subscribers and episodes this month.</p>
     <div className="mt-24 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-16">
-      {[['Monthly plays', '128 450'], ['Active subscribers', '9 312'], ['Episodes published', '214']].map(([l, v]) => (
+      {[
+        ['Monthly plays', '128 450'],
+        ['Active subscribers', '9 312'],
+        ['Episodes published', '214'],
+      ].map(([l, v]) => (
         <Surface key={l} className="rounded-16">
           <div className="text-c1 text-secondary">{l}</div>
           <div className="font-heading text-h4">{v}</div>
@@ -68,8 +72,17 @@ const page = (
 
 const details = (
   <dl className="grid grid-cols-2 gap-y-8 text-p3">
-    {[['Assignee', 'John Steele'], ['Team', 'Developers'], ['Priority', 'Normal'], ['Status', 'Open'], ['Created', 'Mar 12, 2026']].map(([k, v]) => (
-      <div key={k} className="col-span-2 flex justify-between"><dt className="text-secondary">{k}</dt><dd className="font-medium">{v}</dd></div>
+    {[
+      ['Assignee', 'John Steele'],
+      ['Team', 'Developers'],
+      ['Priority', 'Normal'],
+      ['Status', 'Open'],
+      ['Created', 'Mar 12, 2026'],
+    ].map(([k, v]) => (
+      <div key={k} className="col-span-2 flex justify-between">
+        <dt className="text-secondary">{k}</dt>
+        <dd className="font-medium">{v}</dd>
+      </div>
     ))}
   </dl>
 );
@@ -77,7 +90,14 @@ const details = (
 const meta = {
   title: 'Layout/App Layout',
   component: AppLayout,
-  args: { sidebarVariant: 'sidebar', sidebarCollapsible: 'expanded', collapseTo: 'icon', sidebar, navbar: header, children: page },
+  args: {
+    sidebarVariant: 'sidebar',
+    sidebarCollapsible: 'expanded',
+    collapseTo: 'icon',
+    sidebar,
+    navbar: header,
+    children: page,
+  },
   argTypes: {
     sidebarVariant: { control: 'inline-radio', options: ['sidebar', 'inset', 'floating'] },
     sidebarCollapsible: { control: 'inline-radio', options: ['expanded', 'icon', 'offcanvas', 'mobile'] },
@@ -90,7 +110,13 @@ const meta = {
     navbar: { control: false },
   },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 640 } } },
-  decorators: [(Story) => <div className="h-screen min-h-480"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="h-screen min-h-480">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof AppLayout>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -118,7 +144,10 @@ export const Inset: Story = { args: { sidebarVariant: 'inset' } };
 export const Floating: Story = { args: { sidebarVariant: 'floating' } };
 export const IconRail: Story = { args: { sidebarCollapsible: 'icon' } };
 export const Offcanvas: Story = { args: { sidebarCollapsible: 'offcanvas' } };
-export const Mobile: Story = { args: { sidebarCollapsible: 'mobile' }, parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' } } };
+export const Mobile: Story = {
+  args: { sidebarCollapsible: 'mobile' },
+  parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' } },
+};
 
 export const WithAsideToolbarFooter: Story = {
   args: {
@@ -133,9 +162,15 @@ export const WithAsideToolbarFooter: Story = {
     ),
     toolbar: (
       <>
-        <Button variant="secondary" size="sm">All</Button>
-        <Button variant="ghost" size="sm">Active</Button>
-        <Button variant="ghost" size="sm">Archived</Button>
+        <Button variant="secondary" size="sm">
+          All
+        </Button>
+        <Button variant="ghost" size="sm">
+          Active
+        </Button>
+        <Button variant="ghost" size="sm">
+          Archived
+        </Button>
       </>
     ),
     footer: 'Last synced 2 minutes ago · v2.4.0',

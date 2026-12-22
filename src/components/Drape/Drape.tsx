@@ -1,5 +1,12 @@
 import { useMemo, useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 import { useShaderPointer } from '../ShaderBackground/useShaderPointer';
 
 const FRAGMENT = `${SHADER_HEADER}${SHADER_NOISE}
@@ -104,12 +111,13 @@ export function Drape({
   const wake = useRef<() => void>(() => {});
   const { pointer, step } = useShaderPointer(box, wake, { scope: pointerScope, enabled: interactive });
   const key = colors.join();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the colour list serialised to a string, so a new array with the same colours keeps the buffer.
   const flat = useMemo(() => {
     const list = colors.length ? colors.slice(0, 8) : DEFAULT_COLORS;
     const out = new Float32Array(24);
     for (let i = 0; i < 8; i++) out.set(hexToRgb(list[Math.min(i, list.length - 1)]), i * 3);
     return out;
-  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key]);
 
   const onFrame = (f: ShaderFrame) => {
     const moving = step(f.delta);
@@ -130,5 +138,14 @@ export function Drape({
   };
 
   const fallback = `linear-gradient(120deg, ${backgroundColor} 20%, ${colors[2] ?? colors[0]} 55%, ${backgroundColor} 85%)`;
-  return <ShaderBackground {...props} containerRef={box} wakeRef={wake} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      containerRef={box}
+      wakeRef={wake}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

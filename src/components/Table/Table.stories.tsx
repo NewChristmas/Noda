@@ -6,18 +6,78 @@ import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableProps } from './Table';
+import { expect, userEvent, within } from 'storybook/test';
 
-interface Tx { id: string; merchant: string; sub: string; date: string; status: 'Completed' | 'Pending' | 'Declined' | 'Income'; amount: number; amountText: string; color: 'default' | 'blue' | 'teal' | 'orange' | 'magenta' | 'purple' }
+interface Tx {
+  id: string;
+  merchant: string;
+  sub: string;
+  date: string;
+  status: 'Completed' | 'Pending' | 'Declined' | 'Income';
+  amount: number;
+  amountText: string;
+  color: 'default' | 'blue' | 'teal' | 'orange' | 'magenta' | 'purple';
+}
 
 export const transactions: Tx[] = [
-  { id: 'coffee', merchant: 'Coffee Lab', sub: 'Cafe · •• 4821', date: '14 Mar 2026', status: 'Completed', amount: -450, amountText: '−450 ₽', color: 'blue' },
-  { id: 'yandex', merchant: 'Yandex Go', sub: 'Taxi · •• 4821', date: '13 Mar 2026', status: 'Completed', amount: -612, amountText: '−612 ₽', color: 'orange' },
-  { id: 'salary', merchant: 'Salary', sub: 'Transfer from LLC Romashka', date: '10 Mar 2026', status: 'Income', amount: 120000, amountText: '+120 000 ₽', color: 'teal' },
-  { id: 'ozon', merchant: 'Ozon', sub: 'Online store · •• 7310', date: '9 Mar 2026', status: 'Pending', amount: -3290, amountText: '−3 290 ₽', color: 'purple' },
-  { id: 'netflix', merchant: 'Netflix', sub: 'Subscription · •• 4821', date: '8 Mar 2026', status: 'Declined', amount: -799, amountText: '−799 ₽', color: 'magenta' },
+  {
+    id: 'coffee',
+    merchant: 'Coffee Lab',
+    sub: 'Cafe · •• 4821',
+    date: '14 Mar 2026',
+    status: 'Completed',
+    amount: -450,
+    amountText: '−450 ₽',
+    color: 'blue',
+  },
+  {
+    id: 'yandex',
+    merchant: 'Yandex Go',
+    sub: 'Taxi · •• 4821',
+    date: '13 Mar 2026',
+    status: 'Completed',
+    amount: -612,
+    amountText: '−612 ₽',
+    color: 'orange',
+  },
+  {
+    id: 'salary',
+    merchant: 'Salary',
+    sub: 'Transfer from LLC Romashka',
+    date: '10 Mar 2026',
+    status: 'Income',
+    amount: 120000,
+    amountText: '+120 000 ₽',
+    color: 'teal',
+  },
+  {
+    id: 'ozon',
+    merchant: 'Ozon',
+    sub: 'Online store · •• 7310',
+    date: '9 Mar 2026',
+    status: 'Pending',
+    amount: -3290,
+    amountText: '−3 290 ₽',
+    color: 'purple',
+  },
+  {
+    id: 'netflix',
+    merchant: 'Netflix',
+    sub: 'Subscription · •• 4821',
+    date: '8 Mar 2026',
+    status: 'Declined',
+    amount: -799,
+    amountText: '−799 ₽',
+    color: 'magenta',
+  },
 ];
 
-export const statusColor: Record<Tx['status'], BadgeColor> = { Completed: 'success', Income: 'accent', Pending: 'warning', Declined: 'danger' };
+export const statusColor: Record<Tx['status'], BadgeColor> = {
+  Completed: 'success',
+  Income: 'accent',
+  Pending: 'warning',
+  Declined: 'danger',
+};
 
 function Footer({ selected }: { selected?: string }) {
   return (
@@ -39,22 +99,42 @@ function Merchant({ t }: { t: Tx }) {
   );
 }
 
-function Demo({ rows = transactions, sortable, sort, onSort, ...props }: TableProps & { rows?: Tx[]; sortable?: boolean; sort?: SortDescriptor; onSort?: (d: SortDescriptor) => void }) {
+function Demo({
+  rows = transactions,
+  sortable,
+  sort,
+  onSort,
+  ...props
+}: TableProps & { rows?: Tx[]; sortable?: boolean; sort?: SortDescriptor; onSort?: (d: SortDescriptor) => void }) {
   return (
     <Table aria-label="Transactions" sortDescriptor={sort} onSortChange={onSort} {...props}>
       <Table.Header>
-        <Table.Column id="merchant" isRowHeader allowsSorting={sortable}>Merchant</Table.Column>
-        <Table.Column id="date" allowsSorting={sortable}>Date</Table.Column>
+        <Table.Column id="merchant" isRowHeader allowsSorting={sortable}>
+          Merchant
+        </Table.Column>
+        <Table.Column id="date" allowsSorting={sortable}>
+          Date
+        </Table.Column>
         <Table.Column id="status">Status</Table.Column>
-        <Table.Column id="amount" align="end" allowsSorting={sortable}>Amount</Table.Column>
+        <Table.Column id="amount" align="end" allowsSorting={sortable}>
+          Amount
+        </Table.Column>
       </Table.Header>
       <Table.Body items={rows}>
         {(t) => (
           <Table.Row id={t.id}>
-            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>
+              <Merchant t={t} />
+            </Table.Cell>
             <Table.Cell>{t.date}</Table.Cell>
-            <Table.Cell><Badge color={statusColor[t.status]} size="sm">{t.status}</Badge></Table.Cell>
-            <Table.Cell align="end" className="tabular-nums">{t.amountText}</Table.Cell>
+            <Table.Cell>
+              <Badge color={statusColor[t.status]} size="sm">
+                {t.status}
+              </Badge>
+            </Table.Cell>
+            <Table.Cell align="end" className="tabular-nums">
+              {t.amountText}
+            </Table.Cell>
           </Table.Row>
         )}
       </Table.Body>
@@ -91,7 +171,14 @@ function Live(args: TableProps) {
 const meta = {
   title: 'Data Display/Table',
   component: Table,
-  args: { variant: 'plain', size: 'md', header: 'default', selectionMode: 'multiple', defaultSelectedKeys: ['salary'], 'aria-label': 'Transactions' },
+  args: {
+    variant: 'plain',
+    size: 'md',
+    header: 'default',
+    selectionMode: 'multiple',
+    defaultSelectedKeys: ['salary'],
+    'aria-label': 'Transactions',
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['plain', 'striped', 'grouped'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
@@ -100,7 +187,13 @@ const meta = {
     footer: { control: false },
   },
   parameters: { layout: 'padded' },
-  decorators: [(Story) => <div className="w-[760px] max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[760px] max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => <Live {...args} />,
 } satisfies Meta<typeof Table>;
 export default meta;
@@ -114,16 +207,26 @@ export const Preview: Story = {
   render: (args) => (
     <Table {...args}>
       <Table.Header>
-        <Table.Column id="merchant" isRowHeader>Merchant</Table.Column>
+        <Table.Column id="merchant" isRowHeader>
+          Merchant
+        </Table.Column>
         <Table.Column id="status">Status</Table.Column>
-        <Table.Column id="amount" align="end">Amount</Table.Column>
+        <Table.Column id="amount" align="end">
+          Amount
+        </Table.Column>
       </Table.Header>
       <Table.Body items={transactions.slice(0, 3)}>
         {(t) => (
           <Table.Row id={t.id}>
             <Table.Cell>{t.merchant}</Table.Cell>
-            <Table.Cell><Badge color={statusColor[t.status]} size="sm">{t.status}</Badge></Table.Cell>
-            <Table.Cell align="end" className="tabular-nums">{t.amountText}</Table.Cell>
+            <Table.Cell>
+              <Badge color={statusColor[t.status]} size="sm">
+                {t.status}
+              </Badge>
+            </Table.Cell>
+            <Table.Cell align="end" className="tabular-nums">
+              {t.amountText}
+            </Table.Cell>
           </Table.Row>
         )}
       </Table.Body>
@@ -134,7 +237,9 @@ export const Preview: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-24">
-      {(['sm', 'md', 'lg'] as const).map((size) => <Demo key={size} size={size} rows={transactions.slice(0, 2)} aria-label={`Size ${size}`} />)}
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Demo key={size} size={size} rows={transactions.slice(0, 2)} aria-label={`Size ${size}`} />
+      ))}
     </div>
   ),
 };
@@ -146,23 +251,35 @@ export const Grouped: Story = {
   render: (args) => (
     <Table {...args} variant="grouped" selectionMode="multiple" disabledKeys={['g1', 'g2']} footer={<Footer />}>
       <Table.Header>
-        <Table.Column id="merchant" isRowHeader>Merchant</Table.Column>
+        <Table.Column id="merchant" isRowHeader>
+          Merchant
+        </Table.Column>
         <Table.Column id="date">Date</Table.Column>
-        <Table.Column id="amount" align="end">Amount</Table.Column>
+        <Table.Column id="amount" align="end">
+          Amount
+        </Table.Column>
       </Table.Header>
       <Table.Body>
-        <Table.GroupRow id="g1" colSpan={3}>14 March 2026</Table.GroupRow>
+        <Table.GroupRow id="g1" colSpan={3}>
+          14 March 2026
+        </Table.GroupRow>
         {transactions.slice(0, 2).map((t) => (
           <Table.Row key={t.id} id={t.id}>
-            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>
+              <Merchant t={t} />
+            </Table.Cell>
             <Table.Cell>{t.date}</Table.Cell>
             <Table.Cell align="end">{t.amountText}</Table.Cell>
           </Table.Row>
         ))}
-        <Table.GroupRow id="g2" colSpan={3}>10 March 2026</Table.GroupRow>
+        <Table.GroupRow id="g2" colSpan={3}>
+          10 March 2026
+        </Table.GroupRow>
         {transactions.slice(2).map((t) => (
           <Table.Row key={t.id} id={t.id}>
-            <Table.Cell><Merchant t={t} /></Table.Cell>
+            <Table.Cell>
+              <Merchant t={t} />
+            </Table.Cell>
             <Table.Cell>{t.date}</Table.Cell>
             <Table.Cell align="end">{t.amountText}</Table.Cell>
           </Table.Row>
@@ -176,7 +293,14 @@ export const Sorting: Story = {
   args: { selectionMode: 'none' },
   render: (args) => {
     const [sort, setSort] = useState<SortDescriptor>({ column: 'amount', direction: 'ascending' });
-    const rows = [...transactions].sort((a, b) => (sort.column === 'merchant' ? a.merchant.localeCompare(b.merchant) : sort.column === 'date' ? 0 : a.amount - b.amount) * (sort.direction === 'descending' ? -1 : 1));
+    const rows = [...transactions].sort(
+      (a, b) =>
+        (sort.column === 'merchant'
+          ? a.merchant.localeCompare(b.merchant)
+          : sort.column === 'date'
+            ? 0
+            : a.amount - b.amount) * (sort.direction === 'descending' ? -1 : 1),
+    );
     return <Demo {...args} sortable sort={sort} onSort={setSort} rows={rows} />;
   },
 };
@@ -185,13 +309,23 @@ export const RowSelection: Story = {
   render: (args) => {
     const [keys, setKeys] = useState<Keys>(new Set(['coffee', 'salary']));
     const n = keys === 'all' ? transactions.length : keys.size;
-    return <Demo {...args} selectionMode="multiple" selectedKeys={keys} onSelectionChange={setKeys} footer={<Footer selected={`${n} selected`} />} />;
+    return (
+      <Demo
+        {...args}
+        selectionMode="multiple"
+        selectedKeys={keys}
+        onSelectionChange={setKeys}
+        footer={<Footer selected={`${n} selected`} />}
+      />
+    );
   },
 };
 
 export const StickyHeader: Story = {
   args: { selectionMode: 'none' },
-  render: (args) => <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: t.id + '2' }))]} maxHeight={220} />,
+  render: (args) => (
+    <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: `${t.id}2` }))]} maxHeight={220} />
+  ),
 };
 
 export const Empty: Story = {
@@ -201,7 +335,15 @@ export const Empty: Story = {
         <Table.Column isRowHeader>Merchant</Table.Column>
         <Table.Column>Date</Table.Column>
       </Table.Header>
-      <Table.Body renderEmptyState={() => <div className="rounded-(--shape-table-body) bg-primary p-24 text-center text-p2 text-secondary">No payments yet</div>}>{[]}</Table.Body>
+      <Table.Body
+        renderEmptyState={() => (
+          <div className="rounded-(--shape-table-body) bg-primary p-24 text-center text-p2 text-secondary">
+            No payments yet
+          </div>
+        )}
+      >
+        {[]}
+      </Table.Body>
     </Table>
   ),
 };
@@ -217,12 +359,37 @@ export const Loading: Story = {
       <Table.Body>
         {[0, 1, 2, 3].map((i) => (
           <Table.Row key={i} id={String(i)}>
-            <Table.Cell><Skeleton width={140} aria-hidden /></Table.Cell>
-            <Table.Cell><Skeleton width={90} aria-hidden /></Table.Cell>
-            <Table.Cell align="end"><Skeleton width={60} aria-hidden /></Table.Cell>
+            <Table.Cell>
+              <Skeleton width={140} aria-hidden />
+            </Table.Cell>
+            <Table.Cell>
+              <Skeleton width={90} aria-hidden />
+            </Table.Cell>
+            <Table.Cell align="end">
+              <Skeleton width={60} aria-hidden />
+            </Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
     </Table>
   ),
+};
+
+export const TableInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const amount = c.getByRole('columnheader', { name: /Amount/ });
+    await userEvent.click(amount);
+    await expect(amount).toHaveAttribute('aria-sort', 'ascending');
+    await userEvent.click(amount);
+    await expect(amount).toHaveAttribute('aria-sort', 'descending');
+    // Ticking rows updates the footer count; the header checkbox selects all.
+    await expect(c.getByText(/1 selected/)).toBeInTheDocument();
+    const boxes = c.getAllByRole('checkbox');
+    await userEvent.click(boxes[2]);
+    await expect(c.getByText(/2 selected/)).toBeInTheDocument();
+    await userEvent.click(boxes[0]);
+    await expect(c.getByText(new RegExp(`${boxes.length - 1} selected`))).toBeInTheDocument();
+  },
 };

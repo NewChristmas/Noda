@@ -9,7 +9,13 @@ const meta = {
     status: { control: 'inline-radio', options: ['running', 'complete'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Plan>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -28,7 +34,10 @@ export const Playground: Story = {
 export const WithDetails: Story = {
   args: { title: 'Plan: add dark mode', status: undefined },
   render: (args) => (
-    <Plan {...args} details="Store the theme in a cookie so the server renders the right one and the page does not flash on load.">
+    <Plan
+      {...args}
+      details="Store the theme in a cookie so the server renders the right one and the page does not flash on load."
+    >
       <PlanStep>Add a dark variant to the theme tokens</PlanStep>
       <PlanStep status="pending">Read the theme from a cookie on the server</PlanStep>
       <PlanStep status="pending">Add a toggle to the settings page</PlanStep>

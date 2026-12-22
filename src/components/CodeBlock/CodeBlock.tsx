@@ -3,6 +3,7 @@ import type { ThemedToken } from 'shiki/core';
 import { Check, Copy } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
 import { highlight } from './highlight';
+import { cx } from '../../utils/cx';
 
 export { preloadLanguage, resolveLanguage, type CodeLanguage } from './highlight';
 
@@ -45,9 +46,16 @@ function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
         size="sm"
         aria-label="Copy code"
         icon={shown ? <Check aria-hidden /> : <Copy aria-hidden />}
-        onPress={() => navigator.clipboard?.writeText(code).then(() => setCopied(true), () => {})}
+        onPress={() =>
+          navigator.clipboard?.writeText(code).then(
+            () => setCopied(true),
+            () => {},
+          )
+        }
       />
-      <span role="status" className="sr-only">{shown ? 'Copied' : ''}</span>
+      <span role="status" className="sr-only">
+        {shown ? 'Copied' : ''}
+      </span>
     </>
   );
 }
@@ -66,13 +74,25 @@ function Header({ language, children }: CodeBlockHeaderProps) {
   );
 }
 
-export function CodeBlock({ code, language = 'text', showLineNumbers, header = true, copyButton = true, className }: CodeBlockProps) {
+export function CodeBlock({
+  code,
+  language = 'text',
+  showLineNumbers,
+  header = true,
+  copyButton = true,
+  className,
+}: CodeBlockProps) {
   const [tokens, setTokens] = useState<ThemedToken[][]>();
   useEffect(() => {
     let live = true;
     setTokens(undefined);
-    highlight(code, language).then((t) => live && setTokens(t), () => {});
-    return () => { live = false; };
+    highlight(code, language).then(
+      (t) => live && setTokens(t),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
   }, [code, language]);
 
   // Plain text renders with the same line structure, so highlighting never shifts the layout.
@@ -81,13 +101,17 @@ export function CodeBlock({ code, language = 'text', showLineNumbers, header = t
   return (
     <div
       data-highlighted={tokens ? '' : undefined}
-      className={[
+      className={cx(
         'relative overflow-hidden rounded-(--shape-code-block-container) bg-secondary text-primary',
         syntaxColors,
         className ?? '',
-      ].join(' ')}
+      )}
     >
-      {header ? <Header language={language}>{copyButton && copy}</Header> : copyButton && <div className="absolute top-4 right-4 z-1 rounded-8 bg-secondary">{copy}</div>}
+      {header ? (
+        <Header language={language}>{copyButton && copy}</Header>
+      ) : (
+        copyButton && <div className="absolute top-4 right-4 z-1 rounded-8 bg-secondary">{copy}</div>
+      )}
       <pre
         tabIndex={0}
         lang={language}
@@ -98,15 +122,17 @@ export function CodeBlock({ code, language = 'text', showLineNumbers, header = t
           {lines.map((line, i) => (
             <span
               key={i}
-              className={[
+              className={cx(
                 'block min-h-20 whitespace-pre [counter-increment:line]',
                 showLineNumbers
                   ? "before:sticky before:left-0 before:mr-16 before:inline-block before:w-[calc(var(--digits)*1ch)] before:bg-secondary before:text-right before:text-secondary before:content-[counter(line)_/_'']"
                   : '',
-              ].join(' ')}
+              )}
             >
               {line.map((t, j) => (
-                <span key={j} style={t.color ? { color: t.color } : undefined}>{t.content}</span>
+                <span key={j} style={t.color ? { color: t.color } : undefined}>
+                  {t.content}
+                </span>
               ))}
             </span>
           ))}

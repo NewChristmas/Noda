@@ -1,14 +1,6 @@
 import type { ReactNode } from 'react';
 import { CaretDown } from 'lucevias';
-import {
-  Button,
-  ListBox,
-  ListBoxItem,
-  Popover,
-  Select,
-  SelectValue,
-  type SelectProps,
-} from 'react-aria-components';
+import { Button, ListBox, ListBoxItem, Popover, Select, SelectValue, type SelectProps } from 'react-aria-components';
 import { Slider, type SliderProps } from '../Slider/Slider';
 import { Switch, type SwitchProps } from '../Switch/Switch';
 
@@ -31,20 +23,26 @@ export const cellRow = (variant: CellVariant) =>
 
 const labelClass = (isDisabled?: boolean) => `min-w-0 flex-1 text-p2 ${isDisabled ? 'text-disabled' : 'text-primary'}`;
 
-export interface CellSwitchProps extends CellBase, Omit<SwitchProps, 'children' | 'size' | 'labelPlacement' | 'description' | 'thumbIcon'> {}
+export interface CellSwitchProps
+  extends CellBase,
+    Omit<SwitchProps, 'children' | 'size' | 'labelPlacement' | 'description' | 'thumbIcon'> {}
 
 /** A settings row with a switch. */
 export function CellSwitch({ variant = 'default', label, isDisabled, className, ...props }: CellSwitchProps) {
   const id = `${props.id ?? label}-label`;
   return (
     <div className={`${cellRow(variant)} ${className ?? ''}`}>
-      <span id={id} className={labelClass(isDisabled)}>{label}</span>
+      <span id={id} className={labelClass(isDisabled)}>
+        {label}
+      </span>
       <Switch {...props} isDisabled={isDisabled} aria-labelledby={id} />
     </div>
   );
 }
 
-export interface CellSelectProps extends CellBase, Omit<SelectProps<{ id: string; label: string }>, 'children' | 'className' | 'items'> {
+export interface CellSelectProps
+  extends CellBase,
+    Omit<SelectProps<{ id: string; label: string }>, 'children' | 'className' | 'items'> {
   /** The choices. */
   options: { id: string; label: string }[];
   className?: string;
@@ -53,8 +51,14 @@ export interface CellSelectProps extends CellBase, Omit<SelectProps<{ id: string
 /** A settings row with a select: the value in `text/secondary` and a caret. The whole row opens the list. */
 export function CellSelect({ variant = 'default', label, options, className, ...props }: CellSelectProps) {
   return (
-    <Select {...props} aria-label={label} className={`${cellRow(variant)} has-data-focus-visible:focus-ring ${className ?? ''}`}>
-      <span aria-hidden className={labelClass(props.isDisabled)}>{label}</span>
+    <Select
+      {...props}
+      aria-label={label}
+      className={`${cellRow(variant)} has-data-focus-visible:focus-ring ${className ?? ''}`}
+    >
+      <span aria-hidden className={labelClass(props.isDisabled)}>
+        {label}
+      </span>
       <Button className="flex items-center gap-4 text-secondary outline-none after:absolute after:inset-0 after:rounded-[inherit] data-disabled:text-disabled [&_svg]:size-20">
         <SelectValue className="text-p2" />
         <CaretDown aria-hidden />
@@ -62,7 +66,12 @@ export function CellSelect({ variant = 'default', label, options, className, ...
       <Popover className="w-(--trigger-width) min-w-160 rounded-12 border border-secondary bg-primary p-4 shadow-2">
         <ListBox className="outline-none">
           {options.map((o) => (
-            <ListBoxItem key={o.id} id={o.id} textValue={o.label} className="cursor-default rounded-8 px-12 py-8 text-p2 text-primary outline-none data-focused:bg-state-hover data-selected:font-medium">
+            <ListBoxItem
+              key={o.id}
+              id={o.id}
+              textValue={o.label}
+              className="cursor-default rounded-8 px-12 py-8 text-p2 text-primary outline-none data-focused:bg-state-hover data-selected:font-medium"
+            >
               {o.label}
             </ListBoxItem>
           ))}
@@ -96,7 +105,15 @@ export interface CellColorProps extends CellBase {
 }
 
 /** A settings row that shows a color. Pressing it is up to you: open a picker in `onPress`. */
-export function CellColor({ variant = 'default', label, color, colorName, isDisabled, onPress, className }: CellColorProps) {
+export function CellColor({
+  variant = 'default',
+  label,
+  color,
+  colorName,
+  isDisabled,
+  onPress,
+  className,
+}: CellColorProps) {
   return (
     <Button
       isDisabled={isDisabled}
@@ -106,12 +123,23 @@ export function CellColor({ variant = 'default', label, color, colorName, isDisa
     >
       <span className={`${labelClass(isDisabled)} text-left`}>{label}</span>
       <span className={isDisabled ? 'text-disabled' : 'text-secondary'}>{color}</span>
-      <span className={`size-20 shrink-0 rounded-full border border-secondary ${isDisabled ? 'opacity-50' : ''}`} style={{ background: color }} />
+      <span
+        className={`size-20 shrink-0 rounded-full border border-secondary ${isDisabled ? 'opacity-50' : ''}`}
+        style={{ background: color }}
+      />
     </Button>
   );
 }
 
 /** Row shell for your own control. Keep the geometry; put one control on the right. */
-export function Cell({ variant = 'default', children, className }: { variant?: CellVariant; children: ReactNode; className?: string }) {
+export function Cell({
+  variant = 'default',
+  children,
+  className,
+}: {
+  variant?: CellVariant;
+  children: ReactNode;
+  className?: string;
+}) {
   return <div className={`${cellRow(variant)} ${className ?? ''}`}>{children}</div>;
 }

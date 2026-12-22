@@ -3,7 +3,17 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { Copy, Eye, Trash, Link } from 'lucevias';
 import { Button } from '../Button/Button';
-import { Menu, MenuItem, MenuPopover, MenuSection, MenuSeparator, MenuSubmenu, MenuTrigger, type MenuProps } from './Menu';
+import {
+  Menu,
+  MenuItem,
+  MenuPopover,
+  MenuSection,
+  MenuSeparator,
+  MenuSubmenu,
+  MenuTrigger,
+  type MenuProps,
+} from './Menu';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Menu',
@@ -14,7 +24,13 @@ const meta = {
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="flex min-h-360 items-start justify-center p-32"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-360 items-start justify-center p-32">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Menu>;
 export default meta;
@@ -22,11 +38,15 @@ type Story = StoryObj<typeof meta>;
 
 const actions = (
   <>
-    <MenuItem startContent={<Copy />} shortcut="⌘C" description="Copies the full card number">Copy number</MenuItem>
+    <MenuItem startContent={<Copy />} shortcut="⌘C" description="Copies the full card number">
+      Copy number
+    </MenuItem>
     <MenuItem startContent={<Eye />}>Show details</MenuItem>
     <MenuItem isDisabled>Set limit</MenuItem>
     <MenuSeparator />
-    <MenuItem color="danger" startContent={<Trash />}>Block card</MenuItem>
+    <MenuItem color="danger" startContent={<Trash />}>
+      Block card
+    </MenuItem>
   </>
 );
 
@@ -46,13 +66,19 @@ const open = (render: (args: MenuProps<object>) => React.ReactNode, popoverProps
   render: (args) => (
     <MenuTrigger defaultOpen>
       <Button variant="secondary">Trigger</Button>
-      <MenuPopover placement="bottom start" {...popoverProps}>{render(args)}</MenuPopover>
+      <MenuPopover placement="bottom start" {...popoverProps}>
+        {render(args)}
+      </MenuPopover>
     </MenuTrigger>
   ),
 });
 
 export const Actions: Story = open((args) => <Menu {...args}>{actions}</Menu>);
-export const Small: Story = open((args) => <Menu {...args} size="sm">{actions}</Menu>);
+export const Small: Story = open((args) => (
+  <Menu {...args} size="sm">
+    {actions}
+  </Menu>
+));
 
 export const Sections: Story = open((args) => (
   <Menu {...args}>
@@ -71,13 +97,21 @@ const accounts = ['All accounts', 'Current account', 'Savings'];
 
 export const SingleSelect: Story = open((args) => (
   <Menu {...args} selectionMode="single" defaultSelectedKeys={['Current account']} aria-label="Account">
-    {accounts.map((a) => <MenuItem key={a} id={a}>{a}</MenuItem>)}
+    {accounts.map((a) => (
+      <MenuItem key={a} id={a}>
+        {a}
+      </MenuItem>
+    ))}
   </Menu>
 ));
 
 export const MultipleSelect: Story = open((args) => (
   <Menu {...args} selectionMode="multiple" defaultSelectedKeys={['Savings']} aria-label="Accounts">
-    {accounts.map((a) => <MenuItem key={a} id={a}>{a}</MenuItem>)}
+    {accounts.map((a) => (
+      <MenuItem key={a} id={a}>
+        {a}
+      </MenuItem>
+    ))}
   </Menu>
 ));
 
@@ -99,11 +133,42 @@ export const Controlled: Story = {
       <MenuTrigger>
         <Button variant="secondary">Accounts</Button>
         <MenuPopover placement="bottom start">
-          <Menu {...args} selectionMode="multiple" selectedKeys={keys} onSelectionChange={setKeys} aria-label="Accounts">
-            {accounts.map((a) => <MenuItem key={a} id={a}>{a}</MenuItem>)}
+          <Menu
+            {...args}
+            selectionMode="multiple"
+            selectedKeys={keys}
+            onSelectionChange={setKeys}
+            aria-label="Accounts"
+          >
+            {accounts.map((a) => (
+              <MenuItem key={a} id={a}>
+                {a}
+              </MenuItem>
+            ))}
           </Menu>
         </MenuPopover>
       </MenuTrigger>
     );
+  },
+};
+
+export const MenuInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { onAction: fn() },
+  play: async ({ canvasElement, args }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Card' });
+    await userEvent.click(trigger);
+    const menu = await screen.findByRole('menu');
+    await expect(within(menu).getByRole('menuitem', { name: /Set limit/ })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(within(menu).getByRole('menuitem', { name: /Show details/ }));
+    await expect(args.onAction).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    // Keyboard: open with Enter, move with arrows, Escape closes.
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    await screen.findByRole('menu');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
   },
 };

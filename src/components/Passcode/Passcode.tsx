@@ -31,13 +31,23 @@ const dotTone: Record<PasscodeState, string> = {
   locked: 'bg-(--color-icon-primary)',
 };
 
-const key = 'flex size-72 cursor-default items-center justify-center rounded-full outline-none transition-colors duration-(--duration-fast) data-focus-visible:focus-ring data-disabled:opacity-40';
+const key =
+  'flex size-72 cursor-default items-center justify-center rounded-full outline-none transition-colors duration-(--duration-fast) data-focus-visible:focus-ring data-disabled:opacity-40';
 
 /**
  * Figma Passcode: title, dots, message line and a 3 × 4 keypad (72 px keys). Typing on a hardware keyboard works too:
  * digits and Backspace. Dots announce progress ("2 of 4 digits entered"); the message line is a live region.
  */
-export function Passcode({ title, length = 4, state = 'default', message, onComplete, onBiometric, onForgot, className = '' }: PasscodeProps) {
+export function Passcode({
+  title,
+  length = 4,
+  state = 'default',
+  message,
+  onComplete,
+  onBiometric,
+  onForgot,
+  className = '',
+}: PasscodeProps) {
   const [code, setCode] = useState('');
   const locked = state === 'locked';
 
@@ -80,23 +90,65 @@ export function Passcode({ title, length = 4, state = 'default', message, onComp
           className={`flex gap-16 ${state === 'error' ? 'motion-safe:animate-[noda-passcode-shake_var(--duration-slower)_var(--ease-standard)]' : ''}`}
         >
           {Array.from({ length }, (_, i) => (
-            <span key={i} className={`size-12 rounded-full transition-colors duration-(--duration-fast) ${i < filled ? tone : 'border-2 border-strong'}`} />
+            <span
+              key={i}
+              className={`size-12 rounded-full transition-colors duration-(--duration-fast) ${i < filled ? tone : 'border-2 border-strong'}`}
+            />
           ))}
         </div>
-        <p aria-live="polite" className={`m-0 min-h-20 text-center text-p2 ${state === 'error' ? 'text-status-danger' : 'text-secondary'}`}>{message}</p>
+        <p
+          aria-live="polite"
+          className={`m-0 min-h-20 text-center text-p2 ${state === 'error' ? 'text-status-danger' : 'text-secondary'}`}
+        >
+          {message}
+        </p>
       </div>
       <div className="grid grid-cols-3 gap-x-24 gap-y-16">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-          <AriaButton key={d} isDisabled={locked} onPress={() => press(d)} className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}>{d}</AriaButton>
+          <AriaButton
+            key={d}
+            isDisabled={locked}
+            onPress={() => press(d)}
+            className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}
+          >
+            {d}
+          </AriaButton>
         ))}
         {onBiometric ? (
-          <AriaButton aria-label="Use biometrics" isDisabled={locked} onPress={onBiometric} className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-32`}><Fingerprint /></AriaButton>
-        ) : <span className="size-72" />}
-        <AriaButton isDisabled={locked} onPress={() => press('0')} className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}>0</AriaButton>
-        <AriaButton aria-label="Delete" isDisabled={locked || !code.length} onPress={erase} className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-28`}><Backspace /></AriaButton>
+          <AriaButton
+            aria-label="Use biometrics"
+            isDisabled={locked}
+            onPress={onBiometric}
+            className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-32`}
+          >
+            <Fingerprint />
+          </AriaButton>
+        ) : (
+          <span className="size-72" />
+        )}
+        <AriaButton
+          isDisabled={locked}
+          onPress={() => press('0')}
+          className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}
+        >
+          0
+        </AriaButton>
+        <AriaButton
+          aria-label="Delete"
+          isDisabled={locked || !code.length}
+          onPress={erase}
+          className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-28`}
+        >
+          <Backspace />
+        </AriaButton>
       </div>
       {onForgot && (
-        <AriaButton onPress={onForgot} className="cursor-default rounded-8 text-p2 font-medium text-primary underline-offset-4 outline-none data-hovered:underline data-focus-visible:focus-ring">Forgot passcode?</AriaButton>
+        <AriaButton
+          onPress={onForgot}
+          className="cursor-default rounded-8 text-p2 font-medium text-primary underline-offset-4 outline-none data-hovered:underline data-focus-visible:focus-ring"
+        >
+          Forgot passcode?
+        </AriaButton>
       )}
     </div>
   );

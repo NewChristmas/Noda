@@ -1,4 +1,5 @@
 import { cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from 'react';
+import { cx } from '../../utils/cx';
 
 export type BubbleVariant = 'default' | 'secondary' | 'muted' | 'tinted' | 'outline' | 'ghost' | 'destructive';
 
@@ -9,7 +10,8 @@ export interface BubbleProps extends ComponentPropsWithoutRef<'div'> {
   align?: 'start' | 'end';
 }
 
-const root = 'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-4 data-[align=end]:self-end data-[variant=ghost]:max-w-full';
+const root =
+  'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-4 data-[align=end]:self-end data-[variant=ghost]:max-w-full';
 
 /** Several bubbles of one sender, 8 px apart. Put `align` on each Bubble, not on the group. */
 export function BubbleGroup({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
@@ -17,10 +19,12 @@ export function BubbleGroup({ className = '', ...props }: ComponentPropsWithoutR
 }
 
 export function Bubble({ variant = 'default', align = 'start', className = '', ...props }: BubbleProps) {
-  return <div data-slot="bubble" data-variant={variant} data-align={align} className={`${root} ${className}`} {...props} />;
+  return (
+    <div data-slot="bubble" data-variant={variant} data-align={align} className={`${root} ${className}`} {...props} />
+  );
 }
 
-const content = [
+const content = cx(
   'w-fit max-w-full min-w-0 overflow-hidden rounded-(--shape-bubble-container) border border-transparent px-12 py-8 text-p2 wrap-break-word group-data-[align=end]/bubble:self-end',
   'group-data-[variant=default]/bubble:bg-accent group-data-[variant=default]/bubble:text-on-color',
   'group-data-[variant=secondary]/bubble:bg-secondary group-data-[variant=secondary]/bubble:text-primary',
@@ -31,7 +35,7 @@ const content = [
   'group-data-[variant=destructive]/bubble:bg-status-danger-subtle group-data-[variant=destructive]/bubble:text-status-danger',
   // Pressable bubbles (`render={<button />}` or `<a />`): state layer and focus ring, no layout change.
   '[&:is(button,a)]:cursor-default [&:is(button,a)]:text-left [&:is(button,a)]:outline-none [&:is(button,a)]:transition-[background-color] [&:is(button,a)]:duration-(--duration-fast) [&:is(button,a)]:hover:state-hover [&:is(button,a)]:active:state-pressed [&:is(button,a)]:focus-visible:focus-ring',
-].join(' ');
+);
 
 export interface BubbleContentProps extends ComponentPropsWithoutRef<'div'> {
   /** Render as another element, for example `<button type="button" />` or `<a href="..." />`. Its props are merged. */
@@ -40,7 +44,12 @@ export interface BubbleContentProps extends ComponentPropsWithoutRef<'div'> {
 
 export function BubbleContent({ render, className = '', ...props }: BubbleContentProps) {
   const cls = `${content} ${className}`;
-  if (isValidElement(render)) return cloneElement(render, { ...props, className: `${cls} ${render.props.className ?? ''}`, 'data-slot': 'bubble-content' } as object);
+  if (isValidElement(render))
+    return cloneElement(render, {
+      ...props,
+      className: `${cls} ${render.props.className ?? ''}`,
+      'data-slot': 'bubble-content',
+    } as object);
   return <div data-slot="bubble-content" className={cls} {...props} />;
 }
 

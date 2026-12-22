@@ -52,7 +52,9 @@
 /* Focus ring: 2px bg/primary gap + 2px border/focus, as in Figma focus states. */
 @utility focus-ring {
   outline: none;
-  box-shadow: 0 0 0 2px var(--background-color-primary), 0 0 0 4px var(--border-color-focus);
+  box-shadow:
+    0 0 0 2px var(--background-color-primary),
+    0 0 0 4px var(--border-color-focus);
 }
 
 /* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */
@@ -76,18 +78,32 @@
 }
 /* Enter keyframes start at 1% opacity, not 0, so testing tools treat a just-mounted element as visible. */
 @keyframes noda-enter-rise {
-  from { opacity: 0.01; translate: 0 4px; }
+  from {
+    opacity: 0.01;
+    translate: 0 4px;
+  }
 }
 @keyframes noda-enter-pop {
-  from { opacity: 0.01; scale: 0.6; }
+  from {
+    opacity: 0.01;
+    scale: 0.6;
+  }
 }
 @keyframes noda-enter-fade {
-  from { opacity: 0.01; }
+  from {
+    opacity: 0.01;
+  }
 }
 /* A field that turns invalid shakes once, 3 px each way. */
 @keyframes noda-shake {
-  20%, 60% { translate: -3px 0; }
-  40%, 80% { translate: 3px 0; }
+  20%,
+  60% {
+    translate: -3px 0;
+  }
+  40%,
+  80% {
+    translate: 3px 0;
+  }
 }
 /* enter-rise: fades in and rises 4 px when the element mounts (alerts, errors, new rows). */
 @utility enter-rise {

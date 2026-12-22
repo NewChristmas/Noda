@@ -11,7 +11,13 @@ export const payments = [
 export const PaymentRows = ({ count = payments.length }: { count?: number }) => (
   <ul>
     {payments.slice(0, count).map((p) => (
-      <ListItem key={p.id} title={p.title} description={p.description} startContent={<Avatar name={p.title} size={40} />} endContent={p.amount} />
+      <ListItem
+        key={p.id}
+        title={p.title}
+        description={p.description}
+        startContent={<Avatar name={p.title} size={40} />}
+        endContent={p.amount}
+      />
     ))}
   </ul>
 );

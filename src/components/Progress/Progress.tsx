@@ -32,9 +32,18 @@ const strokes: Record<ProgressColor, string> = {
 const tracks: Record<ProgressSize, string> = { sm: 'h-4', md: 'h-8', lg: 'h-12' };
 
 /** Indeterminate: the fill segment slides; with reduced motion it fills the track and pulses instead. */
-const indeterminate = 'w-1/3 animate-[noda-progress-slide_var(--duration-slower)_var(--ease-linear)_infinite] motion-reduce:w-full motion-reduce:animate-pulse';
+const indeterminate =
+  'w-1/3 animate-[noda-progress-slide_var(--duration-slower)_var(--ease-linear)_infinite] motion-reduce:w-full motion-reduce:animate-pulse';
 
-export function Progress({ color = 'default', size = 'md', label, showValueLabel, valueLabel, className = '', ...props }: ProgressProps) {
+export function Progress({
+  color = 'default',
+  size = 'md',
+  label,
+  showValueLabel,
+  valueLabel,
+  className = '',
+  ...props
+}: ProgressProps) {
   return (
     <ProgressBar {...props} valueLabel={valueLabel} className={`flex w-full flex-col gap-8 ${className}`}>
       {({ percentage, valueText, isIndeterminate }) => (
@@ -42,7 +51,9 @@ export function Progress({ color = 'default', size = 'md', label, showValueLabel
           {(label || (showValueLabel && !isIndeterminate)) && (
             <div className="flex justify-between gap-8 text-p2">
               {label && <Label className="font-medium text-primary">{label}</Label>}
-              {showValueLabel && !isIndeterminate && <span className="ml-auto text-secondary">{valueLabel ?? valueText}</span>}
+              {showValueLabel && !isIndeterminate && (
+                <span className="ml-auto text-secondary">{valueLabel ?? valueText}</span>
+              )}
             </div>
           )}
           <div className={`overflow-hidden rounded-(--shape-progress-bar-track) bg-tertiary ${tracks[size]}`}>
@@ -64,16 +75,43 @@ const rings: Record<ProgressSize, { box: number; ring: number; text: string }> =
   lg: { box: 64, ring: 6, text: 'text-p1 font-medium' },
 };
 
-export function ProgressCircle({ color = 'default', size = 'md', label, showValueLabel, valueLabel, className = '', ...props }: ProgressProps) {
+export function ProgressCircle({
+  color = 'default',
+  size = 'md',
+  label,
+  showValueLabel,
+  valueLabel,
+  className = '',
+  ...props
+}: ProgressProps) {
   const { box, ring, text } = rings[size];
   const r = (box - ring) / 2;
   const c = 2 * Math.PI * r;
   return (
-    <ProgressBar {...props} aria-label={props['aria-label'] ?? (typeof label === 'string' ? label : undefined)} valueLabel={valueLabel} className={`relative inline-flex shrink-0 items-center justify-center ${className}`} style={{ width: box, height: box }}>
+    <ProgressBar
+      {...props}
+      aria-label={props['aria-label'] ?? (typeof label === 'string' ? label : undefined)}
+      valueLabel={valueLabel}
+      className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
+      style={{ width: box, height: box }}
+    >
       {({ percentage, valueText, isIndeterminate }) => (
         <>
-          <svg width={box} height={box} viewBox={`0 0 ${box} ${box}`} fill="none" aria-hidden className={`${strokes[color]} ${isIndeterminate ? 'animate-spin [animation-duration:1s] motion-reduce:animate-pulse' : '-rotate-90'}`}>
-            <circle cx={box / 2} cy={box / 2} r={r} strokeWidth={ring} className="stroke-(--background-color-tertiary)" />
+          <svg
+            width={box}
+            height={box}
+            viewBox={`0 0 ${box} ${box}`}
+            fill="none"
+            aria-hidden
+            className={`${strokes[color]} ${isIndeterminate ? 'animate-spin [animation-duration:1s] motion-reduce:animate-pulse' : '-rotate-90'}`}
+          >
+            <circle
+              cx={box / 2}
+              cy={box / 2}
+              r={r}
+              strokeWidth={ring}
+              className="stroke-(--background-color-tertiary)"
+            />
             <circle
               cx={box / 2}
               cy={box / 2}
@@ -86,7 +124,9 @@ export function ProgressCircle({ color = 'default', size = 'md', label, showValu
               className="transition-[stroke-dashoffset] duration-(--duration-medium) ease-standard motion-reduce:transition-none"
             />
           </svg>
-          {showValueLabel && !isIndeterminate && text && <span className={`absolute text-primary ${text}`}>{valueLabel ?? valueText}</span>}
+          {showValueLabel && !isIndeterminate && text && (
+            <span className={`absolute text-primary ${text}`}>{valueLabel ?? valueText}</span>
+          )}
         </>
       )}
     </ProgressBar>

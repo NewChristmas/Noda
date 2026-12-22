@@ -25,7 +25,11 @@ const meta = {
     args.orientation === 'horizontal' ? (
       <Scroll {...args} className="w-280 max-w-full">
         <ul className="m-0 flex w-max list-none gap-8 p-0 pb-12">
-          {chips.map((c) => <li key={c} className="rounded-8 bg-secondary px-12 py-8 text-p2">{c}</li>)}
+          {chips.map((c) => (
+            <li key={c} className="rounded-8 bg-secondary px-12 py-8 text-p2">
+              {c}
+            </li>
+          ))}
         </ul>
       </Scroll>
     ) : (
@@ -33,7 +37,10 @@ const meta = {
         <ul className="m-0 list-none p-0">
           {rows.map(([name, meta, amount]) => (
             <li key={name} className="flex items-center justify-between border-b border-secondary py-12 pr-16 text-p2">
-              <span><span className="block font-medium text-primary">{name}</span><span className="text-c2 text-secondary">{meta}</span></span>
+              <span>
+                <span className="block font-medium text-primary">{name}</span>
+                <span className="text-c2 text-secondary">{meta}</span>
+              </span>
               <span className="text-primary">{amount}</span>
             </li>
           ))}
@@ -47,4 +54,6 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Horizontal: Story = { args: { orientation: 'horizontal', 'aria-label': 'Categories' } };
 export const WithShadow: Story = { args: { visibility: 'both' } };
-export const HorizontalWithShadow: Story = { args: { orientation: 'horizontal', visibility: 'both', 'aria-label': 'Categories' } };
+export const HorizontalWithShadow: Story = {
+  args: { orientation: 'horizontal', visibility: 'both', 'aria-label': 'Categories' },
+};

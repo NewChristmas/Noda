@@ -31,7 +31,16 @@ export interface TransferListProps {
 }
 
 /** One side of a transfer: select-all + title + count, optional search, the items. */
-export function TransferList({ title, items, selectedKeys, onSelectionChange, isSearchable = true, searchPlaceholder, emptyLabel = 'No items', isDisabled }: TransferListProps) {
+export function TransferList({
+  title,
+  items,
+  selectedKeys,
+  onSelectionChange,
+  isSearchable = true,
+  searchPlaceholder,
+  emptyLabel = 'No items',
+  isDisabled,
+}: TransferListProps) {
   const [query, setQuery] = useState('');
   const shown = items.filter((i) => i.label.toLowerCase().includes(query.trim().toLowerCase()));
   const selectable = shown.filter((i) => !i.isDisabled).map((i) => i.id);
@@ -39,20 +48,43 @@ export function TransferList({ title, items, selectedKeys, onSelectionChange, is
   const all = selectable.length > 0 && picked === selectable.length;
   const toggleAll = (on: boolean) => {
     const next = new Set(selectedKeys);
-    selectable.forEach((k) => (on ? next.add(k) : next.delete(k)));
+    for (const k of selectable) {
+      if (on) next.add(k);
+      else next.delete(k);
+    }
     onSelectionChange(next);
   };
 
   return (
-    <section aria-label={title} className="flex h-360 w-280 flex-col overflow-hidden rounded-(--shape-transfer-list-container) border border-secondary bg-primary">
+    <section
+      aria-label={title}
+      className="flex h-360 w-280 flex-col overflow-hidden rounded-(--shape-transfer-list-container) border border-secondary bg-primary"
+    >
       <header className="flex items-center gap-8 px-16 py-8">
-        <Checkbox size="sm" aria-label={`Select all ${title.toLowerCase()}`} isSelected={all} isIndeterminate={picked > 0 && !all} isDisabled={isDisabled || selectable.length === 0} onChange={toggleAll} />
+        <Checkbox
+          size="sm"
+          aria-label={`Select all ${title.toLowerCase()}`}
+          isSelected={all}
+          isIndeterminate={picked > 0 && !all}
+          isDisabled={isDisabled || selectable.length === 0}
+          onChange={toggleAll}
+        />
         <span className="flex-1 truncate text-p2 font-medium text-primary">{title}</span>
-        <span className="text-p3 text-secondary">{selectedKeys.size} / {items.length}</span>
+        <span className="text-p3 text-secondary">
+          {selectedKeys.size} / {items.length}
+        </span>
       </header>
       {isSearchable && (
         <div className="px-8 pb-8">
-          <SearchField size="sm" aria-label={`Search ${title.toLowerCase()}`} placeholder={searchPlaceholder ?? 'Search'} value={query} onChange={setQuery} isDisabled={isDisabled} className="w-full" />
+          <SearchField
+            size="sm"
+            aria-label={`Search ${title.toLowerCase()}`}
+            placeholder={searchPlaceholder ?? 'Search'}
+            value={query}
+            onChange={setQuery}
+            isDisabled={isDisabled}
+            className="w-full"
+          />
         </div>
       )}
       <div className="min-h-0 flex-1">
@@ -97,8 +129,15 @@ export interface TransferProps {
 
 /** Figma Transfer: a source and a target list with two move buttons between them. */
 export function Transfer({
-  items, value, defaultValue = [], onChange, titles = ['Available', 'Selected'], isSearchable = true,
-  emptyLabels = ['No items', 'Nothing selected yet'], isDisabled, className,
+  items,
+  value,
+  defaultValue = [],
+  onChange,
+  titles = ['Available', 'Selected'],
+  isSearchable = true,
+  emptyLabels = ['No items', 'Nothing selected yet'],
+  isDisabled,
+  className,
 }: TransferProps) {
   const [inner, setInner] = useState(defaultValue);
   const target = value ?? inner;
@@ -132,13 +171,29 @@ export function Transfer({
           />
           {i === 0 && (
             <div className="flex flex-col gap-8">
-              <IconButton size="sm" variant="primary" icon={<ArrowLeft />} aria-label={`Move to ${titles[1].toLowerCase()}`} isDisabled={isDisabled || sel[0].size === 0} onPress={() => move(0)} />
-              <IconButton size="sm" variant="primary" icon={<ArrowRight />} aria-label={`Move to ${titles[0].toLowerCase()}`} isDisabled={isDisabled || sel[1].size === 0} onPress={() => move(1)} />
+              <IconButton
+                size="sm"
+                variant="primary"
+                icon={<ArrowLeft />}
+                aria-label={`Move to ${titles[1].toLowerCase()}`}
+                isDisabled={isDisabled || sel[0].size === 0}
+                onPress={() => move(0)}
+              />
+              <IconButton
+                size="sm"
+                variant="primary"
+                icon={<ArrowRight />}
+                aria-label={`Move to ${titles[0].toLowerCase()}`}
+                isDisabled={isDisabled || sel[1].size === 0}
+                onPress={() => move(1)}
+              />
             </div>
           )}
         </div>
       ))}
-      <span role="status" className="sr-only">{note}</span>
+      <span role="status" className="sr-only">
+        {note}
+      </span>
     </div>
   );
 }

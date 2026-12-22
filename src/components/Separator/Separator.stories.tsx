@@ -9,7 +9,13 @@ const meta = {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     variant: { control: 'inline-radio', options: ['default', 'secondary', 'tertiary'] },
   },
-  decorators: [(Story) => <div className="flex h-48 w-320 max-w-full items-center"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex h-48 w-320 max-w-full items-center">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Separator>;
 export default meta;
 type Story = StoryObj<typeof meta>;

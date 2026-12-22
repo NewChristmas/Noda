@@ -9,10 +9,18 @@ import {
 import { CaretDown, CaretUp } from 'lucevias';
 import { chipClasses } from '../Chip/Chip';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
-import { buttonFieldVariants, fieldBase, fieldOpen, fieldSizes, type InputSize, type InputVariant } from '../Input/Input';
+import {
+  buttonFieldVariants,
+  fieldBase,
+  fieldOpen,
+  fieldSizes,
+  type InputSize,
+  type InputVariant,
+} from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
+import { cx } from '../../utils/cx';
 
 export interface SelectProps<T extends object, M extends 'single' | 'multiple' = 'single'>
   extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'> {
@@ -45,35 +53,58 @@ export interface SelectProps<T extends object, M extends 'single' | 'multiple' =
 
 /** Figma Select: the Text Field chrome, a chevron and a ListBox in a popover as wide as the field. */
 export function Select<T extends object, M extends 'single' | 'multiple' = 'single'>({
-  label, labelInfo, description, errorMessage, isOptional, variant = 'outline', size = 'md', labelPlacement = 'outside',
-  startContent, maxVisibleTags = 2, items, children, listBoxProps, className, placeholder = 'Select', ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  labelPlacement = 'outside',
+  startContent,
+  maxVisibleTags = 2,
+  items,
+  children,
+  listBoxProps,
+  className,
+  placeholder = 'Select',
+  ...props
 }: SelectProps<T, M>) {
   const inside = labelPlacement === 'inside' && !!label && props.selectionMode !== 'multiple';
   const s = fieldSizes[size];
   const [h, px] = (inside ? s.inside : s.box).split(' ');
   const labelEl = label && (
-    <Label size={inside ? 'inside' : size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={inside ? undefined : labelInfo}>
+    <Label
+      size={inside ? 'inside' : size === 'sm' ? 'sm' : 'md'}
+      isRequired={props.isRequired}
+      isOptional={isOptional}
+      info={inside ? undefined : labelInfo}
+    >
       {label}
     </Label>
   );
   return (
-    <AriaSelect {...(props as AriaSelectProps<T, M>)} placeholder={placeholder} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaSelect
+      {...(props as AriaSelectProps<T, M>)}
+      placeholder={placeholder}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isOpen }) => (
         <>
           {!inside && labelEl}
           <AriaButton
             data-invalid={isInvalid || undefined}
             className={composeRenderProps('', () =>
-              [
+              cx(
                 fieldBase,
                 'w-full cursor-default items-center text-left',
                 variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
                 h,
                 s.icon,
                 buttonFieldVariants[variant],
-                
+
                 isOpen && fieldOpen[variant],
-              ].join(' '),
+              ),
             )}
           >
             {startContent}
@@ -84,24 +115,45 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
               >
                 {({ isPlaceholder, state, defaultChildren }) => {
                   if (isPlaceholder || props.selectionMode !== 'multiple') return defaultChildren;
-                  const names = [...state.selectionManager.selectedKeys].map((k) => state.collection.getItem(k)?.textValue ?? String(k));
+                  const names = [...state.selectionManager.selectedKeys].map(
+                    (k) => state.collection.getItem(k)?.textValue ?? String(k),
+                  );
                   const tag = chipClasses('soft', 'default', 'sm');
                   return (
                     <>
-                      {names.slice(0, maxVisibleTags).map((n) => <span key={n} className={`${tag} min-w-0 truncate`}>{n}</span>)}
+                      {names.slice(0, maxVisibleTags).map((n) => (
+                        <span key={n} className={`${tag} min-w-0 truncate`}>
+                          {n}
+                        </span>
+                      ))}
                       {names.length > maxVisibleTags && <span className={tag}>+{names.length - maxVisibleTags}</span>}
                     </>
                   );
                 }}
               </SelectValue>
             </span>
-            {isOpen ? <CaretUp aria-hidden className="text-icon-primary!" /> : <CaretDown aria-hidden className="text-icon-primary!" />}
+            {isOpen ? (
+              <CaretUp aria-hidden className="text-icon-primary!" />
+            ) : (
+              <CaretDown aria-hidden className="text-icon-primary!" />
+            )}
           </AriaButton>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
           {/* The list follows the field's curve, and each option sits concentric inside it (outer radius minus the 4 px list padding). */}
-          <MenuPopover placement="bottom start" offset={4} className="w-(--trigger-width) max-w-none! rounded-(--shape-select-field)! [--radius-outer:var(--shape-select-field)] [--pad:4px] [&_[role=option]]:nested-radius">
-            <ListBox aria-label={typeof label === 'string' ? label : 'Options'} items={items} size={size === 'sm' ? 'sm' : 'md'} {...listBoxProps}>
+          <MenuPopover
+            placement="bottom start"
+            offset={4}
+            className="w-(--trigger-width) max-w-none! rounded-(--shape-select-field)! [--radius-outer:var(--shape-select-field)] [--pad:4px] [&_[role=option]]:nested-radius"
+          >
+            <ListBox
+              aria-label={typeof label === 'string' ? label : 'Options'}
+              items={items}
+              size={size === 'sm' ? 'sm' : 'md'}
+              {...listBoxProps}
+            >
               {children}
             </ListBox>
           </MenuPopover>

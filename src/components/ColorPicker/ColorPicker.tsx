@@ -28,7 +28,19 @@ export const defaultSwatches: ColorPickerSwatch[] = [
 ];
 
 export interface ColorPickerProps
-  extends Pick<ColorFieldProps, 'label' | 'labelInfo' | 'description' | 'errorMessage' | 'isOptional' | 'isRequired' | 'isInvalid' | 'isDisabled' | 'variant' | 'className'> {
+  extends Pick<
+    ColorFieldProps,
+    | 'label'
+    | 'labelInfo'
+    | 'description'
+    | 'errorMessage'
+    | 'isOptional'
+    | 'isRequired'
+    | 'isInvalid'
+    | 'isDisabled'
+    | 'variant'
+    | 'className'
+  > {
   /** Figma "Size": sm 32, md 40, lg 48 (the field height). */
   size?: ColorFieldProps['size'];
   /** Figma "Color Field value": a hex string or React Aria Color. */
@@ -50,7 +62,18 @@ const toColor = (v: string | Color) => (typeof v === 'string' ? parseColor(v) : 
 
 /** Figma Color Picker: a Color Field whose swatch opens a popover with the area, hue and opacity sliders and presets. Escape restores the colour the popover opened with. */
 export function ColorPicker({
-  size = 'md', value, defaultValue = '#0A6CD6', onChange, isOpen, defaultOpen, onOpenChange, showAlpha = true, swatches = defaultSwatches, isDisabled, children, ...field
+  size = 'md',
+  value,
+  defaultValue = '#0A6CD6',
+  onChange,
+  isOpen,
+  defaultOpen,
+  onOpenChange,
+  showAlpha = true,
+  swatches = defaultSwatches,
+  isDisabled,
+  children,
+  ...field
 }: ColorPickerProps) {
   const [inner, setInner] = useState(() => toColor(defaultValue));
   const color = value === undefined ? inner : toColor(value);

@@ -24,7 +24,18 @@ export const HoldToConfirm: Story = {
   args: { variant: 'hold-to-confirm', hint: 'Press and hold to delete', announcement: 'Deleted' },
   render: (args) => (
     <PressableFeedback {...args}>
-      {(phase) => (phase === 'complete' ? <><Check aria-hidden />Deleted</> : phase === 'pressed' ? 'Keep holding…' : 'Hold to delete')}
+      {(phase) =>
+        phase === 'complete' ? (
+          <>
+            <Check aria-hidden />
+            Deleted
+          </>
+        ) : phase === 'pressed' ? (
+          'Keep holding…'
+        ) : (
+          'Hold to delete'
+        )
+      }
     </PressableFeedback>
   ),
 };

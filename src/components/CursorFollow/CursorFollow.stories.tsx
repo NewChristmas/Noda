@@ -12,7 +12,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => (
-    <CursorFollow {...args} className="flex h-240 w-400 items-center justify-center rounded-16 bg-secondary text-p2 text-tertiary">
+    <CursorFollow
+      {...args}
+      className="flex h-240 w-400 items-center justify-center rounded-16 bg-secondary text-p2 text-tertiary"
+    >
       Move the pointer here
     </CursorFollow>
   ),

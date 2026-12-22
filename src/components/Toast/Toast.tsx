@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type ToastType = 'default' | 'success' | 'warning' | 'danger' | 'loading';
 export type ToastVariant = 'surface' | 'inverse';
@@ -36,9 +37,14 @@ export const toastQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: MAX_V
 
 // Duration per Figma: 4 s, 6 s with an action, loading stays until closed.
 const add = (content: ToastContent, options?: ToastOptions) =>
-  toastQueue.add(content, { timeout: content.type === 'loading' ? undefined : content.action ? 6000 : 4000, ...options });
+  toastQueue.add(content, {
+    timeout: content.type === 'loading' ? undefined : content.action ? 6000 : 4000,
+    ...options,
+  });
 
-const typed = (type: ToastType) => (title: ReactNode, rest?: Omit<ToastContent, 'type' | 'title'>, options?: ToastOptions) => add({ ...rest, type, title }, options);
+const typed =
+  (type: ToastType) => (title: ReactNode, rest?: Omit<ToastContent, 'type' | 'title'>, options?: ToastOptions) =>
+    add({ ...rest, type, title }, options);
 
 /** `toast('Saved')`, `toast.success('Sent', { description })`; mount `<ToastRegion />` once at the app root. */
 export const toast = Object.assign(typed('default'), {
@@ -53,8 +59,18 @@ export const toast = Object.assign(typed('default'), {
 const icons = { default: Info, success: CheckCircle, warning: Warning, danger: WarningCircle };
 
 const iconColors: Record<ToastVariant, Record<Exclude<ToastType, 'loading'>, string>> = {
-  surface: { default: 'text-icon-secondary', success: 'text-icon-status-success', warning: 'text-icon-status-warning', danger: 'text-icon-status-danger' },
-  inverse: { default: 'text-icon-inverse', success: 'text-icon-status-inverse-success', warning: 'text-icon-status-inverse-warning', danger: 'text-icon-status-inverse-danger' },
+  surface: {
+    default: 'text-icon-secondary',
+    success: 'text-icon-status-success',
+    warning: 'text-icon-status-warning',
+    danger: 'text-icon-status-danger',
+  },
+  inverse: {
+    default: 'text-icon-inverse',
+    success: 'text-icon-status-inverse-success',
+    warning: 'text-icon-status-inverse-warning',
+    danger: 'text-icon-status-inverse-danger',
+  },
 };
 
 export interface ToastRegionProps {
@@ -69,7 +85,23 @@ const GAP = 8;
 const PEEK = 10;
 
 /** One toast in the collapsed stack. Reports its height so the expanded offsets are exact. */
-function StackItem({ id, index, count, offset, front, onHeight, children }: { id: string; index: number; count: number; offset: number; front: boolean; onHeight: (id: string, h: number) => void; children: ReactNode }) {
+function StackItem({
+  id,
+  index,
+  count,
+  offset,
+  front,
+  onHeight,
+  children,
+}: {
+  id: string;
+  index: number;
+  count: number;
+  offset: number;
+  front: boolean;
+  onHeight: (id: string, h: number) => void;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -81,25 +113,34 @@ function StackItem({ id, index, count, offset, front, onHeight, children }: { id
   return (
     <div
       ref={ref}
-      style={{ zIndex: count - index, '--yc': `${-index * PEEK}px`, '--sc': 1 - index * 0.05, '--ye': `${-offset}px` } as CSSProperties}
-      className={[
+      style={
+        {
+          zIndex: count - index,
+          '--yc': `${-index * PEEK}px`,
+          '--sc': 1 - index * 0.05,
+          '--ye': `${-offset}px`,
+        } as CSSProperties
+      }
+      className={cx(
         'absolute inset-x-0 bottom-0 origin-bottom translate-y-(--yc) scale-(--sc)',
         'transition-[translate,scale,opacity] duration-(--duration-medium) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
         // Expanded = region hovered or focus inside. Class names are written out in full so Tailwind can see them.
         "before:absolute before:inset-x-0 before:top-full before:h-8 before:content-['']",
         'group-data-hovered/region:translate-y-(--ye) group-data-hovered/region:scale-100 group-has-focus-visible/region:translate-y-(--ye) group-has-focus-visible/region:scale-100',
         // Layers 4+ stay hidden until expanded; back layers are clipped to the front toast's height so taller ones do not poke out.
-        index >= 3 ? 'pointer-events-none opacity-0 group-data-hovered/region:pointer-events-auto group-data-hovered/region:opacity-100 group-has-focus-visible/region:pointer-events-auto group-has-focus-visible/region:opacity-100' : '',
+        index >= 3
+          ? 'pointer-events-none opacity-0 group-data-hovered/region:pointer-events-auto group-data-hovered/region:opacity-100 group-has-focus-visible/region:pointer-events-auto group-has-focus-visible/region:opacity-100'
+          : '',
         // Back layers while collapsed: the toast itself is cut to the front toast's height (its own shadow and hairline stay whole),
         // its content fades out and it dims a little, so the stack reads as cards behind one another instead of stacked outlines.
         !front
-          ? [
+          ? cx(
               '[&>*]:max-h-(--hf) [&>*]:overflow-hidden [&>*]:brightness-[.82] [&>*]:transition-[filter,max-height] [&>*>*]:opacity-0 [&>*>*]:transition-opacity',
               'group-data-hovered/region:[&>*]:max-h-none group-data-hovered/region:[&>*]:brightness-100 group-data-hovered/region:[&>*>*]:opacity-100',
               'group-has-focus-visible/region:[&>*]:max-h-none group-has-focus-visible/region:[&>*]:brightness-100 group-has-focus-visible/region:[&>*>*]:opacity-100',
-            ].join(' ')
+            )
           : '',
-      ].join(' ')}
+      )}
     >
       {children}
     </div>
@@ -107,7 +148,12 @@ function StackItem({ id, index, count, offset, front, onHeight, children }: { id
 }
 
 /** Mount once near the app root. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
-export function ToastRegion({ queue = toastQueue, 'aria-label': label = 'Notifications', stacked = true, className = '' }: ToastRegionProps) {
+export function ToastRegion({
+  queue = toastQueue,
+  'aria-label': label = 'Notifications',
+  stacked = true,
+  className = '',
+}: ToastRegionProps) {
   const [heights, setHeights] = useState<Record<string, number>>({});
   const setHeight = (id: string, h: number) => setHeights((p) => (p[id] === h ? p : { ...p, [id]: h }));
   const visible = queue.visibleToasts;
@@ -125,34 +171,60 @@ export function ToastRegion({ queue = toastQueue, 'aria-label': label = 'Notific
         const offset = visible.slice(0, index).reduce((sum, x) => sum + (heights[x.key] ?? 58) + GAP, 0);
         const wrap = (node: ReactElement): ReactElement =>
           stacked ? (
-            <StackItem id={t.key} index={index} count={visible.length} offset={offset} front={index === 0} onHeight={setHeight}>
+            <StackItem
+              id={t.key}
+              index={index}
+              count={visible.length}
+              offset={offset}
+              front={index === 0}
+              onHeight={setHeight}
+            >
               {node}
             </StackItem>
           ) : (
             node
           );
-        const { type = 'default', variant = 'surface', title, description, action, closeButton = true, icon = true } = t.content;
+        const {
+          type = 'default',
+          variant = 'surface',
+          title,
+          description,
+          action,
+          closeButton = true,
+          icon = true,
+        } = t.content;
         const inverse = variant === 'inverse';
         const Icon = type === 'loading' ? null : icons[type];
         return wrap(
           <AriaToast
             toast={t}
-            className={[
+            className={cx(
               // Figma: pl-16 pr-12 py-12, centred, 58 px. Radius capped at half the two-line height (34 px): 1-2 lines stay a pill as in Figma, taller toasts get corners instead of an oval.
               'flex w-full items-center gap-12 rounded-[min(var(--shape-toast-container),34px)] py-12 pr-12 pl-16 shadow-3 outline-none',
-              inverse ? 'bg-inverse text-inverse' : 'bg-overlay text-primary dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
+              inverse
+                ? 'bg-inverse text-inverse'
+                : 'bg-overlay text-primary dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
               'transition-[opacity,translate] duration-(--duration-medium) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
               'data-focus-visible:focus-ring',
-            ].join(' ')}
+            )}
           >
             {icon !== false && (
-              <span aria-hidden className={`flex size-20 shrink-0 items-center justify-center [&_svg]:size-20 ${Icon ? iconColors[variant][type as Exclude<ToastType, 'loading'>] : ''}`}>
+              <span
+                aria-hidden
+                className={`flex size-20 shrink-0 items-center justify-center [&_svg]:size-20 ${Icon ? iconColors[variant][type as Exclude<ToastType, 'loading'>] : ''}`}
+              >
                 {icon !== true ? icon : Icon ? <Icon /> : <Spinner size={20} />}
               </span>
             )}
             <AriaToastContent className="flex min-w-0 flex-1 flex-col">
-              <Text slot="title" className={`text-p2 font-medium ${inverse ? '' : 'text-primary'}`}>{title}</Text>
-              {description && <Text slot="description" className={`text-p2 ${inverse ? 'text-inverse/72' : 'text-secondary'}`}>{description}</Text>}
+              <Text slot="title" className={`text-p2 font-medium ${inverse ? '' : 'text-primary'}`}>
+                {title}
+              </Text>
+              {description && (
+                <Text slot="description" className={`text-p2 ${inverse ? 'text-inverse/72' : 'text-secondary'}`}>
+                  {description}
+                </Text>
+              )}
             </AriaToastContent>
             {action && (
               <AriaButton
@@ -165,7 +237,9 @@ export function ToastRegion({ queue = toastQueue, 'aria-label': label = 'Notific
                 {action.label}
               </AriaButton>
             )}
-            {closeButton && <CloseButton slot="close" size="sm" aria-label="Close" className={inverse ? 'text-current' : ''} />}
+            {closeButton && (
+              <CloseButton slot="close" size="sm" aria-label="Close" className={inverse ? 'text-current' : ''} />
+            )}
           </AriaToast>,
         );
       }}

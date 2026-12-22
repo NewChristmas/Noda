@@ -1,11 +1,24 @@
-import { Children, cloneElement, isValidElement, type ChangeEventHandler, type ReactElement, type ReactNode } from 'react';
 import {
-  Button, Group, Input, TextField as AriaTextField, type PressEvent, type TextFieldProps as AriaTextFieldProps,
+  Children,
+  cloneElement,
+  isValidElement,
+  type ChangeEventHandler,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
+import {
+  Button,
+  Group,
+  Input,
+  TextField as AriaTextField,
+  type PressEvent,
+  type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type AddonType = 'text' | 'icon' | 'select' | 'button';
 
@@ -32,7 +45,16 @@ const inset = 'focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]'
 
 /** The attached part of an Input Group. Use InputGroup.Prefix or InputGroup.Suffix. */
 export function InputGroupAddon({
-  type = 'text', position = 'start', size = 'md', isDisabled, onPress, children, value, defaultValue, onChange, ...aria
+  type = 'text',
+  position = 'start',
+  size = 'md',
+  isDisabled,
+  onPress,
+  children,
+  value,
+  defaultValue,
+  onChange,
+  ...aria
 }: AddonProps) {
   const divider = position === 'start' ? 'border-r' : 'border-l';
   const base = `flex shrink-0 items-center ${divider} border-primary px-12 ${heights[size]}`;
@@ -87,33 +109,56 @@ export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | '
   className?: string;
 }
 
-const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2 [&_svg]:size-16', md: 'h-40 text-p2 [&_svg]:size-20', lg: 'h-48 text-p1 [&_svg]:size-20' };
+const sizes: Record<InputSize, string> = {
+  sm: 'h-32 text-p2 [&_svg]:size-16',
+  md: 'h-40 text-p2 [&_svg]:size-20',
+  lg: 'h-48 text-p1 [&_svg]:size-20',
+};
 
 export function InputGroup({
-  label, labelInfo, description, errorMessage, placeholder, isOptional, variant = 'outline', size = 'md', children, className, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  placeholder,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  children,
+  className,
+  ...props
 }: InputGroupProps) {
   const slots = Children.toArray(children).filter(isValidElement) as AddonElement[];
   const place = (el: AddonElement) => cloneElement(el, { size });
   return (
     <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
       {label && (
-        <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>
+        <Label
+          size={size === 'sm' ? 'sm' : 'md'}
+          isRequired={props.isRequired}
+          isOptional={isOptional}
+          info={labelInfo}
+        >
           {label}
         </Label>
       )}
       <Group
-        className={[
-          fieldBase, 'gap-0! items-stretch overflow-hidden', sizes[size],
+        className={cx(
+          fieldBase,
+          'gap-0! items-stretch overflow-hidden',
+          sizes[size],
           variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
           fieldVariants[variant],
-        ].join(' ')}
+        )}
       >
         {slots.filter((e) => e.type === Prefix).map(place)}
         <Input placeholder={placeholder} className={`${fieldText} px-12`} />
         {slots.filter((e) => e.type === Suffix).map(place)}
       </Group>
       {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <HelperText type="error" size="sm">
+        {errorMessage}
+      </HelperText>
     </AriaTextField>
   );
 }

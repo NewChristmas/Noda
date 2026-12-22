@@ -53,7 +53,17 @@ export interface TrendChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'p
   children?: ReactNode;
 }
 
-export function TrendChip({ trend = 'up', variant = 'soft', size = 'md', hideIcon, prefix, suffix, className, children, ...props }: TrendChipProps) {
+export function TrendChip({
+  trend = 'up',
+  variant = 'soft',
+  size = 'md',
+  hideIcon,
+  prefix,
+  suffix,
+  className,
+  children,
+  ...props
+}: TrendChipProps) {
   const Icon = icons[trend];
   return (
     <span

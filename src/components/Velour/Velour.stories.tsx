@@ -54,7 +54,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <Velour {...args} aria-label="Velour background" role="img" className="h-560 w-[min(100vw,920px)]" />,
+  render: (args) => (
+    <Velour {...args} aria-label="Velour background" role="img" className="h-560 w-[min(100vw,920px)]" />
+  ),
 };
 
 /** Five built-in palettes. Pass any 2–8 colours instead, base first. */
@@ -63,7 +65,12 @@ export const Palettes: Story = {
   render: (args) => (
     <div className="grid w-[min(100vw,920px)] grid-cols-2 gap-16 p-16 md:grid-cols-3">
       {palettes.map((name) => (
-        <Velour key={name} {...args} colors={name as keyof typeof velourPalettes} className="h-200 rounded-(--shape-card-container)">
+        <Velour
+          key={name}
+          {...args}
+          colors={name as keyof typeof velourPalettes}
+          className="h-200 rounded-(--shape-card-container)"
+        >
           <span className="absolute bottom-12 left-16 text-c1 text-(--noda-neutral-50)">{name}</span>
         </Velour>
       ))}
@@ -93,7 +100,9 @@ export const WithContent: Story = {
     <Velour {...args} className="flex h-480 w-[min(100vw,920px)] items-end p-48">
       <div className="max-w-480 text-(--noda-neutral-50)">
         <h2 className="font-heading text-h3">Made to sit behind real content</h2>
-        <p className="mt-8 text-p2 text-(--noda-neutral-300)">Move the pointer to stir the colours, click to twist them.</p>
+        <p className="mt-8 text-p2 text-(--noda-neutral-300)">
+          Move the pointer to stir the colours, click to twist them.
+        </p>
       </div>
     </Velour>
   ),

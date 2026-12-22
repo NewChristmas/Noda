@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react';
-import { Group, Input, SearchField as AriaSearchField, type SearchFieldProps as AriaSearchFieldProps } from 'react-aria-components';
+import {
+  Group,
+  Input,
+  SearchField as AriaSearchField,
+  type SearchFieldProps as AriaSearchFieldProps,
+} from 'react-aria-components';
 import { MagnifyingGlass } from 'lucevias';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { fieldBase, fieldText, fieldVariants, type InputSize } from '../Input/Input';
+import { cx } from '../../utils/cx';
 
 export type SearchFieldVariant = 'filled' | 'outline';
 
@@ -23,7 +29,15 @@ const sizes: Record<InputSize, { box: string; text: string; icon: string; close:
   lg: { box: 'h-48 px-16', text: 'text-p1', icon: '[&_svg]:size-20', close: 'md' },
 };
 
-export function SearchField({ variant = 'filled', size = 'md', placeholder, shortcut, className, 'aria-keyshortcuts': keys, ...props }: SearchFieldProps) {
+export function SearchField({
+  variant = 'filled',
+  size = 'md',
+  placeholder,
+  shortcut,
+  className,
+  'aria-keyshortcuts': keys,
+  ...props
+}: SearchFieldProps) {
   const s = sizes[size];
   const label = props['aria-label'] ?? (props['aria-labelledby'] ? undefined : 'Search');
   return (
@@ -33,12 +47,21 @@ export function SearchField({ variant = 'filled', size = 'md', placeholder, shor
           <Group
             isDisabled={isDisabled}
             isInvalid={isInvalid}
-            className={[
-              fieldBase, 'items-center rounded-(--shape-search-field-container)', s.box, s.icon, s.text, fieldVariants[variant],
-            ].join(' ')}
+            className={cx(
+              fieldBase,
+              'items-center rounded-(--shape-search-field-container)',
+              s.box,
+              s.icon,
+              s.text,
+              fieldVariants[variant],
+            )}
           >
             <MagnifyingGlass aria-hidden />
-            <Input placeholder={placeholder} aria-keyshortcuts={keys} className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`} />
+            <Input
+              placeholder={placeholder}
+              aria-keyshortcuts={keys}
+              className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`}
+            />
             {shortcut && <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>}
             <CloseButton size={s.close} aria-label="Clear search" className="enter-pop group-data-empty:hidden" />
           </Group>

@@ -13,7 +13,13 @@ const meta = {
     separator: { control: 'inline-radio', options: ['chevron', 'slash'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="min-h-200 p-16"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="min-h-200 p-16">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 280 } } },
 } satisfies Meta<typeof Breadcrumbs>;
 export default meta;
@@ -22,7 +28,9 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Breadcrumbs {...args}>
-      <Breadcrumbs.Item href="#home" startContent={<House />}>Home</Breadcrumbs.Item>
+      <Breadcrumbs.Item href="#home" startContent={<House />}>
+        Home
+      </Breadcrumbs.Item>
       <Breadcrumbs.Item href="#accounts">Accounts</Breadcrumbs.Item>
       <Breadcrumbs.Item>Current account</Breadcrumbs.Item>
     </Breadcrumbs>

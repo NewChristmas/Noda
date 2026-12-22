@@ -1,6 +1,11 @@
 import { useId, useState } from 'react';
-import { ToggleButton as AriaToggleButton, composeRenderProps, type ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
+import {
+  ToggleButton as AriaToggleButton,
+  composeRenderProps,
+  type ToggleButtonProps as AriaToggleButtonProps,
+} from 'react-aria-components';
 import './ThemeToggle.css';
+import { cx } from '../../utils/cx';
 
 export type ThemeToggleVariant = 'ghost' | 'outline' | 'secondary';
 export type ThemeToggleSize = 'sm' | 'md' | 'lg';
@@ -14,7 +19,8 @@ export interface ThemeToggleProps extends Omit<AriaToggleButtonProps, 'children'
 
 const variants: Record<ThemeToggleVariant, string> = {
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
-  outline: 'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:bg-state-pressed',
+  outline:
+    'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
 };
 
@@ -30,24 +36,34 @@ const rays = [0, 45, 90, 135, 180, 225, 270, 315];
  * A sun that turns into a moon. It only shows and reports the state (`isSelected` = dark);
  * switch the theme in `onChange`, optionally through `useThemeTransition` for the circular reveal.
  */
-export function ThemeToggle({ variant = 'ghost', size = 'md', className, onChange, 'aria-label': label = 'Dark theme', ...props }: ThemeToggleProps) {
+export function ThemeToggle({
+  variant = 'ghost',
+  size = 'md',
+  className,
+  onChange,
+  'aria-label': label = 'Dark theme',
+  ...props
+}: ThemeToggleProps) {
   const mask = `noda-tt-${useId().replace(/:/g, '')}`;
   // Each switch replays a soft ring that bursts out of the button (a new key remounts it); none on first render.
   const [flips, setFlips] = useState(0);
   return (
     <AriaToggleButton
       {...props}
-      onChange={(v) => { setFlips((n) => n + 1); onChange?.(v); }}
+      onChange={(v) => {
+        setFlips((n) => n + 1);
+        onChange?.(v);
+      }}
       aria-label={label}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'relative inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-pressed:scale-[0.94] data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       <svg viewBox="0 0 24 24" aria-hidden className="noda-theme-toggle-svg" fill="currentColor">

@@ -1,16 +1,18 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import {
-  Button as AriaButton,
-  FieldErrorContext,
-  ListBox,
-  ListBoxItem,
-  type Key,
-} from 'react-aria-components';
+import { Button as AriaButton, FieldErrorContext, ListBox, ListBoxItem, type Key } from 'react-aria-components';
 import { CaretDown, CaretRight, CaretUp, Check } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
-import { buttonFieldVariants, fieldBase, fieldOpen, fieldSizes, type InputSize, type InputVariant } from '../Input/Input';
+import {
+  buttonFieldVariants,
+  fieldBase,
+  fieldOpen,
+  fieldSizes,
+  type InputSize,
+  type InputVariant,
+} from '../Input/Input';
 import { Label } from '../Label/Label';
 import { PopoverSurface } from '../Popover/Popover';
+import { cx } from '../../utils/cx';
 
 export interface CascaderOption {
   /** Unique among siblings; the value is the path of ids. */
@@ -53,7 +55,13 @@ export interface CascaderProps {
 function useControlled<T>(value: T | undefined, defaultValue: T, onChange?: (v: T) => void) {
   const [inner, setInner] = useState(defaultValue);
   const v = value === undefined ? inner : value;
-  return [v, (n: T) => { if (value === undefined) setInner(n); onChange?.(n); }] as const;
+  return [
+    v,
+    (n: T) => {
+      if (value === undefined) setInner(n);
+      onChange?.(n);
+    },
+  ] as const;
 }
 
 /** The options of each column along `path`, stopping at a leaf. */
@@ -69,8 +77,25 @@ function columnsFor(options: CascaderOption[], path: Key[]) {
 
 /** Figma Cascader: the Select field chrome and one list per level in a popover. */
 export function Cascader({
-  options, value, defaultValue = [], onChange, isOpen, defaultOpen = false, onOpenChange, size = 'md', variant = 'outline',
-  label, description, errorMessage, placeholder = 'Select', separator = ' / ', expandTrigger = 'hover', isRequired, isDisabled, isInvalid, className,
+  options,
+  value,
+  defaultValue = [],
+  onChange,
+  isOpen,
+  defaultOpen = false,
+  onOpenChange,
+  size = 'md',
+  variant = 'outline',
+  label,
+  description,
+  errorMessage,
+  placeholder = 'Select',
+  separator = ' / ',
+  expandTrigger = 'hover',
+  isRequired,
+  isDisabled,
+  isInvalid,
+  className,
 }: CascaderProps) {
   const [path, setPath] = useControlled(value, defaultValue, onChange);
   const [open, setOpen] = useControlled(isOpen, defaultOpen, onOpenChange);
@@ -81,10 +106,17 @@ export function Cascader({
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
 
-  const text = columnsFor(options, path).map((c, i) => c.find((o) => o.id === path[i])?.label).filter(Boolean).join(separator);
-  const toggle = (next: boolean) => { if (next) setActive(path); setOpen(next); };
+  const text = columnsFor(options, path)
+    .map((c, i) => c.find((o) => o.id === path[i])?.label)
+    .filter(Boolean)
+    .join(separator);
+  const toggle = (next: boolean) => {
+    if (next) setActive(path);
+    setOpen(next);
+  };
   // Focus after React has rendered the new column.
-  const focusColumn = (i: number) => requestAnimationFrame(() => cols.current[i]?.querySelector<HTMLElement>('[data-selected], [role=option]')?.focus());
+  const focusColumn = (i: number) =>
+    requestAnimationFrame(() => cols.current[i]?.querySelector<HTMLElement>('[data-selected], [role=option]')?.focus());
 
   const activate = (col: number, o: CascaderOption, fromKeyboard = false) => {
     if (o.children?.length) {
@@ -100,8 +132,14 @@ export function Cascader({
   const onKeyDown = (e: KeyboardEvent, col: number, list: CascaderOption[]) => {
     const id = (e.target as HTMLElement).closest('[data-key]')?.getAttribute('data-key');
     const o = list.find((x) => String(x.id) === id);
-    if (e.key === 'ArrowRight' && o?.children?.length && !o.isDisabled) { e.preventDefault(); activate(col, o, true); }
-    else if (e.key === 'ArrowLeft' && col > 0) { e.preventDefault(); setActive(active.slice(0, col - 1)); focusColumn(col - 1); }
+    if (e.key === 'ArrowRight' && o?.children?.length && !o.isDisabled) {
+      e.preventDefault();
+      activate(col, o, true);
+    } else if (e.key === 'ArrowLeft' && col > 0) {
+      e.preventDefault();
+      setActive(active.slice(0, col - 1));
+      focusColumn(col - 1);
+    }
     // Moving within a column closes the levels to its right: they belong to the previous item.
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') setActive(active.slice(0, col));
   };
@@ -111,7 +149,11 @@ export function Cascader({
 
   return (
     <div data-disabled={isDisabled || undefined} className={`group flex flex-col gap-8 ${className ?? ''}`}>
-      {label && <Label id={labelId} size={size === 'sm' ? 'sm' : 'md'} isRequired={isRequired}>{label}</Label>}
+      {label && (
+        <Label id={labelId} size={size === 'sm' ? 'sm' : 'md'} isRequired={isRequired}>
+          {label}
+        </Label>
+      )}
       <AriaButton
         ref={trigger}
         isDisabled={isDisabled}
@@ -120,22 +162,37 @@ export function Cascader({
         aria-expanded={open}
         data-invalid={isInvalid || undefined}
         onPress={() => toggle(!open)}
-        onKeyDown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); toggle(true); } }}
-        className={[
-          fieldBase, 'w-full cursor-default items-center text-left', variant !== 'underlined' && `${px} rounded-(--shape-select-field)`, h, s.icon,
-          buttonFieldVariants[variant], 
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' && !open) {
+            e.preventDefault();
+            toggle(true);
+          }
+        }}
+        className={cx(
+          fieldBase,
+          'w-full cursor-default items-center text-left',
+          variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+          h,
+          s.icon,
+          buttonFieldVariants[variant],
           open && fieldOpen[variant],
-        ].join(' ')}
+        )}
       >
-        <span className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}>
+        <span
+          className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}
+        >
           {/* rtl puts the ellipsis at the start of a long path; bdi keeps the text itself left-to-right. */}
           <bdi>{text || placeholder}</bdi>
         </span>
         <Caret aria-hidden className="text-icon-primary!" />
       </AriaButton>
       {description && <HelperText size="sm">{description}</HelperText>}
-      <FieldErrorContext.Provider value={{ isInvalid: !!isInvalid, validationErrors: [], validationDetails: {} as ValidityState }}>
-        <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <FieldErrorContext.Provider
+        value={{ isInvalid: !!isInvalid, validationErrors: [], validationDetails: {} as ValidityState }}
+      >
+        <HelperText type="error" size="sm">
+          {errorMessage}
+        </HelperText>
       </FieldErrorContext.Provider>
       <PopoverSurface
         triggerRef={trigger}
@@ -150,7 +207,9 @@ export function Cascader({
           {columns.map((list, i) => (
             <div
               key={i}
-              ref={(el) => { cols.current[i] = el; }}
+              ref={(el) => {
+                cols.current[i] = el;
+              }}
               onKeyDown={(e) => onKeyDown(e, i, list)}
               className={`max-h-[inherit] w-216 shrink-0 overflow-auto ${i > 0 ? 'border-l border-secondary' : ''}`}
             >
@@ -161,7 +220,10 @@ export function Cascader({
                 disallowEmptySelection
                 selectedKeys={active[i] === undefined ? [] : [active[i]]}
                 disabledKeys={list.filter((o) => o.isDisabled).map((o) => o.id)}
-                onAction={(k) => { const o = list.find((x) => x.id === k); if (o) activate(i, o, true); }}
+                onAction={(k) => {
+                  const o = list.find((x) => x.id === k);
+                  if (o) activate(i, o, true);
+                }}
                 className="p-4 outline-none"
               >
                 {list.map((o) => (
@@ -169,14 +231,19 @@ export function Cascader({
                     key={o.id}
                     id={o.id}
                     textValue={o.label}
-                    onHoverStart={() => { if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o); }}
+                    onHoverStart={() => {
+                      if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o);
+                    }}
                     className="flex h-36 cursor-default items-center gap-8 rounded-(--shape-cascader-option-container) px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:font-medium motion-reduce:transition-none"
                   >
                     {({ isSelected }) => (
                       <>
                         <span className="min-w-0 flex-1 truncate">{o.label}</span>
                         {o.children?.length ? (
-                          <CaretRight aria-hidden className={`size-16 shrink-0 ${isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`} />
+                          <CaretRight
+                            aria-hidden
+                            className={`size-16 shrink-0 ${isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}
+                          />
                         ) : isSelected ? (
                           <Check aria-hidden className="size-16 shrink-0 text-icon-accent" />
                         ) : null}

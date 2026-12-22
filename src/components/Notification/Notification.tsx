@@ -45,7 +45,14 @@ const sizes: Record<NotificationSize, { label: string; dot: string }> = {
   lg: { label: 'h-24 min-w-24 px-8 text-c1', dot: 'size-12' },
 };
 
-export function Notification({ variant = 'primary', color = 'default', size = 'md', className = '', children, ...props }: NotificationProps) {
+export function Notification({
+  variant = 'primary',
+  color = 'default',
+  size = 'md',
+  className = '',
+  children,
+  ...props
+}: NotificationProps) {
   const dot = children === undefined || children === null || children === '' || children === false;
   return (
     <span
@@ -55,7 +62,13 @@ export function Notification({ variant = 'primary', color = 'default', size = 'm
       className={`inline-flex shrink-0 items-center justify-center rounded-(--shape-notification-container) font-semibold whitespace-nowrap enter-pop ${colors[variant][color]} ${dot ? sizes[size].dot : sizes[size].label} ${className}`}
     >
       {/* A new count pops in, so a change is noticed without reading the number. */}
-      {dot ? children : <span key={String(children)} className="inline-block enter-pop">{children}</span>}
+      {dot ? (
+        children
+      ) : (
+        <span key={String(children)} className="inline-block enter-pop">
+          {children}
+        </span>
+      )}
     </span>
   );
 }
@@ -76,7 +89,13 @@ const placements: Record<NotificationPlacement, string> = {
 };
 
 /** Puts a Notification centered on a corner of its child. */
-export function NotificationAnchor({ placement = 'top-right', notification, children, className = '', ...props }: NotificationAnchorProps) {
+export function NotificationAnchor({
+  placement = 'top-right',
+  notification,
+  children,
+  className = '',
+  ...props
+}: NotificationAnchorProps) {
   return (
     <span {...props} className={`relative inline-flex shrink-0 ${className}`}>
       {children}

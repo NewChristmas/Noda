@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { Archive, FileCode, FileText, Folder, Image } from 'lucevias';
 import { ListView } from './ListView';
+import { expect, userEvent, within } from 'storybook/test';
 
 const rows = [
   { id: 'documents', title: 'Documents', description: 'Updated 2 days ago', icon: <Folder /> },
@@ -26,7 +27,13 @@ const meta = {
     variant: { control: 'inline-radio', options: ['default', 'secondary'] },
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
   },
-  decorators: [(Story) => <div className="w-[360px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[360px]">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <ListView {...args}>
       {rows.map((r) => (
@@ -79,5 +86,19 @@ export const Controlled: Story = {
         <p className="text-p3 text-secondary">{keys === 'all' ? 'All' : keys.size} selected</p>
       </div>
     );
+  },
+};
+
+export const ListViewInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const docs = c.getByRole('row', { name: /Documents/ });
+    await expect(c.getByRole('row', { name: /Photos/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(docs).toHaveAttribute('aria-selected', 'false');
+    await userEvent.click(docs);
+    await expect(docs).toHaveAttribute('aria-selected', 'true');
+    await expect(c.getByRole('row', { name: /Photos/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(c.getByRole('row', { name: /Archive/ })).toHaveAttribute('aria-disabled', 'true');
   },
 };

@@ -1,7 +1,17 @@
 import type { ReactNode } from 'react';
 import { Terminal as TerminalGlyph } from 'lucevias';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+  type TraceStatus,
+} from '../Trace/Trace';
 
 /** Code Block as command or error output, small: no header or copy button, no line numbers, 12 px text, padding 12, wraps, 256 px max height. */
 export function TerminalOutput({ code, className = '' }: { code: string; className?: string }) {
@@ -34,7 +44,17 @@ export interface TerminalProps {
 }
 
 /** A shell command the agent runs, as a Trace line that opens to its output. */
-export function Terminal({ status = 'complete', open, defaultOpen, onOpenChange, title, icon, description, output = '', className }: TerminalProps) {
+export function Terminal({
+  status = 'complete',
+  open,
+  defaultOpen,
+  onOpenChange,
+  title,
+  icon,
+  description,
+  output = '',
+  className,
+}: TerminalProps) {
   const line = (
     <TraceLine status={status}>
       <TraceIcon>{icon ?? <TerminalGlyph />}</TraceIcon>

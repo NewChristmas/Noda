@@ -1,6 +1,16 @@
 /* Figma Passcode error: 3 cycles of ±8 px over duration/slower with easing/standard. Played only with motion allowed. */
 @keyframes noda-passcode-shake {
-  0%, 100% { transform: translateX(0); }
-  16.6%, 50%, 83.3% { transform: translateX(-8px); }
-  33.3%, 66.6% { transform: translateX(8px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  16.6%,
+  50%,
+  83.3% {
+    transform: translateX(-8px);
+  }
+  33.3%,
+  66.6% {
+    transform: translateX(8px);
+  }
 }

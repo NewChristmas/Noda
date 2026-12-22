@@ -16,7 +16,15 @@ export interface CursorFollowProps extends HTMLAttributes<HTMLDivElement> {
  * An area where a decorative follower trails the mouse or pen (not touch). It is `aria-hidden` and ignores pointer
  * events, so the content under it stays clickable. Use it for hero blocks, previews and playful empty states.
  */
-export function CursorFollow({ variant = 'spring', follower, children, className, onPointerMove, onPointerLeave, ...props }: CursorFollowProps) {
+export function CursorFollow({
+  variant = 'spring',
+  follower,
+  children,
+  className,
+  onPointerMove,
+  onPointerLeave,
+  ...props
+}: CursorFollowProps) {
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);

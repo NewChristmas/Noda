@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { focusRingDanger } from '../Input/Input';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type CheckboxSize = 'sm' | 'md';
 
@@ -35,13 +36,31 @@ export interface CheckboxIndicatorProps {
 }
 
 /** The box with HeroUI motion. Also used by Checkbox Button. Needs a `group/cb` ancestor for the pressed state. */
-export function CheckboxIndicator({ size = 'md', isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }: CheckboxIndicatorProps) {
+export function CheckboxIndicator({
+  size = 'md',
+  isSelected,
+  isIndeterminate,
+  isHovered,
+  isDisabled,
+  isInvalid,
+  isFocusVisible,
+}: CheckboxIndicatorProps) {
   const s = sizes[size];
   const on = isSelected || isIndeterminate;
   const box = isDisabled
-    ? on ? 'border-transparent' : 'bg-state-disabled border-disabled'
-    : on ? 'border-transparent' : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
-  const fill = isDisabled ? 'bg-tertiary' : isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent';
+    ? on
+      ? 'border-transparent'
+      : 'bg-state-disabled border-disabled'
+    : on
+      ? 'border-transparent'
+      : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
+  const fill = isDisabled
+    ? 'bg-tertiary'
+    : isInvalid
+      ? 'bg-status-danger'
+      : isHovered
+        ? 'bg-state-accent-hover'
+        : 'bg-accent';
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>
       {/* HeroUI motion: the fill grows in from 70%, the check draws itself, the box shrinks to 95% while pressed. */}
@@ -67,7 +86,10 @@ export function CheckboxIndicator({ size = 'md', isSelected, isIndeterminate, is
             strokeDasharray={1}
             className={`motion-reduce:transition-none ${isSelected && !isIndeterminate ? '[stroke-dashoffset:0] transition-[stroke-dashoffset] delay-[15ms] duration-150 ease-linear' : '[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-200 ease-linear'}`}
           />
-          <path d="M7 10h6" className={`transition-opacity duration-200 ease-linear motion-reduce:transition-none ${isIndeterminate ? 'opacity-100' : 'opacity-0'}`} />
+          <path
+            d="M7 10h6"
+            className={`transition-opacity duration-200 ease-linear motion-reduce:transition-none ${isIndeterminate ? 'opacity-100' : 'opacity-0'}`}
+          />
         </svg>
       </span>
     </span>
@@ -80,24 +102,34 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
     <AriaCheckbox
       {...props}
       className={composeRenderProps(className, (cn) =>
-        ['group/cb inline-flex cursor-default items-start gap-8 outline-none', cn].join(' '),
+        cx('group/cb inline-flex cursor-default items-start gap-8 outline-none', cn),
       )}
     >
-      {composeRenderProps(children, (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
-        return (
-          <>
-            <CheckboxIndicator size={size} {...{ isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }} />
-            {(kids || description || errorMessage) && (
-              <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''}`}>
-                <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
-                {isInvalid && errorMessage ? (
-                  <span className={`${s.desc} text-status-danger`}>{errorMessage}</span>
-                ) : description && <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>}
-              </span>
-            )}
-          </>
-        );
-      })}
+      {composeRenderProps(
+        children,
+        (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
+          return (
+            <>
+              <CheckboxIndicator
+                size={size}
+                {...{ isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }}
+              />
+              {(kids || description || errorMessage) && (
+                <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''}`}>
+                  <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
+                  {isInvalid && errorMessage ? (
+                    <span className={`${s.desc} text-status-danger`}>{errorMessage}</span>
+                  ) : (
+                    description && (
+                      <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
+                    )
+                  )}
+                </span>
+              )}
+            </>
+          );
+        },
+      )}
     </AriaCheckbox>
   );
 }
@@ -109,15 +141,25 @@ export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
   orientation?: 'vertical' | 'horizontal';
 }
 
-export function CheckboxGroup({ label, description, errorMessage, orientation = 'vertical', className, children, ...props }: CheckboxGroupProps) {
+export function CheckboxGroup({
+  label,
+  description,
+  errorMessage,
+  orientation = 'vertical',
+  className,
+  children,
+  ...props
+}: CheckboxGroupProps) {
   return (
-    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}>
+    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}>
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
           <div className={`flex ${orientation === 'vertical' ? 'flex-col gap-12' : 'flex-wrap gap-24'}`}>{kids}</div>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </>
       ))}
     </AriaCheckboxGroup>

@@ -1,4 +1,9 @@
-import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps, composeRenderProps } from 'react-aria-components';
+import {
+  ToggleButton as AriaToggleButton,
+  type ToggleButtonProps as AriaToggleButtonProps,
+  composeRenderProps,
+} from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type EmojiReactionButtonSize = 'sm' | 'md' | 'lg';
 
@@ -19,7 +24,15 @@ const sizes: Record<EmojiReactionButtonSize, string> = {
   lg: 'h-32 px-12 gap-8 text-[18px]',
 };
 
-export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isDisabled, className, ...props }: EmojiReactionButtonProps) {
+export function EmojiReactionButton({
+  size = 'md',
+  emoji,
+  count,
+  isReadOnly,
+  isDisabled,
+  className,
+  ...props
+}: EmojiReactionButtonProps) {
   return (
     <AriaToggleButton
       {...props}
@@ -30,20 +43,24 @@ export function EmojiReactionButton({ size = 'md', emoji, count, isReadOnly, isD
       onChange={isReadOnly ? undefined : props.onChange}
       data-readonly={isReadOnly || undefined}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-emoji-reaction-button-container) border border-secondary bg-secondary outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard not-data-readonly:press-scale',
           'not-data-readonly:data-hovered:bg-tertiary not-data-readonly:data-pressed:bg-tertiary data-focus-visible:focus-ring data-disabled:opacity-50',
           'data-selected:border-accent data-selected:bg-accent-subtle data-selected:not-data-readonly:data-hovered:bg-accent-muted data-selected:not-data-readonly:data-pressed:bg-accent-muted',
           sizes[size],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ isSelected }) => (
         <>
-          <span aria-hidden className="leading-none">{emoji}</span>
-          {count !== undefined && <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>}
+          <span aria-hidden className="leading-none">
+            {emoji}
+          </span>
+          {count !== undefined && (
+            <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>
+          )}
         </>
       )}
     </AriaToggleButton>

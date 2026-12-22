@@ -19,7 +19,11 @@ export const Playground: Story = {};
 export const Phases: Story = {
   render: () => (
     <div className="flex flex-col gap-12">
-      {(['start', 'middle', 'end'] as const).map((phase) => <TextShimmer key={phase} phase={phase}>Thinking… ({phase})</TextShimmer>)}
+      {(['start', 'middle', 'end'] as const).map((phase) => (
+        <TextShimmer key={phase} phase={phase}>
+          Thinking… ({phase})
+        </TextShimmer>
+      ))}
     </div>
   ),
 };
@@ -28,7 +32,11 @@ export const TonesAndSizes: Story = {
   render: () => (
     <div className="grid grid-cols-2 gap-16">
       {(['default', 'muted'] as const).flatMap((tone) =>
-        (['sm', 'md'] as const).map((size) => <TextShimmer key={tone + size} tone={tone} size={size} phase="middle">Searching the docs</TextShimmer>),
+        (['sm', 'md'] as const).map((size) => (
+          <TextShimmer key={tone + size} tone={tone} size={size} phase="middle">
+            Searching the docs
+          </TextShimmer>
+        )),
       )}
     </div>
   ),

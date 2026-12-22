@@ -47,10 +47,21 @@ export interface ImageViewerProps {
  * ← → switch photos; Previous/Next arrows show from 768 px (Figma Platform=desktop).
  * Zoom: pinch, double tap or double click (toggles 2.5×), + − 0 keys; drag pans while zoomed, swipe switches photos at 1×.
  */
-export function ImageViewer({ images, index, onIndexChange, isOpen, onOpenChange, onShare, hideCounter }: ImageViewerProps) {
+export function ImageViewer({
+  images,
+  index,
+  onIndexChange,
+  isOpen,
+  onOpenChange,
+  onShare,
+  hideCounter,
+}: ImageViewerProps) {
   const img = images[index];
   const total = images.length;
-  const go = (d: number) => { const n = index + d; if (n >= 0 && n < total) onIndexChange(n); };
+  const go = (d: number) => {
+    const n = index + d;
+    if (n >= 0 && n < total) onIndexChange(n);
+  };
   const zoom = useZoom(index);
   // Document, capture phase: focus starts on the dialog itself, and react-aria stops key events from bubbling.
   useEffect(() => {
@@ -76,36 +87,55 @@ export function ImageViewer({ images, index, onIndexChange, isOpen, onOpenChange
           className="h-full text-(--noda-neutral-50) outline-none"
         >
           <div className="relative flex h-full flex-col">
-          <div className="flex items-center gap-12 p-16">
-            <ViewerButton slot="close" icon={<X />} aria-label="Close" />
-            <p aria-live="polite" className="flex-1 text-center text-p1 font-medium tabular-nums">
-              {!hideCounter && total > 1 && `${index + 1} / ${total}`}
-            </p>
-            {onShare ? <ViewerButton icon={<ShareNetwork />} aria-label="Share" onPress={() => onShare(index)} /> : <span className="size-40" />}
-          </div>
-          <div
-            className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden md:px-80"
-            onPointerDown={zoom.down}
-            onPointerMove={zoom.move}
-            onPointerUp={(e) => { const dx = zoom.up(e); if (dx !== null && Math.abs(dx) > 48) go(dx < 0 ? 1 : -1); }}
-            onPointerCancel={zoom.up}
-          >
-            <img
-              ref={zoom.ref}
-              src={img.src}
-              alt={img.alt}
-              draggable={false}
-              style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
-              className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
-            />
-            {total > 1 && (
-              <>
-                <ViewerButton icon={<CaretLeft />} aria-label="Previous photo" isDisabled={index === 0} onPress={() => go(-1)} className="absolute top-1/2 left-16 max-md:hidden -translate-y-1/2" />
-                <ViewerButton icon={<CaretRight />} aria-label="Next photo" isDisabled={index === total - 1} onPress={() => go(1)} className="absolute top-1/2 right-16 max-md:hidden -translate-y-1/2" />
-              </>
-            )}
-          </div>
-          <p className="min-h-56 p-16 text-center text-p2">{img.caption}</p>
+            <div className="flex items-center gap-12 p-16">
+              <ViewerButton slot="close" icon={<X />} aria-label="Close" />
+              <p aria-live="polite" className="flex-1 text-center text-p1 font-medium tabular-nums">
+                {!hideCounter && total > 1 && `${index + 1} / ${total}`}
+              </p>
+              {onShare ? (
+                <ViewerButton icon={<ShareNetwork />} aria-label="Share" onPress={() => onShare(index)} />
+              ) : (
+                <span className="size-40" />
+              )}
+            </div>
+            <div
+              className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden md:px-80"
+              onPointerDown={zoom.down}
+              onPointerMove={zoom.move}
+              onPointerUp={(e) => {
+                const dx = zoom.up(e);
+                if (dx !== null && Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
+              }}
+              onPointerCancel={zoom.up}
+            >
+              <img
+                ref={zoom.ref}
+                src={img.src}
+                alt={img.alt}
+                draggable={false}
+                style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
+                className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
+              />
+              {total > 1 && (
+                <>
+                  <ViewerButton
+                    icon={<CaretLeft />}
+                    aria-label="Previous photo"
+                    isDisabled={index === 0}
+                    onPress={() => go(-1)}
+                    className="absolute top-1/2 left-16 max-md:hidden -translate-y-1/2"
+                  />
+                  <ViewerButton
+                    icon={<CaretRight />}
+                    aria-label="Next photo"
+                    isDisabled={index === total - 1}
+                    onPress={() => go(1)}
+                    className="absolute top-1/2 right-16 max-md:hidden -translate-y-1/2"
+                  />
+                </>
+              )}
+            </div>
+            <p className="min-h-56 p-16 text-center text-p2">{img.caption}</p>
           </div>
         </Dialog>
       </ModalContainer>
@@ -124,13 +154,18 @@ function useZoom(index: number) {
   const pts = useRef(new Map<number, Pt>());
   const g = useRef<{ start: Pt; dist: number; base: typeof t; moved: boolean } | null>(null);
   const lastTap = useRef<{ time: number; at: Pt } | null>(null);
-  useEffect(() => { setT({ scale: 1, x: 0, y: 0 }); }, [index]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: moving to another photo resets the zoom.
+  useEffect(() => {
+    setT({ scale: 1, x: 0, y: 0 });
+  }, [index]);
 
   // Keep the photo covering its box: no empty band at the edges while zoomed.
   const clamp = (scale: number, x: number, y: number) => {
     const s = Math.min(MAX, Math.max(1, scale));
-    const w = ref.current?.offsetWidth ?? 0, h = ref.current?.offsetHeight ?? 0;
-    const mx = (w * (s - 1)) / 2, my = (h * (s - 1)) / 2;
+    const w = ref.current?.offsetWidth ?? 0,
+      h = ref.current?.offsetHeight ?? 0;
+    const mx = (w * (s - 1)) / 2,
+      my = (h * (s - 1)) / 2;
     return { scale: s, x: Math.max(-mx, Math.min(mx, x)), y: Math.max(-my, Math.min(my, y)) };
   };
   // Zoom so the point under `at` (screen coords) stays put.
@@ -139,16 +174,25 @@ function useZoom(index: number) {
     const r = ref.current?.parentElement?.getBoundingClientRect();
     if (!r) return clamp(scale, 0, 0);
     const k = Math.min(MAX, Math.max(1, scale)) / base.scale;
-    const px = at.x - (r.left + r.width / 2), py = at.y - (r.top + r.height / 2);
+    const px = at.x - (r.left + r.width / 2),
+      py = at.y - (r.top + r.height / 2);
     return clamp(scale, px - (px - base.x) * k, py - (py - base.y) * k);
   };
-  const two = () => { const [a, b] = [...pts.current.values()]; return { mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, dist: Math.hypot(a.x - b.x, a.y - b.y) }; };
+  const two = () => {
+    const [a, b] = [...pts.current.values()];
+    return { mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, dist: Math.hypot(a.x - b.x, a.y - b.y) };
+  };
 
   const down = (e: ReactPointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     setLive(true);
-    g.current = { start: pts.current.size === 2 ? two().mid : { x: e.clientX, y: e.clientY }, dist: pts.current.size === 2 ? two().dist : 0, base: t, moved: pts.current.size > 1 };
+    g.current = {
+      start: pts.current.size === 2 ? two().mid : { x: e.clientX, y: e.clientY },
+      dist: pts.current.size === 2 ? two().dist : 0,
+      base: t,
+      moved: pts.current.size > 1,
+    };
   };
   const move = (e: ReactPointerEvent) => {
     if (!pts.current.has(e.pointerId) || !g.current) return;
@@ -159,7 +203,8 @@ function useZoom(index: number) {
       const z = zoomAt(base, (base.scale * d) / dist, start);
       setT(clamp(z.scale, z.x + mid.x - start.x, z.y + mid.y - start.y));
     } else if (pts.current.size === 1) {
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      const dx = e.clientX - start.x,
+        dy = e.clientY - start.y;
       if (Math.hypot(dx, dy) > 8) g.current.moved = true;
       if (base.scale > 1) setT(clamp(base.scale, base.x + dx, base.y + dy));
     }
@@ -168,7 +213,8 @@ function useZoom(index: number) {
   const up = (e: ReactPointerEvent): number | null => {
     if (!pts.current.delete(e.pointerId)) return null;
     const gest = g.current;
-    if (pts.current.size) { // one finger left after a pinch: continue as a pan from here
+    if (pts.current.size) {
+      // one finger left after a pinch: continue as a pan from here
       const [p] = [...pts.current.values()];
       g.current = { start: p, dist: 0, base: t, moved: true };
       return null;
@@ -177,7 +223,9 @@ function useZoom(index: number) {
     g.current = null;
     if (!gest || e.type === 'pointercancel') return null;
     if (!gest.moved) {
-      const now = e.timeStamp, at = { x: e.clientX, y: e.clientY }, prev = lastTap.current;
+      const now = e.timeStamp,
+        at = { x: e.clientX, y: e.clientY },
+        prev = lastTap.current;
       if (prev && now - prev.time < 300 && Math.hypot(at.x - prev.at.x, at.y - prev.at.y) < 24) {
         lastTap.current = null;
         setT(t.scale > 1 ? { scale: 1, x: 0, y: 0 } : zoomAt(t, 2.5, at));
@@ -186,7 +234,11 @@ function useZoom(index: number) {
     }
     return gest.base.scale === 1 && t.scale === 1 ? e.clientX - gest.start.x : null;
   };
-  const by = (k: number) => setT((cur) => { const r = ref.current?.parentElement?.getBoundingClientRect(); return r ? zoomAt(cur, cur.scale * k, { x: r.left + r.width / 2, y: r.top + r.height / 2 }) : cur; });
+  const by = (k: number) =>
+    setT((cur) => {
+      const r = ref.current?.parentElement?.getBoundingClientRect();
+      return r ? zoomAt(cur, cur.scale * k, { x: r.left + r.width / 2, y: r.top + r.height / 2 }) : cur;
+    });
   const reset = () => setT({ scale: 1, x: 0, y: 0 });
   return { ref, ...t, live, down, move, up, by, reset };
 }

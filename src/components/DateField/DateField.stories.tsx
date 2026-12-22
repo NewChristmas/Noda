@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseDate } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
 import { DateField } from './DateField';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Date & Time/Date Field',
@@ -14,7 +15,15 @@ const meta = {
     value: { control: false },
     defaultValue: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><div className="w-240"><Story /></div></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <div className="w-240">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
 } satisfies Meta<typeof DateField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -29,8 +38,30 @@ export const Small: Story = { args: { size: 'sm', defaultValue: value } };
 export const Large: Story = { args: { size: 'lg', defaultValue: value } };
 export const Required: Story = { args: { isRequired: true, defaultValue: value } };
 export const Disabled: Story = { args: { isDisabled: true, defaultValue: value } };
-export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Enter a past date', defaultValue: parseDate('2030-01-01') } };
+export const Invalid: Story = {
+  args: { isInvalid: true, errorMessage: 'Enter a past date', defaultValue: parseDate('2030-01-01') },
+};
 export const MaxValue: Story = {
-  args: { maxValue: parseDate('2026-12-31'), defaultValue: parseDate('2027-01-05'), errorMessage: 'Enter a date in 2026 or earlier' },
+  args: {
+    maxValue: parseDate('2026-12-31'),
+    defaultValue: parseDate('2027-01-05'),
+    errorMessage: 'Enter a date in 2026 or earlier',
+  },
 };
 export const NoIcon: Story = { args: { endContent: null, defaultValue: value } };
+
+export const DateFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const [month, day, year] = c.getAllByRole('spinbutton');
+    await userEvent.click(month);
+    await userEvent.keyboard('04152024');
+    await expect(month).toHaveAttribute('aria-valuenow', '4');
+    await expect(day).toHaveAttribute('aria-valuenow', '15');
+    await expect(year).toHaveAttribute('aria-valuenow', '2024');
+    await userEvent.click(day);
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(day).toHaveAttribute('aria-valuenow', '16');
+  },
+};

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NumberStepper } from './NumberStepper';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Number Stepper',
@@ -46,8 +47,31 @@ export const States: Story = {
 };
 
 export const WithLabel: Story = {
-  args: { 'aria-label': undefined, label: 'Guests', description: 'Up to 8 guests.', variant: 'bordered', maxValue: 8, defaultValue: 2 },
+  args: {
+    'aria-label': undefined,
+    label: 'Guests',
+    description: 'Up to 8 guests.',
+    variant: 'bordered',
+    maxValue: 8,
+    defaultValue: 2,
+  },
 };
 
 /** Above 99 the value box shows “99+”. */
 export const Capped: Story = { args: { defaultValue: 100 } };
+
+export const NumberStepperInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const decrease = c.getByRole('button', { name: /Decrease/ });
+    await userEvent.click(c.getByRole('button', { name: /Increase/ }));
+    await expect(args.onChange).toHaveBeenLastCalledWith(3);
+    await userEvent.click(decrease);
+    await userEvent.click(decrease);
+    await userEvent.click(decrease);
+    await expect(args.onChange).toHaveBeenLastCalledWith(0);
+    await expect(decrease).toBeDisabled();
+  },
+};

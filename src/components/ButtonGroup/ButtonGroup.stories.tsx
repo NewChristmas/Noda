@@ -7,7 +7,10 @@ const meta = {
   title: 'Buttons/Button Group',
   component: ButtonGroup,
   args: { 'aria-label': 'Card actions', isAttached: true, orientation: 'horizontal' },
-  argTypes: { isAttached: { control: 'boolean' }, orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
+  argTypes: {
+    isAttached: { control: 'boolean' },
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+  },
   render: (args) => (
     <ButtonGroup {...args}>
       <Button variant="outline">Copy</Button>
@@ -26,9 +29,18 @@ export const Vertical: Story = { args: { orientation: 'vertical' } };
 export const WithIcons: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline" size="sm"><Copy aria-hidden />Copy</Button>
-      <Button variant="outline" size="sm"><ShareNetwork aria-hidden />Share</Button>
-      <Button variant="outline" size="sm"><Export aria-hidden />Export</Button>
+      <Button variant="outline" size="sm">
+        <Copy aria-hidden />
+        Copy
+      </Button>
+      <Button variant="outline" size="sm">
+        <ShareNetwork aria-hidden />
+        Share
+      </Button>
+      <Button variant="outline" size="sm">
+        <Export aria-hidden />
+        Export
+      </Button>
     </ButtonGroup>
   ),
 };

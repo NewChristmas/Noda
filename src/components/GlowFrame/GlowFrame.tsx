@@ -28,7 +28,15 @@ const Band = ({ className }: { className: string }) => (
  * `className`, for example `rounded-16`). Decorative: tell assistive tech what is happening elsewhere.
  * Under reduced motion the colours stand still.
  */
-export function GlowFrame({ active = true, intensity = 'md', width = 2, children, className, style, ...props }: GlowFrameProps) {
+export function GlowFrame({
+  active = true,
+  intensity = 'md',
+  width = 2,
+  children,
+  className,
+  style,
+  ...props
+}: GlowFrameProps) {
   return (
     <div {...props} className={`relative ${className ?? ''}`} style={style}>
       {children}

@@ -50,7 +50,10 @@ export interface ScatterChartCardProps extends Omit<ChartCardProps, 'children' |
 const fmt = (v: number) => v.toLocaleString('en');
 
 type DotData = { color: string; label: string; s: number; i: number };
-const ActiveCtx = createContext<{ cur: ScatterActive | null; set: (a: ScatterActive | null) => void }>({ cur: null, set: () => {} });
+const ActiveCtx = createContext<{ cur: ScatterActive | null; set: (a: ScatterActive | null) => void }>({
+  cur: null,
+  set: () => {},
+});
 
 /**
  * Module-level, and the data it reads is stable: Recharts remounts the points when `data` changes identity, which would drop keyboard focus.
@@ -82,22 +85,70 @@ function Dot({ cx = 0, cy = 0, size = 50, payload }: { cx?: number; cy?: number;
 }
 
 /** Scatter plot in a Chart Card; a point (pointer or keyboard focus) becomes the header and dims the other series. */
-export function ScatterChartCard({ series, bubble = true, active, defaultActive = null, onActiveChange, tiles, format = fmt, yLabel, xLabel, label, title, headline, unit, delta, style, ...card }: ScatterChartCardProps) {
+export function ScatterChartCard({
+  series,
+  bubble = true,
+  active,
+  defaultActive = null,
+  onActiveChange,
+  tiles,
+  format = fmt,
+  yLabel,
+  xLabel,
+  label,
+  title,
+  headline,
+  unit,
+  delta,
+  style,
+  ...card
+}: ScatterChartCardProps) {
   const [inner, setInner] = useState<ScatterActive | null>(defaultActive);
   const cur = active === undefined ? inner : active;
-  const set = (a: ScatterActive | null) => { setInner(a); onActiveChange?.(a); };
+  const set = (a: ScatterActive | null) => {
+    setInner(a);
+    onActiveChange?.(a);
+  };
   const color = (i: number) => series[i].color ?? seriesColor(i);
   const p = cur && series[cur.series]?.points[cur.point];
   const plot = useMemo(
-    () => series.map((s, si) => s.points.map((q, i) => ({ ...q, s: si, i, color: s.color ?? seriesColor(si), label: `${q.name ?? s.name}, ${s.name}: x ${q.x}, y ${format(q.y)}` }))),
+    () =>
+      series.map((s, si) =>
+        s.points.map((q, i) => ({
+          ...q,
+          s: si,
+          i,
+          color: s.color ?? seriesColor(si),
+          label: `${q.name ?? s.name}, ${s.name}: x ${q.x}, y ${format(q.y)}`,
+        })),
+      ),
     [series, format],
   );
   const avg = (s: ScatterSeries) => Math.round(s.points.reduce((a, q) => a + q.y, 0) / (s.points.length || 1));
-  const rows = series.flatMap((s) => s.points.map((q) => ({ point: q.name ?? s.name, series: s.name, x: q.x, y: format(q.y) })));
+  const rows = series.flatMap((s) =>
+    s.points.map((q) => ({ point: q.name ?? s.name, series: s.name, x: q.x, y: format(q.y) })),
+  );
   // Memoised so a hover re-renders only the dots (through context): a re-render of the plot would remount them and drop keyboard focus.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the chart is rebuilt only when its data changes, not on hover.
   const plotEl = useMemo(
     () => (
-      <Chart label={label} height={200} fallback={<ChartDataTable caption={label} data={rows} xKey="point" xLabel="Point" series={[{ key: 'series', name: 'Series' }, { key: 'x', name: 'X' }, { key: 'y', name: 'Y' }]} />}>
+      <Chart
+        label={label}
+        height={200}
+        fallback={
+          <ChartDataTable
+            caption={label}
+            data={rows}
+            xKey="point"
+            xLabel="Point"
+            series={[
+              { key: 'series', name: 'Series' },
+              { key: 'x', name: 'X' },
+              { key: 'y', name: 'Y' },
+            ]}
+          />
+        }
+      >
         <ScatterChart accessibilityLayer={false} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid {...gridProps} strokeDasharray="4 4" />
           <XAxis {...xAxisProps} type="number" dataKey="x" domain={[0, 'auto']} tickCount={5} tick={axisTick} />
@@ -115,11 +166,17 @@ export function ScatterChartCard({ series, bubble = true, active, defaultActive 
         </ScatterChart>
       </Chart>
     ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [plot, bubble, label, format, series],
   );
   return (
-    <ChartCard {...card} style={{ width: 576, ...style }} title={p ? `${p.name ? `${p.name} · ` : ''}${series[cur.series].name}` : title} headline={p ? format(p.y) : headline} unit={p ? undefined : unit} delta={p ? undefined : delta}>
+    <ChartCard
+      {...card}
+      style={{ width: 576, ...style }}
+      title={p ? `${p.name ? `${p.name} · ` : ''}${series[cur.series].name}` : title}
+      headline={p ? format(p.y) : headline}
+      unit={p ? undefined : unit}
+      delta={p ? undefined : delta}
+    >
       <ActiveCtx.Provider value={{ cur, set }}>{plotEl}</ActiveCtx.Provider>
       {(xLabel || yLabel) && (
         <div className="flex justify-between text-c2 text-secondary">
@@ -127,7 +184,11 @@ export function ScatterChartCard({ series, bubble = true, active, defaultActive 
           <span>{xLabel}</span>
         </div>
       )}
-      <div role="group" className="grid gap-8" style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
+      <div
+        role="group"
+        className="grid gap-8"
+        style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}
+      >
         {series.map((s, i) => (
           <ChartCardTile
             key={s.name}

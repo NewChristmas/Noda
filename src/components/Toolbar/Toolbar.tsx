@@ -1,4 +1,9 @@
-import { Toolbar as AriaToolbar, type ToolbarProps as AriaToolbarProps, composeRenderProps } from 'react-aria-components';
+import {
+  Toolbar as AriaToolbar,
+  type ToolbarProps as AriaToolbarProps,
+  composeRenderProps,
+} from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type ToolbarVariant = 'plain' | 'surface' | 'floating';
 
@@ -20,7 +25,12 @@ export function Toolbar({ variant = 'plain', orientation = 'horizontal', classNa
       {...props}
       orientation={orientation}
       className={composeRenderProps(className, (cn) =>
-        ['inline-flex items-center gap-4 p-4 rounded-(--shape-toolbar-container) [--radius-outer:var(--shape-toolbar-container)] [--pad:4px] [&_button]:nested-radius', orientation === 'vertical' ? 'flex-col' : '', variants[variant], cn].join(' '),
+        cx(
+          'inline-flex items-center gap-4 p-4 rounded-(--shape-toolbar-container) [--radius-outer:var(--shape-toolbar-container)] [--pad:4px] [&_button]:nested-radius',
+          orientation === 'vertical' ? 'flex-col' : '',
+          variants[variant],
+          cn,
+        ),
       )}
     />
   );

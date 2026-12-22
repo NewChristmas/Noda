@@ -20,7 +20,15 @@ const shapes: Record<SkeletonShape, string> = {
 };
 
 /** Decoration only: hidden from assistive technology. Mark the loading region with `aria-busy` instead. */
-export function Skeleton({ shape = 'text', animationType = 'shimmer', width, height, className = '', style, ...props }: SkeletonProps) {
+export function Skeleton({
+  shape = 'text',
+  animationType = 'shimmer',
+  width,
+  height,
+  className = '',
+  style,
+  ...props
+}: SkeletonProps) {
   return (
     <div
       aria-hidden

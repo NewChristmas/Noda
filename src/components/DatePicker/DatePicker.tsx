@@ -29,9 +29,13 @@ interface Extras {
   today?: CalendarDate;
 }
 export interface DatePickerProps<T extends DateValue = DateValue>
-  extends Omit<AriaDatePickerProps<T>, 'children' | 'className'>, Omit<DateFieldChromeProps, 'endContent'>, Extras {}
+  extends Omit<AriaDatePickerProps<T>, 'children' | 'className'>,
+    Omit<DateFieldChromeProps, 'endContent'>,
+    Extras {}
 export interface DateRangePickerProps<T extends DateValue = DateValue>
-  extends Omit<AriaDateRangePickerProps<T>, 'children' | 'className' | 'shouldCloseOnSelect'>, Omit<DateFieldChromeProps, 'endContent'>, Extras {}
+  extends Omit<AriaDateRangePickerProps<T>, 'children' | 'className' | 'shouldCloseOnSelect'>,
+    Omit<DateFieldChromeProps, 'endContent'>,
+    Extras {}
 
 const popover = 'rounded-(--shape-date-picker-popover)! overflow-hidden';
 
@@ -40,7 +44,15 @@ const useMobile = () => !useIsDesktop();
 
 /** The popover body. A plain dialog element does not grab focus on mount; React Aria's Dialog does. */
 const KeyboardOpen = createContext(true);
-function Content({ children, close, field }: { children: ReactNode; close: () => void; field: RefObject<Element | null> }) {
+function Content({
+  children,
+  close,
+  field,
+}: {
+  children: ReactNode;
+  close: () => void;
+  field: RefObject<Element | null>;
+}) {
   const [byKeyboard] = useState(openedByKeyboard);
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(close);
@@ -51,16 +63,24 @@ function Content({ children, close, field }: { children: ReactNode; close: () =>
     openedByKeyboard = true; // the next open that skips the trigger (Alt+ArrowDown) is a keyboard one
     const group = field.current;
     const pop = ref.current?.closest('[data-trigger]');
-    if (!byKeyboard && !document.activeElement?.matches('[role=spinbutton]')) group?.querySelector<HTMLElement>('[role=spinbutton]')?.focus({ preventScroll: true });
+    if (!byKeyboard && !document.activeElement?.matches('[role=spinbutton]'))
+      group?.querySelector<HTMLElement>('[role=spinbutton]')?.focus({ preventScroll: true });
     const outside = (e: Event) => !group?.contains(e.target as Node) && !pop?.contains(e.target as Node);
-    const down = (e: PointerEvent) => { if (outside(e)) closeRef.current(); };
-    const focus = (e: FocusEvent) => { if (outside(e)) closeRef.current(); };
+    const down = (e: PointerEvent) => {
+      if (outside(e)) closeRef.current();
+    };
+    const focus = (e: FocusEvent) => {
+      if (outside(e)) closeRef.current();
+    };
     // Capture + stop so an enclosing modal does not also take the Esc. Inside the popover React Aria handles Esc itself.
     const key = (e: KeyboardEvent) => {
       if (!group?.contains(e.target as Node)) return;
-      if (e.key === 'Escape') { e.stopPropagation(); closeRef.current(); }
-      else if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-        e.preventDefault(); e.stopPropagation();
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeRef.current();
+      } else if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        e.stopPropagation();
         pop?.querySelector<HTMLElement>('[role=grid] [tabindex="0"]')?.focus();
       }
     };
@@ -75,7 +95,15 @@ function Content({ children, close, field }: { children: ReactNode; close: () =>
   }, [byKeyboard, field]);
   return (
     <KeyboardOpen.Provider value={byKeyboard}>
-      {byKeyboard ? <Dialog ref={ref} className="outline-none">{children}</Dialog> : <div ref={ref} role="dialog" {...dialogProps} className="outline-none">{children}</div>}
+      {byKeyboard ? (
+        <Dialog ref={ref} className="outline-none">
+          {children}
+        </Dialog>
+      ) : (
+        <div ref={ref} role="dialog" {...dialogProps} className="outline-none">
+          {children}
+        </div>
+      )}
     </KeyboardOpen.Provider>
   );
 }
@@ -94,7 +122,15 @@ function PeriodCalendar(props: React.ComponentProps<typeof RangeCalendar>) {
 }
 
 /** Popover on desktop, bottom Sheet on mobile. `footer` stays outside the scrolling body. */
-function Overlay({ state, children, footer }: { state: { isOpen: boolean; setOpen: (o: boolean) => void }; children: ReactNode; footer?: ReactNode }) {
+function Overlay({
+  state,
+  children,
+  footer,
+}: {
+  state: { isOpen: boolean; setOpen: (o: boolean) => void };
+  children: ReactNode;
+  footer?: ReactNode;
+}) {
   const { triggerRef } = useContext(PopoverContext) as { triggerRef: RefObject<Element | null> };
   if (useMobile()) {
     return (
@@ -106,7 +142,10 @@ function Overlay({ state, children, footer }: { state: { isOpen: boolean; setOpe
   }
   return (
     <PopoverSurface placement="bottom start" showArrow={false} offset={8} isNonModal className={popover}>
-      <Content close={() => state.setOpen(false)} field={triggerRef}>{children}{footer}</Content>
+      <Content close={() => state.setOpen(false)} field={triggerRef}>
+        {children}
+        {footer}
+      </Content>
     </PopoverSurface>
   );
 }
@@ -127,7 +166,9 @@ function Trigger() {
         wasOpen.current = !!state?.isOpen;
       }}
       // React Aria's own onPress only opens; pressing the trigger of an open picker closes it.
-      onPress={() => { if (wasOpen.current) state?.setOpen(false); }}
+      onPress={() => {
+        if (wasOpen.current) state?.setOpen(false);
+      }}
       className="flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
     >
       <CalendarBlank aria-hidden />
@@ -138,7 +179,16 @@ const trigger = <Trigger />;
 
 /** Figma Date Picker "Type = single": Date Field with a calendar in a popover. Picking a day fills the field and closes. */
 export function DatePicker<T extends DateValue>({
-  label, labelInfo, description, errorMessage, isOptional, variant, size, className, today, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant,
+  size,
+  className,
+  today,
+  ...props
 }: DatePickerProps<T>) {
   return (
     <AriaDatePicker shouldForceLeadingZeros {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
@@ -154,7 +204,9 @@ export function DatePicker<T extends DateValue>({
           >
             <DateSegments radius={segmentRadius.date} />
           </DateFieldBody>
-          <Overlay state={state}><SingleCalendar today={today} /></Overlay>
+          <Overlay state={state}>
+            <SingleCalendar today={today} />
+          </Overlay>
         </>
       )}
     </AriaDatePicker>
@@ -162,7 +214,14 @@ export function DatePicker<T extends DateValue>({
 }
 
 // The calendar edits a draft; Apply commits it to the field, Cancel and Esc drop it.
-function RangeBody({ today, state: overlay, ...limits }: Extras & { state: { isOpen: boolean; setOpen: (o: boolean) => void } } & Pick<AriaDateRangePickerProps<DateValue>, 'minValue' | 'maxValue' | 'isDateUnavailable' | 'firstDayOfWeek'>) {
+function RangeBody({
+  today,
+  state: overlay,
+  ...limits
+}: Extras & { state: { isOpen: boolean; setOpen: (o: boolean) => void } } & Pick<
+    AriaDateRangePickerProps<DateValue>,
+    'minValue' | 'maxValue' | 'isDateUnavailable' | 'firstDayOfWeek'
+  >) {
   const state = useContext(DateRangePickerStateContext)!;
   const [draft, setDraft] = useState(state.value as RangeValue<DateValue> | null);
   // This stays mounted (the sheet / popover only portal the content), so restart the draft on every open.
@@ -176,13 +235,29 @@ function RangeBody({ today, state: overlay, ...limits }: Extras & { state: { isO
       state={overlay}
       footer={
         <div className="flex justify-end gap-8 border-t border-secondary p-12">
-          <Button variant="ghost" size="sm" onPress={() => state.setOpen(false)}>Cancel</Button>
-          <Button size="sm" isDisabled={!draft} onPress={() => { state.setValue(draft); state.setOpen(false); }}>Apply</Button>
+          <Button variant="ghost" size="sm" onPress={() => state.setOpen(false)}>
+            Cancel
+          </Button>
+          <Button
+            size="sm"
+            isDisabled={!draft}
+            onPress={() => {
+              state.setValue(draft);
+              state.setOpen(false);
+            }}
+          >
+            Apply
+          </Button>
         </div>
       }
     >
       <RangeCalendarContext.Provider value={null}>
-        <PeriodCalendar {...limits} today={today} value={draft} onChange={(v) => setDraft(v as RangeValue<DateValue>)} />
+        <PeriodCalendar
+          {...limits}
+          today={today}
+          value={draft}
+          onChange={(v) => setDraft(v as RangeValue<DateValue>)}
+        />
       </RangeCalendarContext.Provider>
     </Overlay>
   );
@@ -190,10 +265,24 @@ function RangeBody({ today, state: overlay, ...limits }: Extras & { state: { isO
 
 /** Figma Date Picker "Type = range": Date Range Field with a range calendar and a Cancel / Apply footer. */
 export function DateRangePicker<T extends DateValue>({
-  label, labelInfo, description, errorMessage, isOptional, variant, size, className, today, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant,
+  size,
+  className,
+  today,
+  ...props
 }: DateRangePickerProps<T>) {
   return (
-    <AriaDateRangePicker shouldForceLeadingZeros {...props} shouldCloseOnSelect={false} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaDateRangePicker
+      shouldForceLeadingZeros
+      {...props}
+      shouldCloseOnSelect={false}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
@@ -205,10 +294,19 @@ export function DateRangePicker<T extends DateValue>({
             isDisabled={isDisabled}
           >
             <DateSegments slot="start" radius={segmentRadius.start} />
-            <span aria-hidden className="px-4">–</span>
+            <span aria-hidden className="px-4">
+              –
+            </span>
             <DateSegments slot="end" radius={segmentRadius.end} />
           </DateFieldBody>
-          <RangeBody state={state} today={today} minValue={props.minValue} maxValue={props.maxValue} isDateUnavailable={props.isDateUnavailable} firstDayOfWeek={props.firstDayOfWeek} />
+          <RangeBody
+            state={state}
+            today={today}
+            minValue={props.minValue}
+            maxValue={props.maxValue}
+            isDateUnavailable={props.isDateUnavailable}
+            firstDayOfWeek={props.firstDayOfWeek}
+          />
         </>
       )}
     </AriaDateRangePicker>

@@ -6,23 +6,42 @@ import { IconButton } from '../IconButton/IconButton';
 import { ChatListView } from './ChatListView';
 
 const groups = [
-  { title: 'Today', rows: [
-    { id: 'stream', title: 'Streaming chat in React', preview: 'Use a streaming route on the server…', meta: '2h' },
-    { id: 'brief', title: 'Q3 brief review', preview: 'Three gaps in onboarding and pricing.', meta: '5h' },
-  ] },
-  { title: 'Yesterday', rows: [
-    { id: 'notes', title: 'Translate release notes', preview: 'Spanish and German drafts are ready.', meta: '1d' },
-    { id: 'sql', title: 'SQL for weekly retention', preview: 'Grouped by signup cohort.', meta: '1d' },
-  ] },
-  { title: 'Last 7 days', rows: [{ id: 'icons', title: 'Icon audit', preview: '12 icons need a filled variant.', meta: '4d' }] },
+  {
+    title: 'Today',
+    rows: [
+      { id: 'stream', title: 'Streaming chat in React', preview: 'Use a streaming route on the server…', meta: '2h' },
+      { id: 'brief', title: 'Q3 brief review', preview: 'Three gaps in onboarding and pricing.', meta: '5h' },
+    ],
+  },
+  {
+    title: 'Yesterday',
+    rows: [
+      { id: 'notes', title: 'Translate release notes', preview: 'Spanish and German drafts are ready.', meta: '1d' },
+      { id: 'sql', title: 'SQL for weekly retention', preview: 'Grouped by signup cohort.', meta: '1d' },
+    ],
+  },
+  {
+    title: 'Last 7 days',
+    rows: [{ id: 'icons', title: 'Icon audit', preview: '12 icons need a filled variant.', meta: '4d' }],
+  },
 ];
 
 const meta = {
   title: 'AI/Chat List View',
   component: ChatListView,
   args: { variant: 'default', selectedKey: 'stream' },
-  argTypes: { variant: { control: 'inline-radio', options: ['default', 'compact'] }, selectedKey: { control: 'text' }, children: { control: false } },
-  decorators: [(Story) => <div className="w-280"><Story /></div>],
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['default', 'compact'] },
+    selectedKey: { control: 'text' },
+    children: { control: false },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-280">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <ChatListView {...args}>
       {groups.map((g) => (
@@ -52,7 +71,14 @@ export const WithRowActions: Story = {
     <ChatListView {...args}>
       <ChatListView.Section title="Today">
         {groups[0].rows.map((r) => (
-          <ChatListView.Item key={r.id} id={r.id} href={`#${r.id}`} actions={<IconButton variant="ghost" size="sm" aria-label={`More actions for ${r.title}`} icon={<DotsThree />} />}>
+          <ChatListView.Item
+            key={r.id}
+            id={r.id}
+            href={`#${r.id}`}
+            actions={
+              <IconButton variant="ghost" size="sm" aria-label={`More actions for ${r.title}`} icon={<DotsThree />} />
+            }
+          >
             <ChatListView.Icon />
             <ChatListView.Title>{r.title}</ChatListView.Title>
             <ChatListView.Preview>{r.preview}</ChatListView.Preview>

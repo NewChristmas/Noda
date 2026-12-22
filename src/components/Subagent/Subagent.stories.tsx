@@ -9,7 +9,9 @@ const result = 'The cache is keyed on the commit SHA.';
 const cmd = 'sed -n 13,15p scripts/optimize-images.ts';
 const grep = (
   <TraceLine>
-    <TraceIcon><CheckCircle /></TraceIcon>
+    <TraceIcon>
+      <CheckCircle />
+    </TraceIcon>
     <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
   </TraceLine>
 );
@@ -30,14 +32,25 @@ const meta = {
       <>
         {grep}
         <TraceLine>
-          <TraceIcon><CheckCircle /></TraceIcon>
+          <TraceIcon>
+            <CheckCircle />
+          </TraceIcon>
           <TraceTitle>Ran {cmd}</TraceTitle>
         </TraceLine>
       </>
     ),
   },
-  argTypes: { status: { control: 'inline-radio', options: ['complete', 'running', 'error'] }, open: { control: 'boolean' } },
-  decorators: [(Story) => <div className="w-384 max-w-full"><Story /></div>],
+  argTypes: {
+    status: { control: 'inline-radio', options: ['complete', 'running', 'error'] },
+    open: { control: 'boolean' },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-384 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Subagent>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -56,7 +69,9 @@ export const Running: Story = {
       <>
         {grep}
         <TraceLine status="running">
-          <TraceIcon><CircleNotch className="animate-spin motion-reduce:animate-none" /></TraceIcon>
+          <TraceIcon>
+            <CircleNotch className="animate-spin motion-reduce:animate-none" />
+          </TraceIcon>
           <TraceTitle>Running {cmd}</TraceTitle>
         </TraceLine>
       </>
@@ -71,7 +86,9 @@ export const Failed: Story = {
     result: undefined,
     children: (
       <TraceLine status="error">
-        <TraceIcon><XCircle /></TraceIcon>
+        <TraceIcon>
+          <XCircle />
+        </TraceIcon>
         <TraceTitle>Failed to run {cmd}</TraceTitle>
       </TraceLine>
     ),
@@ -89,8 +106,20 @@ export const ToolCalls: Story = {
     result,
     children: (
       <>
-        <Terminal icon={<CheckCircle />} title="Ran grep -rn cacheKey scripts" output="scripts/optimize-images.ts:14:  const cacheKey = process.env.COMMIT_SHA" defaultOpen />
-        <Terminal icon={<CheckCircle />} title={`Ran ${cmd}`} output={'const cacheDir = ".next/cache/images"\nconst cacheKey = process.env.COMMIT_SHA\nconst cached = await restoreCache(cacheDir, cacheKey)'} defaultOpen />
+        <Terminal
+          icon={<CheckCircle />}
+          title="Ran grep -rn cacheKey scripts"
+          output="scripts/optimize-images.ts:14:  const cacheKey = process.env.COMMIT_SHA"
+          defaultOpen
+        />
+        <Terminal
+          icon={<CheckCircle />}
+          title={`Ran ${cmd}`}
+          output={
+            'const cacheDir = ".next/cache/images"\nconst cacheKey = process.env.COMMIT_SHA\nconst cached = await restoreCache(cacheDir, cacheKey)'
+          }
+          defaultOpen
+        />
         <Terminal icon={<CheckCircle />} title="Ran ls public/images | wc -l" output="1240" defaultOpen />
       </>
     ),

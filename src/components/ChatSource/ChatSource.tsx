@@ -1,6 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { CaretDown, FileText } from 'lucevias';
-import { Button as AriaButton, Disclosure, DisclosurePanel, Heading, Link as AriaLink, PreviewTrigger } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  Disclosure,
+  DisclosurePanel,
+  Heading,
+  Link as AriaLink,
+  PreviewTrigger,
+} from 'react-aria-components';
 import { PopoverSurface } from '../Popover/Popover';
 
 export type ChatSourceType = 'url' | 'document';
@@ -34,14 +41,29 @@ export interface ChatSourceIconProps {
 function Icon({ sourceType = 'url', title, faviconUrl, className = '' }: ChatSourceIconProps) {
   const [failed, setFailed] = useState(false);
   return (
-    <span aria-hidden className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tertiary text-c4 text-secondary uppercase [&_svg]:size-10 ${className}`}>
-      {sourceType === 'document' ? <FileText /> : faviconUrl && !failed ? <img src={faviconUrl} alt="" onError={() => setFailed(true)} className="size-full object-cover" /> : title.trim()[0]}
+    <span
+      aria-hidden
+      className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tertiary text-c4 text-secondary uppercase [&_svg]:size-10 ${className}`}
+    >
+      {sourceType === 'document' ? (
+        <FileText />
+      ) : faviconUrl && !failed ? (
+        <img src={faviconUrl} alt="" onError={() => setFailed(true)} className="size-full object-cover" />
+      ) : (
+        title.trim()[0]
+      )}
     </span>
   );
 }
 
 /** Figma "Chat Source Preview": 300 px card with domain, title and description. */
-function Preview({ sourceType = 'url', title, pageTitle, description, faviconUrl }: Pick<ChatSourceProps, 'sourceType' | 'title' | 'pageTitle' | 'description' | 'faviconUrl'>) {
+function Preview({
+  sourceType = 'url',
+  title,
+  pageTitle,
+  description,
+  faviconUrl,
+}: Pick<ChatSourceProps, 'sourceType' | 'title' | 'pageTitle' | 'description' | 'faviconUrl'>) {
   return (
     <PopoverSurface placement="top" showArrow={false} className="rounded-(--shape-chat-source-preview-container)!">
       <div className="flex w-300 max-w-full flex-col gap-4 p-12">
@@ -60,9 +82,24 @@ const chip =
   'inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-source-container) bg-secondary px-8 py-4 text-c2 text-secondary no-underline outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring';
 
 /** Inline citation chip for a URL or a document, with a preview card on hover and focus. */
-function ChatSourceRoot({ sourceType = 'url', title, href, faviconUrl, pageTitle, description, showPreview = true, className = '' }: ChatSourceProps) {
+function ChatSourceRoot({
+  sourceType = 'url',
+  title,
+  href,
+  faviconUrl,
+  pageTitle,
+  description,
+  showPreview = true,
+  className = '',
+}: ChatSourceProps) {
   const link = (
-    <AriaLink href={href} aria-label={`Source: ${title}`} target={href ? '_blank' : undefined} rel={href ? 'noreferrer' : undefined} className={`${chip} ${className}`}>
+    <AriaLink
+      href={href}
+      aria-label={`Source: ${title}`}
+      target={href ? '_blank' : undefined}
+      rel={href ? 'noreferrer' : undefined}
+      className={`${chip} ${className}`}
+    >
       <Icon sourceType={sourceType} title={title} faviconUrl={faviconUrl} />
       <span className="truncate">{title}</span>
     </AriaLink>
@@ -71,7 +108,13 @@ function ChatSourceRoot({ sourceType = 'url', title, href, faviconUrl, pageTitle
   return (
     <PreviewTrigger>
       {link}
-      <Preview sourceType={sourceType} title={title} pageTitle={pageTitle} description={description} faviconUrl={faviconUrl} />
+      <Preview
+        sourceType={sourceType}
+        title={title}
+        pageTitle={pageTitle}
+        description={description}
+        faviconUrl={faviconUrl}
+      />
     </PreviewTrigger>
   );
 }
@@ -94,10 +137,23 @@ export interface ChatSourcesProps {
 }
 
 /** Grouped citations behind a collapsible trigger. Group three or more sources. */
-export function ChatSources({ sources, trigger = 'favicons', label, defaultExpanded, isExpanded, onExpandedChange, className = '' }: ChatSourcesProps) {
+export function ChatSources({
+  sources,
+  trigger = 'favicons',
+  label,
+  defaultExpanded,
+  isExpanded,
+  onExpandedChange,
+  className = '',
+}: ChatSourcesProps) {
   const text = label ?? (trigger === 'label' ? `Used ${sources.length} sources` : `${sources.length} sources`);
   return (
-    <Disclosure defaultExpanded={defaultExpanded} isExpanded={isExpanded} onExpandedChange={onExpandedChange} className={`group flex flex-col gap-8 ${className}`}>
+    <Disclosure
+      defaultExpanded={defaultExpanded}
+      isExpanded={isExpanded}
+      onExpandedChange={onExpandedChange}
+      className={`group flex flex-col gap-8 ${className}`}
+    >
       <Heading level={3} className="m-0">
         <AriaButton
           slot="trigger"
@@ -106,17 +162,30 @@ export function ChatSources({ sources, trigger = 'favicons', label, defaultExpan
           {trigger === 'favicons' && (
             <span aria-hidden className="flex">
               {sources.slice(0, 3).map((s, i) => (
-                <ChatSource.Icon key={i} sourceType={s.sourceType} title={s.title} faviconUrl={s.faviconUrl} className={`ring-1 ring-(--background-color-primary) ${i ? '-ml-6' : ''}`} />
+                <ChatSource.Icon
+                  key={i}
+                  sourceType={s.sourceType}
+                  title={s.title}
+                  faviconUrl={s.faviconUrl}
+                  className={`ring-1 ring-(--background-color-primary) ${i ? '-ml-6' : ''}`}
+                />
               ))}
             </span>
           )}
           {text}
-          <CaretDown aria-hidden className="size-12 text-icon-secondary transition-transform duration-(--duration-fast) group-data-expanded:rotate-180 motion-reduce:transition-none" />
+          <CaretDown
+            aria-hidden
+            className="size-12 text-icon-secondary transition-transform duration-(--duration-fast) group-data-expanded:rotate-180 motion-reduce:transition-none"
+          />
         </AriaButton>
       </Heading>
       <DisclosurePanel>
         <ul className="m-0 flex list-none flex-wrap gap-8 p-0">
-          {sources.map((s, i) => <li key={i} className="flex max-w-full"><ChatSource {...s} /></li>)}
+          {sources.map((s, i) => (
+            <li key={i} className="flex max-w-full">
+              <ChatSource {...s} />
+            </li>
+          ))}
         </ul>
       </DisclosurePanel>
     </Disclosure>

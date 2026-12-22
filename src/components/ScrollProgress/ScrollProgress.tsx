@@ -18,7 +18,13 @@ export interface ScrollProgressProps {
  * A vertical ruler that tracks scroll: the tick at the current position stretches and the percentage rides next to it.
  * The marker follows the scroll on a spring; under reduced motion it jumps.
  */
-export function ScrollProgress({ container, ticks = 32, showValue = true, 'aria-label': label = 'Reading progress', className }: ScrollProgressProps) {
+export function ScrollProgress({
+  container,
+  ticks = 32,
+  showValue = true,
+  'aria-label': label = 'Reading progress',
+  className,
+}: ScrollProgressProps) {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll(container ? { container } : undefined);
   const spring = useSpring(scrollYProgress, { stiffness: 260, damping: 32, mass: 0.4 });
@@ -40,11 +46,26 @@ export function ScrollProgress({ container, ticks = 32, showValue = true, 'aria-
     >
       {Array.from({ length: ticks }, (_, i) => {
         const d = Math.abs(i - active);
-        const width = d === 0 ? 'w-24 bg-(--text-color-primary)' : d === 1 ? 'w-16 bg-(--border-color-strong)' : 'w-12 bg-(--border-color-primary)';
-        return <span key={i} aria-hidden className={`block h-1 rounded-full transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${width}`} />;
+        const width =
+          d === 0
+            ? 'w-24 bg-(--text-color-primary)'
+            : d === 1
+              ? 'w-16 bg-(--border-color-strong)'
+              : 'w-12 bg-(--border-color-primary)';
+        return (
+          <span
+            key={i}
+            aria-hidden
+            className={`block h-1 rounded-full transition-[width,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${width}`}
+          />
+        );
       })}
       {showValue && (
-        <motion.span aria-hidden style={{ top }} className="absolute left-32 -translate-y-1/2 text-c1 font-medium text-primary tabular-nums">
+        <motion.span
+          aria-hidden
+          style={{ top }}
+          className="absolute left-32 -translate-y-1/2 text-c1 font-medium text-primary tabular-nums"
+        >
           {value}
         </motion.span>
       )}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CheckCircle, WarningCircle } from 'lucevias';
 import { FieldError as AriaFieldError, Text, type FieldErrorProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type HelperTextType = 'description' | 'error' | 'success';
 export type HelperTextSize = 'sm' | 'md';
@@ -29,14 +30,25 @@ const icons: Record<'error' | 'success', ReactNode> = {
 
 export function HelperText({ type = 'description', size = 'md', icon, className, children }: HelperTextProps) {
   // Rule 4: an error replaces the description. The error element carries `helper-error`; a description followed by one hides.
-  const cn = ['flex items-center gap-4', types[type], sizes[size], type === 'error' ? 'helper-error enter-rise' : '[&:has(~.helper-error)]:hidden', className].join(' ');
+  const cn = cx(
+    'flex items-center gap-4',
+    types[type],
+    sizes[size],
+    type === 'error' ? 'helper-error enter-rise' : '[&:has(~.helper-error)]:hidden',
+    className,
+  );
   const lead = icon ?? (type === 'description' ? null : icons[type]);
   return type === 'error' ? (
     <AriaFieldError className={cn}>
       {(v) => {
         // No message (e.g. a single invalid radio in a group): no lone icon. Falls back to native validation messages.
         const message = typeof children === 'function' ? children(v) : (children ?? v.validationErrors.join(' '));
-        return message ? <>{lead}{message}</> : null;
+        return message ? (
+          <>
+            {lead}
+            {message}
+          </>
+        ) : null;
       }}
     </AriaFieldError>
   ) : (

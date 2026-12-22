@@ -22,7 +22,13 @@ const meta = {
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
   },
   // Fixed box with the tree at the top: expanding or collapsing never resizes or re-centres the preview.
-  decorators: [(Story) => <div className="h-[440px] w-[280px] max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="h-[440px] w-[280px] max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { iframeHeight: 520 } } },
   render: (args) => (
     <Tree {...args}>
@@ -51,7 +57,12 @@ export const WithGuides: Story = { args: { showGuides: true } };
 export const Checkboxes: Story = { args: { selectionMode: 'multiple', defaultSelectedKeys: ['card1'] } };
 /** A parent checkbox selects all its descendants; with only some selected it is indeterminate. */
 export const CascadingCheckboxes: Story = {
-  args: { selectionMode: 'multiple', defaultSelectedKeys: [], disabledKeys: [], defaultExpandedKeys: ['accounts', 'current', 'savings'] },
+  args: {
+    selectionMode: 'multiple',
+    defaultSelectedKeys: [],
+    disabledKeys: [],
+    defaultExpandedKeys: ['accounts', 'current', 'savings'],
+  },
 };
 
 /** Test-only: runs the interaction of CascadingCheckboxes; hidden from the sidebar and docs. */
@@ -62,7 +73,8 @@ export const CascadingCheckboxesInteraction: Story = {
     const c = within(canvasElement);
     const box = (name: RegExp) => within(c.getByRole('row', { name })).getByRole('checkbox');
     await userEvent.click(box(/^Current account/));
-    for (const n of [/^Current account/, /^Statement/, /^Card •• 4821/, /^Card •• 7310/]) await expect(box(n)).toBeChecked();
+    for (const n of [/^Current account/, /^Statement/, /^Card •• 4821/, /^Card •• 7310/])
+      await expect(box(n)).toBeChecked();
     // Only part of Accounts is selected: indeterminate, not checked.
     await expect(box(/^Accounts/)).toBePartiallyChecked();
     await userEvent.click(box(/^Card •• 7310/));
@@ -92,7 +104,13 @@ export const Sizes: Story = {
 };
 
 export const FileTree: Story = {
-  args: { selectionMode: 'single', defaultExpandedKeys: ['statements', '2026'], defaultSelectedKeys: ['march'], disabledKeys: [], 'aria-label': 'Statements' },
+  args: {
+    selectionMode: 'single',
+    defaultExpandedKeys: ['statements', '2026'],
+    defaultSelectedKeys: ['march'],
+    disabledKeys: [],
+    'aria-label': 'Statements',
+  },
   render: (args) => (
     <Tree {...args}>
       <Tree.Item id="statements" title="Statements">

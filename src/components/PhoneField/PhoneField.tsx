@@ -1,6 +1,13 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Autocomplete, Button as AriaButton, Dialog, Group, Input, TextField as AriaTextField, useFilter, type TextFieldProps as AriaTextFieldProps,
+  Autocomplete,
+  Button as AriaButton,
+  Dialog,
+  Group,
+  Input,
+  TextField as AriaTextField,
+  useFilter,
+  type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
@@ -13,8 +20,13 @@ import { SearchField } from '../SearchField/SearchField';
 import { Sheet } from '../Sheet/Sheet';
 import { countries, countryByIso, formatPhone, maxDigits, parseInternational, type Country } from './countries';
 import { Flag } from './Flag';
+import { cx } from '../../utils/cx';
 
-export interface PhoneFieldProps extends Omit<AriaTextFieldProps, 'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'> {
+export interface PhoneFieldProps
+  extends Omit<
+    AriaTextFieldProps,
+    'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'
+  > {
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
@@ -40,7 +52,8 @@ export interface PhoneFieldProps extends Omit<AriaTextFieldProps, 'children' | '
 }
 
 const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2', md: 'h-40 text-p2', lg: 'h-48 text-p1' };
-const chip = 'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] group-data-disabled:bg-state-disabled group-data-disabled:text-disabled';
+const chip =
+  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] group-data-disabled:bg-state-disabled group-data-disabled:text-disabled';
 
 /**
  * Figma Phone Field: Input Group with `_Country Select` (flag, dial code, caret) in the start slot. The country list opens in a
@@ -49,8 +62,23 @@ const chip = 'flex shrink-0 cursor-default items-center gap-4 border-r border-pr
  * shortcut: masks for 25 main countries; others take up to 15 digits unformatted. Add a row to countries.ts when one matters.
  */
 export function PhoneField({
-  label, labelInfo, description, errorMessage, isOptional, variant = 'outline', size = 'md',
-  country: countryProp, defaultCountry = 'RU', onCountryChange, value: valueProp, defaultValue = '', onChange, placeholder, listWidth, className, ...props
+  label,
+  labelInfo,
+  description,
+  errorMessage,
+  isOptional,
+  variant = 'outline',
+  size = 'md',
+  country: countryProp,
+  defaultCountry = 'RU',
+  onCountryChange,
+  value: valueProp,
+  defaultValue = '',
+  onChange,
+  placeholder,
+  listWidth,
+  className,
+  ...props
 }: PhoneFieldProps) {
   const [innerIso, setInnerIso] = useState(defaultCountry);
   const [inner, setInner] = useState(defaultValue);
@@ -84,13 +112,17 @@ export function PhoneField({
     let next = text.replace(/\D/g, '');
     let before = el ? text.slice(0, el.selectionStart ?? text.length).replace(/\D/g, '').length : next.length;
     // Backspace on a separator ("-", " ") removes the digit before it, as people expect.
-    if (next === digits && text.length < shown.length && before > 0) { next = next.slice(0, before - 1) + next.slice(before); before--; }
+    if (next === digits && text.length < shown.length && before > 0) {
+      next = next.slice(0, before - 1) + next.slice(before);
+      before--;
+    }
     caret.current = before;
     bump((n) => n + 1); // re-render even when the digits did not change, so the caret is put back
     emit(next.slice(0, maxDigits(country)), country);
   };
   useLayoutEffect(() => {
-    const el = input.current, n = caret.current;
+    const el = input.current,
+      n = caret.current;
     if (!el || n === null || document.activeElement !== el) return;
     caret.current = null;
     let pos = 0;
@@ -98,15 +130,44 @@ export function PhoneField({
     el.setSelectionRange(pos, pos);
   });
 
-  const list = <CountryList fill={!desktop} selected={country} onPick={(c) => { pick(c); setOpen(false); }} />;
+  const list = (
+    <CountryList
+      fill={!desktop}
+      selected={country}
+      onPick={(c) => {
+        pick(c);
+        setOpen(false);
+      }}
+    />
+  );
   return (
-    <AriaTextField {...props} value={shown} onChange={type} type="tel" autoComplete="tel-national" className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaTextField
+      {...props}
+      value={shown}
+      onChange={type}
+      type="tel"
+      autoComplete="tel-national"
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
-        <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired} isOptional={isOptional} info={labelInfo}>{label}</Label>
+        <Label
+          size={size === 'sm' ? 'sm' : 'md'}
+          isRequired={props.isRequired}
+          isOptional={isOptional}
+          info={labelInfo}
+        >
+          {label}
+        </Label>
       )}
       <Group
         ref={group}
-        className={[fieldBase, 'gap-0! items-stretch overflow-hidden', sizes[size], variant !== 'underlined' && 'rounded-(--shape-input-group-field)', fieldVariants[variant]].join(' ')}
+        className={cx(
+          fieldBase,
+          'gap-0! items-stretch overflow-hidden',
+          sizes[size],
+          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          fieldVariants[variant],
+        )}
       >
         <AriaButton
           aria-label={`Country: ${country.name}, +${country.dial}`}
@@ -123,10 +184,22 @@ export function PhoneField({
         <Input ref={input} placeholder={placeholder ?? country.mask} className={`${fieldText} px-12 tabular-nums`} />
       </Group>
       {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">{errorMessage}</HelperText>
+      <HelperText type="error" size="sm">
+        {errorMessage}
+      </HelperText>
       {desktop ? (
-        <PopoverSurface triggerRef={group} isOpen={open} onOpenChange={setOpen} placement="bottom start" showArrow={false} className="w-(--trigger-width) max-w-none!" style={listWidth ? { width: `max(var(--trigger-width), ${listWidth}px)` } : undefined}>
-          <Dialog aria-label="Country" className="outline-none">{list}</Dialog>
+        <PopoverSurface
+          triggerRef={group}
+          isOpen={open}
+          onOpenChange={setOpen}
+          placement="bottom start"
+          showArrow={false}
+          className="w-(--trigger-width) max-w-none!"
+          style={listWidth ? { width: `max(var(--trigger-width), ${listWidth}px)` } : undefined}
+        >
+          <Dialog aria-label="Country" className="outline-none">
+            {list}
+          </Dialog>
         </PopoverSurface>
       ) : (
         <Sheet isOpen={open} onOpenChange={setOpen} detents={['large']} aria-label="Country">
@@ -150,13 +223,23 @@ function CountryList({ selected, onPick, fill }: { selected: Country; onPick: (c
           selectionMode="single"
           selectedKeys={[selected.iso]}
           disallowEmptySelection
-          onSelectionChange={(keys) => { const k = [...keys][0]; if (k) onPick(countryByIso(String(k))!); }}
+          onSelectionChange={(keys) => {
+            const k = [...keys][0];
+            if (k) onPick(countryByIso(String(k))!);
+          }}
           className={`min-h-0 flex-1 overflow-auto ${fill ? '' : 'max-h-320'}`}
           emptyLabel="No country found"
         >
           {(c) => (
-            <ListBoxItem id={c.iso} textValue={`${c.name} ${c.iso} +${c.dial}`} startContent={<Flag name={c.flag} size={20} />}>
-              <span className="flex gap-8"><span className="truncate">{c.name}</span><span className="ml-auto text-secondary tabular-nums">+{c.dial}</span></span>
+            <ListBoxItem
+              id={c.iso}
+              textValue={`${c.name} ${c.iso} +${c.dial}`}
+              startContent={<Flag name={c.flag} size={20} />}
+            >
+              <span className="flex gap-8">
+                <span className="truncate">{c.name}</span>
+                <span className="ml-auto text-secondary tabular-nums">+{c.dial}</span>
+              </span>
             </ListBoxItem>
           )}
         </ListBox>

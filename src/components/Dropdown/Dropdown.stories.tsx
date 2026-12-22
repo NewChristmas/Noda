@@ -4,6 +4,7 @@ import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { MenuItem, MenuSeparator } from '../Menu/Menu';
 import { Dropdown, type DropdownPlacement } from './Dropdown';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Overlays/Dropdown',
@@ -14,7 +15,13 @@ const meta = {
     isOpen: { control: 'boolean' },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="flex min-h-320 items-center justify-center p-64"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-320 items-center justify-center p-64">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Dropdown>;
 export default meta;
@@ -22,11 +29,15 @@ type Story = StoryObj<typeof meta>;
 
 const menu = (
   <Dropdown.Menu aria-label="Card actions">
-    <MenuItem startContent={<Copy />} shortcut="⌘C">Copy number</MenuItem>
+    <MenuItem startContent={<Copy />} shortcut="⌘C">
+      Copy number
+    </MenuItem>
     <MenuItem startContent={<Eye />}>Show details</MenuItem>
     <MenuItem isDisabled>Set limit</MenuItem>
     <MenuSeparator />
-    <MenuItem color="danger" startContent={<Trash />}>Block card</MenuItem>
+    <MenuItem color="danger" startContent={<Trash />}>
+      Block card
+    </MenuItem>
   </Dropdown.Menu>
 );
 
@@ -34,7 +45,9 @@ export const Playground: Story = {
   render: (args) => (
     <Dropdown {...args}>
       <Dropdown.Trigger>
-        <Button variant="secondary">Card <CaretDown aria-hidden /></Button>
+        <Button variant="secondary">
+          Card <CaretDown aria-hidden />
+        </Button>
       </Dropdown.Trigger>
       {menu}
     </Dropdown>
@@ -45,7 +58,9 @@ const open = (placement: DropdownPlacement): Story => ({
   render: (args) => (
     <Dropdown {...args} placement={placement} defaultOpen>
       <Dropdown.Trigger>
-        <Button variant="secondary">Card <CaretDown aria-hidden /></Button>
+        <Button variant="secondary">
+          Card <CaretDown aria-hidden />
+        </Button>
       </Dropdown.Trigger>
       {menu}
     </Dropdown>
@@ -66,4 +81,15 @@ export const IconButtonTrigger: Story = {
       {menu}
     </Dropdown>
   ),
+};
+
+export const DropdownInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Card/ }));
+    const menu = await screen.findByRole('menu');
+    await userEvent.click(within(menu).getByRole('menuitem', { name: /Copy number/ }));
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  },
 };
