@@ -197,7 +197,7 @@ export function PhoneField({
           className="w-(--trigger-width) max-w-none!"
           style={listWidth ? { width: `max(var(--trigger-width), ${listWidth}px)` } : undefined}
         >
-          <Dialog aria-label="Country" className="outline-none">
+          <Dialog aria-label="Country" className="flex max-h-[inherit] flex-col outline-none">
             {list}
           </Dialog>
         </PopoverSurface>
@@ -215,6 +215,7 @@ function CountryList({ selected, onPick, fill }: { selected: Country; onPick: (c
   const { contains } = useFilter({ sensitivity: 'base' });
   return (
     <Autocomplete filter={contains}>
+      {/* `max-h-[inherit]` carries the popover's height limit down here, so only the list scrolls and the search stays put. */}
       <div className="flex max-h-[inherit] min-h-0 flex-1 flex-col gap-8 p-8">
         <SearchField aria-label="Search country" placeholder="Country or code" autoFocus />
         <ListBox

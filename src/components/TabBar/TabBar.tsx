@@ -8,7 +8,7 @@ export interface TabBarProps {
   'aria-label'?: string;
   /** `TabBarItem`s: 3 to 5. */
   children: ReactNode;
-  /** Figma "Labels". false shows icons only in a fully rounded bar; the labels stay for screen readers. */
+  /** Figma "Labels". false shows icons only in a lower bar; the labels stay for screen readers. */
   showLabels?: boolean;
   className?: string;
 }
@@ -21,18 +21,16 @@ const LabelsContext = createContext(true);
  */
 export function TabBar({ 'aria-label': label, children, showLabels = true, className }: TabBarProps) {
   // 16 px from the bottom edge, or the safe area when the home indicator needs more.
-  // Fully rounded only with icons alone; with labels the bar is taller and uses the surface radius.
+  // Fully rounded, with labels and without.
   // Frosted surface: bg/overlay at 72 % with a strong blur, so the page shows through only as soft colour.
   // Without backdrop-filter support the bar stays solid bg/overlay.
-  // The selected tab sits on a fill, as in a segmented control; its corners follow the bar (outer radius minus the 4 px padding).
+  // The selected tab sits on a fill, as in a segmented control; it is fully rounded too, so its corners follow the bar.
   return (
     <nav
       aria-label={label ?? 'Sections'}
       className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
     >
-      <ul
-        className={`mx-auto flex max-w-480 border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150 [--pad:4px] ${showLabels ? 'rounded-(--shape-surface-container) [--radius-outer:var(--shape-surface-container)]' : 'rounded-(--shape-tabs-container-pill)'}`}
-      >
+      <ul className="mx-auto flex max-w-480 rounded-(--shape-tabs-container-pill) border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150">
         <LabelsContext.Provider value={showLabels}>{children}</LabelsContext.Provider>
       </ul>
     </nav>
@@ -66,8 +64,8 @@ export function TabBarItem({ icon, isSelected, notification, children, ...props 
         {...props}
         aria-current={isSelected ? 'page' : undefined}
         className={cx(
-          'flex cursor-pointer flex-col items-center justify-center gap-4 text-c1 outline-none [&_svg]:size-28',
-          labels ? 'h-64 nested-radius' : 'h-48 rounded-(--shape-tab-container-pill)',
+          'flex cursor-pointer flex-col items-center justify-center rounded-(--shape-tab-container-pill) outline-none [&_svg]:size-24',
+          labels ? 'h-52 gap-2 px-2 text-c3' : 'h-48',
           'transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring',
           isSelected
             ? 'bg-accent-muted font-medium text-primary'

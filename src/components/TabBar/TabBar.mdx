@@ -20,12 +20,11 @@ import * as Stories from './TabBar.stories';
 
 <TokenTable rows={[
   ['Bar', ['bg/overlay', 'border/secondary', 'effect/shadow-key', 'effect/shadow-ambient'], 'bg/overlay at 72 % with a 24 px backdrop blur; solid where blur is not supported. Shadow 3'],
-  ['Bar shape, with labels', 'shape/surface/container', 'radius/20 in the default shape mode'],
-  ['Bar shape, icons only', 'shape/tabs/container-pill', 'Fully rounded'],
-  ['Item', ['text/secondary', 'icon/secondary'], 'Caption/C1, medium; hover turns `text/primary`'],
+  ['Bar shape', 'shape/tabs/container-pill', 'Fully rounded'],
+  ['Item', ['text/secondary', 'icon/secondary'], 'Caption/C3, medium; hover turns `text/primary`'],
   ['Selected item', ['bg/accent-muted', 'text/primary', 'icon/primary'], 'A fill behind the tab, as in a segmented control; the icon stays the same; `aria-current="page"`'],
   ['Hovered item', 'bg/state/hover', 'Pointer devices'],
-  ['Item shape', ['shape/surface/container', 'shape/tab/container-pill'], 'With labels: the bar radius minus the 4 px padding · icons only: fully rounded'],
+  ['Item shape', 'shape/tab/container-pill', 'Fully rounded'],
 ]} />
 
 </Section>
@@ -35,8 +34,8 @@ import * as Stories from './TabBar.stories';
 <MeasureTable rows={[
   ['Bar inset', 'spacing/16', 'From the sides and the bottom edge; more if the safe area is larger'],
   ['Bar padding', 'spacing/4', 'Inside the border'],
-  ['Item, with labels', '—', '64 px tall; 28 px icon, 4 px gap, label'],
-  ['Item, icons only', '—', '48 px tall; 28 px icon'],
+  ['Item, with labels', '—', '52 px tall; 24 px icon, 2 px gap, label'],
+  ['Item, icons only', '—', '48 px tall; 24 px icon'],
   ['Max width', '—', '480 px, centred'],
 ]} />
 
@@ -75,7 +74,7 @@ Figma Labels → `showLabels` on `TabBar`; Tab Bar Item Selected → `isSelected
 
 </Section>
 
-<Section title="Icons only" description="`showLabels={false}` makes the bar fully rounded and lower.">
+<Section title="Icons only" description="`showLabels={false}` hides the labels and makes the bar lower.">
 
 <Frame of={Stories.IconsOnly} />
 

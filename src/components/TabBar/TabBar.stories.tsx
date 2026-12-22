@@ -81,7 +81,7 @@ export const Playground: Story = {};
 /** Four tabs spread out evenly. */
 export const FourTabs: Story = { args: { count: 4 } };
 
-/** `showLabels={false}`: icons only, in a fully rounded bar. Labels stay for screen readers. */
+/** `showLabels={false}`: icons only, in a lower bar. Labels stay for screen readers. */
 export const IconsOnly: Story = { args: { showLabels: false } };
 
 /** `notification` on a Tab Bar Item: a number shows a count, `true` a dot. Screen readers hear “History 3 new”. */

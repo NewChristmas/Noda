@@ -210,3 +210,16 @@ export const KeyboardEditingInteraction: Story = {
     await expect(c.queryByRole('button', { name: /1:1 with Max/ })).toBeNull();
   },
 };
+
+/** Test-only: day view names the date once, in the heading; week view keeps the day headers with today marked. */
+export const DayHeaderInteraction: Story = {
+  ...Day,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('heading', { name: 'Wed, May 13' })).toBeInTheDocument();
+    await expect(c.queryByText('13')).toBeNull();
+    await userEvent.click(c.getByRole('radio', { name: 'Week' }));
+    await expect(c.getByText('13')).toHaveAttribute('aria-current', 'date');
+  },
+};
