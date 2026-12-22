@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CloseButton, type CloseButtonSize } from './CloseButton';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Buttons/Close Button',
@@ -24,3 +25,12 @@ export const AllSizes: Story = {
 };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+export const CloseButtonInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onPress: fn() },
+  play: async ({ canvasElement, args }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Close' }));
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+  },
+};

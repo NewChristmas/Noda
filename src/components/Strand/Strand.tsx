@@ -1,5 +1,12 @@
 import { useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 import { useShaderPointer } from '../ShaderBackground/useShaderPointer';
 
 const FRAGMENT = `${SHADER_HEADER}${SHADER_NOISE}
@@ -157,5 +164,15 @@ export function Strand({
   };
 
   const fallback = backgroundColor;
-  return <ShaderBackground {...props} speed={speed} containerRef={box} wakeRef={wake} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      speed={speed}
+      containerRef={box}
+      wakeRef={wake}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

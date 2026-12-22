@@ -22,7 +22,9 @@ export const AllVariants: Story = {
       {(['soft', 'solid', 'outline'] as BadgeVariant[]).flatMap((variant) =>
         (['sm', 'md'] as BadgeSize[]).flatMap((size) =>
           (['default', 'accent', 'info', 'success', 'warning', 'danger'] as BadgeColor[]).map((color) => (
-            <Badge key={variant + size + color} variant={variant} size={size} color={color} dot>Badge</Badge>
+            <Badge key={variant + size + color} variant={variant} size={size} color={color} dot>
+              Badge
+            </Badge>
           )),
         ),
       )}

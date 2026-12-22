@@ -28,7 +28,9 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {sizes.map((size) => <Avatar key={size} size={size} name="Anna Kim" color="blue" />)}
+      {sizes.map((size) => (
+        <Avatar key={size} size={size} name="Anna Kim" color="blue" />
+      ))}
     </div>
   ),
 };
@@ -36,7 +38,9 @@ export const Sizes: Story = {
 export const Colors: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {colors.map((color) => <Avatar key={color} color={color} name="Anna Kim" size={48} />)}
+      {colors.map((color) => (
+        <Avatar key={color} color={color} name="Anna Kim" size={48} />
+      ))}
     </div>
   ),
 };
@@ -61,7 +65,9 @@ export const Image: Story = {
 export const WithStatus: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {(['online', 'busy', 'away', 'offline'] as const).map((status) => <Avatar key={status} name="Anna Kim" color="teal" size={48} status={status} />)}
+      {(['online', 'busy', 'away', 'offline'] as const).map((status) => (
+        <Avatar key={status} name="Anna Kim" color="teal" size={48} status={status} />
+      ))}
     </div>
   ),
 };

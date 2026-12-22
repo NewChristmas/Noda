@@ -61,10 +61,13 @@ export function TraceTitle({ children, className = '', ...props }: HTMLAttribute
 }
 
 export function TraceDescription({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return <span {...props} data-slot="trace-description" className={`shrink-0 text-tertiary tabular-nums ${className}`} />;
+  return (
+    <span {...props} data-slot="trace-description" className={`shrink-0 text-tertiary tabular-nums ${className}`} />
+  );
 }
 
-export interface TraceCollapsibleProps extends Omit<DisclosureProps, 'isExpanded' | 'defaultExpanded' | 'onExpandedChange' | 'children' | 'className'> {
+export interface TraceCollapsibleProps
+  extends Omit<DisclosureProps, 'isExpanded' | 'defaultExpanded' | 'onExpandedChange' | 'children' | 'className'> {
   /** Controlled open state. */
   open?: boolean;
   defaultOpen?: boolean;
@@ -94,7 +97,10 @@ export function TraceCollapsibleTrigger({ children }: { children: ReactNode }) {
       className="group/trigger flex w-fit max-w-full min-w-0 cursor-default items-center gap-4 rounded-(--shape-trace-line) text-left text-secondary outline-none transition-colors data-focus-visible:focus-ring data-hovered:text-primary"
     >
       {children}
-      <span aria-hidden className={`flex size-16 shrink-0 items-center justify-center text-icon-secondary group-has-[[data-status=error]]/trigger:text-status-danger group-data-expanded:rotate-90 ${motion}`}>
+      <span
+        aria-hidden
+        className={`flex size-16 shrink-0 items-center justify-center text-icon-secondary group-has-[[data-status=error]]/trigger:text-status-danger group-data-expanded:rotate-90 ${motion}`}
+      >
         <CaretRight className="size-16" />
       </span>
     </AriaButton>
@@ -104,7 +110,11 @@ export function TraceCollapsibleTrigger({ children }: { children: ReactNode }) {
 export function TraceCollapsibleContent({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <DisclosurePanel className={`h-(--disclosure-panel-height) min-w-0 overflow-hidden ${motion}`}>
-      <div className={`mt-8 mb-4 ml-8 min-w-0 border-l border-secondary pr-4 pl-16 text-p2 wrap-break-word text-secondary ${className}`}>{children}</div>
+      <div
+        className={`mt-8 mb-4 ml-8 min-w-0 border-l border-secondary pr-4 pl-16 text-p2 wrap-break-word text-secondary ${className}`}
+      >
+        {children}
+      </div>
     </DisclosurePanel>
   );
 }

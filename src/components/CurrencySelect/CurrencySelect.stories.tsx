@@ -5,7 +5,12 @@ import type { Currency } from './currencies';
 
 /** Coins and other assets pass their own icon. */
 const coin = (bg: string, letter: string) => (
-  <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill={bg} /><text x="10" y="14" textAnchor="middle" fontSize="11" fontWeight="600" fill="#fff">{letter}</text></svg>
+  <svg viewBox="0 0 20 20">
+    <circle cx="10" cy="10" r="10" fill={bg} />
+    <text x="10" y="14" textAnchor="middle" fontSize="11" fontWeight="600" fill="#fff">
+      {letter}
+    </text>
+  </svg>
 );
 const assets: Currency[] = [
   { code: 'NDA', name: 'Noda token', icon: coin('#16a36a', 'N'), decimals: 4 },

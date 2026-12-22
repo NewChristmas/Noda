@@ -3,7 +3,11 @@ import type { MenuProps } from '../Menu/Menu';
 import { Menu as BaseMenu, MenuPopover } from '../Menu/Menu';
 
 type Point = { x: number; y: number } | null;
-const Ctx = createContext<{ point: Point; setPoint: (p: Point) => void; anchor: React.RefObject<HTMLDivElement | null> } | null>(null);
+const Ctx = createContext<{
+  point: Point;
+  setPoint: (p: Point) => void;
+  anchor: React.RefObject<HTMLDivElement | null>;
+} | null>(null);
 const useCtx = () => {
   const c = useContext(Ctx);
   if (!c) throw new Error('ContextMenu.Trigger and ContextMenu.Menu must be inside <ContextMenu>');
@@ -61,8 +65,19 @@ function Menu<T extends object>(props: MenuProps<T>) {
   const { point, setPoint, anchor } = useCtx();
   return (
     <>
-      <div ref={anchor} aria-hidden className="pointer-events-none fixed size-1" style={{ left: point?.x, top: point?.y }} />
-      <MenuPopover triggerRef={anchor} isOpen={!!point} onOpenChange={(o) => !o && setPoint(null)} placement="bottom start" offset={0}>
+      <div
+        ref={anchor}
+        aria-hidden
+        className="pointer-events-none fixed size-1"
+        style={{ left: point?.x, top: point?.y }}
+      />
+      <MenuPopover
+        triggerRef={anchor}
+        isOpen={!!point}
+        onOpenChange={(o) => !o && setPoint(null)}
+        placement="bottom start"
+        offset={0}
+      >
         <BaseMenu autoFocus="first" onClose={() => setPoint(null)} {...props} />
       </MenuPopover>
     </>

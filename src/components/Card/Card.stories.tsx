@@ -24,10 +24,16 @@ function Travel({ href, actions = true, ...props }: CardProps & { href?: string;
         <Image src={placeholder} alt="" aspectRatio="16/9" radius="0" wrapperClassName={horizontal ? 'h-full' : ''} />
       </Card.Media>
       <Card.Body>
-        <Card.Header title="Travel card" description="No fees abroad, 3 % cashback on hotels and flights." href={href} />
+        <Card.Header
+          title="Travel card"
+          description="No fees abroad, 3 % cashback on hotels and flights."
+          href={href}
+        />
         {actions && (
           <Card.Footer>
-            <Button size="sm" variant="secondary">Details</Button>
+            <Button size="sm" variant="secondary">
+              Details
+            </Button>
             <Button size="sm">Order</Button>
           </Card.Footer>
         )}
@@ -41,7 +47,9 @@ export const Playground: Story = { render: (args) => <Travel {...args} /> };
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap gap-16 bg-primary p-16">
-      {(['outline', 'filled', 'elevated'] as const).map((variant) => <Travel key={variant} variant={variant} />)}
+      {(['outline', 'filled', 'elevated'] as const).map((variant) => (
+        <Travel key={variant} variant={variant} />
+      ))}
     </div>
   ),
 };

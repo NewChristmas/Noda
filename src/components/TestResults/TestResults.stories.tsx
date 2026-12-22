@@ -5,8 +5,17 @@ const meta = {
   title: 'AI/Test Results',
   component: TestResults,
   args: { status: 'error', summary: 'Ran 8 tests, 2 failed, 1 skipped', defaultOpen: true },
-  argTypes: { status: { control: 'inline-radio', options: ['complete', 'running', 'error'] }, open: { control: 'boolean' } },
-  decorators: [(Story) => <div className="w-384 max-w-full"><Story /></div>],
+  argTypes: {
+    status: { control: 'inline-radio', options: ['complete', 'running', 'error'] },
+    open: { control: 'boolean' },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-384 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof TestResults>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -20,12 +29,22 @@ const suites = (
     </TestSuite>
     <TestSuite name="user-api.test.ts, 3 tests, 1 failed, 1 skipped" status="error" defaultOpen>
       <Test name="creates a user" />
-      <Test status="failed" name="updates a user profile" defaultOpen error={"Expected status 200, received 500\n\n  at Object.<anonymous> (src/user-api.test.ts:45:12)"} />
+      <Test
+        status="failed"
+        name="updates a user profile"
+        defaultOpen
+        error={'Expected status 200, received 500\n\n  at Object.<anonymous> (src/user-api.test.ts:45:12)'}
+      />
       <Test status="skipped" name="Skipped deletes a user" />
     </TestSuite>
     <TestSuite name="db.test.ts, 2 tests, 1 failed" status="error" defaultOpen>
       <Test name="connects to the database" />
-      <Test status="failed" name="times out a slow query" defaultOpen error={"Exceeded timeout of 5000 ms for a test.\n\n  at Object.<anonymous> (src/db.test.ts:22:3)"} />
+      <Test
+        status="failed"
+        name="times out a slow query"
+        defaultOpen
+        error={'Exceeded timeout of 5000 ms for a test.\n\n  at Object.<anonymous> (src/db.test.ts:22:3)'}
+      />
     </TestSuite>
   </>
 );
@@ -60,7 +79,12 @@ export const Checkout: Story = {
       </TestSuite>
       <TestSuite name="payment.test.ts, 2 tests, 1 failed" status="error" defaultOpen>
         <Test name="charges the saved card" />
-        <Test status="failed" name="retries a declined card" defaultOpen error={'Expected 2 charge attempts, received 1\n\n  at Object.<anonymous> (src/payment.test.ts:58:22)'} />
+        <Test
+          status="failed"
+          name="retries a declined card"
+          defaultOpen
+          error={'Expected 2 charge attempts, received 1\n\n  at Object.<anonymous> (src/payment.test.ts:58:22)'}
+        />
       </TestSuite>
     </TestResults>
   ),

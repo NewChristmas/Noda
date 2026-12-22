@@ -39,11 +39,17 @@ export const Controlled: Story = {
     const [page, setPage] = useState(2);
     return (
       <div className="flex flex-col items-start gap-12">
-        <p className="text-p2 text-secondary" aria-live="polite">Page {page + 1} of 8</p>
+        <p className="text-p2 text-secondary" aria-live="polite">
+          Page {page + 1} of 8
+        </p>
         <PageDots count={8} page={page} onPageChange={setPage} size="md" />
         <div className="flex gap-8">
-          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.max(p - 1, 0))}>Previous</button>
-          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.min(p + 1, 7))}>Next</button>
+          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.max(p - 1, 0))}>
+            Previous
+          </button>
+          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.min(p + 1, 7))}>
+            Next
+          </button>
         </div>
       </div>
     );

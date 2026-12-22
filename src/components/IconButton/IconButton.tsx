@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
 import { Spinner } from '../Spinner/Spinner';
+import { cx } from '../../utils/cx';
 
 export type IconButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -16,7 +17,8 @@ const variants: Record<IconButtonVariant, string> = {
   primary: 'bg-accent text-on-color data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed',
   secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
   tertiary: 'bg-secondary text-primary data-hovered:state-hover data-pressed:state-pressed',
-  outline: 'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
+  outline:
+    'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
   'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
@@ -33,17 +35,25 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
     <AriaButton
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
           cn,
-        ].join(' '),
+        ),
       )}
     >
-      {({ isPending }) => (isPending ? <span className="inline-flex enter-pop"><Spinner size={sizes[size].icon} aria-label="Pending" /></span> : icon)}
+      {({ isPending }) =>
+        isPending ? (
+          <span className="inline-flex enter-pop">
+            <Spinner size={sizes[size].icon} aria-label="Pending" />
+          </span>
+        ) : (
+          icon
+        )
+      }
     </AriaButton>
   );
 }

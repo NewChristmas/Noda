@@ -100,14 +100,26 @@ export function ChatMessageActions({
       </Tooltip>
       {showRetry && (
         <Tooltip content="Retry">
-          <IconButton {...btn} aria-label="Retry" icon={<ArrowClockwise />} className="text-icon-secondary" onPress={onRetry} />
+          <IconButton
+            {...btn}
+            aria-label="Retry"
+            icon={<ArrowClockwise />}
+            className="text-icon-secondary"
+            onPress={onRetry}
+          />
         </Tooltip>
       )}
       {full && rateButton('up', 'Good response', <Smiley />)}
       {full && rateButton('down', 'Bad response', <SmileySad />)}
       {full && showShare && (
         <Tooltip content="Share">
-          <IconButton {...btn} aria-label="Share" icon={<ShareNetwork />} className="text-icon-secondary" onPress={onShare} />
+          <IconButton
+            {...btn}
+            aria-label="Share"
+            icon={<ShareNetwork />}
+            className="text-icon-secondary"
+            onPress={onShare}
+          />
         </Tooltip>
       )}
       {full && showMore && (
@@ -119,7 +131,9 @@ export function ChatMessageActions({
         </Dropdown>
       )}
       {children}
-      <span role="status" className="sr-only">{copied ? 'Copied' : ''}</span>
+      <span role="status" className="sr-only">
+        {copied ? 'Copied' : ''}
+      </span>
     </Toolbar>
   );
 }

@@ -22,7 +22,15 @@ const fills: Record<MeterColor, string> = {
   danger: 'bg-status-danger',
 };
 
-export function Meter({ color = 'default', size = 'md', label, valueLabel, showScale, className = '', ...props }: MeterProps) {
+export function Meter({
+  color = 'default',
+  size = 'md',
+  label,
+  valueLabel,
+  showScale,
+  className = '',
+  ...props
+}: MeterProps) {
   return (
     <AriaMeter {...props} valueLabel={valueLabel} className={`flex w-full flex-col gap-8 ${className}`}>
       {({ percentage }) => (

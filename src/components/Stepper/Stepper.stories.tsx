@@ -13,7 +13,13 @@ const meta = {
     children: { control: false },
   },
   parameters: { layout: 'padded' },
-  decorators: [(Story) => <div className="max-w-640"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="max-w-640">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Stepper>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -35,8 +35,16 @@ const still: Transition = { duration: 0 };
 
 /** A row of dots for paged content: the current page is a pill. Tap a dot, or drag along the row to scrub. */
 export function PageDots({
-  count, page, defaultPage = 0, onPageChange, size = 'sm', inverse = false, isDisabled = false,
-  'aria-label': label = 'Pages', getDotLabel = (i) => `Page ${i + 1}`, className = '',
+  count,
+  page,
+  defaultPage = 0,
+  onPageChange,
+  size = 'sm',
+  inverse = false,
+  isDisabled = false,
+  'aria-label': label = 'Pages',
+  getDotLabel = (i) => `Page ${i + 1}`,
+  className = '',
 }: PageDotsProps) {
   const [inner, setInner] = useState(defaultPage);
   const current = Math.min(Math.max(page ?? inner, 0), Math.max(count - 1, 0));
@@ -64,7 +72,10 @@ export function PageDots({
       if (!el) return;
       const r = el.getBoundingClientRect();
       const d = Math.abs(x - (r.left + r.width / 2));
-      if (d < dist) { dist = d; best = i; }
+      if (d < dist) {
+        dist = d;
+        best = i;
+      }
     });
     return best;
   };
@@ -83,7 +94,9 @@ export function PageDots({
     }
     if (s.active) go(indexAt(e.clientX));
   };
-  const onPointerEnd = () => { scrub.current = null; };
+  const onPointerEnd = () => {
+    scrub.current = null;
+  };
 
   const onKeyDown = (e: KeyboardEvent) => {
     const rtl = row.current ? getComputedStyle(row.current).direction === 'rtl' : false;
@@ -100,7 +113,13 @@ export function PageDots({
   };
 
   const tone = (on: boolean) =>
-    inverse ? (on ? 'var(--noda-neutral-50)' : 'color-mix(in srgb, var(--noda-neutral-50) 55%, transparent)') : on ? 'var(--background-color-accent)' : 'var(--border-color-strong)';
+    inverse
+      ? on
+        ? 'var(--noda-neutral-50)'
+        : 'color-mix(in srgb, var(--noda-neutral-50) 55%, transparent)'
+      : on
+        ? 'var(--background-color-accent)'
+        : 'var(--border-color-strong)';
 
   return (
     <div
@@ -121,7 +140,9 @@ export function PageDots({
         return (
           <motion.button
             key={i}
-            ref={(el) => { dots.current[i] = el; }}
+            ref={(el) => {
+              dots.current[i] = el;
+            }}
             type="button"
             disabled={isDisabled}
             tabIndex={on ? 0 : -1}

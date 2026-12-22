@@ -19,7 +19,14 @@ export interface ChartCardTileProps extends Omit<HTMLAttributes<HTMLDivElement>,
 }
 
 /** Stat tile under a chart: swatch, label and value. The swatch is decorative, so the colour is never the only cue. */
-export function ChartCardTile({ layout = 'label-first', label, value, color = 'var(--color-chart-series-1)', className = '', ...props }: ChartCardTileProps) {
+export function ChartCardTile({
+  layout = 'label-first',
+  label,
+  value,
+  color = 'var(--color-chart-series-1)',
+  className = '',
+  ...props
+}: ChartCardTileProps) {
   const labelRow = (
     <span className="flex items-center gap-8 overflow-clip text-p2 text-secondary">
       {color !== false && <span aria-hidden className="size-10 shrink-0 rounded-2" style={{ background: color }} />}
@@ -28,8 +35,21 @@ export function ChartCardTile({ layout = 'label-first', label, value, color = 'v
   );
   const valueEl = <span className="text-p2 font-medium text-primary tabular-nums">{value}</span>;
   return (
-    <div {...props} className={`flex min-w-0 flex-col items-start gap-2 rounded-(--shape-chart-card-tile) bg-primary px-12 py-8 ${className}`}>
-      {layout === 'label-first' ? <>{labelRow}{valueEl}</> : <>{valueEl}{labelRow}</>}
+    <div
+      {...props}
+      className={`flex min-w-0 flex-col items-start gap-2 rounded-(--shape-chart-card-tile) bg-primary px-12 py-8 ${className}`}
+    >
+      {layout === 'label-first' ? (
+        <>
+          {labelRow}
+          {valueEl}
+        </>
+      ) : (
+        <>
+          {valueEl}
+          {labelRow}
+        </>
+      )}
     </div>
   );
 }
@@ -43,7 +63,12 @@ export interface ChartCardTilesProps extends HTMLAttributes<HTMLDivElement> {
 /** A row of tiles that shares the width equally. */
 export function ChartCardTiles({ tiles, layout, className = '', ...props }: ChartCardTilesProps) {
   return (
-    <div {...props} role="group" className={`grid gap-8 ${className}`} style={{ gridTemplateColumns: `repeat(${tiles.length}, minmax(0, 1fr))`, ...props.style } as CSSProperties}>
+    <div
+      {...props}
+      role="group"
+      className={`grid gap-8 ${className}`}
+      style={{ gridTemplateColumns: `repeat(${tiles.length}, minmax(0, 1fr))`, ...props.style } as CSSProperties}
+    >
       {tiles.map((t, i) => (
         <ChartCardTile key={i} layout={layout} {...t} color={t.color ?? `var(--color-chart-series-${(i % 6) + 1})`} />
       ))}
@@ -74,16 +99,36 @@ export interface ChartCardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement
   titleId?: string;
 }
 
-export function ChartCardHeader({ title, headline, unit, delta, deltaTrend = 'up', range, defaultRange, ranges, onRangeChange, rangeLabel = 'Period', titleId, className = '', ...props }: ChartCardHeaderProps) {
+export function ChartCardHeader({
+  title,
+  headline,
+  unit,
+  delta,
+  deltaTrend = 'up',
+  range,
+  defaultRange,
+  ranges,
+  onRangeChange,
+  rangeLabel = 'Period',
+  titleId,
+  className = '',
+  ...props
+}: ChartCardHeaderProps) {
   const options = (ranges ?? (range ? [range] : [])).map((r) => (typeof r === 'string' ? { id: r, label: r } : r));
   return (
     <div {...props} className={`flex items-start gap-12 ${className}`}>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <div id={titleId} className="truncate text-p2 text-secondary">{title}</div>
+        <div id={titleId} className="truncate text-p2 text-secondary">
+          {title}
+        </div>
         <div aria-live="polite" className="flex items-baseline gap-8 overflow-clip">
           <span className="font-heading text-h3 text-primary tabular-nums">{headline}</span>
           {unit && <span className="text-p3 text-secondary">{unit}</span>}
-          {delta && <TrendChip trend={deltaTrend} size="sm">{delta}</TrendChip>}
+          {delta && (
+            <TrendChip trend={deltaTrend} size="sm">
+              {delta}
+            </TrendChip>
+          )}
         </div>
       </div>
       {options.length > 0 && (
@@ -96,25 +141,53 @@ export function ChartCardHeader({ title, headline, unit, delta, deltaTrend = 'up
           defaultSelectedKey={defaultRange ?? options[0].id}
           onSelectionChange={(k: Key | null) => k != null && onRangeChange?.(String(k))}
         >
-          {options.map((o) => <ListBoxItem key={o.id} id={o.id}>{o.label}</ListBoxItem>)}
+          {options.map((o) => (
+            <ListBoxItem key={o.id} id={o.id}>
+              {o.label}
+            </ListBoxItem>
+          ))}
         </Select>
       )}
     </div>
   );
 }
 
-export interface ChartCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, Omit<ChartCardHeaderProps, keyof HTMLAttributes<HTMLDivElement> | 'titleId'> {
+export interface ChartCardProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>,
+    Omit<ChartCardHeaderProps, keyof HTMLAttributes<HTMLDivElement> | 'titleId'> {
   title: ReactNode;
   /** The chart body and anything under it (tiles, legend). */
   children?: ReactNode;
 }
 
 /** Surface of every chart card: a header (title, headline, unit, trend, period) and the chart as children. */
-export function ChartCard({ title, headline, unit, delta, deltaTrend, range, defaultRange, ranges, onRangeChange, rangeLabel, children, className = '', ...props }: ChartCardProps) {
+export function ChartCard({
+  title,
+  headline,
+  unit,
+  delta,
+  deltaTrend,
+  range,
+  defaultRange,
+  ranges,
+  onRangeChange,
+  rangeLabel,
+  children,
+  className = '',
+  ...props
+}: ChartCardProps) {
   const id = useId();
   return (
-    <div role="group" aria-labelledby={id} {...props} className={`flex w-480 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}>
-      <ChartCardHeader {...{ title, headline, unit, delta, deltaTrend, range, defaultRange, ranges, onRangeChange, rangeLabel }} titleId={id} />
+    <div
+      role="group"
+      aria-labelledby={id}
+      {...props}
+      className={`flex w-480 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}
+    >
+      <ChartCardHeader
+        {...{ title, headline, unit, delta, deltaTrend, range, defaultRange, ranges, onRangeChange, rangeLabel }}
+        titleId={id}
+      />
       {children}
     </div>
   );

@@ -34,10 +34,21 @@ const STAGGER = 0.03;
  * A to-do list. A ticked item is struck through, holds for a moment and then sinks below the "Done" divider;
  * the rows it leaves close the gap one after another. Clearing the box brings it back up.
  */
-export function Checklist({ items, onDoneChange, doneLabel = 'Done', strikethrough = true, holdDuration = 450, size = 'md', 'aria-label': label, className = '' }: ChecklistProps) {
+export function Checklist({
+  items,
+  onDoneChange,
+  doneLabel = 'Done',
+  strikethrough = true,
+  holdDuration = 450,
+  size = 'md',
+  'aria-label': label,
+  className = '',
+}: ChecklistProps) {
   const reduce = useReducedMotion();
   // Which group each row is drawn in. It follows `done` after the hold, so the strike registers first.
-  const [placed, setPlaced] = useState<Record<string, boolean>>(() => Object.fromEntries(items.map((i) => [i.id, i.done])));
+  const [placed, setPlaced] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(items.map((i) => [i.id, i.done])),
+  );
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const prevOrder = useRef<string[]>([]);
 
@@ -51,14 +62,20 @@ export function Checklist({ items, onDoneChange, doneLabel = 'Done', strikethrou
       }
       const pending = timers.current.get(item.id);
       if (at === item.done) {
-        if (pending) { clearTimeout(pending); timers.current.delete(item.id); }
+        if (pending) {
+          clearTimeout(pending);
+          timers.current.delete(item.id);
+        }
         continue;
       }
       if (pending) continue;
-      timers.current.set(item.id, setTimeout(() => {
-        timers.current.delete(item.id);
-        setPlaced((p) => ({ ...p, [item.id]: item.done }));
-      }, hold));
+      timers.current.set(
+        item.id,
+        setTimeout(() => {
+          timers.current.delete(item.id);
+          setPlaced((p) => ({ ...p, [item.id]: item.done }));
+        }, hold),
+      );
     }
   }, [items, placed, holdDuration, reduce]);
 
@@ -68,8 +85,11 @@ export function Checklist({ items, onDoneChange, doneLabel = 'Done', strikethrou
   const done = items.filter((i) => placed[i.id] ?? i.done);
   const order = [...open, ...done].map((i) => i.id);
   // Rows that change place close the gap in sequence, capped so a long list does not drag.
-  const delayOf = (id: string, index: number) => (reduce || prevOrder.current[index] === id ? 0 : Math.min(index, 8) * STAGGER);
-  useEffect(() => { prevOrder.current = order; });
+  const delayOf = (id: string, index: number) =>
+    reduce || prevOrder.current[index] === id ? 0 : Math.min(index, 8) * STAGGER;
+  useEffect(() => {
+    prevOrder.current = order;
+  });
 
   const row = (item: ChecklistItemData, index: number) => {
     const struck = strikethrough && item.done;
@@ -88,7 +108,9 @@ export function Checklist({ items, onDoneChange, doneLabel = 'Done', strikethrou
           description={item.description}
           className="py-8"
         >
-          <span className={`relative transition-colors duration-(--duration-medium) ease-standard ${struck ? 'text-secondary' : ''}`}>
+          <span
+            className={`relative transition-colors duration-(--duration-medium) ease-standard ${struck ? 'text-secondary' : ''}`}
+          >
             {item.title}
             {strikethrough && (
               <span
@@ -117,7 +139,11 @@ export function Checklist({ items, onDoneChange, doneLabel = 'Done', strikethrou
               transition={{ ...fade, layout: move }}
               className="flex items-center gap-8 pt-12 pb-4"
             >
-              {doneLabel != null && <span role="heading" aria-level={3} className="text-c1 font-medium text-secondary">{doneLabel}</span>}
+              {doneLabel != null && (
+                <span role="heading" aria-level={3} className="text-c1 font-medium text-secondary">
+                  {doneLabel}
+                </span>
+              )}
               <span aria-hidden className="h-1 flex-1 bg-(--border-color-primary)" />
             </motion.li>
           )}

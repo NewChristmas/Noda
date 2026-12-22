@@ -1,5 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
-import { SHADER_HEADER, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 
 const FRAGMENT = `${SHADER_HEADER}
 uniform vec3 uTube, uLight, uBack;
@@ -156,7 +162,7 @@ export function Lumen({
     const since = f.elapsed - r.start;
     const playing = intro && !f.still;
     const x = playing ? Math.min(Math.max(since / (revealDuration / 1000), 0), 1) : 1;
-    const progress = 1 - Math.pow(1 - x, 3);
+    const progress = 1 - (1 - x) ** 3;
     // Ignition: a short stutter before the light settles.
     let power = playing && since < 0 ? 0 : 1;
     if (playing && since >= 0 && since < 0.7 && flicker > 0) {
@@ -194,5 +200,14 @@ export function Lumen({
   };
 
   const fallback = `linear-gradient(to bottom, ${colors[1]}55, ${backgroundColor} 70%), ${backgroundColor}`;
-  return <ShaderBackground {...props} wakeRef={wake} onPointerDown={ignite} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      wakeRef={wake}
+      onPointerDown={ignite}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

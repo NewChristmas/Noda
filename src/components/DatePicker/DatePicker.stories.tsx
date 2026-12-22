@@ -9,7 +9,14 @@ const TODAY = parseDate('2026-03-05');
 const meta = {
   title: 'Date & Time/Date Picker',
   component: DatePicker,
-  args: { label: 'Date of payment', size: 'md', variant: 'outline', today: TODAY, firstDayOfWeek: 'mon', defaultValue: parseDate('2026-03-14') },
+  args: {
+    label: 'Date of payment',
+    size: 'md',
+    variant: 'outline',
+    today: TODAY,
+    firstDayOfWeek: 'mon',
+    defaultValue: parseDate('2026-03-14'),
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
@@ -17,7 +24,15 @@ const meta = {
     value: { control: false },
     defaultValue: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><div className="min-h-420 w-280"><Story /></div></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <div className="min-h-420 w-280">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof DatePicker>;
 export default meta;
@@ -38,14 +53,27 @@ export const Filled: Story = { args: { variant: 'filled' } };
 export const Disabled: Story = { args: { isDisabled: true } };
 export const Invalid: Story = { args: { isInvalid: true, errorMessage: 'Payments are not accepted on weekends' } };
 export const UnavailableDates: Story = {
-  args: { defaultOpen: true, description: 'Weekends are not available', isDateUnavailable: (d) => d.toDate('UTC').getUTCDay() % 6 === 0 },
+  args: {
+    defaultOpen: true,
+    description: 'Weekends are not available',
+    isDateUnavailable: (d) => d.toDate('UTC').getUTCDay() % 6 === 0,
+  },
 };
 export const Range: RangeStory = range();
-export const RangeOpen: RangeStory = { ...range({ defaultOpen: true }), parameters: { docs: { story: { inline: false, iframeHeight: 560 } } } };
-export const RangeLarge: RangeStory = { ...range({ defaultOpen: true, size: 'lg' }), parameters: { docs: { story: { inline: false, iframeHeight: 620 } } } };
+export const RangeOpen: RangeStory = {
+  ...range({ defaultOpen: true }),
+  parameters: { docs: { story: { inline: false, iframeHeight: 560 } } },
+};
+export const RangeLarge: RangeStory = {
+  ...range({ defaultOpen: true, size: 'lg' }),
+  parameters: { docs: { story: { inline: false, iframeHeight: 620 } } },
+};
 
 const day = (name: RegExp) => screen.findByRole('button', { name });
-const startDay = (c: HTMLElement) => within(c).getAllByRole('spinbutton').find((e) => /day/i.test(e.getAttribute('aria-label') ?? ''))!;
+const startDay = (c: HTMLElement) =>
+  within(c)
+    .getAllByRole('spinbutton')
+    .find((e) => /day/i.test(e.getAttribute('aria-label') ?? ''))!;
 
 export const RangeApplyAndCancel: RangeStory = {
   tags: ['!dev', '!autodocs'],
@@ -70,8 +98,22 @@ export const RangeApplyAndCancel: RangeStory = {
 };
 
 /** Below 768 px the calendar opens in a bottom sheet instead of the popover. */
-export const MobileSheet: Story = { args: { defaultOpen: true }, parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' }, docs: { story: { inline: false, iframeHeight: 640 } } } };
-export const MobileRangeSheet: RangeStory = { ...range({ defaultOpen: true }), parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' }, docs: { story: { inline: false, iframeHeight: 640 } } } };
+export const MobileSheet: Story = {
+  args: { defaultOpen: true },
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { defaultViewport: 'mobile1' },
+    docs: { story: { inline: false, iframeHeight: 640 } },
+  },
+};
+export const MobileRangeSheet: RangeStory = {
+  ...range({ defaultOpen: true }),
+  parameters: {
+    layout: 'fullscreen',
+    viewport: { defaultViewport: 'mobile1' },
+    docs: { story: { inline: false, iframeHeight: 640 } },
+  },
+};
 
 export const PointerOpenKeepsFieldFocus: Story = {
   tags: ['!dev', '!autodocs'],

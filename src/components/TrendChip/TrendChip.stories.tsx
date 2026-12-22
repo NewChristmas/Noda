@@ -24,7 +24,13 @@ export const Playground: Story = {};
 export const AllVariants: Story = {
   render: () => (
     <div className="grid grid-cols-[repeat(4,auto)] justify-start gap-16">
-      {trends.flatMap((trend) => variants.map((variant) => <TrendChip key={trend + variant} trend={trend} variant={variant}>3.3%</TrendChip>))}
+      {trends.flatMap((trend) =>
+        variants.map((variant) => (
+          <TrendChip key={trend + variant} trend={trend} variant={variant}>
+            3.3%
+          </TrendChip>
+        )),
+      )}
     </div>
   ),
 };
@@ -32,7 +38,11 @@ export const AllVariants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-16">
-      {(['sm', 'md', 'lg'] as TrendChipSize[]).map((size) => <TrendChip key={size} size={size}>3.3%</TrendChip>)}
+      {(['sm', 'md', 'lg'] as TrendChipSize[]).map((size) => (
+        <TrendChip key={size} size={size}>
+          3.3%
+        </TrendChip>
+      ))}
     </div>
   ),
 };

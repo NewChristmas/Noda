@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { SHADER_HEADER, SHADER_NOISE, ShaderBackground, hexToRgb, type ShaderBackgroundProps, type ShaderFrame } from '../ShaderBackground/ShaderBackground';
+import {
+  SHADER_HEADER,
+  SHADER_NOISE,
+  ShaderBackground,
+  hexToRgb,
+  type ShaderBackgroundProps,
+  type ShaderFrame,
+} from '../ShaderBackground/ShaderBackground';
 
 const TRAIL = 10;
 const SWIRLS = 4;
@@ -179,14 +186,15 @@ export function Velour({
 }: VelourProps) {
   const list = typeof colors === 'string' ? velourPalettes[colors] : colors;
   const key = list.join();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the colour list serialised to a string, so a new array with the same colours keeps the palette.
   const palette = useMemo(() => {
     const c = list.slice(0, 8);
     while (c.length < 2) c.push(c[0] ?? '#000000');
     return light ? ['#ffffff', ...c.slice(1).reverse()] : c;
-  }, [key, light]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key, light]);
   const flat = useMemo(() => {
     const out = new Float32Array(24);
-    palette.forEach((h, i) => out.set(hexToRgb(h), i * 3));
+    for (const [i, h] of palette.entries()) out.set(hexToRgb(h), i * 3);
     return out;
   }, [palette]);
   const fallback = `linear-gradient(${angle}deg, ${palette.join(', ')})`;
@@ -217,7 +225,10 @@ export function Velour({
     // Pointer position in the shader's space: centred, y up, height = 1.
     const toSpace = (e: PointerEvent) => {
       const r = self.getBoundingClientRect();
-      return { x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height), y: 0.5 - (e.clientY - r.top) / r.height };
+      return {
+        x: ((e.clientX - r.left) / r.width - 0.5) * (r.width / r.height),
+        y: 0.5 - (e.clientY - r.top) / r.height,
+      };
     };
     const move = (e: PointerEvent) => {
       if (!opts.current.interactive || reduced()) return;
@@ -260,7 +271,7 @@ export function Velour({
     if (m.introStart < 0) m.introStart = f.elapsed;
     // Ease-out bloom over 1.6 s.
     const ti = intro && !f.still ? Math.min((f.elapsed - m.introStart) / 1.6, 1) : 1;
-    const bloom = 1 - Math.pow(1 - ti, 3);
+    const bloom = 1 - (1 - ti) ** 3;
     let active = false;
     const fade = Math.exp(-f.delta * 1.8);
     m.trail.forEach((p, i) => {
@@ -298,5 +309,14 @@ export function Velour({
     return active || bloom < 1;
   };
 
-  return <ShaderBackground {...props} containerRef={box} wakeRef={kick} fragment={FRAGMENT} fallback={fallback} onFrame={onFrame} />;
+  return (
+    <ShaderBackground
+      {...props}
+      containerRef={box}
+      wakeRef={kick}
+      fragment={FRAGMENT}
+      fallback={fallback}
+      onFrame={onFrame}
+    />
+  );
 }

@@ -69,7 +69,10 @@ function CardNumber({ number, last4, visible }: { number?: string; last4?: strin
   const length = digits.length || 16;
   const shown = visible && digits ? group(digits) : group('•'.repeat(Math.max(length - tail.length, 0)) + tail);
   return (
-    <span aria-hidden className="inline-flex font-code text-[17px] leading-none tracking-[0.06em] whitespace-pre tabular-nums">
+    <span
+      aria-hidden
+      className="inline-flex font-code text-[17px] leading-none tracking-[0.06em] whitespace-pre tabular-nums"
+    >
       {[...shown].map((ch, i) => (
         <span key={i} className="relative inline-flex overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -107,9 +110,25 @@ function CardButton({ label, onPress, children }: { label: string; onPress: () =
  * Card data comes from your backend; show the full number and CVV only after the person has confirmed who they are.
  */
 export function PaymentCard({
-  label, brand, number, last4, holder, expiry, cvv, appearance = 'dark', background,
-  isNumberVisible, defaultNumberVisible = false, onNumberVisibleChange,
-  isFlipped, defaultFlipped = false, onFlippedChange, isFrozen = false, showControls = true, width = 340, className = '',
+  label,
+  brand,
+  number,
+  last4,
+  holder,
+  expiry,
+  cvv,
+  appearance = 'dark',
+  background,
+  isNumberVisible,
+  defaultNumberVisible = false,
+  onNumberVisibleChange,
+  isFlipped,
+  defaultFlipped = false,
+  onFlippedChange,
+  isFrozen = false,
+  showControls = true,
+  width = 340,
+  className = '',
 }: PaymentCardProps) {
   const reduce = useReducedMotion();
   const [innerVisible, setInnerVisible] = useState(defaultNumberVisible);
@@ -128,14 +147,20 @@ export function PaymentCard({
     onFlippedChange?.(v);
   };
 
-  const face: CSSProperties = { background: background ?? s.bg, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' };
+  const face: CSSProperties = {
+    background: background ?? s.bg,
+    backfaceVisibility: 'hidden',
+    WebkitBackfaceVisibility: 'hidden',
+  };
   const faceClass = `absolute inset-0 flex flex-col overflow-hidden rounded-(--shape-card-container) py-20 shadow-3 ${s.text}`;
 
   return (
     <div
       role="group"
       aria-roledescription="payment card"
-      aria-label={[typeof label === 'string' ? label : 'Card', tail && `ending ${tail}`, isFrozen && 'frozen'].filter(Boolean).join(', ')}
+      aria-label={[typeof label === 'string' ? label : 'Card', tail && `ending ${tail}`, isFrozen && 'frozen']
+        .filter(Boolean)
+        .join(', ')}
       className={`relative shrink-0 ${className}`}
       style={{ width, aspectRatio: '1.586', perspective: 1200 }}
     >
@@ -147,17 +172,29 @@ export function PaymentCard({
         transition={reduce ? { duration: 0 } : { type: 'spring', duration: 0.7, bounce: 0.18 }}
       >
         {/* Front */}
-        <div className={`${faceClass} px-20`} style={face} aria-hidden={flipped || undefined} inert={flipped || undefined}>
+        <div
+          className={`${faceClass} px-20`}
+          style={face}
+          aria-hidden={flipped || undefined}
+          inert={flipped || undefined}
+        >
           <div className="flex items-start justify-between gap-12">
             <span className="truncate text-p2 font-medium">{label}</span>
             {showControls && (
               <div className="flex gap-6">
                 {digitsOf(number) && (
-                  <CardButton label={visible ? 'Hide card number' : 'Show card number'} onPress={() => setVisible(!visible)}>
+                  <CardButton
+                    label={visible ? 'Hide card number' : 'Show card number'}
+                    onPress={() => setVisible(!visible)}
+                  >
                     {visible ? <EyeSlash aria-hidden /> : <Eye aria-hidden />}
                   </CardButton>
                 )}
-                {cvv && <CardButton label="Show back of card" onPress={() => setFlipped(true)}><ArrowsClockwise aria-hidden /></CardButton>}
+                {cvv && (
+                  <CardButton label="Show back of card" onPress={() => setFlipped(true)}>
+                    <ArrowsClockwise aria-hidden />
+                  </CardButton>
+                )}
               </div>
             )}
           </div>
@@ -187,10 +224,22 @@ export function PaymentCard({
         </div>
 
         {/* Back */}
-        <div className={faceClass} style={{ ...face, transform: 'rotateY(180deg)' }} aria-hidden={!flipped || undefined} inert={!flipped || undefined}>
+        <div
+          className={faceClass}
+          style={{ ...face, transform: 'rotateY(180deg)' }}
+          aria-hidden={!flipped || undefined}
+          inert={!flipped || undefined}
+        >
           <div aria-hidden className="mt-4 h-40 w-full" style={{ background: 'rgb(0 0 0 / 0.75)' }} />
           <div className="mt-16 flex items-center gap-12 px-20">
-            <div aria-hidden className="h-36 flex-1 rounded-6" style={{ background: 'repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 22%, transparent) 0 6px, color-mix(in srgb, currentColor 10%, transparent) 6px 12px)' }} />
+            <div
+              aria-hidden
+              className="h-36 flex-1 rounded-6"
+              style={{
+                background:
+                  'repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 22%, transparent) 0 6px, color-mix(in srgb, currentColor 10%, transparent) 6px 12px)',
+              }}
+            />
             <span className="flex flex-col items-end gap-2">
               <span className={`text-c2 ${s.muted}`}>CVV</span>
               <span className="font-code text-p1 font-medium tracking-[0.12em] tabular-nums">{cvv}</span>
@@ -198,7 +247,11 @@ export function PaymentCard({
           </div>
           <div className="mt-auto flex items-center justify-between px-20">
             <span className={`text-c2 ${s.muted}`}>Keep this code private</span>
-            {showControls && <CardButton label="Show front of card" onPress={() => setFlipped(false)}><ArrowsClockwise aria-hidden /></CardButton>}
+            {showControls && (
+              <CardButton label="Show front of card" onPress={() => setFlipped(false)}>
+                <ArrowsClockwise aria-hidden />
+              </CardButton>
+            )}
           </div>
         </div>
       </motion.div>
@@ -242,7 +295,14 @@ export interface PaymentCardStackProps {
  * Several cards in a fanned stack. Swipe the front card sideways, tap a card behind, or use the dots and arrow keys:
  * the front card slides to the back and the next one comes forward.
  */
-export function PaymentCardStack({ children, activeIndex, defaultActiveIndex = 0, onActiveIndexChange, 'aria-label': label = 'Cards', className = '' }: PaymentCardStackProps) {
+export function PaymentCardStack({
+  children,
+  activeIndex,
+  defaultActiveIndex = 0,
+  onActiveIndexChange,
+  'aria-label': label = 'Cards',
+  className = '',
+}: PaymentCardStackProps) {
   const reduce = useReducedMotion();
   const cards = Children.toArray(children).filter(isValidElement) as ReactElement<PaymentCardProps>[];
   const [inner, setInner] = useState(defaultActiveIndex);
@@ -257,7 +317,8 @@ export function PaymentCardStack({ children, activeIndex, defaultActiveIndex = 0
   const visibleBehind = Math.min(cards.length - 1, 2);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > width * 0.25 || Math.abs(info.velocity.x) > 500) go(active + (info.offset.x < 0 ? 1 : -1));
+    if (Math.abs(info.offset.x) > width * 0.25 || Math.abs(info.velocity.x) > 500)
+      go(active + (info.offset.x < 0 ? 1 : -1));
   };
 
   return (
@@ -267,8 +328,14 @@ export function PaymentCardStack({ children, activeIndex, defaultActiveIndex = 0
       aria-label={label}
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(active + 1);
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          go(active - 1);
+        }
       }}
       className={`flex flex-col items-center gap-12 rounded-(--shape-card-container) outline-none focus-visible:focus-ring ${className}`}
     >
@@ -304,7 +371,13 @@ export function PaymentCardStack({ children, activeIndex, defaultActiveIndex = 0
         })}
       </div>
       {cards.length > 1 && (
-        <PageDots count={cards.length} page={active} onPageChange={go} aria-label={`${label}: pick a card`} getDotLabel={(i) => `Card ${i + 1}`} />
+        <PageDots
+          count={cards.length}
+          page={active}
+          onPageChange={go}
+          aria-label={`${label}: pick a card`}
+          getDotLabel={(i) => `Card ${i + 1}`}
+        />
       )}
     </div>
   );

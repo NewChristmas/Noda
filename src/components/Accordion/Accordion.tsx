@@ -1,4 +1,12 @@
-import { Children, createContext, useContext, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  useContext,
+  useState,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import {
   Button as AriaButton,
   Disclosure,
@@ -19,7 +27,8 @@ export type AccordionSize = 'sm' | 'md';
 // share it, so they stay in sync and RAC can still wait for the transition before it hides a collapsed panel (a11y).
 const spr = spring({ keyframes: [0, 1], stiffness: 450, damping: 30 });
 export const SPRING = `linear(${Array.from({ length: 21 }, (_, i) => spr.next(i * 20).value.toFixed(3)).join(',')})`;
-const motion = 'transition-[height,margin,border-radius,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
+const motion =
+  'transition-[height,margin,border-radius,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
 
 const rootVariants: Record<AccordionVariant, string> = {
   plain: '',
@@ -54,7 +63,8 @@ interface ItemContext {
 }
 const ItemCtx = createContext<ItemContext>({ variant: 'plain', size: 'md' });
 
-export interface AccordionProps extends Omit<DisclosureGroupProps, 'children' | 'className' | 'expandedKeys' | 'defaultExpandedKeys'> {
+export interface AccordionProps
+  extends Omit<DisclosureGroupProps, 'children' | 'className' | 'expandedKeys' | 'defaultExpandedKeys'> {
   variant?: AccordionVariant;
   size?: AccordionSize;
   /** card only: items touch, and an open item detaches from its neighbours (gap opens, corners round off). */
@@ -65,7 +75,17 @@ export interface AccordionProps extends Omit<DisclosureGroupProps, 'children' | 
   className?: string;
 }
 
-export function Accordion({ variant = 'plain', size = 'md', grouped = false, expandedKeys, defaultExpandedKeys, onExpandedChange, children, className, ...props }: AccordionProps) {
+export function Accordion({
+  variant = 'plain',
+  size = 'md',
+  grouped = false,
+  expandedKeys,
+  defaultExpandedKeys,
+  onExpandedChange,
+  children,
+  className,
+  ...props
+}: AccordionProps) {
   const [inner, setInner] = useState<Set<Key>>(() => new Set(defaultExpandedKeys));
   const open = new Set(expandedKeys ?? inner);
   const items = grouped && variant === 'card' ? (Children.toArray(children) as ReactElement<{ id: Key }>[]) : null;
@@ -81,16 +101,25 @@ export function Accordion({ variant = 'plain', size = 'md', grouped = false, exp
       style={{ '--accordion-spring': SPRING } as CSSProperties}
       className={`flex flex-col ${items ? 'gap-2' : ''} ${rootVariants[variant]} ${className ?? ''}`}
     >
-      {items
-        ? items.map((item, i) => (
-            <ItemCtx.Provider
-              key={item.key}
-              value={{ variant, size, radius: { top: i === 0 || isOpen(i) || isOpen(i - 1), bottom: i === items.length - 1 || isOpen(i) || isOpen(i + 1) } }}
-            >
-              {item}
-            </ItemCtx.Provider>
-          ))
-        : <ItemCtx.Provider value={{ variant, size }}>{children}</ItemCtx.Provider>}
+      {items ? (
+        items.map((item, i) => (
+          <ItemCtx.Provider
+            key={item.key}
+            value={{
+              variant,
+              size,
+              radius: {
+                top: i === 0 || isOpen(i) || isOpen(i - 1),
+                bottom: i === items.length - 1 || isOpen(i) || isOpen(i + 1),
+              },
+            }}
+          >
+            {item}
+          </ItemCtx.Provider>
+        ))
+      ) : (
+        <ItemCtx.Provider value={{ variant, size }}>{children}</ItemCtx.Provider>
+      )}
     </DisclosureGroup>
   );
 }
@@ -110,7 +139,17 @@ export interface AccordionItemProps extends Omit<DisclosureProps, 'children' | '
   className?: string;
 }
 
-export function AccordionItem({ id, level = 3, title, subtitle, startContent, size: ownSize, children, className, ...props }: AccordionItemProps) {
+export function AccordionItem({
+  id,
+  level = 3,
+  title,
+  subtitle,
+  startContent,
+  size: ownSize,
+  children,
+  className,
+  ...props
+}: AccordionItemProps) {
   const { variant, size, radius } = useContext(ItemCtx);
   const s = sizes[ownSize ?? size];
   const r = 'var(--shape-accordion-item-container)';
@@ -119,13 +158,21 @@ export function AccordionItem({ id, level = 3, title, subtitle, startContent, si
     <Disclosure
       {...props}
       id={id}
-      style={radius && { borderRadius: `${radius.top ? r : small} ${radius.top ? r : small} ${radius.bottom ? r : small} ${radius.bottom ? r : small}` }}
+      style={
+        radius && {
+          borderRadius: `${radius.top ? r : small} ${radius.top ? r : small} ${radius.bottom ? r : small} ${radius.bottom ? r : small}`,
+        }
+      }
       className={`group ${motion} ${radius ? 'data-expanded:my-6' : ''} ${itemVariants[variant]} ${className ?? ''}`}
     >
       <Heading
         level={level}
         className={`rounded-[inherit] ${variant === 'bordered' ? 'p-4' : ''}`}
-        style={variant === 'bordered' ? ({ '--radius-outer': 'var(--shape-accordion-container)', '--pad': '4px' } as CSSProperties) : undefined}
+        style={
+          variant === 'bordered'
+            ? ({ '--radius-outer': 'var(--shape-accordion-container)', '--pad': '4px' } as CSSProperties)
+            : undefined
+        }
       >
         <AriaButton
           slot="trigger"
@@ -134,9 +181,14 @@ export function AccordionItem({ id, level = 3, title, subtitle, startContent, si
           {startContent}
           <span className="min-w-0 flex-1">
             <span className={`block font-medium ${s.title}`}>{title}</span>
-            {subtitle && <span className="block text-p3 text-secondary group-data-disabled:text-disabled">{subtitle}</span>}
+            {subtitle && (
+              <span className="block text-p3 text-secondary group-data-disabled:text-disabled">{subtitle}</span>
+            )}
           </span>
-          <CaretDown aria-hidden className={`shrink-0 text-icon-primary group-data-disabled:text-icon-disabled group-data-expanded:rotate-180 ${motion}`} />
+          <CaretDown
+            aria-hidden
+            className={`shrink-0 text-icon-primary group-data-disabled:text-icon-disabled group-data-expanded:rotate-180 ${motion}`}
+          />
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>

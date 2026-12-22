@@ -51,7 +51,9 @@ export const Frozen: Story = {
     return (
       <div className="flex flex-col items-start gap-16">
         <PaymentCard {...args} isFrozen={frozen} />
-        <Switch isSelected={frozen} onChange={setFrozen}>Freeze card</Switch>
+        <Switch isSelected={frozen} onChange={setFrozen}>
+          Freeze card
+        </Switch>
       </div>
     );
   },

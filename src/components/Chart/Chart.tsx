@@ -29,7 +29,11 @@ const subscribe = (cb: () => void) => {
 
 /** True when the user asked for reduced motion. Updates live. */
 export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }
 
 /**
@@ -37,7 +41,9 @@ export function usePrefersReducedMotion(): boolean {
  * Recharts paints the final state at once when it is off.
  */
 export function useChartAnimation(animate = true): boolean {
-  return animate && !usePrefersReducedMotion();
+  // Call the hook on every render, before the `animate` check: hooks must run in the same order each time.
+  const reduced = usePrefersReducedMotion();
+  return animate && !reduced;
 }
 
 /** Axis label style: Caption C2, text/secondary. Used inside `tick`. */
@@ -47,7 +53,12 @@ export const axisTick = { fill: 'var(--text-color-secondary)', fontSize: 12 } as
 export const gridProps = { vertical: false, stroke: 'var(--border-color-secondary)' } as const;
 
 /** Spread on the category `<XAxis>`: no ticks, border/primary baseline. Add `dataKey`. */
-export const xAxisProps = { tickLine: false, axisLine: { stroke: 'var(--border-color-primary)' }, tick: axisTick, tickMargin: 8 } as const;
+export const xAxisProps = {
+  tickLine: false,
+  axisLine: { stroke: 'var(--border-color-primary)' },
+  tick: axisTick,
+  tickMargin: 8,
+} as const;
 
 /** Spread on the value `<YAxis>`: no line or ticks, compact labels ("25K"), starts at zero. */
 export const yAxisProps = {
@@ -68,7 +79,12 @@ export const tooltipProps = {
 } as const;
 
 /** Hover marker for a line/area series: 10 px dot with a 2 px `bg/primary` ring. */
-export const activeDot = (color: string) => ({ r: 5, fill: color, stroke: 'var(--background-color-primary)', strokeWidth: 2 });
+export const activeDot = (color: string) => ({
+  r: 5,
+  fill: color,
+  stroke: 'var(--background-color-primary)',
+  strokeWidth: 2,
+});
 
 /** Plot margins so the last x label and the top grid line are not clipped. */
 export const chartMargin = { top: 8, right: 12, bottom: 0, left: 0 } as const;
@@ -92,7 +108,11 @@ export function ChartLegend({ items, className = '' }: { items: LegendItem[]; cl
           {marker === 'square' ? (
             <span aria-hidden className="size-8 rounded-2" style={{ background: color }} />
           ) : (
-            <span aria-hidden className="w-12 border-t-2" style={{ borderColor: color, borderStyle: dashed ? 'dashed' : 'solid' }} />
+            <span
+              aria-hidden
+              className="w-12 border-t-2"
+              style={{ borderColor: color, borderStyle: dashed ? 'dashed' : 'solid' }}
+            />
           )}
           {name}
         </li>
@@ -115,21 +135,34 @@ export interface ChartDataTableProps {
 }
 
 /** Visually hidden table with the same values as the chart (the Figma accessibility fallback). */
-export function ChartDataTable({ caption, data, xKey, series, format = (v) => String(v), xLabel = '' }: ChartDataTableProps) {
+export function ChartDataTable({
+  caption,
+  data,
+  xKey,
+  series,
+  format = (v) => String(v),
+  xLabel = '',
+}: ChartDataTableProps) {
   return (
     <table className="sr-only">
       <caption>{caption}</caption>
       <thead>
         <tr>
           <th scope="col">{xLabel}</th>
-          {series.map((s) => <th key={s.key} scope="col">{s.name}</th>)}
+          {series.map((s) => (
+            <th key={s.key} scope="col">
+              {s.name}
+            </th>
+          ))}
         </tr>
       </thead>
       <tbody>
         {data.map((row, i) => (
           <tr key={i}>
             <th scope="row">{String(row[xKey])}</th>
-            {series.map((s) => <td key={s.key}>{row[s.key] == null ? '' : format(row[s.key] as number)}</td>)}
+            {series.map((s) => (
+              <td key={s.key}>{row[s.key] == null ? '' : format(row[s.key] as number)}</td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -161,7 +194,12 @@ export function Chart({ label, height = 240, legend, fallback, className = '', c
   return (
     <div className={`flex w-full flex-col gap-12 ${className}`}>
       {legend}
-      <div role="figure" aria-label={label} style={{ height }} className="w-full rounded-4 [&_.recharts-surface:focus-visible]:focus-ring">
+      <div
+        role="figure"
+        aria-label={label}
+        style={{ height }}
+        className="w-full rounded-4 [&_.recharts-surface:focus-visible]:focus-ring"
+      >
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height }}>
           {children}
         </ResponsiveContainer>
@@ -212,13 +250,19 @@ export interface CartesianChartProps {
 
 /** Legend items for a list of series, colored by position. */
 export function legendItems(series: CartesianSeries[], marker?: LegendItem['marker']): LegendItem[] {
-  return series.map((s, i) => ({ name: s.name, color: s.color ?? seriesColor(i), dashed: !!s.strokeDasharray, marker }));
+  return series.map((s, i) => ({
+    name: s.name,
+    color: s.color ?? seriesColor(i),
+    dashed: !!s.strokeDasharray,
+    marker,
+  }));
 }
 
 /**
  * `shape` for `<Bar>` (pass as an element: `shape={<DimmedBar xKey={xKey} />}`): while a category is active (hover, `activeIndex` or arrow keys)
  * every other bar drops to 40% opacity (Figma "Hover"). Recharts passes the rest.
  */
+// biome-ignore lint/suspicious/noExplicitAny: Recharts passes untyped shape props straight through to <Rectangle>.
 export function DimmedBar({ xKey, ...props }: { xKey: string } & Record<string, any>) {
   const active = useActiveTooltipLabel();
   const dim = active != null && props.payload?.[xKey] !== active;

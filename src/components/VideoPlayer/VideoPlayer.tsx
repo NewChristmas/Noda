@@ -22,7 +22,15 @@ const HIDE_AFTER_MS = 3000;
  * Figma Video Player: 16:9 inline video with custom controls. Controls=visible on pause and after a tap or key press;
  * Controls=hidden 3 s later while playing, leaving a thin progress line. Space plays, ← → seek 5 s, F fullscreen, M mute.
  */
-export function VideoPlayer({ src, poster, 'aria-label': label, children, wrapperClassName = '', className = '', ...props }: VideoPlayerProps) {
+export function VideoPlayer({
+  src,
+  poster,
+  'aria-label': label,
+  children,
+  wrapperClassName = '',
+  className = '',
+  ...props
+}: VideoPlayerProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const { time, duration, isPlaying, toggle, seek } = useMediaState(ref);
@@ -35,14 +43,19 @@ export function VideoPlayer({ src, poster, 'aria-label': label, children, wrappe
     return () => clearTimeout(t);
   }, [isPlaying, shown]);
 
-  const fullscreen = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void box.current?.requestFullscreen?.(); };
+  const fullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void box.current?.requestFullscreen?.();
+  };
   const onKeyDown = (e: React.KeyboardEvent) => {
     setShown(true);
     // Leave keys to the seek slider and buttons that own them.
     if ((e.target as HTMLElement).closest('[role="slider"]')) return;
     const k = e.key.toLowerCase();
-    if (k === ' ' && e.target === e.currentTarget) { e.preventDefault(); toggle(); }
-    else if (k === 'arrowleft') seek(Math.max(0, time - 5));
+    if (k === ' ' && e.target === e.currentTarget) {
+      e.preventDefault();
+      toggle();
+    } else if (k === 'arrowleft') seek(Math.max(0, time - 5));
     else if (k === 'arrowright') seek(Math.min(duration, time + 5));
     else if (k === 'f') fullscreen();
     else if (k === 'm' && ref.current) ref.current.muted = !ref.current.muted;
@@ -84,15 +97,25 @@ export function VideoPlayer({ src, poster, 'aria-label': label, children, wrappe
             <span className="text-p3 font-medium tabular-nums">{formatMediaTime(time)}</span>
             <MediaSeekBar tone="inverse" value={time} duration={duration} onSeek={seek} aria-label={`Seek ${label}`} />
             {/* Figma: bare 16 px icon in a 24 px hit area, no surface. */}
-            <AriaButton aria-label="Fullscreen" onPress={fullscreen} className="inline-flex size-24 shrink-0 cursor-default items-center justify-center rounded-full outline-none data-hovered:opacity-80 data-pressed:opacity-64 data-focus-visible:focus-ring [&_svg]:size-16">
+            <AriaButton
+              aria-label="Fullscreen"
+              onPress={fullscreen}
+              className="inline-flex size-24 shrink-0 cursor-default items-center justify-center rounded-full outline-none data-hovered:opacity-80 data-pressed:opacity-64 data-focus-visible:focus-ring [&_svg]:size-16"
+            >
               <CornersOut />
             </AriaButton>
           </div>
         </>
       ) : (
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-(--noda-neutral-800)/60">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-(--noda-neutral-800)/60"
+        >
           <div className="absolute inset-x-12 bottom-12 h-4 overflow-hidden rounded-full bg-(--noda-neutral-50)/32">
-            <div className="h-full bg-(--noda-neutral-50)" style={{ width: `${duration ? (time / duration) * 100 : 0}%` }} />
+            <div
+              className="h-full bg-(--noda-neutral-50)"
+              style={{ width: `${duration ? (time / duration) * 100 : 0}%` }}
+            />
           </div>
         </div>
       )}

@@ -30,8 +30,18 @@ export interface PopconfirmProps {
 
 /** A small confirmation next to its trigger: a non-modal `alertdialog`; Cancel has focus on open, Escape or an outside click cancels. */
 export function Popconfirm({
-  children, placement = 'top', title, description, icon = true, onConfirm, onCancel,
-  confirmText = 'Confirm', cancelText = 'Cancel', confirmVariant = 'danger', onOpenChange, ...props
+  children,
+  placement = 'top',
+  title,
+  description,
+  icon = true,
+  onConfirm,
+  onCancel,
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
+  confirmVariant = 'danger',
+  onOpenChange,
+  ...props
 }: PopconfirmProps) {
   const confirmed = useRef(false);
   return (
@@ -55,12 +65,20 @@ export function Popconfirm({
                   </span>
                 )}
                 <div className="flex min-w-0 flex-col gap-4">
-                  <Heading slot="title" className="font-heading text-h5 text-primary">{title}</Heading>
-                  {description && <Text slot="description" className="text-p2 text-secondary">{description}</Text>}
+                  <Heading slot="title" className="font-heading text-h5 text-primary">
+                    {title}
+                  </Heading>
+                  {description && (
+                    <Text slot="description" className="text-p2 text-secondary">
+                      {description}
+                    </Text>
+                  )}
                 </div>
               </div>
               <div className="flex justify-end gap-8">
-                <Button slot="close" autoFocus variant="ghost" size="sm">{cancelText}</Button>
+                <Button slot="close" autoFocus variant="ghost" size="sm">
+                  {cancelText}
+                </Button>
                 <Button
                   variant={confirmVariant}
                   size="sm"

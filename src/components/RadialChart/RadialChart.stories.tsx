@@ -11,7 +11,14 @@ const multi = [
 const meta = {
   title: 'Charts/Radial Chart',
   component: RadialChart,
-  args: { data: single, size: 'md', legend: true, gauge: false, centerLabel: 'of limit', label: 'Groceries limit: 72% used.' },
+  args: {
+    data: single,
+    size: 'md',
+    legend: true,
+    gauge: false,
+    centerLabel: 'of limit',
+    label: 'Groceries limit: 72% used.',
+  },
   argTypes: {
     data: { control: 'object' },
     size: { control: 'inline-radio', options: ['md', 'lg'] },
@@ -26,7 +33,9 @@ export const SingleLarge: Story = { args: { size: 'lg' } };
 
 export const Multi: Story = { args: { data: multi, label: 'Groceries limit 72% used, cafes 54%, travel 31%.' } };
 
-export const MultiLarge: Story = { args: { data: multi, size: 'lg', label: 'Groceries limit 72% used, cafes 54%, travel 31%.' } };
+export const MultiLarge: Story = {
+  args: { data: multi, size: 'lg', label: 'Groceries limit 72% used, cafes 54%, travel 31%.' },
+};
 
 export const Gauge: Story = { args: { gauge: true } };
 

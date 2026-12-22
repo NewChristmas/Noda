@@ -40,7 +40,17 @@ export interface StatusCollapsibleProps {
 
 /** A `Trace` with one summary line (icon, title, description, caret) that expands to its content. The base of Chain of Thought, Task, Plan and Queue. */
 export function StatusCollapsible({
-  status, icon, title, description, open, defaultOpen, onOpenChange, keepMounted = true, contentClassName, children, className,
+  status,
+  icon,
+  title,
+  description,
+  open,
+  defaultOpen,
+  onOpenChange,
+  keepMounted = true,
+  contentClassName,
+  children,
+  className,
 }: StatusCollapsibleProps) {
   const [inner, setInner] = useState(!!defaultOpen);
   const isOpen = open ?? inner;
@@ -61,14 +71,24 @@ export function StatusCollapsible({
             {description != null && <TraceDescription>{description}</TraceDescription>}
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent className={contentClassName}>{(keepMounted || isOpen) && children}</TraceCollapsibleContent>
+        <TraceCollapsibleContent className={contentClassName}>
+          {(keepMounted || isOpen) && children}
+        </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
   );
 }
 
 /** A step line; with `children` it becomes a row that expands to show them. */
-export function StepRow({ line, defaultOpen, children }: { line: ReactNode; defaultOpen?: boolean; children?: ReactNode }) {
+export function StepRow({
+  line,
+  defaultOpen,
+  children,
+}: {
+  line: ReactNode;
+  defaultOpen?: boolean;
+  children?: ReactNode;
+}) {
   if (children == null || children === false) return <>{line}</>;
   return (
     <TraceCollapsible defaultOpen={defaultOpen}>
@@ -117,7 +137,14 @@ export interface ChainOfThoughtStepProps {
   children?: ReactNode;
 }
 
-export function ChainOfThoughtStep({ status, icon, title, description, defaultOpen, children }: ChainOfThoughtStepProps) {
+export function ChainOfThoughtStep({
+  status,
+  icon,
+  title,
+  description,
+  defaultOpen,
+  children,
+}: ChainOfThoughtStepProps) {
   return (
     <StepRow
       line={

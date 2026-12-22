@@ -5,10 +5,18 @@ import { Sheet } from '../Sheet/Sheet';
 
 // Sheets are for phones: a narrow screen with a touch pointer. A narrow desktop window (or a docs preview) keeps the desktop container.
 const QUERY = '(min-width: 768px), (pointer: fine)';
-const subscribe = (cb: () => void) => { const m = matchMedia(QUERY); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
+const subscribe = (cb: () => void) => {
+  const m = matchMedia(QUERY);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
 /** True from 768 px or with a mouse or trackpad; false on phones. Server render assumes desktop. */
 export function useIsDesktop() {
-  return useSyncExternalStore(subscribe, () => matchMedia(QUERY).matches, () => true);
+  return useSyncExternalStore(
+    subscribe,
+    () => matchMedia(QUERY).matches,
+    () => true,
+  );
 }
 
 export interface ResponsiveDialogProps extends Omit<ModalOverlayProps, 'children' | 'className'> {

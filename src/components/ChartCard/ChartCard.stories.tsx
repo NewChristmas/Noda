@@ -11,13 +11,27 @@ const tiles = [
 const meta = {
   title: 'Charts/Chart Card',
   component: ChartCard,
-  args: { title: 'Revenue per account', headline: '742', delta: '6.8%', deltaTrend: 'up', ranges, defaultRange: 'This quarter', rangeLabel: 'Period' },
+  args: {
+    title: 'Revenue per account',
+    headline: '742',
+    delta: '6.8%',
+    deltaTrend: 'up',
+    ranges,
+    defaultRange: 'This quarter',
+    rangeLabel: 'Period',
+  },
   argTypes: {
     deltaTrend: { control: 'inline-radio', options: ['up', 'down', 'neutral'] },
     ranges: { control: 'object' },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="min-h-240 w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="min-h-240 w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
 } satisfies Meta<typeof ChartCard>;
 export default meta;
@@ -26,7 +40,9 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <ChartCard {...args}>
-      <div aria-hidden className="grid h-120 place-items-center rounded-12 bg-primary text-p3 text-tertiary">Chart body</div>
+      <div aria-hidden className="grid h-120 place-items-center rounded-12 bg-primary text-p3 text-tertiary">
+        Chart body
+      </div>
       <ChartCardTiles tiles={tiles} />
     </ChartCard>
   ),
@@ -41,5 +57,7 @@ export const NoRange: Story = { args: { ranges: undefined, defaultRange: undefin
 export const TrendDown: Story = { args: { deltaTrend: 'down', delta: '2.1%' }, render: Preview.render };
 
 export const TileLabelFirst: Story = { render: () => <ChartCardTile label="Starter · avg" value="270" /> };
-export const TileValueFirst: Story = { render: () => <ChartCardTile layout="value-first" label="Starter · avg" value="270" /> };
+export const TileValueFirst: Story = {
+  render: () => <ChartCardTile layout="value-first" label="Starter · avg" value="270" />,
+};
 export const TileNoSwatch: Story = { render: () => <ChartCardTile color={false} label="Starter · avg" value="270" /> };

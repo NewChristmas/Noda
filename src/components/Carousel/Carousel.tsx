@@ -25,7 +25,16 @@ export interface CarouselProps {
 const GAP = 16;
 
 /** Several slides in one place, scrolled with swipe, arrows or dots (CSS scroll-snap). Auto-play is intentionally not offered. */
-export function Carousel({ type = 'cards', slidesPerView, title, navigation = true, pagination = true, children, className = '', ...props }: CarouselProps) {
+export function Carousel({
+  type = 'cards',
+  slidesPerView,
+  title,
+  navigation = true,
+  pagination = true,
+  children,
+  className = '',
+  ...props
+}: CarouselProps) {
   const hero = type === 'hero';
   const perView = slidesPerView ?? (hero ? 1 : 2.4);
   const slides = Children.toArray(children);
@@ -39,19 +48,27 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
     const first = el?.firstElementChild as HTMLElement | null;
     return first ? first.offsetWidth + GAP : 0;
   };
-  const go = useCallback((i: number) => {
-    const el = track.current;
-    if (!el) return;
-    const max = slides.length - 1;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollTo({ left: Math.min(Math.max(i, 0), max) * step(), behavior: reduce ? 'auto' : 'smooth' });
-  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the track is a ref; only the number of slides changes the bounds.
+  const go = useCallback(
+    (i: number) => {
+      const el = track.current;
+      if (!el) return;
+      const max = slides.length - 1;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollTo({ left: Math.min(Math.max(i, 0), max) * step(), behavior: reduce ? 'auto' : 'smooth' });
+    },
+    [slides.length],
+  );
   // Arrows step from where the track really is. At the end `active` jumps to the last dot, but the track sits
   // between slides when several fit in view, so stepping back from `active` would aim past the end and not move.
-  const pos = () => { const el = track.current; return el ? el.scrollLeft / (step() || 1) : 0; };
+  const pos = () => {
+    const el = track.current;
+    return el ? el.scrollLeft / (step() || 1) : 0;
+  };
   const prev = () => go(Math.ceil(pos() - 0.05) - 1);
   const next = () => go(Math.floor(pos() + 0.05) + 1);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the track is a ref; listeners are reattached only when the number of slides changes.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -63,19 +80,37 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
     onScroll();
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => el.removeEventListener('scroll', onScroll);
-  }, [slides.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [slides.length]);
 
   const arrows = (
     <div className={hero ? 'contents' : 'flex gap-8'}>
-      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Previous slide" icon={<CaretLeft />} isDisabled={active === 0} onPress={prev}
-        className={hero ? 'absolute top-1/2 left-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'} />
-      <IconButton variant={hero ? 'secondary' : 'outline'} size="sm" aria-label="Next slide" icon={<CaretRight />} isDisabled={atEnd} onPress={next}
-        className={hero ? 'absolute top-1/2 right-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'} />
+      <IconButton
+        variant={hero ? 'secondary' : 'outline'}
+        size="sm"
+        aria-label="Previous slide"
+        icon={<CaretLeft />}
+        isDisabled={active === 0}
+        onPress={prev}
+        className={hero ? 'absolute top-1/2 left-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'}
+      />
+      <IconButton
+        variant={hero ? 'secondary' : 'outline'}
+        size="sm"
+        aria-label="Next slide"
+        icon={<CaretRight />}
+        isDisabled={atEnd}
+        onPress={next}
+        className={hero ? 'absolute top-1/2 right-12 z-1 -translate-y-1/2 rounded-full' : 'rounded-full'}
+      />
     </div>
   );
 
   return (
-    <section aria-roledescription="carousel" aria-label={label} className={`relative flex min-w-0 flex-col gap-12 ${className}`}>
+    <section
+      aria-roledescription="carousel"
+      aria-label={label}
+      className={`relative flex min-w-0 flex-col gap-12 ${className}`}
+    >
       {!hero && (title || navigation) && (
         <div className="flex items-center justify-between gap-16">
           {title && <h3 className="text-p1 font-medium text-primary">{title}</h3>}
@@ -107,11 +142,26 @@ export function Carousel({ type = 'cards', slidesPerView, title, navigation = tr
         </div>
         {hero && pagination && (
           <div className="absolute right-24 bottom-24">
-            <PageDots count={slides.length} page={active} onPageChange={go} inverse aria-label="Slides" getDotLabel={(i) => `Go to slide ${i + 1}`} />
+            <PageDots
+              count={slides.length}
+              page={active}
+              onPageChange={go}
+              inverse
+              aria-label="Slides"
+              getDotLabel={(i) => `Go to slide ${i + 1}`}
+            />
           </div>
         )}
       </div>
-      {!hero && pagination && <PageDots count={slides.length} page={active} onPageChange={go} aria-label="Slides" getDotLabel={(i) => `Go to slide ${i + 1}`} />}
+      {!hero && pagination && (
+        <PageDots
+          count={slides.length}
+          page={active}
+          onPageChange={go}
+          aria-label="Slides"
+          getDotLabel={(i) => `Go to slide ${i + 1}`}
+        />
+      )}
     </section>
   );
 }

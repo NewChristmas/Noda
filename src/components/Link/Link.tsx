@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as AriaLink, composeRenderProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type LinkSize = 'sm' | 'md' | 'lg';
 
@@ -44,8 +45,12 @@ function Roll({ text }: { text: string }) {
   return (
     <span className="relative inline-flex overflow-hidden align-bottom">
       <span className="sr-only">{text}</span>
-      <span aria-hidden className="inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
-      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">{letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}</span>
+      <span aria-hidden className="inline-flex">
+        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
+      </span>
+      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">
+        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
+      </span>
     </span>
   );
 }
@@ -56,7 +61,7 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
     <AriaLink
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'group/link cursor-pointer rounded-(--shape-link-container) text-link-default outline-none',
           underline === 'animated' ? '' : 'transition-[color,box-shadow] duration-(--duration-fast)',
           'ease-standard motion-reduce:transition-none',
@@ -64,7 +69,7 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
           underline === 'animated' ? animatedUnderline : underline ? 'underline' : roll ? '' : 'data-hovered:underline',
           size ? sizes[size] : '[&_svg]:size-16',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {roll ? <Roll text={children as string} /> : children}
@@ -74,5 +79,9 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
 
 /** Figma "Start icon" / "End icon": a decorative icon with a 4 px gap to the label. */
 Link.Icon = function LinkIcon({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="mx-4 inline-block align-text-bottom first:ml-0 last:mr-0">{children}</span>;
+  return (
+    <span aria-hidden className="mx-4 inline-block align-text-bottom first:ml-0 last:mr-0">
+      {children}
+    </span>
+  );
 };

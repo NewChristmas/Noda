@@ -4,6 +4,7 @@ import { Flag } from '../PhoneField/Flag';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
 import { commonCurrencies, type Currency } from './currencies';
+import { cx } from '../../utils/cx';
 
 export type CurrencySelectSize = 'sm' | 'md';
 export type CurrencySelectVariant = 'filled' | 'ghost';
@@ -28,9 +29,24 @@ export interface CurrencySelectProps {
 /** The round mark of a currency: its icon, its flag, or its first letter. */
 export function CurrencyMark({ currency, size = 20 }: { currency: Currency; size?: 16 | 20 | 24 }) {
   const box = { 16: 'size-16', 20: 'size-20', 24: 'size-24' }[size];
-  if (currency.icon) return <span aria-hidden className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-full [&_svg]:size-full`}>{currency.icon}</span>;
+  if (currency.icon)
+    return (
+      <span
+        aria-hidden
+        className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-full [&_svg]:size-full`}
+      >
+        {currency.icon}
+      </span>
+    );
   if (currency.flag) return <Flag name={currency.flag} size={size} className="!rounded-full" />;
-  return <span aria-hidden className={`flex ${box} shrink-0 items-center justify-center rounded-full bg-tertiary text-c2 font-medium text-secondary`}>{currency.code[0]}</span>;
+  return (
+    <span
+      aria-hidden
+      className={`flex ${box} shrink-0 items-center justify-center rounded-full bg-tertiary text-c2 font-medium text-secondary`}
+    >
+      {currency.code[0]}
+    </span>
+  );
 }
 
 const sizes: Record<CurrencySelectSize, { h: string; mark: 16 | 20; text: string }> = {
@@ -40,8 +56,15 @@ const sizes: Record<CurrencySelectSize, { h: string; mark: 16 | 20; text: string
 
 /** A compact currency picker: a pill with the mark and the code that opens the list. Sits inside amount fields and headers. */
 export function CurrencySelect({
-  value, defaultValue, onChange, currencies = commonCurrencies, size = 'md', variant = 'filled', isDisabled,
-  'aria-label': label = 'Currency', className = '',
+  value,
+  defaultValue,
+  onChange,
+  currencies = commonCurrencies,
+  size = 'md',
+  variant = 'filled',
+  isDisabled,
+  'aria-label': label = 'Currency',
+  className = '',
 }: CurrencySelectProps) {
   const s = sizes[size];
   const byCode = (code: Key | null) => currencies.find((c) => c.code === code);
@@ -57,27 +80,45 @@ export function CurrencySelect({
       {({ isOpen }) => (
         <>
           <AriaButton
-            className={[
+            className={cx(
               'inline-flex shrink-0 cursor-default items-center rounded-full font-medium text-primary outline-none press-scale',
               'transition-[background-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
               'data-focus-visible:focus-ring data-disabled:text-disabled',
-              s.h, s.text,
+              s.h,
+              s.text,
               variant === 'filled' ? 'bg-tertiary data-hovered:bg-state-hover' : 'data-hovered:bg-state-hover',
               isOpen ? 'bg-state-pressed' : '',
-            ].join(' ')}
+            )}
           >
             <SelectValue className="contents">
               {({ selectedItem, selectedText }) => {
-                const c = byCode((selectedItem as { id?: Key } | null)?.id ?? null) ?? currencies.find((x) => x.code === selectedText);
-                return c ? <><CurrencyMark currency={c} size={s.mark} /><span>{c.code}</span></> : <span className="text-secondary">—</span>;
+                const c =
+                  byCode((selectedItem as { id?: Key } | null)?.id ?? null) ??
+                  currencies.find((x) => x.code === selectedText);
+                return c ? (
+                  <>
+                    <CurrencyMark currency={c} size={s.mark} />
+                    <span>{c.code}</span>
+                  </>
+                ) : (
+                  <span className="text-secondary">—</span>
+                );
               }}
             </SelectValue>
-            <CaretDown aria-hidden className={`size-16 shrink-0 text-icon-secondary transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`} />
+            <CaretDown
+              aria-hidden
+              className={`size-16 shrink-0 text-icon-secondary transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
+            />
           </AriaButton>
           <MenuPopover placement="bottom end" className="min-w-240">
             <ListBox items={currencies.map((c) => ({ ...c, id: c.code }))} className="max-h-320">
               {(c) => (
-                <ListBoxItem id={c.code} textValue={`${c.code} ${c.name ?? ''}`.trim()} startContent={<CurrencyMark currency={c} size={20} />} description={c.name}>
+                <ListBoxItem
+                  id={c.code}
+                  textValue={`${c.code} ${c.name ?? ''}`.trim()}
+                  startContent={<CurrencyMark currency={c} size={20} />}
+                  description={c.name}
+                >
                   {c.code}
                 </ListBoxItem>
               )}

@@ -26,7 +26,13 @@ const meta = {
     steps: { control: 'object' },
     tiles: { control: 'object' },
   },
-  decorators: [(Story) => <div className="w-672 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-672 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 360 } } },
 } satisfies Meta<typeof FunnelChartCard>;
 export default meta;

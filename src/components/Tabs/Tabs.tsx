@@ -11,6 +11,7 @@ import {
   type TabProps as AriaTabProps,
   type TabsProps as AriaTabsProps,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type TabsVariant = 'underline' | 'pill' | 'segmented';
 export type TabsSize = 'sm' | 'md' | 'lg';
@@ -30,7 +31,11 @@ export interface TabProps extends Omit<AriaTabProps, 'children'> {
   children?: ReactNode;
 }
 
-const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>({ variant: 'underline', size: 'md', id: '' });
+const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>({
+  variant: 'underline',
+  size: 'md',
+  id: '',
+});
 
 const list: Record<TabsVariant, string> = {
   underline: 'gap-8 border-b border-secondary',
@@ -39,9 +44,11 @@ const list: Record<TabsVariant, string> = {
 };
 
 const tab: Record<TabsVariant, string> = {
-  underline: 'rounded-(--shape-tab-container-underline) data-hovered:not-data-disabled:text-primary data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+  underline:
+    'rounded-(--shape-tab-container-underline) data-hovered:not-data-disabled:text-primary data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
   pill: 'rounded-(--shape-tab-container-pill) data-hovered:not-data-disabled:not-data-selected:bg-state-hover data-focus-visible:focus-ring',
-  segmented: 'rounded-(--shape-tab-container-segmented) data-hovered:not-data-disabled:not-data-selected:bg-state-hover data-focus-visible:focus-ring',
+  segmented:
+    'rounded-(--shape-tab-container-segmented) data-hovered:not-data-disabled:not-data-selected:bg-state-hover data-focus-visible:focus-ring',
 };
 
 const indicator: Record<TabsVariant, string> = {
@@ -73,7 +80,7 @@ export function TabList<T extends object>({ className, ...props }: AriaTabListPr
     <AriaTabList
       {...props}
       // Long lists scroll horizontally instead of wrapping.
-      className={composeRenderProps(className, (cn) => ['flex max-w-full overflow-x-auto', list[variant], cn].join(' '))}
+      className={composeRenderProps(className, (cn) => cx('flex max-w-full overflow-x-auto', list[variant], cn))}
     />
   );
 }
@@ -84,14 +91,14 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
     <AriaTab
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           'relative isolate flex shrink-0 cursor-default items-center justify-center gap-8 whitespace-nowrap outline-none',
           'text-secondary transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-selected:text-primary data-disabled:text-disabled',
           tab[variant],
           sizes[size],
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ isSelected, isHovered, isDisabled }) => (
@@ -107,12 +114,18 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
           )}
           {/* Shared layout element: motion animates it with transforms only (no width/left), so tabs of different widths do not jank. */}
           {isSelected && (
-            <motion.span layoutId={`tab-${id}`} transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} className={`absolute ${indicator[variant]}`} />
+            <motion.span
+              layoutId={`tab-${id}`}
+              transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
+              className={`absolute ${indicator[variant]}`}
+            />
           )}
           {icon}
           {title ?? children}
           {count != null && (
-            <span className="inline-flex h-16 min-w-16 items-center justify-center rounded-full bg-tertiary px-4 text-c2 text-primary">{count}</span>
+            <span className="inline-flex h-16 min-w-16 items-center justify-center rounded-full bg-tertiary px-4 text-c2 text-primary">
+              {count}
+            </span>
           )}
         </>
       )}
@@ -124,7 +137,9 @@ export function TabPanel({ className, ...props }: AriaTabPanelProps) {
   return (
     <AriaTabPanel
       {...props}
-      className={composeRenderProps(className, (cn) => ['mt-16 rounded-8 outline-none data-focus-visible:focus-ring', cn].join(' '))}
+      className={composeRenderProps(className, (cn) =>
+        cx('mt-16 rounded-8 outline-none data-focus-visible:focus-ring', cn),
+      )}
     />
   );
 }

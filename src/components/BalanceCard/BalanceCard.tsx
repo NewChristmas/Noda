@@ -43,14 +43,20 @@ const tones: Record<BalanceCardTone, string> = {
 };
 
 function points(data: number[], w: number, h: number, pad: number) {
-  const min = Math.min(...data), span = Math.max(...data) - min || 1;
-  return data.map((v, i) => [pad + (i / Math.max(data.length - 1, 1)) * (w - pad * 2), pad + (1 - (v - min) / span) * (h - pad * 2)] as const);
+  const min = Math.min(...data),
+    span = Math.max(...data) - min || 1;
+  return data.map(
+    (v, i) =>
+      [pad + (i / Math.max(data.length - 1, 1)) * (w - pad * 2), pad + (1 - (v - min) / span) * (h - pad * 2)] as const,
+  );
 }
 
 /** The sparkline draws itself in, then its last point keeps a soft pulse. */
 function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
   const reduce = useReducedMotion();
-  const w = 120, h = 44, pad = 6;
+  const w = 120,
+    h = 44,
+    pad = 6;
   if (data.length < 2) return null;
   const pts = points(data, w, h, pad);
   const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
@@ -96,8 +102,23 @@ function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
 
 /** A balance at a glance: title, a large amount with a muted fraction, a caption and a sparkline, with the main actions below. */
 export function BalanceCard({
-  variant = 'card', title, value, currency, locale, caption, trend, chartData, tone = 'success',
-  isValueHidden, defaultValueHidden = false, onValueHiddenChange, hideToggle, headerEnd, children, className = '', ...props
+  variant = 'card',
+  title,
+  value,
+  currency,
+  locale,
+  caption,
+  trend,
+  chartData,
+  tone = 'success',
+  isValueHidden,
+  defaultValueHidden = false,
+  onValueHiddenChange,
+  hideToggle,
+  headerEnd,
+  children,
+  className = '',
+  ...props
 }: BalanceCardProps) {
   const id = useId();
   const [innerHidden, setInnerHidden] = useState(defaultValueHidden);
@@ -113,12 +134,18 @@ export function BalanceCard({
       {...props}
       aria-labelledby={`${id}-title`}
       // Quick Actions inside the card take the page colour, so the tiles stand off the card.
-      style={variant === 'card' ? ({ '--quick-action-surface': 'var(--background-color-primary)', ...props.style } as CSSProperties) : props.style}
+      style={
+        variant === 'card'
+          ? ({ '--quick-action-surface': 'var(--background-color-primary)', ...props.style } as CSSProperties)
+          : props.style
+      }
       className={`flex flex-col gap-16 ${variant === 'card' ? 'rounded-(--shape-card-container) bg-secondary p-16' : ''} ${className}`}
     >
       <div className="flex flex-col gap-4">
         <div className="flex min-h-32 items-center gap-4">
-          <h2 id={`${id}-title`} className="m-0 text-p2 text-secondary">{title}</h2>
+          <h2 id={`${id}-title`} className="m-0 text-p2 text-secondary">
+            {title}
+          </h2>
           {showToggle && (
             <IconButton
               variant="ghost"

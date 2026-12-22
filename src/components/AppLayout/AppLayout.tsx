@@ -1,4 +1,14 @@
-import { cloneElement, createContext, useContext, useEffect, useId, useState, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import {
+  cloneElement,
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+  useSyncExternalStore,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { List, Sidebar as SidebarIcon, SidebarSimple } from 'lucevias';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Drawer } from '../Drawer/Drawer';
@@ -118,7 +128,10 @@ export function AppLayout({
 
   const card = sidebarVariant !== 'sidebar';
   const sidebarEl = sidebar && (
-    <div id={`${id}-sidebar`} className={`flex h-full shrink-0 ${card ? `overflow-hidden rounded-(--shape-app-layout-sidebar) [&>nav]:border-r-0 ${sidebarVariant === 'floating' ? 'shadow-2' : 'border border-secondary'}` : ''}`}>
+    <div
+      id={`${id}-sidebar`}
+      className={`flex h-full shrink-0 ${card ? `overflow-hidden rounded-(--shape-app-layout-sidebar) [&>nav]:border-r-0 ${sidebarVariant === 'floating' ? 'shadow-2' : 'border border-secondary'}` : ''}`}
+    >
       {cloneElement(sidebar, { isCollapsed: state === 'icon', onCollapsedChange: toggleSidebar })}
     </div>
   );
@@ -128,31 +141,71 @@ export function AppLayout({
         <h2 className="text-p1 font-medium text-primary">{asideTitle}</h2>
         <CloseButton size="sm" aria-label={`Close ${asideTitle.toLowerCase()}`} onPress={toggleAside} />
       </div>
-      <Scroll aria-label={asideTitle} className="min-h-0 flex-1"><div className="px-16 pb-16">{aside}</div></Scroll>
+      <Scroll aria-label={asideTitle} className="min-h-0 flex-1">
+        <div className="px-16 pb-16">{aside}</div>
+      </Scroll>
       {asideFooter && <div className="flex flex-col gap-8 p-16">{asideFooter}</div>}
     </>
   );
 
   return (
-    <LayoutCtx.Provider value={{ isMobile, isSidebarOpen: isMobile ? drawer : state === 'expanded', toggleSidebar, hasAside: !!aside, isAsideOpen, toggleAside, sidebarId: `${id}-sidebar` }}>
-      <div className={`flex h-full min-h-0 w-full text-primary ${card ? 'gap-8 bg-secondary p-8' : 'bg-primary'} ${className}`}>
-        <a href={`#${id}-main`} className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-10 focus:focus-ring">Skip to content</a>
+    <LayoutCtx.Provider
+      value={{
+        isMobile,
+        isSidebarOpen: isMobile ? drawer : state === 'expanded',
+        toggleSidebar,
+        hasAside: !!aside,
+        isAsideOpen,
+        toggleAside,
+        sidebarId: `${id}-sidebar`,
+      }}
+    >
+      <div
+        className={`flex h-full min-h-0 w-full text-primary ${card ? 'gap-8 bg-secondary p-8' : 'bg-primary'} ${className}`}
+      >
+        <a
+          href={`#${id}-main`}
+          className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-10 focus:focus-ring"
+        >
+          Skip to content
+        </a>
         {!isMobile && state !== 'offcanvas' && sidebarEl}
-        <div className={`flex min-w-0 flex-1 ${card ? 'overflow-hidden rounded-(--shape-app-layout-body) border border-secondary bg-primary' : ''}`}>
+        <div
+          className={`flex min-w-0 flex-1 ${card ? 'overflow-hidden rounded-(--shape-app-layout-body) border border-secondary bg-primary' : ''}`}
+        >
           <div className="flex min-w-0 flex-1 flex-col">
             {navbar}
-            {toolbar && <div className="flex shrink-0 items-center gap-8 border-b border-secondary bg-primary px-24 py-8 max-md:px-16">{toolbar}</div>}
+            {toolbar && (
+              <div className="flex shrink-0 items-center gap-8 border-b border-secondary bg-primary px-24 py-8 max-md:px-16">
+                {toolbar}
+              </div>
+            )}
             <main id={`${id}-main`} className="min-h-0 flex-1 rounded-(--shape-app-layout-content)">
-              <Scroll aria-label="Page content" className="h-full"><div className="p-24 max-md:p-16">{children}</div></Scroll>
+              <Scroll aria-label="Page content" className="h-full">
+                <div className="p-24 max-md:p-16">{children}</div>
+              </Scroll>
             </main>
-            {footer && <footer className="shrink-0 border-t border-secondary bg-primary px-24 py-12 text-c1 text-secondary max-md:px-16">{footer}</footer>}
+            {footer && (
+              <footer className="shrink-0 border-t border-secondary bg-primary px-24 py-12 text-c1 text-secondary max-md:px-16">
+                {footer}
+              </footer>
+            )}
           </div>
-          {aside && isAsideOpen && roomy && <aside aria-label={asideTitle} className="flex w-320 shrink-0 flex-col border-l border-secondary bg-primary">{asideBody}</aside>}
+          {aside && isAsideOpen && roomy && (
+            <aside
+              aria-label={asideTitle}
+              className="flex w-320 shrink-0 flex-col border-l border-secondary bg-primary"
+            >
+              {asideBody}
+            </aside>
+          )}
         </div>
       </div>
       {sidebar && isMobile && (
         <Drawer placement="left" size="sm" aria-label="Main menu" isOpen={drawer} onOpenChange={setDrawer}>
-          <div className="min-h-0 flex-1 [&>nav]:w-full [&>nav]:border-r-0">{cloneElement(sidebar, { isCollapsed: false, onCollapsedChange: undefined })}</div>
+          <div className="min-h-0 flex-1 [&>nav]:w-full [&>nav]:border-r-0">
+            {cloneElement(sidebar, { isCollapsed: false, onCollapsedChange: undefined })}
+          </div>
         </Drawer>
       )}
       {aside && isAsideOpen && !roomy && (
@@ -176,7 +229,15 @@ export function AppLayoutMenuToggle() {
   return (
     <Tooltip content="Toggle sidebar" shortcut="⌘B" placement="bottom">
       <span className="flex">
-        <IconButton variant="ghost" size="sm" aria-label={c.isMobile ? 'Open menu' : 'Toggle sidebar'} aria-expanded={c.isSidebarOpen} aria-controls={c.sidebarId} icon={c.isMobile ? <List /> : <SidebarSimple />} onPress={c.toggleSidebar} />
+        <IconButton
+          variant="ghost"
+          size="sm"
+          aria-label={c.isMobile ? 'Open menu' : 'Toggle sidebar'}
+          aria-expanded={c.isSidebarOpen}
+          aria-controls={c.sidebarId}
+          icon={c.isMobile ? <List /> : <SidebarSimple />}
+          onPress={c.toggleSidebar}
+        />
       </span>
     </Tooltip>
   );
@@ -198,7 +259,16 @@ export function AppLayoutHeader({ children, actions }: AppLayoutHeaderProps) {
       {!c.isMobile && <Separator orientation="vertical" isDecorative className="mx-4 h-16! self-center!" />}
       <div className="min-w-0 flex-1 truncate">{children}</div>
       {actions && <div className="flex items-center gap-8">{actions}</div>}
-      {c.hasAside && !c.isMobile && <IconButton variant="ghost" size="sm" aria-label="Toggle details" aria-expanded={c.isAsideOpen} icon={<SidebarIcon className="-scale-x-100" />} onPress={c.toggleAside} />}
+      {c.hasAside && !c.isMobile && (
+        <IconButton
+          variant="ghost"
+          size="sm"
+          aria-label="Toggle details"
+          aria-expanded={c.isAsideOpen}
+          icon={<SidebarIcon className="-scale-x-100" />}
+          onPress={c.toggleAside}
+        />
+      )}
     </header>
   );
 }

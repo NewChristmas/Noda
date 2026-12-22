@@ -18,7 +18,15 @@ export interface RadialChartCardProps extends Omit<ChartCardProps, 'children'> {
 }
 
 /** Radial Chart in a Chart Card, with one tile per ring. */
-export function RadialChartCard({ variant = 'rings', data, tiles, centerLabel = 'of goal', chartLabel, style, ...card }: RadialChartCardProps) {
+export function RadialChartCard({
+  variant = 'rings',
+  data,
+  tiles,
+  centerLabel = 'of goal',
+  chartLabel,
+  style,
+  ...card
+}: RadialChartCardProps) {
   const t = tiles ?? data.map((r) => ({ label: r.name, value: `${r.value}%` }));
   return (
     <ChartCard {...card} style={{ width: 448, ...style }}>

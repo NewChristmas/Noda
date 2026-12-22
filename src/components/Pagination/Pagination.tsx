@@ -2,6 +2,7 @@ import { createContext, useContext, useId, useState, type ReactNode } from 'reac
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Button, composeRenderProps, type ButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, DotsThree } from 'lucevias';
+import { cx } from '../../utils/cx';
 
 export type PaginationVariant = 'pages' | 'compact';
 export type PaginationSize = 'sm' | 'md';
@@ -25,7 +26,10 @@ export interface PaginationProps {
   className?: string;
 }
 
-const sizes: Record<PaginationSize, string> = { sm: 'h-32 min-w-32 text-p3 [&_svg]:size-16', md: 'h-40 min-w-40 text-p2 [&_svg]:size-20' };
+const sizes: Record<PaginationSize, string> = {
+  sm: 'h-32 min-w-32 text-p3 [&_svg]:size-16',
+  md: 'h-40 min-w-40 text-p2 [&_svg]:size-20',
+};
 
 // First, last, current and neighbours; `null` is an ellipsis. Always 7 slots so the row does not jump.
 function range(page: number, count: number): (number | null)[] {
@@ -36,7 +40,17 @@ function range(page: number, count: number): (number | null)[] {
 }
 
 /** Moves between pages of a long list. */
-export function Pagination({ variant = 'pages', size = 'md', page, defaultPage = 1, onPageChange, pageCount = 1, children, 'aria-label': label = 'Pagination', className = '' }: PaginationProps) {
+export function Pagination({
+  variant = 'pages',
+  size = 'md',
+  page,
+  defaultPage = 1,
+  onPageChange,
+  pageCount = 1,
+  children,
+  'aria-label': label = 'Pagination',
+  className = '',
+}: PaginationProps) {
   const [inner, setInner] = useState(defaultPage);
   const group = useId();
   const current = page ?? inner;
@@ -48,25 +62,37 @@ export function Pagination({ variant = 'pages', size = 'md', page, defaultPage =
     <nav aria-label={label} className={className}>
       {/* The current-page fill slides to the new page. */}
       <MotionConfig reducedMotion="user">
-      <LayoutGroup id={group}>
-      <PaginationContext.Provider value={size}>
-        <ul className="flex items-center gap-4">
-          {children ?? (
-            <>
-              <li><PaginationItem type="previous" isDisabled={current <= 1} onPress={() => go(current - 1)} /></li>
-              {variant === 'compact' ? (
-                <li className="px-8 text-p2 text-secondary" aria-live="polite">{current} of {pageCount}</li>
-              ) : (
-                range(current, pageCount).map((p, i) => (
-                  <li key={p ?? `gap${i}`}>{p === null ? <PaginationItem type="ellipsis" /> : <PaginationItem page={p} isSelected={p === current} onPress={() => go(p)} />}</li>
-                ))
+        <LayoutGroup id={group}>
+          <PaginationContext.Provider value={size}>
+            <ul className="flex items-center gap-4">
+              {children ?? (
+                <>
+                  <li>
+                    <PaginationItem type="previous" isDisabled={current <= 1} onPress={() => go(current - 1)} />
+                  </li>
+                  {variant === 'compact' ? (
+                    <li className="px-8 text-p2 text-secondary" aria-live="polite">
+                      {current} of {pageCount}
+                    </li>
+                  ) : (
+                    range(current, pageCount).map((p, i) => (
+                      <li key={p ?? `gap${i}`}>
+                        {p === null ? (
+                          <PaginationItem type="ellipsis" />
+                        ) : (
+                          <PaginationItem page={p} isSelected={p === current} onPress={() => go(p)} />
+                        )}
+                      </li>
+                    ))
+                  )}
+                  <li>
+                    <PaginationItem type="next" isDisabled={current >= pageCount} onPress={() => go(current + 1)} />
+                  </li>
+                </>
               )}
-              <li><PaginationItem type="next" isDisabled={current >= pageCount} onPress={() => go(current + 1)} /></li>
-            </>
-          )}
-        </ul>
-      </PaginationContext.Provider>
-      </LayoutGroup>
+            </ul>
+          </PaginationContext.Provider>
+        </LayoutGroup>
       </MotionConfig>
     </nav>
   );
@@ -86,23 +112,41 @@ export interface PaginationItemProps extends Omit<ButtonProps, 'children' | 'typ
 function PaginationItem({ type = 'page', page, isSelected, className, ...props }: PaginationItemProps) {
   const size = useContext(PaginationContext);
   const base = `flex shrink-0 items-center justify-center rounded-(--shape-pagination-item-container) ${sizes[size]}`;
-  if (type === 'ellipsis') return <span aria-hidden className={`${base} text-icon-secondary`}><DotsThree /></span>;
+  if (type === 'ellipsis')
+    return (
+      <span aria-hidden className={`${base} text-icon-secondary`}>
+        <DotsThree />
+      </span>
+    );
   const aria =
-    type === 'previous' ? { 'aria-label': 'Previous page' } : type === 'next' ? { 'aria-label': 'Next page' } : { 'aria-label': `Page ${page}`, 'aria-current': isSelected ? ('page' as const) : undefined };
+    type === 'previous'
+      ? { 'aria-label': 'Previous page' }
+      : type === 'next'
+        ? { 'aria-label': 'Next page' }
+        : { 'aria-label': `Page ${page}`, 'aria-current': isSelected ? ('page' as const) : undefined };
   return (
     <Button
       {...aria}
       {...props}
       className={composeRenderProps(className, (cn) =>
-        [
+        cx(
           base,
           'relative isolate cursor-default px-8 outline-none transition-[background-color,color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring',
-          isSelected ? 'text-on-color' : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',
+          isSelected
+            ? 'text-on-color'
+            : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',
           cn,
-        ].join(' '),
+        ),
       )}
     >
-      {isSelected && <motion.span layoutId="pagination-current" transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }} aria-hidden className="absolute inset-0 -z-10 rounded-[inherit] bg-accent" />}
+      {isSelected && (
+        <motion.span
+          layoutId="pagination-current"
+          transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
+          aria-hidden
+          className="absolute inset-0 -z-10 rounded-[inherit] bg-accent"
+        />
+      )}
       {type === 'previous' ? <CaretLeft aria-hidden /> : type === 'next' ? <CaretRight aria-hidden /> : page}
     </Button>
   );

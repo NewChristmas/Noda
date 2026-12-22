@@ -1,4 +1,17 @@
-import { Children, createContext, isValidElement, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { DotsSixVertical } from 'lucevias';
 
 export type ResizableOrientation = 'horizontal' | 'vertical';
@@ -87,11 +100,22 @@ function load(id: string | undefined, n: number): { sizes: number[]; collapsed: 
   }
 }
 
-function ResizableGroup({ orientation = 'horizontal', autoSaveId, onResize, children, className = '' }: ResizableProps) {
+function ResizableGroup({
+  orientation = 'horizontal',
+  autoSaveId,
+  onResize,
+  children,
+  className = '',
+}: ResizableProps) {
   const el = useRef<HTMLDivElement>(null);
   const items = Children.toArray(children).filter(isValidElement) as ReactElement<ResizablePanelProps>[];
   const panels = items.filter((c) => c.type === ResizablePanel);
-  const cfg: PanelCfg[] = panels.map((p) => ({ defaultSize: p.props.defaultSize, min: p.props.minSize ?? 10, max: p.props.maxSize ?? 100, collapsible: !!p.props.collapsible }));
+  const cfg: PanelCfg[] = panels.map((p) => ({
+    defaultSize: p.props.defaultSize,
+    min: p.props.minSize ?? 10,
+    max: p.props.maxSize ?? 100,
+    collapsible: !!p.props.collapsible,
+  }));
 
   const initial = () => {
     const fixed = cfg.reduce((s, c) => s + (c.defaultSize ?? 0), 0);
@@ -101,10 +125,13 @@ function ResizableGroup({ orientation = 'horizontal', autoSaveId, onResize, chil
   const [sizes, setSizesState] = useState(initial);
   const [collapsed, setCollapsed] = useState(() => cfg.map(() => false));
   // Restore after mount (before paint), so server and client render the same markup.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: restores the saved layout once, on mount.
   useLayoutEffect(() => {
     const saved = load(autoSaveId, cfg.length);
-    if (saved) { setSizesState(saved.sizes); setCollapsed(saved.collapsed); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (saved) {
+      setSizesState(saved.sizes);
+      setCollapsed(saved.collapsed);
+    }
   }, [autoSaveId]);
   const save = (s: number[], c: boolean[]) => {
     if (!autoSaveId) return;
@@ -124,7 +151,11 @@ function ResizableGroup({ orientation = 'horizontal', autoSaveId, onResize, chil
   const resize = (i: number, from: number[], delta: number) => {
     if (collapsed[i] || collapsed[i + 1]) return;
     const total = from[i] + from[i + 1];
-    const a = clamp(from[i] + delta, Math.max(cfg[i].min, total - cfg[i + 1].max), Math.min(cfg[i].max, total - cfg[i + 1].min));
+    const a = clamp(
+      from[i] + delta,
+      Math.max(cfg[i].min, total - cfg[i + 1].max),
+      Math.min(cfg[i].max, total - cfg[i + 1].min),
+    );
     const next = [...from];
     next[i] = a;
     next[i + 1] = total - a;
@@ -140,22 +171,40 @@ function ResizableGroup({ orientation = 'horizontal', autoSaveId, onResize, chil
   const body = items.map((child, k) => {
     if (child.type === ResizablePanel) p++;
     // A handle belongs to the panel before it.
-    return <Idx.Provider key={child.key ?? k} value={Math.max(p, 0)}>{child}</Idx.Provider>;
+    return (
+      <Idx.Provider key={child.key ?? k} value={Math.max(p, 0)}>
+        {child}
+      </Idx.Provider>
+    );
   });
 
   return (
     <Ctx.Provider value={{ orientation, sizes, collapsed, cfg, el, resize, setSizes, toggle }}>
-      <div ref={el} data-orientation={orientation} className={`flex overflow-hidden rounded-(--shape-resizable-container) border border-secondary bg-primary ${orientation === 'horizontal' ? 'flex-row' : 'flex-col'} ${className}`}>
+      <div
+        ref={el}
+        data-orientation={orientation}
+        className={`flex overflow-hidden rounded-(--shape-resizable-container) border border-secondary bg-primary ${orientation === 'horizontal' ? 'flex-row' : 'flex-col'} ${className}`}
+      >
         {body}
       </div>
     </Ctx.Provider>
   );
 }
 
-const surfaces: Record<ResizableSurface, string> = { primary: 'bg-primary', secondary: 'bg-secondary', tertiary: 'bg-tertiary' };
+const surfaces: Record<ResizableSurface, string> = {
+  primary: 'bg-primary',
+  secondary: 'bg-secondary',
+  tertiary: 'bg-tertiary',
+};
 
 /** A region of the group. */
-export function ResizablePanel({ surface = 'primary', collapsedSize = 0, children, className = '', 'aria-label': label }: ResizablePanelProps) {
+export function ResizablePanel({
+  surface = 'primary',
+  collapsedSize = 0,
+  children,
+  className = '',
+  'aria-label': label,
+}: ResizablePanelProps) {
   const g = useContext(Ctx)!;
   const i = useContext(Idx);
   const isCollapsed = g.collapsed[i];
@@ -173,10 +222,20 @@ export function ResizablePanel({ surface = 'primary', collapsedSize = 0, childre
   );
 }
 
-const lineColor: Record<ResizableHandleVariant, string> = { primary: 'bg-(--border-color-secondary)', secondary: 'bg-(--border-color-primary)', tertiary: 'bg-(--border-color-strong)' };
+const lineColor: Record<ResizableHandleVariant, string> = {
+  primary: 'bg-(--border-color-secondary)',
+  secondary: 'bg-(--border-color-primary)',
+  tertiary: 'bg-(--border-color-strong)',
+};
 
 /** The separator between two panels. Drag it, or use the arrow keys. */
-export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled, disabled, 'aria-label': label }: ResizableHandleProps) {
+export function ResizableHandle({
+  type = 'line',
+  variant = 'primary',
+  isDisabled,
+  disabled,
+  'aria-label': label,
+}: ResizableHandleProps) {
   const g = useContext(Ctx)!;
   const i = useContext(Idx);
   const [dragging, setDragging] = useState(false);
@@ -194,7 +253,11 @@ export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled
     e.currentTarget.setPointerCapture(e.pointerId);
     const rect = g.el.current!.getBoundingClientRect();
     // shortcut: % are taken of the group's length, so a collapsed rail or the 1 px handles shift it by a few px.
-    start.current = { at: pos(e), sizes: g.sizes, weight: g.sizes.reduce((s, v) => s + v, 0) / (row ? rect.width : rect.height) };
+    start.current = {
+      at: pos(e),
+      sizes: g.sizes,
+      weight: g.sizes.reduce((s, v) => s + v, 0) / (row ? rect.width : rect.height),
+    };
     setDragging(true);
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -233,7 +296,9 @@ export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled
     g.resize(i, g.sizes, a.defaultSize - g.sizes[i]);
   };
 
-  const accent = dragging ? 'bg-(--border-color-accent)' : `${lineColor[variant]} group-hover:bg-(--border-color-strong-hover)`;
+  const accent = dragging
+    ? 'bg-(--border-color-accent)'
+    : `${lineColor[variant]} group-hover:bg-(--border-color-strong-hover)`;
   const thick = row ? 'w-1 self-stretch' : 'h-1 w-full';
   const center = 'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
   return (
@@ -257,9 +322,17 @@ export function ResizableHandle({ type = 'line', variant = 'primary', isDisabled
     >
       {/* 8 px hit area around the 1 px line */}
       <span aria-hidden className={`absolute ${row ? 'inset-y-0 -inset-x-4' : 'inset-x-0 -inset-y-4'}`} />
-      {type !== 'handle' && <span aria-hidden className={`absolute inset-0 transition-colors duration-(--duration-fast) motion-reduce:transition-none ${off ? 'bg-(--border-color-disabled)' : accent}`} />}
+      {type !== 'handle' && (
+        <span
+          aria-hidden
+          className={`absolute inset-0 transition-colors duration-(--duration-fast) motion-reduce:transition-none ${off ? 'bg-(--border-color-disabled)' : accent}`}
+        />
+      )}
       {type === 'drag' && (
-        <span aria-hidden className={`${center} grid place-items-center rounded-(--shape-resizable-handle-indicator-drag) bg-primary text-icon-tertiary ring-1 ring-inset ${row ? 'h-20 w-12' : 'h-12 w-20'} ${dragging ? 'ring-(--border-color-accent)' : 'ring-(--border-color-secondary)'}`}>
+        <span
+          aria-hidden
+          className={`${center} grid place-items-center rounded-(--shape-resizable-handle-indicator-drag) bg-primary text-icon-tertiary ring-1 ring-inset ${row ? 'h-20 w-12' : 'h-12 w-20'} ${dragging ? 'ring-(--border-color-accent)' : 'ring-(--border-color-secondary)'}`}
+        >
           <DotsSixVertical className={`size-12 ${row ? '' : 'rotate-90'}`} />
         </span>
       )}

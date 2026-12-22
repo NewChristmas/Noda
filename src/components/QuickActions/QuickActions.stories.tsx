@@ -7,7 +7,13 @@ const meta = {
   component: QuickActions,
   args: { variant: 'tile', 'aria-label': 'Account actions', children: null },
   argTypes: { variant: { control: 'inline-radio', options: ['tile', 'round'] }, children: { control: false } },
-  decorators: [(Story) => <div className="w-[360px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[360px]">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <QuickActions {...args}>
       <QuickAction icon={<Plus />}>Top up</QuickAction>
@@ -37,7 +43,9 @@ export const Disabled: Story = {
   render: (args) => (
     <QuickActions {...args}>
       <QuickAction icon={<Plus />}>Top up</QuickAction>
-      <QuickAction icon={<ArrowUpRight />} isDisabled>Send</QuickAction>
+      <QuickAction icon={<ArrowUpRight />} isDisabled>
+        Send
+      </QuickAction>
       <QuickAction icon={<ArrowsLeftRight />}>Exchange</QuickAction>
     </QuickActions>
   ),

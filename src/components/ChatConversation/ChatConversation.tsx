@@ -30,18 +30,36 @@ const NEAR_BOTTOM = 24;
  * and shows a jump-to-latest button when they scrolled up. The turns sit in a polite `role="log"`.
  * shortcut: "at the bottom" is within 24 px; the content size is watched through its wrapper.
  */
-export function ChatConversation({ children, isEmpty, empty, composer, showScrollButton, initialScroll = 'bottom', isStreaming, className = '', 'aria-label': label = 'Conversation' }: ChatConversationProps) {
+export function ChatConversation({
+  children,
+  isEmpty,
+  empty,
+  composer,
+  showScrollButton,
+  initialScroll = 'bottom',
+  isStreaming,
+  className = '',
+  'aria-label': label = 'Conversation',
+}: ChatConversationProps) {
   const root = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const stick = useRef(initialScroll === 'bottom');
   const [away, setAway] = useState(initialScroll === 'top');
 
-  const scroller = () => root.current?.querySelector<HTMLElement>('[data-chat-scroller]');
-  const toBottom = useCallback((smooth = false) => {
-    const el = scroller();
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-  }, []);
+  const scroller = useCallback(() => root.current?.querySelector<HTMLElement>('[data-chat-scroller]'), []);
+  const toBottom = useCallback(
+    (smooth = false) => {
+      const el = scroller();
+      if (el)
+        el.scrollTo({
+          top: el.scrollHeight,
+          behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto',
+        });
+    },
+    [scroller],
+  );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll to the bottom again when the first message replaces the empty state.
   useEffect(() => {
     if (stick.current) toBottom();
     const ro = new ResizeObserver(() => stick.current && toBottom());
@@ -51,7 +69,10 @@ export function ChatConversation({ children, isEmpty, empty, composer, showScrol
 
   const visible = (showScrollButton ?? away) && !isEmpty;
   return (
-    <div ref={root} className={`flex min-h-0 flex-col overflow-hidden rounded-(--shape-chat-conversation-container) border border-secondary bg-primary ${className}`}>
+    <div
+      ref={root}
+      className={`flex min-h-0 flex-col overflow-hidden rounded-(--shape-chat-conversation-container) border border-secondary bg-primary ${className}`}
+    >
       <div className="relative min-h-0 flex-1">
         <Scroll
           data-chat-scroller=""
@@ -62,9 +83,21 @@ export function ChatConversation({ children, isEmpty, empty, composer, showScrol
             setAway(!stick.current);
           }}
         >
-          <div ref={content} className={`mx-auto flex min-h-full w-full max-w-[760px] flex-col gap-32 px-40 py-24 max-sm:px-16 ${isEmpty ? 'justify-center' : ''}`}>
-            {isEmpty ? empty : (
-              <div role="log" aria-label={label} aria-live="polite" aria-relevant="additions" aria-busy={isStreaming || undefined} className="flex flex-col gap-32">
+          <div
+            ref={content}
+            className={`mx-auto flex min-h-full w-full max-w-[760px] flex-col gap-32 px-40 py-24 max-sm:px-16 ${isEmpty ? 'justify-center' : ''}`}
+          >
+            {isEmpty ? (
+              empty
+            ) : (
+              <div
+                role="log"
+                aria-label={label}
+                aria-live="polite"
+                aria-relevant="additions"
+                aria-busy={isStreaming || undefined}
+                className="flex flex-col gap-32"
+              >
                 {children}
               </div>
             )}

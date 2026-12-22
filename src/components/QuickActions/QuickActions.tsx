@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type QuickActionsVariant = 'tile' | 'round';
 
@@ -16,7 +17,12 @@ export interface QuickActionsProps {
 /** A row of the main actions on a screen: top up, send, exchange. Each action takes an equal share of the width. */
 export function QuickActions({ variant = 'tile', 'aria-label': label, children, className = '' }: QuickActionsProps) {
   return (
-    <div role="group" aria-label={label} data-variant={variant} className={`group/qa grid auto-cols-fr grid-flow-col ${variant === 'tile' ? 'gap-8' : 'gap-4'} ${className}`}>
+    <div
+      role="group"
+      aria-label={label}
+      data-variant={variant}
+      className={`group/qa grid auto-cols-fr grid-flow-col ${variant === 'tile' ? 'gap-8' : 'gap-4'} ${className}`}
+    >
       {children}
     </div>
   );
@@ -34,7 +40,7 @@ export function QuickAction({ icon, children, className = '', ...props }: QuickA
   return (
     <AriaButton
       {...props}
-      className={[
+      className={cx(
         'group/action flex min-w-0 cursor-default flex-col items-center gap-8 text-center outline-none press-scale',
         'transition-[scale,background-color,opacity] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         'data-focus-visible:focus-ring data-disabled:opacity-50',
@@ -43,21 +49,23 @@ export function QuickAction({ icon, children, className = '', ...props }: QuickA
         'group-data-[variant=tile]/qa:data-hovered:bg-state-hover group-data-[variant=tile]/qa:data-pressed:bg-state-pressed',
         'group-data-[variant=round]/qa:rounded-12 group-data-[variant=round]/qa:py-4',
         className,
-      ].join(' ')}
+      )}
     >
       <span
         aria-hidden
-        className={[
+        className={cx(
           'flex shrink-0 items-center justify-center text-icon-primary transition-[translate,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none [&_svg]:size-20',
           'group-data-pressed/action:translate-y-1',
           'group-data-[variant=tile]/qa:size-24',
           'group-data-[variant=round]/qa:size-48 group-data-[variant=round]/qa:rounded-full group-data-[variant=round]/qa:bg-(--quick-action-surface,var(--background-color-secondary))',
           'group-data-[variant=round]/qa:group-data-hovered/action:bg-state-hover group-data-[variant=round]/qa:group-data-pressed/action:bg-state-pressed',
-        ].join(' ')}
+        )}
       >
         {icon}
       </span>
-      <span className="w-full truncate text-p3 font-medium text-primary group-data-disabled/action:text-disabled">{children}</span>
+      <span className="w-full truncate text-p3 font-medium text-primary group-data-disabled/action:text-disabled">
+        {children}
+      </span>
     </AriaButton>
   );
 }

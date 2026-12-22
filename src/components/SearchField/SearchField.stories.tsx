@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SearchField } from './SearchField';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const kbd = <kbd className="rounded-4 bg-tertiary px-4 text-c2 text-secondary">⌘K</kbd>;
 
@@ -13,7 +14,13 @@ const meta = {
     isDisabled: { control: 'boolean' },
     shortcut: { control: false },
   },
-  decorators: [(Story) => <div className="w-320 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SearchField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -26,9 +33,11 @@ export const AllStates: Story = {
   render: (args) => (
     <div className="flex flex-col gap-16">
       {(['filled', 'outline'] as const).flatMap((variant) =>
-        [{}, { defaultValue: 'Coffee' }, { isDisabled: true }, { isDisabled: true, defaultValue: 'Coffee' }].map((s, i) => (
-          <SearchField key={variant + i} {...args} aria-label={`Search ${variant} ${i}`} variant={variant} {...s} />
-        )),
+        [{}, { defaultValue: 'Coffee' }, { isDisabled: true }, { isDisabled: true, defaultValue: 'Coffee' }].map(
+          (s, i) => (
+            <SearchField key={variant + i} {...args} aria-label={`Search ${variant} ${i}`} variant={variant} {...s} />
+          ),
+        ),
       )}
     </div>
   ),
@@ -42,4 +51,16 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+export const SearchFieldInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn(), onSubmit: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('searchbox', { name: 'Search transactions' });
+    await userEvent.type(input, 'coffee{Enter}');
+    await expect(args.onSubmit).toHaveBeenCalledWith('coffee');
+    await userEvent.keyboard('{Escape}');
+    await expect(input).toHaveValue('');
+  },
 };

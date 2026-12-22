@@ -1,6 +1,18 @@
 import { Bar, BarChart as RBarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 import {
-  Chart, ChartDataTable, ChartLegend, DimmedBar, axisTick, chartMargin, gridProps, legendItems, seriesColor, tooltipProps, xAxisProps, yAxisProps, useChartAnimation,
+  Chart,
+  ChartDataTable,
+  ChartLegend,
+  DimmedBar,
+  axisTick,
+  chartMargin,
+  gridProps,
+  legendItems,
+  seriesColor,
+  tooltipProps,
+  xAxisProps,
+  yAxisProps,
+  useChartAnimation,
   type CartesianChartProps,
 } from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
@@ -20,8 +32,21 @@ const gap = 'var(--background-color-primary)';
 
 /** Compares amounts across categories or periods. Bars start at zero; hovering a category dims the other bars to 40%. */
 export function BarChart({
-  data, series: all, xKey = 'x', activeIndex, legend = true, grid = true, label, height, valueFormatter, labelFormatter, tickFormatter, animate, className,
-  layout = 'grouped', orientation = 'vertical',
+  data,
+  series: all,
+  xKey = 'x',
+  activeIndex,
+  legend = true,
+  grid = true,
+  label,
+  height,
+  valueFormatter,
+  labelFormatter,
+  tickFormatter,
+  animate,
+  className,
+  layout = 'grouped',
+  orientation = 'vertical',
 }: BarChartProps) {
   const isAnimationActive = useChartAnimation(animate);
   const series = layout === 'single' ? all.slice(0, 1) : all;
@@ -35,7 +60,9 @@ export function BarChart({
       height={height ?? (horizontal ? data.length * ROW + 32 : 240)}
       className={className}
       legend={legend && <ChartLegend items={legendItems(series, 'square')} />}
-      fallback={<ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />}
+      fallback={
+        <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
+      }
     >
       <RBarChart
         data={data}
@@ -49,7 +76,15 @@ export function BarChart({
         {horizontal ? (
           <>
             <XAxis {...yAxisProps} type="number" tickFormatter={tick} height={24} tickMargin={4} />
-            <YAxis dataKey={xKey} type="category" tickLine={false} axisLine={xAxisProps.axisLine} tick={axisTick} width={88} tickMargin={8} />
+            <YAxis
+              dataKey={xKey}
+              type="category"
+              tickLine={false}
+              axisLine={xAxisProps.axisLine}
+              tick={axisTick}
+              width={88}
+              tickMargin={8}
+            />
           </>
         ) : (
           <>
@@ -57,7 +92,12 @@ export function BarChart({
             <YAxis {...yAxisProps} tickFormatter={tick} />
           </>
         )}
-        <Tooltip {...tooltipProps} cursor={false} defaultIndex={activeIndex} content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />} />
+        <Tooltip
+          {...tooltipProps}
+          cursor={false}
+          defaultIndex={activeIndex}
+          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />}
+        />
         {series.map((s, i) => {
           // Radius 4 at the data end only: every bar when grouped, the top segment when stacked. Stacked segments get a 2 px gap from a surface-colored stroke.
           const round = !stacked || i === last;

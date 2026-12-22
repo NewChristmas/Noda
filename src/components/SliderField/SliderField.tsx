@@ -7,6 +7,7 @@ import {
   SliderTrack,
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
 
 export type SliderFieldSize = 'sm' | 'md' | 'lg';
 
@@ -48,7 +49,18 @@ function tickCount(ticks: boolean | number, min: number, max: number, step: numb
  * A field-sized slider: the label and the value sit inside the field, and the field itself is the track.
  * Drag anywhere or press to jump; the arrow keys move by one step.
  */
-export function SliderField({ label, unit, size = 'md', ticks, detents, className, minValue = 0, maxValue = 100, step: stepProp = 1, ...props }: SliderFieldProps) {
+export function SliderField({
+  label,
+  unit,
+  size = 'md',
+  ticks,
+  detents,
+  className,
+  minValue = 0,
+  maxValue = 100,
+  step: stepProp = 1,
+  ...props
+}: SliderFieldProps) {
   const s = sizes[size];
   const notches = detents && detents >= 2 ? Math.round(detents) : 0;
   const step = notches ? (maxValue - minValue) / (notches - 1) : stepProp;
@@ -89,13 +101,13 @@ export function SliderField({ label, unit, size = 'md', ticks, detents, classNam
           <SliderTrack
             ref={trackRef}
             className={({ isDisabled }) =>
-              [
+              cx(
                 'group/track relative block cursor-ew-resize touch-none select-none overflow-hidden rounded-(--shape-input-container) bg-secondary',
                 'transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                 'has-data-focus-visible:focus-ring',
                 isDisabled ? 'cursor-default bg-state-disabled! opacity-50' : '',
                 count ? 'pb-20' : '',
-              ].join(' ')
+              )
             }
           >
             {/* Fill: from the start to just past the handle. */}
@@ -105,7 +117,10 @@ export function SliderField({ label, unit, size = 'md', ticks, detents, classNam
               style={{ width: `calc(${p} * (100% - var(--inset) * 2) + var(--inset) * 2)` }}
             />
             {notches > 2 && (
-              <div aria-hidden className={`pointer-events-none absolute top-0 inset-x-(--inset) flex items-center ${s.h}`}>
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute top-0 inset-x-(--inset) flex items-center ${s.h}`}
+              >
                 {Array.from({ length: notches - 2 }, (_, i) => {
                   const f = (i + 1) / (notches - 1);
                   const x = s.inset + f * ((trackRef.current?.clientWidth ?? 0) - s.inset * 2);
@@ -130,8 +145,14 @@ export function SliderField({ label, unit, size = 'md', ticks, detents, classNam
                 ))}
               </div>
             )}
-            <div className={`pointer-events-none relative flex items-center justify-between gap-12 ${s.h} ${s.pad} ${s.text}`}>
-              {label && <AriaLabel className="min-w-0 truncate text-secondary"><span ref={labelRef}>{label}</span></AriaLabel>}
+            <div
+              className={`pointer-events-none relative flex items-center justify-between gap-12 ${s.h} ${s.pad} ${s.text}`}
+            >
+              {label && (
+                <AriaLabel className="min-w-0 truncate text-secondary">
+                  <span ref={labelRef}>{label}</span>
+                </AriaLabel>
+              )}
               <span ref={valueRef} className="ml-auto flex shrink-0 items-baseline gap-4">
                 <SliderOutput className="text-primary tabular-nums" />
                 {unit && <span className="text-secondary">{unit}</span>}
@@ -139,14 +160,18 @@ export function SliderField({ label, unit, size = 'md', ticks, detents, classNam
             </div>
             {/* Handle: a thin line at the value. It is the focusable range input. */}
             <div className={`pointer-events-none absolute top-0 inset-x-(--inset) ${s.h}`}>
-              <SliderThumb className={`top-1/2 flex h-full w-12 items-center justify-center outline-none ${notches ? 'transition-[left] duration-(--duration-fast) ease-standard motion-reduce:transition-none' : ''}`}>
+              <SliderThumb
+                className={`top-1/2 flex h-full w-12 items-center justify-center outline-none ${notches ? 'transition-[left] duration-(--duration-fast) ease-standard motion-reduce:transition-none' : ''}`}
+              >
                 {({ isDragging, isFocusVisible }) => (
                   <span
-                    className={[
+                    className={cx(
                       'w-2 rounded-full transition-[background-color,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                       s.line,
-                      isDragging || isFocusVisible ? 'scale-y-125 bg-icon-primary' : 'bg-icon-secondary/50 group-data-hovered/track:bg-icon-secondary',
-                    ].join(' ')}
+                      isDragging || isFocusVisible
+                        ? 'scale-y-125 bg-icon-primary'
+                        : 'bg-icon-secondary/50 group-data-hovered/track:bg-icon-secondary',
+                    )}
                   />
                 )}
               </SliderThumb>

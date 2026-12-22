@@ -7,7 +7,8 @@ import { Button } from '../Button/Button';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Spinner } from '../Spinner/Spinner';
 
-export type ChatToolState = 'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'approval-requested';
+export type ChatToolState =
+  'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'approval-requested';
 
 const statuses: Record<ChatToolState, { label: string; color: BadgeColor }> = {
   'input-streaming': { label: 'Running', color: 'accent' },
@@ -19,7 +20,8 @@ const statuses: Record<ChatToolState, { label: string; color: BadgeColor }> = {
 
 const motion = 'transition-[height,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
 const spring = { '--accordion-spring': SPRING } as CSSProperties;
-const trigger = 'flex w-full cursor-default items-center gap-8 px-8 py-4 text-left text-c1 text-primary outline-none nested-radius data-focus-visible:focus-ring data-hovered:state-hover';
+const trigger =
+  'flex w-full cursor-default items-center gap-8 px-8 py-4 text-left text-c1 text-primary outline-none nested-radius data-focus-visible:focus-ring data-hovered:state-hover';
 
 export interface ChatToolProps {
   /** Figma "Tool name". */
@@ -50,18 +52,36 @@ export interface ChatToolProps {
 const jsonCode = (code: string) => <CodeBlock code={code} language="json" header={false} />;
 
 export function ChatTool({
-  toolName, state = 'output-available', defaultExpanded, isExpanded, onExpandedChange, input, output, errorText,
-  approvalText = <>Allow {toolName} to run with these parameters?</>, onApprove, onReject, renderCode = jsonCode, children, className,
+  toolName,
+  state = 'output-available',
+  defaultExpanded,
+  isExpanded,
+  onExpandedChange,
+  input,
+  output,
+  errorText,
+  approvalText = <>Allow {toolName} to run with these parameters?</>,
+  onApprove,
+  onReject,
+  renderCode = jsonCode,
+  children,
+  className,
 }: ChatToolProps) {
   const { label, color } = statuses[state];
   const approvals = useRef<HTMLDivElement>(null);
   const prev = useRef(state);
   // Figma a11y: when approval is requested, focus moves to Approve (only if the panel is open).
   useEffect(() => {
-    if (state === 'approval-requested' && prev.current !== state) approvals.current?.querySelector<HTMLElement>('[data-approve]')?.focus();
+    if (state === 'approval-requested' && prev.current !== state)
+      approvals.current?.querySelector<HTMLElement>('[data-approve]')?.focus();
     prev.current = state;
   }, [state]);
-  const border = state === 'output-error' ? 'border-status-danger' : state === 'approval-requested' ? 'border-status-warning' : 'border-secondary';
+  const border =
+    state === 'output-error'
+      ? 'border-status-danger'
+      : state === 'approval-requested'
+        ? 'border-status-warning'
+        : 'border-secondary';
   const section = (title: string, body: ReactNode) => (
     <div className="flex flex-col gap-4">
       <span className="text-c1 text-tertiary">{title}</span>
@@ -78,11 +98,20 @@ export function ChatTool({
     >
       <Heading level={3} className="m-0 p-4 [--pad:4px] [--radius-outer:var(--shape-chat-tool-container)]">
         <AriaButton slot="trigger" className={trigger}>
-          <CaretRight aria-hidden className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`} />
+          <CaretRight
+            aria-hidden
+            className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`}
+          />
           <Terminal aria-hidden className="size-16 shrink-0 text-icon-secondary" />
           <span className="min-w-0 flex-1 truncate font-code">{toolName}</span>
           <span aria-live="polite" className="flex">
-            <Badge size="sm" color={color} startContent={state === 'input-streaming' ? <Spinner size={12} aria-label="Running" /> : undefined}>{label}</Badge>
+            <Badge
+              size="sm"
+              color={color}
+              startContent={state === 'input-streaming' ? <Spinner size={12} aria-label="Running" /> : undefined}
+            >
+              {label}
+            </Badge>
           </span>
         </AriaButton>
       </Heading>
@@ -91,13 +120,22 @@ export function ChatTool({
           {input && section('Parameters', renderCode(input, 'Parameters'))}
           {output && section('Result', renderCode(output, 'Result'))}
           {state === 'output-error' && errorText && (
-            <p role="alert" className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 text-status-danger">{errorText}</p>
+            <p
+              role="alert"
+              className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 text-status-danger"
+            >
+              {errorText}
+            </p>
           )}
           {state === 'approval-requested' && (
             <div ref={approvals} className="flex flex-wrap items-center gap-8">
               <p className="m-0 min-w-0 flex-1 text-p3 text-secondary">{approvalText}</p>
-              <Button variant="secondary" size="sm" onPress={onReject}>Reject</Button>
-              <Button size="sm" data-approve onPress={onApprove}>Approve</Button>
+              <Button variant="secondary" size="sm" onPress={onReject}>
+                Reject
+              </Button>
+              <Button size="sm" data-approve onPress={onApprove}>
+                Approve
+              </Button>
             </div>
           )}
           {children}
@@ -119,7 +157,14 @@ export interface ChatToolGroupProps {
 }
 
 /** Consecutive tool calls behind one trigger. */
-export function ChatToolGroup({ title, defaultExpanded, isExpanded, onExpandedChange, children, className }: ChatToolGroupProps) {
+export function ChatToolGroup({
+  title,
+  defaultExpanded,
+  isExpanded,
+  onExpandedChange,
+  children,
+  className,
+}: ChatToolGroupProps) {
   return (
     <AriaDisclosure
       defaultExpanded={defaultExpanded}
@@ -130,7 +175,10 @@ export function ChatToolGroup({ title, defaultExpanded, isExpanded, onExpandedCh
     >
       <Heading level={3} className="m-0 p-4 [--pad:4px] [--radius-outer:var(--shape-chat-tool-container)]">
         <AriaButton slot="trigger" className={trigger.replace('text-c1', 'text-p2')}>
-          <CaretRight aria-hidden className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`} />
+          <CaretRight
+            aria-hidden
+            className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`}
+          />
           <span className="min-w-0 flex-1">{title ?? `Used ${Children.count(children)} tools`}</span>
         </AriaButton>
       </Heading>

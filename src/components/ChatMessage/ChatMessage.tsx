@@ -86,13 +86,21 @@ function ChatMessageRoot({
   const avatarEl = showAvatar === true ? <ChatAvatar /> : showAvatar || null;
   // The first text line is centred on the 32 px avatar: 20 px line + 6 px top (a 44 px user bubble gets the avatar nudged down instead).
   // A leading Chat Tool has a 28 px header row, so it is pulled up 4 px to centre that row instead. Chain of Thought (Trace) has a 20 px row and needs no nudge.
-  const lead = !user && avatarEl && role === 'assistant' ? 'pt-6 [&>:first-child:has(>h3:first-child>button)]:-mt-4' : '';
+  const lead =
+    !user && avatarEl && role === 'assistant' ? 'pt-6 [&>:first-child:has(>h3:first-child>button)]:-mt-4' : '';
 
   const body = error ? (
-    <div role="alert" className="flex items-center gap-8 self-stretch rounded-(--shape-chat-message-error) bg-status-danger-subtle px-12 py-8 text-p3 text-status-danger">
+    <div
+      role="alert"
+      className="flex items-center gap-8 self-stretch rounded-(--shape-chat-message-error) bg-status-danger-subtle px-12 py-8 text-p3 text-status-danger"
+    >
       <WarningCircle aria-hidden className="size-16 shrink-0 text-icon-status-danger" />
       <span className="min-w-0 flex-1">{error}</span>
-      {onRetry && <Button variant="danger-soft" size="sm" onPress={onRetry}>Retry</Button>}
+      {onRetry && (
+        <Button variant="danger-soft" size="sm" onPress={onRetry}>
+          Retry
+        </Button>
+      )}
     </div>
   ) : isLoading ? (
     <div className={`flex h-20 items-center gap-8 box-content ${lead}`}>
@@ -103,7 +111,12 @@ function ChatMessageRoot({
     children != null && (
       <Content className={lead}>
         {children}
-        {isStreaming && <span aria-hidden className="ml-2 inline-block h-16 w-2 translate-y-2 animate-pulse bg-icon-secondary motion-reduce:animate-none" />}
+        {isStreaming && (
+          <span
+            aria-hidden
+            className="ml-2 inline-block h-16 w-2 translate-y-2 animate-pulse bg-icon-secondary motion-reduce:animate-none"
+          />
+        )}
       </Content>
     )
   );
@@ -111,16 +124,26 @@ function ChatMessageRoot({
   const idle = !isStreaming && !isLoading;
   const footer = idle && (timestamp || actions) && (
     <div className={`flex items-center gap-8 ${user ? 'justify-end' : ''}`}>
-      {timestamp && <time dateTime={dateTime} className="text-c2 text-tertiary">{timestamp}</time>}
-      {actions && <div className={actionsOnHover ?? user ? hoverOnlyCls : ''}>{actions}</div>}
+      {timestamp && (
+        <time dateTime={dateTime} className="text-c2 text-tertiary">
+          {timestamp}
+        </time>
+      )}
+      {actions && <div className={(actionsOnHover ?? user) ? hoverOnlyCls : ''}>{actions}</div>}
     </div>
   );
 
   return (
     <RoleCtx.Provider value={role}>
-      <article aria-label={label ?? names[role]} aria-busy={isStreaming || isLoading || undefined} className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}>
+      <article
+        aria-label={label ?? names[role]}
+        aria-busy={isStreaming || isLoading || undefined}
+        className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}
+      >
         {!user && avatarEl && <span className="shrink-0">{avatarEl}</span>}
-        <div className={`flex min-w-0 flex-col gap-8 ${user ? 'max-w-full items-end' : role === 'system' ? 'items-center' : 'flex-1'}`}>
+        <div
+          className={`flex min-w-0 flex-col gap-8 ${user ? 'max-w-full items-end' : role === 'system' ? 'items-center' : 'flex-1'}`}
+        >
           {user && attachments}
           {body}
           {!user && !isLoading && sources}
@@ -137,4 +160,11 @@ const Assistant = (props: Omit<ChatMessageProps, 'role'>) => <ChatMessageRoot {.
 const System = (props: Omit<ChatMessageProps, 'role'>) => <ChatMessageRoot {...props} role="system" />;
 
 /** One turn of a conversation. Put turns in a Chat Conversation (`role="log"`). */
-export const ChatMessage = Object.assign(ChatMessageRoot, { User, Assistant, System, Avatar: ChatAvatar, Content, Actions: ChatMessageActions });
+export const ChatMessage = Object.assign(ChatMessageRoot, {
+  User,
+  Assistant,
+  System,
+  Avatar: ChatAvatar,
+  Content,
+  Actions: ChatMessageActions,
+});

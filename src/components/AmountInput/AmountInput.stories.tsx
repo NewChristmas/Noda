@@ -1,13 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { AmountInput } from './AmountInput';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Forms/Amount Input',
   component: AmountInput,
-  args: { 'aria-label': 'Amount', prefix: '$', defaultValue: '', locale: 'en-US', maxFractionDigits: 2, maxFontSize: 64, minFontSize: 24 },
+  args: {
+    'aria-label': 'Amount',
+    prefix: '$',
+    defaultValue: '',
+    locale: 'en-US',
+    maxFractionDigits: 2,
+    maxFontSize: 64,
+    minFontSize: 24,
+  },
   argTypes: { prefix: { control: 'text' }, suffix: { control: 'text' } },
-  decorators: [(Story) => <div className="w-320"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-320">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof AmountInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -29,5 +44,16 @@ export const Controlled: Story = {
         <span className="text-p3 text-tertiary">value = "{value}"</span>
       </div>
     );
+  },
+};
+
+export const AmountInputInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Amount' });
+    await userEvent.type(input, '1250.567');
+    await expect(args.onChange).toHaveBeenLastCalledWith('1250.56');
+    await expect(input).toHaveValue('1,250.56');
   },
 };

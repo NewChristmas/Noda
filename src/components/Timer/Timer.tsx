@@ -44,7 +44,15 @@ export function formatClock(total: number) {
  * role reads the remaining time on request, without announcing every second.
  */
 export function Timer({
-  duration, autoStart = false, onComplete, hideControls, running: runningProp, onRunningChange, size = 'lg', 'aria-label': label = 'Time left', className,
+  duration,
+  autoStart = false,
+  onComplete,
+  hideControls,
+  running: runningProp,
+  onRunningChange,
+  size = 'lg',
+  'aria-label': label = 'Time left',
+  className,
 }: TimerProps) {
   const [runningState, setRunningState] = useState(autoStart);
   const running = runningProp ?? runningState;
@@ -54,10 +62,13 @@ export function Timer({
   const done = useRef(onComplete);
   done.current = onComplete;
 
-  const setRunning = useCallback((r: boolean) => {
-    if (runningProp === undefined) setRunningState(r);
-    onRunningChange?.(r);
-  }, [runningProp, onRunningChange]);
+  const setRunning = useCallback(
+    (r: boolean) => {
+      if (runningProp === undefined) setRunningState(r);
+      onRunningChange?.(r);
+    },
+    [runningProp, onRunningChange],
+  );
 
   useEffect(() => {
     if (!running) {
@@ -101,7 +112,14 @@ export function Timer({
             icon={running ? <Pause /> : <Play />}
             onPress={() => setRunning(!running)}
           />
-          <IconButton size="sm" variant="secondary" aria-label="Reset" icon={<ArrowCounterClockwise />} isDisabled={left === duration && !running} onPress={reset} />
+          <IconButton
+            size="sm"
+            variant="secondary"
+            aria-label="Reset"
+            icon={<ArrowCounterClockwise />}
+            isDisabled={left === duration && !running}
+            onPress={reset}
+          />
         </div>
       )}
     </div>

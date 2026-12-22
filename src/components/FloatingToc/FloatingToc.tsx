@@ -42,7 +42,18 @@ const indent = { 1: 'pl-8', 2: 'pl-20', 3: 'pl-32' };
 
 /** Figma Floating TOC: a column of bars that opens into a list of the page sections. Fixed to the screen edge by default; `strategy="absolute"` keeps it inside its own box, `align` moves it along the edge. */
 export function FloatingToc({
-  items, placement = 'right', open: openProp, defaultOpen = false, onOpenChange, triggerMode = 'hover', heading = 'Contents', 'aria-label': label = 'Table of contents', activeId, align = 'center', strategy = 'fixed', className,
+  items,
+  placement = 'right',
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  triggerMode = 'hover',
+  heading = 'Contents',
+  'aria-label': label = 'Table of contents',
+  activeId,
+  align = 'center',
+  strategy = 'fixed',
+  className,
 }: FloatingTocProps) {
   const [openState, setOpenState] = useState(defaultOpen);
   const open = openProp ?? openState;
@@ -54,11 +65,15 @@ export function FloatingToc({
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
   const timer = useRef<number>(undefined);
-  const setOpen = (o: boolean) => { setOpenState(o); onOpenChange?.(o); };
+  const setOpen = (o: boolean) => {
+    setOpenState(o);
+    onOpenChange?.(o);
+  };
   const left = placement === 'left';
 
   // The section in the upper part of the viewport is active. IntersectionObserver, no scroll listeners.
   const ids = items.map((i) => i.id).join();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
   useEffect(() => {
     const inView = new Set<string>();
     const io = new IntersectionObserver(
@@ -68,7 +83,8 @@ export function FloatingToc({
           else {
             inView.delete(e.target.id);
             // Scrolling up past a heading: the previous section becomes active.
-            if (!inView.size && e.boundingClientRect.top > (e.rootBounds?.top ?? 0)) setSeen(items[Math.max(0, items.findIndex((i) => i.id === e.target.id) - 1)]?.id);
+            if (!inView.size && e.boundingClientRect.top > (e.rootBounds?.top ?? 0))
+              setSeen(items[Math.max(0, items.findIndex((i) => i.id === e.target.id) - 1)]?.id);
           }
         }
         const first = items.find((i) => inView.has(i.id));
@@ -76,13 +92,16 @@ export function FloatingToc({
       },
       { rootMargin: '0px 0px -60% 0px' },
     );
-    for (const i of items) { const el = document.getElementById(i.id); if (el) io.observe(el); }
+    for (const i of items) {
+      const el = document.getElementById(i.id);
+      if (el) io.observe(el);
+    }
     return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
   }, [ids]);
 
   // How far the reader is through the active section (0–1): the active bar fills with it, so the TOC moves with every scroll.
   const [progress, setProgress] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
   useEffect(() => {
     let raf = 0;
     const measure = () => {
@@ -97,25 +116,45 @@ export function FloatingToc({
       const i = items.findIndex((x) => x.id === (activeId ?? seenRef.current));
       const top = els[i]?.getBoundingClientRect().top;
       if (top === undefined) return;
-      const end = els[i + 1]?.getBoundingClientRect().top ?? top + Math.max(1, (sc?.scrollHeight ?? document.documentElement.scrollHeight) - ((sc?.scrollTop ?? scrollY) + (top - box.top)));
+      const end =
+        els[i + 1]?.getBoundingClientRect().top ??
+        top +
+          Math.max(
+            1,
+            (sc?.scrollHeight ?? document.documentElement.scrollHeight) -
+              ((sc?.scrollTop ?? scrollY) + (top - box.top)),
+          );
       setProgress(Math.min(1, Math.max(0, (line - top) / Math.max(1, end - top))));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
     addEventListener('scroll', onScroll, { capture: true, passive: true });
     addEventListener('resize', onScroll);
     onScroll();
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', onScroll, { capture: true }); removeEventListener('resize', onScroll); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` stands for `items`
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onScroll);
+    };
   }, [ids, activeId]);
 
-  const schedule = (o: boolean, ms: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(o), ms); };
-  const mouse = (fn: () => void) => (e: React.PointerEvent) => { if (triggerMode === 'hover' && e.pointerType === 'mouse') fn(); };
+  const schedule = (o: boolean, ms: number) => {
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(o), ms);
+  };
+  const mouse = (fn: () => void) => (e: React.PointerEvent) => {
+    if (triggerMode === 'hover' && e.pointerType === 'mouse') fn();
+  };
 
   const links = () => [...(root.current?.querySelectorAll<HTMLElement>('a[href]:not([aria-disabled])') ?? [])];
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
     if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     el.focus({ preventScroll: true });
   };
@@ -129,9 +168,13 @@ export function FloatingToc({
       onPointerEnter={mouse(() => schedule(true, 200))}
       onPointerLeave={mouse(() => schedule(false, 300))}
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) { setOpen(false); root.current?.querySelector('button')?.focus(); }
+        if (e.key === 'Escape' && open) {
+          setOpen(false);
+          root.current?.querySelector('button')?.focus();
+        }
         if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open) {
-          const l = links(); const i = l.indexOf(document.activeElement as HTMLElement);
+          const l = links();
+          const i = l.indexOf(document.activeElement as HTMLElement);
           l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length]?.focus();
           e.preventDefault();
         }
@@ -146,7 +189,8 @@ export function FloatingToc({
           clearTimeout(timer.current);
           setOpen(!open);
           // Keyboard: move into the list once it is visible.
-          if (!open && (e.pointerType === 'keyboard' || e.pointerType === 'virtual')) setTimeout(() => (root.current?.querySelector<HTMLElement>('a[aria-current]') ?? links()[0])?.focus(), 50);
+          if (!open && (e.pointerType === 'keyboard' || e.pointerType === 'virtual'))
+            setTimeout(() => (root.current?.querySelector<HTMLElement>('a[aria-current]') ?? links()[0])?.focus(), 50);
         }}
         className={`flex w-32 cursor-pointer flex-col gap-12 rounded-(--shape-floating-toc-trigger-container) px-4 py-8 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
       >
@@ -156,10 +200,17 @@ export function FloatingToc({
             key={i.id}
             aria-hidden
             className={`relative h-2 overflow-hidden rounded-2 transition-[width,background-color] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${
-              i.id === active ? 'w-24 bg-(--border-color-strong)' : `${barWidth[i.level ?? 1]} ${idx < activeIndex ? 'bg-(--color-icon-secondary)' : 'bg-(--border-color-strong)'}`
+              i.id === active
+                ? 'w-24 bg-(--border-color-strong)'
+                : `${barWidth[i.level ?? 1]} ${idx < activeIndex ? 'bg-(--color-icon-secondary)' : 'bg-(--border-color-strong)'}`
             }`}
           >
-            {i.id === active && <span className={`absolute inset-y-0 bg-accent ${left ? 'left-0' : 'right-0'}`} style={{ width: `${Math.max(12, progress * 100)}%` }} />}
+            {i.id === active && (
+              <span
+                className={`absolute inset-y-0 bg-accent ${left ? 'left-0' : 'right-0'}`}
+                style={{ width: `${Math.max(12, progress * 100)}%` }}
+              />
+            )}
           </span>
         ))}
       </AriaButton>

@@ -97,11 +97,20 @@ export const Scrolling: Story = {
     <div className="w-240">
       <Tabs {...args}>
         <TabList aria-label="Many tabs">
-          {['Overview', 'Accounts', 'Cards', 'Deposits', 'Loans', 'Insurance', 'Investments'].map((t) => <Tab key={t} id={t} title={t} />)}
+          {['Overview', 'Accounts', 'Cards', 'Deposits', 'Loans', 'Insurance', 'Investments'].map((t) => (
+            <Tab key={t} id={t} title={t} />
+          ))}
         </TabList>
       </Tabs>
     </div>
   ),
 };
 
-export const Disabled: Story = { render: (args) => <Tabs {...args} isDisabled>{list}{panels}</Tabs> };
+export const Disabled: Story = {
+  render: (args) => (
+    <Tabs {...args} isDisabled>
+      {list}
+      {panels}
+    </Tabs>
+  ),
+};

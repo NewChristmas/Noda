@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react';
 import { Dialog, type ModalOverlayProps } from 'react-aria-components';
-import { ModalBody, ModalContainer, ModalHeader, ModalOverlay, ModalTrigger, type ModalHeaderProps } from '../Modal/Modal';
+import {
+  ModalBody,
+  ModalContainer,
+  ModalHeader,
+  ModalOverlay,
+  ModalTrigger,
+  type ModalHeaderProps,
+} from '../Modal/Modal';
 
 export { ModalTrigger as DrawerTrigger };
 
@@ -21,7 +28,8 @@ const place: Record<DrawerPlacement, { layout: string; from: string }> = {
 const width: Record<DrawerSize, string> = { sm: 'max-w-320', md: 'max-w-400', lg: 'max-w-560' };
 
 // Slide from the edge; under reduced motion only the opacity fades.
-const slide = 'transition-[opacity,translate] duration-(--duration-medium) ease-enter data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0';
+const slide =
+  'transition-[opacity,translate] duration-(--duration-medium) ease-enter data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0';
 
 export interface DrawerProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
   /** Figma "Placement": the side it slides in from. */
@@ -36,11 +44,23 @@ export interface DrawerProps extends Omit<ModalOverlayProps, 'children' | 'class
 }
 
 /** Figma Drawer: a panel sliding in from an edge. Compose with `DrawerHeader`, `DrawerBody`, `DrawerFooter`. */
-export function Drawer({ placement = 'right', size = 'md', className, children, 'aria-label': ariaLabel, ...props }: DrawerProps) {
+export function Drawer({
+  placement = 'right',
+  size = 'md',
+  className,
+  children,
+  'aria-label': ariaLabel,
+  ...props
+}: DrawerProps) {
   const p = place[placement];
   return (
     <ModalOverlay isDismissable {...props} layout={p.layout}>
-      <ModalContainer size="none" shape="rounded-[min(var(--shape-drawer-container),32px)]" motion={`${slide} ${p.from}`} className={`${width[size]} h-full ${className ?? ''}`}>
+      <ModalContainer
+        size="none"
+        shape="rounded-[min(var(--shape-drawer-container),32px)]"
+        motion={`${slide} ${p.from}`}
+        className={`${width[size]} h-full ${className ?? ''}`}
+      >
         <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
           {children}
         </Dialog>
@@ -51,7 +71,11 @@ export function Drawer({ placement = 'right', size = 'md', className, children, 
 
 /** Figma "Title" · "Close". Same props as `ModalHeader`. */
 export function DrawerHeader(props: ModalHeaderProps) {
-  return <div className="px-24 pt-24 pb-16"><ModalHeader {...props} /></div>;
+  return (
+    <div className="px-24 pt-24 pb-16">
+      <ModalHeader {...props} />
+    </div>
+  );
 }
 
 /** Figma "Slot": any content; scrolls. */

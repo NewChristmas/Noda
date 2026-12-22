@@ -27,7 +27,13 @@ const meta = {
     tone: { control: 'inline-radio', options: ['neutral', 'success', 'danger'] },
     chartData: { control: false },
   },
-  decorators: [(Story) => <div className="w-[400px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[400px]">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BalanceCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -36,7 +42,12 @@ export const Playground: Story = {};
 
 export const WithActions: Story = {
   render: (args) => (
-    <BalanceCard {...args} trend={<TrendChip size="sm">3.6%</TrendChip>} caption="this week" headerEnd={<CurrencySelect size="sm" variant="ghost" defaultValue="USD" aria-label="Balance currency" />}>
+    <BalanceCard
+      {...args}
+      trend={<TrendChip size="sm">3.6%</TrendChip>}
+      caption="this week"
+      headerEnd={<CurrencySelect size="sm" variant="ghost" defaultValue="USD" aria-label="Balance currency" />}
+    >
       <QuickActions aria-label="Account actions">
         <QuickAction icon={<Plus />}>Top up</QuickAction>
         <QuickAction icon={<ArrowUpRight />}>Send</QuickAction>

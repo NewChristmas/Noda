@@ -1,8 +1,14 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Input as AriaInput, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
+import {
+  Input as AriaInput,
+  TextField as AriaTextField,
+  type TextFieldProps as AriaTextFieldProps,
+} from 'react-aria-components';
 import { RollingText } from '../NumberValue/RollingText';
+import { cx } from '../../utils/cx';
 
-export interface AmountInputProps extends Omit<AriaTextFieldProps, 'value' | 'defaultValue' | 'onChange' | 'children' | 'type' | 'inputMode'> {
+export interface AmountInputProps
+  extends Omit<AriaTextFieldProps, 'value' | 'defaultValue' | 'onChange' | 'children' | 'type' | 'inputMode'> {
   /** The amount as a plain decimal string with a dot: "1234.5". Empty string = no amount. */
   value?: string;
   defaultValue?: string;
@@ -30,13 +36,23 @@ export interface AmountInputProps extends Omit<AriaTextFieldProps, 'value' | 'de
  * Turns typed text into a plain decimal string: drops group separators, keeps one decimal separator
  * (the locale's one or "."), trims leading zeros and extra fraction digits. `"1,234.5"` → `"1234.5"`.
  */
-export function normalizeAmount(raw: string, maxFractionDigits = 2, { group = ',', decimal = '.' }: { group?: string; decimal?: string } = {}) {
+export function normalizeAmount(
+  raw: string,
+  maxFractionDigits = 2,
+  { group = ',', decimal = '.' }: { group?: string; decimal?: string } = {},
+) {
   let s = raw.split(group).join('').replace(/\s/g, '');
   if (decimal !== '.') s = s.split(decimal).join('.');
   s = s.replace(/[^\d.]/g, '');
   const sep = s.indexOf('.');
   let int = (sep < 0 ? s : s.slice(0, sep)).replace(/\D/g, '');
-  let frac = sep < 0 ? null : s.slice(sep + 1).replace(/\D/g, '').slice(0, maxFractionDigits);
+  let frac =
+    sep < 0
+      ? null
+      : s
+          .slice(sep + 1)
+          .replace(/\D/g, '')
+          .slice(0, maxFractionDigits);
   if (maxFractionDigits === 0) frac = null;
   int = int.replace(/^0+(?=\d)/, '');
   if (frac !== null && int === '') int = '0';
@@ -45,7 +61,10 @@ export function normalizeAmount(raw: string, maxFractionDigits = 2, { group = ',
 
 function separators(locale?: string) {
   const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
-  return { group: parts.find((p) => p.type === 'group')?.value ?? ',', decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.' };
+  return {
+    group: parts.find((p) => p.type === 'group')?.value ?? ',',
+    decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.',
+  };
 }
 
 /**
@@ -54,11 +73,24 @@ function separators(locale?: string) {
  * paste and screen readers work as usual.
  */
 export function AmountInput({
-  value: valueProp, defaultValue = '', onChange, prefix, suffix, locale, maxFractionDigits = 2, maxFontSize = 64, minFontSize = 24,
-  placeholder = '0', align = 'center', className, ...props
+  value: valueProp,
+  defaultValue = '',
+  onChange,
+  prefix,
+  suffix,
+  locale,
+  maxFractionDigits = 2,
+  maxFontSize = 64,
+  minFontSize = 24,
+  placeholder = '0',
+  align = 'center',
+  className,
+  ...props
 }: AmountInputProps) {
   const sep = useMemo(() => separators(locale), [locale]);
-  const [inner, setInner] = useState(() => normalizeAmount(defaultValue, maxFractionDigits, { group: '', decimal: '.' }));
+  const [inner, setInner] = useState(() =>
+    normalizeAmount(defaultValue, maxFractionDigits, { group: '', decimal: '.' }),
+  );
   const value = valueProp ?? inner;
   const display = useMemo(() => {
     if (!value) return '';
@@ -71,12 +103,15 @@ export function AmountInput({
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const [fontSize, setFontSize] = useState(maxFontSize);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refit the font size whenever the shown text changes.
   useLayoutEffect(() => {
     const fit = () => {
       if (!box.current || !probe.current) return;
       const available = box.current.clientWidth;
       const needed = probe.current.scrollWidth;
-      setFontSize(Math.max(minFontSize, Math.min(maxFontSize, needed ? (maxFontSize * available) / needed : maxFontSize)));
+      setFontSize(
+        Math.max(minFontSize, Math.min(maxFontSize, needed ? (maxFontSize * available) / needed : maxFontSize)),
+      );
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -107,11 +142,19 @@ export function AmountInput({
     >
       <div ref={box} className="relative w-full overflow-hidden rounded-8 has-data-focus-visible:focus-ring">
         {/* Invisible copy at the largest size: the width the number would need. */}
-        <span ref={probe} aria-hidden className="invisible absolute top-0 left-0 inline-flex font-heading whitespace-pre tabular-nums" style={{ fontSize: maxFontSize }}>
+        <span
+          ref={probe}
+          aria-hidden
+          className="invisible absolute top-0 left-0 inline-flex font-heading whitespace-pre tabular-nums"
+          style={{ fontSize: maxFontSize }}
+        >
           {row(display || placeholder)}
         </span>
         <div
-          className={`flex items-baseline ${align === 'start' ? 'justify-start' : 'justify-center'} font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none`}
+          className={cx(
+            'flex items-baseline font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none',
+            align === 'start' ? 'justify-start' : 'justify-center',
+          )}
           style={{ fontSize }}
         >
           {row(

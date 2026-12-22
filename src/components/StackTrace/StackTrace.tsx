@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react';
 import { FileCode, Stack, XCircle } from 'lucevias';
-import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from '../Trace/Trace';
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '../Trace/Trace';
 
 export interface StackFrame {
   /** Function name, for example `formatInvoice`. */
@@ -30,7 +38,8 @@ export interface StackTraceProps {
 
 const frameText = (f: StackFrame) => (f.fn ? `at ${f.fn} (${where(f, true)})` : `at ${where(f, true)}`);
 const isFramework = (f: StackFrame) => f.file.includes('node_modules');
-const where = (f: StackFrame, withColumn = false) => `${f.file}${f.line != null ? `:${f.line}` : ''}${withColumn && f.line != null && f.column != null ? `:${f.column}` : ''}`;
+const where = (f: StackFrame, withColumn = false) =>
+  `${f.file}${f.line != null ? `:${f.line}` : ''}${withColumn && f.line != null && f.column != null ? `:${f.column}` : ''}`;
 /** Mono: error and frames are 12 px, 16 px line height. */
 const code = 'font-code text-[12px]/16px';
 
@@ -44,7 +53,15 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
         <TraceTitle>{f.fn ? `${f.fn} in ${where(f)}` : where(f)}</TraceTitle>
       </TraceLine>
     );
-    return f.href ? <a key={i} href={f.href}>{line}</a> : <button key={i} type="button" onClick={() => onFrameClick?.(f)} className="text-left">{line}</button>;
+    return f.href ? (
+      <a key={i} href={f.href}>
+        {line}
+      </a>
+    ) : (
+      <button key={i} type="button" onClick={() => onFrameClick?.(f)} className="text-left">
+        {line}
+      </button>
+    );
   };
   return (
     <Trace>
@@ -53,13 +70,25 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
             <TraceLine>
-              <TraceIcon><Stack /></TraceIcon>
-              <TraceTitle>{framework.length} framework {framework.length === 1 ? 'frame' : 'frames'}</TraceTitle>
+              <TraceIcon>
+                <Stack />
+              </TraceIcon>
+              <TraceTitle>
+                {framework.length} framework {framework.length === 1 ? 'frame' : 'frames'}
+              </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
-            <ol tabIndex={0} aria-label="Framework frames" className={`m-0 list-none overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring font-code text-[12px]/20px text-secondary`}>
-              {framework.map((f, i) => <li key={i} className="w-max min-w-full whitespace-pre">{frameText(f)}</li>)}
+            <ol
+              tabIndex={0}
+              aria-label="Framework frames"
+              className={`m-0 list-none overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring font-code text-[12px]/20px text-secondary`}
+            >
+              {framework.map((f, i) => (
+                <li key={i} className="w-max min-w-full whitespace-pre">
+                  {frameText(f)}
+                </li>
+              ))}
             </ol>
           </TraceCollapsibleContent>
         </TraceCollapsible>
@@ -69,19 +98,35 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
 }
 
 /** A failed tool call: an error Trace line that opens to the full error and its stack frames. */
-export function StackTrace({ frames, error, layout = 'list', open, defaultOpen, onOpenChange, onFrameClick, className }: StackTraceProps) {
+export function StackTrace({
+  frames,
+  error,
+  layout = 'list',
+  open,
+  defaultOpen,
+  onOpenChange,
+  onFrameClick,
+  className,
+}: StackTraceProps) {
   return (
     <Trace className={className}>
       <TraceCollapsible open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
-            <TraceIcon><XCircle /></TraceIcon>
+            <TraceIcon>
+              <XCircle />
+            </TraceIcon>
             <TraceTitle>Failed: {error}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
           {layout === 'list' ? (
-            <div tabIndex={0} aria-label="Stack trace" role="group" className={`flex flex-col gap-8 overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring ${code}`}>
+            <div
+              tabIndex={0}
+              aria-label="Stack trace"
+              role="group"
+              className={`flex flex-col gap-8 overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring ${code}`}
+            >
               <p className="m-0 w-max min-w-full whitespace-pre text-status-danger">{error}</p>
               <ol className="m-0 w-max min-w-full list-none p-0">
                 {frames.map((f, i) => (

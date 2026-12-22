@@ -38,7 +38,13 @@ const meta = {
     onChange: { control: false },
   },
   parameters: { layout: 'padded' },
-  decorators: [(Story) => <div className="w-640 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-640 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof RichTextEditor>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -46,19 +52,40 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 /** Compact, fully visible version for the docs Hero. */
-export const Preview: Story = { args: { defaultValue: '<h3>Features</h3><p>A composable editor with a toolbar, menus and shortcuts.</p>', minHeight: 64 } };
+export const Preview: Story = {
+  args: {
+    defaultValue: '<h3>Features</h3><p>A composable editor with a toolbar, menus and shortcuts.</p>',
+    minHeight: 64,
+  },
+};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Empty: Story = { args: { defaultValue: '' } };
 export const Disabled: Story = { args: { isDisabled: true } };
 export const ReadOnly: Story = { args: { isReadOnly: true, footerText: undefined } };
 export const OverLimit: Story = { args: { maxLength: 100, defaultValue: sample } };
 export const Invalid: Story = {
-  args: { isInvalid: true, isRequired: true, defaultValue: '', errorMessage: 'Write a description before saving.', description: 'Shown on the public page.' },
+  args: {
+    isInvalid: true,
+    isRequired: true,
+    defaultValue: '',
+    errorMessage: 'Write a description before saving.',
+    description: 'Shown on the public page.',
+  },
 };
 export const Compact: Story = {
-  args: { toolbar: false, footer: false, minHeight: 80, label: undefined, 'aria-label': 'Comment', placeholder: 'Write a comment… select text to format', defaultValue: '' },
+  args: {
+    toolbar: false,
+    footer: false,
+    minHeight: 80,
+    label: undefined,
+    'aria-label': 'Comment',
+    placeholder: 'Write a comment… select text to format',
+    defaultValue: '',
+  },
 };
-export const WithFloatingMenu: Story = { args: { floatingMenu: true, defaultValue: '<p>Start a new line to see the insert menu.</p><p></p>' } };
+export const WithFloatingMenu: Story = {
+  args: { floatingMenu: true, defaultValue: '<p>Start a new line to see the insert menu.</p><p></p>' },
+};
 
 /** `value` and `onChange` carry HTML, ready to store or render. */
 export const Controlled: Story = {
@@ -67,7 +94,12 @@ export const Controlled: Story = {
     return (
       <div className="flex flex-col gap-12">
         <RichTextEditor {...args} value={html} onChange={setHtml} />
-        <pre className="overflow-auto rounded-12 bg-secondary p-12 font-code text-c1 text-secondary" aria-label="HTML output">{html}</pre>
+        <pre
+          className="overflow-auto rounded-12 bg-secondary p-12 font-code text-c1 text-secondary"
+          aria-label="HTML output"
+        >
+          {html}
+        </pre>
       </div>
     );
   },

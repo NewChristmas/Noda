@@ -28,7 +28,15 @@ const H = 160;
 const defaults = [2, 0, 3, 5].map(seriesColor);
 
 /** Conversion funnel in a Chart Card. */
-export function FunnelChartCard({ steps, shape = 'eased', mono = false, tiles, chartLabel, style, ...card }: FunnelChartCardProps) {
+export function FunnelChartCard({
+  steps,
+  shape = 'eased',
+  mono = false,
+  tiles,
+  chartLabel,
+  style,
+  ...card
+}: FunnelChartCardProps) {
   const n = steps.length;
   const w = W / n;
   const hs = steps.map((s) => (s.value / steps[0].value) * (H - 12));
@@ -41,29 +49,78 @@ export function FunnelChartCard({ steps, shape = 'eased', mono = false, tiles, c
     const c = H / 2;
     const a = hs[i] / 2;
     const b = (hs[i + 1] ?? hs[i]) / 2;
-    const edge = (s: 1 | -1) => (shape === 'eased' ? `${x0 + w * 0.5},${c - s * a} C${x0 + w * 0.8},${c - s * a} ${x0 + w * 0.7},${c - s * b} ${x1},${c - s * b}` : `${x1},${c - s * b}`);
-    const back = shape === 'eased' ? `${x1},${c + b} C${x0 + w * 0.7},${c + b} ${x0 + w * 0.8},${c + a} ${x0 + w * 0.5},${c + a} L${x0},${c + a}` : `${x1},${c + b} L${x0},${c + a}`;
+    const edge = (s: 1 | -1) =>
+      shape === 'eased'
+        ? `${x0 + w * 0.5},${c - s * a} C${x0 + w * 0.8},${c - s * a} ${x0 + w * 0.7},${c - s * b} ${x1},${c - s * b}`
+        : `${x1},${c - s * b}`;
+    const back =
+      shape === 'eased'
+        ? `${x1},${c + b} C${x0 + w * 0.7},${c + b} ${x0 + w * 0.8},${c + a} ${x0 + w * 0.5},${c + a} L${x0},${c + a}`
+        : `${x1},${c + b} L${x0},${c + a}`;
     return `M${x0},${c - a} L${edge(1)} L${back} Z`;
   };
   const rows = steps.map((s) => ({ name: s.name, value: s.value, share: pct(s) }));
   return (
     <ChartCard {...card} style={{ width: 672, ...style }}>
       <div className="relative w-full" style={{ height: H }}>
-        <svg role="img" aria-label={chartLabel} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-hidden">
-          {shape === 'eased' && [24, 12].map((sw, k) => (
-            <g key={sw} fill="none" strokeWidth={sw} strokeLinejoin="round" opacity={k ? 0.16 : 0.1}>
-              {steps.map((_, i) => <path key={i} d={path(i)} stroke={fill(i)} vectorEffect="non-scaling-stroke" />)}
-            </g>
+        <svg
+          role="img"
+          aria-label={chartLabel}
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full overflow-hidden"
+        >
+          {shape === 'eased' &&
+            [24, 12].map((sw, k) => (
+              <g key={sw} fill="none" strokeWidth={sw} strokeLinejoin="round" opacity={k ? 0.16 : 0.1}>
+                {steps.map((_, i) => (
+                  <path key={i} d={path(i)} stroke={fill(i)} vectorEffect="non-scaling-stroke" />
+                ))}
+              </g>
+            ))}
+          {steps.map((_, i) => (
+            <path key={i} d={path(i)} fill={fill(i)} />
           ))}
-          {steps.map((_, i) => <path key={i} d={path(i)} fill={fill(i)} />)}
-          {steps.slice(1).map((_, i) => <line key={i} x1={(i + 1) * w} x2={(i + 1) * w} y1={0} y2={H} stroke="var(--background-color-secondary)" strokeWidth={2} vectorEffect="non-scaling-stroke" />)}
+          {steps.slice(1).map((_, i) => (
+            <line
+              key={i}
+              x1={(i + 1) * w}
+              x2={(i + 1) * w}
+              y1={0}
+              y2={H}
+              stroke="var(--background-color-secondary)"
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
         </svg>
         {steps.map((s, i) => (
-          <span key={i} aria-hidden className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary px-6 text-c2 font-medium text-primary shadow-1" style={{ left: `${((i + 0.5) / n) * 100}%` }}>{pct(s)}</span>
+          <span
+            key={i}
+            aria-hidden
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary px-6 text-c2 font-medium text-primary shadow-1"
+            style={{ left: `${((i + 0.5) / n) * 100}%` }}
+          >
+            {pct(s)}
+          </span>
         ))}
-        <ChartDataTable caption={chartLabel} data={rows} xKey="name" xLabel="Step" series={[{ key: 'value', name: 'Value' }, { key: 'share', name: 'Share of first step' }]} />
+        <ChartDataTable
+          caption={chartLabel}
+          data={rows}
+          xKey="name"
+          xLabel="Step"
+          series={[
+            { key: 'value', name: 'Value' },
+            { key: 'share', name: 'Share of first step' },
+          ]}
+        />
       </div>
-      <ChartCardTiles tiles={(tiles ?? steps.map((s) => ({ label: s.name, value: s.value.toLocaleString('en') }))).map((x, i) => ({ ...x, color: fill(i) }))} />
+      <ChartCardTiles
+        tiles={(tiles ?? steps.map((s) => ({ label: s.name, value: s.value.toLocaleString('en') }))).map((x, i) => ({
+          ...x,
+          color: fill(i),
+        }))}
+      />
     </ChartCard>
   );
 }

@@ -1,4 +1,16 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react';
 import {
   GridList,
   GridListItem,
@@ -12,6 +24,7 @@ import { DotsSixVertical, DotsThree } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { RadioIndicator } from '../Radio/Radio';
+import { cx } from '../../utils/cx';
 
 export type ListViewVariant = 'default' | 'secondary';
 
@@ -33,7 +46,13 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
   className?: string;
 }
 
-interface DragState { key: Key; from: number; to: number; offset: number; rows: { key: Key; top: number; height: number }[] }
+interface DragState {
+  key: Key;
+  from: number;
+  to: number;
+  offset: number;
+  rows: { key: Key; top: number; height: number }[];
+}
 
 interface ReorderContextValue {
   register: (key: Key, el: HTMLElement | null) => void;
@@ -52,7 +71,12 @@ const LIFT = 1.03;
  * Figma List View. `selectionMode` gives "Selection" (none shows no control, single a radio, multiple a checkbox),
  * `selectedKeys` "Selected" and `disabledKeys` "State = disabled". Put `ListView.Item` inside.
  */
-export function ListView<T extends object>({ variant = 'default', className = '', onReorder, ...props }: ListViewProps<T>) {
+export function ListView<T extends object>({
+  variant = 'default',
+  className = '',
+  onReorder,
+  ...props
+}: ListViewProps<T>) {
   const els = useRef(new Map<Key, HTMLElement>());
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -69,46 +93,56 @@ export function ListView<T extends object>({ variant = 'default', className = ''
     flip.current = { tops: new Map(order().map(({ key, rect }) => [key, rect.top])), lifted };
   };
 
-  const commit = useCallback((key: Key, from: number, to: number, rows: { key: Key }[]) => {
-    if (to === from || !onReorder) return;
-    onReorder({ keys: new Set([key]), target: { key: rows[to].key, dropPosition: to > from ? 'after' : 'before' } });
-    setMessage(`Moved to position ${to + 1} of ${rows.length}`);
-  }, [onReorder]);
+  const commit = useCallback(
+    (key: Key, from: number, to: number, rows: { key: Key }[]) => {
+      if (to === from || !onReorder) return;
+      onReorder({ keys: new Set([key]), target: { key: rows[to].key, dropPosition: to > from ? 'after' : 'before' } });
+      setMessage(`Moved to position ${to + 1} of ${rows.length}`);
+    },
+    [onReorder],
+  );
 
-  const start = useCallback((key: Key, e: ReactPointerEvent) => {
-    if (e.button !== 0) return;
-    e.preventDefault();
-    const rows = order().map(({ key: k, rect }) => ({ key: k, top: rect.top, height: rect.height }));
-    const from = rows.findIndex((r) => r.key === key);
-    if (from < 0) return;
-    const startY = e.clientY;
-    const update = (next: DragState | null) => { dragRef.current = next; setDrag(next); };
-    update({ key, from, to: from, offset: 0, rows });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `order` and `snapshot` only read refs and the DOM, so they never go stale.
+  const start = useCallback(
+    (key: Key, e: ReactPointerEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const rows = order().map(({ key: k, rect }) => ({ key: k, top: rect.top, height: rect.height }));
+      const from = rows.findIndex((r) => r.key === key);
+      if (from < 0) return;
+      const startY = e.clientY;
+      const update = (next: DragState | null) => {
+        dragRef.current = next;
+        setDrag(next);
+      };
+      update({ key, from, to: from, offset: 0, rows });
 
-    const move = (ev: PointerEvent) => {
-      const d = dragRef.current;
-      if (!d) return;
-      const offset = ev.clientY - startY;
-      const centre = rows[from].top + rows[from].height / 2 + offset;
-      let to = from;
-      for (let i = from + 1; i < rows.length; i++) if (centre > rows[i].top + rows[i].height / 2) to = i;
-      for (let i = from - 1; i >= 0; i--) if (centre < rows[i].top + rows[i].height / 2) to = i;
-      update({ ...d, offset, to });
-    };
-    const end = () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
-      const d = dragRef.current;
-      if (!d) return;
-      snapshot(d.key);
-      update(null);
-      commit(d.key, d.from, d.to, d.rows);
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
-  }, [commit]); // eslint-disable-line react-hooks/exhaustive-deps
+      const move = (ev: PointerEvent) => {
+        const d = dragRef.current;
+        if (!d) return;
+        const offset = ev.clientY - startY;
+        const centre = rows[from].top + rows[from].height / 2 + offset;
+        let to = from;
+        for (let i = from + 1; i < rows.length; i++) if (centre > rows[i].top + rows[i].height / 2) to = i;
+        for (let i = from - 1; i >= 0; i--) if (centre < rows[i].top + rows[i].height / 2) to = i;
+        update({ ...d, offset, to });
+      };
+      const end = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        const d = dragRef.current;
+        if (!d) return;
+        snapshot(d.key);
+        update(null);
+        commit(d.key, d.from, d.to, d.rows);
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    },
+    [commit],
+  );
 
   useLayoutEffect(() => {
     const f = flip.current;
@@ -145,24 +179,36 @@ export function ListView<T extends object>({ variant = 'default', className = ''
     commit(rows[from].key, from, to, rows);
   };
 
-  const ctx = useMemo<ReorderContextValue>(() => ({
-    register: (key, el) => { if (el) els.current.set(key, el); else els.current.delete(key); },
-    start,
-    drag,
-  }), [start, drag]);
+  const ctx = useMemo<ReorderContextValue>(
+    () => ({
+      register: (key, el) => {
+        if (el) els.current.set(key, el);
+        else els.current.delete(key);
+      },
+      start,
+      drag,
+    }),
+    [start, drag],
+  );
 
   return (
     <ReorderContext.Provider value={onReorder ? ctx : null}>
       <div className="contents" onKeyDownCapture={onKeyDownCapture}>
-      <GridList
-        {...props}
-        selectionBehavior="toggle"
-        className={`flex flex-col p-4 outline-none ${
-          variant === 'default' ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary' : 'rounded-(--shape-list-view-container) bg-secondary'
-        } ${className}`}
-      />
+        <GridList
+          {...props}
+          selectionBehavior="toggle"
+          className={`flex flex-col p-4 outline-none ${
+            variant === 'default'
+              ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary'
+              : 'rounded-(--shape-list-view-container) bg-secondary'
+          } ${className}`}
+        />
       </div>
-      {onReorder && <span role="status" className="sr-only">{message}</span>}
+      {onReorder && (
+        <span role="status" className="sr-only">
+          {message}
+        </span>
+      )}
     </ReorderContext.Provider>
   );
 }
@@ -199,7 +245,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
       style={style}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
-        [
+        cx(
           'group relative grid cursor-default items-center gap-x-12 rounded-(--shape-list-view-item-container) px-12 py-8 outline-none',
           reorder ? 'grid-cols-[auto_auto_1fr_auto_auto] pe-4' : 'grid-cols-[auto_auto_1fr_auto]',
           'data-lifted:bg-overlay data-lifted:shadow-[0_8px_18px_rgb(0_0_0/0.16)] data-lifted:after:hidden',
@@ -209,7 +255,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
           isSelected && !isDisabled ? 'bg-state-selected' : '',
           cn,
-        ].join(' '),
+        ),
       )}
     >
       {({ selectionMode, isSelected, isHovered, isDisabled }) => (
@@ -228,10 +274,14 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
           {reorder && key !== undefined && (
             <span
               aria-hidden
-              onPointerDown={(e) => { e.stopPropagation(); reorder.start(key, e); }}
-              className={`col-start-5 row-span-2 row-start-1 -my-4 flex size-36 cursor-grab touch-none items-center justify-center rounded-full transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20 ${
-                lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary'
-              }`}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                reorder.start(key, e);
+              }}
+              className={cx(
+                'col-start-5 row-span-2 row-start-1 -my-4 flex size-36 cursor-grab touch-none items-center justify-center rounded-full transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
+                lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary',
+              )}
             >
               <DotsSixVertical />
             </span>
@@ -244,21 +294,39 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
 
 /** Figma "Icon": the leading glyph. */
 function Icon({ children }: { children: ReactNode }) {
-  return <span aria-hidden className="col-start-2 row-span-2 row-start-1 flex text-icon-secondary [&_svg]:size-20">{children}</span>;
+  return (
+    <span aria-hidden className="col-start-2 row-span-2 row-start-1 flex text-icon-secondary [&_svg]:size-20">
+      {children}
+    </span>
+  );
 }
 
 /** Figma "Title". */
 function Title({ children }: { children: ReactNode }) {
-  return <span className="col-start-3 row-start-1 truncate text-p2 font-medium text-primary group-data-disabled:text-disabled">{children}</span>;
+  return (
+    <span className="col-start-3 row-start-1 truncate text-p2 font-medium text-primary group-data-disabled:text-disabled">
+      {children}
+    </span>
+  );
 }
 
 /** Figma "Description". */
 function Description({ children }: { children: ReactNode }) {
-  return <Text slot="description" className="col-start-3 row-start-2 truncate text-p3 text-secondary group-data-disabled:text-disabled">{children}</Text>;
+  return (
+    <Text
+      slot="description"
+      className="col-start-3 row-start-2 truncate text-p3 text-secondary group-data-disabled:text-disabled"
+    >
+      {children}
+    </Text>
+  );
 }
 
 /** Figma "Action": one row action, an icon button (ghost, sm) that usually opens a menu. */
-function Action({ icon = <DotsThree />, ...props }: Partial<Pick<IconButtonProps, 'icon'>> & Omit<IconButtonProps, 'icon' | 'variant' | 'size'>) {
+function Action({
+  icon = <DotsThree />,
+  ...props
+}: Partial<Pick<IconButtonProps, 'icon'>> & Omit<IconButtonProps, 'icon' | 'variant' | 'size'>) {
   return (
     <span className="col-start-4 row-span-2 row-start-1 ms-12 flex">
       <IconButton {...props} icon={icon} variant="ghost" size="sm" />

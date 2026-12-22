@@ -15,7 +15,9 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <GlowFrame {...args} className="rounded-16">
-      <div className="flex h-200 w-400 items-center justify-center rounded-16 bg-primary text-p2 text-secondary">Assistant is listening…</div>
+      <div className="flex h-200 w-400 items-center justify-center rounded-16 bg-primary text-p2 text-secondary">
+        Assistant is listening…
+      </div>
     </GlowFrame>
   ),
 };
@@ -25,7 +27,9 @@ export const Toggle: Story = {
     const [on, setOn] = useState(false);
     return (
       <GlowFrame {...args} active={on} className="rounded-full">
-        <Button onPress={() => setOn(!on)} variant="secondary">{on ? 'Stop' : 'Start'} listening</Button>
+        <Button onPress={() => setOn(!on)} variant="secondary">
+          {on ? 'Stop' : 'Start'} listening
+        </Button>
       </GlowFrame>
     );
   },
@@ -36,7 +40,9 @@ export const Intensities: Story = {
     <div className="flex gap-32">
       {(['sm', 'md', 'lg'] as const).map((i) => (
         <GlowFrame key={i} intensity={i} className="rounded-16">
-          <div className="flex size-160 items-center justify-center rounded-16 bg-primary text-p3 text-secondary">{i}</div>
+          <div className="flex size-160 items-center justify-center rounded-16 bg-primary text-p3 text-secondary">
+            {i}
+          </div>
         </GlowFrame>
       ))}
     </div>

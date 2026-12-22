@@ -17,12 +17,27 @@ const layouts: Record<BottomActionBarLayout, string> = {
 };
 
 /** Figma Bottom Action Bar: sticky bottom of a mobile screen with the main action. Use Button `lg`. */
-export function BottomActionBar({ layout = 'single', hideFade, className = '', children, ...props }: BottomActionBarProps) {
+export function BottomActionBar({
+  layout = 'single',
+  hideFade,
+  className = '',
+  children,
+  ...props
+}: BottomActionBarProps) {
   return (
     <div {...props} className={`sticky bottom-0 z-10 ${className}`}>
-      {!hideFade && <div aria-hidden className="pointer-events-none h-24 bg-linear-to-b from-transparent to-(--background-color-secondary)" />}
+      {!hideFade && (
+        <div
+          aria-hidden
+          className="pointer-events-none h-24 bg-linear-to-b from-transparent to-(--background-color-secondary)"
+        />
+      )}
       {/* Figma pads 36 at the bottom on a phone: 8 plus the home indicator. */}
-      <div className={`flex gap-8 bg-secondary px-16 pt-8 pb-[calc(8px+env(safe-area-inset-bottom,0px))] ${layouts[layout]}`}>{children}</div>
+      <div
+        className={`flex gap-8 bg-secondary px-16 pt-8 pb-[calc(8px+env(safe-area-inset-bottom,0px))] ${layouts[layout]}`}
+      >
+        {children}
+      </div>
     </div>
   );
 }

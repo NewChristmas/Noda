@@ -25,15 +25,19 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
   const label = (
     <AriaLabel
       {...props}
-      className={[
-        'inline-flex items-center gap-4 group-data-disabled:text-disabled',
-        sizes[size].root,
-        className,
-      ].join(' ')}
+      className={['inline-flex items-center gap-4 group-data-disabled:text-disabled', sizes[size].root, className].join(
+        ' ',
+      )}
     >
       {children}
-      {isRequired && <span aria-hidden className="text-status-danger group-data-disabled:text-disabled">*</span>}
-      {isOptional && <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>(optional)</span>}
+      {isRequired && (
+        <span aria-hidden className="text-status-danger group-data-disabled:text-disabled">
+          *
+        </span>
+      )}
+      {isOptional && (
+        <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>(optional)</span>
+      )}
     </AriaLabel>
   );
   if (!info) return label;

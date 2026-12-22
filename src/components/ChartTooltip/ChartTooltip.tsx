@@ -25,16 +25,28 @@ export interface ChartTooltipProps {
  * Hover card for every chart. Use as the Recharts tooltip content:
  * `<Tooltip content={<ChartTooltip formatter={(v) => `${v} ₽`} />} />`.
  */
-export function ChartTooltip({ active = true, payload = [], label, labelFormatter, formatter, className = '' }: ChartTooltipProps) {
+export function ChartTooltip({
+  active = true,
+  payload = [],
+  label,
+  labelFormatter,
+  formatter,
+  className = '',
+}: ChartTooltipProps) {
   if (!active || !payload.length) return null;
   return (
-    <div role="tooltip" className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-primary px-12 py-8 text-p3 shadow-2 ${className}`}>
+    <div
+      role="tooltip"
+      className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-primary px-12 py-8 text-p3 shadow-2 ${className}`}
+    >
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
       {payload.map((item, i) => (
         <div key={i} className="flex items-center gap-8">
           <span aria-hidden className="size-8 shrink-0 rounded-2" style={{ background: item.color }} />
           <span className="flex-1 whitespace-nowrap text-secondary">{item.name}</span>
-          <span className="font-medium text-primary tabular-nums">{formatter ? formatter(item.value as never, item.name) : String(item.value)}</span>
+          <span className="font-medium text-primary tabular-nums">
+            {formatter ? formatter(item.value as never, item.name) : String(item.value)}
+          </span>
         </div>
       ))}
     </div>

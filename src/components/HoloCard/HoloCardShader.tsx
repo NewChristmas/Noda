@@ -20,7 +20,14 @@ export interface HoloCardShaderProps {
  * The pointer stirs it and a click twists it; it pauses off screen and holds a still frame under reduced motion.
  * Without WebGL the card shows the same colours as a CSS gradient.
  */
-export function HoloCardShader({ colors = 'ember', stir = 0.55, saturation = 0.8, grain = 0, speed = 1, angle = 55 }: HoloCardShaderProps) {
+export function HoloCardShader({
+  colors = 'ember',
+  stir = 0.55,
+  saturation = 0.8,
+  grain = 0,
+  speed = 1,
+  angle = 55,
+}: HoloCardShaderProps) {
   return (
     <Velour
       aria-hidden

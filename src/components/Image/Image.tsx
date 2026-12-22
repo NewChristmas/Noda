@@ -22,10 +22,27 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'c
 }
 
 /** An image with a fixed aspect ratio and loading and error states. */
-export function Image({ aspectRatio = '4/3', state, overlay, radius, children, wrapperClassName = '', className = '', style, onLoad, onError, src, alt, ...props }: ImageProps) {
+export function Image({
+  aspectRatio = '4/3',
+  state,
+  overlay,
+  radius,
+  children,
+  wrapperClassName = '',
+  className = '',
+  style,
+  onLoad,
+  onError,
+  src,
+  alt,
+  ...props
+}: ImageProps) {
   const [own, setOwn] = useState<ImageState>('loading');
   const [prevSrc, setPrevSrc] = useState(src);
-  if (src !== prevSrc) { setPrevSrc(src); setOwn('loading'); }
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setOwn('loading');
+  }
   const current = state ?? own;
   return (
     <div
@@ -40,19 +57,36 @@ export function Image({ aspectRatio = '4/3', state, overlay, radius, children, w
           alt={alt}
           style={style}
           className={`absolute inset-0 size-full object-cover ${current === 'loading' ? 'opacity-0' : ''} ${className}`}
-          onLoad={(e) => { setOwn('loaded'); onLoad?.(e); }}
-          onError={(e) => { setOwn('error'); onError?.(e); }}
+          onLoad={(e) => {
+            setOwn('loaded');
+            onLoad?.(e);
+          }}
+          onError={(e) => {
+            setOwn('error');
+            onError?.(e);
+          }}
         />
       )}
       {current === 'loading' && <Skeleton shape="rect" className="absolute inset-0 size-full rounded-none" />}
       {/* Keep the alt on the image state; the fallback icon is decoration. */}
       {current === 'error' && (
-        <div role={alt ? 'img' : undefined} aria-label={alt || undefined} className="absolute inset-0 flex items-center justify-center text-icon-secondary [&_svg]:size-[20%] [&_svg]:min-w-16">
+        <div
+          role={alt ? 'img' : undefined}
+          aria-label={alt || undefined}
+          className="absolute inset-0 flex items-center justify-center text-icon-secondary [&_svg]:size-[20%] [&_svg]:min-w-16"
+        >
           <ImageBroken aria-hidden />
         </div>
       )}
-      {overlay && <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,var(--background-color-scrim),transparent_65%)]" />}
-      {children && <div className="absolute inset-0 flex flex-col justify-end p-24 text-(--noda-neutral-50)">{children}</div>}
+      {overlay && (
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(to_top,var(--background-color-scrim),transparent_65%)]"
+        />
+      )}
+      {children && (
+        <div className="absolute inset-0 flex flex-col justify-end p-24 text-(--noda-neutral-50)">{children}</div>
+      )}
     </div>
   );
 }

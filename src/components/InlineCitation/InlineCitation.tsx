@@ -24,12 +24,26 @@ export interface InlineCitationProps extends Omit<PreviewTriggerProps, 'children
 const hostname = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 /** A source link inside the sentence it supports: a Hover Card on a Button secondary sm, with the source's title, description and link. */
-export function InlineCitation({ source, label, placement = 'bottom', delay = 10, closeDelay = 100, ...props }: InlineCitationProps) {
+export function InlineCitation({
+  source,
+  label,
+  placement = 'bottom',
+  delay = 10,
+  closeDelay = 100,
+  ...props
+}: InlineCitationProps) {
   const host = hostname(source.url);
   return (
     <HoverCard {...props} delay={delay} closeDelay={closeDelay}>
-      <Button variant="secondary" size="sm" className="-my-6 align-middle">{label ?? host}</Button>
-      <PopoverSurface placement={placement} showArrow={false} offset={4} className="rounded-(--shape-inline-citation-content)!">
+      <Button variant="secondary" size="sm" className="-my-6 align-middle">
+        {label ?? host}
+      </Button>
+      <PopoverSurface
+        placement={placement}
+        showArrow={false}
+        offset={4}
+        className="rounded-(--shape-inline-citation-content)!"
+      >
         <div className="flex w-256 max-w-full flex-col gap-4 p-16">
           <div className="text-p2 font-medium text-primary">{source.title}</div>
           {source.description && <p className="m-0 text-p2 text-secondary">{source.description}</p>}

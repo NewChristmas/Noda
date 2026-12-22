@@ -20,11 +20,22 @@ export function Flag({ name, size = 20, className = '' }: { name: string; size?:
       cache.set(name, s);
       if (live) setSrc(s);
     });
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, [name]);
   const box = { 16: 'size-16', 20: 'size-20', 24: 'size-24' }[size];
   // Empty grey square while loading keeps the layout still.
-  return src
-    ? <img src={src} alt="" aria-hidden width={size} height={size} className={`${box} shrink-0 rounded-4 object-cover ${className}`} />
-    : <span aria-hidden className={`${box} shrink-0 rounded-4 bg-tertiary ${className}`} />;
+  return src ? (
+    <img
+      src={src}
+      alt=""
+      aria-hidden
+      width={size}
+      height={size}
+      className={`${box} shrink-0 rounded-4 object-cover ${className}`}
+    />
+  ) : (
+    <span aria-hidden className={`${box} shrink-0 rounded-4 bg-tertiary ${className}`} />
+  );
 }

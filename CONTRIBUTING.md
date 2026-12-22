@@ -1,0 +1,192 @@
+# Contributing to Noda UI
+
+This guide explains how the code is organised and the rules every change follows, so you can find your way around and make a change that fits in.
+
+- [Quick start](#quick-start)
+- [Project layout](#project-layout)
+- [Anatomy of a component](#anatomy-of-a-component)
+- [Styling](#styling)
+- [Accessibility](#accessibility)
+- [Motion](#motion)
+- [Tests](#tests)
+- [Code style](#code-style)
+- [Before you push](#before-you-push)
+- [Releases](#releases)
+
+## Quick start
+
+```bash
+npm install
+npm run storybook   # docs and every component at http://localhost:6006
+```
+
+Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
+
+## Project layout
+
+| Path | What lives there |
+|---|---|
+| `src/components/<Name>/` | One folder per component: code, stories, docs page. |
+| `src/index.ts` | The public API. Anything not exported here is internal. |
+| `src/styles/index.css` | Tailwind setup and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
+| `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
+| `src/utils/` | Small helpers shared by components, such as `cx()`. |
+| `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
+| `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
+| `visual/` | Screenshot tests of every story, light and dark. |
+| `.changeset/` | One note per change, collected into the release notes. |
+
+## Anatomy of a component
+
+Every component folder has the same three files:
+
+```
+src/components/Button/
+├── Button.tsx          # the component
+├── Button.stories.tsx  # examples, also the tests
+└── Button.mdx          # the docs page: Specs, Guidelines, Accessibility
+```
+
+A component file reads top to bottom in this order:
+
+1. **Imports.** React, React Aria, icons from `lucevias`, then other Noda components.
+2. **Types.** `export type <Name>Variant`, `<Name>Size`, then `export interface <Name>Props`.
+3. **Style maps.** Plain objects from a prop value to classes, such as `const variants: Record<ButtonVariant, string>`.
+4. **The component.** `export function <Name>(…)`, with defaults set in the parameter list.
+
+```tsx
+export type TagSize = 'sm' | 'md';
+
+export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Figma "Size". */
+  size?: TagSize;
+}
+
+const sizes: Record<TagSize, string> = {
+  sm: 'h-20 px-4 text-c2',
+  md: 'h-24 px-8 text-c1',
+};
+
+export function Tag({ size = 'md', className, ...props }: TagProps) {
+  return <span {...props} className={cx('inline-flex items-center rounded-full', sizes[size], className)} />;
+}
+```
+
+Rules:
+
+- **Props mirror Figma.** Use the Figma property name in camelCase and say where it comes from in the JSDoc: `/** Figma "Full width": stretch to the container. */`. The JSDoc becomes the description in the docs Props table.
+- **Build on React Aria.** Interactive parts use `react-aria-components` (`Button`, `ListBox`, `Dialog`…), which bring keyboard, focus and screen-reader behaviour. Don't hand-roll `onClick` on a `div`.
+- **Compound components** use `Object.assign`: `export const Map = Object.assign(MapRoot, { Marker, Popup })`, so `<Map.Marker>` works.
+- **Export from `src/index.ts`.** Export the component, its props type and its public union types. Keep helpers internal.
+- **One file is one idea.** When a file grows past about 300 lines, move a sub-part or a hook into its own file in the same folder.
+
+## Styling
+
+- **Tailwind v4, where one unit is one pixel:** `p-16` is 16 px, `gap-8` is 8 px.
+- **Tokens only.** Colors, radii, shadows, durations and easings come from tokens: `bg-accent`, `text-secondary`, `rounded-(--shape-button-container)`, `duration-(--duration-fast)`. No raw hex values, no arbitrary pixel radii. The token names are listed on the Foundations pages.
+- **Join classes with `cx()`**, from `src/utils/cx.ts`. It skips `false`, `null`, `undefined` and empty strings:
+
+  ```tsx
+  className={cx('flex gap-8', isActive && 'bg-accent-muted', className)}
+  ```
+
+- **React Aria render props.** When `className` can be a function, wrap it with `composeRenderProps`:
+
+  ```tsx
+  className={composeRenderProps(className, (cn) => cx('base classes', variants[variant], cn))}
+  ```
+
+- **State styles use data attributes** that React Aria sets: `data-hovered:`, `data-pressed:`, `data-selected:`, `data-disabled:`, `data-focus-visible:focus-ring`.
+- **Themes and shapes** come from `data-theme` and `data-shape` on an ancestor. Components never read the theme in JavaScript.
+- **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. Selected states use `accent-muted`.
+
+## Accessibility
+
+- Every story is checked with axe in a real browser (`npm test`). A story that fails the check fails the build.
+- Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
+- Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
+- Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.
+
+## Motion
+
+- Pressables squeeze slightly while held: add `press-scale`, and include `scale` in the element's `transition`.
+- Things that appear use `enter-rise` or `enter-pop`. Entering uses `--ease-enter`, leaving uses `--ease-exit`.
+- With reduced motion on, only colour and opacity animate: add `motion-reduce:` variants or check `prefers-reduced-motion`.
+
+## Tests
+
+Stories are the tests. `npm test` renders every story in Chromium and runs axe on it.
+
+**Clicks, keyboard and states** are checked in an interaction story with a `play` function. Hide it from the sidebar and the docs with the two tags:
+
+```tsx
+import { expect, fn, userEvent, within } from 'storybook/test';
+
+export const CheckboxInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: /Label/ });
+    await userEvent.click(box);
+    await expect(box).toBeChecked();
+    await expect(args.onChange).toHaveBeenLastCalledWith(true);
+  },
+};
+```
+
+- Query by role and accessible name (`getByRole('button', { name: 'Close' })`), the way a screen reader sees the page, not by class or test id.
+- Overlays (menus, popovers, dialogs) render in a portal: query them with `screen`, and wait for exit animations with `waitFor`.
+- **A refactor must not change a test.** If you change how a component works inside, the interaction stories should pass untouched.
+- Pure functions (parsers, formatters) get a unit test next to them: `csv.ts` and `csv.test.ts`.
+
+## Code style
+
+[Biome](https://biomejs.dev) lints and formats the code. CI fails on lint errors and unformatted files.
+
+```bash
+npm run lint      # lint only
+npm run format    # format every file in place
+npm run check     # what CI runs: lint + formatting check
+```
+
+- Turn on format-on-save in your editor with the Biome extension.
+- Comments explain **why**, not what. Write full sentences.
+- To silence a rule, add a `biome-ignore` comment with a reason:
+
+  ```tsx
+  // biome-ignore lint/correctness/useExhaustiveDependencies: moving to another photo resets the zoom.
+  useEffect(() => setZoom(1), [index]);
+  ```
+
+- `git blame` skips the formatting-only commit when you run once: `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
+
+## Before you push
+
+Run every check that CI runs:
+
+```bash
+npx tsc --noEmit -p .
+npm run check
+npm test
+npm run build
+npm run build-storybook
+npx playwright test -g "docs "
+```
+
+## Releases
+
+Every change to `src/components` comes with a changeset describing it for users:
+
+```bash
+npx changeset
+```
+
+Pick `patch` for fixes, `minor` for new components or props, `major` for breaking changes. Write one or two plain sentences that start with the component name:
+
+```md
+---
+'noda-ui': minor
+---
+
+Slider Field: `detents` draws notches across the field and snaps the value to them.
+```

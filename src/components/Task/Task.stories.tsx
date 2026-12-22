@@ -10,7 +10,13 @@ const meta = {
     status: { control: 'inline-radio', options: ['complete', 'running', 'error'] },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="w-480 max-w-full"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-480 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Task>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -72,7 +78,9 @@ export const WithIcons: Story = {
   render: (args) => (
     <Task {...args}>
       <TaskStep icon={<MagnifyingGlass />}>Searched for app/page.tsx</TaskStep>
-      <TaskStep icon={<FileText />} href="#app-page">Read app/page.tsx</TaskStep>
+      <TaskStep icon={<FileText />} href="#app-page">
+        Read app/page.tsx
+      </TaskStep>
     </Task>
   ),
 };

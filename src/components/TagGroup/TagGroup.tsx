@@ -1,15 +1,26 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { Button as AriaButton, Tag as AriaTag, TagGroup as AriaTagGroup, TagList, type TagGroupProps as AriaTagGroupProps, type TagListProps, type TagProps as AriaTagProps } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  Tag as AriaTag,
+  TagGroup as AriaTagGroup,
+  TagList,
+  type TagGroupProps as AriaTagGroupProps,
+  type TagListProps,
+  type TagProps as AriaTagProps,
+} from 'react-aria-components';
 import { X } from 'lucevias';
 import { chipClasses, chipRemoveClasses, type ChipColor, type ChipSize, type ChipVariant } from '../Chip/Chip';
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
+import { cx } from '../../utils/cx';
 
 export type TagGroupSize = Exclude<ChipSize, 'lg'>;
 
 const SizeCtx = createContext<TagGroupSize>('md');
 
-export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps, 'children' | 'className'>, Pick<TagListProps<T>, 'items' | 'renderEmptyState'> {
+export interface TagGroupProps<T extends object>
+  extends Omit<AriaTagGroupProps, 'children' | 'className'>,
+    Pick<TagListProps<T>, 'items' | 'renderEmptyState'> {
   size?: TagGroupSize;
   /** Figma "Label". */
   label?: ReactNode;
@@ -20,7 +31,16 @@ export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps,
   className?: string;
 }
 
-export function TagGroup<T extends object>({ size = 'md', label, description, items, renderEmptyState, children, className, ...props }: TagGroupProps<T>) {
+export function TagGroup<T extends object>({
+  size = 'md',
+  label,
+  description,
+  items,
+  renderEmptyState,
+  children,
+  className,
+  ...props
+}: TagGroupProps<T>) {
   return (
     <AriaTagGroup {...props} className={`group flex w-full flex-col gap-8 ${className ?? ''}`}>
       {label && <Label size={size}>{label}</Label>}
@@ -51,7 +71,7 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
       textValue={typeof children === 'string' ? children : undefined}
       {...props}
       className={({ isSelected, allowsRemoving }) =>
-        [
+        cx(
           chipClasses(isSelected ? 'solid' : variant, color, size),
           'cursor-default data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
           // A new tag pops in; a pressed one squeezes. The chip's own transition list already covers colours.
@@ -59,7 +79,7 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
           // Remove button is 16: equal gap above and to its right (sm 4, md 8).
           allowsRemoving ? (size === 'sm' ? 'pr-4!' : 'pr-8!') : '',
           className,
-        ].join(' ')
+        )
       }
     >
       {({ allowsRemoving }) => (

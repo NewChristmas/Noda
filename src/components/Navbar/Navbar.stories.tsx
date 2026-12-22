@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
 import { Bell, List } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { Drawer, DrawerBody, DrawerHeader, DrawerTrigger } from '../Drawer/Drawer';
@@ -37,7 +36,9 @@ const links = (
   <>
     <NavbarLink href="#home">Home</NavbarLink>
     <NavbarLink href="#cards">Cards</NavbarLink>
-    <NavbarLink href="#payments" isActive>Payments</NavbarLink>
+    <NavbarLink href="#payments" isActive>
+      Payments
+    </NavbarLink>
     <NavbarLink href="#analytics">Analytics</NavbarLink>
   </>
 );
@@ -47,7 +48,11 @@ const Page = ({ children, bottom }: { children: React.ReactNode; bottom?: React.
   <div className="flex min-h-480 flex-col">
     {children}
     <main className="flex-1 space-y-16 p-24 text-p2 text-secondary">
-      {Array.from({ length: 4 }, (_, i) => <p key={i}>Scroll the page: the navigation stays in place. Recent activity and payment details are listed here.</p>)}
+      {Array.from({ length: 4 }, (_, i) => (
+        <p key={i}>
+          Scroll the page: the navigation stays in place. Recent activity and payment details are listed here.
+        </p>
+      ))}
     </main>
     {bottom}
   </div>
@@ -56,7 +61,17 @@ const Page = ({ children, bottom }: { children: React.ReactNode; bottom?: React.
 export const Playground: Story = {
   render: (args) => (
     <Page>
-      <Navbar {...args} start={<NavbarBrand mark="P" href="#">Perfect Bank</NavbarBrand>} endContent={actions}>{links}</Navbar>
+      <Navbar
+        {...args}
+        start={
+          <NavbarBrand mark="P" href="#">
+            Perfect Bank
+          </NavbarBrand>
+        }
+        endContent={actions}
+      >
+        {links}
+      </Navbar>
     </Page>
   ),
 };
@@ -67,7 +82,12 @@ export const Preview: Story = {
   render: () => (
     <div className="flex w-390 max-w-full flex-col p-8">
       <div className="border border-secondary">
-        <Navbar variant="mobile" start="Payments" menu={<IconButton variant="ghost" icon={<List />} aria-label="Menu" />} endContent={bell} />
+        <Navbar
+          variant="mobile"
+          start="Payments"
+          menu={<IconButton variant="ghost" icon={<List />} aria-label="Menu" />}
+          endContent={bell}
+        />
       </div>
     </div>
   ),
@@ -91,7 +111,17 @@ export const Mobile: Story = {
               <DrawerBody>
                 <nav aria-label="Main">
                   <ul className="flex flex-col">
-                    {['Home', 'Cards', 'Payments', 'Analytics'].map((l) => <li key={l}><Link href={`#${l}`} aria-current={l === 'Payments' ? 'page' : undefined} className="block py-8">{l}</Link></li>)}
+                    {['Home', 'Cards', 'Payments', 'Analytics'].map((l) => (
+                      <li key={l}>
+                        <Link
+                          href={`#${l}`}
+                          aria-current={l === 'Payments' ? 'page' : undefined}
+                          className="block py-8"
+                        >
+                          {l}
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
                 </nav>
               </DrawerBody>
@@ -103,4 +133,3 @@ export const Mobile: Story = {
     </div>
   ),
 };
-

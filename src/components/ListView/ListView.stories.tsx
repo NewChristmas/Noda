@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { Archive, FileCode, FileText, Folder, Image } from 'lucevias';
 import { ListView } from './ListView';
+import { expect, userEvent, within } from 'storybook/test';
 
 const rows = [
   { id: 'documents', title: 'Documents', description: 'Updated 2 days ago', icon: <Folder /> },
@@ -26,7 +27,13 @@ const meta = {
     variant: { control: 'inline-radio', options: ['default', 'secondary'] },
     selectionMode: { control: 'inline-radio', options: ['none', 'single', 'multiple'] },
   },
-  decorators: [(Story) => <div className="w-[360px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[360px]">
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <ListView {...args}>
       {rows.map((r) => (
@@ -82,6 +89,20 @@ export const Controlled: Story = {
   },
 };
 
+export const ListViewInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const docs = c.getByRole('row', { name: /Documents/ });
+    await expect(c.getByRole('row', { name: /Photos/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(docs).toHaveAttribute('aria-selected', 'false');
+    await userEvent.click(docs);
+    await expect(docs).toHaveAttribute('aria-selected', 'true');
+    await expect(c.getByRole('row', { name: /Photos/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(c.getByRole('row', { name: /Archive/ })).toHaveAttribute('aria-disabled', 'true');
+  },
+};
+
 /** Drag a row by its grip, or focus a row and press Alt + Up / Down. */
 export const Reorderable: Story = {
   args: { selectionMode: 'none', defaultSelectedKeys: [], disabledKeys: [] },
@@ -109,5 +130,19 @@ export const Reorderable: Story = {
         ))}
       </ListView>
     );
+  },
+};
+
+export const ReorderInteraction: Story = {
+  ...Reorderable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const archive = c.getByRole('row', { name: /Archive/ });
+    archive.focus();
+    await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}');
+    const names = c.getAllByRole('row').map((r) => r.textContent ?? '');
+    await expect(names[3]).toMatch(/Archive/);
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 4 of 5');
   },
 };

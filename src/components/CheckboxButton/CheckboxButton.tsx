@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { cx } from '../../utils/cx';
 
 export type CheckboxButtonLayout = 'row' | 'card';
 
@@ -28,18 +29,28 @@ const card =
   'not-data-selected:not-data-invalid:not-data-disabled:data-hovered:border-strong data-selected:border-accent data-selected:shadow-[inset_0_0_0_1px_var(--border-color-accent)] data-selected:bg-[color-mix(in_srgb,var(--background-color-accent)_10%,var(--background-color-primary))] ' +
   'data-invalid:border-status-danger data-invalid:data-selected:shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] data-disabled:border-secondary data-disabled:bg-secondary data-disabled:shadow-none data-focus-visible:focus-ring data-invalid:data-focus-visible:shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
 
-export function CheckboxButton({ description, icon, layout = 'row', indicator = true, className, children, ...props }: CheckboxButtonProps) {
+export function CheckboxButton({
+  description,
+  icon,
+  layout = 'row',
+  indicator = true,
+  className,
+  children,
+  ...props
+}: CheckboxButtonProps) {
   return (
     <AriaCheckbox
       {...props}
-      className={composeRenderProps(className, (cn) =>
-        [card, layout === 'card' ? 'flex-col' : 'items-start', cn].join(' '),
-      )}
+      className={composeRenderProps(className, (cn) => cx(card, layout === 'card' ? 'flex-col' : 'items-start', cn))}
     >
       {composeRenderProps(children, (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isInvalid }) => (
         <>
           {icon && (
-            <span className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-accent' : 'text-secondary'}`}>{icon}</span>
+            <span
+              className={`flex h-24 shrink-0 items-center [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-accent' : 'text-secondary'}`}
+            >
+              {icon}
+            </span>
           )}
           <span className={`flex min-w-0 flex-1 flex-col ${isDisabled ? 'text-disabled' : ''}`}>
             <span className={`text-p1 ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
@@ -65,15 +76,34 @@ export interface CheckboxButtonGroupProps extends AriaCheckboxGroupProps {
   orientation?: 'vertical' | 'horizontal';
 }
 
-export function CheckboxButtonGroup({ label, description, errorMessage, orientation = 'vertical', layout, className, children, ...props }: CheckboxButtonGroupProps) {
+export function CheckboxButtonGroup({
+  label,
+  description,
+  errorMessage,
+  orientation = 'vertical',
+  layout,
+  className,
+  children,
+  ...props
+}: CheckboxButtonGroupProps) {
   return (
-    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => ['flex flex-col gap-8', cn].join(' '))}>
+    <AriaCheckboxGroup {...props} className={composeRenderProps(className, (cn) => cx('flex flex-col gap-8', cn))}>
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
-          <div className={layout === 'grid' ? 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-8' : `flex gap-8 ${orientation === 'vertical' ? 'flex-col' : 'flex-row [&>*]:flex-1'}`}>{kids}</div>
+          <div
+            className={
+              layout === 'grid'
+                ? 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-8'
+                : `flex gap-8 ${orientation === 'vertical' ? 'flex-col' : 'flex-row [&>*]:flex-1'}`
+            }
+          >
+            {kids}
+          </div>
           {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">{errorMessage}</HelperText>
+          <HelperText type="error" size="sm">
+            {errorMessage}
+          </HelperText>
         </>
       ))}
     </AriaCheckboxGroup>

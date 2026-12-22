@@ -13,9 +13,16 @@ const meta = {
     size: { control: 'number' },
   },
   render: (args) => (
-    <ScrollShadow {...args} className={args.orientation === 'horizontal' ? 'w-full max-w-240' : 'h-160 w-full max-w-240'}>
+    <ScrollShadow
+      {...args}
+      className={args.orientation === 'horizontal' ? 'w-full max-w-240' : 'h-160 w-full max-w-240'}
+    >
       <ul className={`m-0 flex list-none gap-8 p-0 ${args.orientation === 'horizontal' ? 'w-max' : 'flex-col'}`}>
-        {items.map((item) => <li key={item} className="rounded-8 bg-secondary px-12 py-8 text-p2">{item}</li>)}
+        {items.map((item) => (
+          <li key={item} className="rounded-8 bg-secondary px-12 py-8 text-p2">
+            {item}
+          </li>
+        ))}
       </ul>
     </ScrollShadow>
   ),

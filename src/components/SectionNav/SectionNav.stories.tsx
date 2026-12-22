@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionNav } from './SectionNav';
+import { expect, fn, within } from 'storybook/test';
 
 const items = [
   { id: 'sn-acceptance', label: 'Acceptance of terms' },
@@ -24,9 +25,14 @@ export const Playground: Story = {
       <div className="flex-1">
         {items.map((i) => (
           <section key={i.id} id={i.id} aria-labelledby={`${i.id}-h`} className="mb-32 outline-none">
-            <h2 id={`${i.id}-h`} className="mb-8 font-heading text-h5 text-primary">{i.label}</h2>
+            <h2 id={`${i.id}-h`} className="mb-8 font-heading text-h5 text-primary">
+              {i.label}
+            </h2>
             {Array.from({ length: 3 }, (_, k) => (
-              <p key={k} className="mb-8 text-p2 text-secondary">These terms apply to every account. Read them before you sign up; the section in view is highlighted on the left.</p>
+              <p key={k} className="mb-8 text-p2 text-secondary">
+                These terms apply to every account. Read them before you sign up; the section in view is highlighted on
+                the left.
+              </p>
             ))}
           </section>
         ))}
@@ -36,3 +42,14 @@ export const Playground: Story = {
 };
 
 export const Static: Story = { args: { activeId: 'sn-payments' } };
+
+export const SectionNavInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { activeId: 'sn-payments', onActiveChange: fn() },
+  play: async ({ canvasElement }) => {
+    const nav = within(canvasElement).getByRole('navigation', { name: 'On this page' });
+    await expect(within(nav).getByRole('link', { name: 'Payments' })).toHaveAttribute('aria-current', 'location');
+    await expect(within(nav).getByRole('link', { name: 'License' })).not.toHaveAttribute('aria-current');
+    await expect(within(nav).getByRole('link', { name: 'Refunds' })).toHaveAttribute('href', '#sn-refunds');
+  },
+};

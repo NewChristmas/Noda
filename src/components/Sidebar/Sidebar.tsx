@@ -29,7 +29,17 @@ export interface SidebarProps {
 }
 
 /** Figma Sidebar: app navigation on the left. It collapses to an icon rail whose items show their labels in tooltips. */
-export function Sidebar({ isCollapsed = false, onCollapsedChange, 'aria-label': label = 'Main', logo, brand, children, footer, profile, className }: SidebarProps) {
+export function Sidebar({
+  isCollapsed = false,
+  onCollapsedChange,
+  'aria-label': label = 'Main',
+  logo,
+  brand,
+  children,
+  footer,
+  profile,
+  className,
+}: SidebarProps) {
   return (
     <Ctx.Provider value={{ isCollapsed, expand: onCollapsedChange && (() => onCollapsedChange(false)) }}>
       <nav
@@ -38,10 +48,24 @@ export function Sidebar({ isCollapsed = false, onCollapsedChange, 'aria-label': 
         className={`flex h-full shrink-0 flex-col gap-8 border-r border-secondary bg-primary p-16 transition-[width] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${isCollapsed ? 'w-72' : 'w-264'} ${className ?? ''}`}
       >
         <div className={`flex pb-8 ${isCollapsed ? 'flex-col items-center gap-8' : 'items-center gap-8'}`}>
-          {logo && <span aria-hidden className="grid size-32 shrink-0 place-items-center rounded-(--shape-sidebar-logo) bg-accent text-p1 font-medium text-on-color">{logo}</span>}
+          {logo && (
+            <span
+              aria-hidden
+              className="grid size-32 shrink-0 place-items-center rounded-(--shape-sidebar-logo) bg-accent text-p1 font-medium text-on-color"
+            >
+              {logo}
+            </span>
+          )}
           {!isCollapsed && <span className="min-w-0 flex-1 truncate text-p1 font-medium text-primary">{brand}</span>}
           {onCollapsedChange && (
-            <IconButton variant="ghost" size="sm" aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!isCollapsed} icon={<SidebarSimple />} onPress={() => onCollapsedChange(!isCollapsed)} />
+            <IconButton
+              variant="ghost"
+              size="sm"
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!isCollapsed}
+              icon={<SidebarSimple />}
+              onPress={() => onCollapsedChange(!isCollapsed)}
+            />
           )}
         </div>
         <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto">{children}</ul>
@@ -74,7 +98,9 @@ const base =
 const size = { 1: 'h-40 gap-12 pr-8 pl-12', 2: 'h-36 gap-12 pr-8 pl-44', rail: 'size-40 justify-center' };
 
 const bubble = (badge: ReactNode, cls = '') => (
-  <Badge variant="solid" color="danger" size="sm" className={`h-16! rounded-full! ${cls}`}>{badge}</Badge>
+  <Badge variant="solid" color="danger" size="sm" className={`h-16! rounded-full! ${cls}`}>
+    {badge}
+  </Badge>
 );
 
 /** Figma Nav Item: a link. Put it in `Sidebar` or `SidebarGroup`. */
@@ -87,20 +113,39 @@ export function NavItem({ level = 1, label, icon, badge, href, isSelected, isDis
       aria-current={isSelected ? 'page' : undefined}
       aria-label={rail === 'rail' && badge != null ? `${label}, ${badge} new` : rail === 'rail' ? label : undefined}
       className={`${base} ${size[rail]} ${
-        isDisabled ? 'cursor-default text-disabled' : isSelected ? 'bg-accent-subtle font-medium text-primary' : 'text-primary data-hovered:state-hover data-pressed:state-pressed'
+        isDisabled
+          ? 'cursor-default text-disabled'
+          : isSelected
+            ? 'bg-accent-subtle font-medium text-primary'
+            : 'text-primary data-hovered:state-hover data-pressed:state-pressed'
       } ${rail === 'rail' ? 'flex' : 'w-full'}`}
     >
       {rail !== 2 && icon && (
-        <span aria-hidden className={`shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}>{icon}</span>
+        <span
+          aria-hidden
+          className={`shrink-0 [&_svg]:size-20 ${isDisabled ? 'text-icon-disabled' : isSelected ? 'text-icon-accent' : 'text-icon-secondary'}`}
+        >
+          {icon}
+        </span>
       )}
       {rail !== 'rail' && <span className="min-w-0 flex-1 truncate">{label}</span>}
-      {badge != null && (rail === 'rail' ? bubble(badge, 'absolute top-0 right-0') : <>{bubble(badge)}<span className="sr-only">, {badge} new</span></>)}
+      {badge != null &&
+        (rail === 'rail' ? (
+          bubble(badge, 'absolute top-0 right-0')
+        ) : (
+          <>
+            {bubble(badge)}
+            <span className="sr-only">, {badge} new</span>
+          </>
+        ))}
     </AriaLink>
   );
   return (
     <li>
       {rail === 'rail' ? (
-        <Tooltip content={label} placement="right"><span className="flex">{link}</span></Tooltip>
+        <Tooltip content={label} placement="right">
+          <span className="flex">{link}</span>
+        </Tooltip>
       ) : (
         link
       )}
@@ -124,7 +169,16 @@ export interface SidebarGroupProps {
 }
 
 /** A collapsible group of level 2 items. In the rail it is one icon that expands the sidebar. */
-export function SidebarGroup({ label, icon, badge, isSelected, isExpanded, defaultExpanded, onExpandedChange, children }: SidebarGroupProps) {
+export function SidebarGroup({
+  label,
+  icon,
+  badge,
+  isSelected,
+  isExpanded,
+  defaultExpanded,
+  onExpandedChange,
+  children,
+}: SidebarGroupProps) {
   const { isCollapsed, expand } = useContext(Ctx);
   const [open, setOpen] = useState(defaultExpanded ?? !!isSelected);
   if (isCollapsed) {
@@ -132,7 +186,11 @@ export function SidebarGroup({ label, icon, badge, isSelected, isExpanded, defau
       <li>
         <Tooltip content={label} placement="right">
           <span className="flex">
-            <AriaButton aria-label={label} onPress={expand} className={`${base} ${size.rail} ${isSelected ? 'bg-accent-subtle text-icon-accent' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}>
+            <AriaButton
+              aria-label={label}
+              onPress={expand}
+              className={`${base} ${size.rail} ${isSelected ? 'bg-accent-subtle text-icon-accent' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}
+            >
               {icon}
             </AriaButton>
           </span>
@@ -144,11 +202,21 @@ export function SidebarGroup({ label, icon, badge, isSelected, isExpanded, defau
     <li>
       <Disclosure isExpanded={isExpanded ?? open} onExpandedChange={onExpandedChange ?? setOpen} className="group">
         <Heading level={3}>
-          <AriaButton slot="trigger" className={`${base} ${size[1]} w-full text-left text-primary data-hovered:state-hover data-pressed:state-pressed`}>
-            {icon && <span aria-hidden className="shrink-0 text-icon-secondary [&_svg]:size-20">{icon}</span>}
+          <AriaButton
+            slot="trigger"
+            className={`${base} ${size[1]} w-full text-left text-primary data-hovered:state-hover data-pressed:state-pressed`}
+          >
+            {icon && (
+              <span aria-hidden className="shrink-0 text-icon-secondary [&_svg]:size-20">
+                {icon}
+              </span>
+            )}
             <span className="min-w-0 flex-1 truncate">{label}</span>
             {badge != null && bubble(badge)}
-            <CaretDown aria-hidden className="size-16 shrink-0 text-icon-secondary transition-transform duration-(--duration-fast) ease-standard group-data-expanded:rotate-180 motion-reduce:transition-none" />
+            <CaretDown
+              aria-hidden
+              className="size-16 shrink-0 text-icon-secondary transition-transform duration-(--duration-fast) ease-standard group-data-expanded:rotate-180 motion-reduce:transition-none"
+            />
           </AriaButton>
         </Heading>
         <DisclosurePanel className="h-(--disclosure-panel-height) overflow-hidden transition-[height] duration-(--duration-medium) ease-standard motion-reduce:transition-none">

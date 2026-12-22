@@ -2,7 +2,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CurrencyExchange } from './CurrencyExchange';
 
 // Demo rates against the US dollar.
-const perUsd: Record<string, number> = { USD: 1, EUR: 0.92, GBP: 0.79, CHF: 0.88, JPY: 151.4, CNY: 7.24, AED: 3.67, TRY: 34.2, KZT: 497, GEL: 2.71, AMD: 387, RUB: 92.5 };
+const perUsd: Record<string, number> = {
+  USD: 1,
+  EUR: 0.92,
+  GBP: 0.79,
+  CHF: 0.88,
+  JPY: 151.4,
+  CNY: 7.24,
+  AED: 3.67,
+  TRY: 34.2,
+  KZT: 497,
+  GEL: 2.71,
+  AMD: 387,
+  RUB: 92.5,
+};
 const rate = (from: string, to: string) => (perUsd[from] && perUsd[to] ? perUsd[to] / perUsd[from] : undefined);
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -15,7 +28,8 @@ const meta = {
     defaultAmount: '250',
     rate,
     balances: { USD: 1240.8, EUR: 0, GBP: 310.5 },
-    formatEquivalent: (amount: number, code: string) => (code === 'USD' ? null : `≈ ${usd.format(amount / perUsd[code])}`),
+    formatEquivalent: (amount: number, code: string) =>
+      code === 'USD' ? null : `≈ ${usd.format(amount / perUsd[code])}`,
     details: [
       { label: 'Fee', value: '$1.50' },
       { label: 'Arrives', value: 'Instantly' },
@@ -25,7 +39,13 @@ const meta = {
     defaultDetailsExpanded: false,
   },
   argTypes: { rate: { control: false }, formatEquivalent: { control: false }, details: { control: false } },
-  decorators: [(Story) => <div className="w-[400px]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[400px]">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { iframeHeight: 560 } } },
 } satisfies Meta<typeof CurrencyExchange>;
 export default meta;

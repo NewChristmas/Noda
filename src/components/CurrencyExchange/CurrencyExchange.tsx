@@ -64,21 +64,48 @@ type Side = 'a' | 'b';
 
 const decimalsOf = (list: Currency[], code: string) => list.find((c) => c.code === code)?.decimals ?? 2;
 // A plain decimal string with at most `digits` fraction digits and no trailing zeros; empty for nothing.
-const trim = (n: number, digits: number) => (Number.isFinite(n) && n > 0 ? n.toFixed(digits).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : '');
+const trim = (n: number, digits: number) =>
+  Number.isFinite(n) && n > 0
+    ? n
+        .toFixed(digits)
+        .replace(/(\.\d*?)0+$/, '$1')
+        .replace(/\.$/, '')
+    : '';
 
 /**
  * An exchange form: what you pay on top, what you get below, a swap button between them and the rate details.
  * Either side can be typed; the other follows the rate. Swap turns the button over and the two cards trade places.
  */
 export function CurrencyExchange({
-  currencies = commonCurrencies, from: fromProp, defaultFrom, to: toProp, defaultTo, onCurrenciesChange,
-  amount: amountProp, defaultAmount = '', onAmountChange, rate, balances, formatEquivalent, details = [],
-  detailsLabel = 'Details', defaultDetailsExpanded = false, fromLabel = 'You pay', toLabel = 'You receive',
-  submitLabel = 'Review exchange', onSubmit, isSubmitting, locale, className = '',
+  currencies = commonCurrencies,
+  from: fromProp,
+  defaultFrom,
+  to: toProp,
+  defaultTo,
+  onCurrenciesChange,
+  amount: amountProp,
+  defaultAmount = '',
+  onAmountChange,
+  rate,
+  balances,
+  formatEquivalent,
+  details = [],
+  detailsLabel = 'Details',
+  defaultDetailsExpanded = false,
+  fromLabel = 'You pay',
+  toLabel = 'You receive',
+  submitLabel = 'Review exchange',
+  onSubmit,
+  isSubmitting,
+  locale,
+  className = '',
 }: CurrencyExchangeProps) {
   const reduce = useReducedMotion();
   const ids = useId();
-  const [pair, setPair] = useState({ from: defaultFrom ?? currencies[0]?.code ?? '', to: defaultTo ?? currencies[1]?.code ?? '' });
+  const [pair, setPair] = useState({
+    from: defaultFrom ?? currencies[0]?.code ?? '',
+    to: defaultTo ?? currencies[1]?.code ?? '',
+  });
   const from = fromProp ?? pair.from;
   const to = toProp ?? pair.to;
   const [innerAmount, setInnerAmount] = useState(defaultAmount);
@@ -98,13 +125,14 @@ export function CurrencyExchange({
 
   // A derived amount paid is reported like a typed one.
   const lastPay = useRef(pay);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs only when the derived amount changes; the handlers are read fresh.
   useEffect(() => {
     if (typed === 'to' && pay !== lastPay.current) {
       if (amountProp === undefined) setInnerAmount(pay);
       onAmountChange?.(pay);
     }
     lastPay.current = pay;
-  }, [pay, typed]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pay, typed]);
 
   const setPay = (v: string) => {
     setTyped('from');
@@ -155,12 +183,18 @@ export function CurrencyExchange({
         key={id}
         layout={reduce ? false : 'position'}
         transition={{ layout: { type: 'spring', duration: 0.5, bounce: 0.2 } }}
-        aria-label={typeof (isFrom ? fromLabel : toLabel) === 'string' ? (isFrom ? fromLabel : toLabel) as string : undefined}
+        aria-label={
+          typeof (isFrom ? fromLabel : toLabel) === 'string' ? ((isFrom ? fromLabel : toLabel) as string) : undefined
+        }
         className={`flex flex-col gap-4 rounded-(--shape-card-container) bg-secondary px-16 pt-12 pb-12 ${isFrom && short ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`}
       >
         <div className="flex items-center justify-between gap-12 text-p3 text-secondary">
           <span>{isFrom ? fromLabel : toLabel}</span>
-          {bal !== undefined && <span className="tabular-nums">Balance: {fmt(bal, decimalsOf(currencies, code))} {code}</span>}
+          {bal !== undefined && (
+            <span className="tabular-nums">
+              Balance: {fmt(bal, decimalsOf(currencies, code))} {code}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-12">
           <div className="min-w-0 flex-1">
@@ -184,8 +218,14 @@ export function CurrencyExchange({
           />
         </div>
         <div className="flex min-h-20 items-center justify-between gap-12 text-p3">
-          <span className="truncate text-secondary tabular-nums">{formatEquivalent && value ? formatEquivalent(Number(value), code) : null}</span>
-          {isFrom && short && <span id={errorId} className="shrink-0 text-status-danger">Not enough {code}</span>}
+          <span className="truncate text-secondary tabular-nums">
+            {formatEquivalent && value ? formatEquivalent(Number(value), code) : null}
+          </span>
+          {isFrom && short && (
+            <span id={errorId} className="shrink-0 text-status-danger">
+              Not enough {code}
+            </span>
+          )}
           {isFrom && !short && bal !== undefined && bal > 0 && (
             <AriaButton
               onPress={() => setPay(trim(bal, decimalsOf(currencies, code)))}
@@ -200,7 +240,10 @@ export function CurrencyExchange({
   };
 
   return (
-    <div className={`flex w-full flex-col gap-8 ${className}`} style={{ '--accordion-spring': SPRING } as CSSProperties}>
+    <div
+      className={`flex w-full flex-col gap-8 ${className}`}
+      style={{ '--accordion-spring': SPRING } as CSSProperties}
+    >
       <LayoutGroup>
         <div className="relative flex flex-col gap-4">
           {card(order[0])}
@@ -210,7 +253,11 @@ export function CurrencyExchange({
               onPress={swap}
               className="flex size-40 cursor-default items-center justify-center rounded-full border-4 border-(--background-color-primary) bg-accent text-on-color outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-state-accent-hover"
             >
-              <motion.span className="flex" animate={{ rotate: turns * 180 }} transition={reduce ? { duration: 0 } : { type: 'spring', duration: 0.5, bounce: 0.3 }}>
+              <motion.span
+                className="flex"
+                animate={{ rotate: turns * 180 }}
+                transition={reduce ? { duration: 0 } : { type: 'spring', duration: 0.5, bounce: 0.3 }}
+              >
                 <ArrowsDownUp aria-hidden className="size-20" />
               </motion.span>
             </AriaButton>
@@ -220,11 +267,20 @@ export function CurrencyExchange({
       </LayoutGroup>
 
       {(r !== undefined || details.length > 0) && (
-        <Disclosure defaultExpanded={defaultDetailsExpanded} className="group rounded-(--shape-card-container) bg-secondary">
+        <Disclosure
+          defaultExpanded={defaultDetailsExpanded}
+          className="group rounded-(--shape-card-container) bg-secondary"
+        >
           <Heading className="m-0">
-            <AriaButton slot="trigger" className="flex w-full cursor-default items-center justify-between gap-12 rounded-(--shape-card-container) px-16 py-12 text-p2 font-medium text-primary outline-none data-focus-visible:focus-ring">
+            <AriaButton
+              slot="trigger"
+              className="flex w-full cursor-default items-center justify-between gap-12 rounded-(--shape-card-container) px-16 py-12 text-p2 font-medium text-primary outline-none data-focus-visible:focus-ring"
+            >
               {detailsLabel}
-              <CaretDown aria-hidden className="size-16 text-icon-secondary transition-transform duration-[400ms] ease-(--accordion-spring) group-data-expanded:rotate-180 motion-reduce:transition-none" />
+              <CaretDown
+                aria-hidden
+                className="size-16 text-icon-secondary transition-transform duration-[400ms] ease-(--accordion-spring) group-data-expanded:rotate-180 motion-reduce:transition-none"
+              />
             </AriaButton>
           </Heading>
           <DisclosurePanel className="h-(--disclosure-panel-height) overflow-hidden transition-[height] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none">
@@ -232,11 +288,16 @@ export function CurrencyExchange({
               {r !== undefined && (
                 <div className="flex items-center justify-between gap-12 py-8 text-p3">
                   <dt className="text-secondary">Rate</dt>
-                  <dd className="text-primary tabular-nums">1 {from} = {fmt(r, r < 1 ? 4 : r < 100 ? 4 : 2)} {to}</dd>
+                  <dd className="text-primary tabular-nums">
+                    1 {from} = {fmt(r, r < 1 ? 4 : r < 100 ? 4 : 2)} {to}
+                  </dd>
                 </div>
               )}
               {details.map((d, i) => (
-                <div key={i} className="flex items-center justify-between gap-12 border-t border-dashed border-secondary py-8 text-p3">
+                <div
+                  key={i}
+                  className="flex items-center justify-between gap-12 border-t border-dashed border-secondary py-8 text-p3"
+                >
                   <dt className="text-secondary">{d.label}</dt>
                   <dd className="text-primary tabular-nums">{d.value}</dd>
                 </div>

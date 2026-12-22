@@ -10,7 +10,13 @@ const meta = {
     maxTokens: { control: { type: 'number', min: 1 } },
     children: { control: false },
   },
-  decorators: [(Story) => <div className="flex min-h-240 items-start justify-center p-32"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-240 items-start justify-center p-32">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { docs: { story: { inline: false, iframeHeight: 280 } } },
 } satisfies Meta<typeof Context>;
 export default meta;
@@ -37,7 +43,12 @@ export const Open: Story = {
 
 export const WithUsage: Story = {
   render: (args) => (
-    <Context {...args} defaultOpen usage={{ inputTokens: 11_200, outputTokens: 3_100, reasoningTokens: 1_200, cachedInputTokens: 500 }} modelId="claude-sonnet-5-5">
+    <Context
+      {...args}
+      defaultOpen
+      usage={{ inputTokens: 11_200, outputTokens: 3_100, reasoningTokens: 1_200, cachedInputTokens: 500 }}
+      modelId="claude-sonnet-5-5"
+    >
       <ContextTrigger />
       <ContextContent>
         <ContextContentBody />

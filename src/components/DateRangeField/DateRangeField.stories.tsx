@@ -14,7 +14,15 @@ const meta = {
     value: { control: false },
     defaultValue: { control: false },
   },
-  decorators: [(Story) => <I18nProvider locale="en-US"><div className="w-360"><Story /></div></I18nProvider>],
+  decorators: [
+    (Story) => (
+      <I18nProvider locale="en-US">
+        <div className="w-360">
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
 } satisfies Meta<typeof DateRangeField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -30,5 +38,9 @@ export const Large: Story = { args: { size: 'lg', defaultValue: value } };
 export const Required: Story = { args: { isRequired: true, defaultValue: value } };
 export const Disabled: Story = { args: { isDisabled: true, defaultValue: value } };
 export const Invalid: Story = {
-  args: { isInvalid: true, errorMessage: 'End date must be after the start', defaultValue: { start: parseDate('2026-03-17'), end: parseDate('2026-03-10') } },
+  args: {
+    isInvalid: true,
+    errorMessage: 'End date must be after the start',
+    defaultValue: { start: parseDate('2026-03-17'), end: parseDate('2026-03-10') },
+  },
 };
