@@ -1,5 +1,5 @@
 /** Shared pieces of the Map: public types, base styles, the map context, WebGL detection and the dark-theme hook. */
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useSyncExternalStore } from 'react';
 import type * as maplibregl from 'maplibre-gl';
 
 export const LIBERTY_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
@@ -27,15 +27,17 @@ export const webglAvailable = () => {
   return webgl;
 };
 
-export const useDark = () => {
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
-  useEffect(() => {
-    const o = new MutationObserver(() => setDark(document.documentElement.dataset.theme === 'dark'));
-    o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => o.disconnect();
-  }, []);
-  return dark;
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const watchTheme = (onChange: () => void) => {
+  const o = new MutationObserver(onChange);
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => o.disconnect();
 };
+/** The server knows neither the theme nor WebGL, so it renders the light map frame; the browser corrects both on load. */
+export const useDark = () => useSyncExternalStore(watchTheme, isDark, () => false);
+
+const never = () => () => {};
+export const useWebgl = () => useSyncExternalStore(never, webglAvailable, () => true);
 
 // ---------------------------------------------------------------- Markers
 

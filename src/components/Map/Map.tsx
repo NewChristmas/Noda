@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type { StyleSpecification } from 'maplibre-gl';
 import { Spinner } from '../Spinner/Spinner';
-import { LIBERTY_STYLE, DARK_STYLE, MapCtx, webglAvailable, useDark } from './mapShared';
+import { LIBERTY_STYLE, DARK_STYLE, MapCtx, useWebgl, useDark } from './mapShared';
 import { MarkerDot, Marker, PriceMarker, MarkerPopup, MarkerTooltip } from './MapMarkers';
 import { Route, Zone, Heatmap, Arc } from './MapLayers';
 import { type MapControlsProps, Controls } from './MapControls';
@@ -104,11 +104,14 @@ function MapRoot({
 }: MapProps) {
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<maplibregl.Map | null>(null);
-  const supported = useMemo(() => !forceFallback && webglAvailable(), [forceFallback]);
+  const webgl = useWebgl();
+  const supported = webgl && !forceFallback;
   const dark = useDark();
   const style = dark ? darkMapStyle : mapStyle;
   const credit = attribution ?? (style === DARK_STYLE ? cartoAttribution : defaultAttribution);
   const first = useRef({ center, zoom, bearing, pitch, style });
+  // The style the map shows now: the theme can change before the map exists, so the style effect compares with it.
+  const shown = useRef(style);
   const moveEnd = useRef(onMoveEnd);
   moveEnd.current = onMoveEnd;
 
@@ -135,6 +138,7 @@ function MapRoot({
       const { lng, lat } = m.getCenter();
       moveEnd.current?.({ center: [lng, lat], zoom: m.getZoom(), bearing: m.getBearing(), pitch: m.getPitch() });
     });
+    shown.current = s;
     setMap(m);
     return () => {
       m.remove();
@@ -142,16 +146,11 @@ function MapRoot({
     };
   }, [supported]);
 
-  const didStyle = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reacts to the style only; the map instance is created with it.
   useEffect(() => {
-    // Skip the first run: the map is created with this style already.
-    if (!didStyle.current) {
-      didStyle.current = true;
-      return;
-    }
-    map?.setStyle(style);
-  }, [style]);
+    if (!map || shown.current === style) return;
+    shown.current = style;
+    map.setStyle(style);
+  }, [map, style]);
   const didView = useRef(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: reacts to the view props only; the map instance is created with them.
   useEffect(() => {

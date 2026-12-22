@@ -31,6 +31,14 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 setWorkerUrl(workerUrl);
 ```
 
+With Next.js, in the `'use client'` file that renders the map:
+
+```tsx
+import { setWorkerUrl } from 'maplibre-gl';
+
+setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href);
+```
+
 Other bundlers: serve the worker file from the code above as a static file and pass its URL.
 
 </Section>
