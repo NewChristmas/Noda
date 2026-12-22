@@ -79,6 +79,19 @@ root.render(
 <html data-theme="light" data-shape="default">
 ```
 
+### Set the language
+
+Texts that components bring along (“Close”, “Next month”) are English. To change the language, wrap the app in `LocaleProvider`; it also sets how dates and numbers look. Russian is included, and you can pass your own messages:
+
+```tsx
+import { LocaleProvider } from 'noda-ui';
+import { ru } from 'noda-ui/locales/ru';
+
+<LocaleProvider locale="ru-RU" messages={ru}>
+  <App />
+</LocaleProvider>;
+```
+
 ### Next.js
 
 Noda works in Server Components: import it into any page or layout, no `'use client'` needed.

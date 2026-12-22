@@ -23,8 +23,13 @@ Trace Transfer Tree Velour VideoPlayer
   .trim()
   .split(/\s+/);
 
+// Providers draw nothing of their own, so there is nothing to check.
+const withoutLook = ['LocaleProvider'];
+
 test('every component has edge cases', () => {
-  expect(components.filter((c) => !covered.has(c) && !withoutEdgeCases.includes(c))).toEqual([]);
+  expect(
+    components.filter((c) => !covered.has(c) && !withoutEdgeCases.includes(c) && !withoutLook.includes(c)),
+  ).toEqual([]);
 });
 
 test('the list of components without edge cases is up to date', () => {

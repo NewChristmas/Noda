@@ -1,4 +1,6 @@
 import './styles/library.css';
+export { LocaleProvider, type LocaleProviderProps } from './components/LocaleProvider/LocaleProvider';
+export type { Message, MessageKey, Messages, PluralMessage } from './locales/types';
 export * from './components/Button/Button';
 export * from './components/Spinner/Spinner';
 export * from './components/IconButton/IconButton';

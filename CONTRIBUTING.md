@@ -32,6 +32,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/styles/noda.css` | Tokens import, base styles and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
 | `src/styles/index.css`, `library.css` | Tailwind entry points: `index.css` for Storybook and the docs site (scans stories too), `library.css` for the npm build (components only). |
 | `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
+| `src/locales/` | Built-in texts of the components: `en.ts` is the source, one file per other language. |
 | `src/utils/` | Small helpers shared by components, such as `cx()`. |
 | `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
@@ -83,6 +84,7 @@ Rules:
 - **Export from `src/index.ts`** (or `charts.ts`, `map.ts`, `editor.ts` for those parts). Export the component, its props type and its public union types. Keep helpers internal.
 - **Heavy libraries stay out of the main entry.** A component that needs a large library goes into its own entry, and the library becomes an optional peer dependency.
 - **Components also run on the server (Next.js).** Don't read `window` or `document` while rendering; use an effect, or `useSyncExternalStore` with a server value. A component that places its own parts checks them with `isPart` from `src/utils/isPart.ts`, not `child.type ===`. The build adds `'use client'`, so don't write it in the source.
+- **No text in the component.** A built-in text or `aria-label` is a message: add it to `src/locales/en.ts` and every other language, then `const t = useMessages()` and `t('calendar.nextMonth')`. A prop still wins: `label ?? t('…')`. Don't glue sentences from pieces; use `{name}` placeholders, and plural forms for `{count}`.
 - **One file is one idea.** When a file grows past about 300 lines, move a sub-part or a hook into its own file in the same folder.
 
 ## Styling

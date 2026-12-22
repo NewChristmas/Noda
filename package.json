@@ -51,6 +51,14 @@
       "react-server": "./dist/editor.server.js",
       "import": "./dist/editor.js"
     },
+    "./locales/en": {
+      "types": "./dist/locales/en.d.ts",
+      "import": "./dist/locales/en.js"
+    },
+    "./locales/ru": {
+      "types": "./dist/locales/ru.d.ts",
+      "import": "./dist/locales/ru.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "sideEffects": [

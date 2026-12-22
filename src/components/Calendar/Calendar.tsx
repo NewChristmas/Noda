@@ -15,6 +15,7 @@ import {
 import { getLocalTimeZone, today as getToday, type CalendarDate } from '@internationalized/date';
 import { CaretLeft, CaretRight } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 interface Extras {
@@ -39,6 +40,7 @@ export type RangeCalendarProps<T extends DateValue = DateValue> = Omit<
 const root = 'flex w-fit flex-col gap-8 p-12 text-primary';
 
 function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean }) {
+  const t = useMessages();
   const multi = numberOfMonths > 1;
   return (
     <>
@@ -47,11 +49,17 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
           slot="previous"
           variant="ghost"
           size="sm"
-          aria-label="Previous month"
+          aria-label={t('calendar.previousMonth')}
           icon={<CaretLeft aria-hidden />}
         />
         <Heading className="flex-1 text-center text-p1 font-medium" />
-        <IconButton slot="next" variant="ghost" size="sm" aria-label="Next month" icon={<CaretRight aria-hidden />} />
+        <IconButton
+          slot="next"
+          variant="ghost"
+          size="sm"
+          aria-label={t('calendar.nextMonth')}
+          icon={<CaretRight aria-hidden />}
+        />
       </div>
       <div className="flex gap-16">
         {Array.from({ length: numberOfMonths }, (_, i) => (
