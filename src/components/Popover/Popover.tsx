@@ -10,6 +10,7 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export { PopoverTrigger };
@@ -130,12 +131,15 @@ export interface PopoverHeaderProps {
 }
 
 function Header({ children, hideCloseButton }: PopoverHeaderProps) {
+  const t = useMessages();
   return (
     <div className="flex items-center justify-between gap-12">
       <Heading slot="title" className="font-heading text-h5 text-primary">
         {children}
       </Heading>
-      {!hideCloseButton && <CloseButton slot="close" size="sm" aria-label="Close" className="-my-4 -mr-4" />}
+      {!hideCloseButton && (
+        <CloseButton slot="close" size="sm" aria-label={t('common.close')} className="-my-4 -mr-4" />
+      )}
     </div>
   );
 }

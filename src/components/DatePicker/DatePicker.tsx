@@ -20,6 +20,7 @@ import { CalendarBlank } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Calendar, RangeCalendar } from '../Calendar/Calendar';
 import { DateFieldBody, DateSegments, segmentRadius, type DateFieldChromeProps } from '../DateField/DateField';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface } from '../Popover/Popover';
 import { useIsDesktop } from '../ResponsiveDialog/ResponsiveDialog';
 import { Sheet } from '../Sheet/Sheet';
@@ -118,7 +119,8 @@ function SingleCalendar({ today }: { today?: CalendarDate }) {
 }
 
 function PeriodCalendar(props: React.ComponentProps<typeof RangeCalendar>) {
-  return <RangeCalendar {...props} autoFocus={useContext(KeyboardOpen)} aria-label="Period" />;
+  const t = useMessages();
+  return <RangeCalendar {...props} autoFocus={useContext(KeyboardOpen)} aria-label={t('datePicker.period')} />;
 }
 
 /** Popover on desktop, bottom Sheet on mobile. `footer` stays outside the scrolling body. */
@@ -154,13 +156,14 @@ function Overlay({
 let openedByKeyboard = false;
 
 function Trigger() {
+  const t = useMessages();
   const single = useContext(DatePickerStateContext);
   const range = useContext(DateRangePickerStateContext);
   const state = single ?? range;
   const wasOpen = useRef(false);
   return (
     <AriaButton
-      aria-label="Choose date"
+      aria-label={t('datePicker.chooseDate')}
       onPressStart={(e) => {
         openedByKeyboard = e.pointerType === 'keyboard' || e.pointerType === 'virtual';
         wasOpen.current = !!state?.isOpen;
@@ -222,6 +225,7 @@ function RangeBody({
     AriaDateRangePickerProps<DateValue>,
     'minValue' | 'maxValue' | 'isDateUnavailable' | 'firstDayOfWeek'
   >) {
+  const t = useMessages();
   const state = useContext(DateRangePickerStateContext)!;
   const [draft, setDraft] = useState(state.value as RangeValue<DateValue> | null);
   // This stays mounted (the sheet / popover only portal the content), so restart the draft on every open.
@@ -236,7 +240,7 @@ function RangeBody({
       footer={
         <div className="flex justify-end gap-8 border-t border-secondary p-12">
           <Button variant="ghost" size="sm" onPress={() => state.setOpen(false)}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button
             size="sm"
@@ -246,7 +250,7 @@ function RangeBody({
               state.setOpen(false);
             }}
           >
-            Apply
+            {t('common.apply')}
           </Button>
         </div>
       }

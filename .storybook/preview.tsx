@@ -3,7 +3,9 @@ import { Primary, Stories, Title } from '@storybook/addon-docs/blocks';
 import { NodaDocsContainer } from './container';
 import '../src/styles/index.css';
 import './docs.css';
+import { LocaleProvider } from '../src/components/LocaleProvider/LocaleProvider';
 import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
+import { ru } from '../src/locales/ru';
 
 // Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
 if (typeof document !== 'undefined') {
@@ -37,6 +39,19 @@ const preview: Preview = {
       description: 'Shape mode',
       toolbar: { title: 'Shape', items: ['default', 'sharp', 'rounded', 'pill'], dynamicTitle: true },
     },
+    // Not set by default: stories run without a provider, as in an app that doesn't translate.
+    locale: {
+      description: 'Language of the built-in texts',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        items: [
+          { value: 'en', title: 'English' },
+          { value: 'ru', title: 'Русский' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   // Light by default; the Theme switch in the toolbar drives the whole site.
   initialGlobals: { theme: 'light', shape: 'default' },
@@ -45,10 +60,17 @@ const preview: Preview = {
       // Theme and shape live on <html> so portalled overlays (tooltips, popovers) follow them too.
       document.documentElement.dataset.theme = globals.theme;
       document.documentElement.dataset.shape = globals.shape;
-      return (
+      const story = (
         <TooltipProvider>
           <Story />
         </TooltipProvider>
+      );
+      return globals.locale === 'ru' ? (
+        <LocaleProvider locale="ru-RU" messages={ru}>
+          {story}
+        </LocaleProvider>
+      ) : (
+        story
       );
     },
   ],

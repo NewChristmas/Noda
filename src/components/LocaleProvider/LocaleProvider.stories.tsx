@@ -1,0 +1,97 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { parseDate } from '@internationalized/date';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { en } from '../../locales/en';
+import { ru } from '../../locales/ru';
+import { Calendar } from '../Calendar/Calendar';
+import { DateRangePicker } from '../DatePicker/DatePicker';
+import { Transfer } from '../Transfer/Transfer';
+import { LocaleProvider } from './LocaleProvider';
+
+const day = (date: string) => parseDate(date);
+const cards = ['4821', '1029', '5544', '0081'].map((digits) => ({ id: digits, label: `•• ${digits}` }));
+
+const meta = {
+  title: 'Layout/Locale Provider',
+  component: LocaleProvider,
+  args: { locale: 'ru-RU', messages: ru },
+  argTypes: { messages: { control: false }, children: { control: false } },
+} satisfies Meta<typeof LocaleProvider>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  args: { children: <Calendar today={day('2026-03-05')} defaultValue={day('2026-03-14')} /> },
+};
+
+/** Lists take their titles, search field and empty text from the messages. */
+export const Lists: Story = {
+  args: { children: <Transfer items={cards} /> },
+};
+
+/** Change one text and keep the rest. */
+export const OneMessage: Story = {
+  args: {
+    locale: 'en-US',
+    messages: { 'transfer.available': 'Your cards', 'transfer.selected': 'In this budget' },
+    children: <Transfer items={cards} />,
+  },
+};
+
+export const RussianInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { children: <Transfer items={cards} /> },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Выбрать всё в списке «доступные»' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Переместить в список «выбранные»' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent('4 элемента перемещены в список «выбранные»');
+    await expect(canvas.getByText('Список пуст')).toBeVisible();
+  },
+};
+
+export const DatePickerInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    children: (
+      <DateRangePicker
+        label="Отпуск"
+        today={day('2026-03-05')}
+        defaultValue={{ start: day('2026-03-10'), end: day('2026-03-14') }}
+      />
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Выбрать дату/ }));
+    const page = within(document.body);
+    await waitFor(() => expect(page.getByRole('button', { name: 'Применить' })).toBeVisible());
+    await expect(page.getByRole('button', { name: 'Отмена' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Следующий месяц' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /март 2026/ })).toBeInTheDocument();
+  },
+};
+
+/** An inner provider changes one text; the others still come from the outer one. */
+export const NestedInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    children: (
+      <>
+        <LocaleProvider messages={{ 'calendar.nextMonth': 'Вперёд' }}>
+          <Calendar aria-label="A" today={day('2026-03-05')} defaultFocusedValue={day('2026-03-05')} />
+        </LocaleProvider>
+        <LocaleProvider locale="en-US" messages={en}>
+          <Calendar aria-label="B" today={day('2026-03-05')} defaultFocusedValue={day('2026-03-05')} />
+        </LocaleProvider>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('button', { name: 'Вперёд' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Предыдущий месяц' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { name: 'A, март 2026 г.' })).toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Next month' })).toBeVisible();
+    await expect(canvas.getByRole('heading', { name: 'B, March 2026' })).toBeInTheDocument();
+  },
+};

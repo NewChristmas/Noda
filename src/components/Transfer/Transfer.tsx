@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton } from '../IconButton/IconButton';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { SearchField } from '../SearchField/SearchField';
 
 export interface TransferItem {
@@ -38,9 +39,10 @@ export function TransferList({
   onSelectionChange,
   isSearchable = true,
   searchPlaceholder,
-  emptyLabel = 'No items',
+  emptyLabel,
   isDisabled,
 }: TransferListProps) {
+  const t = useMessages();
   const [query, setQuery] = useState('');
   const shown = items.filter((i) => i.label.toLowerCase().includes(query.trim().toLowerCase()));
   const selectable = shown.filter((i) => !i.isDisabled).map((i) => i.id);
@@ -63,7 +65,7 @@ export function TransferList({
       <header className="flex items-center gap-8 px-16 py-8">
         <Checkbox
           size="sm"
-          aria-label={`Select all ${title.toLowerCase()}`}
+          aria-label={t('transfer.selectAll', { list: title.toLowerCase() })}
           isSelected={all}
           isIndeterminate={picked > 0 && !all}
           isDisabled={isDisabled || selectable.length === 0}
@@ -78,8 +80,8 @@ export function TransferList({
         <div className="px-8 pb-8">
           <SearchField
             size="sm"
-            aria-label={`Search ${title.toLowerCase()}`}
-            placeholder={searchPlaceholder ?? 'Search'}
+            aria-label={t('transfer.searchList', { list: title.toLowerCase() })}
+            placeholder={searchPlaceholder ?? t('common.search')}
             value={query}
             onChange={setQuery}
             isDisabled={isDisabled}
@@ -96,7 +98,7 @@ export function TransferList({
           selectedKeys={selectedKeys}
           onSelectionChange={(k) => onSelectionChange(k === 'all' ? new Set(selectable) : new Set(k))}
           disabledKeys={isDisabled ? shown.map((i) => i.id) : items.filter((i) => i.isDisabled).map((i) => i.id)}
-          emptyLabel={emptyLabel}
+          emptyLabel={emptyLabel === undefined ? t('transfer.empty') : emptyLabel}
           className="h-full [--pad:4px] [--radius-outer:var(--shape-transfer-list-container)]"
         >
           {(i) => (
@@ -133,12 +135,15 @@ export function Transfer({
   value,
   defaultValue = [],
   onChange,
-  titles = ['Available', 'Selected'],
+  titles: titlesProp,
   isSearchable = true,
-  emptyLabels = ['No items', 'Nothing selected yet'],
+  emptyLabels: emptyLabelsProp,
   isDisabled,
   className,
 }: TransferProps) {
+  const t = useMessages();
+  const titles = titlesProp ?? [t('transfer.available'), t('transfer.selected')];
+  const emptyLabels = emptyLabelsProp ?? [t('transfer.empty'), t('transfer.emptySelected')];
   const [inner, setInner] = useState(defaultValue);
   const target = value ?? inner;
   const [sel, setSel] = useState<[Set<Key>, Set<Key>]>([new Set(), new Set()]);
@@ -151,7 +156,7 @@ export function Transfer({
     if (value === undefined) setInner(next);
     onChange?.(next);
     setSel(from === 0 ? [new Set(), sel[1]] : [sel[0], new Set()]);
-    setNote(`${ids.size} ${ids.size === 1 ? 'item' : 'items'} moved to ${titles[1 - from].toLowerCase()}`);
+    setNote(t('transfer.moved', { count: ids.size, list: titles[1 - from].toLowerCase() }));
   };
   // lucevias draws ArrowLeft pointing right and ArrowRight pointing left, so the buttons use them swapped.
   const setSide = (i: 0 | 1) => (k: Set<Key>) => setSel(i === 0 ? [k, sel[1]] : [sel[0], k]);
@@ -175,7 +180,7 @@ export function Transfer({
                 size="sm"
                 variant="primary"
                 icon={<ArrowLeft />}
-                aria-label={`Move to ${titles[1].toLowerCase()}`}
+                aria-label={t('transfer.moveTo', { list: titles[1].toLowerCase() })}
                 isDisabled={isDisabled || sel[0].size === 0}
                 onPress={() => move(0)}
               />
@@ -183,7 +188,7 @@ export function Transfer({
                 size="sm"
                 variant="primary"
                 icon={<ArrowRight />}
-                aria-label={`Move to ${titles[0].toLowerCase()}`}
+                aria-label={t('transfer.moveTo', { list: titles[0].toLowerCase() })}
                 isDisabled={isDisabled || sel[1].size === 0}
                 onPress={() => move(1)}
               />

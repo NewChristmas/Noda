@@ -8,6 +8,7 @@ import {
 import { MagnifyingGlass } from 'lucevias';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { fieldBase, fieldText, fieldVariants, type InputSize } from '../Input/Input';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export type SearchFieldVariant = 'filled' | 'outline';
@@ -38,8 +39,9 @@ export function SearchField({
   'aria-keyshortcuts': keys,
   ...props
 }: SearchFieldProps) {
+  const t = useMessages();
   const s = sizes[size];
-  const label = props['aria-label'] ?? (props['aria-labelledby'] ? undefined : 'Search');
+  const label = props['aria-label'] ?? (props['aria-labelledby'] ? undefined : t('common.search'));
   return (
     <div role="search" aria-label={label} className={className}>
       <AriaSearchField {...props} aria-label={label} className="group">
@@ -63,7 +65,11 @@ export function SearchField({
               className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`}
             />
             {shortcut && <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>}
-            <CloseButton size={s.close} aria-label="Clear search" className="enter-pop group-data-empty:hidden" />
+            <CloseButton
+              size={s.close}
+              aria-label={t('searchField.clear')}
+              className="enter-pop group-data-empty:hidden"
+            />
           </Group>
         )}
       </AriaSearchField>
