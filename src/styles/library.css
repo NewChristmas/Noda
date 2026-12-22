@@ -1,0 +1,10 @@
+/*
+ * The npm build (dist/styles.css): only classes used by the components themselves.
+ * Stories and docs pages are left out so their demo-only classes don't ship to users.
+ */
+@import "tailwindcss" source(none);
+@import "./noda.css";
+
+@source "../components";
+@source not "../components/**/*.stories.tsx";
+@source not "../components/**/*.mdx";

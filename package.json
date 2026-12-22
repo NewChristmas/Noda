@@ -35,6 +35,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./map": {
+      "types": "./dist/map.d.ts",
+      "import": "./dist/map.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "sideEffects": [
@@ -56,24 +68,47 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
-  },
-  "dependencies": {
-    "@animate-ui/react": "^2.4.6",
-    "@floating-ui/react": "^0.27.20",
-    "@internationalized/date": "^3.12.4",
     "@tiptap/extension-placeholder": "^3.35.1",
     "@tiptap/pm": "^3.35.1",
     "@tiptap/react": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",
     "@tiptap/suggestion": "^3.35.1",
-    "lucevias": "^0.6.5",
     "maplibre-gl": "^6.20.0",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "recharts": "^3.11.2"
+  },
+  "peerDependenciesMeta": {
+    "recharts": {
+      "optional": true
+    },
+    "maplibre-gl": {
+      "optional": true
+    },
+    "@tiptap/extension-placeholder": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/suggestion": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@animate-ui/react": "^2.4.6",
+    "@floating-ui/react": "^0.27.20",
+    "@internationalized/date": "^3.12.4",
+    "lucevias": "^0.6.5",
     "motion": "^14.14.0",
     "react-aria-components": "^1.22.1",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.11.2",
     "remark-gfm": "^4.0.1",
     "shiki": "^4.6.0"
   },
@@ -86,14 +121,21 @@
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
     "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@tiptap/suggestion": "^3.35.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
+    "maplibre-gl": "^6.20.0",
     "playwright": "^1.65.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "recharts": "^3.11.2",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

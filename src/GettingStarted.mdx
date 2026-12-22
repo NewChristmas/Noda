@@ -70,6 +70,24 @@ export function SendForm() {
 
 </Section>
 
+<Section title="Charts, map and editor" description="They sit on large libraries, so they have their own import paths. Install the library only for the parts you use.">
+<DocTable
+  head={['Import from', 'Components', 'Also install']}
+  rows={[
+    ['noda-ui/charts', 'Charts and chart cards', 'recharts'],
+    ['noda-ui/map', 'Map', 'maplibre-gl'],
+    ['noda-ui/editor', 'Rich Text Editor', '@tiptap/react, @tiptap/pm, @tiptap/starter-kit, @tiptap/extension-placeholder, @tiptap/suggestion'],
+  ]}
+/>
+
+```tsx
+import { LineChart } from 'noda-ui/charts';
+import { Map } from 'noda-ui/map';
+import { RichTextEditor } from 'noda-ui/editor';
+```
+
+</Section>
+
 <Section title="Style with tokens" description="Utility classes read like the Figma variables. Use semantic tokens; primitives stay internal.">
 <DocTable
   head={['Figma', 'Code']}
