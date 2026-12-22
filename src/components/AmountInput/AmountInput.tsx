@@ -5,6 +5,7 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { RollingText } from '../NumberValue/RollingText';
+import { cx } from '../../utils/cx';
 
 export interface AmountInputProps
   extends Omit<AriaTextFieldProps, 'value' | 'defaultValue' | 'onChange' | 'children' | 'type' | 'inputMode'> {
@@ -26,6 +27,8 @@ export interface AmountInputProps
   minFontSize?: number;
   /** Text shown while empty. Default "0". */
   placeholder?: string;
+  /** Where the number sits in the field. Default `center`. */
+  align?: 'center' | 'start';
   className?: string;
 }
 
@@ -80,6 +83,7 @@ export function AmountInput({
   maxFontSize = 64,
   minFontSize = 24,
   placeholder = '0',
+  align = 'center',
   className,
   ...props
 }: AmountInputProps) {
@@ -147,7 +151,10 @@ export function AmountInput({
           {row(display || placeholder)}
         </span>
         <div
-          className="flex items-baseline justify-center font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none"
+          className={cx(
+            'flex items-baseline font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none',
+            align === 'start' ? 'justify-start' : 'justify-center',
+          )}
           style={{ fontSize }}
         >
           {row(

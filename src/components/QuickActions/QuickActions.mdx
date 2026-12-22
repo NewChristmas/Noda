@@ -1,0 +1,67 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './QuickActions.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Quick Actions"
+  description="A row of a screen's main actions: top up, send, exchange. Each action takes an equal share of the width."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Tile / round icon', 'bg/secondary', 'bg/primary inside a Balance Card (set --quick-action-surface for other surfaces). Hover bg/state/hover, pressed bg/state/pressed'],
+  ['Icon', 'icon/primary', '20 px'],
+  ['Label', 'text/primary', 'P3 · Medium, one line'],
+  ['Tile radius', 'shape/card/container', ''],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Tile', '—', 'Padding 12 / 8 px, 8 px between icon and label, 8 px between tiles'],
+  ['Round', '—', '48 px circle, 8 px to the label, 4 px between actions'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="On press the action squeezes to 97 % and the icon dips 1 px; both spring back on release.">
+
+<Frame of={Stories.Round} />
+
+</Section>
+
+<Section title="Props">
+
+`QuickActions`: `variant` (`tile` or `round`), `aria-label`. `QuickAction`: `icon`, the label as children, and every Button prop (`onPress`, `isDisabled`).
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Two to four of the most frequent actions at the top of a screen, usually under a Balance Card.
+- Labels are verbs of one or two words.
+- For more actions, keep the top three and put the rest in a menu behind a fourth "More" action.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

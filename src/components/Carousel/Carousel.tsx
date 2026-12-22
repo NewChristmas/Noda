@@ -1,7 +1,7 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaretLeft, CaretRight } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
-import { cx } from '../../utils/cx';
+import { PageDots } from '../PageDots/PageDots';
 
 export type CarouselType = 'hero' | 'cards';
 
@@ -23,44 +23,6 @@ export interface CarouselProps {
 }
 
 const GAP = 16;
-
-function Dots({
-  count,
-  active,
-  inverse,
-  onGo,
-}: {
-  count: number;
-  active: number;
-  inverse: boolean;
-  onGo: (i: number) => void;
-}) {
-  return (
-    <div className="flex items-center gap-4">
-      {Array.from({ length: count }, (_, i) => (
-        <button
-          key={i}
-          type="button"
-          aria-label={`Go to slide ${i + 1}`}
-          aria-current={i === active || undefined}
-          onClick={() => onGo(i)}
-          // A 6 px dot with a larger hit area; the active one is a 20 × 6 pill.
-          className={cx(
-            'relative h-6 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none transition-[width,background-color] duration-(--duration-medium) ease-standard before:absolute before:-inset-8 motion-reduce:transition-none focus-visible:focus-ring',
-            i === active ? 'w-20' : 'w-6',
-            inverse
-              ? i === active
-                ? 'bg-(--noda-neutral-50)'
-                : 'bg-(--noda-neutral-50)/55'
-              : i === active
-                ? 'bg-accent'
-                : 'bg-(--border-color-strong)',
-          )}
-        />
-      ))}
-    </div>
-  );
-}
 
 /** Several slides in one place, scrolled with swipe, arrows or dots (CSS scroll-snap). Auto-play is intentionally not offered. */
 export function Carousel({
@@ -180,11 +142,26 @@ export function Carousel({
         </div>
         {hero && pagination && (
           <div className="absolute right-24 bottom-24">
-            <Dots count={slides.length} active={active} inverse onGo={go} />
+            <PageDots
+              count={slides.length}
+              page={active}
+              onPageChange={go}
+              inverse
+              aria-label="Slides"
+              getDotLabel={(i) => `Go to slide ${i + 1}`}
+            />
           </div>
         )}
       </div>
-      {!hero && pagination && <Dots count={slides.length} active={active} inverse={false} onGo={go} />}
+      {!hero && pagination && (
+        <PageDots
+          count={slides.length}
+          page={active}
+          onPageChange={go}
+          aria-label="Slides"
+          getDotLabel={(i) => `Go to slide ${i + 1}`}
+        />
+      )}
     </section>
   );
 }

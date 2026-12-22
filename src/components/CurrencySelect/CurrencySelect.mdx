@@ -1,0 +1,81 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './CurrencySelect.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Currency Select"
+  description="A compact currency picker: a pill with the currency mark and code. Sits inside amount fields, exchange forms and balance headers."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Pill, filled', 'bg/tertiary', 'Hover bg/state/hover, open bg/state/pressed'],
+  ['Pill, ghost', '—', 'Hover bg/state/hover'],
+  ['Code', 'text/primary', 'Medium'],
+  ['Caret', 'icon/secondary', 'Turns over while the list is open'],
+  ['List', 'Menu popover + List Box', 'Mark, code, name'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 28 px · md 36 px'],
+  ['Mark', '—', 'sm 16 px · md 20 px, round'],
+  ['Padding', '—', 'sm 4 / 8 px · md 8 / 10 px (start / end)'],
+  ['List width', '—', 'At least 240 px, aligned to the end of the pill'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+`currencies` takes `code`, `name`, `flag` (a file name from Noda's flag set), `icon` (for coins and custom assets) and `decimals`. Without it the list is `commonCurrencies`. A currency with neither flag nor icon shows its first letter.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Next to an amount, where the currency belongs to that number: exchange forms, transfers, balance headers.
+- For a currency field with a label in a form, use Select with `startContent`.
+- For long lists of assets, put the most used ones first.
+
+</Section>
+
+<Section title="Custom assets">
+
+<Frame of={Stories.CustomAssets} />
+
+</Section>
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Enter / Space / ↓', 'Open the list'],
+  ['↑ / ↓', 'Move through currencies'],
+  ['Type a code', 'Jump to it'],
+  ['Escape', 'Close without changing'],
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

@@ -102,3 +102,47 @@ export const ListViewInteraction: Story = {
     await expect(c.getByRole('row', { name: /Archive/ })).toHaveAttribute('aria-disabled', 'true');
   },
 };
+
+/** Drag a row by its grip, or focus a row and press Alt + Up / Down. */
+export const Reorderable: Story = {
+  args: { selectionMode: 'none', defaultSelectedKeys: [], disabledKeys: [] },
+  render: function Render(args) {
+    const [list, setList] = useState(rows);
+    return (
+      <ListView
+        {...args}
+        aria-label="Pinned folders"
+        onReorder={({ keys, target }) =>
+          setList((items) => {
+            const moving = items.filter((i) => keys.has(i.id));
+            const rest = items.filter((i) => !keys.has(i.id));
+            const at = rest.findIndex((i) => i.id === target.key) + (target.dropPosition === 'after' ? 1 : 0);
+            return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
+          })
+        }
+      >
+        {list.map((r) => (
+          <ListView.Item key={r.id} id={r.id} textValue={r.title}>
+            <ListView.Icon>{r.icon}</ListView.Icon>
+            <ListView.Title>{r.title}</ListView.Title>
+            <ListView.Description>{r.description}</ListView.Description>
+          </ListView.Item>
+        ))}
+      </ListView>
+    );
+  },
+};
+
+export const ReorderInteraction: Story = {
+  ...Reorderable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const archive = c.getByRole('row', { name: /Archive/ });
+    archive.focus();
+    await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}');
+    const names = c.getAllByRole('row').map((r) => r.textContent ?? '');
+    await expect(names[3]).toMatch(/Archive/);
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 4 of 5');
+  },
+};

@@ -1,0 +1,80 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PageDots.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Page Dots"
+  description="A row of dots for paged content. The current page is a pill that pours into the next dot when the page changes."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Dot', 'border/strong', 'Inverse: neutral/50 at 55%'],
+  ['Current page', 'bg/accent', 'Inverse: neutral/50'],
+  ['Corner radius', 'shape/carousel/dot-container', 'Shared with Carousel'],
+  ['Focus ring', 'border/focus', 'Keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Dot', '—', 'sm 6 px · md 8 px'],
+  ['Current page', '—', 'sm 20 × 6 px · md 24 × 8 px'],
+  ['Gap', '—', 'sm 6 px · md 8 px'],
+  ['Hit area', '—', '24 px tall around each dot'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="On a page change the new pill opens on a short spring with no overshoot (0.14 s), and the old one closes on a softer spring with a small overshoot (0.32 s). With reduced motion the change is instant.">
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Under or over paged content: carousels, onboarding, photo viewers, promo banners. Carousel uses it for its dots.
+- Up to about ten pages. For more, show "3 of 24" or use Pagination.
+- Use `inverse` over photos and dark media.
+
+</Section>
+
+<Section title="Interaction">
+
+- Tap a dot to go to its page. Drag along the row to scrub through pages.
+- Only the current dot is in the tab order; the arrow keys move between pages.
+
+<KeyTable rows={[
+  ['Tab', 'Focus the current dot'],
+  ['Left / Right', 'Previous / next page'],
+  ['Home / End', 'First / last page'],
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

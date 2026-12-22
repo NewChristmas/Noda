@@ -1,0 +1,76 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './BalanceCard.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Balance Card"
+  description="A balance at a glance: a large amount with a muted fraction, a caption, a sparkline and the main actions below."
+  status="beta"
+  updated="December 2026"
+  of={Stories.WithActions}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Title row**: title, the eye button that hides the amount, and an optional slot at the end (Currency Select).
+2. **Value row**: Number Value (xl) and the sparkline.
+3. **Caption row**: a Trend Chip and a caption.
+4. **Actions**: usually Quick Actions.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Card', 'bg/secondary', 'shape/card/container; none in `plain`'],
+  ['Title, caption', 'text/secondary', 'P2 · P3'],
+  ['Amount', 'text/primary', 'Number Value xl: fraction and currency muted'],
+  ['Sparkline', 'text/status/success', '`tone`: neutral uses chart series 1, danger text/status/danger'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Padding', '—', '16 px in `card`'],
+  ['Sparkline', '—', '120 × 44 px, 2 px line, 8 px end point'],
+  ['Gap to actions', '—', '16 px'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="On mount the sparkline draws itself in (0.9 s) and its last point pops in, then keeps a slow pulse. A new amount rolls digit by digit. Hiding blurs the amount out and pops the dots in. Reduced motion: the line and point appear at once, no pulse, no roll.">
+
+<Frame of={Stories.Hidden} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- The top of a wallet, account or portfolio screen.
+- Say when the balance was updated in the caption, or show the change with a Trend Chip.
+- Offer the eye button where people check balances in public.
+- For several metrics side by side, use KPI.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
