@@ -1,4 +1,4 @@
-import { useState, type Key, type ReactNode } from 'react';
+import { useId, useState, type Key, type ReactNode } from 'react';
 import { DotsSixVertical, PlusCircle } from 'lucevias';
 import {
   Button as AriaButton,
@@ -197,7 +197,7 @@ function Column({
 }: ColumnProps) {
   const color = colors[column.color ?? 'neutral'];
   const tinted = variant === 'tinted';
-  const titleId = `kanban-${column.id}`;
+  const titleId = useId();
   const { dragAndDropHooks } = useDragAndDrop({
     getItems: (keys) => [...keys].map((k) => ({ [DRAG_TYPE]: String(k) })),
     acceptedDragTypes: [DRAG_TYPE],
@@ -220,11 +220,12 @@ function Column({
     ),
   });
   return (
-    <section
+    <div
+      role="group"
       aria-labelledby={titleId}
       className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 py-8 ${color.tint}` : ''}`}
     >
-      <header className="group/header flex h-32 items-center justify-between px-4">
+      <div className="group/header flex h-32 items-center justify-between px-4">
         <h2
           id={titleId}
           className={`m-0 flex items-center gap-8 py-4 text-p2 font-medium ${tinted ? `rounded-(--shape-kanban-column-header-label) px-8 ${color.pill}` : 'text-primary'}`}
@@ -245,7 +246,7 @@ function Column({
           )}
           {renderColumnActions?.(column)}
         </div>
-      </header>
+      </div>
       <div className={`flex flex-col ${tinted ? '' : 'rounded-(--shape-kanban-column-container) bg-secondary p-12'}`}>
         <GridList
           aria-label={column.title}
@@ -287,7 +288,7 @@ function Column({
           </Button>
         )}
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -40,7 +40,7 @@ const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof Floatin
   // The page scrolls inside its own box and the TOC is pinned to that box, so it stays with the preview, not the window.
   return (
     <div className="relative h-screen">
-      <div className="h-full overflow-y-auto">
+      <div role="region" aria-label="Page" tabIndex={0} className="h-full overflow-y-auto">
         <article className="mx-auto max-w-560 space-y-16 px-24 py-32 text-p2 text-secondary">
           {list.map((i, n) => (
             <section key={i.id} className="space-y-12">

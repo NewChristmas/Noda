@@ -50,21 +50,24 @@ export function ListItem({
       {startContent && (
         <span className={`flex shrink-0 items-center ${isDisabled ? 'text-icon-disabled' : ''}`}>{startContent}</span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className={`truncate text-p1 ${isDisabled ? 'text-disabled' : 'text-primary'}`}>{title}</span>
-        {description && lines > 1 && (
-          <span
-            className={`text-p2 ${isDisabled ? 'text-disabled' : 'text-secondary'} ${lines === 3 ? 'line-clamp-2' : 'truncate'}`}
-          >
-            {description}
+      {/* When the meta leaves the title less than 120 px, it drops below the text. */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-16">
+        <span className="flex min-w-0 flex-[1_1_120px] flex-col">
+          <span className={`truncate text-p1 ${isDisabled ? 'text-disabled' : 'text-primary'}`}>{title}</span>
+          {description && lines > 1 && (
+            <span
+              className={`text-p2 ${isDisabled ? 'text-disabled' : 'text-secondary'} ${lines === 3 ? 'line-clamp-2' : 'truncate'}`}
+            >
+              {description}
+            </span>
+          )}
+        </span>
+        {endContent && (
+          <span className={`max-w-full shrink-0 text-p2 font-medium ${isDisabled ? 'text-disabled' : 'text-primary'}`}>
+            {endContent}
           </span>
         )}
       </span>
-      {endContent && (
-        <span className={`shrink-0 text-p2 font-medium ${isDisabled ? 'text-disabled' : 'text-primary'}`}>
-          {endContent}
-        </span>
-      )}
     </>
   );
   const base = `relative flex w-full items-center gap-16 px-16 py-8 text-start outline-none ${heights[lines]}`;

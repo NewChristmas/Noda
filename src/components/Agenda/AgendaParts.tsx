@@ -49,19 +49,19 @@ export function AgendaEvent({
           : status === 'unconfirmed'
             ? `border border-dashed bg-primary ${h.dash}`
             : 'border border-primary bg-primary',
-        isPast ? 'opacity-55' : '',
+        isPast ? 'opacity-75' : '',
         editable ? 'cursor-grab' : '',
         // While its copy is carried, the event leaves a dashed outline where it was.
         isDragging ? `!border !border-dashed !bg-transparent ${h.dash.split(' ')[0]} [&>span]:invisible` : '',
       )}
     >
       <span
-        className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-tertiary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}
+        className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-secondary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}
       >
         {event.title}
       </span>
       <span
-        className={`truncate text-c2 ${status === 'declined' ? 'text-tertiary' : `${h.time} group-data-selected/ev:text-on-color`}`}
+        className={`truncate text-c2 ${status === 'declined' ? 'text-secondary' : `${h.time} group-data-selected/ev:text-on-color`}`}
       >
         {short ? hm(event.start) : `${hm(event.start)} – ${hm(event.end)}`}
       </span>
@@ -105,7 +105,7 @@ export function AgendaAllDayEvent({
       )}
     >
       <span
-        className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-tertiary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}
+        className={`truncate text-p3 font-medium ${status === 'declined' ? 'text-secondary line-through' : `${h.title} group-data-selected/ev:text-on-color`}`}
       >
         {event.title}
       </span>
@@ -207,7 +207,7 @@ export function AgendaMonthCell({
     >
       <span
         aria-current={isToday ? 'date' : undefined}
-        className={`flex size-24 items-center justify-center self-start rounded-full text-c1 ${isToday ? 'bg-accent text-on-color' : isOutside ? 'text-tertiary' : 'text-primary'}`}
+        className={`flex size-24 items-center justify-center self-start rounded-full text-c1 ${isToday ? 'bg-accent text-on-color' : isOutside ? 'text-secondary' : 'text-primary'}`}
       >
         {date.day}
       </span>
@@ -245,11 +245,11 @@ export function AgendaHeader({
   onAdd?: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-12 px-12 py-8">
+    <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-12 py-8">
       <Heading level={2} aria-live="polite" className="font-heading text-h4 text-primary">
         {heading}
       </Heading>
-      <div className="flex items-center gap-8">
+      <div className="flex flex-wrap items-center gap-8">
         <div className="w-240">
           <SegmentedControl
             size="sm"

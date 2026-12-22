@@ -21,6 +21,7 @@ import {
   tooltipProps,
   useChartAnimation,
   xAxisProps,
+  valueAxisWidth,
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -45,6 +46,7 @@ export function LineChart({
   className,
 }: LineChartProps) {
   const isAnimationActive = useChartAnimation(animate);
+  const tick = tickFormatter ?? yAxisProps.tickFormatter;
   return (
     <Chart
       label={label}
@@ -58,7 +60,15 @@ export function LineChart({
       <RLineChart data={data} margin={chartMargin}>
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis {...yAxisProps} tickFormatter={tickFormatter ?? yAxisProps.tickFormatter} />
+        <YAxis
+          {...yAxisProps}
+          width={valueAxisWidth(
+            data,
+            series.map((s) => s.key),
+            tick,
+          )}
+          tickFormatter={tick}
+        />
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}
@@ -123,7 +133,8 @@ export function Sparkline({
   const isAnimationActive = useChartAnimation(animate);
   const color = trendColor[trend];
   const rows = data.map((v, i) => ({ i, v }));
-  const common = { data: rows, margin: { top: 2, right: 2, bottom: 2, left: 2 } };
+  // No tooltip to walk through, so no stop for the keyboard either.
+  const common = { data: rows, accessibilityLayer: false, margin: { top: 2, right: 2, bottom: 2, left: 2 } };
   const domain = ['dataMin', 'dataMax'] as [string, string];
   const props = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
   return (

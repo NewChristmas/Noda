@@ -65,7 +65,12 @@ function Preview({
   faviconUrl,
 }: Pick<ChatSourceProps, 'sourceType' | 'title' | 'pageTitle' | 'description' | 'faviconUrl'>) {
   return (
-    <PopoverSurface placement="top" showArrow={false} className="rounded-(--shape-chat-source-preview-container)!">
+    <PopoverSurface
+      aria-label={pageTitle ?? title}
+      placement="top"
+      showArrow={false}
+      className="rounded-(--shape-chat-source-preview-container)!"
+    >
       <div className="flex w-300 max-w-full flex-col gap-4 p-12">
         <span className="flex items-center gap-8 text-c2 text-tertiary">
           <Icon sourceType={sourceType} title={title} faviconUrl={faviconUrl} />

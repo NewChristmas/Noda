@@ -62,7 +62,7 @@ export function Switch({
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group/sw inline-flex cursor-default items-start gap-8 rounded-(--shape-switch-container) outline-none',
+          'group/sw inline-flex max-w-full cursor-default items-start gap-8 rounded-(--shape-switch-container) outline-none',
           labelPlacement === 'start' ? 'flex-row-reverse justify-end' : '',
           cn,
         ),
@@ -98,7 +98,9 @@ export function Switch({
               </span>
             </span>
             {(kids || description) && (
-              <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''} ${size === 'lg' ? 'pt-2' : ''}`}>
+              <span
+                className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''} ${size === 'lg' ? 'pt-2' : ''}`}
+              >
                 <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
                 {description && (
                   <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>

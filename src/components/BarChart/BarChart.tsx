@@ -11,6 +11,7 @@ import {
   seriesColor,
   tooltipProps,
   xAxisProps,
+  valueAxisWidth,
   yAxisProps,
   useChartAnimation,
   type CartesianChartProps,
@@ -89,7 +90,16 @@ export function BarChart({
         ) : (
           <>
             <XAxis {...xAxisProps} dataKey={xKey} />
-            <YAxis {...yAxisProps} tickFormatter={tick} />
+            <YAxis
+              {...yAxisProps}
+              width={valueAxisWidth(
+                data,
+                series.map((s) => s.key),
+                tick,
+                stacked,
+              )}
+              tickFormatter={tick}
+            />
           </>
         )}
         <Tooltip

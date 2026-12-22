@@ -101,7 +101,7 @@ export interface ModalHeaderProps {
 export function ModalHeader({ children, description, hideCloseButton, closeClassName = '' }: ModalHeaderProps) {
   return (
     <div className="-mr-8 flex items-start justify-between gap-16">
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4 break-words">
         <Heading slot="title" className="font-heading text-h5 text-primary">
           {children}
         </Heading>
@@ -129,9 +129,9 @@ export interface ModalFooterProps {
 
 export function ModalFooter({ extra, children }: ModalFooterProps) {
   return (
-    <div className="flex items-center gap-8">
+    <div className="flex flex-wrap items-center gap-8">
       {extra}
-      <div className="ml-auto flex gap-8">{children}</div>
+      <div className="ml-auto flex max-w-full flex-wrap justify-end gap-8">{children}</div>
     </div>
   );
 }

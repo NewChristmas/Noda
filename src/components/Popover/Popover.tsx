@@ -50,7 +50,7 @@ export function PopoverSurface({
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'box-content max-w-360 rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
+          'box-content max-w-[min(360px,calc(100vw-24px))] rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
           motion,
           cn,
         ),
@@ -134,7 +134,7 @@ function Header({ children, hideCloseButton }: PopoverHeaderProps) {
   const t = useMessages();
   return (
     <div className="flex items-center justify-between gap-12">
-      <Heading slot="title" className="font-heading text-h5 text-primary">
+      <Heading slot="title" className="min-w-0 break-words font-heading text-h5 text-primary">
         {children}
       </Heading>
       {!hideCloseButton && (
@@ -149,7 +149,7 @@ function Body({ children, className }: { children: ReactNode; className?: string
 }
 
 function Footer({ children }: { children: ReactNode }) {
-  return <div className="flex justify-end gap-8">{children}</div>;
+  return <div className="flex flex-wrap justify-end gap-8">{children}</div>;
 }
 
 /** Figma Popover: `<Popover placement>` with `Popover.Header`, `Popover.Body` and `Popover.Footer`; put it inside `<PopoverTrigger>` after the trigger. */

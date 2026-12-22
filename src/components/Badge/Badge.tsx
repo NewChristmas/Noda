@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { ellipsis } from '../../utils/label';
 
 export type BadgeVariant = 'soft' | 'solid' | 'outline';
 export type BadgeColor = 'default' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
@@ -41,8 +42,8 @@ const colors: Record<BadgeVariant, Record<BadgeColor, string>> = {
 };
 
 const sizes: Record<BadgeSize, string> = {
-  sm: 'h-20 px-4 [&_svg]:size-12',
-  md: 'h-24 px-8 [&_svg]:size-16',
+  sm: 'h-20 px-4 [&_svg]:shrink-0 [&_svg]:size-12',
+  md: 'h-24 px-8 [&_svg]:shrink-0 [&_svg]:size-16',
 };
 
 export function Badge({
@@ -59,15 +60,15 @@ export function Badge({
     <span
       {...props}
       className={cx(
-        'inline-flex shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
+        'inline-flex max-w-full shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
         colors[variant][color],
         sizes[size],
         className,
       )}
     >
-      {dot && <span className="size-6 rounded-full bg-current" aria-hidden />}
+      {dot && <span className="size-6 shrink-0 rounded-full bg-current" aria-hidden />}
       {startContent}
-      {children}
+      {ellipsis(children)}
     </span>
   );
 }

@@ -188,7 +188,7 @@ export function CurrencyExchange({
         }
         className={`flex flex-col gap-4 rounded-(--shape-card-container) bg-secondary px-16 pt-12 pb-12 ${isFrom && short ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`}
       >
-        <div className="flex items-center justify-between gap-12 text-p3 text-secondary">
+        <div className="flex flex-wrap items-center justify-between gap-x-12 text-p3 text-secondary">
           <span>{isFrom ? fromLabel : toLabel}</span>
           {bal !== undefined && (
             <span className="tabular-nums">
@@ -205,7 +205,7 @@ export function CurrencyExchange({
               onChange={isFrom ? setPay : setGet}
               maxFractionDigits={decimalsOf(currencies, code)}
               maxFontSize={40}
-              minFontSize={20}
+              minFontSize={14}
               align="start"
               locale={locale}
             />
@@ -298,8 +298,8 @@ export function CurrencyExchange({
                   key={i}
                   className="flex items-center justify-between gap-12 border-t border-dashed border-secondary py-8 text-p3"
                 >
-                  <dt className="text-secondary">{d.label}</dt>
-                  <dd className="text-primary tabular-nums">{d.value}</dd>
+                  <dt className="min-w-0 break-words text-secondary">{d.label}</dt>
+                  <dd className="min-w-0 text-end break-words text-primary tabular-nums">{d.value}</dd>
                 </div>
               ))}
             </dl>

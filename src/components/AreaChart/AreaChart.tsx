@@ -12,6 +12,7 @@ import {
   tooltipProps,
   useChartAnimation,
   xAxisProps,
+  valueAxisWidth,
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -36,6 +37,7 @@ export function AreaChart({
   className,
 }: AreaChartProps) {
   const isAnimationActive = useChartAnimation(animate);
+  const tick = tickFormatter ?? yAxisProps.tickFormatter;
   const id = useId().replace(/:/g, '');
   // Figma: 24% fill for one series, 16% for several, fading to nothing at the baseline.
   const top = series.length === 1 ? 0.24 : 0.16;
@@ -60,7 +62,15 @@ export function AreaChart({
         </defs>
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis {...yAxisProps} tickFormatter={tickFormatter ?? yAxisProps.tickFormatter} />
+        <YAxis
+          {...yAxisProps}
+          width={valueAxisWidth(
+            data,
+            series.map((s) => s.key),
+            tick,
+          )}
+          tickFormatter={tick}
+        />
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}

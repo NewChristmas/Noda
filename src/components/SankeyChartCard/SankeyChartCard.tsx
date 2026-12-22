@@ -139,7 +139,7 @@ export function SankeyChartCard({
               className={`flex-1 pr-8 text-right transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-40' : ''}`}
             >
               <span className="block text-primary">{n.label}</span>
-              <span className="block text-tertiary">{n.detail}</span>
+              <span className="block text-secondary">{n.detail}</span>
             </span>
             <span
               aria-hidden
@@ -160,13 +160,13 @@ export function SankeyChartCard({
             />
             <span className="flex gap-4 whitespace-nowrap pl-8">
               <span className="text-primary">{n.label}</span>
-              <span className="text-tertiary">{n.detail}</span>
+              <span className="text-secondary">{n.detail}</span>
             </span>
           </div>
         ))}
       </div>
       {axisLabels && (
-        <div aria-hidden className="flex justify-between text-p3 text-tertiary">
+        <div aria-hidden className="flex justify-between text-p3 text-secondary">
           <span>{sourceAxisLabel}</span>
           <span>{targetAxisLabel}</span>
         </div>

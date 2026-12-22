@@ -1,13 +1,6 @@
-import {
-  Children,
-  createContext,
-  Fragment,
-  isValidElement,
-  useContext,
-  type HTMLAttributes,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, type HTMLAttributes, type ReactNode } from 'react';
 import { Check } from 'lucevias';
+import { flatten } from '../../utils/label';
 
 export type TimelineSize = 'sm' | 'md' | 'lg';
 export type TimelineDensity = 'comfortable' | 'compact';
@@ -40,12 +33,6 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
   /** Side of the rail the events sit on. Only with `axis="center"`; `alternate` swaps sides per event. */
   placement?: TimelinePlacement;
 }
-
-// Children as a flat list, with fragments unwrapped, so `<>{items}</>` counts as several events.
-const flatten = (node: ReactNode): ReactNode[] =>
-  Children.toArray(node).flatMap((c) =>
-    isValidElement<{ children?: ReactNode }>(c) && c.type === Fragment ? flatten(c.props.children) : [c],
-  );
 
 /** A vertical list of events in time order. The last item drops its connector. */
 export function Timeline({
@@ -181,15 +168,17 @@ export function TimelineItem({
       <div
         className={`${col[1]} row-start-1 flex min-w-0 flex-col gap-2 pt-2 ${last ? '' : density === 'compact' ? 'pb-8' : 'pb-24'} ${start ? 'items-end text-right' : ''}`}
       >
-        <div className={`flex items-baseline gap-8 ${start ? 'flex-row-reverse' : ''}`}>
-          <span className={`${s.title} font-medium text-primary ${start ? '' : 'flex-1'}`}>{title}</span>
+        <div className={`flex max-w-full items-baseline gap-8 ${start ? 'flex-row-reverse' : ''}`}>
+          <span className={`${s.title} font-medium text-primary ${start ? '' : 'flex-1'} min-w-0 break-words`}>
+            {title}
+          </span>
           {time && (
             <time dateTime={dateTime} className={`${s.time} shrink-0 text-secondary`}>
               {time}
             </time>
           )}
         </div>
-        {description && <p className={`m-0 ${s.text} text-secondary`}>{description}</p>}
+        {description && <p className={`m-0 max-w-full break-words ${s.text} text-secondary`}>{description}</p>}
         {children && <div className={`flex flex-col gap-8 pt-8 ${start ? 'items-end' : ''}`}>{children}</div>}
       </div>
     </li>

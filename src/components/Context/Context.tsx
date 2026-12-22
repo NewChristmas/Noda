@@ -88,6 +88,7 @@ export function ContextContent({ children, placement = 'bottom', className, ...p
   const { usedTokens, maxTokens, percent } = useCtx();
   return (
     <PopoverSurface
+      aria-label="Context"
       {...props}
       placement={placement}
       showArrow={false}

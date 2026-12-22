@@ -404,7 +404,7 @@ export function Agenda({
                 className="relative grid border-b border-secondary py-4"
                 style={{ ...cols, gridAutoRows: 24, rowGap: 4, minHeight: 64 }}
               >
-                <span className="col-start-1 row-start-1 pr-8 text-right text-c2 text-tertiary">all-day</span>
+                <span className="col-start-1 row-start-1 pr-8 text-right text-c2 text-secondary">all-day</span>
                 {visible.map((d, i) => (
                   <div
                     key={d.toString()}
@@ -434,7 +434,12 @@ export function Agenda({
                 </ul>
               </div>
             )}
-            <div ref={gridRef} className="h-400 overflow-y-auto overscroll-contain">
+            {/* An empty day has no event to focus, so the hours themselves take the keyboard to scroll. */}
+            <div
+              ref={gridRef}
+              tabIndex={events.some((e) => isTimed(e) && visible.some((d) => covers(e, d))) ? undefined : 0}
+              className="h-400 overflow-y-auto overscroll-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]"
+            >
               <div
                 className={`relative ${onEventChange || onEventCreate ? 'touch-none select-none' : ''}`}
                 style={{ height: 24 * HOUR }}
@@ -451,7 +456,7 @@ export function Agenda({
                 </div>
                 {Array.from({ length: 23 }, (_, i) => i + 1).map((h) => (
                   <div key={h} aria-hidden className="absolute inset-x-0" style={{ top: h * HOUR }}>
-                    <span className="absolute -top-8 w-64 pr-8 text-right whitespace-nowrap text-c2 text-tertiary">
+                    <span className="absolute -top-8 w-64 pr-8 text-right whitespace-nowrap text-c2 text-secondary">
                       {hourLabel(h)}
                     </span>
                     <div className="ml-64 h-px bg-(--border-color-secondary)" />

@@ -11,6 +11,7 @@ import {
   tooltipProps,
   useChartAnimation,
   xAxisProps,
+  valueAxisWidth,
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -41,6 +42,7 @@ export function ComposedChart({
   className,
 }: ComposedChartProps) {
   const isAnimationActive = useChartAnimation(animate);
+  const tick = tickFormatter ?? yAxisProps.tickFormatter;
   const barColor = bar.color ?? seriesColor(0);
   const lineColor = line.color ?? seriesColor(1);
   return (
@@ -65,7 +67,7 @@ export function ComposedChart({
       <RComposedChart data={data} margin={chartMargin} barSize={20} barCategoryGap="30%">
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis {...yAxisProps} tickFormatter={tickFormatter ?? yAxisProps.tickFormatter} />
+        <YAxis {...yAxisProps} width={valueAxisWidth(data, [bar.key, line.key], tick)} tickFormatter={tick} />
         <Tooltip
           {...tooltipProps}
           cursor={false}

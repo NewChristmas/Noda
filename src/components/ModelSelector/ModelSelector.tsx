@@ -178,9 +178,8 @@ export function ModelSelector({
             </Dropdown>
             <Dropdown isOpen={openMenu === 'effort'} onOpenChange={toggle('effort')}>
               <Dropdown.Trigger>
-                <Button variant="outline" size="sm" aria-label={`Effort: ${currentEffort?.name}`} className={trigger}>
-                  <span className="text-secondary">Effort</span>
-                  {currentEffort?.name}
+                <Button variant="outline" size="sm" aria-label={`Effort ${currentEffort?.name}`} className={trigger}>
+                  <span className="text-secondary">Effort</span> {currentEffort?.name}
                   <CaretDown aria-hidden />
                 </Button>
               </Dropdown.Trigger>

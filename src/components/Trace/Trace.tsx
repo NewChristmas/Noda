@@ -33,7 +33,7 @@ export function TraceLine({ status = 'complete', className = '', ...props }: Tra
         {...props}
         data-slot="trace-line"
         data-status={status}
-        className={`group/line flex w-fit max-w-full min-w-0 items-center gap-8 text-p2 text-secondary transition-colors in-[a,button]:cursor-default in-[a:hover,button:hover]:text-primary data-[status=error]:text-status-danger data-[status=error]:in-[a:hover,button:hover]:text-status-danger data-[status=pending]:opacity-60 ${className}`}
+        className={`group/line flex w-fit max-w-full min-w-0 items-center gap-8 text-p2 text-secondary transition-colors in-[a,button]:cursor-default in-[a:hover,button:hover]:text-primary data-[status=error]:text-status-danger data-[status=error]:in-[a:hover,button:hover]:text-status-danger data-[status=pending]:opacity-80 ${className}`}
       />
     </StatusContext.Provider>
   );

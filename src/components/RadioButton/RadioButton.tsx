@@ -52,7 +52,9 @@ export function RadioButton({
               {icon}
             </span>
           )}
-          <span className={`flex min-w-0 flex-1 flex-col ${isDisabled ? 'text-disabled' : ''}`}>
+          <span
+            className={`flex min-w-0 flex-1 flex-col break-words ${layout === 'card' && indicator && !icon ? 'pe-32' : ''} ${isDisabled ? 'text-disabled' : ''}`}
+          >
             <span className={`text-p1 ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
             {description && <span className={`text-p2 ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>}
           </span>

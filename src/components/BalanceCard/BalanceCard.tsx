@@ -1,4 +1,12 @@
-import { useId, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Eye, EyeSlash } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
@@ -100,6 +108,31 @@ function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
   );
 }
 
+// A long amount is drawn smaller, so every digit stays in view. Below half the size it would be unreadable.
+const MIN_SCALE = 0.5;
+
+/** Scale at which `amount` fits the width of `row`. */
+function useAmountScale() {
+  const row = useRef<HTMLDivElement>(null);
+  const amount = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    if (!row.current || !amount.current) return;
+    const fit = () => {
+      const { width } = amount.current!.getBoundingClientRect();
+      const natural = width / Number(amount.current!.style.zoom || 1);
+      const next = natural ? Math.floor((row.current!.getBoundingClientRect().width / natural) * 100) / 100 : 1;
+      setScale(Math.max(MIN_SCALE, Math.min(1, next)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(row.current);
+    observer.observe(amount.current);
+    return () => observer.disconnect();
+  }, []);
+  return { row, amount, scale };
+}
+
 /** A balance at a glance: title, a large amount with a muted fraction, a caption and a sparkline, with the main actions below. */
 export function BalanceCard({
   variant = 'card',
@@ -121,6 +154,7 @@ export function BalanceCard({
   ...props
 }: BalanceCardProps) {
   const id = useId();
+  const fit = useAmountScale();
   const [innerHidden, setInnerHidden] = useState(defaultValueHidden);
   const hidden = isValueHidden ?? innerHidden;
   const showToggle = hideToggle ?? (isValueHidden !== undefined || defaultValueHidden || !!onValueHiddenChange);
@@ -143,7 +177,7 @@ export function BalanceCard({
     >
       <div className="flex flex-col gap-4">
         <div className="flex min-h-32 items-center gap-4">
-          <h2 id={`${id}-title`} className="m-0 text-p2 text-secondary">
+          <h2 id={`${id}-title`} className="m-0 min-w-0 break-words text-p2 text-secondary">
             {title}
           </h2>
           {showToggle && (
@@ -158,8 +192,9 @@ export function BalanceCard({
           )}
           {headerEnd && <div className="ms-auto flex items-center">{headerEnd}</div>}
         </div>
-        <div className="flex items-center justify-between gap-16">
-          <div className="relative min-w-0">
+        {/* The sparkline drops below an amount that needs the whole row. */}
+        <div ref={fit.row} className="flex flex-wrap items-center justify-between gap-x-16 gap-y-4">
+          <div ref={fit.amount} style={{ zoom: fit.scale }} className="relative shrink-0">
             <NumberValue
               value={value}
               size="xl"
@@ -168,7 +203,7 @@ export function BalanceCard({
               formatOptions={formatOptions}
               minimumFractionDigits={currency ? undefined : 2}
               aria-hidden={hidden || undefined}
-              className={`block truncate transition-[filter,opacity] duration-(--duration-slow) ease-standard motion-reduce:transition-none ${hidden ? 'opacity-0 blur-md' : ''}`}
+              className={`block whitespace-nowrap transition-[filter,opacity] duration-(--duration-slow) ease-standard motion-reduce:transition-none ${hidden ? 'opacity-0 blur-md' : ''}`}
             />
             {hidden && (
               <span className="absolute inset-y-0 start-0 flex items-center font-heading text-h1 tracking-[0.1em] text-primary enter-pop">

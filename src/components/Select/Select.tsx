@@ -21,6 +21,7 @@ import { Label } from '../Label/Label';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
 import { cx } from '../../utils/cx';
+import { ellipsis } from '../../utils/label';
 
 export interface SelectProps<T extends object, M extends 'single' | 'multiple' = 'single'>
   extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'> {
@@ -122,8 +123,8 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
                   return (
                     <>
                       {names.slice(0, maxVisibleTags).map((n) => (
-                        <span key={n} className={`${tag} min-w-0 truncate`}>
-                          {n}
+                        <span key={n} className={`${tag} min-w-0 shrink!`}>
+                          {ellipsis(n)}
                         </span>
                       ))}
                       {names.length > maxVisibleTags && <span className={tag}>+{names.length - maxVisibleTags}</span>}

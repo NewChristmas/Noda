@@ -50,7 +50,7 @@ export const Variants: Story = {
       {(['plain', 'bordered', 'card'] as const).map((variant) => (
         <Accordion key={variant} {...args} variant={variant}>
           {titles.slice(0, 2).map((t, i) => (
-            <AccordionItem key={i} id={String(i)} title={t}>
+            <AccordionItem key={i} id={String(i)} title={`${t} (${variant})`}>
               {body}
             </AccordionItem>
           ))}

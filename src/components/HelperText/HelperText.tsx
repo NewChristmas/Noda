@@ -20,7 +20,10 @@ const types: Record<HelperTextType, string> = {
   error: 'text-status-danger',
   success: 'text-status-success',
 };
-const sizes: Record<HelperTextSize, string> = { sm: 'text-p3 [&_svg]:size-16', md: 'text-p2 [&_svg]:size-16' };
+const sizes: Record<HelperTextSize, string> = {
+  sm: 'text-p3 [&_svg]:shrink-0 [&_svg]:size-16',
+  md: 'text-p2 [&_svg]:shrink-0 [&_svg]:size-16',
+};
 
 // Error and success always show an icon so the meaning does not depend on colour.
 const icons: Record<'error' | 'success', ReactNode> = {
