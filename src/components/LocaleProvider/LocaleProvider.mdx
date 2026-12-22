@@ -27,6 +27,8 @@ import { ru } from 'noda-ui/locales/ru';
 </LocaleProvider>;
 ```
 
+The country names in Phone Field and the built-in currencies in Currency Select follow `locale` too, and so do numbers in charts. The names of the built-in emoji are English: pass your own `emojis` to Emoji Picker.
+
 Messages are plain data, so this also works in a Next.js layout without `'use client'`. Without a provider the texts are English, whatever the browser's language is.
 
 <Frame of={Stories.Lists} />

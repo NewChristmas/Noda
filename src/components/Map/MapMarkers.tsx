@@ -5,6 +5,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { LngLatLike } from 'maplibre-gl';
 import { Button as AriaButton } from 'react-aria-components';
 import { MapPinSimple } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { cx } from '../../utils/cx';
 import { useMap } from './mapShared';
@@ -172,10 +173,11 @@ export interface MapMarkerPopupProps {
 
 /** Figma "Map Popup": details of one place. Render it inside a `Map.Marker` while that marker is selected; focus moves into it. */
 export function MarkerPopup({ title, subtitle, meta, onClose, className = '' }: MapMarkerPopupProps) {
+  const t = useMessages();
   return (
     <div
       role="dialog"
-      aria-label={typeof title === 'string' ? title : 'Details'}
+      aria-label={typeof title === 'string' ? title : t('common.details')}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose?.();
       }}
@@ -188,7 +190,9 @@ export function MarkerPopup({ title, subtitle, meta, onClose, className = '' }: 
         {subtitle && <span className="truncate text-c2 text-secondary">{subtitle}</span>}
         {meta && <span className="mt-4 text-c2 font-medium text-status-success">{meta}</span>}
       </div>
-      {onClose && <CloseButton size="sm" aria-label="Close" onPress={onClose} autoFocus className="-mt-4 -mr-4" />}
+      {onClose && (
+        <CloseButton size="sm" aria-label={t('common.close')} onPress={onClose} autoFocus className="-mt-4 -mr-4" />
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Heading, ToggleButton, useLocale } from 'react-aria-components';
 import { type CalendarDate, DateFormatter } from '@internationalized/date';
 import { CaretLeft, CaretRight, Plus } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { SegmentedControl, SegmentedControlItem } from '../SegmentedControl/SegmentedControl';
@@ -32,11 +33,12 @@ export function AgendaEvent({
 }) {
   const { color = 'blue', status = 'confirmed' } = event;
   const h = hues[color];
+  const t = useMessages();
   const hm = useTime();
   return (
     <ToggleButton
       data-agenda-event={event.id}
-      aria-label={label(event, hm)}
+      aria-label={label(event, hm, t)}
       isSelected={isSelected}
       onChange={onChange}
       style={style}
@@ -86,11 +88,12 @@ export function AgendaAllDayEvent({
 }) {
   const { color = 'blue', status = 'confirmed' } = event;
   const h = hues[color];
+  const t = useMessages();
   const hm = useTime();
   return (
     <ToggleButton
       data-agenda-event={event.id}
-      aria-label={label(event, hm)}
+      aria-label={label(event, hm, t)}
       isSelected={isSelected}
       onChange={onChange}
       style={style}
@@ -124,11 +127,12 @@ export function AgendaMonthEvent({
   onChange?: (selected: boolean) => void;
 }) {
   const h = hues[event.color ?? 'blue'];
+  const t = useMessages();
   const hm = useTime();
   return (
     <ToggleButton
       data-agenda-event={event.id}
-      aria-label={label(event, hm)}
+      aria-label={label(event, hm, t)}
       isSelected={isSelected}
       onChange={onChange}
       className={`group/ev flex h-20 w-full min-w-0 items-center gap-4 rounded-(--shape-agenda-month-event-container) px-4 text-left text-c2 outline-none data-focus-visible:focus-ring ${h.month}`}
@@ -200,6 +204,7 @@ export function AgendaMonthCell({
   onMore?: () => void;
   children?: ReactNode;
 }) {
+  const t = useMessages();
   return (
     <div
       role="gridcell"
@@ -219,7 +224,7 @@ export function AgendaMonthCell({
           onPress={onMore}
           className="h-16 self-start px-4 text-c2 font-normal text-secondary"
         >
-          {hidden} more
+          {t('common.moreCount', { count: hidden })}
         </Button>
       )}
     </div>
@@ -227,6 +232,13 @@ export function AgendaMonthCell({
 }
 
 /** Figma "Agenda Header": heading, view selector, previous / next and Today. */
+const previousLabels = {
+  day: 'agenda.previousDay',
+  week: 'agenda.previousWeek',
+  month: 'agenda.previousMonth',
+} as const;
+const nextLabels = { day: 'agenda.nextDay', week: 'agenda.nextWeek', month: 'agenda.nextMonth' } as const;
+
 export function AgendaHeader({
   heading,
   view,
@@ -244,6 +256,7 @@ export function AgendaHeader({
   onToday: () => void /** Shows a "New event" button. */;
   onAdd?: () => void;
 }) {
+  const t = useMessages();
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-12 py-8">
       <Heading level={2} aria-live="polite" className="font-heading text-h4 text-primary">
@@ -253,38 +266,38 @@ export function AgendaHeader({
         <div className="w-240">
           <SegmentedControl
             size="sm"
-            aria-label="View"
+            aria-label={t('agenda.view')}
             selectedKey={view}
             onSelectionChange={(k) => onViewChange(k as AgendaView)}
           >
-            <SegmentedControlItem value="day">Day</SegmentedControlItem>
-            <SegmentedControlItem value="week">Week</SegmentedControlItem>
-            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+            <SegmentedControlItem value="day">{t('agenda.day')}</SegmentedControlItem>
+            <SegmentedControlItem value="week">{t('agenda.week')}</SegmentedControlItem>
+            <SegmentedControlItem value="month">{t('agenda.month')}</SegmentedControlItem>
           </SegmentedControl>
         </div>
         <div className="flex items-center gap-4">
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label={`Previous ${view}`}
+            aria-label={t(previousLabels[view])}
             icon={<CaretLeft aria-hidden />}
             onPress={onPrevious}
           />
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label={`Next ${view}`}
+            aria-label={t(nextLabels[view])}
             icon={<CaretRight aria-hidden />}
             onPress={onNext}
           />
           <Button variant="secondary" size="sm" onPress={onToday}>
-            Today
+            {t('agenda.today')}
           </Button>
           {onAdd && (
             <IconButton
               variant="primary"
               size="sm"
-              aria-label="New event"
+              aria-label={t('agenda.newEvent')}
               icon={<Plus aria-hidden />}
               onPress={onAdd}
               className="press-scale"

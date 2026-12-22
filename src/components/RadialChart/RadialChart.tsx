@@ -1,4 +1,5 @@
 import { PolarAngleAxis, RadialBar, RadialBarChart as RRadialBarChart } from 'recharts';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Chart, ChartDataTable, seriesColor, useChartAnimation } from '../Chart/Chart';
 import { ShareLegend } from '../PieChart/PieChart';
 
@@ -42,14 +43,16 @@ export function RadialChart({
   legend = true,
   gauge = false,
   thickness,
-  centerLabel = 'of limit',
+  centerLabel: centerLabelProp,
   label,
   animate,
   className = '',
 }: RadialChartProps) {
+  const t = useMessages();
+  const centerLabel = centerLabelProp ?? t('radialChart.ofLimit');
   const isAnimationActive = useChartAnimation(animate);
   const d = diameter[size];
-  const t = thickness ?? thicknessBySize[data.length > 1 ? 'multi' : 'single'][size];
+  const ring = thickness ?? thicknessBySize[data.length > 1 ? 'multi' : 'single'][size];
   const r = d / 2;
   const height = gauge ? r : d;
   // Recharts puts the first row innermost; the first ring is the outermost in Figma.
@@ -66,8 +69,8 @@ export function RadialChart({
               caption={label}
               data={data as unknown as Record<string, unknown>[]}
               xKey="name"
-              xLabel="Ring"
-              series={[{ key: 'value', name: 'Used (%)' }]}
+              xLabel={t('radialChart.ring')}
+              series={[{ key: 'value', name: t('radialChart.used') }]}
             />
           }
         >
@@ -75,9 +78,9 @@ export function RadialChart({
             data={rows}
             cx={r}
             cy={r}
-            innerRadius={r - data.length * (t + gap) + gap}
+            innerRadius={r - data.length * (ring + gap) + gap}
             outerRadius={r}
-            barSize={t}
+            barSize={ring}
             startAngle={gauge ? 180 : 90}
             endAngle={gauge ? 0 : -270}
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}

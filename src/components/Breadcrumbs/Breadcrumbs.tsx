@@ -7,6 +7,7 @@ import {
   type BreadcrumbsProps as AriaBreadcrumbsProps,
 } from 'react-aria-components';
 import { CaretRight, DotsThree } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Link, type LinkProps } from '../Link/Link';
 import { Menu, MenuPopover, MenuTrigger, type MenuProps } from '../Menu/Menu';
 
@@ -34,10 +35,12 @@ const text = { sm: 'text-p3 [&_svg]:size-14', md: 'text-p2 [&_svg]:size-16' };
 export function Breadcrumbs<T extends object>({
   size = 'md',
   separator = 'chevron',
-  'aria-label': label = 'Breadcrumb',
+  'aria-label': labelProp,
   className = '',
   ...props
 }: BreadcrumbsProps<T>) {
+  const t = useMessages();
+  const label = labelProp ?? t('breadcrumbs.label');
   return (
     <Context.Provider value={{ size, separator }}>
       <nav aria-label={label} className={className}>
@@ -96,7 +99,9 @@ export interface BreadcrumbsEllipsisProps<T> extends Omit<MenuProps<T>, 'size'> 
 }
 
 /** Figma "Type: ellipsis": the collapsed middle levels. Children are `MenuItem`s with an `href`. */
-function BreadcrumbsEllipsis<T extends object>({ label = 'Show more levels', ...props }: BreadcrumbsEllipsisProps<T>) {
+function BreadcrumbsEllipsis<T extends object>({ label: labelProp, ...props }: BreadcrumbsEllipsisProps<T>) {
+  const t = useMessages();
+  const label = labelProp ?? t('breadcrumbs.more');
   return (
     <Breadcrumb className="group/crumb flex items-center">
       <MenuTrigger>

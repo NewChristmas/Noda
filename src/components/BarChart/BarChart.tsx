@@ -14,6 +14,7 @@ import {
   valueAxisWidth,
   yAxisProps,
   useChartAnimation,
+  useCompactFormat,
   type CartesianChartProps,
 } from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
@@ -54,7 +55,8 @@ export function BarChart({
   const stacked = layout === 'stacked';
   const horizontal = orientation === 'horizontal';
   const last = series.length - 1;
-  const tick = tickFormatter ?? yAxisProps.tickFormatter;
+  const compact = useCompactFormat();
+  const tick = tickFormatter ?? compact;
   return (
     <Chart
       label={label}

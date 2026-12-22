@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Label as AriaLabel, type LabelProps as AriaLabelProps } from 'react-aria-components';
 import { Info } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 export type LabelSize = 'sm' | 'md' | 'inside';
@@ -22,6 +23,7 @@ const sizes: Record<LabelSize, { root: string; optional: string }> = {
 
 /** Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */
 export function Label({ size = 'md', isRequired, isOptional, info, className, children, ...props }: LabelProps) {
+  const t = useMessages();
   const label = (
     <AriaLabel
       {...props}
@@ -36,7 +38,9 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
         </span>
       )}
       {isOptional && (
-        <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>(optional)</span>
+        <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>
+          {t('label.optional')}
+        </span>
       )}
     </AriaLabel>
   );
@@ -47,7 +51,7 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
       <Tooltip content={info}>
         <button
           type="button"
-          aria-label="More info"
+          aria-label={t('label.info')}
           className="inline-flex size-16 shrink-0 items-center justify-center rounded-full text-icon-secondary outline-none focus-visible:focus-ring group-data-disabled:text-icon-disabled"
         >
           <Info aria-hidden className="size-16" />

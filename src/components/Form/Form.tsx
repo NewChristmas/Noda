@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Form as AriaForm, type FormProps as AriaFormProps } from 'react-aria-components';
 
@@ -12,12 +13,13 @@ export interface FormProps extends AriaFormProps {
 
 type Problem = { id: string; label: string; message: string };
 
-const fieldOf = (el: Element): Problem | null => {
+/** `optional` is the mark a Label adds to its text, "(optional)" in the app's language. */
+const fieldOf = (el: Element, optional: string): Problem | null => {
   const input = el as HTMLInputElement;
   // shortcut: RAC checkboxes render their input without an id; give it one so the summary can link to it.
   input.id ||= `${input.name || 'field'}-${Math.random().toString(36).slice(2, 7)}`;
   const label =
-    input.labels?.[0]?.textContent?.replace(/\*|\(optional\)/g, '').trim() ||
+    input.labels?.[0]?.textContent?.replace('*', '').replace(optional, '').trim() ||
     input.getAttribute('aria-label') ||
     input.name ||
     input.id;
@@ -29,6 +31,7 @@ const fieldOf = (el: Element): Problem | null => {
  * submit shows an error summary (role="alert") at the top and moves focus to it; the summary shrinks as fields become valid.
  */
 export function Form({ title, description, actions, className, children, ...props }: FormProps) {
+  const t = useMessages();
   const titleId = useId();
   const ref = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -39,13 +42,14 @@ export function Form({ title, description, actions, className, children, ...prop
     if (attempt) summaryRef.current?.focus();
   }, [attempt]);
 
+  const optional = t('label.optional');
   useEffect(() => {
     const form = ref.current;
     if (!form) return;
     let batch: Problem[] = [];
     // A failed submit fires one `invalid` event per field: collect them, then show the summary once.
     const onInvalid = (e: Event) => {
-      const p = fieldOf(e.target as Element);
+      const p = fieldOf(e.target as Element, optional);
       if (!p || batch.some((b) => b.id === p.id)) return;
       batch.push(p);
       if (batch.length === 1)
@@ -68,7 +72,7 @@ export function Form({ title, description, actions, className, children, ...prop
       form.removeEventListener('invalid', onInvalid, true);
       form.removeEventListener('input', onInput);
     };
-  }, []);
+  }, [optional]);
 
   return (
     <AriaForm
@@ -99,7 +103,7 @@ export function Form({ title, description, actions, className, children, ...prop
           className="flex flex-col gap-8 rounded-12 bg-status-danger-subtle p-16 outline-none focus-visible:focus-ring"
         >
           <strong className="text-p2 font-medium text-status-danger">
-            Fix {problems.length} {problems.length === 1 ? 'field' : 'fields'} to continue
+            {t('form.problems', { count: problems.length })}
           </strong>
           <ul className="flex flex-col gap-4 text-p2 text-secondary">
             {problems.map((p) => (

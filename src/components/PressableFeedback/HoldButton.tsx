@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Upload } from 'lucevias';
 
@@ -29,14 +30,17 @@ const DOT = 56;
 
 /** Press and hold to confirm. The fill sweeps in linearly; early release springs back and shakes; completion morphs the pill into a check. */
 export function HoldButton({
-  label = 'Hold to publish',
-  doneLabel = 'Published',
+  label: labelProp,
+  doneLabel: doneLabelProp,
   holdDuration = 1200,
   doneDuration = 1700,
   onComplete,
   isDisabled,
   className,
 }: HoldButtonProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('holdButton.label');
+  const doneLabel = doneLabelProp ?? t('holdButton.done');
   const btn = useRef<HTMLButtonElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
   const top = useRef<HTMLSpanElement>(null);

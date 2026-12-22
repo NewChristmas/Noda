@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { DotsSixVertical } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { isPart } from '../../utils/isPart';
 
 export type ResizableOrientation = 'horizontal' | 'vertical';
@@ -237,6 +238,7 @@ export function ResizableHandle({
   disabled,
   'aria-label': label,
 }: ResizableHandleProps) {
+  const t = useMessages();
   const g = useContext(Ctx)!;
   const i = useContext(Idx);
   const [dragging, setDragging] = useState(false);
@@ -306,7 +308,7 @@ export function ResizableHandle({
     <div
       role="separator"
       aria-orientation={row ? 'vertical' : 'horizontal'}
-      aria-label={label ?? 'Resize panels'}
+      aria-label={label ?? t('resizable.label')}
       aria-valuenow={Math.round(g.sizes[i])}
       aria-valuemin={Math.round(lo)}
       aria-valuemax={Math.round(hi)}

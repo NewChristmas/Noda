@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Notification, NotificationAnchor } from '../Notification/Notification';
 import { cx } from '../../utils/cx';
 
@@ -20,6 +21,7 @@ const LabelsContext = createContext(true);
  * that floats above the page. Sticky: it stays at the bottom while the page scrolls.
  */
 export function TabBar({ 'aria-label': label, children, showLabels = true, className }: TabBarProps) {
+  const t = useMessages();
   // 16 px from the bottom edge, or the safe area when the home indicator needs more.
   // Fully rounded, with labels and without.
   // Frosted surface: bg/overlay at 72 % with a strong blur, so the page shows through only as soft colour.
@@ -27,7 +29,7 @@ export function TabBar({ 'aria-label': label, children, showLabels = true, class
   // The selected tab sits on a fill, as in a segmented control; it is fully rounded too, so its corners follow the bar.
   return (
     <nav
-      aria-label={label ?? 'Sections'}
+      aria-label={label ?? t('tabBar.label')}
       className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
     >
       <ul className="mx-auto flex max-w-480 rounded-(--shape-tabs-container-pill) border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150">
@@ -50,6 +52,7 @@ export interface TabBarItemProps extends Omit<AriaLinkProps, 'children' | 'class
 
 /** Figma Tab Bar Item. */
 export function TabBarItem({ icon, isSelected, notification, children, ...props }: TabBarItemProps) {
+  const t = useMessages();
   const labels = useContext(LabelsContext);
   const glyph = (
     <span aria-hidden className="flex">
@@ -86,7 +89,7 @@ export function TabBarItem({ icon, isSelected, notification, children, ...props 
           glyph
         )}
         <span className={labels ? 'max-w-full truncate' : 'sr-only'}>{children}</span>
-        {shown && <span className="sr-only">{count === null ? 'new' : `${count} new`}</span>}
+        {shown && <span className="sr-only">{count === null ? t('common.new') : t('common.newCount', { count })}</span>}
       </AriaLink>
     </li>
   );

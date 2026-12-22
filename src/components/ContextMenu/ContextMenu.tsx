@@ -1,4 +1,5 @@
 import { createContext, useContext, useRef, useState, type HTMLAttributes } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import type { MenuProps } from '../Menu/Menu';
 import { Menu as BaseMenu, MenuPopover } from '../Menu/Menu';
 
@@ -62,6 +63,7 @@ function Trigger({ className, tabIndex = 0, ...props }: HTMLAttributes<HTMLDivEl
 
 /** The menu, opened at the pointer. Same props as `Menu`; put `MenuItem`, `MenuSection`, `MenuSeparator` and `MenuSubmenu` inside. */
 function Menu<T extends object>(props: MenuProps<T>) {
+  const t = useMessages();
   const { point, setPoint, anchor } = useCtx();
   return (
     <>
@@ -72,7 +74,7 @@ function Menu<T extends object>(props: MenuProps<T>) {
         style={{ left: point?.x, top: point?.y }}
       />
       <MenuPopover
-        aria-label={props['aria-label'] ?? 'Menu'}
+        aria-label={props['aria-label'] ?? t('contextMenu.label')}
         triggerRef={anchor}
         isOpen={!!point}
         onOpenChange={(o) => !o && setPoint(null)}

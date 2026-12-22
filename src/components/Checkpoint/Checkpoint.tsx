@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button, type ButtonProps } from '../Button/Button';
 import { Marker, MarkerContent, MarkerIcon } from '../Marker/Marker';
 
@@ -17,11 +18,13 @@ export interface CheckpointProps extends Omit<ComponentPropsWithoutRef<'div'>, '
 export function Checkpoint({
   label,
   onRestore,
-  restoreLabel = 'Restore',
+  restoreLabel: restoreLabelProp,
   children,
   className = '',
   ...props
 }: CheckpointProps) {
+  const t = useMessages();
+  const restoreLabel = restoreLabelProp === undefined ? t('checkpoint.restore') : restoreLabelProp;
   return (
     <Marker variant="separator" className={className} {...props}>
       <MarkerContent className="inline-flex items-center gap-8">

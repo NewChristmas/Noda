@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { Button as AriaButton, Disclosure, DisclosurePanel, Heading } from 'react-aria-components';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { ArrowsDownUp, CaretDown } from 'lucevias';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { SPRING } from '../Accordion/Accordion';
 import { AmountInput } from '../AmountInput/AmountInput';
 import { Button } from '../Button/Button';
@@ -90,16 +91,22 @@ export function CurrencyExchange({
   balances,
   formatEquivalent,
   details = [],
-  detailsLabel = 'Details',
+  detailsLabel: detailsLabelProp,
   defaultDetailsExpanded = false,
-  fromLabel = 'You pay',
-  toLabel = 'You receive',
-  submitLabel = 'Review exchange',
+  fromLabel: fromLabelProp,
+  toLabel: toLabelProp,
+  submitLabel: submitLabelProp,
   onSubmit,
   isSubmitting,
-  locale,
+  locale: localeProp,
   className = '',
 }: CurrencyExchangeProps) {
+  const t = useMessages();
+  const detailsLabel = detailsLabelProp === undefined ? t('common.details') : detailsLabelProp;
+  const fromLabel = fromLabelProp === undefined ? t('currencyExchange.from') : fromLabelProp;
+  const toLabel = toLabelProp === undefined ? t('currencyExchange.to') : toLabelProp;
+  const submitLabel = submitLabelProp === undefined ? t('currencyExchange.submit') : submitLabelProp;
+  const locale = useAppLocale(localeProp);
   const reduce = useReducedMotion();
   const ids = useId();
   const [pair, setPair] = useState({
@@ -192,14 +199,14 @@ export function CurrencyExchange({
           <span>{isFrom ? fromLabel : toLabel}</span>
           {bal !== undefined && (
             <span className="tabular-nums">
-              Balance: {fmt(bal, decimalsOf(currencies, code))} {code}
+              {t('currencyExchange.balance', { amount: `${fmt(bal, decimalsOf(currencies, code))} ${code}` })}
             </span>
           )}
         </div>
         <div className="flex items-center gap-12">
           <div className="min-w-0 flex-1">
             <AmountInput
-              aria-label={`${isFrom ? 'Amount to pay' : 'Amount to receive'} in ${code}`}
+              aria-label={t(isFrom ? 'currencyExchange.amountToPay' : 'currencyExchange.amountToReceive', { code })}
               aria-describedby={isFrom && short ? errorId : undefined}
               value={value}
               onChange={isFrom ? setPay : setGet}
@@ -211,7 +218,7 @@ export function CurrencyExchange({
             />
           </div>
           <CurrencySelect
-            aria-label={isFrom ? 'Currency to pay' : 'Currency to receive'}
+            aria-label={t(isFrom ? 'currencyExchange.currencyToPay' : 'currencyExchange.currencyToReceive')}
             currencies={currencies}
             value={code}
             onChange={(c) => setCurrencies(isFrom ? { from: c, to } : { from, to: c })}
@@ -223,7 +230,7 @@ export function CurrencyExchange({
           </span>
           {isFrom && short && (
             <span id={errorId} className="shrink-0 text-status-danger">
-              Not enough {code}
+              {t('currencyExchange.notEnough', { code })}
             </span>
           )}
           {isFrom && !short && bal !== undefined && bal > 0 && (
@@ -231,7 +238,7 @@ export function CurrencyExchange({
               onPress={() => setPay(trim(bal, decimalsOf(currencies, code)))}
               className="shrink-0 cursor-default rounded-4 font-medium text-accent outline-none press-scale transition-[scale,opacity] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:opacity-80"
             >
-              Max
+              {t('currencyExchange.max')}
             </AriaButton>
           )}
         </div>
@@ -249,7 +256,7 @@ export function CurrencyExchange({
           {card(order[0])}
           <div className="relative z-1 -my-[22px] flex justify-center">
             <AriaButton
-              aria-label="Swap currencies"
+              aria-label={t('currencyExchange.swap')}
               onPress={swap}
               className="flex size-40 cursor-default items-center justify-center rounded-full border-4 border-(--background-color-primary) bg-accent text-on-color outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-state-accent-hover"
             >
@@ -287,7 +294,7 @@ export function CurrencyExchange({
             <dl className="flex flex-col px-16 pb-8">
               {r !== undefined && (
                 <div className="flex items-center justify-between gap-12 py-8 text-p3">
-                  <dt className="text-secondary">Rate</dt>
+                  <dt className="text-secondary">{t('currencyExchange.rate')}</dt>
                   <dd className="text-primary tabular-nums">
                     1 {from} = {fmt(r, r < 1 ? 4 : r < 100 ? 4 : 2)} {to}
                   </dd>

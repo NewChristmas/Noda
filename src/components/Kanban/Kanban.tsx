@@ -8,6 +8,7 @@ import {
   useDragAndDrop,
   type Selection,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Avatar, AvatarGroup } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -123,6 +124,7 @@ function moveCards(
 }
 
 function CardContent({ card, size }: { card: KanbanCardData; size: KanbanSize }) {
+  const t = useMessages();
   const { progress } = card;
   return (
     <>
@@ -138,10 +140,10 @@ function CardContent({ card, size }: { card: KanbanCardData; size: KanbanSize })
           <Progress
             size="sm"
             className="min-w-0 flex-1"
-            aria-label="Progress"
+            aria-label={t('kanban.progress')}
             value={progress.value}
             maxValue={progress.max}
-            valueLabel={`${progress.value} of ${progress.max}`}
+            valueLabel={t('common.itemOf', { index: progress.value, total: progress.max })}
           />
           <span aria-hidden>
             {progress.value}/{progress.max}
@@ -151,7 +153,7 @@ function CardContent({ card, size }: { card: KanbanCardData; size: KanbanSize })
       {(card.assignees?.length || card.date) && (
         <div className="flex items-center justify-between gap-8">
           {card.assignees?.length ? (
-            <AvatarGroup size={24} max={3} aria-label="Assignees" className="p-2">
+            <AvatarGroup size={24} max={3} aria-label={t('kanban.assignees')} className="p-2">
               {card.assignees.map((n) => (
                 <Avatar key={n} name={n} />
               ))}
@@ -195,6 +197,7 @@ function Column({
   onSelectionChange,
   onMove,
 }: ColumnProps) {
+  const t = useMessages();
   const color = colors[column.color ?? 'neutral'];
   const tinted = variant === 'tinted';
   const titleId = useId();
@@ -239,7 +242,7 @@ function Column({
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label={`Add task to ${column.title}`}
+              aria-label={t('kanban.addTo', { column: column.title })}
               icon={<PlusCircle />}
               onPress={() => onAddCard(column.id)}
             />
@@ -258,7 +261,7 @@ function Column({
           disabledKeys={column.cards.filter((c) => c.isDisabled).map((c) => c.id)}
           renderEmptyState={() => (
             <div className="flex items-center justify-center rounded-(--shape-kanban-empty-container) border border-dashed border-primary px-16 py-24 text-center text-p3 text-secondary">
-              {renderEmptyState?.(column) ?? 'No tasks yet'}
+              {renderEmptyState?.(column) ?? t('kanban.empty')}
             </div>
           )}
           className={`flex flex-col outline-none data-drop-target:bg-accent-subtle ${onAddCard ? '' : 'mb-[-8px]'}`}
@@ -272,7 +275,7 @@ function Column({
               {/* Keyboard / screen-reader drag source; hidden for pointer users, who drag the whole card. */}
               <AriaButton
                 slot="drag"
-                aria-label={`Move ${card.title}`}
+                aria-label={t('kanban.move', { card: card.title })}
                 className="absolute top-8 right-8 flex size-24 items-center justify-center rounded-8 bg-primary text-icon-secondary opacity-0 outline-none data-focus-visible:opacity-100 data-focus-visible:focus-ring [&_svg]:size-16"
               >
                 <DotsSixVertical aria-hidden />
@@ -284,7 +287,7 @@ function Column({
         {onAddCard && (
           <Button variant="ghost" size="sm" className="w-full justify-start" onPress={() => onAddCard(column.id)}>
             <PlusCircle />
-            {addLabel ?? 'New task'}
+            {addLabel ?? t('kanban.addCard')}
           </Button>
         )}
       </div>
@@ -300,9 +303,11 @@ export function Kanban({
   defaultColumns = [],
   onColumnsChange,
   className = '',
-  'aria-label': label = 'Board',
+  'aria-label': labelProp,
   ...rest
 }: KanbanProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('kanban.label');
   const [state, setState] = useState(defaultColumns);
   const cols = columns ?? state;
   const onMove: ColumnProps['onMove'] = (ids, toId, target) => {

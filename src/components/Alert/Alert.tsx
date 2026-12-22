@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { CheckCircle, Info, Warning, WarningCircle } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 
 export type AlertColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
@@ -84,6 +85,7 @@ export function Alert({
   className = '',
   ...props
 }: AlertProps) {
+  const t = useMessages();
   const Icon = icons[color];
   const s = sizes[size];
   const solid = variant === 'solid';
@@ -105,7 +107,12 @@ export function Alert({
       </div>
       {endContent && sm && <div className="flex shrink-0 gap-8">{endContent}</div>}
       {isClosable && (
-        <CloseButton size="sm" aria-label="Dismiss" onPress={onClose} className={solid ? 'text-current' : ''} />
+        <CloseButton
+          size="sm"
+          aria-label={t('alert.dismiss')}
+          onPress={onClose}
+          className={solid ? 'text-current' : ''}
+        />
       )}
     </div>
   );

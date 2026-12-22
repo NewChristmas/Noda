@@ -8,6 +8,7 @@ import {
   composeRenderProps,
   type SliderProps as AriaSliderProps,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
 
@@ -58,6 +59,7 @@ const sizes = {
 const at = (vertical: boolean, pct: number): CSSProperties => (vertical ? { bottom: `${pct}%` } : { left: `${pct}%` });
 
 export function Slider({ size = 'md', label, className, children, ...props }: SliderProps) {
+  const t = useMessages();
   const s = sizes[size];
   return (
     <AriaSlider
@@ -104,7 +106,7 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
                 <SliderThumb
                   key={i}
                   index={i}
-                  aria-label={state.values.length > 1 ? (i === 0 ? 'Minimum' : 'Maximum') : undefined}
+                  aria-label={state.values.length > 1 ? t(i === 0 ? 'slider.minimum' : 'slider.maximum') : undefined}
                   className={({ isFocusVisible }) =>
                     `z-10 flex items-center justify-center bg-accent outline-none group-data-[orientation=vertical]/slider:left-1/2 group-data-[orientation=horizontal]/slider:top-1/2 ${kind.thumb} ${s.thumbRadius} ${isFocusVisible ? 'focus-ring' : ''}`
                   }

@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { CheckCircle, Circle, MapTrifold, Record } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Trace, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
 import { StatusCollapsible } from '../ChainOfThought/ChainOfThought';
 
@@ -23,13 +24,14 @@ export interface PlanProps {
 
 /** The steps an agent decides on before it starts: a Trace Collapsible with a "N of M done" count. */
 export function Plan({ description, details, children, ...props }: PlanProps) {
+  const t = useMessages();
   const steps = Children.toArray(children).filter(isValidElement) as { props: PlanStepProps }[];
   const done = steps.filter((s) => (s.props.status ?? 'complete') === 'complete').length;
   return (
     <StatusCollapsible
       {...props}
       icon={<MapTrifold />}
-      description={description ?? (steps.length ? `${done} of ${steps.length} done` : undefined)}
+      description={description ?? (steps.length ? t('plan.progress', { done, total: steps.length }) : undefined)}
       contentClassName="flex flex-col gap-12"
     >
       {details != null && <p className="m-0">{details}</p>}

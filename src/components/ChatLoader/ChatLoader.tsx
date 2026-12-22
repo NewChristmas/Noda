@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Spinner } from '../Spinner/Spinner';
 import './ChatLoader.css';
@@ -15,7 +16,9 @@ interface LoaderProps {
 }
 
 /** Three typing dots: 8 px (sm 6), `icon/tertiary` at 100 / 60 / 30 %, bounce 1.2 s staggered by 150 ms. */
-function Dots({ size = 'md', className = '', 'aria-label': label = 'Assistant is typing' }: LoaderProps) {
+function Dots({ size = 'md', className = '', 'aria-label': labelProp }: LoaderProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatLoader.typing');
   const dot = size === 'sm' ? 'size-6' : 'size-8';
   return (
     <span role="status" aria-label={label} className={`inline-flex items-center gap-4 ${className}`}>
@@ -32,7 +35,9 @@ function Dots({ size = 'md', className = '', 'aria-label': label = 'Assistant is
 }
 
 /** A core dot with a ring that pulses out of it. */
-function Pulse({ size = 'md', className = '', 'aria-label': label = 'Assistant is typing' }: LoaderProps) {
+function Pulse({ size = 'md', className = '', 'aria-label': labelProp }: LoaderProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatLoader.typing');
   const box = size === 'sm' ? 'size-16' : 'size-24';
   const core = size === 'sm' ? 'size-8' : 'size-12';
   return (
@@ -56,16 +61,18 @@ export interface ChatLoaderSpinnerProps extends LoaderProps {
 function SpinnerLoader({
   size = 'md',
   className = '',
-  children = 'Generating…',
+  children: childrenProp,
   'aria-label': label,
 }: ChatLoaderSpinnerProps) {
+  const t = useMessages();
+  const children = childrenProp === undefined ? t('chatLoader.generating') : childrenProp;
   return (
     <span
       className={`inline-flex items-center gap-8 text-secondary ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
     >
       <Spinner
         size={size === 'sm' ? 'sm' : 'md'}
-        aria-label={label ?? (typeof children === 'string' ? children : 'Loading')}
+        aria-label={label ?? (typeof children === 'string' ? children : t('common.loading'))}
       />
       {children}
     </span>
@@ -73,7 +80,9 @@ function SpinnerLoader({
 }
 
 /** Message skeleton: an avatar and three lines. For a past thread that loads. */
-function SkeletonLoader({ size = 'md', className = '', 'aria-label': label = 'Loading message' }: LoaderProps) {
+function SkeletonLoader({ size = 'md', className = '', 'aria-label': labelProp }: LoaderProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatLoader.loadingMessage');
   const sm = size === 'sm';
   return (
     <div role="status" aria-label={label} className={`flex items-start ${sm ? 'gap-8' : 'gap-12'} ${className}`}>

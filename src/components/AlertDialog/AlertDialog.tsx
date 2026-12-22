@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Heading, Text, type ModalOverlayProps } from 'react-aria-components';
 import { Info, SealWarning, WarningCircle } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { ModalContainer, ModalDialog, ModalFooter, ModalOverlay } from '../Modal/Modal';
 
@@ -34,12 +35,14 @@ export function AlertDialog({
   title,
   children,
   icon,
-  cancelLabel = 'Cancel',
+  cancelLabel: cancelLabelProp,
   confirmLabel,
   onCancel,
   onConfirm,
   ...props
 }: AlertDialogProps) {
+  const t = useMessages();
+  const cancelLabel = cancelLabelProp === undefined ? t('common.cancel') : cancelLabelProp;
   const tone = tones[status];
   return (
     <ModalOverlay {...props} isDismissable={false}>

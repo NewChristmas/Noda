@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useState, type RefObject } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 
@@ -22,9 +23,11 @@ export function ScrollProgress({
   container,
   ticks = 32,
   showValue = true,
-  'aria-label': label = 'Reading progress',
+  'aria-label': labelProp,
   className,
 }: ScrollProgressProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('scrollProgress.label');
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll(container ? { container } : undefined);
   const spring = useSpring(scrollYProgress, { stiffness: 260, damping: 32, mass: 0.4 });

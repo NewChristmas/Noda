@@ -15,6 +15,7 @@ import {
   type TextFieldProps,
 } from 'react-aria-components';
 import { ArrowClockwise, ArrowUp, CaretDown, DotsSixVertical, PencilSimple, Stop, X } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { isPart } from '../../utils/isPart';
@@ -59,15 +60,18 @@ export function PromptInput({
   variant = 'primary',
   layout = 'stacked',
   status,
-  placeholder = 'What do you want to know?',
+  placeholder: placeholderProp,
   onSubmit,
   onStop,
-  errorMessage = 'Couldn’t send your message. Try again.',
+  errorMessage: errorMessageProp,
   maxHeight = 240,
   children,
   className,
   ...props
 }: PromptInputProps) {
+  const t = useMessages();
+  const placeholder = placeholderProp ?? t('promptInput.placeholder');
+  const errorMessage = errorMessageProp === undefined ? t('promptInput.error') : errorMessageProp;
   const kids = Children.toArray(children);
   const attachments = kids.filter((c) => isPart(c, PromptInputAttachments));
   const footer = kids.filter((c) => isPart(c, PromptInputFooter));
@@ -93,14 +97,14 @@ export function PromptInput({
 
   const sendButton =
     resolved === 'streaming' ? (
-      <IconButton size="sm" icon={<Stop aria-hidden />} aria-label="Stop generating" onPress={onStop} />
+      <IconButton size="sm" icon={<Stop aria-hidden />} aria-label={t('promptInput.stop')} onPress={onStop} />
     ) : resolved === 'error' ? (
-      <IconButton size="sm" icon={<ArrowClockwise aria-hidden />} aria-label="Retry" onPress={send} />
+      <IconButton size="sm" icon={<ArrowClockwise aria-hidden />} aria-label={t('common.retry')} onPress={send} />
     ) : (
       <IconButton
         size="sm"
         icon={<ArrowUp aria-hidden />}
-        aria-label="Send"
+        aria-label={t('common.send')}
         isPending={resolved === 'submitted'}
         isDisabled={resolved === 'empty' || props.isDisabled}
         onPress={send}
@@ -120,7 +124,7 @@ export function PromptInput({
   return (
     <div className={`flex flex-col gap-8 ${className ?? ''}`}>
       <AriaTextField
-        aria-label="Message"
+        aria-label={t('common.message')}
         {...props}
         onChange={(v) => {
           setTyped(v);
@@ -194,9 +198,10 @@ function PromptInputFooter({ children }: { children?: ReactNode }) {
 
 /** Queued follow-ups above the composer. */
 function PromptInputQueue({ children, className }: { children?: ReactNode; className?: string }) {
+  const t = useMessages();
   return (
     <ul
-      aria-label="Queued prompts"
+      aria-label={t('promptInput.queue')}
       className={`m-0 flex list-none flex-col gap-2 rounded-(--shape-prompt-input-queue-container) border border-secondary bg-primary p-4 ${className ?? ''}`}
     >
       {children}
@@ -216,6 +221,7 @@ export interface QueueItemProps {
 }
 
 function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, onMove }: QueueItemProps) {
+  const t = useMessages();
   const li = useRef<HTMLLIElement>(null);
   const move = useRef(onMove);
   move.current = onMove;
@@ -253,7 +259,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
       className={`group flex items-center gap-8 rounded-(--shape-prompt-input-queue-item-container) p-4 text-p3 text-primary transition-colors duration-(--duration-fast) hover:state-hover ${isDragging || dragging ? 'bg-secondary shadow-2' : ''}`}
     >
       <AriaButton
-        aria-label="Reorder (Alt + Arrow keys)"
+        aria-label={t('promptInput.reorder')}
         onPointerDown={startDrag}
         onKeyDown={(e) => {
           if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
@@ -273,7 +279,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
             variant="ghost"
             size="sm"
             icon={<PencilSimple aria-hidden />}
-            aria-label="Edit queued prompt"
+            aria-label={t('promptInput.edit')}
             onPress={onEdit}
           />
         )}
@@ -282,7 +288,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
             variant="ghost"
             size="sm"
             icon={<X aria-hidden weight="light" />}
-            aria-label="Remove queued prompt"
+            aria-label={t('promptInput.remove')}
             onPress={onRemove}
           />
         )}

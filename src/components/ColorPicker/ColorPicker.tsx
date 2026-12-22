@@ -7,6 +7,7 @@ import {
   parseColor,
   type Color,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ColorArea } from '../ColorArea/ColorArea';
 import { ColorField, ColorFieldSwatch, type ColorFieldProps } from '../ColorField/ColorField';
 import { ColorSlider } from '../ColorSlider/ColorSlider';
@@ -58,6 +59,18 @@ export interface ColorPickerProps
   children?: ReactNode;
 }
 
+// The names of `defaultSwatches`, in the same order.
+const swatchNames = [
+  'colorPicker.blue',
+  'colorPicker.green',
+  'colorPicker.orange',
+  'colorPicker.red',
+  'colorPicker.purple',
+  'colorPicker.teal',
+  'colorPicker.slate',
+  'colorPicker.white',
+] as const;
+
 const toColor = (v: string | Color) => (typeof v === 'string' ? parseColor(v) : v);
 
 /** Figma Color Picker: a Color Field whose swatch opens a popover with the area, hue and opacity sliders and presets. Escape restores the colour the popover opened with. */
@@ -75,6 +88,7 @@ export function ColorPicker({
   children,
   ...field
 }: ColorPickerProps) {
+  const t = useMessages();
   const [inner, setInner] = useState(() => toColor(defaultValue));
   const color = value === undefined ? inner : toColor(value);
   const set = (c: Color) => {
@@ -101,7 +115,7 @@ export function ColorPicker({
           startContent={
             <AriaButton
               isDisabled={isDisabled}
-              aria-label="Pick color"
+              aria-label={t('colorPicker.pick')}
               className="rounded-(--shape-color-swatch-container-sm) outline-none data-focus-visible:focus-ring"
             >
               <ColorFieldSwatch size={size} />
@@ -114,7 +128,7 @@ export function ColorPicker({
           showArrow={false}
           className="rounded-(--shape-color-picker-popover)!"
         >
-          <AriaDialog aria-label="Color" className="flex w-280 flex-col gap-16 p-16 outline-none">
+          <AriaDialog aria-label={t('colorPicker.color')} className="flex w-280 flex-col gap-16 p-16 outline-none">
             <div
               className="contents"
               onKeyDown={(e: KeyboardEvent) => {
@@ -127,10 +141,16 @@ export function ColorPicker({
                 {showAlpha && <ColorSlider colorSpace="hsb" channel="alpha" />}
               </div>
               {swatches && (
-                <ColorSwatchPicker aria-label="Presets" className="w-full">
-                  {swatches.map((s) => {
+                <ColorSwatchPicker aria-label={t('colorPicker.presets')} className="w-full">
+                  {swatches.map((s, i) => {
                     const { color: c, name } = typeof s === 'string' ? { color: s, name: undefined } : s;
-                    return <ColorSwatchPicker.Item key={c} color={c} colorName={name} />;
+                    return (
+                      <ColorSwatchPicker.Item
+                        key={c}
+                        color={c}
+                        colorName={swatches === defaultSwatches ? t(swatchNames[i]) : name}
+                      />
+                    );
                   })}
                 </ColorSwatchPicker>
               )}

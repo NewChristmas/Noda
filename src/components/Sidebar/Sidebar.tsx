@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Button as AriaButton, Disclosure, DisclosurePanel, Heading, Link as AriaLink } from 'react-aria-components';
 import { CaretDown, SidebarSimple } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Avatar } from '../Avatar/Avatar';
 import { Badge } from '../Badge/Badge';
 import { IconButton } from '../IconButton/IconButton';
@@ -32,7 +33,7 @@ export interface SidebarProps {
 export function Sidebar({
   isCollapsed = false,
   onCollapsedChange,
-  'aria-label': label = 'Main',
+  'aria-label': labelProp,
   logo,
   brand,
   children,
@@ -40,6 +41,8 @@ export function Sidebar({
   profile,
   className,
 }: SidebarProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('common.main');
   return (
     <Ctx.Provider value={{ isCollapsed, expand: onCollapsedChange && (() => onCollapsedChange(false)) }}>
       <nav
@@ -61,7 +64,7 @@ export function Sidebar({
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-label={t(isCollapsed ? 'sidebar.expand' : 'sidebar.collapse')}
               aria-expanded={!isCollapsed}
               icon={<SidebarSimple />}
               onPress={() => onCollapsedChange(!isCollapsed)}
@@ -105,13 +108,16 @@ const bubble = (badge: ReactNode, cls = '') => (
 
 /** Figma Nav Item: a link. Put it in `Sidebar` or `SidebarGroup`. */
 export function NavItem({ level = 1, label, icon, badge, href, isSelected, isDisabled }: NavItemProps) {
+  const t = useMessages();
   const rail = useContext(Ctx).isCollapsed ? 'rail' : level;
+  const unread =
+    typeof badge === 'string' || typeof badge === 'number' ? t('common.newCount', { count: badge }) : t('common.new');
   const link = (
     <AriaLink
       href={href}
       isDisabled={isDisabled}
       aria-current={isSelected ? 'page' : undefined}
-      aria-label={rail === 'rail' && badge != null ? `${label}, ${badge} new` : rail === 'rail' ? label : undefined}
+      aria-label={rail === 'rail' && badge != null ? `${label}, ${unread}` : rail === 'rail' ? label : undefined}
       className={`${base} ${size[rail]} ${
         isDisabled
           ? 'cursor-default text-disabled'
@@ -135,7 +141,7 @@ export function NavItem({ level = 1, label, icon, badge, href, isSelected, isDis
         ) : (
           <>
             {bubble(badge)}
-            <span className="sr-only">, {badge} new</span>
+            <span className="sr-only">, {unread}</span>
           </>
         ))}
     </AriaLink>

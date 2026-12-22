@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Button as AriaButton, Dialog, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, ShareNetwork, X } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ModalContainer, ModalOverlay } from '../Modal/Modal';
 
 export interface ViewerButtonProps extends Omit<AriaButtonProps, 'children'> {
@@ -56,6 +57,7 @@ export function ImageViewer({
   onShare,
   hideCounter,
 }: ImageViewerProps) {
+  const t = useMessages();
   const img = images[index];
   const total = images.length;
   const go = (d: number) => {
@@ -82,18 +84,18 @@ export function ImageViewer({
     <ModalOverlay isOpen={isOpen} onOpenChange={onOpenChange} isDismissable layout="bg-(--noda-neutral-800)">
       <ModalContainer size="none" shape="" className="h-full max-w-none bg-transparent shadow-none">
         <Dialog
-          aria-label={`Photo ${index + 1} of ${total}`}
+          aria-label={t('common.photoOf', { index: index + 1, total })}
           // Text colour here, not on the container: ModalContainer sets text-primary.
           className="h-full text-(--noda-neutral-50) outline-none"
         >
           <div className="relative flex h-full flex-col">
             <div className="flex items-center gap-12 p-16">
-              <ViewerButton slot="close" icon={<X />} aria-label="Close" />
+              <ViewerButton slot="close" icon={<X />} aria-label={t('common.close')} />
               <p aria-live="polite" className="flex-1 text-center text-p1 font-medium tabular-nums">
                 {!hideCounter && total > 1 && `${index + 1} / ${total}`}
               </p>
               {onShare ? (
-                <ViewerButton icon={<ShareNetwork />} aria-label="Share" onPress={() => onShare(index)} />
+                <ViewerButton icon={<ShareNetwork />} aria-label={t('common.share')} onPress={() => onShare(index)} />
               ) : (
                 <span className="size-40" />
               )}
@@ -120,14 +122,14 @@ export function ImageViewer({
                 <>
                   <ViewerButton
                     icon={<CaretLeft />}
-                    aria-label="Previous photo"
+                    aria-label={t('imageViewer.previous')}
                     isDisabled={index === 0}
                     onPress={() => go(-1)}
                     className="absolute top-1/2 left-16 max-md:hidden -translate-y-1/2"
                   />
                   <ViewerButton
                     icon={<CaretRight />}
-                    aria-label="Next photo"
+                    aria-label={t('imageViewer.next')}
                     isDisabled={index === total - 1}
                     onPress={() => go(1)}
                     className="absolute top-1/2 right-16 max-md:hidden -translate-y-1/2"

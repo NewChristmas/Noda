@@ -7,6 +7,7 @@ import {
   type SelectProps as AriaSelectProps,
 } from 'react-aria-components';
 import { CaretDown, CaretUp } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { chipClasses } from '../Chip/Chip';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import {
@@ -68,9 +69,11 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
   children,
   listBoxProps,
   className,
-  placeholder = 'Select',
+  placeholder: placeholderProp,
   ...props
 }: SelectProps<T, M>) {
+  const t = useMessages();
+  const placeholder = placeholderProp ?? t('common.select');
   const inside = labelPlacement === 'inside' && !!label && props.selectionMode !== 'multiple';
   const s = fieldSizes[size];
   const [h, px] = (inside ? s.inside : s.box).split(' ');
@@ -150,7 +153,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
             className="w-(--trigger-width) max-w-none! rounded-(--shape-select-field)! [--radius-outer:var(--shape-select-field)] [--pad:4px] [&_[role=option]]:nested-radius"
           >
             <ListBox
-              aria-label={typeof label === 'string' ? label : 'Options'}
+              aria-label={typeof label === 'string' ? label : t('common.options')}
               items={items}
               size={size === 'sm' ? 'sm' : 'md'}
               {...listBoxProps}

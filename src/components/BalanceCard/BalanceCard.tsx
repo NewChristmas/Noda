@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Eye, EyeSlash } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { NumberValue } from '../NumberValue/NumberValue';
 
@@ -153,6 +154,7 @@ export function BalanceCard({
   className = '',
   ...props
 }: BalanceCardProps) {
+  const t = useMessages();
   const id = useId();
   const fit = useAmountScale();
   const [innerHidden, setInnerHidden] = useState(defaultValueHidden);
@@ -184,7 +186,7 @@ export function BalanceCard({
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label={hidden ? 'Show balance' : 'Hide balance'}
+              aria-label={t(hidden ? 'balanceCard.show' : 'balanceCard.hide')}
               icon={hidden ? <Eye /> : <EyeSlash />}
               onPress={toggle}
               className="rounded-full"
@@ -207,7 +209,7 @@ export function BalanceCard({
             />
             {hidden && (
               <span className="absolute inset-y-0 start-0 flex items-center font-heading text-h1 tracking-[0.1em] text-primary enter-pop">
-                <span className="sr-only">Balance hidden</span>
+                <span className="sr-only">{t('balanceCard.hidden')}</span>
                 <span aria-hidden>••••</span>
               </span>
             )}

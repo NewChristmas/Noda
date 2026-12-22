@@ -1,4 +1,5 @@
 import type { PreviewTriggerProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { HoverCard } from '../HoverCard/HoverCard';
 import { PopoverSurface, type PopoverSurfaceProps } from '../Popover/Popover';
@@ -32,6 +33,7 @@ export function InlineCitation({
   closeDelay = 100,
   ...props
 }: InlineCitationProps) {
+  const t = useMessages();
   const host = hostname(source.url);
   return (
     <HoverCard {...props} delay={delay} closeDelay={closeDelay}>
@@ -55,7 +57,7 @@ export function InlineCitation({
             className="w-fit rounded-4 text-p3 text-secondary underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
           >
             {host}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only"> {t('link.newTab')}</span>
           </a>
         </div>
       </PopoverSurface>

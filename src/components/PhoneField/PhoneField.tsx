@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Autocomplete,
   Button as AriaButton,
@@ -17,10 +17,12 @@ import { ListBox, ListBoxItem } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
 import { useIsDesktop } from '../ResponsiveDialog/ResponsiveDialog';
 import { SearchField } from '../SearchField/SearchField';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { Sheet } from '../Sheet/Sheet';
 import { countries, countryByIso, formatPhone, maxDigits, parseInternational, type Country } from './countries';
 import { Flag } from './Flag';
 import { cx } from '../../utils/cx';
+import { localNames } from '../../utils/localNames';
 
 export interface PhoneFieldProps
   extends Omit<
@@ -80,6 +82,8 @@ export function PhoneField({
   className,
   ...props
 }: PhoneFieldProps) {
+  const t = useMessages();
+  const locale = useAppLocale();
   const [innerIso, setInnerIso] = useState(defaultCountry);
   const [inner, setInner] = useState(defaultValue);
   const [open, setOpen] = useState(false);
@@ -170,7 +174,10 @@ export function PhoneField({
         )}
       >
         <AriaButton
-          aria-label={`Country: ${country.name}, +${country.dial}`}
+          aria-label={t('phoneField.countryValue', {
+            name: localNames('region', locale)?.(country.iso, country.name) ?? country.name,
+            code: country.dial,
+          })}
           aria-haspopup="dialog"
           aria-expanded={open}
           isDisabled={props.isDisabled || props.isReadOnly}
@@ -197,12 +204,12 @@ export function PhoneField({
           className="w-(--trigger-width) max-w-none!"
           style={listWidth ? { width: `max(var(--trigger-width), ${listWidth}px)` } : undefined}
         >
-          <Dialog aria-label="Country" className="flex max-h-[inherit] flex-col outline-none">
+          <Dialog aria-label={t('phoneField.country')} className="flex max-h-[inherit] flex-col outline-none">
             {list}
           </Dialog>
         </PopoverSurface>
       ) : (
-        <Sheet isOpen={open} onOpenChange={setOpen} detents={['large']} aria-label="Country">
+        <Sheet isOpen={open} onOpenChange={setOpen} detents={['large']} aria-label={t('phoneField.country')}>
           <div className="flex min-h-0 flex-1 flex-col px-16 pb-16">{list}</div>
         </Sheet>
       )}
@@ -212,15 +219,28 @@ export function PhoneField({
 
 /** Figma country list: Search Field over List Items with the flag and the code. Search matches the name, ISO code and dial code. */
 function CountryList({ selected, onPick, fill }: { selected: Country; onPick: (c: Country) => void; fill?: boolean }) {
+  const t = useMessages();
+  const locale = useAppLocale();
   const { contains } = useFilter({ sensitivity: 'base' });
+  // In another language the list is sorted by the translated names; the English ones stay searchable.
+  const items = useMemo(() => {
+    const name = localNames('region', locale);
+    if (!name) return countries.map((c) => ({ ...c, text: `${c.name} ${c.iso} +${c.dial}` }));
+    return countries
+      .map((c) => {
+        const local = name(c.iso, c.name);
+        return { ...c, name: local, text: `${local} ${c.name} ${c.iso} +${c.dial}` };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, locale));
+  }, [locale]);
   return (
     <Autocomplete filter={contains}>
       {/* `max-h-[inherit]` carries the popover's height limit down here, so only the list scrolls and the search stays put. */}
       <div className="flex max-h-[inherit] min-h-0 flex-1 flex-col gap-8 p-8">
-        <SearchField aria-label="Search country" placeholder="Country or code" autoFocus />
+        <SearchField aria-label={t('phoneField.search')} placeholder={t('phoneField.placeholder')} autoFocus />
         <ListBox
-          aria-label="Countries"
-          items={countries}
+          aria-label={t('phoneField.countries')}
+          items={items}
           selectionMode="single"
           selectedKeys={[selected.iso]}
           disallowEmptySelection
@@ -229,14 +249,10 @@ function CountryList({ selected, onPick, fill }: { selected: Country; onPick: (c
             if (k) onPick(countryByIso(String(k))!);
           }}
           className={`min-h-0 flex-1 overflow-auto ${fill ? '' : 'max-h-320'}`}
-          emptyLabel="No country found"
+          emptyLabel={t('phoneField.empty')}
         >
           {(c) => (
-            <ListBoxItem
-              id={c.iso}
-              textValue={`${c.name} ${c.iso} +${c.dial}`}
-              startContent={<Flag name={c.flag} size={20} />}
-            >
+            <ListBoxItem id={c.iso} textValue={c.text} startContent={<Flag name={c.flag} size={20} />}>
               <span className="flex gap-8">
                 <span className="truncate">{c.name}</span>
                 <span className="ml-auto text-secondary tabular-nums">+{c.dial}</span>

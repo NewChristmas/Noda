@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type HTMLAttributes } from 'react';
 import { Slider as AriaSlider, SliderThumb, SliderTrack } from 'react-aria-components';
 import { DotsThree, Pause, Play } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { Progress } from '../Progress/Progress';
 
@@ -29,8 +30,10 @@ export function MediaSeekBar({
   duration,
   onSeek,
   tone = 'default',
-  'aria-label': label = 'Seek',
+  'aria-label': labelProp,
 }: MediaSeekBarProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('mediaPlayer.seek');
   const inv = tone === 'inverse';
   // The slider snaps its value to `step` (1 s for the arrow keys); draw fill and thumb from the exact time so they move smoothly.
   const pct = `${duration ? Math.min(value / duration, 1) * 100 : 0}%`;
@@ -54,7 +57,7 @@ export function MediaSeekBar({
               <div className={`h-full ${inv ? 'bg-(--noda-neutral-50)' : 'bg-accent'}`} style={{ width: pct }} />
             </div>
             <SliderThumb
-              aria-valuetext={`${formatMediaTime(value)} of ${formatMediaTime(duration)}`}
+              aria-valuetext={t('common.itemOf', { index: formatMediaTime(value), total: formatMediaTime(duration) })}
               style={({ defaultStyle }) => ({ ...defaultStyle, left: pct })}
               className={`top-1/2 size-12 rounded-full opacity-0 outline-none group-hover/seek:opacity-100 data-dragging:opacity-100 data-focus-visible:opacity-100 data-focus-visible:focus-ring ${inv ? 'bg-(--noda-neutral-50)' : 'bg-accent'}`}
             />
@@ -141,6 +144,7 @@ export interface AudioPlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 
 /** Figma Audio Player: play/pause, title, seek bar, time and a menu. States idle / playing / paused / loading follow the audio element. */
 export function AudioPlayer({ src, title, onMenu, preload = 'metadata', className = '', ...props }: AudioPlayerProps) {
+  const t = useMessages();
   const ref = useRef<HTMLAudioElement>(null);
   const { time, duration, isPlaying, isLoading, toggle, seek } = useMediaState(ref);
   const started = time > 0 || isPlaying;
@@ -150,23 +154,34 @@ export function AudioPlayer({ src, title, onMenu, preload = 'metadata', classNam
       <IconButton
         size="md"
         icon={isPlaying ? <Pause weight="fill" /> : <Play weight="fill" />}
-        aria-label={`${isPlaying ? 'Pause' : 'Play'} ${title}`}
+        aria-label={t(isPlaying ? 'mediaPlayer.pause' : 'mediaPlayer.play', { title })}
         isPending={isLoading}
         onPress={toggle}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p className="truncate text-p2 font-medium text-primary">{title}</p>
         {isLoading ? (
-          <Progress size="sm" isIndeterminate aria-label="Loading" />
+          <Progress size="sm" isIndeterminate aria-label={t('common.loading')} />
         ) : (
-          <MediaSeekBar value={time} duration={duration} onSeek={seek} aria-label={`Seek ${title}`} />
+          <MediaSeekBar
+            value={time}
+            duration={duration}
+            onSeek={seek}
+            aria-label={t('mediaPlayer.seekIn', { title })}
+          />
         )}
       </div>
       <span className="shrink-0 text-p3 text-secondary tabular-nums">
         {started ? `${formatMediaTime(time)} / ${formatMediaTime(duration)}` : formatMediaTime(duration)}
       </span>
       {onMenu && (
-        <IconButton variant="ghost" size="sm" icon={<DotsThree />} aria-label="More options" onPress={onMenu} />
+        <IconButton
+          variant="ghost"
+          size="sm"
+          icon={<DotsThree />}
+          aria-label={t('mediaPlayer.more')}
+          onPress={onMenu}
+        />
       )}
     </div>
   );

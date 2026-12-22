@@ -5,6 +5,7 @@ import {
   type ToggleButtonProps as AriaToggleButtonProps,
 } from 'react-aria-components';
 import './ThemeToggle.css';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export type ThemeToggleVariant = 'ghost' | 'outline' | 'secondary';
@@ -41,9 +42,11 @@ export function ThemeToggle({
   size = 'md',
   className,
   onChange,
-  'aria-label': label = 'Dark theme',
+  'aria-label': labelProp,
   ...props
 }: ThemeToggleProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('themeToggle.label');
   const mask = `noda-tt-${useId().replace(/:/g, '')}`;
   // Each switch replays a soft ring that bursts out of the button (a new key remounts it); none on first render.
   const [flips, setFlips] = useState(0);

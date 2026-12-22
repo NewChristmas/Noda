@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Image } from '../Image/Image';
 
 export interface PhotoGridItem {
@@ -26,6 +27,7 @@ const layouts = [
 
 /** Figma Photo Grid: up to five photos of a message, post or review. */
 export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGridProps) {
+  const t = useMessages();
   const shown = images.slice(0, 5);
   const more = images.length - shown.length;
   if (!shown.length) return null;
@@ -44,8 +46,10 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
             onClick={() => onOpen?.(i)}
             aria-label={
               isMore
-                ? `Show ${more} more photos`
-                : `Photo ${i + 1} of ${images.length}${img.alt ? `, ${img.alt}` : ''}, open`
+                ? t('photoGrid.more', { count: more })
+                : img.alt
+                  ? t('photoGrid.openNamed', { index: i + 1, total: images.length, name: img.alt })
+                  : t('photoGrid.open', { index: i + 1, total: images.length })
             }
             className="relative min-h-0 min-w-0 cursor-default outline-none focus-visible:z-10 focus-visible:focus-ring"
           >

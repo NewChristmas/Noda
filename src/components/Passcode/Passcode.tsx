@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 import { Backspace, Fingerprint } from 'lucevias';
@@ -48,6 +49,7 @@ export function Passcode({
   onForgot,
   className = '',
 }: PasscodeProps) {
+  const t = useMessages();
   const [code, setCode] = useState('');
   const locked = state === 'locked';
 
@@ -86,7 +88,7 @@ export function Passcode({
         <h2 className="m-0 text-center font-heading text-h4">{title}</h2>
         <div
           role="img"
-          aria-label={`${code.length} of ${length} digits entered`}
+          aria-label={t('passcode.entered', { count: code.length, total: length })}
           className={`flex gap-16 ${state === 'error' ? 'motion-safe:animate-[noda-passcode-shake_var(--duration-slower)_var(--ease-standard)]' : ''}`}
         >
           {Array.from({ length }, (_, i) => (
@@ -116,7 +118,7 @@ export function Passcode({
         ))}
         {onBiometric ? (
           <AriaButton
-            aria-label="Use biometrics"
+            aria-label={t('passcode.biometrics')}
             isDisabled={locked}
             onPress={onBiometric}
             className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-32`}
@@ -134,7 +136,7 @@ export function Passcode({
           0
         </AriaButton>
         <AriaButton
-          aria-label="Delete"
+          aria-label={t('passcode.delete')}
           isDisabled={locked || !code.length}
           onPress={erase}
           className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-28`}
@@ -147,7 +149,7 @@ export function Passcode({
           onPress={onForgot}
           className="cursor-default rounded-8 text-p2 font-medium text-primary underline-offset-4 outline-none data-hovered:underline data-focus-visible:focus-ring"
         >
-          Forgot passcode?
+          {t('passcode.forgot')}
         </AriaButton>
       )}
     </div>

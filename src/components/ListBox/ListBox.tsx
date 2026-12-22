@@ -11,6 +11,7 @@ import {
   type ListBoxSectionProps as AriaListBoxSectionProps,
 } from 'react-aria-components';
 import { Check } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CheckboxIndicator } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { Spinner } from '../Spinner/Spinner';
@@ -41,11 +42,13 @@ export function ListBox<T extends object>({
   variant = 'plain',
   size = 'md',
   isLoading,
-  emptyLabel = 'No results',
+  emptyLabel: emptyLabelProp,
   renderEmptyState,
   className,
   ...props
 }: ListBoxProps<T>) {
+  const t = useMessages();
+  const emptyLabel = emptyLabelProp === undefined ? t('common.noResults') : emptyLabelProp;
   return (
     <SizeContext.Provider value={size}>
       <AriaListBox

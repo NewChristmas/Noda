@@ -1,7 +1,8 @@
-import { memo, useMemo, type ComponentProps } from 'react';
+import { memo, useMemo, type ComponentProps, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowSquareOut } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Link } from '../Link/Link';
 import { repairMarkdown } from './repairMarkdown';
@@ -23,6 +24,32 @@ const heading = (Tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6', style: string) =>
   };
 
 const isExternal = (href?: string) => /^https?:\/\//.test(href ?? '');
+
+function TaskBox({ checked }: { checked?: boolean }) {
+  const t = useMessages();
+  return (
+    <input
+      type="checkbox"
+      checked={checked}
+      disabled
+      aria-label={t(checked ? 'common.done' : 'markdown.notDone')}
+      className="size-16 shrink-0 translate-y-2 accent-(--background-color-accent)"
+    />
+  );
+}
+
+function ExternalLink({ href, children }: { href?: string; children?: ReactNode }) {
+  const t = useMessages();
+  return (
+    <Link href={href} target="_blank" rel="noopener noreferrer" underline>
+      {children}
+      <Link.Icon>
+        <ArrowSquareOut />
+      </Link.Icon>
+      <span className="sr-only">{t('markdown.newTab')}</span>
+    </Link>
+  );
+}
 
 const components: Components = {
   // Figma: answers start at H4 at most, so the three top levels share H4 and the rest H5.
@@ -47,26 +74,12 @@ const components: Components = {
       className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8' : ''} [&:not(:first-child)]:mt-4`}
     />
   ),
-  input: ({ checked }) => (
-    <input
-      type="checkbox"
-      checked={checked}
-      disabled
-      aria-label={checked ? 'Done' : 'Not done'}
-      className="size-16 shrink-0 translate-y-2 accent-(--background-color-accent)"
-    />
-  ),
+  input: ({ checked }) => <TaskBox checked={checked} />,
   blockquote: (props) => <blockquote {...props} className="border-l-2 border-strong pl-16 text-secondary" />,
   hr: () => <hr className="border-secondary" />,
   a: ({ href, children }) =>
     isExternal(href) ? (
-      <Link href={href} target="_blank" rel="noopener noreferrer" underline>
-        {children}
-        <Link.Icon>
-          <ArrowSquareOut />
-        </Link.Icon>
-        <span className="sr-only">(opens in new tab)</span>
-      </Link>
+      <ExternalLink href={href}>{children}</ExternalLink>
     ) : (
       <Link href={href} underline>
         {children}

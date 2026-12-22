@@ -10,6 +10,7 @@ import {
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useCompactFormat,
   xAxisProps,
   valueAxisWidth,
   yAxisProps,
@@ -42,7 +43,8 @@ export function ComposedChart({
   className,
 }: ComposedChartProps) {
   const isAnimationActive = useChartAnimation(animate);
-  const tick = tickFormatter ?? yAxisProps.tickFormatter;
+  const compact = useCompactFormat();
+  const tick = tickFormatter ?? compact;
   const barColor = bar.color ?? seriesColor(0);
   const lineColor = line.color ?? seriesColor(1);
   return (

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ChartCard, type ChartCardProps } from '../ChartCard/ChartCard';
 
 export interface SankeyNode {
@@ -49,14 +50,21 @@ export function SankeyChartCard({
   defaultActive = null,
   onActiveChange,
   axisLabels = true,
-  sourceAxisLabel = 'Source',
-  targetAxisLabel = 'Target',
-  formatLink = (l, s, t) => `${text(s.label)} to ${text(t.label)}: ${l.value}`,
+  sourceAxisLabel: sourceAxisLabelProp,
+  targetAxisLabel: targetAxisLabelProp,
+  formatLink: formatLinkProp,
   title,
   headline,
   className = '',
   ...props
 }: SankeyChartCardProps) {
+  const t = useMessages();
+  const sourceAxisLabel = sourceAxisLabelProp === undefined ? t('sankeyChart.source') : sourceAxisLabelProp;
+  const targetAxisLabel = targetAxisLabelProp === undefined ? t('sankeyChart.target') : targetAxisLabelProp;
+  const formatLink =
+    formatLinkProp ??
+    ((l: SankeyLink, from: SankeyNode, to: SankeyNode) =>
+      t('sankeyChart.link', { source: text(from.label), target: text(to.label), value: l.value }));
   const [inner, setInner] = useState<string | null>(defaultActive);
   const current = active === undefined ? inner : active;
   const set = (id: string | null) => {

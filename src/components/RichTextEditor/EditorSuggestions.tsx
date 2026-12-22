@@ -1,8 +1,10 @@
 /** Slash commands: the suggestion items, their menu and the editor extension that opens it. */
+import { useMessages } from '../LocaleProvider/useMessages';
 import type { ReactNode } from 'react';
 import { Extension, type ChainedCommands } from '@tiptap/react';
 import Suggestion from '@tiptap/suggestion';
 import { CodeBlock, ListBullets, ListNumbers, TextH, TextHOne, TextHTwo, TextIndent } from 'lucevias';
+import type { Translate } from '../../locales/types';
 
 export interface SuggestionItem {
   id: string;
@@ -64,6 +66,24 @@ export const defaultSuggestionItems: SuggestionItem[] = [
   },
 ];
 
+// The texts of `defaultSuggestionItems`, in the same order.
+const itemTexts = [
+  ['richTextEditor.h1', 'richTextEditor.h1Hint'],
+  ['richTextEditor.h2', 'richTextEditor.h2Hint'],
+  ['richTextEditor.h3', 'richTextEditor.h3Hint'],
+  ['richTextEditor.bullet', 'richTextEditor.bulletHint'],
+  ['richTextEditor.ordered', 'richTextEditor.orderedHint'],
+  ['richTextEditor.quote', 'richTextEditor.quoteHint'],
+  ['richTextEditor.codeBlock', 'richTextEditor.codeBlockHint'],
+] as const;
+/** The built-in commands with their texts in the app's language. */
+export const localizedItems = (t: Translate): SuggestionItem[] =>
+  defaultSuggestionItems.map((item, i) => ({
+    ...item,
+    label: t(itemTexts[i][0]),
+    description: t(itemTexts[i][1]),
+  }));
+
 export interface SuggestionMenuProps {
   /** Figma "Suggestion State = default": the commands. An empty list is Figma "empty". */
   items?: SuggestionItem[];
@@ -75,12 +95,15 @@ export interface SuggestionMenuProps {
 
 /** Figma Rich Text Editor Suggestion Menu: slash command list with descriptions and an empty state. */
 export function SuggestionMenu({
-  items = defaultSuggestionItems,
+  items: itemsProp,
   selectedIndex = 0,
   onSelect,
-  emptyText = 'No results',
+  emptyText: emptyTextProp,
   className = '',
 }: SuggestionMenuProps) {
+  const t = useMessages();
+  const items = itemsProp ?? localizedItems(t);
+  const emptyText = emptyTextProp === undefined ? t('common.noResults') : emptyTextProp;
   return (
     <div
       className={`w-280 max-w-full border border-secondary bg-overlay p-4 shadow-3 [&]:rounded-(--shape-rich-text-editor-suggestion-menu-container) ${className}`}
@@ -93,7 +116,7 @@ export function SuggestionMenu({
         <div
           role="listbox"
           id="rte-suggestions"
-          aria-label="Commands"
+          aria-label={t('command.commands')}
           className="flex max-h-280 flex-col overflow-auto"
         >
           {items.map((item, i) => (
@@ -130,9 +153,9 @@ export interface SlashState {
 }
 
 // Typing "/" opens the menu; the Suggestion plugin owns the query, this extension only mirrors its state into React.
-export const Slash = Extension.create<{ items: SuggestionItem[]; onChange: (s: SlashState | null) => void }>({
+export const Slash = Extension.create<{ items: () => SuggestionItem[]; onChange: (s: SlashState | null) => void }>({
   name: 'slashCommand',
-  addOptions: () => ({ items: defaultSuggestionItems, onChange: () => {} }),
+  addOptions: () => ({ items: () => defaultSuggestionItems, onChange: () => {} }),
   addProseMirrorPlugins() {
     const { items, onChange } = this.options;
     let cur: SlashState | null = null;
@@ -144,7 +167,7 @@ export const Slash = Extension.create<{ items: SuggestionItem[]; onChange: (s: S
       Suggestion<SuggestionItem, SuggestionItem>({
         editor: this.editor,
         char: '/',
-        items: ({ query }) => items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())),
+        items: ({ query }) => items().filter((i) => i.label.toLowerCase().includes(query.toLowerCase())),
         command: ({ editor, range, props }) => props.run(editor.chain().focus().deleteRange(range)).run(),
         render: () => ({
           onStart: (p) => set({ items: p.items, index: 0, rect: p.clientRect?.() ?? null, command: p.command }),

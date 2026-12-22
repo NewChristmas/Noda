@@ -8,6 +8,7 @@ import {
   type WheelEvent,
 } from 'react';
 import { ArrowDown } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 
 export type PullToRefreshState = 'pulling' | 'ready' | 'refreshing';
@@ -84,6 +85,7 @@ export function PullToRefresh({
   children,
   ...props
 }: PullToRefreshProps) {
+  const t = useMessages();
   const start = useRef<number | null>(null);
   const travel = useRef(0);
   const wheelIdle = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -187,7 +189,7 @@ export function PullToRefresh({
         />
       </div>
       <span role="status" className="sr-only">
-        {refreshing ? 'Updating' : ''}
+        {refreshing ? t('pullToRefresh.updating') : ''}
       </span>
       <div
         className={

@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useId, useState } from 'react';
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 
@@ -29,9 +30,11 @@ export function SectionNav({
   activeId,
   onActiveChange,
   root,
-  'aria-label': label = 'On this page',
+  'aria-label': labelProp,
   className,
 }: SectionNavProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('sectionNav.label');
   const [seen, setSeen] = useState(items[0]?.id);
   const active = activeId ?? seen;
   const group = useId();

@@ -8,6 +8,7 @@ import {
   Link as AriaLink,
   PreviewTrigger,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface } from '../Popover/Popover';
 
 export type ChatSourceType = 'url' | 'document';
@@ -97,10 +98,11 @@ function ChatSourceRoot({
   showPreview = true,
   className = '',
 }: ChatSourceProps) {
+  const t = useMessages();
   const link = (
     <AriaLink
       href={href}
-      aria-label={`Source: ${title}`}
+      aria-label={t('chatSource.label', { title })}
       target={href ? '_blank' : undefined}
       rel={href ? 'noreferrer' : undefined}
       className={`${chip} ${className}`}
@@ -151,7 +153,8 @@ export function ChatSources({
   onExpandedChange,
   className = '',
 }: ChatSourcesProps) {
-  const text = label ?? (trigger === 'label' ? `Used ${sources.length} sources` : `${sources.length} sources`);
+  const t = useMessages();
+  const text = label ?? t(trigger === 'label' ? 'chatSource.used' : 'chatSource.count', { count: sources.length });
   return (
     <Disclosure
       defaultExpanded={defaultExpanded}

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Dialog, DialogTrigger, TextField as AriaTextField } from 'react-aria-components';
 import type { Editor } from '@tiptap/react';
 import { ArrowClockwise, ArrowCounterClockwise, Eraser, Link as LinkIcon, TrashSimple } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { Input } from '../Input/Input';
@@ -47,6 +48,7 @@ export function LinkPopover({
   onClose,
   className = '',
 }: LinkPopoverProps) {
+  const t = useMessages();
   const [url, setUrl] = useState(defaultUrl);
   return (
     <form
@@ -57,7 +59,7 @@ export function LinkPopover({
       }}
       className={`flex w-320 max-w-full flex-col gap-8 p-16 ${className}`}
     >
-      <AriaTextField aria-label="Link URL" value={url} onChange={setUrl} autoFocus>
+      <AriaTextField aria-label={t('richTextEditor.linkUrl')} value={url} onChange={setUrl} autoFocus>
         <Input size="sm" type="url" placeholder="https://" />
       </AriaTextField>
       <div className="flex justify-end gap-8">
@@ -70,11 +72,11 @@ export function LinkPopover({
               onClose?.();
             }}
           >
-            Remove link
+            {t('richTextEditor.removeLink')}
           </Button>
         )}
         <Button type="submit" size="sm" isDisabled={!url.trim()}>
-          Apply
+          {t('common.apply')}
         </Button>
       </div>
     </form>
@@ -99,6 +101,7 @@ export function ToolbarInner({
   className,
 }: Required<Pick<ToolbarProps, 'showHistory' | 'showClear'>> &
   Pick<ToolbarProps, 'isDisabled' | 'className'> & { editor: Editor }) {
+  const t = useMessages();
   const a = useActive(editor);
   const off = isDisabled || !a.editable;
   const group = (cmds: Command[]) =>
@@ -106,24 +109,24 @@ export function ToolbarInner({
   return (
     // Figma comment: one row that scrolls sideways and fades at the cut edge, instead of wrapping.
     <ScrollShadow orientation="horizontal" tabIndex={-1} className={`[scrollbar-width:none] ${className ?? ''}`}>
-      <Toolbar aria-label="Formatting" variant="plain" className="w-max flex-nowrap">
+      <Toolbar aria-label={t('richTextEditor.formatting')} variant="plain" className="w-max flex-nowrap">
         {showHistory && (
           <>
-            <Tooltip content="Undo" shortcut={`${mod}Z`}>
+            <Tooltip content={t('richTextEditor.undo')} shortcut={`${mod}Z`}>
               <IconButton
                 variant="ghost"
                 size="sm"
-                aria-label="Undo"
+                aria-label={t('richTextEditor.undo')}
                 icon={<ArrowCounterClockwise aria-hidden />}
                 isDisabled={off || !a.canUndo}
                 onPress={() => editor.chain().focus().undo().run()}
               />
             </Tooltip>
-            <Tooltip content="Redo" shortcut={`${mod}⇧Z`}>
+            <Tooltip content={t('richTextEditor.redo')} shortcut={`${mod}⇧Z`}>
               <IconButton
                 variant="ghost"
                 size="sm"
-                aria-label="Redo"
+                aria-label={t('richTextEditor.redo')}
                 icon={<ArrowClockwise aria-hidden />}
                 isDisabled={off || !a.canRedo}
                 onPress={() => editor.chain().focus().redo().run()}
@@ -139,8 +142,15 @@ export function ToolbarInner({
         <Divider />
         {group(lists)}
         <DialogTrigger>
-          <Tooltip content="Link" shortcut={`${mod}K`}>
-            <ToggleButton variant="ghost" size="sm" isIconOnly aria-label="Link" isDisabled={off} isSelected={a.link}>
+          <Tooltip content={t('common.link')} shortcut={`${mod}K`}>
+            <ToggleButton
+              variant="ghost"
+              size="sm"
+              isIconOnly
+              aria-label={t('common.link')}
+              isDisabled={off}
+              isSelected={a.link}
+            >
               <LinkIcon aria-hidden />
             </ToggleButton>
           </Tooltip>
@@ -149,7 +159,7 @@ export function ToolbarInner({
             placement="bottom start"
             className="rounded-(--shape-rich-text-editor-link-popover-container)!"
           >
-            <Dialog aria-label="Link" className="outline-none">
+            <Dialog aria-label={t('common.link')} className="outline-none">
               {({ close }) => <LinkPopover {...linkProps(editor, a)} onClose={close} />}
             </Dialog>
           </PopoverSurface>
@@ -157,21 +167,21 @@ export function ToolbarInner({
         {showClear && (
           <>
             <Divider />
-            <Tooltip content="Clear formatting">
+            <Tooltip content={t('richTextEditor.clearFormatting')}>
               <IconButton
                 variant="ghost"
                 size="sm"
-                aria-label="Clear formatting"
+                aria-label={t('richTextEditor.clearFormatting')}
                 icon={<Eraser aria-hidden />}
                 isDisabled={off}
                 onPress={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}
               />
             </Tooltip>
-            <Tooltip content="Clear content">
+            <Tooltip content={t('richTextEditor.clearContent')}>
               <IconButton
                 variant="ghost"
                 size="sm"
-                aria-label="Clear content"
+                aria-label={t('richTextEditor.clearContent')}
                 icon={<TrashSimple aria-hidden />}
                 isDisabled={off}
                 onPress={() => editor.chain().focus().clearContent().run()}

@@ -11,6 +11,7 @@ import {
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useCompactFormat,
   xAxisProps,
   valueAxisWidth,
   yAxisProps,
@@ -37,7 +38,8 @@ export function AreaChart({
   className,
 }: AreaChartProps) {
   const isAnimationActive = useChartAnimation(animate);
-  const tick = tickFormatter ?? yAxisProps.tickFormatter;
+  const compact = useCompactFormat();
+  const tick = tickFormatter ?? compact;
   const id = useId().replace(/:/g, '');
   // Figma: 24% fill for one series, 16% for several, fading to nothing at the baseline.
   const top = series.length === 1 ? 0.24 : 0.16;

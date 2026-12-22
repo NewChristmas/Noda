@@ -15,6 +15,7 @@ import {
   TextStrikethrough,
   TextUnderline,
 } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Separator } from '../Separator/Separator';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -50,9 +51,24 @@ export const useActive = (editor: Editor) =>
 
 export type Active = ReturnType<typeof useActive>;
 
+/** The commands are module data, so they hold the key of their name; `Tool` translates it. */
+type CommandLabel = `richTextEditor.${
+  | 'bold'
+  | 'italic'
+  | 'underline'
+  | 'strike'
+  | 'inlineCode'
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'quote'
+  | 'codeBlock'
+  | 'bullet'
+  | 'ordered'}`;
+
 export interface Command {
   id: string;
-  label: string;
+  label: CommandLabel;
   shortcut?: string;
   icon: ReactNode;
   active: (a: Active) => boolean;
@@ -62,7 +78,7 @@ export interface Command {
 export const marks: Command[] = [
   {
     id: 'bold',
-    label: 'Bold',
+    label: 'richTextEditor.bold',
     shortcut: `${mod}B`,
     icon: <TextB />,
     active: (a) => a.bold,
@@ -70,7 +86,7 @@ export const marks: Command[] = [
   },
   {
     id: 'italic',
-    label: 'Italic',
+    label: 'richTextEditor.italic',
     shortcut: `${mod}I`,
     icon: <TextItalic />,
     active: (a) => a.italic,
@@ -78,7 +94,7 @@ export const marks: Command[] = [
   },
   {
     id: 'underline',
-    label: 'Underline',
+    label: 'richTextEditor.underline',
     shortcut: `${mod}U`,
     icon: <TextUnderline />,
     active: (a) => a.underline,
@@ -86,7 +102,7 @@ export const marks: Command[] = [
   },
   {
     id: 'strike',
-    label: 'Strikethrough',
+    label: 'richTextEditor.strike',
     shortcut: `${mod}⇧S`,
     icon: <TextStrikethrough />,
     active: (a) => a.strike,
@@ -94,7 +110,7 @@ export const marks: Command[] = [
   },
   {
     id: 'code',
-    label: 'Inline code',
+    label: 'richTextEditor.inlineCode',
     shortcut: `${mod}E`,
     icon: <Code />,
     active: (a) => a.code,
@@ -104,7 +120,7 @@ export const marks: Command[] = [
 export const headings: Command[] = [
   {
     id: 'h1',
-    label: 'Heading 1',
+    label: 'richTextEditor.h1',
     shortcut: `${mod}⌥1`,
     icon: <TextHOne />,
     active: (a) => a.h1,
@@ -112,7 +128,7 @@ export const headings: Command[] = [
   },
   {
     id: 'h2',
-    label: 'Heading 2',
+    label: 'richTextEditor.h2',
     shortcut: `${mod}⌥2`,
     icon: <TextHTwo />,
     active: (a) => a.h2,
@@ -120,7 +136,7 @@ export const headings: Command[] = [
   },
   {
     id: 'h3',
-    label: 'Heading 3',
+    label: 'richTextEditor.h3',
     shortcut: `${mod}⌥3`,
     icon: <TextHThree />,
     active: (a) => a.h3,
@@ -130,7 +146,7 @@ export const headings: Command[] = [
 export const blocks: Command[] = [
   {
     id: 'quote',
-    label: 'Quote',
+    label: 'richTextEditor.quote',
     shortcut: `${mod}⇧B`,
     icon: <TextIndent />,
     active: (a) => a.quote,
@@ -138,7 +154,7 @@ export const blocks: Command[] = [
   },
   {
     id: 'codeBlock',
-    label: 'Code block',
+    label: 'richTextEditor.codeBlock',
     shortcut: `${mod}⌥C`,
     icon: <CodeBlock />,
     active: (a) => a.codeBlock,
@@ -148,7 +164,7 @@ export const blocks: Command[] = [
 export const lists: Command[] = [
   {
     id: 'bullet',
-    label: 'Bullet list',
+    label: 'richTextEditor.bullet',
     shortcut: `${mod}⇧8`,
     icon: <ListBullets />,
     active: (a) => a.bullet,
@@ -156,7 +172,7 @@ export const lists: Command[] = [
   },
   {
     id: 'ordered',
-    label: 'Numbered list',
+    label: 'richTextEditor.ordered',
     shortcut: `${mod}⇧7`,
     icon: <ListNumbers />,
     active: (a) => a.ordered,
@@ -175,13 +191,14 @@ export function Tool({
   active: Active;
   disabled?: boolean;
 }) {
+  const t = useMessages();
   return (
-    <Tooltip content={cmd.label} shortcut={cmd.shortcut}>
+    <Tooltip content={t(cmd.label)} shortcut={cmd.shortcut}>
       <ToggleButton
         variant="ghost"
         size="sm"
         isIconOnly
-        aria-label={cmd.label}
+        aria-label={t(cmd.label)}
         isDisabled={disabled}
         isSelected={cmd.active(active)}
         onChange={() => cmd.run(editor.chain().focus()).run()}

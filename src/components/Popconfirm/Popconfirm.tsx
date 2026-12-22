@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { Dialog, Heading, Text } from 'react-aria-components';
 import { Warning } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button, type ButtonVariant } from '../Button/Button';
 import { PopoverSurface, PopoverTrigger, type PopoverPlacement } from '../Popover/Popover';
 
@@ -37,12 +38,15 @@ export function Popconfirm({
   icon = true,
   onConfirm,
   onCancel,
-  confirmText = 'Confirm',
-  cancelText = 'Cancel',
+  confirmText: confirmTextProp,
+  cancelText: cancelTextProp,
   confirmVariant = 'danger',
   onOpenChange,
   ...props
 }: PopconfirmProps) {
+  const t = useMessages();
+  const confirmText = confirmTextProp === undefined ? t('popconfirm.confirm') : confirmTextProp;
+  const cancelText = cancelTextProp === undefined ? t('common.cancel') : cancelTextProp;
   const confirmed = useRef(false);
   return (
     <PopoverTrigger

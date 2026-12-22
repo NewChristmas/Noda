@@ -1,5 +1,6 @@
 import { useRef, useState, type ClipboardEvent, type ReactNode } from 'react';
 import { Input, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import type { InputSize } from '../Input/Input';
 import { Label } from '../Label/Label';
@@ -49,6 +50,7 @@ export function InputOtp({
   className,
   ...props
 }: InputOtpProps) {
+  const t = useMessages();
   const [inner, setInner] = useState(defaultValue);
   const [focused, setFocused] = useState(false);
   const [caret, setCaret] = useState(0);
@@ -66,7 +68,7 @@ export function InputOtp({
     change(e.clipboardData.getData('text'));
   };
   const active = Math.min(caret, maxLength - 1);
-  const name = props['aria-label'] ?? (label ? undefined : `Verification code, ${maxLength} digits`);
+  const name = props['aria-label'] ?? (label ? undefined : t('inputOtp.label', { count: maxLength }));
 
   return (
     <AriaTextField

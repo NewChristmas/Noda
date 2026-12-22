@@ -2,6 +2,7 @@ import { createContext, useContext, useId, useState, type ReactNode } from 'reac
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Button, composeRenderProps, type ButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, DotsThree } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 import { useTight } from '../../utils/useTight';
 
@@ -49,9 +50,11 @@ export function Pagination({
   onPageChange,
   pageCount = 1,
   children,
-  'aria-label': label = 'Pagination',
+  'aria-label': labelProp,
   className = '',
 }: PaginationProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('pagination.label');
   const [inner, setInner] = useState(defaultPage);
   const group = useId();
   const current = page ?? inner;
@@ -75,7 +78,7 @@ export function Pagination({
                   </li>
                   {compact ? (
                     <li className="px-8 text-p2 whitespace-nowrap text-secondary" aria-live="polite">
-                      {current} of {pageCount}
+                      {t('common.itemOf', { index: current, total: pageCount })}
                     </li>
                   ) : (
                     range(current, pageCount).map((p, i) => (
@@ -113,6 +116,7 @@ export interface PaginationItemProps extends Omit<ButtonProps, 'children' | 'typ
 }
 
 function PaginationItem({ type = 'page', page, isSelected, className, ...props }: PaginationItemProps) {
+  const t = useMessages();
   const size = useContext(PaginationContext);
   const base = `flex shrink-0 items-center justify-center rounded-(--shape-pagination-item-container) ${sizes[size]}`;
   if (type === 'ellipsis')
@@ -123,10 +127,13 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
     );
   const aria =
     type === 'previous'
-      ? { 'aria-label': 'Previous page' }
+      ? { 'aria-label': t('pagination.previous') }
       : type === 'next'
-        ? { 'aria-label': 'Next page' }
-        : { 'aria-label': `Page ${page}`, 'aria-current': isSelected ? ('page' as const) : undefined };
+        ? { 'aria-label': t('pagination.next') }
+        : {
+            'aria-label': t('pagination.page', { page: page ?? '' }),
+            'aria-current': isSelected ? ('page' as const) : undefined,
+          };
   return (
     <Button
       {...aria}

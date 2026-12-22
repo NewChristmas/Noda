@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../../utils/cx';
 
@@ -31,6 +32,7 @@ const sizes: Record<IconButtonSize, { root: string; icon: number }> = {
 };
 
 export function IconButton({ variant = 'primary', size = 'md', icon, className, ...props }: IconButtonProps) {
+  const t = useMessages();
   return (
     <AriaButton
       {...props}
@@ -48,7 +50,7 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
       {({ isPending }) =>
         isPending ? (
           <span className="inline-flex enter-pop">
-            <Spinner size={sizes[size].icon} aria-label="Pending" />
+            <Spinner size={sizes[size].icon} aria-label={t('common.pending')} />
           </span>
         ) : (
           icon

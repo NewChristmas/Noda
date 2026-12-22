@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { ThemedToken } from 'shiki/core';
 import { Check, Copy } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { highlight } from './highlight';
 import { cx } from '../../utils/cx';
@@ -32,6 +33,7 @@ export interface CodeBlockCopyButtonProps {
 }
 
 function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
+  const t = useMessages();
   const [copied, setCopied] = useState(false);
   const shown = isCopied ?? copied;
   useEffect(() => {
@@ -44,7 +46,7 @@ function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
       <IconButton
         variant="ghost"
         size="sm"
-        aria-label="Copy code"
+        aria-label={t('codeBlock.copy')}
         icon={shown ? <Check aria-hidden /> : <Copy aria-hidden />}
         onPress={() =>
           navigator.clipboard?.writeText(code).then(
@@ -54,7 +56,7 @@ function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
         }
       />
       <span role="status" className="sr-only">
-        {shown ? 'Copied' : ''}
+        {shown ? t('common.copied') : ''}
       </span>
     </>
   );

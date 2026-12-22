@@ -1,5 +1,6 @@
 import { useMemo, type HTMLAttributes } from 'react';
 import { RollingText } from './RollingText';
+import { useAppLocale } from '../LocaleProvider/useMessages';
 
 export type NumberValueSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -33,7 +34,7 @@ const unit = new Set(['currency', 'percentSign', 'unit', 'compact', 'literal']);
 export function NumberValue({
   value,
   size = 'md',
-  locale,
+  locale: localeProp,
   formatOptions,
   minimumFractionDigits,
   signDisplay,
@@ -41,6 +42,7 @@ export function NumberValue({
   className,
   ...props
 }: NumberValueProps) {
+  const locale = useAppLocale(localeProp);
   const options = {
     ...formatOptions,
     ...(minimumFractionDigits !== undefined && { minimumFractionDigits }),

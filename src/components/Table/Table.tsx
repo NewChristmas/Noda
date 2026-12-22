@@ -18,6 +18,7 @@ import {
   type TableProps as AriaTableProps,
 } from 'react-aria-components';
 import { ArrowDown, ArrowUp, CaretUpDown } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { cx } from '../../utils/cx';
@@ -233,6 +234,7 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
 }
 
 function Body<T extends object>({ renderEmptyState, ...props }: AriaTableBodyProps<T>) {
+  const t = useMessages();
   return (
     <AriaTableBody
       {...props}
@@ -240,7 +242,7 @@ function Body<T extends object>({ renderEmptyState, ...props }: AriaTableBodyPro
         renderEmptyState ??
         (() => (
           <div className="flex justify-center rounded-(--shape-table-body) bg-primary">
-            <EmptyState variant="no-data" size="sm" title="No data" />
+            <EmptyState variant="no-data" size="sm" title={t('common.noData')} />
           </div>
         ))
       }

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { TextField as AriaTextField } from 'react-aria-components';
 import { EditorContent, EditorContext, useEditor, useEditorState, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
@@ -11,13 +12,7 @@ import { cx } from '../../utils/cx';
 import { EditorCtx } from './editorCommands';
 import { LinkPopover, RteToolbar } from './EditorToolbar';
 import { BubbleMenu, FloatingMenu } from './EditorMenus';
-import {
-  type SuggestionItem,
-  defaultSuggestionItems,
-  SuggestionMenu,
-  type SlashState,
-  Slash,
-} from './EditorSuggestions';
+import { type SuggestionItem, localizedItems, SuggestionMenu, type SlashState, Slash } from './EditorSuggestions';
 
 export type { LinkPopoverProps } from './EditorToolbar';
 export type { SuggestionItem, SuggestionMenuProps } from './EditorSuggestions';
@@ -90,8 +85,6 @@ const content = cx(
   'group-data-disabled:[&_.ProseMirror]:text-disabled group-data-disabled:[&_.is-editor-empty]:before:text-disabled',
 );
 
-const fmt = new Intl.NumberFormat('en-US');
-
 function RichTextEditorRoot({
   variant = 'primary',
   value,
@@ -102,7 +95,7 @@ function RichTextEditorRoot({
   isInvalid,
   isRequired,
   maxLength,
-  placeholder = 'Start writing…',
+  placeholder: placeholderProp,
   label,
   'aria-label': ariaLabel,
   description,
@@ -119,19 +112,24 @@ function RichTextEditorRoot({
   autoFocus,
   className = '',
 }: RichTextEditorProps) {
+  const t = useMessages();
+  const placeholder = placeholderProp ?? t('richTextEditor.placeholder');
   const [slash, setSlash] = useState<SlashState | null>(null);
   const [labelId, setLabelId] = useState<string>();
   const root = useRef<HTMLDivElement>(null);
+  const locale = useAppLocale() ?? 'en-US';
+  const fmt = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+  // The editor is created once; it reads its texts from here, so they follow a change of language.
+  const texts = useRef({ placeholder, items: suggestions || [] });
+  texts.current = { placeholder, items: suggestions || localizedItems(t) };
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] }, link: { openOnClick: false } }),
-      Placeholder.configure({ placeholder }),
-      ...(suggestions === false
-        ? []
-        : [Slash.configure({ items: suggestions ?? defaultSuggestionItems, onChange: setSlash })]),
+      Placeholder.configure({ placeholder: () => texts.current.placeholder }),
+      ...(suggestions === false ? [] : [Slash.configure({ items: () => texts.current.items, onChange: setSlash })]),
     ],
     content: value ?? defaultValue,
     autofocus: autoFocus ?? false,
@@ -157,7 +155,7 @@ function RichTextEditorRoot({
         attributes: {
           role: 'textbox',
           'aria-multiline': 'true',
-          ...(labelId ? { 'aria-labelledby': labelId } : { 'aria-label': ariaLabel ?? 'Rich text editor' }),
+          ...(labelId ? { 'aria-labelledby': labelId } : { 'aria-label': ariaLabel ?? t('richTextEditor.label') }),
           ...(isDisabled ? { 'aria-disabled': 'true' } : {}),
           ...(isReadOnly ? { 'aria-readonly': 'true' } : {}),
           ...(isInvalid ? { 'aria-invalid': 'true' } : {}),
@@ -173,7 +171,7 @@ function RichTextEditorRoot({
         },
       },
     });
-  }, [editor, labelId, ariaLabel, isDisabled, isReadOnly, isInvalid, isRequired, slash]);
+  }, [editor, labelId, ariaLabel, isDisabled, isReadOnly, isInvalid, isRequired, slash, t]);
 
   const stats = useEditorState({
     editor,
@@ -190,7 +188,7 @@ function RichTextEditorRoot({
       <EditorContext.Provider value={{ editor }}>
         <AriaTextField
           ref={root}
-          aria-label={label ? undefined : (ariaLabel ?? 'Rich text editor')}
+          aria-label={label ? undefined : (ariaLabel ?? t('richTextEditor.label'))}
           isDisabled={isDisabled}
           isInvalid={isInvalid}
           isRequired={isRequired}
@@ -218,11 +216,11 @@ function RichTextEditorRoot({
             <EditorContent editor={editor} className={content} style={{ ['--rte-min' as string]: `${minHeight}px` }} />
             {footer && (
               <div className="flex items-center justify-between gap-12 px-16 pb-12 text-c2 text-secondary group-data-disabled:text-disabled">
-                <span>{footerText ?? (isReadOnly ? 'Read only' : null)}</span>
+                <span>{footerText ?? (isReadOnly ? t('richTextEditor.readOnly') : null)}</span>
                 <span aria-live={nearLimit ? 'polite' : undefined} className={over ? 'text-status-danger' : ''}>
                   {maxLength !== undefined
-                    ? `${fmt.format(stats.chars)} / ${fmt.format(maxLength)} characters`
-                    : `${fmt.format(stats.chars)} characters, ${fmt.format(stats.words)} ${stats.words === 1 ? 'word' : 'words'}`}
+                    ? t('richTextEditor.charactersOf', { count: fmt.format(stats.chars), max: fmt.format(maxLength) })
+                    : `${t('richTextEditor.characters', { count: fmt.format(stats.chars) })}, ${t('richTextEditor.words', { count: stats.words })}`}
                 </span>
               </div>
             )}

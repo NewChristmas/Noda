@@ -1,4 +1,5 @@
-import { useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
+import { useMemo, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
 import { Rectangle, ResponsiveContainer, useActiveTooltipLabel } from 'recharts';
 
 /*
@@ -70,10 +71,22 @@ export const yAxisProps = {
   tickFormatter: (v: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(v),
 } as const;
 
-// Rounded up to two digits, as the last tick of the axis is: 312 becomes 320.
+/** Formats value axis labels like `yAxisProps` does, in the app's language. */
+export function useCompactFormat(): (v: number) => string {
+  const locale = useAppLocale();
+  return useMemo(() => {
+    if (!locale) return yAxisProps.tickFormatter;
+    const compact = new Intl.NumberFormat(locale, { notation: 'compact' });
+    return (v) => compact.format(v);
+  }, [locale]);
+}
+
+// Rounded up to two digits, as the last tick of the axis is: 312 becomes 320. Above 80 the axis goes on to 100.
 const niceMax = (v: number) => {
   if (!v || !Number.isFinite(v)) return 0;
-  const step = 10 ** (Math.floor(Math.log10(Math.abs(v))) - 1);
+  const power = 10 ** Math.floor(Math.log10(Math.abs(v)));
+  if (Math.abs(v) > 8 * power) return Math.sign(v) * 10 * power;
+  const step = power / 10;
   return Math.sign(v) * Math.ceil(Math.abs(v) / step) * step;
 };
 // Widths of 12 px glyphs. Close enough for an axis, and unlike measuring it works on the server.
@@ -170,8 +183,10 @@ export function ChartDataTable({
   xKey,
   series,
   format = (v) => String(v),
-  xLabel = 'Category',
+  xLabel: xLabelProp,
 }: ChartDataTableProps) {
+  const t = useMessages();
+  const xLabel = xLabelProp ?? t('common.category');
   return (
     <table className="sr-only">
       <caption>{caption}</caption>

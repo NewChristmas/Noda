@@ -15,10 +15,12 @@ import {
   type Key,
 } from 'react-aria-components';
 import { Smiley } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface } from '../Popover/Popover';
 import { SearchField } from '../SearchField/SearchField';
 import { defaultCategories, defaultEmojis, type EmojiCategory, type EmojiData } from './emojis';
 import { cx } from '../../utils/cx';
+import type { MessageKey } from '../../locales/types';
 
 export { defaultCategories, defaultEmojis, type EmojiCategory, type EmojiData };
 
@@ -34,6 +36,26 @@ const modifiers: Record<SkinTone, string> = {
   'medium-dark': '🏾',
   dark: '🏿',
 };
+const toneLabels = {
+  default: 'emojiPicker.toneDefault',
+  light: 'emojiPicker.toneLight',
+  'medium-light': 'emojiPicker.toneMediumLight',
+  medium: 'emojiPicker.toneMedium',
+  'medium-dark': 'emojiPicker.toneMediumDark',
+  dark: 'emojiPicker.toneDark',
+} as const satisfies Record<SkinTone, MessageKey>;
+// The names of `defaultCategories`, in the same order.
+const categoryLabels = [
+  'emojiPicker.smileys',
+  'emojiPicker.people',
+  'emojiPicker.animals',
+  'emojiPicker.food',
+  'emojiPicker.activities',
+  'emojiPicker.travel',
+  'emojiPicker.objects',
+  'emojiPicker.symbols',
+  'emojiPicker.flags',
+] as const;
 const strip = (s: string) => s.replace(/[\u{1F3FB}-\u{1F3FF}️]/gu, '');
 /** Appends the skin tone modifier to an emoji that supports it. */
 export const applySkinTone = (emoji: string, tone: SkinTone) =>
@@ -98,18 +120,14 @@ export interface EmojiPickerTriggerProps extends Omit<ButtonProps, 'children' | 
 }
 
 /** Figma Emoji Picker Trigger. Use inside `DialogTrigger`; `EmojiPicker` already does. */
-function Trigger({
-  size = 'md',
-  value,
-  className,
-  'aria-label': label = 'Choose emoji',
-  ...props
-}: EmojiPickerTriggerProps) {
+function Trigger({ size = 'md', value, className, 'aria-label': labelProp, ...props }: EmojiPickerTriggerProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('emojiPicker.choose');
   return (
     <SizeContext.Provider value={size}>
       <Button
         {...props}
-        aria-label={value ? `${label}, current: ${value}` : label}
+        aria-label={value ? t('emojiPicker.current', { label, emoji: value }) : label}
         className={composeRenderProps(className, (cn) =>
           cx(
             'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-trigger-container) bg-secondary outline-none',
@@ -142,10 +160,11 @@ export interface EmojiPickerSkinToneOptionProps {
 
 /** Figma Emoji Picker Skin Tone: one swatch; use inside `SkinTonePicker`. */
 function SkinToneOption({ tone }: EmojiPickerSkinToneOptionProps) {
+  const t = useMessages();
   return (
     <Radio
       value={tone}
-      aria-label={`${tone} skin tone`}
+      aria-label={t(toneLabels[tone])}
       className={`flex size-28 cursor-default items-center justify-center rounded-(--shape-emoji-picker-skin-tone-container) text-[16px] leading-none outline-none data-hovered:bg-secondary data-selected:bg-tertiary data-focus-visible:focus-ring`}
     >
       <span aria-hidden>{applySkinTone('✋', tone)}</span>
@@ -161,9 +180,10 @@ export interface SkinTonePickerProps {
 
 /** Radio group of the six skin tones. */
 function SkinTonePicker({ value, onChange, size }: SkinTonePickerProps) {
+  const t = useMessages();
   return (
     <RadioGroup
-      aria-label="Skin tone"
+      aria-label={t('emojiPicker.tone')}
       orientation="horizontal"
       value={value}
       onChange={(v) => onChange(v as SkinTone)}
@@ -220,6 +240,7 @@ function PanelBody({
   autoFocus,
   className,
 }: EmojiPickerPanelProps) {
+  const t = useMessages();
   const [query, setQuery] = useState(defaultQuery);
   const [tone, setTone] = useState(defaultSkinTone);
   const [showTones, setShowTones] = useState(false);
@@ -228,10 +249,11 @@ function PanelBody({
   const currentTone = skinTone ?? tone;
   const d = dim[size];
 
-  const tabs = useMemo(
-    () => (recent.length ? [{ id: 'recent', label: 'Recently used', icon: '🕘' }, ...categories] : categories),
-    [recent.length, categories],
-  );
+  const tabs = useMemo(() => {
+    const named =
+      categories === defaultCategories ? categories.map((c, i) => ({ ...c, label: t(categoryLabels[i]) })) : categories;
+    return recent.length ? [{ id: 'recent', label: t('emojiPicker.recent'), icon: '🕘' }, ...named] : named;
+  }, [recent.length, categories, t]);
 
   const cells = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -269,15 +291,15 @@ function PanelBody({
       <div className="flex shrink-0 items-center gap-4 px-8 pt-8 pb-4">
         <SearchField
           size="sm"
-          placeholder="Search emoji…"
-          aria-label="Search emoji"
+          placeholder={t('emojiPicker.placeholder')}
+          aria-label={t('emojiPicker.search')}
           value={query}
           onChange={setQuery}
           autoFocus={autoFocus}
           className="min-w-0 flex-1 [&_[role=group]]:rounded-(--shape-emoji-picker-panel-search)"
         />
         <Button
-          aria-label="Skin tone"
+          aria-label={t('emojiPicker.tone')}
           aria-expanded={showTones}
           onPress={() => setShowTones((s) => !s)}
           className={`flex size-28 shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-skin-tone-container) text-[16px] leading-none outline-none data-hovered:bg-secondary data-focus-visible:focus-ring ${showTones ? 'bg-tertiary' : ''}`}
@@ -298,7 +320,7 @@ function PanelBody({
       {cells.length ? (
         <ListBox
           ref={grid}
-          aria-label="Emoji"
+          aria-label={t('emojiPicker.list')}
           layout="grid"
           selectionMode="single"
           disallowEmptySelection
@@ -324,12 +346,12 @@ function PanelBody({
           role="status"
           className="flex min-h-0 flex-1 items-center justify-center px-16 text-center text-p2 text-secondary"
         >
-          {renderEmptyState ? renderEmptyState(query) : <>No emoji found for “{query}”</>}
+          {renderEmptyState ? renderEmptyState(query) : t('emojiPicker.empty', { query })}
         </div>
       )}
       {!query && (
         <Tabs selectedKey={tab} onSelectionChange={goTo} className="shrink-0 border-t border-secondary bg-secondary">
-          <TabList aria-label="Emoji categories" className="flex justify-between px-8 py-4">
+          <TabList aria-label={t('emojiPicker.categories')} className="flex justify-between px-8 py-4">
             {tabs.map((c) => (
               <Tab
                 key={c.id}
@@ -418,9 +440,10 @@ function EmojiPickerRoot({
 
 /** Figma Emoji Picker Popover: the surface; put a panel inside. Inside `DialogTrigger` after the trigger. */
 function Popover({ children }: { children: ReactNode }) {
+  const t = useMessages();
   return (
     <PopoverSurface placement="bottom start" showArrow={false} className="bg-overlay!">
-      <Dialog aria-label="Emoji picker" className="outline-none">
+      <Dialog aria-label={t('emojiPicker.label')} className="outline-none">
         {children}
       </Dialog>
     </PopoverSurface>

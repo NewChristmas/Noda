@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { RollingText } from '../NumberValue/RollingText';
 import { cx } from '../../utils/cx';
+import { useAppLocale } from '../LocaleProvider/useMessages';
 
 export interface AmountInputProps
   extends Omit<AriaTextFieldProps, 'value' | 'defaultValue' | 'onChange' | 'children' | 'type' | 'inputMode'> {
@@ -78,7 +79,7 @@ export function AmountInput({
   onChange,
   prefix,
   suffix,
-  locale,
+  locale: localeProp,
   maxFractionDigits = 2,
   maxFontSize = 64,
   minFontSize = 24,
@@ -87,6 +88,7 @@ export function AmountInput({
   className,
   ...props
 }: AmountInputProps) {
+  const locale = useAppLocale(localeProp);
   const sep = useMemo(() => separators(locale), [locale]);
   const [inner, setInner] = useState(() =>
     normalizeAmount(defaultValue, maxFractionDigits, { group: '', decimal: '.' }),

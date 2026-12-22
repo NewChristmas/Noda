@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { Scroll } from '../Scroll/Scroll';
 
@@ -39,8 +40,10 @@ export function ChatConversation({
   initialScroll = 'bottom',
   isStreaming,
   className = '',
-  'aria-label': label = 'Conversation',
+  'aria-label': labelProp,
 }: ChatConversationProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatConversation.label');
   const root = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const stick = useRef(initialScroll === 'bottom');
@@ -107,7 +110,7 @@ export function ChatConversation({
           <IconButton
             variant="outline"
             size="sm"
-            aria-label="Scroll to latest"
+            aria-label={t('chatConversation.scrollToLatest')}
             icon={<ArrowDown aria-hidden />}
             onPress={() => toBottom(true)}
             className="absolute bottom-12 left-1/2 -translate-x-1/2 rounded-full bg-primary shadow-2"

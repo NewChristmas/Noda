@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { List, Sidebar as SidebarIcon, SidebarSimple } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Drawer } from '../Drawer/Drawer';
 import { IconButton } from '../IconButton/IconButton';
@@ -86,7 +87,7 @@ export function AppLayout({
   toolbar,
   footer,
   aside,
-  asideTitle = 'Details',
+  asideTitle: asideTitleProp,
   asideFooter,
   asideOpen,
   defaultAsideOpen = false,
@@ -94,6 +95,8 @@ export function AppLayout({
   children,
   className = '',
 }: AppLayoutProps) {
+  const t = useMessages();
+  const asideTitle = asideTitleProp ?? t('common.details');
   const [innerState, setInnerState] = useState(defaultSidebarCollapsible);
   const [innerAside, setInnerAside] = useState(defaultAsideOpen);
   const [drawer, setDrawer] = useState(false);
@@ -139,7 +142,11 @@ export function AppLayout({
     <>
       <div className="flex items-center justify-between gap-8 px-16 pt-16 pb-8">
         <h2 className="text-p1 font-medium text-primary">{asideTitle}</h2>
-        <CloseButton size="sm" aria-label={`Close ${asideTitle.toLowerCase()}`} onPress={toggleAside} />
+        <CloseButton
+          size="sm"
+          aria-label={t('appLayout.closeAside', { title: asideTitle.toLowerCase() })}
+          onPress={toggleAside}
+        />
       </div>
       <Scroll aria-label={asideTitle} className="min-h-0 flex-1">
         <div className="px-16 pb-16">{aside}</div>
@@ -167,7 +174,7 @@ export function AppLayout({
           href={`#${id}-main`}
           className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-10 focus:focus-ring"
         >
-          Skip to content
+          {t('appLayout.skipToContent')}
         </a>
         {!isMobile && state !== 'offcanvas' && sidebarEl}
         <div
@@ -181,7 +188,7 @@ export function AppLayout({
               </div>
             )}
             <main id={`${id}-main`} className="min-h-0 flex-1 rounded-(--shape-app-layout-content)">
-              <Scroll aria-label="Page content" className="h-full">
+              <Scroll aria-label={t('appLayout.content')} className="h-full">
                 <div className="p-24 max-md:p-16">{children}</div>
               </Scroll>
             </main>
@@ -202,7 +209,7 @@ export function AppLayout({
         </div>
       </div>
       {sidebar && isMobile && (
-        <Drawer placement="left" size="sm" aria-label="Main menu" isOpen={drawer} onOpenChange={setDrawer}>
+        <Drawer placement="left" size="sm" aria-label={t('appLayout.menu')} isOpen={drawer} onOpenChange={setDrawer}>
           <div className="min-h-0 flex-1 [&>nav]:w-full [&>nav]:border-r-0">
             {cloneElement(sidebar, { isCollapsed: false, onCollapsedChange: undefined })}
           </div>
@@ -225,14 +232,15 @@ const useLayout = () => {
 
 /** Figma "Header Viewport": the sidebar trigger (a menu button on mobile). Shows Cmd/Ctrl + B in its tooltip. */
 export function AppLayoutMenuToggle() {
+  const t = useMessages();
   const c = useLayout();
   return (
-    <Tooltip content="Toggle sidebar" shortcut="⌘B" placement="bottom">
+    <Tooltip content={t('appLayout.toggleSidebar')} shortcut="⌘B" placement="bottom">
       <span className="flex">
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label={c.isMobile ? 'Open menu' : 'Toggle sidebar'}
+          aria-label={t(c.isMobile ? 'appLayout.openMenu' : 'appLayout.toggleSidebar')}
           aria-expanded={c.isSidebarOpen}
           aria-controls={c.sidebarId}
           icon={c.isMobile ? <List /> : <SidebarSimple />}
@@ -252,6 +260,7 @@ export interface AppLayoutHeaderProps {
 
 /** Figma App Layout Header: 56 px with the sidebar trigger, breadcrumbs, actions and the aside trigger. */
 export function AppLayoutHeader({ children, actions }: AppLayoutHeaderProps) {
+  const t = useMessages();
   const c = useLayout();
   return (
     <header className="flex h-56 shrink-0 items-center gap-8 border-b border-secondary bg-primary px-16">
@@ -263,7 +272,7 @@ export function AppLayoutHeader({ children, actions }: AppLayoutHeaderProps) {
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label="Toggle details"
+          aria-label={t('appLayout.toggleDetails')}
           aria-expanded={c.isAsideOpen}
           icon={<SidebarIcon className="-scale-x-100" />}
           onPress={c.toggleAside}

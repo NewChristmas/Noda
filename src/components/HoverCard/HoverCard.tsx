@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { PreviewTrigger, type PreviewTriggerProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface, type PopoverSurfaceProps } from '../Popover/Popover';
 
 /**
@@ -18,9 +19,10 @@ export interface HoverCardContentProps extends Omit<PopoverSurfaceProps, 'childr
 
 /** Figma "Content": 320 wide, padding 16. `placement` is top, bottom, left or right; `showArrow` is Figma "Arrow". */
 function Content({ children, placement = 'bottom', className, ...props }: HoverCardContentProps) {
+  const t = useMessages();
   return (
     <PopoverSurface
-      aria-label="Preview"
+      aria-label={t('hoverCard.label')}
       {...props}
       placement={placement}
       className={(r) =>
