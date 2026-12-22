@@ -102,6 +102,22 @@ export function SendForm() {
 
 Props use the names from the Figma "Figma property → Code" tables (`Variant=primary, Size=md` → `variant="primary" size="md"`). Code may offer more than Figma, never less.
 
+### Charts, map and editor
+
+Charts, the map and the rich text editor sit on large libraries, so they have their own import paths. Install the library only for the parts you use; an app that never imports them doesn't load them.
+
+| Import from | Components | Also install |
+|---|---|---|
+| `noda-ui/charts` | `LineChart`, `AreaChart`, `BarChart`, `ComposedChart`, `PieChart`, `RadarChart`, `RadialChart`, `ChartCard` and the chart cards | `recharts` |
+| `noda-ui/map` | `Map` with its markers, layers and controls | `maplibre-gl` |
+| `noda-ui/editor` | `RichTextEditor` | `@tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/suggestion` |
+
+```tsx
+import { LineChart } from 'noda-ui/charts';
+import { Map } from 'noda-ui/map';
+import { RichTextEditor } from 'noda-ui/editor';
+```
+
 ### Components with extra setup
 
 | Component | Setup |
