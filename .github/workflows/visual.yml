@@ -87,6 +87,8 @@ jobs:
         env:
           STORYBOOK_DIR: visual-storybook-head
           VISUAL_RESULTS: visual-results/${{ matrix.shard }}.json
+          # The shards land in one folder: without its own name each report would overwrite the others.
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.shard }}.zip
       - uses: actions/upload-artifact@v4
         with:
           name: visual-results-${{ matrix.shard }}

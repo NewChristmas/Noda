@@ -22,7 +22,12 @@ async function shoot(page: Page, info: TestInfo, id: string, theme: string, name
     .locator('#storybook-root > :visible, [data-react-aria-top-layer] > :visible, [role$="dialog"]:visible')
     .first()
     .waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  // Fonts, images and one-time layout effects (scroll to the last message, fit to width) have to finish: a screenshot
+  // taken a moment too early on one side looks like a change.
+  await page.waitForFunction(
+    () => document.fonts.status === 'loaded' && [...document.images].every((image) => image.complete),
+  );
+  await page.waitForTimeout(200);
   // A story the base branch doesn't have: nothing to compare with, so put its screenshot in the report to look at.
   if (process.env.VISUAL_SNAPSHOTS && !existsSync(info.snapshotPath(name, { kind: 'screenshot' }))) {
     info.annotations.push({ type: 'new' });
