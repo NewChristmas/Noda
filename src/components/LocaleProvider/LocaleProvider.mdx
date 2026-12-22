@@ -1,0 +1,88 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, Section } from '../../../.storybook/blocks';
+import * as Stories from './LocaleProvider.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Locale Provider"
+  description="Sets the language of the texts that components bring along, and of dates and numbers."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Set a language" description="Wrap the app once, next to the Tooltip Provider.">
+
+```tsx
+import { LocaleProvider } from 'noda-ui';
+import { ru } from 'noda-ui/locales/ru';
+
+<LocaleProvider locale="ru-RU" messages={ru}>
+  <App />
+</LocaleProvider>;
+```
+
+Messages are plain data, so this also works in a Next.js layout without `'use client'`. Without a provider the texts are English, whatever the browser's language is.
+
+<Frame of={Stories.Lists} />
+
+</Section>
+
+<Section title="Change one text" description="Pass only the messages you want to replace.">
+
+```tsx
+<LocaleProvider messages={{ 'common.close': 'Dismiss' }}>
+```
+
+Providers nest: a message that is missing comes from the provider above, then from English. A text passed to a component as a prop always wins.
+
+<Frame of={Stories.OneMessage} />
+
+</Section>
+
+<Section title="Add a language" description="A language is one object with every message.">
+
+The type `Messages` lists the keys, and TypeScript points at the ones you miss. `{name}` marks a value; a message that depends on `{count}` can have plural forms.
+
+```tsx
+import type { Messages } from 'noda-ui';
+
+export const de: Messages = {
+  'common.close': 'Schließen',
+  'transfer.moved': {
+    one: '{count} Element nach {list} verschoben',
+    other: '{count} Elemente nach {list} verschoben',
+  },
+  // …
+};
+```
+
+Copy `en` from `noda-ui/locales/en` to start.
+
+</Section>
+
+<Section title="Props" description="Code props.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Accessibility" description="Screen readers.">
+
+- Names of icon buttons and announcements are messages too, so a screen reader hears the same language as the page.
+- Set `lang` on `<html>` to the same language: it picks the voice.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

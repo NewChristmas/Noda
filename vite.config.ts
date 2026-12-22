@@ -7,7 +7,15 @@ const deps = [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependenc
 
 // One entry per published import path: `noda-ui`, `noda-ui/charts`, `noda-ui/map`, `noda-ui/editor`.
 // The heavy parts get their own entry so an app that never imports them doesn't load their libraries.
-const entries = { index: 'src/index.ts', charts: 'src/charts.ts', map: 'src/map.ts', editor: 'src/editor.ts' };
+const entries = {
+  index: 'src/index.ts',
+  charts: 'src/charts.ts',
+  map: 'src/map.ts',
+  editor: 'src/editor.ts',
+  // One path per language, so an app ships only the ones it uses.
+  'locales/en': 'src/locales/en.ts',
+  'locales/ru': 'src/locales/ru.ts',
+};
 
 // Next.js and other React Server Components apps need `'use client'` on every module that uses React in the browser.
 // Added to the built files, not the source: everything that imports React is marked, and the entries and plain helpers
