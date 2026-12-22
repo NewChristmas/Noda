@@ -56,7 +56,7 @@ export function RadialChart({
   const rows = data.map((x, i) => ({ ...x, fill: x.color ?? seriesColor(i) })).reverse();
   const single = data.length === 1;
   return (
-    <div className={`flex items-center gap-24 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-24 ${className}`}>
       <div className="relative shrink-0" style={{ width: d }}>
         <Chart
           label={label}

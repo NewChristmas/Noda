@@ -290,7 +290,7 @@ export function PictureCard({
           <Warning aria-hidden className="relative size-20 text-icon-status-danger" />
           {onRetry ? (
             <AriaButton
-              aria-label={`Retry ${file.name}`}
+              aria-label={`Failed, retry ${file.name}`}
               onPress={() => onRetry(file)}
               className="relative rounded-4 text-p3 text-status-danger outline-none data-focus-visible:focus-ring"
             >

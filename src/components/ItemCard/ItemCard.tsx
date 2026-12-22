@@ -56,7 +56,7 @@ export function ItemCard({
           {icon}
         </span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col text-left">
+      <span className="flex min-w-0 flex-1 flex-col text-left break-words">
         <span className="text-p2 font-medium text-primary">{title}</span>
         {description && <span className="text-c2 text-secondary">{description}</span>}
       </span>
@@ -64,12 +64,12 @@ export function ItemCard({
   );
   // The press target covers the whole card (::after); the trailing slot sits above it as its own focus stop.
   const press =
-    'flex min-w-0 flex-1 cursor-default items-center gap-12 rounded-[inherit] outline-none after:absolute after:inset-0 after:rounded-[inherit] data-focus-visible:after:focus-ring';
+    'flex min-w-0 flex-[1_1_160px] cursor-default items-center gap-12 rounded-[inherit] outline-none after:absolute after:inset-0 after:rounded-[inherit] data-focus-visible:after:focus-ring';
   return (
     <div
       {...props}
       className={cx(
-        'relative flex items-center gap-12 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+        'relative flex flex-wrap items-center gap-x-12 gap-y-8 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         surfaces[v],
         isPressable && !isDisabled
           ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100'
@@ -89,10 +89,11 @@ export function ItemCard({
           </Button>
         )
       ) : (
-        <div className="flex min-w-0 flex-1 items-center gap-12">{main}</div>
+        <div className="flex min-w-0 flex-[1_1_160px] items-center gap-12">{main}</div>
       )}
+      {/* When it leaves the text too little room, it drops below. */}
       {endContent && (
-        <div className="relative flex shrink-0 items-center gap-4 text-p2 text-secondary [&_svg]:size-16">
+        <div className="relative ms-auto flex max-w-full shrink-0 items-center gap-4 text-end text-p2 text-secondary [&_svg]:size-16">
           {endContent}
         </div>
       )}

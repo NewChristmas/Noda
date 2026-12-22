@@ -114,7 +114,7 @@ export function CodeBlock({
       )}
       <pre
         tabIndex={0}
-        lang={language}
+        data-language={language}
         style={{ '--digits': String(lines.length).length } as React.CSSProperties}
         className="m-0 overflow-x-auto p-16 font-code text-[13px]/20px outline-none focus-visible:focus-ring [&_code]:font-[inherit]"
       >

@@ -3,13 +3,14 @@ import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Button, composeRenderProps, type ButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, DotsThree } from 'lucevias';
 import { cx } from '../../utils/cx';
+import { useTight } from '../../utils/useTight';
 
 export type PaginationVariant = 'pages' | 'compact';
 export type PaginationSize = 'sm' | 'md';
 export type PaginationItemType = 'page' | 'ellipsis' | 'previous' | 'next';
 
 export interface PaginationProps {
-  /** Figma "Type": page numbers, or "2 of 50" between the arrows. */
+  /** Figma "Type": page numbers, or "2 of 50" between the arrows. Page numbers that do not fit the width also turn into "2 of 50". */
   variant?: PaginationVariant;
   /** Figma "Size": item size, sm 32, md 40. */
   size?: PaginationSize;
@@ -54,6 +55,8 @@ export function Pagination({
   const [inner, setInner] = useState(defaultPage);
   const group = useId();
   const current = page ?? inner;
+  const [row, room] = useTight<HTMLUListElement>(`${pageCount} ${size}`);
+  const compact = variant === 'compact' || room !== undefined;
   const go = (p: number) => {
     setInner(p);
     onPageChange?.(p);
@@ -64,14 +67,14 @@ export function Pagination({
       <MotionConfig reducedMotion="user">
         <LayoutGroup id={group}>
           <PaginationContext.Provider value={size}>
-            <ul className="flex items-center gap-4">
+            <ul ref={row} className={`flex items-center gap-4 ${children ? 'flex-wrap' : ''}`}>
               {children ?? (
                 <>
                   <li>
                     <PaginationItem type="previous" isDisabled={current <= 1} onPress={() => go(current - 1)} />
                   </li>
-                  {variant === 'compact' ? (
-                    <li className="px-8 text-p2 text-secondary" aria-live="polite">
+                  {compact ? (
+                    <li className="px-8 text-p2 whitespace-nowrap text-secondary" aria-live="polite">
                       {current} of {pageCount}
                     </li>
                   ) : (

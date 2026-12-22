@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { CaretDown } from 'lucevias';
 import { Button, ListBox, ListBoxItem, Popover, Select, SelectValue, type SelectProps } from 'react-aria-components';
 import { Slider, type SliderProps } from '../Slider/Slider';
@@ -21,7 +21,8 @@ const variants: Record<CellVariant, string> = {
 export const cellRow = (variant: CellVariant) =>
   `relative flex min-h-48 w-full items-center gap-12 rounded-(--shape-cell-container) px-16 py-12 text-p2 ${variants[variant]}`;
 
-const labelClass = (isDisabled?: boolean) => `min-w-0 flex-1 text-p2 ${isDisabled ? 'text-disabled' : 'text-primary'}`;
+const labelClass = (isDisabled?: boolean) =>
+  `min-w-0 flex-1 text-p2 break-words ${isDisabled ? 'text-disabled' : 'text-primary'}`;
 
 export interface CellSwitchProps
   extends CellBase,
@@ -29,7 +30,7 @@ export interface CellSwitchProps
 
 /** A settings row with a switch. */
 export function CellSwitch({ variant = 'default', label, isDisabled, className, ...props }: CellSwitchProps) {
-  const id = `${props.id ?? label}-label`;
+  const id = useId();
   return (
     <div className={`${cellRow(variant)} ${className ?? ''}`}>
       <span id={id} className={labelClass(isDisabled)}>
@@ -59,9 +60,9 @@ export function CellSelect({ variant = 'default', label, options, className, ...
       <span aria-hidden className={labelClass(props.isDisabled)}>
         {label}
       </span>
-      <Button className="flex items-center gap-4 text-secondary outline-none after:absolute after:inset-0 after:rounded-[inherit] data-disabled:text-disabled [&_svg]:size-20">
-        <SelectValue className="text-p2" />
-        <CaretDown aria-hidden />
+      <Button className="flex max-w-3/5 min-w-0 items-center gap-4 text-secondary outline-none after:absolute after:inset-0 after:rounded-[inherit] data-disabled:text-disabled [&_svg]:size-20">
+        <SelectValue className="min-w-0 truncate text-p2" />
+        <CaretDown aria-hidden className="shrink-0" />
       </Button>
       <Popover className="w-(--trigger-width) min-w-160 rounded-12 border border-secondary bg-primary p-4 shadow-2">
         <ListBox className="outline-none">
@@ -97,7 +98,7 @@ export function CellSlider({ variant = 'default', label, className, ...props }: 
 export interface CellColorProps extends CellBase {
   /** The color as a CSS value, e.g. `#0066CC`. Shown as text and as the swatch. */
   color: string;
-  /** Name of the color for screen readers, e.g. “blue”. Defaults to the value. */
+  /** Name of the color for screen readers, e.g. “blue”. Read after the value. */
   colorName?: string;
   isDisabled?: boolean;
   onPress?: () => void;
@@ -118,7 +119,7 @@ export function CellColor({
     <Button
       isDisabled={isDisabled}
       onPress={onPress}
-      aria-label={`${label}, ${colorName ?? color}`}
+      aria-label={[label, color, colorName].filter(Boolean).join(', ')}
       className={`${cellRow(variant)} cursor-default outline-none data-focus-visible:focus-ring ${className ?? ''}`}
     >
       <span className={`${labelClass(isDisabled)} text-left`}>{label}</span>

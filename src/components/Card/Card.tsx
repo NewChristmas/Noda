@@ -79,7 +79,7 @@ export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
 Card.Header = function CardHeader({ title, description, href, onPress, className = '', ...props }: CardHeaderProps) {
   const linked = href !== undefined || onPress;
   return (
-    <div {...props} className={`flex flex-col gap-4 ${className}`}>
+    <div {...props} className={`flex flex-col gap-4 break-words ${className}`}>
       <h3 className="text-p1 font-medium">
         {linked ? (
           <Link
@@ -100,5 +100,5 @@ Card.Header = function CardHeader({ title, description, href, onPress, className
 
 /** Actions, end-aligned. Buttons sit above the card link so they stay separate focus stops. */
 Card.Footer = function CardFooter({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={`relative mt-auto flex justify-end gap-8 pt-8 ${className}`} />;
+  return <div {...props} className={`relative mt-auto flex flex-wrap justify-end gap-8 pt-8 ${className}`} />;
 };

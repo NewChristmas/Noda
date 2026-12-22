@@ -179,7 +179,7 @@ export function AccordionItem({
           className={`flex w-full cursor-default items-center gap-12 text-left text-primary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:text-disabled ${headerVariants[variant]} ${s.header} ${s.icon}`}
         >
           {startContent}
-          <span className="min-w-0 flex-1">
+          <span className="min-w-0 flex-1 break-words">
             <span className={`block font-medium ${s.title}`}>{title}</span>
             {subtitle && (
               <span className="block text-p3 text-secondary group-data-disabled:text-disabled">{subtitle}</span>
@@ -192,7 +192,7 @@ export function AccordionItem({
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className={`text-p2 text-secondary ${s.panel}`}>{children}</div>
+        <div className={`text-p2 break-words text-secondary ${s.panel}`}>{children}</div>
       </DisclosurePanel>
     </Disclosure>
   );

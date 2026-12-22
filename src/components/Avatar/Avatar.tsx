@@ -211,8 +211,9 @@ export function AvatarGroup({
         <span
           role="img"
           aria-label={`${hidden} more`}
-          style={{ marginInlineStart: shown.length ? -overlap[size] : 0 }}
-          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary text-primary ${sizes[size].box} ${sizes[size].text}`}
+          // A circle that grows into a pill for a long number.
+          style={{ marginInlineStart: shown.length ? -overlap[size] : 0, height: size, minWidth: size }}
+          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary px-4 text-primary ${sizes[size].text}`}
         >
           {renderCount(hidden)}
         </span>

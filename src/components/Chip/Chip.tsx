@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { X } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { ellipsis } from '../../utils/label';
 
 export type ChipVariant = 'soft' | 'outline' | 'solid';
 export type ChipColor =
@@ -75,10 +76,11 @@ export const chipSizes: Record<ChipSize, string> = {
 /** Shared by Chip and Tag. Disabled replaces the fill, stroke and label (Figma: bg, border, fg /disabled). */
 export const chipClasses = (variant: ChipVariant, color: ChipColor, size: ChipSize) =>
   cx(
-    'inline-flex shrink-0 items-center whitespace-nowrap rounded-(--shape-chip-container) outline-none',
+    'inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-(--shape-chip-container) outline-none',
     'transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
     chipColors[color][variant],
     chipSizes[size],
+    '[&>svg]:shrink-0',
     variant === 'outline' ? 'data-disabled:border-disabled' : 'data-disabled:bg-state-disabled',
     'data-disabled:text-disabled',
   );
@@ -118,7 +120,7 @@ export function Chip({
   const content = (
     <>
       {startContent}
-      {children}
+      {ellipsis(children)}
     </>
   );
   return (
@@ -137,7 +139,7 @@ export function Chip({
         <AriaButton
           onPress={onPress}
           isDisabled={isDisabled}
-          className={`flex cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg}`}
+          className={`flex min-w-0 cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg} [&>svg]:shrink-0`}
         >
           {content}
         </AriaButton>

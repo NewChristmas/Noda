@@ -360,6 +360,7 @@ export const Loading: Story = {
         {[0, 1, 2, 3].map((i) => (
           <Table.Row key={i} id={String(i)}>
             <Table.Cell>
+              <span className="sr-only">Loading</span>
               <Skeleton width={140} aria-hidden />
             </Table.Cell>
             <Table.Cell>

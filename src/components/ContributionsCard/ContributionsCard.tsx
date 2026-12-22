@@ -90,7 +90,7 @@ export function ContributionsCard({
         ))}
       </div>
       {months.length > 0 && (
-        <div aria-hidden className="flex justify-between text-p3 text-tertiary">
+        <div aria-hidden className="flex justify-between text-p3 text-secondary">
           {months.map((m) => (
             <span key={m}>{m}</span>
           ))}

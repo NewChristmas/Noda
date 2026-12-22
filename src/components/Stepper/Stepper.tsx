@@ -1,6 +1,7 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { Children, createContext, useContext, type ReactNode } from 'react';
 import { Button, Link } from 'react-aria-components';
 import { Check, ExclamationMark } from 'lucevias';
+import { useTight } from '../../utils/useTight';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 export type StepperSize = 'sm' | 'md' | 'lg';
@@ -14,7 +15,7 @@ const Context = createContext<{ orientation: StepperOrientation; size: StepperSi
 });
 
 export interface StepperProps {
-  /** Figma "Orientation". Use vertical below 600 px or for long labels. */
+  /** Figma "Orientation". Use vertical below 600 px or for long labels. A horizontal stepper that does not fit turns vertical. */
   orientation?: StepperOrientation;
   /** Figma "Size": indicator 24, 32 or 40 px. */
   size?: StepperSize;
@@ -29,16 +30,19 @@ export interface StepperProps {
 
 /** Progress through an ordered flow. */
 export function Stepper({
-  orientation = 'horizontal',
+  orientation: preferred = 'horizontal',
   size = 'md',
   type = 'number',
   className = '',
   children,
   ...props
 }: StepperProps) {
+  const [list, room] = useTight<HTMLOListElement>(`${preferred} ${size} ${Children.count(children)}`);
+  const orientation = room === undefined ? preferred : 'vertical';
   return (
     <Context.Provider value={{ orientation, size, type }}>
       <ol
+        ref={list}
         {...props}
         className={`flex [counter-reset:step] ${orientation === 'vertical' ? 'flex-col' : 'items-start'} ${className}`}
       >
@@ -116,7 +120,9 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
         </span>
         {vertical && <span aria-hidden className={`my-4 min-h-16 w-2 flex-1 ${connector}`} />}
       </div>
-      <div className={`flex min-w-0 flex-col ${vertical ? 'pb-24 group-last/step:pb-0' : ''}`}>
+      <div
+        className={`flex min-w-0 flex-col ${vertical ? 'break-words' : ''} ${vertical ? 'pb-24 group-last/step:pb-0' : ''}`}
+      >
         {href ? (
           <Link href={href} className={titleCn}>
             {label}

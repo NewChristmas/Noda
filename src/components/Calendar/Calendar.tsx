@@ -42,7 +42,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
   const multi = numberOfMonths > 1;
   return (
     <>
-      <header className="flex h-32 items-center gap-8">
+      <div className="flex h-32 items-center gap-8">
         <IconButton
           slot="previous"
           variant="ghost"
@@ -52,7 +52,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
         />
         <Heading className="flex-1 text-center text-p1 font-medium" />
         <IconButton slot="next" variant="ghost" size="sm" aria-label="Next month" icon={<CaretRight aria-hidden />} />
-      </header>
+      </div>
       <div className="flex gap-16">
         {Array.from({ length: numberOfMonths }, (_, i) => (
           <CalendarGrid key={i} offset={{ months: i }} weekdayStyle="short" className="border-collapse">

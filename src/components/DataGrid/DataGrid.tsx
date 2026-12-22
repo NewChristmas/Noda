@@ -396,6 +396,7 @@ export function DataGrid<T extends DataGridRow>({
                   <Table.Row key={i} id={`skeleton-${i}`}>
                     {columns.map((c) => (
                       <Table.Cell key={c.id} align={c.align}>
+                        {c.isRowHeader && <span className="sr-only">Loading</span>}
                         <CellSkeleton type={c.skeleton} row={i} align={c.align} />
                       </Table.Cell>
                     ))}

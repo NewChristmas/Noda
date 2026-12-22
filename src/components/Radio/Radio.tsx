@@ -83,7 +83,7 @@ export function Radio({ size = 'md', description, className, children, ...props 
     <AriaRadio
       {...props}
       className={composeRenderProps(className, (cn) =>
-        cx('group/radio inline-flex cursor-default items-start gap-8 outline-none', cn),
+        cx('group/radio inline-flex max-w-full cursor-default items-start gap-8 outline-none', cn),
       )}
     >
       {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
@@ -91,7 +91,7 @@ export function Radio({ size = 'md', description, className, children, ...props 
           <>
             <RadioIndicator size={size} {...{ isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }} />
             {(kids || description) && (
-              <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''}`}>
+              <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>
                 <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
                 {description && (
                   <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>

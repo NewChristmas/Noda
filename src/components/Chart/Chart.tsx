@@ -70,6 +70,35 @@ export const yAxisProps = {
   tickFormatter: (v: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(v),
 } as const;
 
+// Rounded up to two digits, as the last tick of the axis is: 312 becomes 320.
+const niceMax = (v: number) => {
+  if (!v || !Number.isFinite(v)) return 0;
+  const step = 10 ** (Math.floor(Math.log10(Math.abs(v))) - 1);
+  return Math.sign(v) * Math.ceil(Math.abs(v) / step) * step;
+};
+// Widths of 12 px glyphs. Close enough for an axis, and unlike measuring it works on the server.
+const labelWidth = (text: string) =>
+  [...text].reduce((w, c) => w + (/[.,:\s]/.test(c) ? 3.5 : /[-−]/.test(c) ? 5.5 : /[MW%₽]/.test(c) ? 10 : 7), 0);
+
+/** Width of the value axis: 40 px, or more when the longest label ("−350M", "$1,200,000") needs it. */
+export function valueAxisWidth(
+  data: Record<string, unknown>[],
+  keys: string[],
+  format: (value: number) => string,
+  stacked = false,
+) {
+  let min = 0;
+  let max = 0;
+  for (const row of data) {
+    const values = keys.map((k) => Number(row[k])).filter(Number.isFinite);
+    const sum = (sign: number) => values.filter((v) => v * sign > 0).reduce((a, b) => a + b, 0);
+    min = Math.min(min, stacked ? sum(-1) : Math.min(0, ...values));
+    max = Math.max(max, stacked ? sum(1) : Math.max(0, ...values));
+  }
+  const widest = Math.max(...[min, max].map((v) => labelWidth(String(format(niceMax(v))))));
+  return Math.max(yAxisProps.width, Math.ceil(widest) + 10);
+}
+
 /** Spread on `<Tooltip>` for cartesian charts: crosshair border/strong, 12 px from the pointer, no animation. */
 export const tooltipProps = {
   cursor: { stroke: 'var(--border-color-strong)', strokeWidth: 1 },
@@ -130,7 +159,7 @@ export interface ChartDataTableProps {
   series: { key: string; name: string }[];
   /** Formats a cell value. */
   format?: (value: number) => ReactNode;
-  /** Header of the category column. */
+  /** Header of the category column. Default "Category". */
   xLabel?: string;
 }
 
@@ -141,7 +170,7 @@ export function ChartDataTable({
   xKey,
   series,
   format = (v) => String(v),
-  xLabel = '',
+  xLabel = 'Category',
 }: ChartDataTableProps) {
   return (
     <table className="sr-only">

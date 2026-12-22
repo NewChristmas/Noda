@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Edge, overflowsForNow, long } from '../../../.storybook/edge';
+import { Edge, fits, long } from '../../../.storybook/edge';
 import { RadialChart } from './RadialChart';
 
-const meta = { title: 'Charts/Radial Chart', tags: ['!dev', '!autodocs'], play: overflowsForNow } satisfies Meta;
+const meta = { title: 'Charts/Radial Chart', tags: ['!dev', '!autodocs'], play: fits } satisfies Meta;
 export default meta;
 
 export const EdgeCases: StoryObj<typeof meta> = {

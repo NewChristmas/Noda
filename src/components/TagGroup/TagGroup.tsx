@@ -13,6 +13,7 @@ import { chipClasses, chipRemoveClasses, type ChipColor, type ChipSize, type Chi
 import { HelperText } from '../HelperText/HelperText';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
+import { ellipsis } from '../../utils/label';
 
 export type TagGroupSize = Exclude<ChipSize, 'lg'>;
 
@@ -85,7 +86,7 @@ export function Tag({ variant = 'soft', color = 'default', startContent, childre
       {({ allowsRemoving }) => (
         <>
           {startContent}
-          {children}
+          {ellipsis(children)}
           {allowsRemoving && (
             <AriaButton slot="remove" className={`${chipRemoveClasses} size-16`}>
               <X aria-hidden weight="light" className="size-12" />

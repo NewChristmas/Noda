@@ -72,6 +72,7 @@ function Menu<T extends object>(props: MenuProps<T>) {
         style={{ left: point?.x, top: point?.y }}
       />
       <MenuPopover
+        aria-label={props['aria-label'] ?? 'Menu'}
         triggerRef={anchor}
         isOpen={!!point}
         onOpenChange={(o) => !o && setPoint(null)}

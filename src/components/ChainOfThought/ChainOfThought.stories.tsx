@@ -9,7 +9,7 @@ import {
   ChainOfThoughtSearchResults,
   ChainOfThoughtStep,
 } from './ChainOfThought';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, within, waitFor } from 'storybook/test';
 
 const meta = {
   title: 'AI/Chain of Thought',
@@ -154,5 +154,8 @@ export const ChainOfThoughtInteraction: Story = {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    // Hidden once the closing motion ends; until then its links are still in the page.
+    const panel = document.getElementById(trigger.getAttribute('aria-controls') as string);
+    await waitFor(() => expect(panel).not.toBeVisible());
   },
 };

@@ -53,7 +53,7 @@ export function AlertDialog({
               {icon ?? tone.icon}
             </span>
           )}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 break-words">
             <Heading slot="title" className="font-heading text-h5 text-primary">
               {title}
             </Heading>

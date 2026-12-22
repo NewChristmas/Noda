@@ -62,8 +62,3 @@ function describeOverflow(canvasElement: HTMLElement) {
 export async function fits({ canvasElement }: { canvasElement: HTMLElement }) {
   await waitFor(() => expect(describeOverflow(canvasElement), 'Sticks out of the frame').toBe(''));
 }
-
-/** Instead of `fits` while a known overflow waits for its fix. Fails once the component fits: then switch to `fits`. */
-export async function overflowsForNow({ canvasElement }: { canvasElement: HTMLElement }) {
-  await waitFor(() => expect(describeOverflow(canvasElement), 'Fits now, use `fits` instead').not.toBe(''));
-}

@@ -86,7 +86,7 @@ export function HeatmapChartCard({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) set(null);
         }}
-        className="grid gap-x-4 gap-y-4 text-p3 text-tertiary"
+        className="grid gap-x-4 gap-y-4 text-p3 text-secondary"
         style={{ gridTemplateColumns: `32px repeat(${columns.length}, minmax(0, 1fr))` }}
       >
         {rows.map((r, ri) => (
@@ -126,7 +126,7 @@ export function HeatmapChartCard({
         </div>
       </div>
       {legend && (
-        <div aria-hidden className="flex items-center justify-end gap-4 text-p3 text-tertiary">
+        <div aria-hidden className="flex items-center justify-end gap-4 text-p3 text-secondary">
           {legendLabels[0]}
           {steps.map((s) => (
             <span key={s} className="size-10 rounded-2" style={{ background: tint(s) }} />

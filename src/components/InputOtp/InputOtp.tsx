@@ -29,7 +29,7 @@ const sizes: Record<InputSize, string> = {
   lg: 'size-48 font-heading text-h5',
 };
 const slotBase =
-  'relative flex items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
+  'relative flex min-w-0 items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
 
 /**
  * One visually hidden input draws the slots, so it behaves as a single field: typing, Backspace, arrows,
@@ -74,7 +74,7 @@ export function InputOtp({
       aria-label={name}
       value={value}
       onChange={change}
-      className={`group flex w-fit flex-col gap-8 ${className ?? ''}`}
+      className={`group flex w-fit max-w-full flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled }) => (
         <>
@@ -96,7 +96,10 @@ export function InputOtp({
               return (
                 <span key={i} className="contents">
                   {maxLength === 6 && i === 3 && (
-                    <span aria-hidden className="w-8 rounded-(--shape-input-otp-separator) border-t-2 border-strong" />
+                    <span
+                      aria-hidden
+                      className="w-8 shrink-0 rounded-(--shape-input-otp-separator) border-t-2 border-strong"
+                    />
                   )}
                   <span aria-hidden className={`${slotBase} ${sizes[size]} ${border}`}>
                     {/* Each typed character pops into its slot. */}

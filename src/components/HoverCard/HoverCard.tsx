@@ -12,12 +12,15 @@ function HoverCardRoot(props: PreviewTriggerProps) {
 
 export interface HoverCardContentProps extends Omit<PopoverSurfaceProps, 'children'> {
   children: ReactNode;
+  /** Name of the card for screen readers. Default "Preview". */
+  'aria-label'?: string;
 }
 
 /** Figma "Content": 320 wide, padding 16. `placement` is top, bottom, left or right; `showArrow` is Figma "Arrow". */
 function Content({ children, placement = 'bottom', className, ...props }: HoverCardContentProps) {
   return (
     <PopoverSurface
+      aria-label="Preview"
       {...props}
       placement={placement}
       className={(r) =>

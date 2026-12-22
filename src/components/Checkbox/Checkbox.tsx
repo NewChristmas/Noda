@@ -102,7 +102,7 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
     <AriaCheckbox
       {...props}
       className={composeRenderProps(className, (cn) =>
-        cx('group/cb inline-flex cursor-default items-start gap-8 outline-none', cn),
+        cx('group/cb inline-flex max-w-full cursor-default items-start gap-8 outline-none', cn),
       )}
     >
       {composeRenderProps(
@@ -115,7 +115,7 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
                 {...{ isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }}
               />
               {(kids || description || errorMessage) && (
-                <span className={`flex flex-col ${isDisabled ? 'text-disabled' : ''}`}>
+                <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>
                   <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
                   {isInvalid && errorMessage ? (
                     <span className={`${s.desc} text-status-danger`}>{errorMessage}</span>

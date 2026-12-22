@@ -108,16 +108,11 @@ export function Checklist({
           description={item.description}
           className="py-8"
         >
+          {/* The line is a background, so it runs through every line of a long title. */}
           <span
-            className={`relative transition-colors duration-(--duration-medium) ease-standard ${struck ? 'text-secondary' : ''}`}
+            className={`transition-[color,background-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${strikethrough ? 'bg-[linear-gradient(currentColor,currentColor)] bg-position-[0_50%] bg-no-repeat' : ''} ${struck ? 'bg-size-[100%_1px] text-secondary' : 'bg-size-[0%_1px]'}`}
           >
             {item.title}
-            {strikethrough && (
-              <span
-                aria-hidden
-                className={`pointer-events-none absolute inset-x-0 top-1/2 h-1 origin-left bg-current transition-transform duration-(--duration-medium) ease-enter motion-reduce:transition-none ${struck ? 'scale-x-100' : 'scale-x-0'}`}
-              />
-            )}
           </span>
         </Checkbox>
       </motion.li>

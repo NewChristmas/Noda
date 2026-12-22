@@ -64,7 +64,7 @@ export function Popconfirm({
                     {icon === true ? <Warning /> : icon}
                   </span>
                 )}
-                <div className="flex min-w-0 flex-col gap-4">
+                <div className="flex min-w-0 flex-col gap-4 break-words">
                   <Heading slot="title" className="font-heading text-h5 text-primary">
                     {title}
                   </Heading>
@@ -75,7 +75,7 @@ export function Popconfirm({
                   )}
                 </div>
               </div>
-              <div className="flex justify-end gap-8">
+              <div className="flex flex-wrap justify-end gap-8">
                 <Button slot="close" autoFocus variant="ghost" size="sm">
                   {cancelText}
                 </Button>

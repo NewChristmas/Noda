@@ -157,7 +157,7 @@ export function Cascader({
       <AriaButton
         ref={trigger}
         isDisabled={isDisabled}
-        aria-labelledby={label ? labelId : undefined}
+        aria-labelledby={label ? `${labelId} ${labelId}-value` : undefined}
         aria-haspopup="tree"
         aria-expanded={open}
         data-invalid={isInvalid || undefined}
@@ -182,7 +182,7 @@ export function Cascader({
           className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}
         >
           {/* rtl puts the ellipsis at the start of a long path; bdi keeps the text itself left-to-right. */}
-          <bdi>{text || placeholder}</bdi>
+          <bdi id={`${labelId}-value`}>{text || placeholder}</bdi>
         </span>
         <Caret aria-hidden className="text-icon-primary!" />
       </AriaButton>
@@ -196,6 +196,8 @@ export function Cascader({
       </FieldErrorContext.Provider>
       <PopoverSurface
         triggerRef={trigger}
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : 'Options'}
         isOpen={open}
         onOpenChange={toggle}
         placement="bottom start"

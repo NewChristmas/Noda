@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { Primary, Stories, Title } from '@storybook/addon-docs/blocks';
-import { knownViolations } from './a11y-known';
+import { exceptions } from './a11y-exceptions';
 import { NodaDocsContainer } from './container';
 import '../src/styles/index.css';
 import './docs.css';
@@ -43,12 +43,22 @@ const preview: Preview = {
   // `npm run test:dark` sets STORYBOOK_THEME=dark, so every story and its axe check also run in the dark theme.
   initialGlobals: { theme: import.meta.env.STORYBOOK_THEME ?? 'light', shape: 'default' },
   beforeEach: (context) => {
-    const known = knownViolations[context.id.split('--')[0]];
-    if (!known) return;
+    const off = exceptions[context.id.split('--')[0]] ?? [];
     const a11y = context.parameters.a11y;
     context.parameters = {
       ...context.parameters,
-      a11y: { ...a11y, config: { ...a11y?.config, rules: known.map((id) => ({ id, enabled: false })) } },
+      a11y: {
+        ...a11y,
+        config: {
+          ...a11y?.config,
+          rules: [
+            // The name of an option or a menu item is its label; its description and shortcut are read through
+            // aria-describedby. axe wants every visible word in the name, so it skips these two roles.
+            { id: 'label-content-name-mismatch', selector: ':not([role=option], [role^=menuitem])' },
+            ...off.map((id) => ({ id, enabled: false })),
+          ],
+        },
+      },
     };
   },
   decorators: [

@@ -1,5 +1,6 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { motion, useReducedMotion, type Transition } from 'motion/react';
+import { useTight } from '../../utils/useTight';
 
 export type PageDotsSize = 'sm' | 'md';
 
@@ -49,16 +50,32 @@ export function PageDots({
   const [inner, setInner] = useState(defaultPage);
   const current = Math.min(Math.max(page ?? inner, 0), Math.max(count - 1, 0));
   const reduce = useReducedMotion();
-  const row = useRef<HTMLDivElement>(null);
+  const [row, room] = useTight<HTMLDivElement>(`${count} ${size}`);
   const dots = useRef<(HTMLButtonElement | null)[]>([]);
   const scrub = useRef<{ x: number; active: boolean } | null>(null);
   const { dot, pill, gap } = dims[size];
+
+  // Too many dots for the width: only the ones around the current page are drawn, smaller at an end that has more.
+  const visible =
+    room === undefined ? count : Math.max(1, Math.min(count, Math.floor((room - pill) / (dot + gap)) + 1));
+  const first = Math.min(Math.max(current - Math.floor(visible / 2), 0), count - visible);
+  const last = first + visible - 1;
+
+  // A dot reached with the keyboard may only be drawn after the page changes.
+  const focusNext = useRef(false);
+  useEffect(() => {
+    if (focusNext.current) dots.current[current]?.focus();
+    focusNext.current = false;
+  }, [current]);
 
   if (count <= 1) return null;
 
   const go = (i: number, focus = false) => {
     const next = Math.min(Math.max(i, 0), count - 1);
-    if (focus) dots.current[next]?.focus();
+    if (focus) {
+      dots.current[next]?.focus();
+      focusNext.current = !dots.current[next];
+    }
     if (next === current) return;
     setInner(next);
     onPageChange?.(next);
@@ -132,10 +149,11 @@ export function PageDots({
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
       onKeyDown={onKeyDown}
-      className={`inline-flex touch-pan-y items-center py-8 select-none ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
+      className={`inline-flex max-w-full touch-pan-y items-center py-8 select-none ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
       style={{ gap }}
     >
-      {Array.from({ length: count }, (_, i) => {
+      {Array.from({ length: visible }, (_, n) => {
+        const i = first + n;
         const on = i === current;
         return (
           <motion.button
@@ -150,7 +168,11 @@ export function PageDots({
             aria-current={on || undefined}
             onClick={() => go(i)}
             initial={false}
-            animate={{ width: on ? pill : dot, backgroundColor: tone(on) }}
+            animate={{
+              width: on ? pill : dot,
+              backgroundColor: tone(on),
+              scale: (i === first && i > 0) || (i === last && i < count - 1) ? 0.6 : 1,
+            }}
             transition={reduce ? still : on ? open : close}
             // The hit area is larger than the dot.
             className="relative shrink-0 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none before:absolute before:-inset-y-12 before:-inset-x-4 focus-visible:focus-ring"

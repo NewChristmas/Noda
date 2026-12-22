@@ -9,13 +9,13 @@ export type TrendChipSize = 'sm' | 'md' | 'lg';
 const colors: Record<Trend, Record<TrendChipVariant, string>> = {
   up: {
     primary: 'bg-status-success text-on-color',
-    secondary: 'bg-tertiary text-status-success',
+    secondary: 'bg-tertiary dark:bg-secondary text-status-success',
     soft: 'bg-status-success-subtle text-status-success',
     tertiary: 'text-status-success',
   },
   down: {
     primary: 'bg-status-danger text-on-color',
-    secondary: 'bg-tertiary text-status-danger',
+    secondary: 'bg-tertiary dark:bg-secondary text-status-danger',
     soft: 'bg-status-danger-subtle text-status-danger',
     tertiary: 'text-status-danger',
   },
@@ -28,9 +28,9 @@ const colors: Record<Trend, Record<TrendChipVariant, string>> = {
 };
 
 const sizes: Record<TrendChipSize, string> = {
-  sm: 'h-20 gap-2 text-c2 [&_svg]:size-12',
-  md: 'h-28 gap-4 text-c1 [&_svg]:size-14',
-  lg: 'h-28 gap-4 text-p2 font-medium [&_svg]:size-16',
+  sm: 'h-20 gap-2 text-c2 [&_svg]:shrink-0 [&_svg]:size-12',
+  md: 'h-28 gap-4 text-c1 [&_svg]:shrink-0 [&_svg]:size-14',
+  lg: 'h-28 gap-4 text-p2 font-medium [&_svg]:shrink-0 [&_svg]:size-16',
 };
 
 // Figma: lg is tighter on the icon side (8) than on the text side (12).
@@ -68,13 +68,13 @@ export function TrendChip({
   return (
     <span
       {...props}
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-(--shape-trend-chip-container) tabular-nums ${colors[trend][variant]} ${variant === 'tertiary' ? '' : padding[size]} ${sizes[size]} ${className ?? ''}`}
+      className={`inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-(--shape-trend-chip-container) tabular-nums ${colors[trend][variant]} ${variant === 'tertiary' ? '' : padding[size]} ${sizes[size]} ${className ?? ''}`}
     >
       {/* The arrow is decorative, so the direction is also spoken. */}
       <span className="sr-only">{words[trend]}</span>
       {!hideIcon && <Icon aria-hidden />}
       {prefix && <TrendChip.Prefix>{prefix}</TrendChip.Prefix>}
-      <span>{children}</span>
+      <span className="min-w-0 truncate">{children}</span>
       {suffix && <TrendChip.Suffix>{suffix}</TrendChip.Suffix>}
     </span>
   );
@@ -83,6 +83,7 @@ export function TrendChip({
 TrendChip.Prefix = function TrendChipPrefix(props: HTMLAttributes<HTMLSpanElement>) {
   return <span {...props} />;
 };
-TrendChip.Suffix = function TrendChipSuffix(props: HTMLAttributes<HTMLSpanElement>) {
-  return <span {...props} />;
+TrendChip.Suffix = function TrendChipSuffix({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
+  // Shortened long before the value is.
+  return <span {...props} className={`min-w-0 shrink-1000 truncate ${className}`} />;
 };

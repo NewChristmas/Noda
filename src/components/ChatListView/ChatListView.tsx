@@ -147,7 +147,7 @@ function Meta({ children }: { children: ReactNode }) {
   const span = useContext(ListCtx).variant === 'compact' ? '' : 'row-span-2';
   return (
     <span
-      className={`col-start-3 ${span} row-start-1 text-c2 text-tertiary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}
+      className={`col-start-3 ${span} row-start-1 text-c2 text-secondary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}
     >
       {children}
     </span>

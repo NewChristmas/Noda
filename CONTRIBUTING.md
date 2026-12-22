@@ -107,7 +107,7 @@ Rules:
 ## Accessibility
 
 - Every story is checked with axe in a real browser, in the light theme (`npm test`) and in the dark one (`npm run test:dark`). A story that fails the check fails the build.
-- `.storybook/a11y-known.ts` lists violations that were there before the check worked. Fix a component, then delete its line; don't add new ones.
+- `.storybook/a11y-exceptions.ts` lists the findings that are not defects, each with its reason. Fix real violations in the component instead of adding a line.
 - Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
 - Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
 - Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.
@@ -141,7 +141,7 @@ export const CheckboxInteraction: Story = {
 
 - Query by role and accessible name (`getByRole('button', { name: 'Close' })`), the way a screen reader sees the page, not by class or test id.
 - Overlays (menus, popovers, dialogs) render in a portal: query them with `screen`, and wait for exit animations with `waitFor`.
-- **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. `overflowsForNow` marks an overflow that waits for its fix. A new component without edge cases fails `npm test`.
+- **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. A new component without edge cases fails `npm test`.
 - **A refactor must not change a test.** If you change how a component works inside, the interaction stories should pass untouched.
 - Pure functions (parsers, formatters) get a unit test next to them: `csv.ts` and `csv.test.ts`.
 

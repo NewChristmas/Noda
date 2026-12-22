@@ -39,6 +39,7 @@ export function InlineCitation({
         {label ?? host}
       </Button>
       <PopoverSurface
+        aria-label={source.title}
         placement={placement}
         showArrow={false}
         offset={4}
