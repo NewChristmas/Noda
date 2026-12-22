@@ -1,6 +1,7 @@
-import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react';
+import { Children, createContext, useContext, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { isPart } from '../../utils/isPart';
 
 export type PromptSuggestionLayout = 'chips' | 'cards';
 
@@ -22,8 +23,8 @@ export function PromptSuggestion({
   'aria-label': label = 'Suggested prompts',
 }: PromptSuggestionProps) {
   const kids = Children.toArray(children);
-  const header = kids.filter((c) => isValidElement(c) && c.type === Header);
-  const items = kids.filter((c) => !(isValidElement(c) && c.type === Header));
+  const header = kids.filter((c) => isPart(c, Header));
+  const items = kids.filter((c) => !isPart(c, Header));
   return (
     <LayoutCtx.Provider value={layout}>
       <div className={`flex flex-col gap-12 ${className ?? ''}`}>

@@ -33,18 +33,22 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "react-server": "./dist/index.server.js",
       "import": "./dist/index.js"
     },
     "./charts": {
       "types": "./dist/charts.d.ts",
+      "react-server": "./dist/charts.server.js",
       "import": "./dist/charts.js"
     },
     "./map": {
       "types": "./dist/map.d.ts",
+      "react-server": "./dist/map.server.js",
       "import": "./dist/map.js"
     },
     "./editor": {
       "types": "./dist/editor.d.ts",
+      "react-server": "./dist/editor.server.js",
       "import": "./dist/editor.js"
     },
     "./styles.css": "./dist/styles.css"
@@ -61,7 +65,7 @@
     "check": "biome ci .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && node scripts/server-entries.mjs && tsc -p tsconfig.build.json",
     "changeset": "changeset",
     "test:visual": "playwright test",
     "tokens:check": "node scripts/tokens-check.mjs",

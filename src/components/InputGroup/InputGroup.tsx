@@ -19,6 +19,7 @@ import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
+import { isPart } from '../../utils/isPart';
 
 export type AddonType = 'text' | 'icon' | 'select' | 'button';
 
@@ -151,9 +152,9 @@ export function InputGroup({
           fieldVariants[variant],
         )}
       >
-        {slots.filter((e) => e.type === Prefix).map(place)}
+        {slots.filter((e) => isPart(e, Prefix)).map(place)}
         <Input placeholder={placeholder} className={`${fieldText} px-12`} />
-        {slots.filter((e) => e.type === Suffix).map(place)}
+        {slots.filter((e) => isPart(e, Suffix)).map(place)}
       </Group>
       {description && <HelperText size="sm">{description}</HelperText>}
       <HelperText type="error" size="sm">

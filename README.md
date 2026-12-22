@@ -79,6 +79,36 @@ root.render(
 <html data-theme="light" data-shape="default">
 ```
 
+### Next.js
+
+Noda works in Server Components: import it into any page or layout, no `'use client'` needed.
+
+```tsx
+// app/layout.tsx
+import 'noda-ui/styles.css';
+import { TooltipProvider } from 'noda-ui';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-theme="light" data-shape="default">
+      <body>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+- **Handlers and state** (`onPress`, `useState`, `toast()`) need a file that starts with `'use client'`, as in any React app with Server Components.
+- **Bundling with webpack** (the default before Next.js 16): add the package to `optimizePackageImports`, or every page that uses Noda in a Server Component loads all of it. Turbopack needs no setting.
+
+  ```js
+  // next.config.mjs
+  export default { experimental: { optimizePackageImports: ['noda-ui'] } };
+  ```
+
+- **`Agenda`** draws the current time, which differs between the server and the browser. Pass `now` from a Client Component to avoid a hydration warning.
+
 ## Use a component
 
 ```tsx

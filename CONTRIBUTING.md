@@ -81,6 +81,7 @@ Rules:
 - **Compound components** use `Object.assign`: `export const Map = Object.assign(MapRoot, { Marker, Popup })`, so `<Map.Marker>` works.
 - **Export from `src/index.ts`** (or `charts.ts`, `map.ts`, `editor.ts` for those parts). Export the component, its props type and its public union types. Keep helpers internal.
 - **Heavy libraries stay out of the main entry.** A component that needs a large library goes into its own entry, and the library becomes an optional peer dependency.
+- **Components also run on the server (Next.js).** Don't read `window` or `document` while rendering; use an effect, or `useSyncExternalStore` with a server value. A component that places its own parts checks them with `isPart` from `src/utils/isPart.ts`, not `child.type ===`. The build adds `'use client'`, so don't write it in the source.
 - **One file is one idea.** When a file grows past about 300 lines, move a sub-part or a hook into its own file in the same folder.
 
 ## Styling
