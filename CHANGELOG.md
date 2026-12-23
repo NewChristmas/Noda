@@ -1,5 +1,41 @@
 # noda-ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 98d5723: Surfaces appear more calmly; leaving is as quick as before.
+  
+  - Modal, Alert Dialog, Sheet and Drawer open in 500 ms (was 200).
+  - Popover and everything built on it (Menu, Dropdown, Select, Combo Box, pickers) opens in 300 ms (was 100).
+  - Toast, Alert and Notification appear in 300 ms (was 200).
+  - Tooltip opens, closes and glides in 200 ms (was 100).
+  - Tooltip, Tree rows and the theme switch animate in production builds again: a minified duration (`.2s`) was read as 0.2 ms.
+  - With reduced motion Sheet and Drawer fade in 100 ms (was 200).
+  - `enter-rise` and `enter-pop` take their duration from `--enter-duration` when it is set.
+- f3b989b: Spacing, alignment and corners agree with each other.
+  
+  - Segmented Control: a long label keeps its side padding when the control hugs its content. Segments stay equal.
+  - Stepper: the label is centred on the indicator, and the line keeps 12 px from both ends.
+  - List View: rows without a checkbox no longer have an empty 12 px column at the start, and the line under the pinned rows is as wide as the other lines.
+  - Modal, Alert Dialog, Drawer and Sheet: 24 px between the header, the body and the footer (was 16).
+  - Sheet: the close circle is 24 px from the edge, as the content is (was 8).
+  - Responsive Dialog: new `size`; `sm` suits one field or a code.
+  - Page Header: the back arrow lines up with the content below it.
+  - Filter Bar: the search has the same corners as the buttons next to it.
+  - Icon Button: on `ghost` the dot sits on the icon, not in the corner of the invisible square.
+  - Corners inside a rounded surface follow it: options in Filter Bar and Cascader, buttons in Action Bar, the copy button in Code Block, the Model Selector field.
+- 89f18e9: - List View: people can pin rows. `defaultPinnedKeys`, or `pinnedKeys` with `onPinnedChange`, adds a pin button to every row and a “Pinned” section at the top; on a touch screen press and hold does the same. The row flies to its new place.
+  - New `PullToSearch`: a list with a search hidden above it. Pull down and a drop spreads into a search field; `/` and a button open it from the keyboard.
+  - New `CollapsingHeader`: a large header, with or without a picture, that turns into a slim bar as the page scrolls. `header` collapses your own header, such as a Home Header.
+  - Pull to Refresh: the list can be reached and scrolled from the keyboard, and with `aria-label` it is a named region.
+
+### Patch Changes
+
+- 13bd5cc: - Toast: toasts sit above the buttons in the footer of an open Sheet or Drawer, the filters of Filter Bar on a phone included, instead of covering them.
+  - Sheet: two buttons in `Sheet.Footer` are 8 px apart; before, they touched.
+- a72e56e: List View: a fast swipe over the rows scrolls the list and no longer pins the row under the finger.
+
 ## 0.4.0
 
 ### Minor Changes
