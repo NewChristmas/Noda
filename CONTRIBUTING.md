@@ -36,6 +36,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/utils/` | Small helpers shared by components, such as `cx()`. |
 | `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
+| `scripts/ai-docs.mjs` | Writes the documentation for AI assistants (`llms.txt`, a file per component, `components.json`) into `dist/`. |
 | `visual/` | Screenshot tests of every story, light and dark. |
 | `.changeset/` | One note per change, collected into the release notes. |
 
@@ -86,6 +87,10 @@ Rules:
 - **Components also run on the server (Next.js).** Don't read `window` or `document` while rendering; use an effect, or `useSyncExternalStore` with a server value. A component that places its own parts checks them with `isPart` from `src/utils/isPart.ts`, not `child.type ===`. The build adds `'use client'`, so don't write it in the source.
 - **No text in the component.** A built-in text or `aria-label` is a message: add it to `src/locales/en.ts` and every other language, then `const t = useMessages()` and `t('calendar.nextMonth')`. A prop still wins: `label ?? t('…')`. Don't glue sentences from pieces; use `{name}` placeholders, and plural forms for `{count}`.
 - **One file is one idea.** When a file grows past about 300 lines, move a sub-part or a hook into its own file in the same folder.
+
+### Documentation for AI assistants
+
+`npm run build` writes `dist/llms.txt`, `dist/llms/*.md` and `dist/components.json`. Nothing there is edited by hand: props and defaults come from the types, descriptions from the JSDoc, examples from the stories and advice from the docs page. So a good JSDoc line on every prop pays off twice. A story becomes an example when it uses only public exports and type-checks on its own. General rules for assistants are in `scripts/ai-docs/guide.md`.
 
 ## Styling
 

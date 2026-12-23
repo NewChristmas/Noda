@@ -31,6 +31,7 @@ const icons: Record<'error' | 'success', ReactNode> = {
   success: <CheckCircle aria-hidden className="text-icon-status-success" />,
 };
 
+/** The line under a field: a hint, an error or a success message. Text Field and other fields render it themselves. */
 export function HelperText({ type = 'description', size = 'md', icon, className, children }: HelperTextProps) {
   // Rule 4: an error replaces the description. The error element carries `helper-error`; a description followed by one hides.
   const cn = cx(

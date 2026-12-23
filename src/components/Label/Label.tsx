@@ -21,7 +21,7 @@ const sizes: Record<LabelSize, { root: string; optional: string }> = {
   inside: { root: 'text-p3 text-secondary group-focus-within:text-accent', optional: 'text-p3' },
 };
 
-/** Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */
+/** A field label with required, optional and info marks. Text Field and other fields render it themselves. Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */
 export function Label({ size = 'md', isRequired, isOptional, info, className, children, ...props }: LabelProps) {
   const t = useMessages();
   const label = (

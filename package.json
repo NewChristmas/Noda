@@ -59,7 +59,10 @@
       "types": "./dist/locales/ru.d.ts",
       "import": "./dist/locales/ru.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./components.json": "./dist/components.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./llms/*": "./dist/llms/*"
   },
   "sideEffects": [
     "**/*.css"
@@ -74,7 +77,7 @@
     "test": "vitest run",
     "test:dark": "STORYBOOK_THEME=dark vitest run --project storybook",
     "test:watch": "vitest",
-    "build": "vite build && node scripts/server-entries.mjs && tsc -p tsconfig.build.json",
+    "build": "vite build && node scripts/server-entries.mjs && tsc -p tsconfig.build.json && node scripts/ai-docs.mjs",
     "changeset": "changeset",
     "test:visual": "playwright test",
     "tokens:check": "node scripts/tokens-check.mjs",
@@ -149,9 +152,13 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.2",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
+    "unified": "^11.0.5",
     "vite": "^8.3.8",
     "vitest": "^5.1.2"
   }
