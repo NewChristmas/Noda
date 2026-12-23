@@ -47,7 +47,7 @@ export function ResponsiveDialog({ title, description, children, footer, ...prop
     <Sheet variant="attached" detents={['fit']} {...props}>
       <Sheet.Header description={description}>{title}</Sheet.Header>
       <Sheet.Body>{children}</Sheet.Body>
-      {footer && <div className="flex flex-col-reverse gap-8 px-24 pb-36 [&>*]:w-full">{footer}</div>}
+      {footer && <Sheet.Footer className="flex-col-reverse!">{footer}</Sheet.Footer>}
     </Sheet>
   );
 }

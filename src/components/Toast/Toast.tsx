@@ -79,7 +79,7 @@ export interface ToastRegionProps {
   queue?: ToastQueue<ToastContent>;
   'aria-label'?: string;
   className?: string;
-  /** Height in px of your own bar at the bottom of the screen, so toasts sit above it. Tab Bar and Bottom Action Bar are taken into account by themselves. */
+  /** Height in px of your own bar at the bottom of the screen, so toasts sit above it. Tab Bar, Bottom Action Bar and the footers of Sheet and Drawer are taken into account by themselves. */
   bottomOffset?: number;
   /** Collapsed stack (newest in front, older ones peek out) that expands on hover or keyboard focus. Off = a plain list. Default true. */
   stacked?: boolean;
@@ -152,7 +152,7 @@ function StackItem({
   );
 }
 
-/** Mount once near the app root. Sits above a Tab Bar or Bottom Action Bar. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
+/** Mount once near the app root. Sits above a Tab Bar, a Bottom Action Bar and the footer of a Sheet or Drawer. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
 export function ToastRegion({
   queue = toastQueue,
   'aria-label': labelProp,

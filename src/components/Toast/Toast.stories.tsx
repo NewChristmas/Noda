@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components';
 import { BottomActionBar } from '../BottomActionBar/BottomActionBar';
 import { Button } from '../Button/Button';
+import { Drawer, DrawerBody, DrawerFooter, DrawerHeader } from '../Drawer/Drawer';
+import { Sheet } from '../Sheet/Sheet';
 import { MAX_VISIBLE, toast, ToastRegion, type ToastContent, type ToastType, type ToastVariant } from './Toast';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
@@ -158,3 +160,46 @@ export const AboveBottomBarInteraction: Story = {
     await waitFor(() => expect(window.innerHeight - region.getBoundingClientRect().bottom).toBe(16));
   },
 };
+
+/** The buttons of an open Sheet or Drawer stay free. */
+const aboveFooter = (panel: ReactNode): Story => ({
+  tags: ['!dev', '!autodocs'],
+  render: function AboveFooter() {
+    const [queue] = useState(() => open([{ title: 'Card frozen' }]));
+    return (
+      <>
+        {panel}
+        <ToastRegion queue={queue} />
+      </>
+    );
+  },
+  play: async () => {
+    const region = await screen.findByRole('region');
+    const button = await screen.findByRole('button', { name: 'Show 9' });
+    await waitFor(() => {
+      const top = button.getBoundingClientRect().top;
+      expect(top).toBeLessThan(window.innerHeight);
+      expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(top);
+    });
+  },
+});
+
+export const AboveSheetFooterInteraction: Story = aboveFooter(
+  <Sheet variant="inset" detents={['fit']} isOpen>
+    <Sheet.Header>Filters</Sheet.Header>
+    <Sheet.Footer>
+      <Button slot="close">Show 9</Button>
+      <Button variant="ghost">Clear all</Button>
+    </Sheet.Footer>
+  </Sheet>,
+);
+
+export const AboveDrawerFooterInteraction: Story = aboveFooter(
+  <Drawer isOpen>
+    <DrawerHeader>Filters</DrawerHeader>
+    <DrawerBody>Categories</DrawerBody>
+    <DrawerFooter>
+      <Button slot="close">Show 9</Button>
+    </DrawerFooter>
+  </Drawer>,
+);

@@ -8,6 +8,7 @@ import {
   ModalTrigger,
   type ModalHeaderProps,
 } from '../Modal/Modal';
+import { useBottomBar } from '../../utils/bottomBar';
 
 export { ModalTrigger as DrawerTrigger };
 
@@ -85,5 +86,10 @@ export function DrawerBody({ children, className }: { children?: ReactNode; clas
 
 /** Figma "Footer": border/secondary top line, up to two buttons. */
 export function DrawerFooter({ children }: { children?: ReactNode }) {
-  return <div className="flex gap-8 border-t border-secondary px-24 py-16 [&>*]:flex-1">{children}</div>;
+  const bar = useBottomBar<HTMLDivElement>();
+  return (
+    <div ref={bar} className="flex gap-8 border-t border-secondary px-24 py-16 [&>*]:flex-1">
+      {children}
+    </div>
+  );
 }

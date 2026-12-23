@@ -179,14 +179,14 @@ function FilterSheet({ filters, value, count, resultCount, isIconOnly, onPick, o
             ))}
           </div>
         </Sheet.Body>
-        <div className="flex flex-col gap-8 px-24 pb-36">
+        <Sheet.Footer>
           <Button slot="close" size="lg" fullWidth>
             {resultCount === undefined ? t('common.done') : t('filterBar.show', { count: resultCount })}
           </Button>
           <Button size="lg" variant="ghost" fullWidth onPress={onClear}>
             {t('filterBar.clear')}
           </Button>
-        </div>
+        </Sheet.Footer>
       </Sheet>
     </SheetTrigger>
   );
