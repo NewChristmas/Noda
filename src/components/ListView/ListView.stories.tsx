@@ -196,6 +196,11 @@ export const PressAndHoldInteraction: Story = {
     await new Promise((r) => setTimeout(r, 600));
     await expect(args.onPinnedChange).not.toHaveBeenCalled();
     touch(photos, 'pointercancel');
+    // A fast swipe is over the next row by its first move.
+    touch(photos, 'pointerdown');
+    touch(within(canvasElement).getByRole('row', { name: /Archive/ }), 'pointermove', 20);
+    await new Promise((r) => setTimeout(r, 600));
+    await expect(args.onPinnedChange).not.toHaveBeenCalled();
     touch(photos, 'pointerdown');
     await waitFor(() => expect(args.onPinnedChange).toHaveBeenCalledWith(new Set(['readme', 'photos'])));
   },

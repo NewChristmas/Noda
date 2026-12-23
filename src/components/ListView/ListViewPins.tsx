@@ -64,34 +64,40 @@ const HOLD_SLOP = 8;
 /** Press and hold with a finger or a pen. A mouse has the pin button on hover. */
 export function usePressAndHold(onHold?: () => void) {
   const [isHolding, setHolding] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const start = useRef({ x: 0, y: 0 });
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const cancel = useRef<() => void>(undefined);
+  useEffect(() => () => cancel.current?.(), []);
   if (!onHold) return { isHolding: false, handlers: undefined };
 
-  const stop = () => {
-    clearTimeout(timer.current);
-    setHolding(false);
-  };
-  return {
-    isHolding,
-    handlers: {
-      onPointerDown: (e: PointerEvent) => {
-        if (e.pointerType === 'mouse' || (e.target as Element).closest('button, a, input, label')) return;
-        start.current = { x: e.clientX, y: e.clientY };
-        setHolding(true);
-        timer.current = setTimeout(() => {
-          setHolding(false);
-          onHold();
-        }, HOLD_MS);
+  const onPointerDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' || (e.target as Element).closest('button, a, input, label')) return;
+    cancel.current?.();
+    const { clientX: x, clientY: y } = e;
+    const listeners = new AbortController();
+    const stop = () => {
+      clearTimeout(timer);
+      listeners.abort();
+      setHolding(false);
+    };
+    const timer = setTimeout(() => {
+      stop();
+      onHold();
+    }, HOLD_MS);
+    cancel.current = stop;
+    setHolding(true);
+    // On the window: React Aria releases the pointer, so a fast swipe leaves the row before its first move and the
+    // row never hears of it.
+    const options = { signal: listeners.signal, capture: true };
+    window.addEventListener(
+      'pointermove',
+      (move) => {
+        if (Math.hypot(move.clientX - x, move.clientY - y) > HOLD_SLOP) stop();
       },
-      onPointerMove: (e: PointerEvent) => {
-        if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > HOLD_SLOP) stop();
-      },
-      onPointerUp: stop,
-      onPointerCancel: stop,
-    },
+      options,
+    );
+    window.addEventListener('pointerup', stop, options);
+    window.addEventListener('pointercancel', stop, options);
   };
+  return { isHolding, handlers: { onPointerDown } };
 }
 
 type PinnedSectionsProps<T> = Pick<GridListProps<T>, 'items' | 'children' | 'dependencies'> & {
