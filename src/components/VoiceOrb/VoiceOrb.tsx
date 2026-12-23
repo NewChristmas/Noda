@@ -240,12 +240,7 @@ export function VoiceOrb({
   };
   const text = texts[state];
   const orb = (
-    <canvas
-      ref={canvas}
-      aria-hidden
-      className="block aspect-square h-auto max-w-full"
-      style={{ width: size }}
-    />
+    <canvas ref={canvas} aria-hidden className="block aspect-square h-auto max-w-full" style={{ width: size }} />
   );
 
   return (
