@@ -122,16 +122,16 @@
     translate: 3px 0;
   }
 }
-/* enter-rise: fades in and rises 4 px when the element mounts (alerts, errors, new rows). */
+/* enter-rise: fades in and rises 4 px when the element mounts (alerts, errors, new rows). `--enter-duration` slows it down. */
 @utility enter-rise {
-  animation: noda-enter-rise var(--duration-medium) var(--ease-enter) both;
+  animation: noda-enter-rise var(--enter-duration, var(--duration-medium)) var(--ease-enter) both;
   @media (prefers-reduced-motion: reduce) {
     animation-name: noda-enter-fade;
   }
 }
-/* enter-pop: grows from 60 % when the element mounts (spinners in buttons, badges, check marks). */
+/* enter-pop: grows from 60 % when the element mounts (spinners in buttons, badges, check marks). `--enter-duration` slows it down. */
 @utility enter-pop {
-  animation: noda-enter-pop var(--duration-medium) var(--ease-enter) both;
+  animation: noda-enter-pop var(--enter-duration, var(--duration-medium)) var(--ease-enter) both;
   @media (prefers-reduced-motion: reduce) {
     animation-name: noda-enter-fade;
   }

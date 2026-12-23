@@ -95,7 +95,7 @@ export function Alert({
       {...props}
       // Danger and warning interrupt; the rest is polite. Pass role="none" for an alert that is present on load.
       role={role === 'none' ? undefined : (role ?? (color === 'danger' || color === 'warning' ? 'alert' : 'status'))}
-      className={`flex w-full enter-rise ${s.root} ${surfaces[variant][color]} ${className}`}
+      className={`flex w-full enter-rise [--enter-duration:var(--duration-slow)] ${s.root} ${surfaces[variant][color]} ${className}`}
     >
       {!hideIcon && <Icon aria-hidden className={`shrink-0 ${s.icon} ${solid ? '' : iconColors[color]}`} />}
       <div className={`flex min-w-0 flex-1 ${sm ? 'flex-wrap items-center gap-x-4' : 'flex-col gap-4'}`}>

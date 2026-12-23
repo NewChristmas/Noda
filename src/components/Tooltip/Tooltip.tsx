@@ -8,20 +8,22 @@ import {
   TooltipTrigger,
   type TooltipProviderProps as TooltipProviderRootProps,
 } from '@animate-ui/react/primitives/tooltip';
+import { toMs } from '../../utils/toMs';
 
 // One shared popup per provider (Animate UI): it grows in, glides between triggers and swaps its content.
 export type TooltipProviderProps = TooltipProviderRootProps;
 
-/** Motion preset Tooltip (Figma `Motion/Tooltip`), read from the motion tokens: fast · enter; reduced: fast · linear. */
+/** Motion preset Tooltip (Figma `Motion/Tooltip`), read from the motion tokens: medium · enter; reduced: fast · linear. */
 function tooltipTransition(reduce: boolean | null): Transition {
-  if (typeof document === 'undefined') return { duration: 0.1 };
+  if (typeof document === 'undefined') return { duration: 0.2 };
   const css = getComputedStyle(document.documentElement);
   const curve = css
     .getPropertyValue(reduce ? '--ease-linear' : '--ease-enter')
     .match(/[\d.]+/g)
     ?.map(Number);
   const ease = curve?.length === 4 ? (curve as [number, number, number, number]) : 'linear';
-  return { type: 'tween', duration: parseFloat(css.getPropertyValue('--duration-fast')) / 1000 || 0.1, ease };
+  const duration = css.getPropertyValue(reduce ? '--duration-fast' : '--duration-medium');
+  return { type: 'tween', duration: toMs(duration) / 1000 || (reduce ? 0.1 : 0.2), ease };
 }
 
 /** Put once near the app root. Tooltips inside it share one popup that moves from trigger to trigger. */

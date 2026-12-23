@@ -81,7 +81,12 @@ export function ImageViewer({
   }, [isOpen, index, total, onIndexChange, zoom]);
   if (!img) return null;
   return (
-    <ModalOverlay isOpen={isOpen} onOpenChange={onOpenChange} isDismissable layout="bg-(--noda-neutral-800)">
+    <ModalOverlay
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      isDismissable
+      layout="[--modal-enter:var(--duration-medium)] bg-(--noda-neutral-800)"
+    >
       <ModalContainer size="none" shape="" className="h-full max-w-none bg-transparent shadow-none">
         <Dialog
           aria-label={t('common.photoOf', { index: index + 1, total })}

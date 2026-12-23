@@ -5,10 +5,10 @@ import { Switch } from '../components/Switch/Switch';
 
 const durations = [
   ['instant', 50, 'State flips: checkbox tick, focus ring'],
-  ['fast', 100, 'Press, colour, hover, popover, tooltip'],
-  ['medium', 200, 'Dialog, sheet, toast, drawer'],
-  ['slow', 300, 'Large surfaces, page-level changes'],
-  ['slower', 500, 'Rare and expressive: first run, success'],
+  ['fast', 100, 'Press, colour, hover; popover leaving'],
+  ['medium', 200, 'Tooltip; dialog, sheet and drawer leaving'],
+  ['slow', 300, 'Popover, menu, toast, alert, notification'],
+  ['slower', 500, 'Dialog, sheet, drawer; first run, success'],
 ] as const;
 
 const easings = [
@@ -191,7 +191,7 @@ export function EasingCurves() {
 
 // ---- Presets ---------------------------------------------------------------------------------------------------
 
-type Speed = 'fast' | 'medium';
+type Speed = 'fast' | 'medium' | 'slow' | 'slower';
 /** In with `enter`, out with `exit`. Reduced: opacity only, 100 ms linear. */
 function tx(on: boolean, reduced: boolean, inSpeed: Speed, outSpeed: Speed, props = 'opacity, transform') {
   if (reduced) return 'opacity 100ms linear';
@@ -234,12 +234,12 @@ const hidden = (on: boolean, r: boolean, transform: string): CSSProperties => ({
 const presets: { name: string; tokens: string; stage: Stage }[] = [
   {
     name: 'Popover',
-    tokens: 'fast · enter / exit',
+    tokens: 'slow in · fast out',
     stage: (on, r) => (
       <div className="absolute bottom-20 left-20 flex flex-col items-start gap-8">
         <Surface
           className="w-160 origin-bottom-left"
-          style={{ ...hidden(on, r, 'scale(0.95)'), transition: tx(on, r, 'fast', 'fast') }}
+          style={{ ...hidden(on, r, 'scale(0.95)'), transition: tx(on, r, 'slow', 'fast') }}
         />
         <span className="rounded-full bg-accent px-12 py-6 text-p3 font-medium text-on-color">Trigger</span>
       </div>
@@ -247,17 +247,17 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
   },
   {
     name: 'Dialog',
-    tokens: 'medium · enter / exit',
+    tokens: 'slower in · medium out',
     stage: (on, r) => (
       <>
         <div
           className="absolute inset-0 bg-scrim"
-          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'medium', 'medium', 'opacity') }}
+          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'slower', 'medium', 'opacity') }}
         />
         <div className="absolute inset-0 flex items-center justify-center">
           <Surface
             className="w-180"
-            style={{ ...hidden(on, r, 'scale(0.95)'), transition: tx(on, r, 'medium', 'medium') }}
+            style={{ ...hidden(on, r, 'scale(0.95)'), transition: tx(on, r, 'slower', 'medium') }}
           />
         </div>
       </>
@@ -265,19 +265,19 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
   },
   {
     name: 'Sheet',
-    tokens: 'medium · enter / exit',
+    tokens: 'slower in · medium out',
     stage: (on, r) => (
       <>
         <div
           className="absolute inset-0 bg-scrim"
-          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'medium', 'medium', 'opacity') }}
+          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'slower', 'medium', 'opacity') }}
         />
         <Surface
           className="absolute inset-x-12 bottom-0 rounded-b-none"
           style={{
             ...hidden(on, r, 'translateY(100%)'),
             opacity: on || !r ? 1 : 0,
-            transition: tx(on, r, 'medium', 'medium'),
+            transition: tx(on, r, 'slower', 'medium'),
           }}
         />
       </>
@@ -285,19 +285,19 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
   },
   {
     name: 'Drawer',
-    tokens: 'medium · enter / exit',
+    tokens: 'slower in · medium out',
     stage: (on, r) => (
       <>
         <div
           className="absolute inset-0 bg-scrim"
-          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'medium', 'medium', 'opacity') }}
+          style={{ opacity: on ? 1 : 0, transition: tx(on, r, 'slower', 'medium', 'opacity') }}
         />
         <Surface
           className="absolute inset-y-0 right-0 w-140 rounded-r-none"
           style={{
             ...hidden(on, r, 'translateX(100%)'),
             opacity: on || !r ? 1 : 0,
-            transition: tx(on, r, 'medium', 'medium'),
+            transition: tx(on, r, 'slower', 'medium'),
           }}
         >
           <Lines n={5} />
@@ -307,12 +307,12 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
   },
   {
     name: 'Toast',
-    tokens: 'medium in · fast out',
+    tokens: 'slow in',
     stage: (on, r) => (
       <div className="absolute inset-x-0 bottom-16 flex justify-center">
         <div
           className="flex items-center gap-8 rounded-full bg-inverse px-16 py-10 text-p3 text-inverse shadow-3"
-          style={{ ...hidden(on, r, 'translateY(12px)'), transition: tx(on, r, 'medium', 'fast') }}
+          style={{ ...hidden(on, r, 'translateY(12px)'), transition: tx(on, r, 'slow', 'fast') }}
         >
           <span className="size-8 rounded-full bg-status-success" />
           Saved

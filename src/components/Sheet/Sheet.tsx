@@ -60,7 +60,7 @@ export function Sheet({
       <ModalContainer
         size="none"
         shape={v.shape}
-        motion="transition-[opacity,translate,height] duration-(--duration-medium) ease-enter data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0 motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full motion-reduce:transition-[opacity]"
+        motion="transition-[opacity,translate,height] duration-[var(--duration-slower),var(--duration-slower),var(--duration-medium)] ease-enter motion-reduce:duration-(--duration-fast) data-exiting:duration-(--duration-medium) data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0 motion-safe:data-entering:translate-y-full motion-safe:data-exiting:translate-y-full motion-reduce:transition-[opacity]"
         className={`max-w-768 ${heights[detents[step]]}`}
         style={dragging ? { translate: `0 ${drag.dy}px`, transition: 'none' } : undefined}
       >

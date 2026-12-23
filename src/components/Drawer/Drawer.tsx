@@ -30,7 +30,7 @@ const width: Record<DrawerSize, string> = { sm: 'max-w-320', md: 'max-w-400', lg
 
 // Slide from the edge; under reduced motion only the opacity fades.
 const slide =
-  'transition-[opacity,translate] duration-(--duration-medium) ease-enter data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0';
+  'transition-[opacity,translate] duration-(--duration-slower) ease-enter motion-reduce:duration-(--duration-fast) data-exiting:duration-(--duration-medium) data-exiting:ease-exit data-entering:opacity-0 data-exiting:opacity-0';
 
 export interface DrawerProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
   /** Figma "Placement": the side it slides in from. */

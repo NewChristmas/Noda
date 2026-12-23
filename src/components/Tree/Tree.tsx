@@ -22,6 +22,7 @@ import {
 import { CaretRight, File, Folder, FolderOpen } from 'lucevias';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { cx } from '../../utils/cx';
+import { toMs } from '../../utils/toMs';
 
 export type TreeSize = 'sm' | 'md' | 'lg';
 
@@ -117,7 +118,7 @@ export function Tree<T extends object>({
     opened.current = [...next].filter((k) => !expanded.has(k));
     const rows = motionOk() ? closed.flatMap((k) => subtreeRows(root.current, k)) : [];
     if (!rows.length) return commitExpanded(next);
-    const duration = parseFloat(cssVar(rows[0], '--duration-medium', '200ms'));
+    const duration = toMs(cssVar(rows[0], '--duration-medium', '200ms'));
     const easing = cssVar(rows[0], '--ease-exit', 'ease-in');
     const runs = rows.map((r) => {
       r.style.overflow = 'hidden';
@@ -155,7 +156,7 @@ export function Tree<T extends object>({
             { height: `${h}px`, opacity: 1 },
           ],
           {
-            duration: parseFloat(cssVar(r, '--duration-medium', '200ms')),
+            duration: toMs(cssVar(r, '--duration-medium', '200ms')),
             easing: cssVar(r, '--ease-enter', 'ease-out'),
           },
         );

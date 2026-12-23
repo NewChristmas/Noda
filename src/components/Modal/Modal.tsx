@@ -20,9 +20,9 @@ export type ModalSize = 'sm' | 'md' | 'lg';
 
 // Additive hooks for Alert Dialog, Drawer, Sheet and Command: `layout` (overlay alignment, scrim, padding), and on the container `shape`, `motion` and size 'none'.
 
-/** Enter/exit fade + scale for a floating container. Reuse in Alert Dialog; Drawer and Sheet swap the transform. */
+/** Enter/exit fade + scale for a floating container. Reuse in Alert Dialog; Drawer and Sheet swap the transform. `--modal-enter` on the overlay shortens the entrance (Command, Image Viewer). */
 export const modalMotion =
-  'transition-[opacity,scale,translate] duration-(--duration-medium) ease-enter motion-reduce:transition-none data-exiting:ease-exit ' +
+  'transition-[opacity,scale,translate] duration-[var(--modal-enter,var(--duration-slower))] ease-enter motion-reduce:transition-none data-exiting:duration-(--duration-medium) data-exiting:ease-exit ' +
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0';
 
 /** Scrim (bg/scrim) + fade, centered; RAC provides focus trap, inert page, scroll lock and Esc. Wrap any container in it. */
@@ -39,7 +39,7 @@ export function ModalOverlay({
           // Above everything a page may lift (sticky bars, card stacks), below toasts (1000) and popovers (React Aria sets 100000).
           'z-100 fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
           layout,
-          'transition-opacity duration-(--duration-medium) ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:ease-exit',
+          'transition-opacity duration-[var(--modal-enter,var(--duration-slower))] ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:duration-(--duration-medium) data-exiting:ease-exit',
           cn,
         ),
       )}
