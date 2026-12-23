@@ -22,6 +22,31 @@ export const Playground: Story = {};
 
 const plus = <PlusCircle aria-hidden />;
 
+/** An icon beside a label takes 4 px off its side; a lone icon and a plain label keep the full padding. */
+export const IconPaddingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="flex gap-16">
+      <Button>Label</Button>
+      <Button>{plus}Start</Button>
+      <Button>End{plus}</Button>
+      <Button isPending>Pending</Button>
+      <Button aria-label="Lone">{plus}</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const pad = (name: string | RegExp) => {
+      const { paddingLeft, paddingRight } = getComputedStyle(canvas.getByRole('button', { name }));
+      return [paddingLeft, paddingRight];
+    };
+    await expect(pad('Label')).toEqual(['16px', '16px']);
+    await expect(pad('Start')).toEqual(['12px', '16px']);
+    await expect(pad('End')).toEqual(['16px', '12px']);
+    await expect(pad(/Pending/)).toEqual(['12px', '16px']);
+    await expect(pad('Lone')).toEqual(['16px', '16px']);
+  },
+};
+
 export const AllVariants: Story = {
   render: () => (
     <div className="grid grid-cols-[repeat(4,auto)] items-center gap-16">

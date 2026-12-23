@@ -3,6 +3,7 @@ import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRende
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../../utils/cx';
+import { iconInset } from '../../utils/iconInset';
 import { ellipsis, flatten } from '../../utils/label';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
@@ -44,6 +45,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
+          iconInset[size],
           fullWidth ? 'w-full' : '',
           cn,
         ),
@@ -55,7 +57,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
         const [first, ...rest] = flatten(kids);
         return (
           <>
-            <span className="inline-flex shrink-0 enter-pop">
+            <span data-icon className="inline-flex shrink-0 enter-pop">
               <Spinner size={sizes[size].icon} aria-label={t('common.pending')} />
             </span>
             {ellipsis(isValidElement(first) ? rest : [first, ...rest])}

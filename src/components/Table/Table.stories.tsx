@@ -321,6 +321,22 @@ export const RowSelection: Story = {
   },
 };
 
+/** The box sits in the middle of the row, not on the text baseline. */
+export const SelectionAlignmentInteraction: Story = {
+  ...RowSelection,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    for (const row of canvas.getAllByRole('row').slice(0, 3)) {
+      const middle = (el: Element) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return (top + bottom) / 2;
+      };
+      const box = within(row).getByRole('checkbox').closest('label')!;
+      await expect(Math.abs(middle(box) - middle(row))).toBeLessThanOrEqual(1);
+    }
+  },
+};
+
 export const StickyHeader: Story = {
   args: { selectionMode: 'none' },
   render: (args) => (

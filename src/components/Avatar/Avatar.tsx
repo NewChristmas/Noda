@@ -113,6 +113,9 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'colo
   status?: AvatarStatus;
 }
 
+// The heading font sits about 1 px above the middle at these sizes.
+const letterNudge: Partial<Record<AvatarSize, string>> = { 56: 'pt-2', 72: 'pt-2' };
+
 export function Avatar({
   src,
   name,
@@ -142,7 +145,7 @@ export function Avatar({
     >
       <span
         aria-hidden
-        className={`flex size-full select-none items-center justify-center overflow-hidden ${radius} ${showImage ? 'border border-secondary' : `${colors[color]} ${s.text} ${s.icon}`}`}
+        className={`flex size-full select-none items-center justify-center overflow-hidden ${radius} ${showImage ? 'border border-secondary' : `${colors[color]} ${s.text} ${s.icon} ${(initials && letterNudge[size]) || ''}`}`}
       >
         {showImage ? (
           <img src={src} alt="" onError={() => setFailed(true)} className="size-full object-cover" />
@@ -220,7 +223,7 @@ export function AvatarGroup({
           aria-label={t('common.moreCount', { count: hidden })}
           // A circle that grows into a pill for a long number.
           style={{ marginInlineStart: shown.length ? -overlap[size] : 0, height: size, minWidth: size }}
-          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary px-4 text-primary ${sizes[size].text}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary px-4 text-primary ${sizes[size].text} ${letterNudge[size] ?? ''}`}
         >
           {renderCount(hidden)}
         </span>

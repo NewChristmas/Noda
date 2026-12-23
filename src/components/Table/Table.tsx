@@ -173,7 +173,12 @@ function Header({
           minWidth={48}
           className={`sticky top-0 ${pinSelection ? 'left-0 z-3' : 'z-2'} bg-secondary ps-16 text-start ${headHeight[header]}`}
         >
-          {selectionMode === 'multiple' && <Checkbox slot="selection" size="sm" />}
+          {/* Not inline, or the space for descenders lifts the box above the middle of the row. */}
+          {selectionMode === 'multiple' && (
+            <div className="flex">
+              <Checkbox slot="selection" size="sm" />
+            </div>
+          )}
         </AriaColumn>
       )}
       {children}
@@ -273,7 +278,9 @@ function Row<T extends object>({ children, className = '', ...props }: TableRowP
     >
       {selectionBehavior === 'toggle' && (
         <Cell className={`w-48 pe-0 ${pinSelection ? 'sticky left-0 z-1' : ''}`}>
-          <Checkbox slot="selection" size="sm" />
+          <div className="flex">
+            <Checkbox slot="selection" size="sm" />
+          </div>
         </Cell>
       )}
       {children}

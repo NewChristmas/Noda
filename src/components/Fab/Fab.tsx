@@ -29,6 +29,9 @@ const sizes: Record<FabSize, string> = {
   lg: 'h-72 min-w-72 p-20 text-p1 font-medium rounded-(--shape-fab-container-lg) [&_svg]:shrink-0 [&_svg]:size-32',
 };
 
+// An extended FAB: the text side gets 4 px more than the icon side, so they look equal.
+const labelPadding: Record<FabSize, string> = { sm: 'pe-12', md: 'pe-20', lg: 'pe-24' };
+
 export function Fab({ variant = 'primary', size = 'md', icon, children, badge, className, ...props }: FabProps) {
   return (
     <AriaButton
@@ -40,6 +43,7 @@ export function Fab({ variant = 'primary', size = 'md', icon, children, badge, c
           'data-hovered:shadow-4 data-focus-visible:focus-ring data-disabled:opacity-50 data-disabled:shadow-none',
           variants[variant],
           sizes[size],
+          children ? labelPadding[size] : '',
           cn,
         ),
       )}

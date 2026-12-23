@@ -34,8 +34,12 @@ const sizes: Record<TrendChipSize, string> = {
   lg: 'h-28 gap-4 text-p2 font-medium [&_svg]:shrink-0 [&_svg]:size-16',
 };
 
-// Figma: lg is tighter on the icon side (8) than on the text side (12).
-const padding: Record<TrendChipSize, string> = { sm: 'px-4', md: 'px-8', lg: 'pl-8 pr-12' };
+// Tighter on the arrow side: the arrow is lighter than text and has empty space of its own.
+const padding: Record<TrendChipSize, { text: string; arrow: string }> = {
+  sm: { text: 'px-6', arrow: 'ps-4' },
+  md: { text: 'px-8', arrow: 'ps-4' },
+  lg: { text: 'px-12', arrow: 'ps-8' },
+};
 
 const icons = { up: ArrowUpRight, down: ArrowDownRight, neutral: Minus };
 const words = { up: 'trendChip.up', down: 'trendChip.down', neutral: 'trendChip.neutral' } as const;
@@ -70,7 +74,7 @@ export function TrendChip({
   return (
     <span
       {...props}
-      className={`inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-(--shape-trend-chip-container) tabular-nums ${colors[trend][variant]} ${variant === 'tertiary' ? '' : padding[size]} ${sizes[size]} ${className ?? ''}`}
+      className={`inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-(--shape-trend-chip-container) tabular-nums ${colors[trend][variant]} ${variant === 'tertiary' ? '' : `${padding[size].text} ${hideIcon ? '' : padding[size].arrow}`} ${sizes[size]} ${className ?? ''}`}
     >
       {/* The arrow is decorative, so the direction is also spoken. */}
       <span className="sr-only">{t(words[trend])}</span>

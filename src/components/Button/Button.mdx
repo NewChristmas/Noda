@@ -27,7 +27,7 @@ import { PlusCircle } from 'lucevias';
     { part: 'button > span', name: 'Label', text: 'A verb of one to three words.', side: 'bottom' },
   ]}
   redlines={[
-    { part: 'button', kind: 'padding-left', token: 'spacing/16' },
+    { part: 'button', kind: 'padding-left', token: 'spacing/12' },
     { part: 'button', kind: 'gap', token: 'spacing/8' },
   ]}
 >
@@ -56,6 +56,7 @@ import { PlusCircle } from 'lucevias';
 <MeasureTable rows={[
   ['Height', '—', 'sm 32 px · md 40 px · lg 48 px'],
   ['Padding x', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
+  ['Padding on the icon side', ['spacing/8', 'spacing/12', 'spacing/16'], 'sm · md · lg; 4 px less, so both sides look equal'],
   ['Gap', ['spacing/4', 'spacing/8'], 'sm 4 px · md and lg 8 px'],
   ['Icon size', '—', 'sm 16 px · md and lg 20 px'],
   ['Text style', ['Paragraph/P2 · Medium', 'Paragraph/P1 · Medium'], 'sm and md · lg'],
