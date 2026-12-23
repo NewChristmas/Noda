@@ -145,6 +145,19 @@ export function SendForm() {
 
 Props use the names from the Figma "Figma property → Code" tables (`Variant=primary, Size=md` → `variant="primary" size="md"`). Code may offer more than Figma, never less.
 
+### AI assistants
+
+The package brings documentation for AI assistants, generated from the code of the installed version: every component with its props, values and examples, plus all icon and token names. Point your assistant to it once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
+
+```md
+The UI is built with noda-ui. Before writing UI code, read
+node_modules/noda-ui/dist/llms.txt, then the file of every
+component you use. Don't use components, props or icons
+that are not listed there.
+```
+
+Tools can read the same data from `noda-ui/components.json`.
+
 ### Charts, map and editor
 
 Charts, the map and the rich text editor sit on large libraries, so they have their own import paths. Install the library only for the parts you use; an app that never imports them doesn't load them.
@@ -211,7 +224,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run test:dark` | The same story tests in the dark theme |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
-| `npm run build` | Library, types and `styles.css` in `dist/` |
+| `npm run build` | Library, types, `styles.css` and the documentation for AI assistants in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
 

@@ -69,6 +69,7 @@ export const fieldSizes: Record<InputSize, { box: string; inside: string; text: 
   lg: { box: 'h-48 px-16', inside: 'h-64 px-16', text: 'text-p1', icon: '[&_svg]:size-20' },
 };
 
+/** The bare input, for building your own field. For a labelled field with help and error text use Text Field. */
 export function Input({
   variant = 'outline',
   size = 'md',
