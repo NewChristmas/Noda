@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen, userEvent, within } from 'storybook/test';
+import { ru } from '../../locales/ru';
+import { LocaleProvider } from '../LocaleProvider/LocaleProvider';
 import { CurrencySelect } from './CurrencySelect';
-import type { Currency } from './currencies';
+import { commonCurrencies, type Currency } from './currencies';
 
 /** Coins and other assets pass their own icon. */
 const coin = (bg: string, letter: string) => (
@@ -55,5 +58,23 @@ export const Controlled: Story = {
         <span className="text-p2 text-secondary">Selected: {code}</span>
       </div>
     );
+  },
+};
+
+/** A shorter list of built-in currencies is still named in the app's language; your own names stay. */
+export const LocalizedShortListInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <LocaleProvider locale="ru" messages={ru}>
+      <CurrencySelect
+        aria-label="Валюта"
+        currencies={[...commonCurrencies.filter((c) => c.code === 'EUR'), { code: 'USD', name: 'My dollars' }]}
+      />
+    </LocaleProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button'));
+    await expect(await screen.findByRole('option', { name: 'EUR' })).toHaveTextContent('Евро');
+    await expect(screen.getByRole('option', { name: 'USD' })).toHaveTextContent('My dollars');
   },
 };

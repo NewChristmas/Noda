@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CreditCard, House } from 'lucevias';
 import { Button } from '../Button/Button';
+import { TabBar, TabBarItem } from '../TabBar/TabBar';
 import { Modal, ModalBody, ModalFooter, ModalHeader, ModalTrigger, type ModalSize } from './Modal';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
@@ -101,5 +103,38 @@ export const ModalInteraction: Story = {
     await userEvent.click(trigger);
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};
+
+/** The scrim covers the parts of the page that lift themselves, such as a sticky Tab Bar. */
+export const AboveStickyBarsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div>
+      <ModalTrigger>
+        <Button>Open modal</Button>
+        <Modal>
+          <ModalHeader>Close the account?</ModalHeader>
+        </Modal>
+      </ModalTrigger>
+      <TabBar>
+        <TabBarItem href="#1" icon={<House />} isSelected>
+          Home
+        </TabBarItem>
+        <TabBarItem href="#2" icon={<CreditCard />}>
+          Cards
+        </TabBarItem>
+      </TabBar>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const bar = canvas.getByRole('navigation');
+    await userEvent.click(canvas.getByRole('button', { name: 'Open modal' }));
+    await screen.findByRole('dialog');
+    const { left, top, width, height } = bar.getBoundingClientRect();
+    // `inert` hides the bar from hit testing, so compare the layers themselves.
+    bar.closest('[inert]')?.removeAttribute('inert');
+    await expect(bar.contains(document.elementFromPoint(left + width / 2, top + height / 2))).toBe(false);
   },
 };

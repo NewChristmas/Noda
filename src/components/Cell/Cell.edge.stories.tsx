@@ -9,6 +9,8 @@ export const EdgeCases: StoryObj<typeof meta> = {
   render: () => (
     <Edge>
       <CellSwitch label={long.label} />
+      <CellSwitch variant="secondary" label="Off on a grey row" />
+      <CellSwitch variant="secondary" label="Disabled on a grey row" isDisabled />
       <CellSelect label={long.label} aria-label="Theme" defaultValue="a" options={[{ id: 'a', label: long.label }]} />
       <CellSlider label={long.label} defaultValue={0} />
       <CellSlider label="At the maximum" defaultValue={100} />

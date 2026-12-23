@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import { Scroll } from './Scroll';
 
 const rows = [
@@ -56,4 +57,24 @@ export const Horizontal: Story = { args: { orientation: 'horizontal', 'aria-labe
 export const WithShadow: Story = { args: { visibility: 'both' } };
 export const HorizontalWithShadow: Story = {
   args: { orientation: 'horizontal', visibility: 'both', 'aria-label': 'Categories' },
+};
+
+/** A focused field inside draws its own ring; the region draws one only for its own focus. */
+export const FocusInsideInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <Scroll {...args} data-testid="scroller" className="h-200 w-320">
+      <div className="h-400">
+        <input aria-label="Amount" />
+      </div>
+    </Scroll>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = within(canvasElement).getByTestId('scroller').parentElement as HTMLElement;
+    await userEvent.tab();
+    await expect(getComputedStyle(root).boxShadow).not.toBe('none');
+    await userEvent.tab();
+    await expect(within(canvasElement).getByRole('textbox', { name: 'Amount' })).toHaveFocus();
+    await expect(getComputedStyle(root).boxShadow).toBe('none');
+  },
 };

@@ -188,29 +188,32 @@ export function ChartDataTable({
   const t = useMessages();
   const xLabel = xLabelProp ?? t('common.category');
   return (
-    <table className="sr-only">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{xLabel}</th>
-          {series.map((s) => (
-            <th key={s.key} scope="col">
-              {s.name}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <tr key={i}>
-            <th scope="row">{String(row[xKey])}</th>
+    // The wrapper is hidden, not the table: a table is never narrower than its content and would widen the page.
+    <div className="sr-only">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{xLabel}</th>
             {series.map((s) => (
-              <td key={s.key}>{row[s.key] == null ? '' : format(row[s.key] as number)}</td>
+              <th key={s.key} scope="col">
+                {s.name}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr key={i}>
+              <th scope="row">{String(row[xKey])}</th>
+              {series.map((s) => (
+                <td key={s.key}>{row[s.key] == null ? '' : format(row[s.key] as number)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

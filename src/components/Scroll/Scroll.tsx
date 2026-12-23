@@ -75,7 +75,8 @@ export function Scroll({
   return (
     <div
       ref={root}
-      className={`relative has-focus-visible:focus-ring rounded-(--shape-scrollbar-container) ${className}`}
+      // Only the scroller's own focus: a focused field inside draws its own ring.
+      className={`relative has-[>:focus-visible]:focus-ring rounded-(--shape-scrollbar-container) ${className}`}
     >
       <ScrollShadow
         {...props}

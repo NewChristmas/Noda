@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Notification, NotificationAnchor } from '../Notification/Notification';
+import { useBottomBar } from '../../utils/bottomBar';
 import { cx } from '../../utils/cx';
 
 export interface TabBarProps {
@@ -22,6 +23,7 @@ const LabelsContext = createContext(true);
  */
 export function TabBar({ 'aria-label': label, children, showLabels = true, className }: TabBarProps) {
   const t = useMessages();
+  const bar = useBottomBar<HTMLElement>();
   // 16 px from the bottom edge, or the safe area when the home indicator needs more.
   // Fully rounded, with labels and without.
   // Frosted surface: bg/overlay at 72 % with a strong blur, so the page shows through only as soft colour.
@@ -29,6 +31,7 @@ export function TabBar({ 'aria-label': label, children, showLabels = true, class
   // The selected tab sits on a fill, as in a segmented control; it is fully rounded too, so its corners follow the bar.
   return (
     <nav
+      ref={bar}
       aria-label={label ?? t('tabBar.label')}
       className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
     >
