@@ -1,0 +1,87 @@
+/*
+ * The drop is the search field itself, clipped to a circle in its middle. Opening it moves the edges of the clip apart, so
+ * the drop spreads into the field. `--pull` goes from 0 to 1 at the threshold.
+ */
+.noda-pull-search {
+  --drop: 20px;
+  transition: height var(--duration-slow) var(--ease-enter);
+}
+.noda-pull-search[data-state="ready"] {
+  --drop: 32px;
+}
+/* A clip cuts off the shadow of its own element, so the shadow is on the parent. */
+.noda-pull-search-shadow {
+  opacity: min(1, var(--pull) * 2);
+  scale: calc(0.4 + 0.6 * var(--pull));
+  filter: drop-shadow(0 2px 4px var(--noda-shadow-key));
+  transition:
+    opacity var(--duration-medium) var(--ease-enter),
+    scale var(--duration-slow) var(--ease-enter),
+    filter var(--duration-medium) var(--ease-enter);
+}
+.noda-pull-search[data-dragging],
+.noda-pull-search[data-dragging] .noda-pull-search-shadow {
+  transition: none;
+}
+.noda-pull-search-row {
+  clip-path: inset(0 calc(50% - var(--drop)) round 20px);
+  transition: clip-path var(--duration-slow) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.noda-pull-search:not([data-state="open"]) [role="group"] {
+  background-color: var(--background-color-overlay);
+  border-color: transparent;
+}
+.noda-pull-search-row input,
+.noda-pull-search-row button {
+  transition-property: background-color, scale, opacity;
+  transition-duration: var(--duration-medium);
+}
+.noda-pull-search:not([data-state="open"]) :is(input, button) {
+  opacity: 0;
+}
+/* The field's own magnifier gives way to the travelling one. */
+.noda-pull-search-row [role="group"] > svg {
+  opacity: 0;
+}
+.noda-pull-search-icon {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  color: var(--color-icon-primary);
+  transition:
+    inset-inline-start var(--duration-slow) var(--ease-enter),
+    color var(--duration-slow) var(--ease-enter);
+}
+.noda-pull-search[data-state="open"] {
+  .noda-pull-search-shadow {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+  /* Wider than the row: room for the focus ring. */
+  .noda-pull-search-row {
+    clip-path: inset(-4px -4px round 20px);
+  }
+  /* The text waits until the magnifier has passed. */
+  input {
+    transition-delay: 0ms, 0ms, var(--duration-medium);
+  }
+  .noda-pull-search-icon {
+    inset-inline-start: 13px;
+    color: var(--color-icon-secondary);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noda-pull-search,
+  .noda-pull-search-row,
+  .noda-pull-search-icon {
+    transition: none;
+  }
+  .noda-pull-search-shadow {
+    scale: 1;
+    transition: opacity var(--duration-medium);
+  }
+}

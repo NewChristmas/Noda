@@ -313,6 +313,11 @@ export const ru: Messages = {
   'link.newTab': '(откроется в новой вкладке)',
 
   'listView.moved': 'Перемещено на место {index} из {total}',
+  'listView.others': 'Остальные',
+  'listView.pin': 'Закрепить {row}',
+  'listView.pinned': 'Закреплено',
+  'listView.unpin': 'Открепить {row}',
+  'listView.unpinned': 'Откреплено',
 
   'map.bearing': 'Повернуть карту на север',
   'map.dataFrom': 'Данные:',

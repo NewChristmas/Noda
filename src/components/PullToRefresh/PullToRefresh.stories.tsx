@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Avatar, type AvatarColor } from '../Avatar/Avatar';
 import { PullToRefresh, PullToRefreshIndicator, type PullToRefreshProps } from './PullToRefresh';
 
@@ -62,7 +63,11 @@ function Inbox(args: Partial<PullToRefreshProps>) {
                 <span className="truncate text-p3 text-secondary">{r.text}</span>
               </div>
               {r.fresh && (
-                <span className="ms-auto size-8 shrink-0 rounded-full bg-accent enter-pop" aria-label="New" />
+                <span
+                  role="img"
+                  className="ms-auto size-8 shrink-0 rounded-full bg-accent enter-pop"
+                  aria-label="New"
+                />
               )}
             </li>
           ))}
@@ -84,4 +89,39 @@ export const States: Story = {
       <PullToRefreshIndicator state="refreshing" />
     </div>
   ),
+};
+
+const drag = async (el: Element, distance: number) => {
+  const box = el.getBoundingClientRect();
+  const fire = (type: string, y: number) =>
+    el.dispatchEvent(
+      new TouchEvent(type, {
+        bubbles: true,
+        touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientY: box.top + y })],
+      }),
+    );
+  fire('touchstart', 10);
+  for (let i = 1; i <= 5; i++) {
+    fire('touchmove', 10 + (distance * i) / 5);
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+  fire('touchend', 10 + distance);
+};
+
+export const PullInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  args: { onRefresh: fn(() => new Promise((r) => setTimeout(r, 100))) },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const list = canvasElement.querySelector('[aria-label="Activity"]')!;
+    // A short pull springs back.
+    await drag(list, 30);
+    await expect(args.onRefresh).not.toHaveBeenCalled();
+    await drag(list, 200);
+    await expect(args.onRefresh).toHaveBeenCalledOnce();
+    await expect(c.getByRole('status')).toHaveTextContent('Updating');
+    await waitFor(() => expect(c.getByText('Updated just now')).toBeVisible());
+    await expect(c.getByRole('status')).toBeEmptyDOMElement();
+  },
 };

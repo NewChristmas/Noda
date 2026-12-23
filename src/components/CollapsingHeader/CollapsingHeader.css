@@ -1,0 +1,98 @@
+/* `--collapse` goes from 0 to 1 while the header scrolls away; `--stretch` is the pull past the top of the page, in px. */
+.noda-collapsing-header {
+  --collapse: 0;
+  --stretch: 0px;
+  --title-scale: 1;
+}
+.noda-collapsing-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(56px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 16px 0;
+  /* Only the buttons catch the pointer while the large header is in view. */
+  pointer-events: none;
+  transition: opacity var(--duration-medium) var(--ease-standard);
+}
+.noda-collapsing-header-bar > * {
+  pointer-events: auto;
+}
+.noda-collapsing-header-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  border-bottom: 1px solid var(--border-color-secondary);
+  background-color: var(--background-color-primary);
+  pointer-events: none;
+  transition: opacity var(--duration-medium) var(--ease-standard);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .noda-collapsing-header-surface {
+    background-color: color-mix(in srgb, var(--background-color-primary) 80%, transparent);
+    backdrop-filter: blur(24px) saturate(1.5);
+  }
+}
+.noda-collapsing-header-bar-title {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-medium) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-enter);
+}
+.noda-collapsing-header[data-collapsed] {
+  .noda-collapsing-header-surface {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .noda-collapsing-header-bar-title {
+    opacity: 1;
+    translate: 0;
+  }
+}
+/* The picture may grow above the header when the page is pulled down, but not out of its bottom. */
+.noda-collapsing-header-large {
+  clip-path: inset(-100vh 0 0);
+}
+.noda-collapsing-header-media {
+  position: absolute;
+  inset: calc(-1 * var(--stretch)) 0 0;
+  z-index: -1;
+  /* Scrolls at two thirds of the speed of the page. */
+  translate: 0 calc(var(--collapse) * 33%);
+}
+.noda-collapsing-header-media > :first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Keeps the title and the buttons readable on any picture. */
+.noda-collapsing-header-media::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--noda-neutral-900) 80%, transparent),
+      color-mix(in srgb, var(--noda-neutral-900) 56%, transparent) 40%,
+      transparent 85%
+    ),
+    linear-gradient(to bottom, color-mix(in srgb, var(--noda-neutral-900) 56%, transparent), transparent 112px);
+}
+.noda-collapsing-header-title {
+  opacity: calc(1 - (var(--collapse) - 0.45) * 2.5);
+  scale: var(--title-scale);
+  transform-origin: left bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  .noda-collapsing-header-media,
+  .noda-collapsing-header-bar-title {
+    translate: none;
+  }
+  .noda-collapsing-header-title {
+    scale: none;
+  }
+}

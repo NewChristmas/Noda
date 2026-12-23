@@ -276,6 +276,11 @@ export const en = {
   'link.newTab': '(opens in a new tab)',
 
   'listView.moved': 'Moved to position {index} of {total}',
+  'listView.others': 'Other',
+  'listView.pin': 'Pin {row}',
+  'listView.pinned': 'Pinned',
+  'listView.unpin': 'Unpin {row}',
+  'listView.unpinned': 'Unpinned',
 
   'map.bearing': 'Reset bearing to north',
   'map.dataFrom': 'Data from',

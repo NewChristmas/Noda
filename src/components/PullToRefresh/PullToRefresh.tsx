@@ -1,15 +1,8 @@
-import {
-  useRef,
-  useState,
-  type HTMLAttributes,
-  type PointerEvent,
-  type ReactNode,
-  type TouchEvent,
-  type WheelEvent,
-} from 'react';
+import { useState, type HTMLAttributes, type ReactNode } from 'react';
 import { ArrowDown } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
+import { usePull } from '../../utils/usePull';
 
 export type PullToRefreshState = 'pulling' | 'ready' | 'refreshing';
 
@@ -70,9 +63,6 @@ export interface PullToRefreshProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-// Rubber band: the further you pull, the harder it gets; never past `max`.
-const band = (d: number, max: number) => max * (1 - 1 / ((d * 1.2) / max + 1));
-
 /**
  * The scroll container itself: pull down at the top to refresh. Works with touch, a mouse drag and a trackpad
  * swipe (turn `desktop` off for touch only). `overscroll-behavior-y: contain` keeps the browser's own pull out.
@@ -86,92 +76,33 @@ export function PullToRefresh({
   ...props
 }: PullToRefreshProps) {
   const t = useMessages();
-  const start = useRef<number | null>(null);
-  const travel = useRef(0);
-  const wheelIdle = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [pull, setPull] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const max = threshold * 1.6;
-  const state: PullToRefreshState = refreshing ? 'refreshing' : pull >= threshold ? 'ready' : 'pulling';
-
-  const begin = (y: number, el: HTMLElement) => {
-    if (refreshing || el.scrollTop > 0) return false;
-    start.current = y;
-    setDragging(true);
-    return true;
-  };
-  const move = (y: number) => {
-    if (start.current === null) return;
-    const dy = y - start.current;
-    setPull(dy > 0 ? band(dy, max) : 0);
-  };
-  const release = async (current = pull) => {
-    start.current = null;
-    travel.current = 0;
-    setDragging(false);
-    if (current < threshold) return setPull(0);
+  const refresh = async () => {
     setRefreshing(true);
-    setPull(threshold);
     try {
       await onRefresh();
     } finally {
       setRefreshing(false);
-      setPull(0);
     }
   };
-
-  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    begin(e.touches[0].clientY, e.currentTarget);
-  };
-  const onTouchMove = (e: TouchEvent<HTMLDivElement>) => move(e.touches[0].clientY);
-  const onTouchEnd = () => {
-    if (start.current !== null) release();
-  };
-
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (!desktop || e.pointerType !== 'mouse' || e.button !== 0) return;
-    begin(e.clientY, e.currentTarget);
-  };
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || start.current === null) return;
-    // Capture only once it is clearly a drag, so plain clicks on the rows still land.
-    if (e.clientY - start.current > 4 && !e.currentTarget.hasPointerCapture(e.pointerId))
-      e.currentTarget.setPointerCapture(e.pointerId);
-    move(e.clientY);
-  };
-  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && start.current !== null) release();
-  };
-
-  // Trackpad: a downward swipe at the top scrolls "up" past zero. Collect it as pull and release once the swipe stops.
-  const onWheel = (e: WheelEvent<HTMLDivElement>) => {
-    if (!desktop || refreshing || e.ctrlKey || e.currentTarget.scrollTop > 0) return;
-    if (e.deltaY >= 0 && travel.current === 0) return;
-    travel.current = Math.max(0, travel.current - e.deltaY);
-    const next = band(travel.current, max);
-    setDragging(true);
-    setPull(next);
-    clearTimeout(wheelIdle.current);
-    wheelIdle.current = setTimeout(() => release(next), 140);
-  };
+  const {
+    pull,
+    isDragging: dragging,
+    handlers,
+  } = usePull({ threshold, desktop, isDisabled: refreshing, onPull: refresh });
+  const state: PullToRefreshState = refreshing ? 'refreshing' : pull >= threshold ? 'ready' : 'pulling';
 
   const offset = refreshing ? threshold : pull;
   const settling = !dragging; // follow the finger 1:1, animate only after release
   return (
     <div
+      role={props['aria-label'] ? 'region' : undefined}
+      // A scrolling area has to be reachable from the keyboard.
+      tabIndex={0}
       {...props}
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
-      onTouchCancel={onTouchEnd}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onWheel={onWheel}
+      {...handlers}
       data-state={offset > 0 ? state : undefined}
-      className={`relative overflow-y-auto overscroll-y-contain ${dragging ? 'select-none' : ''} ${className}`}
+      className={`relative overflow-y-auto overscroll-y-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] ${dragging ? 'select-none' : ''} ${className}`}
     >
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center ${settling ? 'transition-[translate,opacity,scale] duration-(--duration-medium) ease-(--ease-enter) motion-reduce:transition-opacity' : ''}`}

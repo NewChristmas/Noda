@@ -26,6 +26,7 @@ import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { RadioIndicator } from '../Radio/Radio';
 import { cx } from '../../utils/cx';
+import { PinButton, PinnedSections, usePins, usePressAndHold, type PinOptions } from './ListViewPins';
 
 export type ListViewVariant = 'default' | 'secondary';
 
@@ -36,7 +37,7 @@ export interface ListViewReorderEvent {
   target: { key: Key; dropPosition: 'before' | 'after' };
 }
 
-export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'selectionBehavior'> {
+export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | 'selectionBehavior'>, PinOptions {
   /** Figma "Variant": `default` is a bordered card, `secondary` sits on a tinted surface. */
   variant?: ListViewVariant;
   /**
@@ -55,41 +56,57 @@ interface DragState {
   rows: { key: Key; top: number; height: number }[];
 }
 
-interface ReorderContextValue {
+interface RowsContextValue {
   register: (key: Key, el: HTMLElement | null) => void;
-  start: (key: Key, e: ReactPointerEvent) => void;
+  /** Set when rows can be reordered. */
+  startDrag?: (key: Key, e: ReactPointerEvent) => void;
   drag: DragState | null;
+  /** Set when rows can be pinned. */
+  togglePin?: (key: Key, pointerType: string) => void;
+  pinned: ReadonlySet<Key>;
 }
 
-const ReorderContext = createContext<ReorderContextValue | null>(null);
+/** Set only when rows move: reordering or pinning is on. */
+const RowsContext = createContext<RowsContextValue | null>(null);
 
 // Springs as CSS curves: neighbours make way with a small overshoot, the dropped row settles with a larger one.
 const MAKE_WAY = 'transform 320ms cubic-bezier(0.34, 1.3, 0.64, 1)';
 const SETTLE = { duration: 420, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)' };
 const LIFT = 1.03;
+// While a finger holds a row it rises slowly, ready to fly to the pinned rows. Released early, it drops back at once.
+const HOLD_STYLE =
+  'touch-manipulation select-none [-webkit-touch-callout:none] transition-[background-color,scale,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-colors data-holding:z-1 data-holding:scale-103 data-holding:bg-overlay data-holding:shadow-3 data-holding:duration-500 motion-reduce:data-holding:scale-100';
 
 /**
  * Figma List View. `selectionMode` gives "Selection" (none shows no control, single a radio, multiple a checkbox),
- * `selectedKeys` "Selected" and `disabledKeys` "State = disabled". Put `ListView.Item` inside.
+ * `selectedKeys` "Selected" and `disabledKeys` "State = disabled". Put `ListView.Item` inside, each with an `id`.
  */
 export function ListView<T extends object>({
   variant = 'default',
   className = '',
   onReorder,
+  pinnedKeys,
+  defaultPinnedKeys,
+  onPinnedChange,
+  pinnedLabel,
   ...props
 }: ListViewProps<T>) {
   const t = useMessages();
+  const pins = usePins({ pinnedKeys, defaultPinnedKeys, onPinnedChange });
+  const { pinned } = pins;
   const els = useRef(new Map<Key, HTMLElement>());
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
   // Where every row was on screen just before a move; the next layout animates each row from there.
-  const flip = useRef<{ tops: Map<Key, number>; lifted?: Key } | null>(null);
+  const flip = useRef<{ tops: Map<Key, number>; lifted?: Key; focus?: { preventScroll: boolean } } | null>(null);
   const [message, setMessage] = useState('');
 
   const order = () =>
     [...els.current.entries()]
       .map(([key, el]) => ({ key, el, rect: el.getBoundingClientRect() }))
       .sort((a, b) => a.rect.top - b.rect.top);
+  // A row is reordered among its own: pinned rows among the pinned ones.
+  const orderWith = (key: Key) => order().filter((row) => pinned.has(row.key) === pinned.has(key));
 
   const snapshot = (lifted?: Key) => {
     flip.current = { tops: new Map(order().map(({ key, rect }) => [key, rect.top])), lifted };
@@ -103,12 +120,12 @@ export function ListView<T extends object>({
     },
     [onReorder, t],
   );
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `order` and `snapshot` only read refs and the DOM, so they never go stale.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `orderWith` and `snapshot` read refs, the DOM and `pinned`, which is listed.
   const start = useCallback(
     (key: Key, e: ReactPointerEvent) => {
       if (e.button !== 0) return;
       e.preventDefault();
-      const rows = order().map(({ key: k, rect }) => ({ key: k, top: rect.top, height: rect.height }));
+      const rows = orderWith(key).map(({ key: k, rect }) => ({ key: k, top: rect.top, height: rect.height }));
       const from = rows.findIndex((r) => r.key === key);
       if (from < 0) return;
       const startY = e.clientY;
@@ -142,13 +159,16 @@ export function ListView<T extends object>({
       window.addEventListener('pointerup', end);
       window.addEventListener('pointercancel', end);
     },
-    [commit],
+    [commit, pinned],
   );
 
-  useLayoutEffect(() => {
+  const play = () => {
     const f = flip.current;
     if (!f) return;
     flip.current = null;
+    // A row that changes its section is a new element: give the focus back before measuring, as it may scroll.
+    if (f.focus && f.lifted !== undefined)
+      els.current.get(f.lifted)?.querySelector<HTMLElement>('[data-pin]')?.focus(f.focus);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const [key, el] of els.current) {
       const before = f.tops.get(key);
@@ -156,22 +176,45 @@ export function ListView<T extends object>({
       const delta = before - el.getBoundingClientRect().top;
       const lifted = key === f.lifted;
       if (reduce || (!delta && !lifted)) continue;
-      el.animate(
-        [
-          { transform: `translateY(${delta}px) scale(${lifted ? LIFT : 1})`, zIndex: lifted ? 1 : 0 },
-          { transform: 'none', zIndex: lifted ? 1 : 0 },
-        ],
-        { ...SETTLE, duration: lifted ? SETTLE.duration : 320 },
-      );
+      const from = `translateY(${delta}px)`;
+      if (lifted) {
+        // Opaque on its way: it passes over other rows.
+        const surface = { backgroundColor: 'var(--background-color-overlay)', zIndex: 1 };
+        el.animate(
+          [
+            { transform: `${from} scale(${LIFT})`, boxShadow: 'var(--shadow-3)', ...surface },
+            { ...surface, offset: 0.8 },
+            { transform: 'none', zIndex: 1 },
+          ],
+          SETTLE,
+        );
+      } else el.animate([{ transform: from }, { transform: 'none' }], { ...SETTLE, duration: 320 });
     }
+  };
+  // React Aria puts changed rows on the page in a render of its own, right after this one and before the browser paints.
+  useLayoutEffect(() => {
+    if (flip.current) queueMicrotask(play);
   });
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `snapshot` only reads refs and the DOM, so it never goes stale.
+  const togglePin = useCallback(
+    (key: Key, pointerType: string) => {
+      snapshot(key);
+      // Only the keyboard follows the row out of view; a finger or a mouse stays where it is.
+      if (flip.current && pointerType !== 'hold') flip.current.focus = { preventScroll: pointerType !== 'keyboard' };
+      setMessage(t(pinned.has(key) ? 'listView.unpinned' : 'listView.pinned'));
+      pins.toggle(key);
+    },
+    [pins.toggle, pinned, t],
+  );
 
   const onKeyDownCapture = (e: KeyboardEvent) => {
     if (!onReorder || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-reorder-key]');
-    const rows = order();
-    const from = rows.findIndex((r) => r.el === el);
-    if (from < 0) return;
+    const row = order().find((r) => r.el === el);
+    if (!row) return;
+    const rows = orderWith(row.key);
+    const from = rows.findIndex((r) => r.key === row.key);
     e.preventDefault();
     e.stopPropagation();
     const to = Math.min(Math.max(from + (e.key === 'ArrowUp' ? -1 : 1), 0), rows.length - 1);
@@ -180,37 +223,49 @@ export function ListView<T extends object>({
     commit(rows[from].key, from, to, rows);
   };
 
-  const ctx = useMemo<ReorderContextValue>(
+  const movesRows = !!onReorder || pins.isOn;
+  const ctx = useMemo<RowsContextValue>(
     () => ({
       register: (key, el) => {
         if (el) els.current.set(key, el);
         else els.current.delete(key);
       },
-      start,
+      startDrag: onReorder ? start : undefined,
       drag,
+      togglePin: pins.isOn ? togglePin : undefined,
+      pinned,
     }),
-    [start, drag],
+    [onReorder, start, drag, pins.isOn, togglePin, pinned],
   );
 
   return (
-    <ReorderContext.Provider value={onReorder ? ctx : null}>
+    <RowsContext.Provider value={movesRows ? ctx : null}>
       <div className="contents" onKeyDownCapture={onKeyDownCapture}>
         <GridList
           {...props}
+          items={pins.isOn ? undefined : props.items}
           selectionBehavior="toggle"
           className={`flex flex-col p-4 outline-none ${
             variant === 'default'
               ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary'
               : 'rounded-(--shape-list-view-container) bg-secondary'
           } ${className}`}
-        />
+        >
+          {pins.isOn ? (
+            <PinnedSections items={props.items} dependencies={props.dependencies} pinned={pinned} label={pinnedLabel}>
+              {props.children}
+            </PinnedSections>
+          ) : (
+            props.children
+          )}
+        </GridList>
       </div>
-      {onReorder && (
+      {movesRows && (
         <span role="status" className="sr-only">
           {message}
         </span>
       )}
-    </ReorderContext.Provider>
+    </RowsContext.Provider>
   );
 }
 
@@ -221,13 +276,18 @@ export type ListViewItemProps = Omit<GridListItemProps, 'children' | 'className'
 };
 
 function Item({ className = '', children, ...props }: ListViewItemProps) {
-  const reorder = useContext(ReorderContext);
+  const rows = useContext(RowsContext);
   const key = props.id ?? (typeof children === 'string' ? children : undefined);
-  const drag = reorder?.drag;
+  const drag = rows?.drag;
+  const canReorder = !!rows?.startDrag;
+  const canPin = !!rows?.togglePin && key !== undefined;
+  const isPinned = canPin && rows.pinned.has(key);
+  const textValue = props.textValue ?? (typeof children === 'string' ? children : undefined);
+  const hold = usePressAndHold(canPin && !props.isDisabled ? () => rows.togglePin?.(key, 'hold') : undefined);
   let style: CSSProperties | undefined;
   let lifted = false;
-  if (drag && key !== undefined) {
-    const i = drag.rows.findIndex((r) => r.key === key);
+  const i = drag ? drag.rows.findIndex((r) => r.key === key) : -1;
+  if (drag && i >= 0) {
     const h = drag.rows[drag.from].height;
     if (key === drag.key) {
       lifted = true;
@@ -240,18 +300,21 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
   return (
     <GridListItem
       {...props}
-      ref={reorder && key !== undefined ? (el: HTMLDivElement | null) => reorder.register(key, el) : undefined}
-      data-reorder-key={reorder ? String(key) : undefined}
+      {...hold.handlers}
+      ref={rows && key !== undefined ? (el: HTMLDivElement | null) => rows.register(key, el) : undefined}
+      data-reorder-key={canReorder ? String(key) : undefined}
+      data-holding={hold.isHolding || undefined}
       data-lifted={lifted || undefined}
       style={style}
-      textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
+      textValue={textValue}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
         cx(
           'group relative grid cursor-default items-center gap-x-12 rounded-(--shape-list-view-item-container) px-12 py-8 outline-none',
-          reorder ? 'grid-cols-[auto_auto_1fr_auto_auto] pe-4' : 'grid-cols-[auto_auto_1fr_auto]',
+          canReorder || canPin ? 'grid-cols-[auto_auto_1fr_auto_auto] pe-4' : 'grid-cols-[auto_auto_1fr_auto]',
+          canPin && HOLD_STYLE,
           'data-lifted:bg-overlay data-lifted:shadow-[0_8px_18px_rgb(0_0_0/0.16)] data-lifted:after:hidden',
           'after:pointer-events-none after:absolute after:inset-x-12 after:bottom-0 after:h-px after:bg-(--border-color-secondary) last:after:hidden data-selected:after:hidden has-[+[data-selected]]:after:hidden',
-          'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+          !canPin && 'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
           isSelected && !isDisabled ? 'bg-state-selected' : '',
@@ -272,19 +335,31 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
             </span>
           )}
           {children}
-          {reorder && key !== undefined && (
-            <span
-              aria-hidden
-              onPointerDown={(e) => {
-                e.stopPropagation();
-                reorder.start(key, e);
-              }}
-              className={cx(
-                'col-start-5 row-span-2 row-start-1 -my-4 flex size-36 cursor-grab touch-none items-center justify-center rounded-full transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
-                lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary',
+          {(canReorder || canPin) && key !== undefined && (
+            <span className="col-start-5 row-span-2 row-start-1 -my-4 flex items-center">
+              {canPin && (
+                <PinButton
+                  isPinned={isPinned}
+                  rowName={textValue}
+                  isDisabled={isDisabled}
+                  onPress={(e) => rows?.togglePin?.(key, e.pointerType)}
+                />
               )}
-            >
-              <DotsSixVertical />
+              {canReorder && (
+                <span
+                  aria-hidden
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    rows?.startDrag?.(key, e);
+                  }}
+                  className={cx(
+                    'flex size-36 cursor-grab touch-none items-center justify-center rounded-full transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
+                    lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary',
+                  )}
+                >
+                  <DotsSixVertical />
+                </span>
+              )}
             </span>
           )}
         </>

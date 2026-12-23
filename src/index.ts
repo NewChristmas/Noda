@@ -633,6 +633,8 @@ export {
   type PullToRefreshIndicatorProps,
   type PullToRefreshState,
 } from './components/PullToRefresh/PullToRefresh';
+export { PullToSearch, type PullToSearchProps } from './components/PullToSearch/PullToSearch';
+export { CollapsingHeader, type CollapsingHeaderProps } from './components/CollapsingHeader/CollapsingHeader';
 export {
   ResponsiveDialog,
   useIsDesktop,

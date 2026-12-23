@@ -1,0 +1,97 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './CollapsingHeader.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Collapsing Header"
+  description="A large header that turns into a slim bar as the page scrolls."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Large header**: an eyebrow and a title, over a picture or on the plain page. Or your own header.
+2. **Bar**: back button, title and actions. It stays on top while the page scrolls.
+3. **Page**: the children. The component wraps the page, so the bar knows where it ends.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Bar', ['bg/primary', 'border/secondary'], '80 % with a blur, so the page shows through as soft colour'],
+  ['Title in the bar', 'text/primary', 'Paragraph/P1 · Medium, one line'],
+  ['Large title', 'text/primary', 'Header/H2; dark theme over a picture'],
+  ['Eyebrow', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Header with a picture', '—', '280 px, `height`; grows with a long title'],
+  ['Bar', '—', '56 px plus the safe area of the phone'],
+  ['Side padding', 'spacing/16', '16 px'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="The picture scrolls slower than the page and the large title fades. A little before the header is gone the bar fills in and the small title rises into it. Where the browser lets a page be pulled past its top, the picture stretches and the title grows a little. With reduced motion only the fades stay." />
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- On a phone screen about one thing with a long page under it: a trip, a product, an account.
+- For a short page, or a page of a desktop app, use [Page Header](?path=/docs/layout-page-header--docs).
+
+</Section>
+
+<Section title="Without a picture" description="Leave out `media` and the header is a large title on the page.">
+
+<Frame of={Stories.WithoutMedia} />
+
+</Section>
+
+<Section title="Your own header" description="`header` takes any header: a Home Header, a Page Header. It scrolls away as it is, and the bar appears in its place. `barTitle` keeps what matters most in view, such as the balance.">
+
+<Frame of={Stories.HomeScreen} />
+
+</Section>
+
+<Section title="Where it scrolls" description="Put it first in the scrolling container, or in the page when the window scrolls. A parent with `overflow: hidden` in between stops the bar from staying on top." />
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers">
+
+- The large title is the `h1` of the page. The title in the bar is a copy for the eyes and is hidden from screen readers.
+- With your own `header`, put the `h1` in it.
+- With your own `header`, the hidden bar and its buttons are out of reach until it appears.
+- `backLabel` says where the back button leads: “Back to trips”.
+- The picture is decorative and hidden from screen readers.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
