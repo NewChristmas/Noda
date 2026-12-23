@@ -1,6 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
 import type { ModalOverlayProps } from 'react-aria-components';
-import { Modal, ModalBody, ModalFooter, ModalHeader } from '../Modal/Modal';
+import { Modal, ModalBody, ModalFooter, ModalHeader, type ModalSize } from '../Modal/Modal';
 import { Sheet } from '../Sheet/Sheet';
 
 // Sheets are for phones: a narrow screen with a touch pointer. A narrow desktop window (or a docs preview) keeps the desktop container.
@@ -23,20 +23,29 @@ export interface ResponsiveDialogProps extends Omit<ModalOverlayProps, 'children
   /** Figma "Title". */
   title: ReactNode;
   description?: ReactNode;
+  /** Width of the Modal from 768 px: `sm` 400 for one field or a code, `md` 560, `lg` 720. */
+  size?: ModalSize;
   children?: ReactNode;
   /** Buttons, primary last. On a phone they stack full width at the bottom of the sheet. */
   footer?: ReactNode;
 }
 
 /**
- * Figma Responsive Dialog pattern: one content, two containers. From 768 px a Modal md, below it a Sheet attached with
+ * Figma Responsive Dialog pattern: one content, two containers. From 768 px a Modal (`size`, md by default), below it a Sheet attached with
  * `Detent = fit`. Use it for short tasks that must work on both: confirm, rename, pick one option.
  */
-export function ResponsiveDialog({ title, description, children, footer, ...props }: ResponsiveDialogProps) {
+export function ResponsiveDialog({
+  title,
+  description,
+  size = 'md',
+  children,
+  footer,
+  ...props
+}: ResponsiveDialogProps) {
   const desktop = useIsDesktop();
   if (desktop) {
     return (
-      <Modal size="md" {...props}>
+      <Modal size={size} {...props}>
         <ModalHeader description={description}>{title}</ModalHeader>
         <ModalBody>{children}</ModalBody>
         {footer && <ModalFooter>{footer}</ModalFooter>}

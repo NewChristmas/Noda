@@ -100,3 +100,26 @@ export const WithIcons: Story = {
 };
 
 export const Disabled: Story = { ...Playground, args: { isDisabled: true } };
+
+/** In a row that hugs its content the segments stay equal and every label keeps the side padding. */
+export const SidePaddingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="flex">
+      <div>
+        <SegmentedControl aria-label="Direction" defaultSelectedKey="in">
+          <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+          <SegmentedControl.Item value="in">Money received</SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const items = [...canvasElement.querySelectorAll<HTMLElement>('[role="radiogroup"] > label')];
+    await expect(items).toHaveLength(2);
+    const [short, long] = items.map((el) => el.getBoundingClientRect());
+    await expect(Math.abs(short.width - long.width)).toBeLessThan(1);
+    const label = within(items[1]).getByText('Money received').getBoundingClientRect();
+    await expect(label.left - long.left).toBeGreaterThanOrEqual(11.5);
+  },
+};

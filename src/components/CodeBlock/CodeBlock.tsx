@@ -95,7 +95,7 @@ export function CodeBlock({
     <div
       data-highlighted={tokens ? '' : undefined}
       className={cx(
-        'relative overflow-hidden rounded-(--shape-code-block-container) bg-secondary text-primary',
+        'relative overflow-hidden rounded-(--shape-code-block-container) [--pad:4px] [--radius-outer:var(--shape-code-block-container)] bg-secondary text-primary',
         syntaxColors,
         className ?? '',
       )}
@@ -103,7 +103,7 @@ export function CodeBlock({
       {header ? (
         <Header language={language}>{copyButton && copy}</Header>
       ) : (
-        copyButton && <div className="absolute top-4 right-4 z-1 rounded-8 bg-secondary">{copy}</div>
+        copyButton && <div className="absolute top-4 right-4 z-1 nested-radius bg-secondary">{copy}</div>
       )}
       <pre
         tabIndex={0}

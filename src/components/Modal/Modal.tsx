@@ -83,9 +83,9 @@ export function ModalContainer({
   );
 }
 
-/** Content wrapper with Figma padding (24). Pass `role="alertdialog"` for Alert Dialog. */
+/** Content wrapper: 24 around and 24 between the header, the body and the footer. Pass `role="alertdialog"` for Alert Dialog. */
 export function ModalDialog({ className, ...props }: DialogProps) {
-  return <AriaDialog {...props} className={`flex min-h-0 flex-col gap-16 p-24 outline-none ${className ?? ''}`} />;
+  return <AriaDialog {...props} className={`flex min-h-0 flex-col gap-24 p-24 outline-none ${className ?? ''}`} />;
 }
 
 export interface ModalHeaderProps {

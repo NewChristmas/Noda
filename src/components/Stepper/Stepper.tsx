@@ -59,6 +59,8 @@ const indicator: Record<StepperSize, string> = {
   lg: 'size-40 text-p1 [&_svg]:size-18',
 };
 const rowH: Record<StepperSize, string> = { sm: 'h-24', md: 'h-32', lg: 'h-40' };
+// Centres the first line of the label (20 px) on the indicator. With a description, the large size centres both lines.
+const labelOffset: Record<StepperSize, string> = { sm: 'pt-2', md: 'pt-6', lg: 'pt-10' };
 const dot: Record<StepperSize, string> = { sm: 'size-8', md: 'size-10', lg: 'size-12' };
 const tone: Record<StepStatus, string> = {
   complete: 'bg-accent text-on-color',
@@ -108,7 +110,7 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
   return (
     <li
       aria-current={status === 'current' ? 'step' : undefined}
-      className={`group/step flex gap-12 [counter-increment:step] ${vertical ? '' : 'flex-1 items-start last:flex-none'}`}
+      className={`group/step flex [counter-increment:step] ${vertical ? 'gap-12' : 'flex-1 items-start gap-8 last:flex-none'}`}
     >
       <div className={`flex shrink-0 ${vertical ? 'flex-col items-center' : ''}`}>
         <span
@@ -129,7 +131,7 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
         {vertical && <span aria-hidden className={`my-4 min-h-16 w-2 flex-1 ${connector}`} />}
       </div>
       <div
-        className={`flex min-w-0 flex-col ${vertical ? 'break-words' : ''} ${vertical ? 'pb-24 group-last/step:pb-0' : ''}`}
+        className={`flex min-w-0 flex-col ${size === 'lg' && description ? 'pt-1' : labelOffset[size]} ${vertical ? 'break-words' : ''} ${vertical ? 'pb-24 group-last/step:pb-0' : ''}`}
       >
         {href ? (
           <Link href={href} className={titleCn}>
@@ -144,10 +146,10 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
         )}
         {description && <span className="text-p3 text-secondary">{description}</span>}
       </div>
-      {/* Same height as the indicator, so the line is centred on it whatever the description. */}
+      {/* Same height as the indicator, so the line is centred on it whatever the description. 12 px from the label and from the next step. */}
       {!vertical && (
         <span aria-hidden className={`flex min-w-16 flex-1 items-center group-last/step:hidden ${rowH[size]}`}>
-          <span className={`mx-4 h-2 flex-1 ${connector}`} />
+          <span className={`ms-4 me-12 h-2 flex-1 ${connector}`} />
         </span>
       )}
     </li>

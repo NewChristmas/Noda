@@ -73,7 +73,7 @@ export function Drawer({
 /** Figma "Title" · "Close". Same props as `ModalHeader`. */
 export function DrawerHeader(props: ModalHeaderProps) {
   return (
-    <div className="px-24 pt-24 pb-16">
+    <div className="p-24">
       <ModalHeader {...props} />
     </div>
   );

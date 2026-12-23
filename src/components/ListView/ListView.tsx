@@ -309,7 +309,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
       textValue={textValue}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
         cx(
-          'group relative grid cursor-default items-center gap-x-12 rounded-(--shape-list-view-item-container) px-12 py-8 outline-none',
+          'group relative grid cursor-default items-center rounded-(--shape-list-view-item-container) px-12 py-8 outline-none',
           canReorder || canPin ? 'grid-cols-[auto_auto_1fr_auto_auto] pe-4' : 'grid-cols-[auto_auto_1fr_auto]',
           canPin && HOLD_STYLE,
           'data-lifted:bg-overlay data-lifted:shadow-[0_8px_18px_rgb(0_0_0/0.16)] data-lifted:after:hidden',
@@ -325,18 +325,18 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
       {({ selectionMode, isSelected, isHovered, isDisabled }) => (
         <>
           {selectionMode === 'multiple' && (
-            <span className="col-start-1 row-span-2 row-start-1 flex">
+            <span className="col-start-1 row-span-2 row-start-1 me-12 flex">
               <Checkbox slot="selection" size="sm" />
             </span>
           )}
           {selectionMode === 'single' && (
-            <span aria-hidden className="group/radio col-start-1 row-span-2 row-start-1 flex">
+            <span aria-hidden className="group/radio col-start-1 row-span-2 row-start-1 me-12 flex">
               <RadioIndicator size="sm" isSelected={isSelected} isHovered={isHovered} isDisabled={isDisabled} />
             </span>
           )}
           {children}
           {(canReorder || canPin) && key !== undefined && (
-            <span className="col-start-5 row-span-2 row-start-1 -my-4 flex items-center">
+            <span className="col-start-5 row-span-2 row-start-1 -my-4 ms-12 flex items-center">
               {canPin && (
                 <PinButton
                   isPinned={isPinned}
@@ -371,7 +371,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
 /** Figma "Icon": the leading glyph. */
 function Icon({ children }: { children: ReactNode }) {
   return (
-    <span aria-hidden className="col-start-2 row-span-2 row-start-1 flex text-icon-secondary [&_svg]:size-20">
+    <span aria-hidden className="col-start-2 row-span-2 row-start-1 me-12 flex text-icon-secondary [&_svg]:size-20">
       {children}
     </span>
   );
