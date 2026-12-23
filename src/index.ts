@@ -669,6 +669,7 @@ export {
   type QuickActionProps,
   type QuickActionsVariant,
 } from './components/QuickActions/QuickActions';
+export { HomeHeader, type HomeHeaderGlow, type HomeHeaderProps } from './components/HomeHeader/HomeHeader';
 export {
   PaymentCard,
   PaymentCardStack,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconButton, type IconButtonSize, type IconButtonVariant } from './IconButton';
-import { PlusCircle } from 'lucevias';
+import { Bell, PlusCircle } from 'lucevias';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 const plus = <PlusCircle aria-hidden />;
@@ -39,6 +39,10 @@ export const AllVariants: Story = {
 export const Disabled: Story = { args: { isDisabled: true } };
 
 export const Pending: Story = { args: { isPending: true } };
+
+export const WithDot: Story = {
+  args: { variant: 'tertiary', icon: <Bell aria-hidden />, 'aria-label': 'Notifications, 3 new', dot: true },
+};
 
 export const IconButtonInteraction: Story = {
   tags: ['!dev', '!autodocs'],

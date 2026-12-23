@@ -1,0 +1,36 @@
+/* Light that pools at the bottom edge and climbs the sides. The colour is the text colour, so it can be animated; the mask gives the shape. */
+.noda-home-header-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform-origin: bottom;
+  background-image: linear-gradient(currentColor, currentColor);
+  transition: color var(--duration-slow) var(--ease-standard);
+  animation: noda-home-header-glow 0.9s var(--ease-enter) both;
+  /* Many close stops: with fewer, the light visibly starts at a line. */
+  mask-image:
+    linear-gradient(
+      to top,
+      #000 0,
+      rgb(0 0 0 / 0.72) 8%,
+      rgb(0 0 0 / 0.46) 18%,
+      rgb(0 0 0 / 0.24) 30%,
+      rgb(0 0 0 / 0.1) 42%,
+      rgb(0 0 0 / 0.03) 54%,
+      transparent 68%
+    ),
+    radial-gradient(42% 72% at 0 100%, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.26) 36%, rgb(0 0 0 / 0.08) 66%, transparent),
+    radial-gradient(42% 72% at 100% 100%, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.26) 36%, rgb(0 0 0 / 0.08) 66%, transparent);
+}
+@keyframes noda-home-header-glow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noda-home-header-glow {
+    animation: none;
+  }
+}

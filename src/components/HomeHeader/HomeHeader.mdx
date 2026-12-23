@@ -1,0 +1,108 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './HomeHeader.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Home Header"
+  description="The top of an app’s home screen: profile, search and notifications, then the balance and the main actions on a surface lit from below."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Start content**: the Avatar of the person, usually inside a ghost Icon Button that opens the profile.
+2. **Search**: a Search Field in the free width of the row.
+3. **Actions**: one or two Icon Buttons. `dot` on an Icon Button says that something new is waiting.
+4. **Content**: a `plain` Balance Card with Quick Actions inside.
+5. **Glow**: light at the bottom edge, behind everything.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Surface', 'bg/primary', 'shape/sheet/container on the bottom corners'],
+  ['Glow', '—', '`glow`: green, blue, red or neutral, step 300 in the light theme and 400 in the dark one (neutral 500). `glowColor` takes any colour'],
+  ['Quick Actions', 'bg/primary', '64 %, so the light shows through the tiles'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Padding', 'spacing/16', '16 px. The top adds the safe area of the phone when it is larger'],
+  ['Gap between the row and the content', 'spacing/24', '24 px'],
+  ['Gap in the row', 'spacing/8', '8 px'],
+  ['Search', '—', 'Up to 360 px wide'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="On mount the light rises from the bottom edge (0.9 s) while the sparkline draws itself in. A new `glow` changes colour smoothly. With reduced motion the light is there at once." />
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- At the top of the first screen of a wallet, bank or shop app, once per app.
+- On the other screens use a page title with a back button.
+- For a balance in the middle of a page use [Balance Card](?path=/docs/finance-balance-card--docs) on its own.
+
+</Section>
+
+<Section title="Let the light say something" description="Tie `glow` to the balance: green while it grows, red while it falls. Say the same with a Trend Chip, as colour alone is not enough.">
+
+<Frame of={Stories.FollowsTheBalance} />
+
+</Section>
+
+<Section title="Your own colour" description="`glowColor` takes the brand colour. Middle steps work best: very dark colours are lost in the dark theme.">
+
+<Frame of={Stories.BrandColor} />
+
+</Section>
+
+<Section title="Without search" description="Leave out `search` and the buttons stay at the end of the row.">
+
+<Frame of={Stories.WithoutSearch} />
+
+</Section>
+
+<Section title="Dark in both themes" description="Put `data-theme=&quot;dark&quot;` on a wrapper to keep the header dark while the rest of the app is light.">
+
+<Frame of={Stories.AlwaysDark} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers">
+
+- The header is a `<header>`: placed outside `<main>`, it becomes the banner of the page. Use one per page.
+- Name every Icon Button, and say what the dot means: “Notifications, 3 new”.
+- The glow is hidden from screen readers.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

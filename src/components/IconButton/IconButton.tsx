@@ -12,6 +12,8 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children'> {
   size?: IconButtonSize;
   icon: ReactNode;
   'aria-label': string;
+  /** A dot in the corner: something new is waiting. Say it in `aria-label` too: "Notifications, 3 new". */
+  dot?: boolean;
 }
 
 const variants: Record<IconButtonVariant, string> = {
@@ -31,7 +33,7 @@ const sizes: Record<IconButtonSize, { root: string; icon: number }> = {
   lg: { root: 'size-48 [&_svg]:size-24', icon: 24 },
 };
 
-export function IconButton({ variant = 'primary', size = 'md', icon, className, ...props }: IconButtonProps) {
+export function IconButton({ variant = 'primary', size = 'md', icon, dot, className, ...props }: IconButtonProps) {
   const t = useMessages();
   return (
     <AriaButton
@@ -43,6 +45,7 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
+          dot && 'relative',
           cn,
         ),
       )}
@@ -53,7 +56,12 @@ export function IconButton({ variant = 'primary', size = 'md', icon, className, 
             <Spinner size={sizes[size].icon} aria-label={t('common.pending')} />
           </span>
         ) : (
-          icon
+          <>
+            {icon}
+            {dot && (
+              <span aria-hidden className="absolute end-0 top-0 size-10 rounded-full bg-status-danger enter-pop" />
+            )}
+          </>
         )
       }
     </AriaButton>

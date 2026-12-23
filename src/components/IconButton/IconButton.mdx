@@ -15,7 +15,7 @@ export const more = <DotsThree aria-hidden />;
   title="Icon Button"
   description="Icon buttons trigger a compact, well-known action with a single icon and no visible label."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -54,6 +54,14 @@ export const more = <DotsThree aria-hidden />;
 The spinner replaces the icon at the same size (16, 20 or 24 px), the button keeps its box, and repeated presses are blocked. Keep the `aria-label`: the spinner is announced as “Pending”.
 
 <Frame of={Stories.Pending} />
+
+</Section>
+
+<Section title="Something new" description="Set `dot` when something is waiting behind the button, such as unread notifications.">
+
+The dot is 10 px, `bg/status/danger`, in the top corner. It is hidden from screen readers, so say the same in the `aria-label`: “Notifications, 3 new”.
+
+<Frame of={Stories.WithDot} />
 
 </Section>
 
