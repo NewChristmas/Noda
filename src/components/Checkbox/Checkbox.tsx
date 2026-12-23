@@ -35,7 +35,7 @@ export interface CheckboxIndicatorProps {
   isFocusVisible?: boolean;
 }
 
-/** The box with HeroUI motion. Also used by Checkbox Button. Needs a `group/cb` ancestor for the pressed state. */
+/** The animated box. Also used by Checkbox Button. Needs a `group/cb` ancestor for the pressed state. */
 export function CheckboxIndicator({
   size = 'md',
   isSelected,
@@ -63,7 +63,7 @@ export function CheckboxIndicator({
         : 'bg-accent';
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>
-      {/* HeroUI motion: the fill grows in from 70%, the check draws itself, the box shrinks to 95% while pressed. */}
+      {/* Motion: the fill grows in from 70%, the check draws itself, the box shrinks to 95% while pressed. */}
       <span
         className={`relative flex items-center justify-center rounded-(--shape-checkbox-box) border transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard group-data-pressed/cb:scale-95 motion-reduce:transition-none ${s.box} ${box} ${isFocusVisible ? (isInvalid ? `outline-none ${focusRingDanger}` : 'focus-ring') : ''}`}
       >

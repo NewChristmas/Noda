@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { flushSync } from 'react-dom';
+import { toMs } from '../../utils/toMs';
 
 export interface ThemeTransitionOptions {
   /** Where the circle starts: an element (its centre) or a point in viewport pixels. Default: the centre of the screen. */
@@ -44,7 +45,7 @@ export function useThemeTransition() {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
         {
-          duration: duration ?? parseFloat(token('--duration-slower', '500ms')) * 1.2,
+          duration: duration ?? toMs(token('--duration-slower', '500ms')) * 1.2,
           easing: token('--ease-standard', 'ease-in-out'),
           pseudoElement: '::view-transition-new(root)',
         },

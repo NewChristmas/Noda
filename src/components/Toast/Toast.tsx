@@ -128,7 +128,7 @@ function StackItem({
       }
       className={cx(
         'absolute inset-x-0 bottom-0 origin-bottom translate-y-(--yc) scale-(--sc)',
-        'transition-[translate,scale,opacity] duration-(--duration-medium) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
+        'transition-[translate,scale,opacity] duration-(--duration-slow) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
         // Expanded = region hovered or focus inside. Class names are written out in full so Tailwind can see them.
         "before:absolute before:inset-x-0 before:top-full before:h-8 before:content-['']",
         'group-data-hovered/region:translate-y-(--ye) group-data-hovered/region:scale-100 group-has-focus-visible/region:translate-y-(--ye) group-has-focus-visible/region:scale-100',
@@ -220,7 +220,7 @@ export function ToastRegion({
               inverse
                 ? 'bg-inverse text-inverse'
                 : 'bg-overlay text-primary dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
-              'transition-[opacity,translate] duration-(--duration-medium) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
+              'transition-[opacity,translate] duration-(--duration-slow) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
               'data-focus-visible:focus-ring',
             )}
           >
