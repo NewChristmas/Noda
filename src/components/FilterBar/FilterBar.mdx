@@ -1,0 +1,125 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './FilterBar.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Filter Bar"
+  description="Narrows a list or a table: search, filters with their options, and the picked options with a way to clear them."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Search**: a Search Field, optional.
+2. **Controls**: what always stays in view, such as a Segmented Control.
+3. **Filters**: a button per filter that opens its options. The badge shows how many are picked.
+4. **Actions**: at the end of the row.
+5. **Picked options**: tags with a remove button, and “Clear all”. Shown only when something is picked.
+
+</Section>
+
+<Section title="Tokens & specs" description="The parts are Noda components and keep their own tokens.">
+
+<TokenTable rows={[
+  ['Filter', 'border/strong', 'Button `outline`, Badge `accent`'],
+  ['List of options', 'bg/overlay', 'Popover with a List Box'],
+  ['Picked options', 'bg/secondary', 'Tag Group'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Gap in a row', 'spacing/8', '8 px; the row wraps when there is no room'],
+  ['Gap between rows', 'spacing/12', '12 px'],
+  ['Search', '—', 'From 200 to 320 px wide'],
+  ['Compact layout', '—', 'On screens narrower than 768 px, or with `isCompact`'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Above a list or a table that people narrow down by several properties.
+- For one property with two to four values use [Segmented Control](?path=/docs/navigation-segmented-control--docs) alone.
+- Put the filters people use most first. Keep the labels to one word: “Status”, “Category”.
+
+</Section>
+
+<Section title="With a table" description="Filter Bar holds the choice, your code filters the rows. Pass it to the `toolbar` of [Data Grid](?path=/docs/data-display-data-grid--docs).">
+
+`value` has the ids of the picked options by filter: `{ status: ['pending', 'failed'] }`. A filter with nothing picked is left out, so `{}` means no filters. Usually the options of one filter add up (pending **or** failed), and the filters narrow each other (status **and** category).
+
+<Frame of={Stories.WithDataGrid} />
+
+</Section>
+
+<Section title="One option or several" description="By default people pick several options and the list stays open. With `selectionMode` set to `single` the list closes after a choice, and choosing the same option again clears it.">
+
+<Frame of={Stories.Empty} />
+
+</Section>
+
+<Section title="More controls" description="Children stay in view on every screen. Actions sit at the end.">
+
+<Frame of={Stories.WithControls} />
+
+</Section>
+
+<Section title="Phones" description="The filters move behind one button that opens a Sheet. Each choice applies at once, and the button below shows how many items are left when you pass `resultCount`.">
+
+<Frame of={Stories.Compact} />
+
+</Section>
+
+<Section title="Nothing found" description="Show an [Empty State](?path=/docs/feedback-empty-state--docs) with a button that clears the search and the filters. “Clear all” in the bar leaves the search as it is.">
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Enter / Space', 'Opens a filter; in the list picks an option'],
+  ['↑ / ↓', 'Moves between options'],
+  ['Escape', 'Closes the list and keeps the choice'],
+  ['← / →', 'Moves between picked options'],
+  ['Delete / Backspace', 'Removes the focused picked option'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The bar is a group named “Filters”. Set `aria-label` to say what it filters: “Payment filters”.
+- A filter button says how many options are picked.
+- Pass `resultCount` to have the number of results announced when it changes.
+- When the last picked option is removed, the focus moves to the first filter.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

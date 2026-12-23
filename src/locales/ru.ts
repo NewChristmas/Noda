@@ -223,6 +223,8 @@ export const ru: Messages = {
   'datePicker.chooseDate': 'Выбрать дату',
   'datePicker.period': 'Период',
 
+  'descriptionList.copy': 'Копировать: {name}',
+
   'emojiPicker.activities': 'Активности',
   'emojiPicker.animals': 'Животные',
   'emojiPicker.categories': 'Категории эмодзи',
@@ -248,6 +250,22 @@ export const ru: Messages = {
   'emojiPicker.toneMediumDark': 'умеренно тёмный тон кожи',
   'emojiPicker.toneMediumLight': 'умеренно светлый тон кожи',
   'emojiPicker.travel': 'Путешествия',
+
+  'filterBar.active': 'Выбранные фильтры',
+  'filterBar.clear': 'Сбросить всё',
+  'filterBar.label': 'Фильтры',
+  'filterBar.results': {
+    one: '{count} результат',
+    few: '{count} результата',
+    many: '{count} результатов',
+    other: '{count} результата',
+  },
+  'filterBar.show': {
+    one: 'Показать {count} результат',
+    few: 'Показать {count} результата',
+    many: 'Показать {count} результатов',
+    other: 'Показать {count} результата',
+  },
 
   'floatingToc.heading': 'Содержание',
   'floatingToc.label': 'Оглавление',
@@ -334,6 +352,8 @@ export const ru: Messages = {
   'mostActiveDaysCard.title': 'Самые активные дни',
 
   'pageDots.label': 'Страницы',
+
+  'pageHeader.back': 'Назад',
 
   'pagination.label': 'Страницы',
   'pagination.next': 'Следующая страница',

@@ -5,6 +5,7 @@ import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { highlight } from './highlight';
 import { cx } from '../../utils/cx';
+import { useCopy } from '../../utils/useCopy';
 
 export { preloadLanguage, resolveLanguage, type CodeLanguage } from './highlight';
 
@@ -34,13 +35,8 @@ export interface CodeBlockCopyButtonProps {
 
 function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
   const t = useMessages();
-  const [copied, setCopied] = useState(false);
+  const [copied, copy] = useCopy();
   const shown = isCopied ?? copied;
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(t);
-  }, [copied]);
   return (
     <>
       <IconButton
@@ -48,12 +44,7 @@ function CopyButton({ code, isCopied }: CodeBlockCopyButtonProps) {
         size="sm"
         aria-label={t('codeBlock.copy')}
         icon={shown ? <Check aria-hidden /> : <Copy aria-hidden />}
-        onPress={() =>
-          navigator.clipboard?.writeText(code).then(
-            () => setCopied(true),
-            () => {},
-          )
-        }
+        onPress={() => copy(code)}
       />
       <span role="status" className="sr-only">
         {shown ? t('common.copied') : ''}

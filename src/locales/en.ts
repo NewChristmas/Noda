@@ -206,6 +206,8 @@ export const en = {
   'datePicker.chooseDate': 'Choose date',
   'datePicker.period': 'Period',
 
+  'descriptionList.copy': 'Copy: {name}',
+
   'emojiPicker.activities': 'Activities',
   'emojiPicker.animals': 'Animals',
   'emojiPicker.categories': 'Emoji categories',
@@ -231,6 +233,12 @@ export const en = {
   'emojiPicker.toneMediumDark': 'medium-dark skin tone',
   'emojiPicker.toneMediumLight': 'medium-light skin tone',
   'emojiPicker.travel': 'Travel',
+
+  'filterBar.active': 'Active filters',
+  'filterBar.clear': 'Clear all',
+  'filterBar.label': 'Filters',
+  'filterBar.results': { one: '{count} result', other: '{count} results' },
+  'filterBar.show': { one: 'Show {count} result', other: 'Show {count} results' },
 
   'floatingToc.heading': 'Contents',
   'floatingToc.label': 'Table of contents',
@@ -308,6 +316,8 @@ export const en = {
   'mostActiveDaysCard.title': 'Most active days',
 
   'pageDots.label': 'Pages',
+
+  'pageHeader.back': 'Back',
 
   'pagination.label': 'Pagination',
   'pagination.next': 'Next page',

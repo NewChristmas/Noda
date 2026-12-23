@@ -698,3 +698,26 @@ export { CursorFollow, type CursorFollowProps, type CursorFollowVariant } from '
 export { TextLoop, type TextLoopProps } from './components/TextLoop/TextLoop';
 export { useLoop } from './components/TextLoop/useLoop';
 export { GlowFrame, type GlowFrameProps, type GlowFrameIntensity } from './components/GlowFrame/GlowFrame';
+// Page structure.
+export { PageHeader, type PageHeaderProps, type PageHeaderSize } from './components/PageHeader/PageHeader';
+export {
+  Section,
+  SectionHeader,
+  type SectionHeaderProps,
+  type SectionProps,
+  type SectionVariant,
+} from './components/SectionHeader/SectionHeader';
+export {
+  DescriptionList,
+  type DescriptionListAlign,
+  type DescriptionListItemProps,
+  type DescriptionListOrientation,
+  type DescriptionListProps,
+} from './components/DescriptionList/DescriptionList';
+export {
+  FilterBar,
+  type FilterBarFilter,
+  type FilterBarOption,
+  type FilterBarProps,
+  type FilterBarValue,
+} from './components/FilterBar/FilterBar';
