@@ -2,6 +2,8 @@
 
 Run `npx changeset` to describe a change; `npx changeset version` bumps the version and changelog.
 
+To release, merge the version bump into `main`, then on `main` run `npm run release`: it publishes to npm, tags the commit (`v0.4.0`) and pushes the tag. The tag starts the Site workflow, which moves nodaui.com to the new version once npm serves it.
+
 ## How to write a changeset
 
 One sentence per change, in plain words: what changed and where you see it.

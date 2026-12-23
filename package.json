@@ -79,6 +79,7 @@
     "test:watch": "vitest",
     "build": "vite build && node scripts/server-entries.mjs && tsc -p tsconfig.build.json && node scripts/ai-docs.mjs",
     "changeset": "changeset",
+    "release": "npm publish && git tag -a v$npm_package_version -m \"noda-ui $npm_package_version\" && git push origin v$npm_package_version",
     "test:visual": "playwright test",
     "tokens:check": "node scripts/tokens-check.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
