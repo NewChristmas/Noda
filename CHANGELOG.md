@@ -1,5 +1,28 @@
 # noda-ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 98d5723: Surfaces appear more calmly; leaving is as quick as before.
+  
+  - Modal, Alert Dialog, Sheet and Drawer open in 500 ms (was 200).
+  - Popover and everything built on it (Menu, Dropdown, Select, Combo Box, pickers) opens in 300 ms (was 100).
+  - Toast, Alert and Notification appear in 300 ms (was 200).
+  - Tooltip opens, closes and glides in 200 ms (was 100).
+  - Tooltip, Tree rows and the theme switch animate in production builds again: a minified duration (`.2s`) was read as 0.2 ms.
+  - With reduced motion Sheet and Drawer fade in 100 ms (was 200).
+  - `enter-rise` and `enter-pop` take their duration from `--enter-duration` when it is set.
+- 89f18e9: - List View: people can pin rows. `defaultPinnedKeys`, or `pinnedKeys` with `onPinnedChange`, adds a pin button to every row and a “Pinned” section at the top; on a touch screen press and hold does the same. The row flies to its new place.
+  - New `PullToSearch`: a list with a search hidden above it. Pull down and a drop spreads into a search field; `/` and a button open it from the keyboard.
+  - New `CollapsingHeader`: a large header, with or without a picture, that turns into a slim bar as the page scrolls. `header` collapses your own header, such as a Home Header.
+  - Pull to Refresh: the list can be reached and scrolled from the keyboard, and with `aria-label` it is a named region.
+
+### Patch Changes
+
+- 13bd5cc: - Toast: toasts sit above the buttons in the footer of an open Sheet or Drawer, the filters of Filter Bar on a phone included, instead of covering them.
+  - Sheet: two buttons in `Sheet.Footer` are 8 px apart; before, they touched.
+
 ## 0.4.0
 
 ### Minor Changes
