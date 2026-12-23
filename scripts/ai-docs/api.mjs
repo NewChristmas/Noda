@@ -2,12 +2,23 @@
  * Reads the public API from the code itself, through the TypeScript type checker: every export of every entry, the
  * props of each component with their types, defaults and JSDoc, its dotted parts (`Tabs.List`) and the types they use.
  */
-import { relative, resolve } from 'node:path';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { API, NodeBuilderFlags, SignatureKind, SymbolFlags } from 'typescript/unstable/sync';
 import { SyntaxKind } from 'typescript/unstable/ast';
 
 export const root = resolve(import.meta.dirname, '../..');
 const src = `${resolve(root, 'src')}/`;
+// On macOS the TypeScript API can give paths in lower case (the disk ignores case), so compare paths without it
+// and take folder names from the disk.
+const lower = (path) => String(path ?? '').toLowerCase();
+const componentsDir = lower(`${src}components/`);
+const componentFolder = new Map(readdirSync(`${src}components`).map((name) => [name.toLowerCase(), name]));
+/** `Input` for any file inside src/components/Input, whatever the case of the path; otherwise undefined. */
+const componentFolderOf = (path) =>
+  lower(path).startsWith(componentsDir)
+    ? componentFolder.get(lower(path).slice(componentsDir.length).split('/')[0])
+    : undefined;
 
 /** Published import path → source file. The locales are plain data and are described in the guide instead. */
 const entries = {
@@ -38,7 +49,7 @@ const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 export function readApi(project) {
   const { checker, program } = project;
   const typeText = (type) => oneLine(checker.typeToString(type, undefined, NodeBuilderFlags.NoTruncation));
-  const inSource = (path) => String(path ?? '').startsWith(src);
+  const inSource = (path) => lower(path).startsWith(lower(src));
 
   /** `'sm' | 'md'` instead of `ButtonSize | undefined`: the values themselves are what a reader needs. */
   function propType(type, symbol) {
@@ -126,7 +137,7 @@ export function readApi(project) {
   // Every named type declared in the components, to print the shape of `options: SelectOption[]`.
   const types = new Map();
   for (const file of program.getSourceFileNames()) {
-    if (!file.startsWith(`${src}components/`) || /\.(stories|test)\.tsx?$/.test(file)) continue;
+    if (!componentFolderOf(file) || /\.(stories|test)\.tsx?$/.test(file)) continue;
     for (const node of program.getSourceFile(file).statements) {
       if (node.kind === SyntaxKind.InterfaceDeclaration || node.kind === SyntaxKind.TypeAliasDeclaration)
         types.set(node.name.text, { node, file });
@@ -152,8 +163,7 @@ export function readApi(project) {
   function folderOf(symbol) {
     let folder;
     for (let step = symbol; step; step = step.flags & SymbolFlags.Alias && checker.getImmediateAliasedSymbol(step))
-      for (const { path } of step.declarations)
-        if (path.startsWith(`${src}components/`)) folder = relative(`${src}components`, path).split('/')[0];
+      for (const { path } of step.declarations) folder = componentFolderOf(path) ?? folder;
     return folder;
   }
   const callOf = (symbol) => {
