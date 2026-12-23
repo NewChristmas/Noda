@@ -150,8 +150,10 @@ Props use the names from the Figma "Figma property → Code" tables (`Variant=pr
 The package brings documentation for AI assistants, generated from the code of the installed version: every component with its props, values and examples, plus all icon and token names. Point your assistant to it once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
 
 ```md
-The UI is built with noda-ui. Before writing UI code, read node_modules/noda-ui/dist/llms.txt,
-then the file of every component you use. Don't use components, props or icons that are not listed there.
+The UI is built with noda-ui. Before writing UI code, read
+node_modules/noda-ui/dist/llms.txt, then the file of every
+component you use. Don't use components, props or icons
+that are not listed there.
 ```
 
 Tools can read the same data from `noda-ui/components.json`.
