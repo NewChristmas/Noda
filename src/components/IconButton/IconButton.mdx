@@ -15,7 +15,7 @@ export const more = <DotsThree aria-hidden />;
   title="Icon Button"
   description="Icon buttons trigger a compact, well-known action with a single icon and no visible label."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -23,7 +23,7 @@ export const more = <DotsThree aria-hidden />;
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="IconButton has the same seven variants and tokens as Button.">
+<Section title="Tokens & specs" description="IconButton has the variants and tokens of Button, plus `glass`.">
 
 <TokenTable rows={[
   ['primary', ['bg/accent', 'text/on-color'], 'Hover bg/state/accent-hover, pressed bg/state/accent-pressed'],
@@ -33,6 +33,7 @@ export const more = <DotsThree aria-hidden />;
   ['ghost', 'text/primary', 'State layer on hover and pressed'],
   ['danger', ['bg/status/danger', 'text/on-color'], 'Hover bg/state/danger-hover, pressed bg/state/danger-pressed'],
   ['danger-soft', ['bg/status/danger-subtle', 'text/status/danger'], 'State layer on hover and pressed'],
+  ['glass', ['neutral/50', 'text/primary'], '12 % in the dark theme, 56 % in the light one, over a 16 px blur. For colourful surfaces only'],
   ['Focus ring', 'border/focus', '2 px ring with a 2 px gap, on keyboard focus only'],
 ]} />
 
@@ -54,6 +55,14 @@ export const more = <DotsThree aria-hidden />;
 The spinner replaces the icon at the same size (16, 20 or 24 px), the button keeps its box, and repeated presses are blocked. Keep the `aria-label`: the spinner is announced as “Pending”.
 
 <Frame of={Stories.Pending} />
+
+</Section>
+
+<Section title="Something new" description="Set `dot` when something is waiting behind the button, such as unread notifications.">
+
+The dot is 10 px, `bg/status/danger`, in the top corner. It is hidden from screen readers, so say the same in the `aria-label`: “Notifications, 3 new”.
+
+<Frame of={Stories.WithDot} />
 
 </Section>
 
@@ -87,6 +96,7 @@ Icon → `icon`, Variant → `variant`, Size → `size`, State → `isDisabled`,
 | `secondary`, `tertiary` | Grouped controls that need a visible boundary |
 | `outline` | Icon buttons on images or colored surfaces |
 | `primary` | The single main action, such as a floating create button |
+| `glass` | On a photo or an animated background, such as a [Home Header](?path=/docs/layout-home-header--docs) |
 | `danger`, `danger-soft` | Delete actions in rows and cards |
 
 <Frame of={Stories.AllVariants} />

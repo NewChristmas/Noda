@@ -5,7 +5,7 @@ import { QuickAction, QuickActions } from './QuickActions';
 const meta = {
   title: 'Buttons/Quick Actions',
   component: QuickActions,
-  args: { variant: 'tile', 'aria-label': 'Account actions', children: null },
+  args: { variant: 'tile', glass: false, 'aria-label': 'Account actions', children: null },
   argTypes: { variant: { control: 'inline-radio', options: ['tile', 'round'] }, children: { control: false } },
   decorators: [
     (Story) => (

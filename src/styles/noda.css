@@ -49,6 +49,23 @@
 @utility state-pressed {
   background-image: linear-gradient(var(--background-color-state-pressed), var(--background-color-state-pressed));
 }
+/*
+ * Glass: a translucent control on a colourful surface (a photo, a shader background). It blurs what is behind it and has a lit
+ * top edge. Not for plain surfaces: there it looks like a weak fill.
+ */
+@utility glass {
+  background-color: color-mix(in srgb, var(--noda-neutral-50) 56%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--noda-neutral-50) 80%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--noda-neutral-900) 8%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  @variant dark {
+    background-color: color-mix(in srgb, var(--noda-neutral-50) 12%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--noda-neutral-50) 28%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--noda-neutral-50) 8%, transparent);
+  }
+}
 /* Focus ring: 2px bg/primary gap + 2px border/focus, as in Figma focus states. */
 @utility focus-ring {
   outline: none;

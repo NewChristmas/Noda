@@ -4,7 +4,7 @@ import { Radio, RadioGroup, composeRenderProps, type RadioGroupProps, type Radio
 import { cx } from '../../utils/cx';
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg';
-export type SegmentedControlVariant = 'default' | 'ghost';
+export type SegmentedControlVariant = 'default' | 'ghost' | 'glass';
 
 export interface SegmentedControlProps extends Omit<RadioGroupProps, 'orientation'> {
   size?: SegmentedControlSize;
@@ -23,6 +23,18 @@ const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedContro
   variant: 'default',
   id: '',
 });
+
+const tracks: Record<SegmentedControlVariant, string> = {
+  default: 'bg-secondary',
+  ghost: '',
+  glass: 'glass',
+};
+
+const thumbs: Record<SegmentedControlVariant, string> = {
+  default: 'bg-primary shadow-1',
+  ghost: 'bg-tertiary',
+  glass: 'bg-(--noda-neutral-50)/70 shadow-1 dark:bg-(--noda-neutral-50)/20',
+};
 
 const track: Record<SegmentedControlSize, string> = {
   sm: 'h-32 rounded-(--shape-segmented-control-container-sm)',
@@ -59,9 +71,7 @@ export function SegmentedControl({
             onSelectionChange?.(v);
           }}
           className={composeRenderProps(className, (cn) =>
-            ['flex w-full items-stretch gap-2 p-2', variant === 'default' ? 'bg-secondary' : '', track[size], cn].join(
-              ' ',
-            ),
+            ['isolate flex w-full items-stretch gap-2 p-2', tracks[variant], track[size], cn].join(' '),
           )}
         />
       </Ctx.Provider>
@@ -76,7 +86,7 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group/segment relative isolate flex min-w-0 flex-1 cursor-default items-center justify-center gap-4 whitespace-nowrap outline-none',
+          'group/segment relative flex min-w-0 flex-1 cursor-default items-center justify-center gap-4 whitespace-nowrap outline-none',
           'text-secondary transition-[color,background-color] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-selected:text-primary data-hovered:not-data-selected:not-data-disabled:bg-state-hover data-hovered:not-data-selected:not-data-disabled:text-primary',
           'data-disabled:text-disabled data-disabled:data-selected:text-disabled data-focus-visible:focus-ring',
@@ -87,13 +97,14 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
     >
       {(rp) => (
         <>
+          {/* The group isolates, not the item: the thumb slides under every label and never covers one on its way. */}
           {/* RAC's SelectionIndicator does not support RadioGroup, so the sliding thumb is a shared motion layout. */}
           {rp.isSelected && (
             <motion.span
               layoutId={`segment-${id}`}
               transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
               className={`absolute inset-0 -z-10 rounded-[inherit] ${
-                rp.isDisabled ? 'bg-state-disabled' : variant === 'default' ? 'bg-primary shadow-1' : 'bg-tertiary'
+                rp.isDisabled ? 'bg-state-disabled' : thumbs[variant]
               }`}
             />
           )}

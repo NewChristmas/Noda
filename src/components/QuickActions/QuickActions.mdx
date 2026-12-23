@@ -21,6 +21,7 @@ import * as Stories from './QuickActions.stories';
 <TokenTable rows={[
   ['Tile / round icon', 'bg/secondary', 'bg/primary inside a Balance Card (set --quick-action-surface for other surfaces). Hover bg/state/hover, pressed bg/state/pressed'],
   ['Icon', 'icon/primary', '20 px'],
+  ['Glass', 'neutral/50', '`glass`: 12 % in the dark theme, 56 % in the light one, over a 16 px blur'],
   ['Label', 'text/primary', 'P3 · Medium, one line'],
   ['Tile radius', 'shape/card/container', ''],
 ]} />
@@ -44,7 +45,7 @@ import * as Stories from './QuickActions.stories';
 
 <Section title="Props">
 
-`QuickActions`: `variant` (`tile` or `round`), `aria-label`. `QuickAction`: `icon`, the label as children, and every Button prop (`onPress`, `isDisabled`).
+`QuickActions`: `variant` (`tile` or `round`), `glass`, `aria-label`. `QuickAction`: `icon`, the label as children, and every Button prop (`onPress`, `isDisabled`).
 
 <Controls of={Stories.Playground} />
 
@@ -58,6 +59,7 @@ import * as Stories from './QuickActions.stories';
 
 - Two to four of the most frequent actions at the top of a screen, usually under a Balance Card.
 - Labels are verbs of one or two words.
+- On a photo or an animated background, such as a [Home Header](?path=/docs/layout-home-header--docs), turn on `glass`.
 - For more actions, keep the top three and put the rest in a menu behind a fourth "More" action.
 
 </Section>

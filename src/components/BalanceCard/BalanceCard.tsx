@@ -70,39 +70,41 @@ function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
   const pts = points(data, w, h, pad);
   const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
   const [ex, ey] = pts[pts.length - 1];
+  // Another account or period: the line bends into its new shape. A different number of points cannot bend, so it is drawn anew.
+  const bend = { duration: reduce ? 0 : 0.5, ease: [0.2, 0, 0, 1] } as const;
   return (
-    <svg aria-hidden viewBox={`0 0 ${w} ${h}`} className={`h-44 w-120 shrink-0 overflow-visible ${tones[tone]}`}>
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${w} ${h}`}
+      className={`h-44 w-120 shrink-0 overflow-visible transition-[color] duration-(--duration-slow) motion-reduce:transition-none ${tones[tone]}`}
+    >
       <motion.path
-        d={d}
+        key={data.length}
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
-        initial={reduce ? false : { pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.9, ease: [0.2, 0, 0, 1] }}
+        initial={reduce ? false : { pathLength: 0, d }}
+        animate={{ pathLength: 1, d }}
+        transition={{ duration: 0.9, ease: [0.2, 0, 0, 1], d: bend }}
       />
       {!reduce && (
         <motion.circle
-          cx={ex}
-          cy={ey}
           r="4"
           fill="currentColor"
-          initial={{ scale: 1, opacity: 0 }}
-          animate={{ scale: [1, 2.6], opacity: [0.35, 0] }}
-          transition={{ delay: 0.9, duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+          initial={{ scale: 1, opacity: 0, cx: ex, cy: ey }}
+          animate={{ scale: [1, 2.6], opacity: [0.35, 0], cx: ex, cy: ey }}
+          transition={{ delay: 0.9, duration: 1.6, repeat: Infinity, ease: 'easeOut', cx: bend, cy: bend }}
           style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         />
       )}
       <motion.circle
-        cx={ex}
-        cy={ey}
         r="4"
         fill="currentColor"
-        initial={reduce ? false : { scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.8, type: 'spring', duration: 0.4, bounce: 0.5 }}
+        initial={reduce ? false : { scale: 0, cx: ex, cy: ey }}
+        animate={{ scale: 1, cx: ex, cy: ey }}
+        transition={{ delay: 0.8, type: 'spring', duration: 0.4, bounce: 0.5, cx: bend, cy: bend }}
         style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
       />
     </svg>
