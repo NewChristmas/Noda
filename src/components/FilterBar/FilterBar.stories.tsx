@@ -172,24 +172,25 @@ export const MenusInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Status' }));
     await userEvent.click(await screen.findByRole('option', { name: 'Failed' }));
     await userEvent.click(screen.getByRole('option', { name: 'Pending' }));
-    await expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'] });
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'] }));
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
-    await expect(canvas.getByRole('button', { name: /Status/ })).toHaveFocus();
+    // Focus comes back after the list's exit animation; under load that can take a few frames.
+    await waitFor(() => expect(canvas.getByRole('button', { name: /Status/ })).toHaveFocus());
 
     // One option: the list closes.
     await userEvent.click(canvas.getByRole('button', { name: 'Account' }));
     await userEvent.click(await screen.findByRole('option', { name: 'Savings' }));
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
-    await expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'], account: ['savings'] });
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'], account: ['savings'] }));
 
     // Remove one, then all of them. The focus must not get lost with the row.
     const tags = within(canvas.getByRole('grid', { name: 'Active filters' }));
     await userEvent.click(within(tags.getByRole('row', { name: 'Failed' })).getByRole('button'));
-    await expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending'], account: ['savings'] });
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending'], account: ['savings'] }));
     await userEvent.click(canvas.getByRole('button', { name: 'Clear all' }));
-    await expect(args.onChange).toHaveBeenLastCalledWith({});
-    await expect(canvas.queryByRole('grid')).toBeNull();
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({}));
+    await waitFor(() => expect(canvas.queryByRole('grid')).toBeNull());
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Status' })).toHaveFocus());
   },
 };

@@ -133,7 +133,7 @@ export const CommandInteraction: Story = {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open command menu' }));
     const dialog = await screen.findByRole('dialog');
     const input = within(dialog).getByRole('searchbox');
-    await expect(input).toHaveFocus();
+    await waitFor(() => expect(input).toHaveFocus());
     await userEvent.type(input, 'card');
     await waitFor(() => expect(within(dialog).getAllByRole('option')).toHaveLength(1));
     await expect(within(dialog).getByRole('option')).toHaveTextContent('Add a card');

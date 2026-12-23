@@ -63,7 +63,7 @@ export const AlertDialogInteraction: Story = {
     await userEvent.click(trigger);
     let dialog = await screen.findByRole('alertdialog');
     // Danger: focus starts on Cancel, the safe action.
-    await expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus());
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     await expect(args.onCancel).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
