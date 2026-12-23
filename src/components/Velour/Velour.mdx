@@ -65,6 +65,7 @@ The colours run along a linear (or radial) gradient. A slow two-step fold bends 
 - Use the page background as the first colour so the edges melt into the page.
 - One animated background per view. Several at once compete and cost battery.
 - For large areas lower `dpr` to 1: the gradient is soft, so the difference is invisible and rendering is four times cheaper.
+- Weak phones are handled for you. With `quality="auto"` (the default) a background starts lighter on a device with little memory, few cores or data saving on, and when frames come slower than about 45 per second it renders at a lower resolution, then at 30 frames per second. `quality="low"` starts there; `quality="high"` never steps down. This applies to every Noda background.
 
 </Section>
 

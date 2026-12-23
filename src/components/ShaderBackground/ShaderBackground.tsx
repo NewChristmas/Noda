@@ -77,6 +77,11 @@ export interface ShaderBackgroundProps extends Omit<HTMLAttributes<HTMLDivElemen
   paused?: boolean;
   /** Highest device pixel ratio to render at, up to 2. Lower it for large, soft backgrounds. */
   dpr?: number;
+  /**
+   * `auto` (default) starts lighter on weak devices and, if frames come slower than about 45 per second, renders at a lower
+   * resolution and then at 30 frames per second. `low` starts there. `high` never steps down.
+   */
+  quality?: 'auto' | 'high' | 'low';
   /** CSS `background` shown before the first frame and when WebGL is unavailable. */
   fallback?: string;
   /** Content drawn above the background. */
@@ -85,6 +90,44 @@ export interface ShaderBackgroundProps extends Omit<HTMLAttributes<HTMLDivElemen
   containerRef?: Ref<HTMLDivElement>;
   /** Receives a function that asks for a frame; call it from pointer handlers so an idle (paused) background still reacts. */
   wakeRef?: MutableRefObject<() => void>;
+}
+
+export interface Tune {
+  scale: number;
+  cap: number;
+  ema: number;
+  frames: number;
+}
+
+/** Hints that the device is weak: little memory, few cores or the user asked to save data. */
+function weakDevice() {
+  if (typeof navigator === 'undefined') return false;
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  return (
+    (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
+    (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 4) ||
+    nav.connection?.saveData === true
+  );
+}
+
+export function startTune(quality: 'auto' | 'high' | 'low'): Tune {
+  if (quality === 'low') return { scale: 0.5, cap: 30, ema: 0, frames: 0 };
+  return { scale: quality === 'auto' && weakDevice() ? 0.75 : 1, cap: 0, ema: 0, frames: 0 };
+}
+
+const SLOW_MS = 22; // below ~45 frames per second
+const STEPS = 60;
+
+/** Watches frame intervals while animating; when they stay slow, renders fewer pixels, then fewer frames. Never steps back up. */
+export function measure(tune: Tune, ms: number, quality: 'auto' | 'high' | 'low') {
+  if (quality === 'high' || tune.cap) return;
+  if (ms > 250) return; // a stall (tab switch, debugger), not load
+  tune.ema = tune.frames ? tune.ema * 0.9 + ms * 0.1 : ms;
+  tune.frames++;
+  if (tune.frames < STEPS || tune.ema < SLOW_MS) return;
+  if (tune.scale > 0.5) tune.scale = Math.max(0.5, Math.round(tune.scale * 75) / 100);
+  else tune.cap = 30;
+  tune.frames = 0;
 }
 
 /**
@@ -98,6 +141,7 @@ export function ShaderBackground({
   speed = 1,
   paused = false,
   dpr = 2,
+  quality = 'auto',
   fallback,
   className = '',
   style,
@@ -108,8 +152,8 @@ export function ShaderBackground({
 }: ShaderBackgroundProps) {
   const host = useRef<HTMLDivElement>(null);
   // The loop reads the latest props through this ref, so changing a prop never rebuilds the GL context.
-  const live = useRef({ onFrame, speed, paused, dpr });
-  live.current = { onFrame, speed, paused, dpr };
+  const live = useRef({ onFrame, speed, paused, dpr, quality });
+  live.current = { onFrame, speed, paused, dpr, quality };
   const kick = useRef<() => void>(() => {});
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the WebGL context is rebuilt only when the shader changes; other props are read through refs.
@@ -126,6 +170,8 @@ export function ShaderBackground({
     let time = 0;
     let last = 0;
     let releaseTimer = 0;
+    // Load shedding: share of the pixel ratio to render at, and a frame-rate cap (0 = none).
+    const tune = startTune(live.current.quality);
     const start = performance.now();
     const locations = new Map<string, WebGLUniformLocation | null>();
     let program: WebGLProgram | null = null;
@@ -215,7 +261,7 @@ export function ShaderBackground({
     };
 
     const resize = () => {
-      const ratio = Math.min(devicePixelRatio || 1, live.current.dpr, 2);
+      const ratio = Math.max(0.5, Math.min(devicePixelRatio || 1, live.current.dpr, 2) * tune.scale);
       const w = Math.max(1, Math.round(box.clientWidth * ratio));
       const h = Math.max(1, Math.round(box.clientHeight * ratio));
       if (cv!.width !== w || cv!.height !== h) {
@@ -229,8 +275,14 @@ export function ShaderBackground({
     const draw = (now: number) => {
       raf = 0;
       if (!gl || !cv) return;
-      const { onFrame: frame, speed: sp, paused: p } = live.current;
+      const { onFrame: frame, speed: sp, paused: p, quality: q } = live.current;
       const still = reduce.matches;
+      // Under a frame-rate cap, skip display frames until the next one is due.
+      if (tune.cap && last && now - last < 1000 / tune.cap - 4) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      if (last && !still && !p && sp !== 0) measure(tune, now - last, q);
       const delta = last ? Math.min(now - last, 64) / 1000 : 0;
       last = now;
       if (!still && !p) time += delta * sp;
@@ -253,6 +305,7 @@ export function ShaderBackground({
         }) === true;
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!cv.dataset.ready) cv.dataset.ready = '';
+      cv.dataset.quality = tune.cap ? `${tune.scale}@${tune.cap}` : `${tune.scale}`;
       const running = !still && !p && sp !== 0;
       if (onScreen && !document.hidden && (running || more)) raf = requestAnimationFrame(draw);
       else last = 0;
