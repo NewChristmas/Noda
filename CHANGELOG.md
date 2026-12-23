@@ -1,5 +1,133 @@
 # noda-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- a98cc5f: Backgrounds: five new shader backgrounds on `ShaderBackground`.
+  
+  - `Lacquer`: liquid ribbons of two colours over dark seams, with film grain; the pointer drags and twists the flow.
+  - `Boreal`: soft, blurred bands of northern light over a dark sky, up to six layers, optional curtains, stars and grain; the pointer stirs and lights it.
+  - `Strand`: a ribbon of up to 64 glowing lines that rolls and twists, broken up by film grain; the pointer parts or gathers the lines. Drawn as ink on a light background.
+  - `Lumen`: a neon tube on an edge flickers on, runs across and pours coloured light over the content; a click ignites it again. Four directions, a mirrored second tube.
+  - `Drape`: wide, soft folds of coloured cloth slowly settling, with an 8-colour gradient, rotation and pan.
+  - New `useShaderPointer` hook: shared, eased pointer tracking for backgrounds.
+- daaca5a: Balance Card: a large balance with a muted fraction, caption, trend, a sparkline that draws itself in and an eye button that hides the amount. Quick Actions: a row of equal action tiles or round buttons that squeeze on press.
+- daaca5a: Checklist: a to-do list where a ticked item is struck through, holds for a moment and sinks below a Done divider while the other rows close the gap.
+- daaca5a: Currency Exchange: pay and receive cards with a swap button, balance and Max, rate and fee details and a main button. Either amount can be typed; swapping turns the button over and the cards trade places. Amount Input gets `align="start"`.
+- daaca5a: Currency Select: a compact currency pill with a flag or custom icon that opens a list of currencies. Also exports `CurrencyMark` and `commonCurrencies`.
+- 146dc39: New Tab Bar component, and the tab bar leaves Navbar (breaking).
+  
+  `TabBar` is the mobile bottom navigation for 3–5 sections: a frosted bar with a border and a shadow that floats above the page, with 28 px icons over the labels. The page shows through it softly blurred; browsers without backdrop blur get a solid background. `showLabels={false}` shows icons only in a fully rounded bar.
+  
+  Migration:
+  - `<Navbar variant="tab-bar">…</Navbar>` → `<TabBar>…</TabBar>`.
+  - Import `TabBarItem` and its props from `TabBar` (still exported from `noda-ui`); `selectedIcon` is removed: the selected tab keeps its icon and gets a fill behind it, as in a segmented control.
+  - `NavbarVariant` is now `'desktop' | 'mobile'`.
+- 69fb59d: Floating TOC gets `align` (top, center or bottom of the edge) and `strategy` (`fixed` to the screen, or `absolute` to stay inside a box that scrolls on its own).
+- 69fb59d: Glow Frame is redrawn as light from the edges: a bright edge, two inner layers that drift against each other (the wide one breathes), and a faint halo outside. `intensity` now sets how far the light reaches into the box (12, 24 or 40 px).
+- daaca5a: List View: `onReorder` adds a grip to every row. Drag it to move the row (it lifts, the others make way, it settles with a spring), or press Alt + Up / Down.
+- 739fb6c: Motion: new components and livelier interactions.
+  
+  - New: `AmountInput` (auto-fitting amount field with rolling digits), `Timer` (countdown), `ScrollProgress` (tick ruler), `SectionNav` (in-page contents with a sliding marker), `CursorFollow`, `TextLoop` with the `useLoop` hook, `GlowFrame` (spinning AI glow), `ThemeToggle` (sun to moon) and the `useThemeTransition` hook (circular theme reveal through View Transitions).
+  - `Link`: `underline="animated"` draws the hover underline from left to right.
+  - `Tabs`: in the underline variant the hover highlight slides from tab to tab.
+  - `NumberValue`: `animated` rolls the digits to a new value.
+  - `TextShimmer`: the highlight is narrower and brighter and stays on the label for the whole loop, so the animation is visible.
+  - Everything respects `prefers-reduced-motion`.
+- 3a165ac: Locale Provider: translates the texts that components bring along and sets the format of dates and numbers. Russian is in `noda-ui/locales/ru`; pass your own `messages` to change one text or add a language. Without the provider everything stays English. Calendar, Date Picker, Popover, Search Field and Transfer use it first.
+- 739fb6c: Motion: feedback and loading.
+  
+  - New utilities in `styles.css`: `press-scale`, `enter-rise`, `enter-pop` (with reduced-motion fallbacks).
+  - Button, Icon Button, Close Button, Fab, Toggle Button, Chip and Emoji Reaction Button squeeze slightly while pressed.
+  - The pending spinner in Button and Icon Button pops in.
+  - Alert, field errors (Helper Text) and new files in Upload rise in; a Notification count pops on change; Queue status icons pop when the status changes.
+  - Under reduced motion Spinner and Skeleton pulse instead of standing still, so loading stays visible.
+- 4b65129: Works in Next.js and other React Server Components apps, including `noda-ui/charts`, `noda-ui/map` and `noda-ui/editor`. Import components straight into a Server Component, dotted parts such as `Tabs.List` included; before, any import from the package failed the build. Plain helpers such as `formatPhone` and `toCsv` can be called on the server.
+  
+  Each component is now its own file in the package, so an app ships only the components it renders.
+  
+  Map renders on the server with markers inside, and Map and Phone Field no longer cause hydration errors.
+- daaca5a: Page Dots: a row of page dots whose current pill pours into the next dot; tap, scrub or use the arrow keys. Carousel now uses it for its dots.
+- daaca5a: Payment Card: a bank card with a masked number that drops in when revealed, a flip to the back with the CVV, a frozen state and a brand slot. Payment Card Stack fans several cards; swipe, tap or use the dots to bring the next one forward.
+- 9f7842b: Review fixes and new interactions.
+  
+  - Agenda is more compact (40 px per hour, smaller header and day headers) and can add events: with `onEventCreate`, drag over empty time to draw one, click for a one-hour event, or press + in the header. The drag ghost now sits in its own column, and weekend shading fills the whole all-day row.
+  - Link gets `hoverEffect="roll"`: the letters roll up one by one on hover.
+  - Switch changes the colour of the knob and the track between off and on. Checkbox Button and Radio Button get a tinted fill when selected.
+  - Drawer corners are capped at 32 px. The Popover and Popconfirm arrow joins the surface without a seam.
+  - Stacked Toasts no longer clip shadows; the back ones are dimmed until the stack opens.
+  - Avatar Group cuts a gap out of each avatar instead of drawing a ring, so the stack reads on any background.
+  - Card media sits 8 px from the edges with all corners rounded. Chip with a remove button keeps its label centred.
+  - Floating TOC shows reading progress through the active section. Theme Toggle plays a ring when pressed.
+  - Phone Field flags load in any bundler, and the country list is never narrower than the field (`listWidth` widens it).
+  - Bottom sheets (Responsive Dialog, Date Picker, Phone Field) open only on narrow touch screens; tablets and desktops keep the popover.
+  - Color Area no longer crashes when `colorSpace` changes without new channels.
+- cf72316: Review round: dark theme, live feedback and interaction fixes.
+  
+  - Floating surfaces (Modal, Sheet, Drawer, Popover, Menu, Toast, Fab, ActionBar) use `bg-overlay`, so they stand off the page in dark theme; popovers get a hairline in dark.
+  - Table and DataGrid: header corners follow the card's curve, selected rows stay visible in dark theme and fade in.
+  - Select: the list follows the field's radius with concentric options; the bright border shows only for keyboard focus (also in Cascader). Chart card period select no longer truncates.
+  - Tree: rows expand and collapse with a height and opacity animation.
+  - Resizable: `Panel` render children receive the live `size`.
+  - HoloCard: new `HoloCard.Shader`, a live WebGL gradient of three `colors` with `stir`, `saturation`, `grain` and `speed`, bending toward the pointer.
+  - Popover, Menu, Select lists and Modal now animate `scale` on enter and exit instead of snapping to 95 %.
+  - Carousel: Previous works again after reaching the end when several slides fit in view.
+  - PullToRefresh: also pulls with a mouse drag and a trackpad swipe (`desktop`), with a rubber-band curve and a pop when armed.
+- 9f00bc4: Slider Field: `detents` draws notches across the field and snaps the value to them.
+- 7c98120: Slider Field: a new field-sized slider with the label and value inside, an optional unit and ticks.
+- 2e5da56: Charts, Map and Rich Text Editor move to their own import paths: `noda-ui/charts`, `noda-ui/map` and `noda-ui/editor`. Their libraries (`recharts`, `maplibre-gl`, Tiptap) are now optional peer dependencies: install them only if you use these parts. The main `noda-ui` entry is about 20 % smaller and no longer pulls in those libraries.
+  
+  To update, change the import path, for example `import { LineChart } from 'noda-ui/charts'`, and install the library you use.
+  
+  `styles.css` no longer includes classes used only by the documentation examples.
+- d5eeebc: Backgrounds: shader backgrounds and the first one, Velour.
+  
+  - New `ShaderBackground`, the base of every Noda background: a WebGL canvas behind the content that renders at a capped pixel ratio, pauses off screen and in hidden tabs, holds a still frame under reduced motion and falls back to a CSS gradient. `SHADER_HEADER` and `SHADER_NOISE` give new backgrounds a common start.
+  - New `Velour`: a soft, slowly folding gradient with satin streaks and optional film grain. 2–8 colours or a palette (`ember`, `dusk`, `lagoon`, `moss`, `graphite`), linear or radial, bands, softness, flow, scale, silk, contrast, saturation, grain; the pointer stirs the colours, a click twists them, and the colours bloom in on mount.
+  - `HoloCard.Shader` now paints Velour (default `ember`, stir 0.55, saturation 0.8, no grain). It accepts 2–8 colours or a palette name and an `angle`.
+  - `HoloCard.Shine` is now a soft white glare that only lightens: the card keeps its colours on hover (the rainbow tint is gone).
+  - `HoloCard` layers follow its rounded corners while tilted, and `HoloCard.Inset` uses the card radius minus 8 px, so the hairline is concentric with the edge.
+  - `HoloCard` tilt follows the pointer smoothly from the first move: it eases toward the pointer every frame instead of restarting a CSS transition, and measures from the card centre so the tilt no longer feeds back into itself.
+
+### Patch Changes
+
+- daaca5a: Agenda: a dragged event now lifts and is carried as a solid copy with the live time, leaves a dashed outline in its old slot and settles with a small overshoot on release.
+- 1df5669: Boreal: stars are soft round points sized for the screen's pixel ratio instead of square pixels.
+- d2777b0: Charts: turning `animate` on and off at runtime no longer breaks the chart (the reduced-motion check now runs on every render). Button Group: `className` also accepts a function of the render state, like other components.
+- 9f7842b: Video Player and Audio Player leave out an empty `src` instead of passing `""`, so the browser no longer requests the page again.
+- 0c51778: Tokens: synced with the Figma file.
+  
+  - Red is calmer in the dark theme: `--noda-red-400` is now `#e3636a` (was `#f64c5e`). It drives the danger text, icons, fills and borders in dark, and the inverse danger colours in light.
+  - `--shape-drawer-container` is 32 px in the default, rounded and pill shape modes (was 36, 48 and 48), matching the Drawer's 32 px cap.
+  - New tokens: `--border-color-overlay` (none in light, a hairline in dark, for floating surfaces), `--shape-card-media` (the inset photo inside a Card), `--shape-tab-bar-item` (a Tab Bar tab with labels) and `--radius-28`.
+- 0499aad: Long texts, large amounts and narrow screens, plus accessibility fixes.
+  
+  - Modal, Alert Dialog, Popover, Popconfirm, Card: buttons that do not fit in a row wrap instead of leaving the window.
+  - Charts: the value axis grows with its labels, so the minus of a large negative number is no longer cut off.
+  - Balance Card, Currency Exchange: a long amount gets smaller instead of losing its last digits.
+  - Button, Toggle Button, FAB, Button Group, Badge, Chip, Tag, Trend Chip, Select: a label that does not fit ends in an ellipsis; icons and the spinner stay in place.
+  - Checkbox, Radio, Switch, Checkbox Button, Radio Button, Checklist, Accordion, Card, Timeline, Chat Message: a long word wraps inside the component. The line through a finished Checklist item covers every line of its title.
+  - Item Card, List Item: the content at the end drops below the text when there is no room beside it. Cell Select no longer covers its label.
+  - Stepper turns vertical, Pagination turns into "2 of 50" and Page Dots shows the dots around the current page when they do not fit. Input OTP, chart legends, Menu and the Agenda header fit a 320 px screen.
+  - Helper Text: the icon keeps its size next to a long message. Avatar Group: a long counter grows into a pill.
+  - Accessible names: Cell Switch with a label of several words, the value of Cascader, Hover Card, Context, Inline Citation, Context Menu and Chat Source popovers, the color value in Cell Color.
+  - Contrast: captions in Contributions, Heatmap and Sankey cards, pending steps in Plan and Trace, Trend Chip in the dark theme.
+  - Code Block no longer puts the programming language in the `lang` attribute; it is in `data-language`. Hidden chart tables name their first column, and decorative sparklines are not a keyboard stop.
+- 739fb6c: Motion: controls. Tags pop in and squeeze when pressed; Number Stepper buttons, Radio Button cards and colour swatches respond to a press; Stepper indicators and connectors fade between statuses and the check or error mark pops in.
+- 739fb6c: Motion: data and AI. Kpi values roll to new numbers and the progress bar eases; pressable Card and Item Card give a slight press; new chat messages rise in.
+- 739fb6c: Motion: fields. Focus rings ease in on every text field, select and picker; a field that turns invalid shakes once; the Search Field clear button pops in; characters pop into Input OTP slots. All off under reduced motion.
+- 739fb6c: Motion: navigation. The current-page fill in Pagination and the active underline in the desktop Navbar slide to the new item; Pagination items and Tab Bar items squeeze when pressed; the selected Tab Bar icon pops.
+- 1040c38: Rich Text Editor: works in frameworks that render on the server (Next.js), where the editor is created after the first render.
+- 2e5da56: Agenda, Map and Rich Text Editor: code split into smaller files (model, parts, markers, layers, controls, toolbar, menus, slash commands). No change to how they work or to their exports.
+- 69fb59d: Switch in the off state no longer draws an outline around the track.
+- 17977fc: Visual fixes in four components.
+  
+  - Tab Bar: the bar and the selected tab are fully rounded with labels too; icons are 24 px (were 28) and labels 10 px (were 14), so five tabs with long names fit on a phone.
+  - Agenda: day view no longer repeats the date under the heading.
+  - Phone Field: only the country list scrolls, inside the popover; the search field stays in place and the scrollbar no longer runs over the rounded corner.
+  - Slider: at the minimum the fill no longer shows square corners behind the thumb.
+
 ## 0.2.0
 
 ### Minor Changes
