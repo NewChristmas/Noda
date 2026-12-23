@@ -1,5 +1,39 @@
 # noda-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 861491e: Documentation for AI assistants ships in the package: `noda-ui/llms.txt` with the rules and an index, a file per component with its props, values and examples, lists of all icons and tokens, and `noda-ui/components.json` with the same data for tools. It is generated from the code, so it always matches the installed version.
+- 7c8af26: Fixes found while building a complete app:
+  
+  - Modal, Sheet, Drawer, Alert Dialog, Command and Image Viewer cover a sticky Tab Bar, Bottom Action Bar and Payment Card Stack; before, those showed over the open window.
+  - Toast: toasts sit above a Tab Bar or Bottom Action Bar at the bottom of the screen instead of covering it. New `bottomOffset` on `ToastRegion` for a bar of your own.
+  - Scroll, App Layout: the focus ring appears only when the scrolling area itself has focus, not when a field inside it does.
+  - Switch, Cell: the track of a switch that is off is `bg/strong`, so it stays visible on `bg/secondary`.
+  - Charts: the hidden data table no longer makes the page scroll sideways.
+  - Currency Exchange: balances show cents (“1,240.80”), and the details row is no longer a heading, so it cannot break the order of headings on your page.
+  - Payment Card: the expiry label stays on one line, and is shorter in Russian.
+  - Currency Select: built-in currencies are named in the app's language also when you pass only some of them.
+  - Alert: a long description in size `sm` wraps instead of being cut off.
+- ca93f1e: Home Header: the top of an app's home screen with profile, search and notifications, then the balance or any content of yours, on slow folds of coloured cloth. The colour can follow the balance or be your brand's, and the background can be your own.
+  
+  - `glass`: a translucent look for photos and animated backgrounds in Icon Button, Search Field, Segmented Control and Quick Actions.
+  - Icon Button: `dot` marks that something new is waiting.
+  - Segmented Control: the sliding thumb no longer covers the label it leaves.
+  - Balance Card: with new data the sparkline bends into its new shape instead of jumping.
+  - Drape: new `colors` flow in smoothly.
+- 14d16cf: Locale Provider: every component now takes its built-in texts from it, about 100 components in all, and `noda-ui/locales/ru` has the Russian ones. Phone Field shows and sorts the countries in the app's language, Currency Select names the built-in currencies in it, and charts, file sizes and Number Value follow `locale`. Without the provider the texts stay English.
+  
+  - Counts in English now agree with the number: “1 review”, “1 source”, “1 person”.
+  - Line, Area, Bar and Composed Chart, Scatter Chart Card: the value axis is wide enough when its last label has one digit more than the data (data up to 88M, axis up to 100M).
+- f597be6: New components for the structure of a page:
+  
+  - Page Header: the title of a page with a back button, breadcrumbs, a description and actions, and room for tabs or filters below.
+  - Section Header: the title of a part of the page with an action. `Section` adds the surface and names the region.
+  - Description List: labels with their values for receipts, payment details and summaries. Rows can have a copy button.
+  - Filter Bar: search, filters and the picked options in one row above a list or a table. On phones the filters move into a Sheet.
+
 ## 0.3.0
 
 ### Minor Changes
