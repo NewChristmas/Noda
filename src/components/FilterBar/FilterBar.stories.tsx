@@ -182,7 +182,9 @@ export const MenusInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Account' }));
     await userEvent.click(await screen.findByRole('option', { name: 'Savings' }));
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
-    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'], account: ['savings'] }));
+    await waitFor(() =>
+      expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'], account: ['savings'] }),
+    );
 
     // Remove one, then all of them. The focus must not get lost with the row.
     const tags = within(canvas.getByRole('grid', { name: 'Active filters' }));
