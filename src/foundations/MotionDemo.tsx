@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { CaretDown } from 'lucevias';
+import { SPRING } from '../components/Accordion/Accordion';
 import { Button } from '../components/Button/Button';
 import { Switch } from '../components/Switch/Switch';
 
@@ -322,7 +323,7 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
   },
   {
     name: 'Disclosure',
-    tokens: 'fast · standard',
+    tokens: '400 · spring',
     stage: (on, r) => (
       <div className="absolute inset-x-20 top-20">
         <Surface className="flex flex-col p-0">
@@ -332,7 +333,7 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
               className="size-16"
               style={{
                 transform: on ? 'rotate(180deg)' : 'none',
-                transition: r ? 'none' : 'transform var(--duration-fast) var(--ease-standard)',
+                transition: r ? 'none' : `transform 400ms ${SPRING}`,
               }}
             />
           </div>
@@ -340,8 +341,7 @@ const presets: { name: string; tokens: string; stage: Stage }[] = [
             className="grid"
             style={{
               gridTemplateRows: on ? '1fr' : '0fr',
-              opacity: r && !on ? 0 : 1,
-              transition: r ? 'opacity 100ms linear' : 'grid-template-rows var(--duration-fast) var(--ease-standard)',
+              transition: r ? 'none' : `grid-template-rows 400ms ${SPRING}`,
             }}
           >
             <div className="overflow-hidden">

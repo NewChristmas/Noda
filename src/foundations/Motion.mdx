@@ -6,7 +6,7 @@ import { DurationScale, EasingCurves, MotionHeroPreview, PresetGallery } from '.
 
 <Hero
   title="Motion"
-  description="Five durations, four curves and one preset per kind of surface. Components take them by name from the motion tokens, never as raw numbers."
+  description="Five durations, four curves and one preset per kind of surface. Components take them by name from the motion tokens, never as raw numbers. The one exception is the spring that opens accordions."
   updated="December 2026"
   preview={<MotionHeroPreview />}
 />
@@ -27,8 +27,8 @@ import { DurationScale, EasingCurves, MotionHeroPreview, PresetGallery } from '.
     ['Sheet', 'Sheet', 'slower · enter', 'medium · exit', 'Slides up from the bottom edge'],
     ['Drawer', 'Drawer', 'slower · enter', 'medium · exit', 'Slides in from its side'],
     ['Toast', 'Toast', 'slow · enter', 'none', 'Rises 8–16 and fades in'],
-    ['Disclosure', 'Accordion, Disclosure', 'fast · standard', 'fast · standard', 'Height and chevron'],
-    ['Reduced', 'Everything above', '100 · linear', '100 · linear', 'Fade only, no movement (Figma `Motion/Reduced/*`)'],
+    ['Disclosure', 'Accordion, Disclosure, Chat Tool, Trace, Currency Exchange', '400 · spring', '400 · spring', 'Height and chevron, about 4 % overshoot. None under reduced motion'],
+    ['Reduced', 'Everything above except Disclosure', '100 · linear', '100 · linear', 'Fade only, no movement (Figma `Motion/Reduced/*`)'],
   ]}
 />
 
