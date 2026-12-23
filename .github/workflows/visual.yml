@@ -60,7 +60,6 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     env:
-      VISUAL_SNAPSHOTS: ${{ github.workspace }}/visual-base
       VISUAL_SHARD: ${{ matrix.shard }}/4
     steps:
       - uses: actions/checkout@v4
@@ -73,19 +72,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: visual-storybook-*
-      # The base sets the reference; a story that is already broken there must not stop the comparison.
-      - name: Screenshots of the base branch
-        continue-on-error: true
-        run: npx playwright test --trace off --grep-invert "docs " --update-snapshots=all --workers=4
-        env:
-          STORYBOOK_DIR: visual-storybook-base
-          VISUAL_RESULTS: /tmp/base.json
       # Differences don't fail this job: the report job reads the results and decides.
       - name: Compare the pull request
         continue-on-error: true
-        run: npx playwright test --trace off --grep-invert "docs " --retries=1 --workers=4
+        run: npx playwright test --trace off --grep-invert "docs " --retries=2 --workers=4
         env:
           STORYBOOK_DIR: visual-storybook-head
+          VISUAL_BASE: visual-storybook-base
           VISUAL_RESULTS: visual-results/${{ matrix.shard }}.json
           # The shards land in one folder: without its own name each report would overwrite the others.
           PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.shard }}.zip
