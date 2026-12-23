@@ -1,0 +1,103 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PullToSearch.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Pull to Search"
+  description="A search hidden above a list: pull the list down and a drop spreads into a search field."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **List**: the scrolling area. It needs a height, from `className` or from its parent.
+2. **Drop**: a circle with a magnifier that grows with the pull and gets wider once letting go will open the search.
+3. **Search Field**: what the drop turns into.
+4. **Cancel**: closes the search and clears the text.
+
+<Frame of={Stories.Open} />
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Drop', 'bg/overlay', '40 px, a soft shadow; 64 px wide when ready'],
+  ['Magnifier', ['icon/primary', 'icon/secondary'], '20 px; in the drop and in the field'],
+  ['Field', '—', '[Search Field](?path=/docs/forms-search-field--docs), `filled` or `outline`'],
+  ['Cancel', '—', 'Button, ghost'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Threshold', '—', '56 px of pull; the finger travels further, as the pull gets harder'],
+  ['Room for the open field', '—', '56 px: the field and 8 px on both sides'],
+  ['Side margins', 'spacing/16', '16 px'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="The drop follows the finger. On release its edges spread to the sides on a short spring while the magnifier travels to its place; the text shows last. With reduced motion the field just appears." />
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- For long lists on a phone where search is handy but not the main thing: contacts, chats, transactions.
+- When people come to the screen to search, show a [Search Field](?path=/docs/forms-search-field--docs) all the time.
+- One pull does one thing: don’t combine it with [Pull to Refresh](?path=/docs/feedback-pull-to-refresh--docs) on the same list.
+
+</Section>
+
+<Section title="Give a visible way in" description="Not everyone finds the gesture. An Icon Button in the header opens the same search with `isOpen` and `onOpenChange`.">
+
+<Frame of={Stories.WithButton} />
+
+</Section>
+
+<Section title="Filtering" description="The component holds the text, your code filters the list. `onChange` gets an empty text when the search closes, so the whole list comes back. Show an Empty State when nothing matches." />
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['/', 'Opens the search while the focus is in the list'],
+  ['Enter', 'On the search button, which shows up on Tab before the list: opens the search'],
+  ['Escape', 'Clears the text; in an empty field closes the search and returns the focus to the list'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The search button is always there for screen readers, so the gesture is never the only way.
+- Closed, the field is out of reach. Opened, it takes the focus.
+- Name the list with `aria-label`. `searchLabel` names the field and the button when “Search” is not enough.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

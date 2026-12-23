@@ -9,7 +9,7 @@ import { ListView } from './ListView';
   title="List View"
   description="A selectable list of rich rows: selection control, icon, title with description and a row action."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -62,6 +62,16 @@ import { ListView } from './ListView';
 
 </Section>
 
+<Section title="Pin" description="`defaultPinnedKeys`, or `pinnedKeys` with `onPinnedChange`, lets people keep rows at the top.">
+
+A pinned row flies to a “Pinned” section above the others, and back when it is unpinned. With a mouse the pin button shows on hover, on a touch screen it is always there, and press and hold on the row (0.5 s) does the same. Pinned rows keep the order of the list. Together with `onReorder` a row moves only within its own section. Every row needs an `id`; rows must be direct children of the list or come from `items`.
+
+<Frame of={Stories.Pinnable} />
+
+<Frame of={Stories.PinnableAndReorderable} />
+
+</Section>
+
 <Section title="Props" description="Figma properties map to code props and subcomponents.">
 
 Figma Variant → `variant`, Selection → `selectionMode`, Selected → `selectedKeys`, State → `disabledKeys`, Title, Description, Icon and Action → `ListView.Title`, `ListView.Description`, `ListView.Icon` and `ListView.Action` inside `ListView.Item`. `ListView` accepts every standard `GridList` prop, such as `onAction` and `onSelectionChange`.
@@ -78,6 +88,8 @@ Figma Variant → `variant`, Selection → `selectionMode`, Selected → `select
 
 - Use List View for collections people **browse and pick from**: files, contacts, settings.
 - For hierarchy use [Tree](?path=/docs/data-display-tree--docs); for many columns use [Table](?path=/docs/data-display-table--docs); for plain read-only rows use [List Item](?path=/docs/data-display-list-item--docs).
+- Let people pin rows in lists they return to: chats, accounts, notes. A list of five rows doesn’t need it.
+- Save the pinned rows in `onPinnedChange`, so they are there next time.
 - Pair multiple selection with an Action Bar for bulk actions.
 
 </Section>
@@ -129,6 +141,7 @@ It needs an `aria-label` that names the row.
   ['Shift + ↓', 'Extends the selection down'],
   ['→', 'Moves focus into the row action'],
   ['Alt + ↑ / ↓', 'Moves the focused row up or down (with `onReorder`)'],
+  ['Enter / Space', 'On the pin button: pins or unpins the row; the focus goes with it'],
 ]} />
 
 </Section>
@@ -138,6 +151,7 @@ It needs an `aria-label` that names the row.
 - The list has `role="grid"` with `role="row"` rows. Rows carry `aria-selected`, the list `aria-multiselectable` for multiple selection and disabled rows `aria-disabled`.
 - The checkbox or radio is part of the row and out of the tab order.
 - The row action needs a label such as “More actions for Documents”.
+- The pin button is named after its row, “Pin Documents”, from `textValue`, and a status line says “Pinned” or “Unpinned”.
 - Give the list an `aria-label`.
 
 </Section>

@@ -13,7 +13,7 @@ CodeBlock ColorArea ColorField ColorPicker ColorSlider ColorSwatch ColorSwatchPi
 Confirmation Context ContextMenu ContributionsCard CurrencySelect CursorFollow DataGrid DateField DatePicker
 DateRangeField Disclosure Drape Drawer Dropdown EmojiPicker EmojiReactionButton FileTree FloatingToc Form
 FunnelChartCard GlowFrame HeatmapChartCard HoloCard HoverCard IconButton Image ImageViewer InlineCitation
-InlineSelect InputGroup Kanban Kbd Lacquer Link ListBox ListView Lumen Map Markdown Marker ModelSelector
+InlineSelect InputGroup Kanban Kbd Lacquer Link ListBox Lumen Map Markdown Marker ModelSelector
 MostActiveDaysCard NativeSelect Navbar Notification Passcode PhotoGrid Plan Popconfirm Popover PressableFeedback
 PromptInput PullToRefresh Queue RadarChart RadialChartCard Resizable ResponsiveDialog RichTextEditor SankeyChartCard
 ScatterChartCard Scroll ScrollProgress ScrollShadow Separator Sheet Skeleton Spinner StackTrace Strand Subagent

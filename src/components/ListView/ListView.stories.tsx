@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { Archive, FileCode, FileText, Folder, Image } from 'lucevias';
 import { ListView } from './ListView';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 const rows = [
   { id: 'documents', title: 'Documents', description: 'Updated 2 days ago', icon: <Folder /> },
@@ -144,5 +144,73 @@ export const ReorderInteraction: Story = {
     const names = c.getAllByRole('row').map((r) => r.textContent ?? '');
     await expect(names[3]).toMatch(/Archive/);
     await expect(c.getByRole('status')).toHaveTextContent('Moved to position 4 of 5');
+  },
+};
+
+/** Hover a row and press its pin; on a touch screen press and hold the row. It flies to the "Pinned" section. */
+export const Pinnable: Story = {
+  args: { selectionMode: 'none', defaultSelectedKeys: [], disabledKeys: [], defaultPinnedKeys: ['readme'] },
+};
+
+/** Pinned rows are reordered among themselves, the rest among the rest. */
+export const PinnableAndReorderable: Story = {
+  ...Reorderable,
+  args: { ...Reorderable.args, defaultPinnedKeys: ['documents', 'readme'] },
+};
+
+export const PinInteraction: Story = {
+  ...Pinnable,
+  tags: ['!dev', '!autodocs'],
+  args: { ...Pinnable.args, onPinnedChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const c = within(canvasElement);
+    const files = () => c.getAllByRole('row', { name: /^(Documents|Photos|README|package|Archive)/ });
+    await expect(files()[0]).toHaveTextContent('README.md');
+    await userEvent.click(c.getByRole('button', { name: 'Pin Archive' }));
+    await expect(args.onPinnedChange).toHaveBeenLastCalledWith(new Set(['readme', 'archive']));
+    // Pinned rows keep the order of the list, and the focus goes with the row.
+    await waitFor(() => expect(files()[1]).toHaveTextContent('Archive'));
+    await waitFor(() => expect(c.getByRole('button', { name: 'Unpin Archive' })).toHaveFocus());
+    await expect(c.getByRole('status')).toHaveTextContent('Pinned');
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(files()[4]).toHaveTextContent('Archive'));
+    // The last pinned row takes the section with it.
+    await userEvent.click(c.getByRole('button', { name: 'Unpin README.md' }));
+    await waitFor(() => expect(c.queryByRole('rowheader', { name: 'Pinned' })).toBeNull());
+    await expect(files()[0]).toHaveTextContent('Documents');
+  },
+};
+
+const touch = (el: Element, type: string, x = 0) =>
+  el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'touch', pointerId: 5, clientX: x }));
+
+export const PressAndHoldInteraction: Story = {
+  ...Pinnable,
+  tags: ['!dev', '!autodocs'],
+  args: { ...Pinnable.args, onPinnedChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const photos = within(canvasElement).getByRole('row', { name: /Photos/ });
+    // A finger that moves is scrolling, not holding.
+    touch(photos, 'pointerdown');
+    touch(photos, 'pointermove', 20);
+    await new Promise((r) => setTimeout(r, 600));
+    await expect(args.onPinnedChange).not.toHaveBeenCalled();
+    touch(photos, 'pointercancel');
+    touch(photos, 'pointerdown');
+    await waitFor(() => expect(args.onPinnedChange).toHaveBeenCalledWith(new Set(['readme', 'photos'])));
+  },
+};
+
+export const PinnedReorderInteraction: Story = {
+  ...PinnableAndReorderable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    // The last pinned row does not leave its section.
+    c.getByRole('row', { name: /README/ }).focus();
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect(c.getByRole('status')).toBeEmptyDOMElement();
+    await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}');
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 1 of 2');
   },
 };
