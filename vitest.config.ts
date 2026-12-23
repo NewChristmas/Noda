@@ -8,6 +8,9 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
+      // Story files share one Chromium. With a file per core (10 on a MacBook) focus, keyboard and
+      // exit-animation checks miss their timing now and then; 4 at a time is ~15 s slower and steady.
+      maxWorkers: 4,
       projects: [
         // Pure-function tests for the docs kit (no browser).
         { test: { name: 'unit', include: ['.storybook/**/*.test.ts', 'src/**/*.test.ts'] } },
@@ -16,9 +19,6 @@ export default mergeConfig(
           plugins: [storybookTest()],
           test: {
             name: 'storybook',
-            // Story files share one Chromium. With a file per core (10 on a MacBook) focus, keyboard and
-            // exit-animation checks miss their timing now and then; 4 at a time is ~15 s slower and steady.
-            maxWorkers: 4,
             browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser: 'chromium' }] },
           },
         },
