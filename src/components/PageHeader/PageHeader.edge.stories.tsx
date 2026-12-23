@@ -12,26 +12,29 @@ export default meta;
 export const EdgeCases: StoryObj<typeof meta> = {
   render: () => (
     <Edge>
-      <PageHeader title="Title only" />
-      <PageHeader
-        title="Cards"
-        onBack={() => {}}
-        actions={<IconButton variant="ghost" aria-label="More" icon={<DotsThree aria-hidden />} />}
-      />
-      <PageHeader
-        size="lg"
-        title={long.label}
-        description={long.text}
-        onBack={() => {}}
-        startContent={<Avatar name="Anna Kuznetsova" size={56} />}
-        actions={
-          <>
-            <Button variant="secondary">Download the statement</Button>
-            <Button>{long.label}</Button>
-          </>
-        }
-      />
-      <PageHeader title={long.word} onBack={() => {}} description={long.word} />
+      {/* The side padding of a page: the back button reaches 12 px into it. */}
+      <div className="flex flex-col gap-24 px-16">
+        <PageHeader title="Title only" />
+        <PageHeader
+          title="Cards"
+          onBack={() => {}}
+          actions={<IconButton variant="ghost" aria-label="More" icon={<DotsThree aria-hidden />} />}
+        />
+        <PageHeader
+          size="lg"
+          title={long.label}
+          description={long.text}
+          onBack={() => {}}
+          startContent={<Avatar name="Anna Kuznetsova" size={56} />}
+          actions={
+            <>
+              <Button variant="secondary">Download the statement</Button>
+              <Button>{long.label}</Button>
+            </>
+          }
+        />
+        <PageHeader title={long.word} onBack={() => {}} description={long.word} />
+      </div>
     </Edge>
   ),
 };

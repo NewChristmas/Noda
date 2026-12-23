@@ -61,7 +61,14 @@ export function IconButton({ variant = 'primary', size = 'md', icon, dot, classN
           <>
             {icon}
             {dot && (
-              <span aria-hidden className="absolute end-0 top-0 size-10 rounded-full bg-status-danger enter-pop" />
+              <span
+                aria-hidden
+                className={cx(
+                  'absolute size-10 rounded-full bg-status-danger enter-pop',
+                  // Without a visible surface the dot sits on the icon, not on an invisible corner.
+                  variant === 'ghost' ? 'end-[calc(50%-14px)] top-[calc(50%-14px)]' : 'end-0 top-0',
+                )}
+              />
             )}
           </>
         )

@@ -95,3 +95,30 @@ export const ClickableSteps: Story = {
     </Stepper>
   ),
 };
+
+/** The label is centred on the indicator, and the line keeps the same distance from both of its ends. */
+export const AlignmentInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="flex w-[640px] flex-col gap-24">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Stepper key={size} size={size} aria-label={size}>
+          <Stepper.Step status="complete" title="Recipient" />
+          <Stepper.Step status="current" title="Amount" />
+        </Stepper>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of ['sm', 'md', 'lg']) {
+      const list = canvas.getByRole('list', { name: size });
+      const [first, second] = [...list.children] as HTMLElement[];
+      const box = (el: Element | null | undefined) => (el as Element).getBoundingClientRect();
+      const circle = box(first.firstElementChild?.firstElementChild);
+      const label = box(first.children[1].firstElementChild);
+      const line = box(first.lastElementChild?.firstElementChild);
+      await expect(Math.abs(label.top + label.height / 2 - circle.top - circle.height / 2)).toBeLessThan(1);
+      await expect(Math.abs(line.left - label.right - (box(second).left - line.right))).toBeLessThan(1);
+    }
+  },
+};

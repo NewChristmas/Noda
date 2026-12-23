@@ -60,6 +60,8 @@ export function PageHeader({
                 icon={<CaretLeft aria-hidden />}
                 aria-label={backLabel ?? t('pageHeader.back')}
                 onPress={onBack}
+                // The arrow, not the invisible edge of the button, lines up with the content below.
+                className="-ms-12"
               />
             )}
             {startContent && <div className="me-4 flex min-h-40 shrink-0 items-center">{startContent}</div>}

@@ -64,6 +64,9 @@ const useIsNarrow = () =>
     () => false,
   );
 
+/** The search takes the corners of the buttons it shares the row with. */
+const searchShape = '[&_[role=group]]:rounded-(--shape-input-container)';
+
 type Pick = (filter: FilterBarFilter, ids: string[]) => void;
 
 /** Ids from a React Aria selection, in the order of the options. */
@@ -86,7 +89,12 @@ function FilterMenu({ filter, ids, onPick }: { filter: FilterBarFilter; ids: str
         )}
         <CaretDown aria-hidden className="size-16! text-icon-secondary" />
       </Button>
-      <PopoverSurface placement="bottom start" showArrow={false} offset={8} className="min-w-200">
+      <PopoverSurface
+        placement="bottom start"
+        showArrow={false}
+        offset={8}
+        className="min-w-200 rounded-(--shape-list-box-container)!"
+      >
         <Dialog aria-label={filter.label} className="outline-none">
           {({ close }) => (
             <ListBox
@@ -246,7 +254,7 @@ export function FilterBar({
       {compact ? (
         <>
           <div className="flex items-center gap-8">
-            {search && <div className="min-w-0 flex-1">{search}</div>}
+            {search && <div className={cx('min-w-0 flex-1', searchShape)}>{search}</div>}
             <FilterSheet
               filters={filters}
               value={value}
@@ -263,7 +271,7 @@ export function FilterBar({
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-8">
-            {search && <div className="max-w-320 min-w-0 flex-[1_1_200px]">{search}</div>}
+            {search && <div className={cx('max-w-320 min-w-0 flex-[1_1_200px]', searchShape)}>{search}</div>}
             {children && <div className="flex max-w-full flex-wrap items-center gap-8">{children}</div>}
             {filters.map((filter) => (
               <FilterMenu key={filter.id} filter={filter} ids={value[filter.id] ?? []} onPick={pick} />

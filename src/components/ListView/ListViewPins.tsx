@@ -140,7 +140,11 @@ export function PinnedSections<T extends object>({
         <GridListSection
           id="noda-others"
           aria-label={t('listView.others')}
-          className={top.length > 0 ? 'mt-4 border-t border-secondary pt-4' : undefined}
+          className={
+            top.length > 0
+              ? 'relative mt-4 pt-4 before:absolute before:inset-x-12 before:top-0 before:h-px before:bg-(--border-color-secondary)'
+              : undefined
+          }
         >
           {render(rest)}
         </GridListSection>

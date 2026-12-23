@@ -206,7 +206,7 @@ export function Cascader({
         placement="bottom start"
         offset={4}
         showArrow={false}
-        className="max-w-none! overflow-hidden rounded-(--shape-cascader-popover)!"
+        className="max-w-none! overflow-hidden rounded-(--shape-cascader-popover)! [--pad:4px] [--radius-outer:var(--shape-cascader-popover)]"
       >
         <div className="flex max-h-[inherit] overflow-x-auto">
           {columns.map((list, i) => (
@@ -239,7 +239,7 @@ export function Cascader({
                     onHoverStart={() => {
                       if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o);
                     }}
-                    className="flex h-36 cursor-default items-center gap-8 rounded-(--shape-cascader-option-container) px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:font-medium motion-reduce:transition-none"
+                    className="flex h-36 cursor-default items-center gap-8 nested-radius px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:font-medium motion-reduce:transition-none"
                   >
                     {({ isSelected }) => (
                       <>
