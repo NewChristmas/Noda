@@ -10,6 +10,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
     <Edge>
       <Alert title={long.label} description={long.text} isClosable color="danger" />
       <Alert title={long.word} size="sm" />
+      <Alert title="Payment moved" description={long.text} size="sm" isClosable />
     </Edge>
   ),
 };

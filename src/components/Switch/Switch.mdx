@@ -20,10 +20,10 @@ import { Switch } from './Switch';
 <Section title="Tokens & specs" description="A capsule knob on a long track. Off uses a neutral track, on uses the brand fill.">
 
 <TokenTable rows={[
-  ['Off track', 'bg/control/off', 'Hover and pressed add a state layer; 4.76:1 on bg/primary'],
+  ['Off track', 'bg/strong', 'Hover and pressed add a state layer; shows on bg/primary and bg/secondary'],
   ['On track', 'bg/accent', 'Hover and pressed bg/state/accent-hover'],
-  ['Disabled track', ['bg/tertiary', 'bg/accent-muted'], 'Off · on'],
-  ['Knob', 'bg/primary', 'Shadow from `effect/shadow-key`, removed when disabled'],
+  ['Disabled track', ['bg/strong', 'bg/accent-muted'], 'Off at 50 % · on'],
+  ['Knob', ['icon/secondary', 'bg/primary'], 'Off · on; shadow from `effect/shadow-key`, removed when disabled'],
   ['Thumb icon', ['icon/accent', 'icon/secondary'], 'Check (on) · cross (off)'],
   ['Label', 'text/primary', 'Paragraph/P2 in sm, Paragraph/P1 in md and lg; text/disabled when disabled'],
   ['Description', 'text/secondary', 'Paragraph/P3 in sm, Paragraph/P2 in md and lg'],
@@ -141,7 +141,7 @@ Use the thumb icon when the state must read without color, or when the switch si
   { fg: 'text/primary', bg: 'bg/primary' },
 ]} />
 
-<Callout tone="note" title="Off track">The off track uses `bg/control/off`: 4.76:1 on `bg/primary` in light and 6.96:1 in dark, so the off state is visible on its own. Still pair the switch with a visible label.</Callout>
+<Callout tone="note" title="Off track">The off track uses `bg/strong` with a knob in `icon/secondary`, so it stays visible on `bg/primary` and on `bg/secondary`. Still pair the switch with a visible label.</Callout>
 
 </Section>
 

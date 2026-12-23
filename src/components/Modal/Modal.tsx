@@ -36,8 +36,8 @@ export function ModalOverlay({
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          // No z-index: the portal is last in <body>, so it paints above the page and earlier popovers.
-          'fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
+          // Above everything a page may lift (sticky bars, card stacks), below toasts (1000) and popovers (React Aria sets 100000).
+          'z-100 fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
           layout,
           'transition-opacity duration-(--duration-medium) ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:ease-exit',
           cn,

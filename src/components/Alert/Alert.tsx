@@ -98,11 +98,9 @@ export function Alert({
       className={`flex w-full enter-rise ${s.root} ${surfaces[variant][color]} ${className}`}
     >
       {!hideIcon && <Icon aria-hidden className={`shrink-0 ${s.icon} ${solid ? '' : iconColors[color]}`} />}
-      <div className={`flex min-w-0 flex-1 ${sm ? 'items-center gap-4' : 'flex-col gap-4'}`}>
-        {title && <div className={`${s.title} ${solid ? '' : 'text-primary'} ${sm ? 'shrink-0' : ''}`}>{title}</div>}
-        {description && (
-          <div className={`${s.text} ${solid ? '' : 'text-secondary'} ${sm ? 'truncate' : ''}`}>{description}</div>
-        )}
+      <div className={`flex min-w-0 flex-1 ${sm ? 'flex-wrap items-center gap-x-4' : 'flex-col gap-4'}`}>
+        {title && <div className={`${s.title} ${solid ? '' : 'text-primary'}`}>{title}</div>}
+        {description && <div className={`${s.text} ${solid ? '' : 'text-secondary'}`}>{description}</div>}
         {endContent && !sm && <div className="flex gap-8 pt-8">{endContent}</div>}
       </div>
       {endContent && sm && <div className="flex shrink-0 gap-8">{endContent}</div>}

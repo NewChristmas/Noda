@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components';
+import { BottomActionBar } from '../BottomActionBar/BottomActionBar';
 import { Button } from '../Button/Button';
 import { MAX_VISIBLE, toast, ToastRegion, type ToastContent, type ToastType, type ToastVariant } from './Toast';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
@@ -127,5 +128,33 @@ export const ToastInteraction: Story = {
     await expect(toastEl).toHaveTextContent('Payment sent');
     await userEvent.click(within(toastEl).getByRole('button', { name: /Close/ }));
     await waitFor(() => expect(screen.queryByText('Payment sent')).toBeNull());
+  },
+};
+
+/** With a bar at the bottom of the screen, toasts sit above it. */
+export const AboveBottomBarInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function AboveBottomBar() {
+    const [queue] = useState(() => open([{ title: 'Payment sent' }]));
+    const [hasBar, setHasBar] = useState(true);
+    return (
+      <div className="flex min-h-screen flex-col justify-between">
+        <Button onPress={() => setHasBar(false)}>Hide the bar</Button>
+        {hasBar && (
+          <BottomActionBar data-testid="bar">
+            <Button size="lg">Continue</Button>
+          </BottomActionBar>
+        )}
+        <ToastRegion queue={queue} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const region = await screen.findByRole('region');
+    const bar = canvas.getByTestId('bar').getBoundingClientRect();
+    await waitFor(() => expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(bar.top));
+    await userEvent.click(canvas.getByRole('button', { name: 'Hide the bar' }));
+    await waitFor(() => expect(window.innerHeight - region.getBoundingClientRect().bottom).toBe(16));
   },
 };

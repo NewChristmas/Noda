@@ -351,7 +351,7 @@ export const ru: Messages = {
   'paymentCard.cards': 'Карты',
   'paymentCard.cvv': 'CVV',
   'paymentCard.ending': 'заканчивается на {last4}',
-  'paymentCard.expires': 'Действует до',
+  'paymentCard.expires': 'Срок',
   'paymentCard.front': 'Показать лицевую сторону',
   'paymentCard.frozen': 'заморожена',
   'paymentCard.frozenBadge': 'Заморожена',

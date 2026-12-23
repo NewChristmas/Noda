@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Button as AriaButton, Disclosure, DisclosurePanel, Heading } from 'react-aria-components';
+import { Button as AriaButton, Disclosure, DisclosurePanel } from 'react-aria-components';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { ArrowsDownUp, CaretDown } from 'lucevias';
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
@@ -170,6 +170,11 @@ export function CurrencyExchange({
   };
 
   const fmt = (n: number, digits: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(n);
+  // Money shows its cents (2 140,80), but not every digit of a crypto amount.
+  const money = (n: number, digits: number) =>
+    new Intl.NumberFormat(locale, { minimumFractionDigits: Math.min(digits, 2), maximumFractionDigits: digits }).format(
+      n,
+    );
   const balance = balances?.[from];
   const short = balance !== undefined && Number(pay || 0) > balance;
   const errorId = `${ids}-error`;
@@ -199,7 +204,7 @@ export function CurrencyExchange({
           <span>{isFrom ? fromLabel : toLabel}</span>
           {bal !== undefined && (
             <span className="tabular-nums">
-              {t('currencyExchange.balance', { amount: `${fmt(bal, decimalsOf(currencies, code))} ${code}` })}
+              {t('currencyExchange.balance', { amount: `${money(bal, decimalsOf(currencies, code))} ${code}` })}
             </span>
           )}
         </div>
@@ -278,7 +283,8 @@ export function CurrencyExchange({
           defaultExpanded={defaultDetailsExpanded}
           className="group rounded-(--shape-card-container) bg-secondary"
         >
-          <Heading className="m-0">
+          {/* Not a heading: the level the page needs here is unknown. */}
+          <div>
             <AriaButton
               slot="trigger"
               className="flex w-full cursor-default items-center justify-between gap-12 rounded-(--shape-card-container) px-16 py-12 text-p2 font-medium text-primary outline-none data-focus-visible:focus-ring"
@@ -289,7 +295,7 @@ export function CurrencyExchange({
                 className="size-16 text-icon-secondary transition-transform duration-[400ms] ease-(--accordion-spring) group-data-expanded:rotate-180 motion-reduce:transition-none"
               />
             </AriaButton>
-          </Heading>
+          </div>
           <DisclosurePanel className="h-(--disclosure-panel-height) overflow-hidden transition-[height] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none">
             <dl className="flex flex-col px-16 pb-8">
               {r !== undefined && (

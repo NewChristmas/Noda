@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'react';
+import { useBottomBar } from '../../utils/bottomBar';
 
 export type BottomActionBarLayout = 'single' | 'stacked' | 'side-by-side';
 
@@ -24,8 +25,9 @@ export function BottomActionBar({
   children,
   ...props
 }: BottomActionBarProps) {
+  const bar = useBottomBar<HTMLDivElement>();
   return (
-    <div {...props} className={`sticky bottom-0 z-10 ${className}`}>
+    <div {...props} ref={bar} className={`sticky bottom-0 z-10 ${className}`}>
       {!hideFade && (
         <div
           aria-hidden

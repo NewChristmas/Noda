@@ -220,7 +220,7 @@ export function PaymentCard({
                   </span>
                 )}
                 {expiry && (
-                  <span className="flex flex-col gap-2">
+                  <span className="flex shrink-0 flex-col gap-2 whitespace-nowrap">
                     <span className={`text-c2 ${s.muted}`}>{t('paymentCard.expires')}</span>
                     <span className="text-p3 font-medium tabular-nums">{expiry}</span>
                   </span>
@@ -349,7 +349,8 @@ export function PaymentCardStack({
       }}
       className={`flex flex-col items-center gap-12 rounded-(--shape-card-container) outline-none focus-visible:focus-ring ${className}`}
     >
-      <div className="relative" style={{ width, aspectRatio: '1.586', marginTop: visibleBehind * PEEK }}>
+      {/* isolate: the z-indexes of the stack stay inside it. */}
+      <div className="relative isolate" style={{ width, aspectRatio: '1.586', marginTop: visibleBehind * PEEK }}>
         {cards.map((card, i) => {
           const depth = (i - active + cards.length) % cards.length;
           const front = depth === 0;

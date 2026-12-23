@@ -38,7 +38,7 @@ import * as Stories from './Toast.stories';
   ['Icon size', '—', '20 px'],
   ['Action button', '—', '32 px high, `spacing/12` padding x, Paragraph/P2 · Medium'],
   ['Corner radius', ['shape/toast/container', 'shape/toast/action'], 'radius/24 (capped at 34 px) · radius/12 in the default shape mode'],
-  ['Region offset', 'spacing/16', 'From the bottom edge (and the right edge from md)'],
+  ['Region offset', 'spacing/16', 'From the bottom edge (and the right edge from md); 8 px above a Tab Bar or Bottom Action Bar'],
 ]} />
 
 </Section>
@@ -84,6 +84,8 @@ toast.success('Payment sent', { description: '12 500 ₽ to Anna K.', action: { 
 ```
 
 `toast`, `toast.success`, `toast.warning`, `toast.danger` and `toast.loading` return a key; `toast.close(key)` closes it. To use your own queue, create a `ToastQueue` and pass it as `queue`.
+
+Toasts sit above a Tab Bar or Bottom Action Bar by themselves. For your own bar at the bottom of the screen, pass its height as `bottomOffset`.
 
 </Section>
 

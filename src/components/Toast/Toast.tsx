@@ -12,6 +12,7 @@ import {
 import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Spinner } from '../Spinner/Spinner';
+import { useBottomInset } from '../../utils/bottomBar';
 import { cx } from '../../utils/cx';
 
 export type ToastType = 'default' | 'success' | 'warning' | 'danger' | 'loading';
@@ -78,10 +79,13 @@ export interface ToastRegionProps {
   queue?: ToastQueue<ToastContent>;
   'aria-label'?: string;
   className?: string;
+  /** Height in px of your own bar at the bottom of the screen, so toasts sit above it. Tab Bar and Bottom Action Bar are taken into account by themselves. */
+  bottomOffset?: number;
   /** Collapsed stack (newest in front, older ones peek out) that expands on hover or keyboard focus. Off = a plain list. Default true. */
   stacked?: boolean;
 }
 
+const MARGIN = 16;
 const GAP = 8;
 const PEEK = 10;
 
@@ -148,11 +152,12 @@ function StackItem({
   );
 }
 
-/** Mount once near the app root. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
+/** Mount once near the app root. Sits above a Tab Bar or Bottom Action Bar. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
 export function ToastRegion({
   queue = toastQueue,
   'aria-label': labelProp,
   stacked = true,
+  bottomOffset = 0,
   className = '',
 }: ToastRegionProps) {
   const translate = useMessages();
@@ -161,13 +166,21 @@ export function ToastRegion({
   const setHeight = (id: string, h: number) => setHeights((p) => (p[id] === h ? p : { ...p, [id]: h }));
   const visible = queue.visibleToasts;
   const front = heights[visible[0]?.key] ?? 58;
+  const region = useRef<HTMLDivElement>(null);
+  const inset = Math.max(bottomOffset, useBottomInset(region, visible.length > 0, MARGIN + front));
   return (
     <AriaToastRegion
       queue={queue}
       aria-label={label}
-      style={stacked ? ({ '--hf': `${front}px`, height: front } as CSSProperties) : undefined}
+      ref={region}
+      style={
+        {
+          '--toast-bottom': `${inset ? inset + GAP : MARGIN}px`,
+          ...(stacked && { '--hf': `${front}px`, height: front }),
+        } as CSSProperties
+      }
       // Above page and overlays; toasts are the top layer.
-      className={`group/region fixed bottom-16 left-1/2 z-[1000] w-[min(360px,calc(100vw-32px))] -translate-x-1/2 outline-none md:right-16 md:left-auto md:translate-x-0 ${stacked ? '' : 'flex flex-col gap-8'} ${className}`}
+      className={`group/region fixed bottom-(--toast-bottom) left-1/2 z-[1000] w-[min(360px,calc(100vw-32px))] -translate-x-1/2 outline-none md:right-16 md:left-auto md:translate-x-0 ${stacked ? '' : 'flex flex-col gap-8'} ${className}`}
     >
       {({ toast: t }) => {
         const index = visible.findIndex((x) => x.key === t.key);

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { CurrencyExchange } from './CurrencyExchange';
 
 // Demo rates against the US dollar.
@@ -55,3 +56,13 @@ export const Playground: Story = {};
 export const DetailsOpen: Story = { args: { defaultDetailsExpanded: true } };
 export const NotEnoughBalance: Story = { args: { defaultAmount: '5000' } };
 export const Empty: Story = { args: { defaultAmount: '' } };
+
+/** Balances show cents: 1,240.80, not 1,240.8. */
+export const BalanceInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { locale: 'en-US' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText(/1,240\.80 USD/)).toBeVisible();
+    await expect(within(canvasElement).queryByRole('heading')).toBeNull();
+  },
+};

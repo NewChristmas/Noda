@@ -72,10 +72,11 @@ export function CurrencySelect({
   const t = useMessages();
   const label = labelProp ?? t('currencySelect.label');
   const locale = useAppLocale();
-  // The built-in list is named in the app's language; your own list keeps its names.
+  // Built-in currencies are named in the app's language, also in a shorter list; names you wrote stay.
   const shown = useMemo(() => {
-    const name = currencies === commonCurrencies && localNames('currency', locale);
-    return currencies.map((c) => ({ ...c, id: c.code, name: name ? name(c.code, c.name) : c.name }));
+    const name = localNames('currency', locale);
+    const isBuiltIn = (c: Currency) => commonCurrencies.some((b) => b.code === c.code && b.name === c.name);
+    return currencies.map((c) => ({ ...c, id: c.code, name: name && isBuiltIn(c) ? name(c.code, c.name) : c.name }));
   }, [currencies, locale]);
   const s = sizes[size];
   const byCode = (code: Key | null) => currencies.find((c) => c.code === code);
