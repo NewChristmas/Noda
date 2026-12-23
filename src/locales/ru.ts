@@ -558,4 +558,8 @@ export const ru: Messages = {
   'upload.retry': 'Повторить загрузку {name}',
   'upload.uploaded': 'Загружено',
   'upload.uploading': 'Загрузка {name}',
+  'voiceOrb.idle': 'Нажмите, чтобы говорить',
+  'voiceOrb.listening': 'Слушаю…',
+  'voiceOrb.thinking': 'Думаю…',
+  'voiceOrb.speaking': 'Говорю…',
 };
