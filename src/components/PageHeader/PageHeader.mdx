@@ -1,0 +1,110 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './PageHeader.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Page Header"
+  description="The top of a page: where you are, a way back and the actions for the whole page."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Anatomy">
+
+1. **Breadcrumbs**: optional, above the title.
+2. **Back button**: a ghost Icon Button, shown when `onBack` is set.
+3. **Start content**: an Avatar or an icon.
+4. **Title and description**.
+5. **Actions**: Buttons at the end, the main one last.
+6. **Content below**: Tabs, a Filter Bar or a Search Field.
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Title', 'text/primary', 'Header/H3 (md), Header/H2 (lg)'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The header has no padding and no background: it takes them from the page.">
+
+<MeasureTable rows={[
+  ['First line of the title', '—', '40 px, the height of a button, so the back button and the actions line up with it'],
+  ['Gap to the actions', 'spacing/16', '16 px; 12 px when they move under the title'],
+  ['Gap to the content below', 'spacing/16', '16 px'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- At the top of every page except the ones with a header of their own, such as sign-in or a result screen.
+- Once per page. For parts of a page use [Section Header](?path=/docs/layout-section-header--docs).
+- Keep one primary action, and put it last. More than three actions go into a Menu.
+
+</Section>
+
+<Section title="Way back" description="Use the back button for a step into one item, and Breadcrumbs for a page two or more levels deep. Don’t show both.">
+
+<Frame of={Stories.WithBack} />
+
+<Frame of={Stories.WithBreadcrumbs} />
+
+</Section>
+
+<Section title="A person or a thing" description="`startContent` holds an Avatar or an icon. A status goes into the title.">
+
+<Frame of={Stories.WithAvatar} />
+
+<Frame of={Stories.WithStatus} />
+
+</Section>
+
+<Section title="Tabs and filters" description="Pass them as children. Tabs wrap the header and the panels.">
+
+<Frame of={Stories.WithTabs} />
+
+</Section>
+
+<Section title="Narrow screens">
+
+- A long title wraps and is never cut off.
+- Actions move under the title when both don’t fit on one line. On phones an Icon Button usually stays beside it.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers">
+
+- The title is the `h1` of the page, so use one Page Header per page.
+- `backLabel` says where the back button leads: “Back to accounts”. Without it the name is “Back”.
+- In a single-page app, move the focus to the new `h1` after navigation, so the change of page is announced.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
