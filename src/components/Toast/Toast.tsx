@@ -9,6 +9,7 @@ import {
   UNSTABLE_ToastRegion as AriaToastRegion,
   type ToastOptions,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../../utils/cx';
@@ -150,10 +151,12 @@ function StackItem({
 /** Mount once near the app root. Bottom center on small screens, bottom right from md up. A stack of up to 5, newest in front; hover or focus spreads it out. */
 export function ToastRegion({
   queue = toastQueue,
-  'aria-label': label = 'Notifications',
+  'aria-label': labelProp,
   stacked = true,
   className = '',
 }: ToastRegionProps) {
+  const translate = useMessages();
+  const label = labelProp ?? translate('toast.region');
   const [heights, setHeights] = useState<Record<string, number>>({});
   const setHeight = (id: string, h: number) => setHeights((p) => (p[id] === h ? p : { ...p, [id]: h }));
   const visible = queue.visibleToasts;
@@ -238,7 +241,12 @@ export function ToastRegion({
               </AriaButton>
             )}
             {closeButton && (
-              <CloseButton slot="close" size="sm" aria-label="Close" className={inverse ? 'text-current' : ''} />
+              <CloseButton
+                slot="close"
+                size="sm"
+                aria-label={translate('common.close')}
+                className={inverse ? 'text-current' : ''}
+              />
             )}
           </AriaToast>,
         );

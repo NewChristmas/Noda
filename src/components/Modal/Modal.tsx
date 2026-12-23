@@ -10,6 +10,7 @@ import {
   type DialogProps,
   type ModalOverlayProps,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { cx } from '../../utils/cx';
 
@@ -99,6 +100,7 @@ export interface ModalHeaderProps {
 }
 
 export function ModalHeader({ children, description, hideCloseButton, closeClassName = '' }: ModalHeaderProps) {
+  const t = useMessages();
   return (
     <div className="-mr-8 flex items-start justify-between gap-16">
       <div className="flex min-w-0 flex-col gap-4 break-words">
@@ -111,7 +113,9 @@ export function ModalHeader({ children, description, hideCloseButton, closeClass
           </Text>
         )}
       </div>
-      {!hideCloseButton && <CloseButton slot="close" aria-label="Close" className={`-my-4 ${closeClassName}`} />}
+      {!hideCloseButton && (
+        <CloseButton slot="close" aria-label={t('common.close')} className={`-my-4 ${closeClassName}`} />
+      )}
     </div>
   );
 }

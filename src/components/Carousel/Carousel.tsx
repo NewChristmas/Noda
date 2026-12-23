@@ -1,5 +1,6 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaretLeft, CaretRight } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { PageDots } from '../PageDots/PageDots';
 
@@ -35,6 +36,7 @@ export function Carousel({
   className = '',
   ...props
 }: CarouselProps) {
+  const t = useMessages();
   const hero = type === 'hero';
   const perView = slidesPerView ?? (hero ? 1 : 2.4);
   const slides = Children.toArray(children);
@@ -87,7 +89,7 @@ export function Carousel({
       <IconButton
         variant={hero ? 'secondary' : 'outline'}
         size="sm"
-        aria-label="Previous slide"
+        aria-label={t('carousel.previous')}
         icon={<CaretLeft />}
         isDisabled={active === 0}
         onPress={prev}
@@ -96,7 +98,7 @@ export function Carousel({
       <IconButton
         variant={hero ? 'secondary' : 'outline'}
         size="sm"
-        aria-label="Next slide"
+        aria-label={t('carousel.next')}
         icon={<CaretRight />}
         isDisabled={atEnd}
         onPress={next}
@@ -107,7 +109,7 @@ export function Carousel({
 
   return (
     <section
-      aria-roledescription="carousel"
+      aria-roledescription={t('carousel.role')}
       aria-label={label}
       className={`relative flex min-w-0 flex-col gap-12 ${className}`}
     >
@@ -122,7 +124,7 @@ export function Carousel({
         <div
           ref={track}
           tabIndex={0}
-          aria-label={label ? `${label} slides` : 'Slides'}
+          aria-label={label ? t('carousel.slidesOf', { label }) : t('carousel.slides')}
           role="group"
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-(--shape-carousel-container) outline-none [scrollbar-width:none] focus-visible:focus-ring [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth"
           style={{ gap: GAP }}
@@ -131,8 +133,8 @@ export function Carousel({
             <div
               key={i}
               role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${slides.length}`}
+              aria-roledescription={t('carousel.slide')}
+              aria-label={t('common.itemOf', { index: i + 1, total: slides.length })}
               className="min-w-0 shrink-0 snap-start"
               style={{ width: `calc((100% - ${GAP * (perView - 1)}px) / ${perView})` }}
             >
@@ -147,8 +149,8 @@ export function Carousel({
               page={active}
               onPageChange={go}
               inverse
-              aria-label="Slides"
-              getDotLabel={(i) => `Go to slide ${i + 1}`}
+              aria-label={t('carousel.slides')}
+              getDotLabel={(i) => t('carousel.goTo', { index: i + 1 })}
             />
           </div>
         )}
@@ -158,8 +160,8 @@ export function Carousel({
           count={slides.length}
           page={active}
           onPageChange={go}
-          aria-label="Slides"
-          getDotLabel={(i) => `Go to slide ${i + 1}`}
+          aria-label={t('carousel.slides')}
+          getDotLabel={(i) => t('carousel.goTo', { index: i + 1 })}
         />
       )}
     </section>

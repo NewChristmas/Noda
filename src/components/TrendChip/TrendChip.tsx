@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucevias';
 
@@ -37,7 +38,7 @@ const sizes: Record<TrendChipSize, string> = {
 const padding: Record<TrendChipSize, string> = { sm: 'px-4', md: 'px-8', lg: 'pl-8 pr-12' };
 
 const icons = { up: ArrowUpRight, down: ArrowDownRight, neutral: Minus };
-const words: Record<Trend, string> = { up: 'Up', down: 'Down', neutral: 'No change' };
+const words = { up: 'trendChip.up', down: 'trendChip.down', neutral: 'trendChip.neutral' } as const;
 
 export interface TrendChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'prefix'> {
   trend?: Trend;
@@ -64,6 +65,7 @@ export function TrendChip({
   children,
   ...props
 }: TrendChipProps) {
+  const t = useMessages();
   const Icon = icons[trend];
   return (
     <span
@@ -71,7 +73,7 @@ export function TrendChip({
       className={`inline-flex max-w-full shrink-0 items-center whitespace-nowrap rounded-(--shape-trend-chip-container) tabular-nums ${colors[trend][variant]} ${variant === 'tertiary' ? '' : padding[size]} ${sizes[size]} ${className ?? ''}`}
     >
       {/* The arrow is decorative, so the direction is also spoken. */}
-      <span className="sr-only">{words[trend]}</span>
+      <span className="sr-only">{t(words[trend])}</span>
       {!hideIcon && <Icon aria-hidden />}
       {prefix && <TrendChip.Prefix>{prefix}</TrendChip.Prefix>}
       <span className="min-w-0 truncate">{children}</span>

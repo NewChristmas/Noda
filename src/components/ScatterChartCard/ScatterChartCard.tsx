@@ -1,6 +1,17 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Scatter, ScatterChart, XAxis, YAxis, ZAxis, CartesianGrid } from 'recharts';
-import { Chart, ChartDataTable, axisTick, gridProps, seriesColor, xAxisProps, yAxisProps } from '../Chart/Chart';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
+import {
+  Chart,
+  ChartDataTable,
+  axisTick,
+  gridProps,
+  seriesColor,
+  useCompactFormat,
+  valueAxisWidth,
+  xAxisProps,
+  yAxisProps,
+} from '../Chart/Chart';
 import { ChartCard, ChartCardTile, type ChartCardProps } from '../ChartCard/ChartCard';
 
 export interface ScatterPoint {
@@ -47,8 +58,6 @@ export interface ScatterChartCardProps extends Omit<ChartCardProps, 'children' |
   label: string;
 }
 
-const fmt = (v: number) => v.toLocaleString('en');
-
 type DotData = { color: string; label: string; s: number; i: number };
 const ActiveCtx = createContext<{ cur: ScatterActive | null; set: (a: ScatterActive | null) => void }>({
   cur: null,
@@ -92,7 +101,7 @@ export function ScatterChartCard({
   defaultActive = null,
   onActiveChange,
   tiles,
-  format = fmt,
+  format: formatProp,
   yLabel,
   xLabel,
   label,
@@ -103,6 +112,11 @@ export function ScatterChartCard({
   style,
   ...card
 }: ScatterChartCardProps) {
+  const t = useMessages();
+  const locale = useAppLocale();
+  const localFormat = useCallback((v: number) => v.toLocaleString(locale ?? 'en'), [locale]);
+  const format = formatProp ?? localFormat;
+  const tick = useCompactFormat();
   const [inner, setInner] = useState<ScatterActive | null>(defaultActive);
   const cur = active === undefined ? inner : active;
   const set = (a: ScatterActive | null) => {
@@ -140,9 +154,9 @@ export function ScatterChartCard({
             caption={label}
             data={rows}
             xKey="point"
-            xLabel="Point"
+            xLabel={t('scatterChart.point')}
             series={[
-              { key: 'series', name: 'Series' },
+              { key: 'series', name: t('scatterChart.series') },
               { key: 'x', name: 'X' },
               { key: 'y', name: 'Y' },
             ]}
@@ -152,7 +166,18 @@ export function ScatterChartCard({
         <ScatterChart accessibilityLayer={false} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid {...gridProps} strokeDasharray="4 4" />
           <XAxis {...xAxisProps} type="number" dataKey="x" domain={[0, 'auto']} tickCount={5} tick={axisTick} />
-          <YAxis {...yAxisProps} type="number" dataKey="y" tickCount={4} />
+          <YAxis
+            {...yAxisProps}
+            type="number"
+            dataKey="y"
+            tickCount={4}
+            width={valueAxisWidth(
+              series.flatMap((s) => s.points.map(({ y }) => ({ y }))),
+              ['y'],
+              tick,
+            )}
+            tickFormatter={tick}
+          />
           <ZAxis dataKey="z" range={bubble ? [60, 380] : [50, 50]} />
           {series.map((s, si) => (
             <Scatter
@@ -166,7 +191,7 @@ export function ScatterChartCard({
         </ScatterChart>
       </Chart>
     ),
-    [plot, bubble, label, format, series],
+    [plot, bubble, label, format, series, tick, t],
   );
   return (
     <ChartCard
@@ -193,7 +218,7 @@ export function ScatterChartCard({
           <ChartCardTile
             key={s.name}
             color={color(i)}
-            label={tiles?.[i]?.label ?? `${s.name} · avg`}
+            label={tiles?.[i]?.label ?? t('scatterChart.average', { name: s.name })}
             value={tiles?.[i]?.value ?? format(avg(s))}
             className={`transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${cur && cur.series !== i ? 'opacity-40' : ''}`}
           />

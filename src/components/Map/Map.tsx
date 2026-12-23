@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type { StyleSpecification } from 'maplibre-gl';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 import { LIBERTY_STYLE, DARK_STYLE, MapCtx, useWebgl, useDark } from './mapShared';
 import { MarkerDot, Marker, PriceMarker, MarkerPopup, MarkerTooltip } from './MapMarkers';
@@ -56,32 +57,38 @@ export interface MapProps {
   className?: string;
 }
 
-const defaultAttribution = (
-  <>
-    <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="underline">
-      OpenFreeMap
-    </a>{' '}
-    <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer" className="underline">
-      © OpenMapTiles
-    </a>{' '}
-    Data from{' '}
-    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
-      OpenStreetMap
-    </a>
-  </>
-);
+function DefaultAttribution() {
+  const t = useMessages();
+  return (
+    <>
+      <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="underline">
+        OpenFreeMap
+      </a>{' '}
+      <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer" className="underline">
+        © OpenMapTiles
+      </a>{' '}
+      {t('map.dataFrom')}{' '}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
+        OpenStreetMap
+      </a>
+    </>
+  );
+}
 
-const cartoAttribution = (
-  <>
-    <a href="https://carto.com/attributions" target="_blank" rel="noreferrer" className="underline">
-      © CARTO
-    </a>{' '}
-    Data from{' '}
-    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
-      OpenStreetMap
-    </a>
-  </>
-);
+function CartoAttribution() {
+  const t = useMessages();
+  return (
+    <>
+      <a href="https://carto.com/attributions" target="_blank" rel="noreferrer" className="underline">
+        © CARTO
+      </a>{' '}
+      {t('map.dataFrom')}{' '}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
+        OpenStreetMap
+      </a>
+    </>
+  );
+}
 
 function MapRoot({
   center = [-122.68, 45.52],
@@ -93,7 +100,7 @@ function MapRoot({
   controls = true,
   controlsPosition = 'bottom-right',
   controlsProps,
-  'aria-label': ariaLabel = 'Map',
+  'aria-label': ariaLabelProp,
   isLoading,
   attribution,
   fallback,
@@ -102,13 +109,15 @@ function MapRoot({
   children,
   className = 'h-400',
 }: MapProps) {
+  const t = useMessages();
+  const ariaLabel = ariaLabelProp ?? t('map.label');
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<maplibregl.Map | null>(null);
   const webgl = useWebgl();
   const supported = webgl && !forceFallback;
   const dark = useDark();
   const style = dark ? darkMapStyle : mapStyle;
-  const credit = attribution ?? (style === DARK_STYLE ? cartoAttribution : defaultAttribution);
+  const credit = attribution ?? (style === DARK_STYLE ? <CartoAttribution /> : <DefaultAttribution />);
   const first = useRef({ center, zoom, bearing, pitch, style });
   // The style the map shows now: the theme can change before the map exists, so the style effect compares with it.
   const shown = useRef(style);
@@ -170,11 +179,7 @@ function MapRoot({
         aria-label={ariaLabel}
         className={`${shellCls} flex items-center justify-center p-24 text-center`}
       >
-        {fallback ?? (
-          <p className="max-w-280 text-p2 text-secondary">
-            The map cannot be shown because WebGL is not available in this browser. Use the list of places instead.
-          </p>
-        )}
+        {fallback ?? <p className="max-w-280 text-p2 text-secondary">{t('map.fallback')}</p>}
       </div>
     );
   }
@@ -192,7 +197,7 @@ function MapRoot({
       </p>
       {isLoading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/60 rounded-(--shape-map-overlay)">
-          <Spinner size="lg" aria-label="Loading map" />
+          <Spinner size="lg" aria-label={t('map.loading')} />
         </div>
       )}
     </div>

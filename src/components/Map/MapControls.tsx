@@ -1,6 +1,7 @@
 /** Map controls: zoom, compass, locate and fullscreen buttons. */
 import { useEffect, useState } from 'react';
 import { Compass, CornersIn, CornersOut, Gps, MagnifyingGlassMinus, MagnifyingGlassPlus } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { Separator } from '../Separator/Separator';
 import { useMap } from './mapShared';
@@ -40,6 +41,7 @@ export function Controls({
   onLocate,
   className = '',
 }: MapControlsProps) {
+  const t = useMessages();
   const map = useMap();
   const [bearing, setBearing] = useState(0);
   const [full, setFull] = useState(false);
@@ -64,7 +66,7 @@ export function Controls({
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label={full ? 'Exit fullscreen' : 'Enter fullscreen'}
+            aria-label={t(full ? 'map.exitFullscreen' : 'map.enterFullscreen')}
             isDisabled={off}
             icon={full ? <CornersIn aria-hidden /> : <CornersOut aria-hidden />}
             onPress={() =>
@@ -82,7 +84,7 @@ export function Controls({
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Reset bearing to north"
+            aria-label={t('map.bearing')}
             isDisabled={off}
             icon={<Compass aria-hidden style={{ transform: `rotate(${-bearing}deg)` }} />}
             onPress={() => map?.easeTo({ bearing: 0, pitch: 0 })}
@@ -96,7 +98,7 @@ export function Controls({
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Locate"
+            aria-label={t('map.locate')}
             isDisabled={off}
             icon={<Gps aria-hidden />}
             onPress={() =>
@@ -115,7 +117,7 @@ export function Controls({
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Zoom in"
+            aria-label={t('map.zoomIn')}
             isDisabled={off}
             icon={<MagnifyingGlassPlus aria-hidden />}
             onPress={() => map?.zoomIn()}
@@ -124,7 +126,7 @@ export function Controls({
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Zoom out"
+            aria-label={t('map.zoomOut')}
             isDisabled={off}
             icon={<MagnifyingGlassMinus aria-hidden />}
             onPress={() => map?.zoomOut()}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowClockwise, Check, Copy, DotsThree, Smiley, SmileySad, ShareNetwork } from 'lucevias';
 import { Toolbar } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Dropdown } from '../Dropdown/Dropdown';
 import { IconButton } from '../IconButton/IconButton';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -53,6 +54,7 @@ export function ChatMessageActions({
   children,
   className = '',
 }: ChatMessageActionsProps) {
+  const t = useMessages();
   const full = variant === 'full';
   const [ratingState, setRating] = useState<ChatRating>(defaultRating);
   const rating = ratingProp === undefined ? ratingState : ratingProp;
@@ -84,11 +86,11 @@ export function ChatMessageActions({
   );
 
   return (
-    <Toolbar aria-label="Message actions" className={`flex items-center gap-2 ${className}`}>
-      <Tooltip content={copied ? 'Copied' : 'Copy'}>
+    <Toolbar aria-label={t('chatMessageActions.label')} className={`flex items-center gap-2 ${className}`}>
+      <Tooltip content={t(copied ? 'common.copied' : 'common.copy')}>
         <IconButton
           {...btn}
-          aria-label={copied ? 'Copied' : 'Copy'}
+          aria-label={t(copied ? 'common.copied' : 'common.copy')}
           icon={copied ? <Check /> : <Copy />}
           className="text-icon-secondary"
           onPress={() => {
@@ -99,23 +101,23 @@ export function ChatMessageActions({
         />
       </Tooltip>
       {showRetry && (
-        <Tooltip content="Retry">
+        <Tooltip content={t('common.retry')}>
           <IconButton
             {...btn}
-            aria-label="Retry"
+            aria-label={t('common.retry')}
             icon={<ArrowClockwise />}
             className="text-icon-secondary"
             onPress={onRetry}
           />
         </Tooltip>
       )}
-      {full && rateButton('up', 'Good response', <Smiley />)}
-      {full && rateButton('down', 'Bad response', <SmileySad />)}
+      {full && rateButton('up', t('chatMessageActions.good'), <Smiley />)}
+      {full && rateButton('down', t('chatMessageActions.bad'), <SmileySad />)}
       {full && showShare && (
-        <Tooltip content="Share">
+        <Tooltip content={t('common.share')}>
           <IconButton
             {...btn}
-            aria-label="Share"
+            aria-label={t('common.share')}
             icon={<ShareNetwork />}
             className="text-icon-secondary"
             onPress={onShare}
@@ -125,14 +127,19 @@ export function ChatMessageActions({
       {full && showMore && (
         <Dropdown placement="bottom-end">
           <Dropdown.Trigger>
-            <IconButton {...btn} aria-label="More actions" icon={<DotsThree />} className="text-icon-secondary" />
+            <IconButton
+              {...btn}
+              aria-label={t('chatMessageActions.more')}
+              icon={<DotsThree />}
+              className="text-icon-secondary"
+            />
           </Dropdown.Trigger>
-          <Dropdown.Menu aria-label="More actions">{moreItems}</Dropdown.Menu>
+          <Dropdown.Menu aria-label={t('chatMessageActions.more')}>{moreItems}</Dropdown.Menu>
         </Dropdown>
       )}
       {children}
       <span role="status" className="sr-only">
-        {copied ? 'Copied' : ''}
+        {copied ? t('common.copied') : ''}
       </span>
     </Toolbar>
   );

@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import {
   Children,
   cloneElement,
@@ -191,12 +192,18 @@ export function AvatarGroup({
   className,
   ...props
 }: AvatarGroupProps) {
+  const t = useMessages();
   const all = Children.toArray(children).filter(isValidElement) as ReactElement<AvatarProps>[];
   const shown = max === undefined ? all : all.slice(0, max);
   const hidden = all.length - shown.length;
   const last = hidden > 0 ? shown.length : shown.length - 1;
   return (
-    <div aria-label={`${all.length} people`} {...props} role="group" className={`inline-flex ${className ?? ''}`}>
+    <div
+      aria-label={t('avatarGroup.label', { count: all.length })}
+      {...props}
+      role="group"
+      className={`inline-flex ${className ?? ''}`}
+    >
       {shown.map((a, i) =>
         cloneElement(a, {
           size,
@@ -210,7 +217,7 @@ export function AvatarGroup({
       {hidden > 0 && (
         <span
           role="img"
-          aria-label={`${hidden} more`}
+          aria-label={t('common.moreCount', { count: hidden })}
           // A circle that grows into a pill for a long number.
           style={{ marginInlineStart: shown.length ? -overlap[size] : 0, height: size, minWidth: size }}
           className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary px-4 text-primary ${sizes[size].text}`}

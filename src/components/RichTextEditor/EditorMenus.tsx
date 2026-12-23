@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import { BubbleMenu as TiptapBubbleMenu, FloatingMenu as TiptapFloatingMenu } from '@tiptap/react/menus';
 import { Link as LinkIcon } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
 import { Toolbar } from '../Toolbar/Toolbar';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -29,6 +30,7 @@ export interface MenuProps {
 }
 
 export function BubbleBody({ editor }: { editor: Editor }) {
+  const t = useMessages();
   const a = useActive(editor);
   const [linking, setLinking] = useState(false);
   useEffect(() => {
@@ -37,19 +39,19 @@ export function BubbleBody({ editor }: { editor: Editor }) {
   if (linking) return <LinkPopover {...linkProps(editor, a)} onClose={() => setLinking(false)} />;
   return (
     <Toolbar
-      aria-label="Selection formatting"
+      aria-label={t('richTextEditor.selection')}
       className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
     >
       {marks.slice(0, 4).map((c) => (
         <Tool key={c.id} editor={editor} cmd={c} active={a} />
       ))}
       <Divider />
-      <Tooltip content="Link" shortcut={`${mod}K`}>
+      <Tooltip content={t('common.link')} shortcut={`${mod}K`}>
         <ToggleButton
           variant="ghost"
           size="sm"
           isIconOnly
-          aria-label="Link"
+          aria-label={t('common.link')}
           isSelected={a.link}
           onChange={() => setLinking(true)}
           onMouseDown={(e) => e.preventDefault()}
@@ -80,9 +82,13 @@ export function BubbleMenu({ editor: prop, isStatic }: MenuProps) {
 }
 
 export function FloatingBody({ editor }: { editor: Editor }) {
+  const t = useMessages();
   const a = useActive(editor);
   return (
-    <Toolbar aria-label="Insert" className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!">
+    <Toolbar
+      aria-label={t('richTextEditor.insert')}
+      className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
+    >
       {[...headings.slice(0, 2), ...lists, ...blocks].map((c) => (
         <Tool key={c.id} editor={editor} cmd={c} active={a} />
       ))}

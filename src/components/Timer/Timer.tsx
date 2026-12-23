@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowCounterClockwise, Pause, Play } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { RollingText } from '../NumberValue/RollingText';
 
@@ -51,9 +52,11 @@ export function Timer({
   running: runningProp,
   onRunningChange,
   size = 'lg',
-  'aria-label': label = 'Time left',
+  'aria-label': labelProp,
   className,
 }: TimerProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('timer.label');
   const [runningState, setRunningState] = useState(autoStart);
   const running = runningProp ?? runningState;
   const [left, setLeft] = useState(duration);
@@ -108,14 +111,14 @@ export function Timer({
           <IconButton
             size="sm"
             variant="primary"
-            aria-label={running ? 'Pause' : left <= 0 ? 'Restart' : 'Start'}
+            aria-label={t(running ? 'common.pause' : left <= 0 ? 'timer.restart' : 'timer.start')}
             icon={running ? <Pause /> : <Play />}
             onPress={() => setRunning(!running)}
           />
           <IconButton
             size="sm"
             variant="secondary"
-            aria-label="Reset"
+            aria-label={t('timer.reset')}
             icon={<ArrowCounterClockwise />}
             isDisabled={left === duration && !running}
             onPress={reset}

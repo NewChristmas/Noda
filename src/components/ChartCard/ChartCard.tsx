@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type HTMLAttributes, type Key, type ReactNode } from 'react';
 import { CalendarBlank } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ListBoxItem } from '../ListBox/ListBox';
 import { Select } from '../Select/Select';
 import { TrendChip, type Trend } from '../TrendChip/TrendChip';
@@ -109,11 +110,13 @@ export function ChartCardHeader({
   defaultRange,
   ranges,
   onRangeChange,
-  rangeLabel = 'Period',
+  rangeLabel: rangeLabelProp,
   titleId,
   className = '',
   ...props
 }: ChartCardHeaderProps) {
+  const t = useMessages();
+  const rangeLabel = rangeLabelProp ?? t('common.period');
   const options = (ranges ?? (range ? [range] : [])).map((r) => (typeof r === 'string' ? { id: r, label: r } : r));
   return (
     <div {...props} className={`flex items-start gap-12 ${className}`}>

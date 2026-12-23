@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { FileCode, Stack, XCircle } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import {
   Trace,
   TraceCollapsible,
@@ -44,13 +45,14 @@ const where = (f: StackFrame, withColumn = false) =>
 const code = 'font-code text-[12px]/16px';
 
 function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?: (f: StackFrame) => void }) {
+  const t = useMessages();
   const own = frames.filter((f) => !isFramework(f));
   const framework = frames.filter(isFramework);
   const link = (f: StackFrame, i: number, icon: ReactNode) => {
     const line = (
       <TraceLine>
         <TraceIcon>{icon}</TraceIcon>
-        <TraceTitle>{f.fn ? `${f.fn} in ${where(f)}` : where(f)}</TraceTitle>
+        <TraceTitle>{f.fn ? t('stackTrace.in', { function: f.fn, file: where(f) }) : where(f)}</TraceTitle>
       </TraceLine>
     );
     return f.href ? (
@@ -73,15 +75,13 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
               <TraceIcon>
                 <Stack />
               </TraceIcon>
-              <TraceTitle>
-                {framework.length} framework {framework.length === 1 ? 'frame' : 'frames'}
-              </TraceTitle>
+              <TraceTitle>{t('stackTrace.frameworkCount', { count: framework.length })}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
             <ol
               tabIndex={0}
-              aria-label="Framework frames"
+              aria-label={t('stackTrace.frames')}
               className={`m-0 list-none overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring font-code text-[12px]/20px text-secondary`}
             >
               {framework.map((f, i) => (
@@ -108,6 +108,7 @@ export function StackTrace({
   onFrameClick,
   className,
 }: StackTraceProps) {
+  const t = useMessages();
   return (
     <Trace className={className}>
       <TraceCollapsible open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
@@ -116,14 +117,14 @@ export function StackTrace({
             <TraceIcon>
               <XCircle />
             </TraceIcon>
-            <TraceTitle>Failed: {error}</TraceTitle>
+            <TraceTitle>{t('stackTrace.failed', { error })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
           {layout === 'list' ? (
             <div
               tabIndex={0}
-              aria-label="Stack trace"
+              aria-label={t('stackTrace.label')}
               role="group"
               className={`flex flex-col gap-8 overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring ${code}`}
             >

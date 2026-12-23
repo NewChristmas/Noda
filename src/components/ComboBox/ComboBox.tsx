@@ -8,6 +8,7 @@ import {
   type ComboBoxProps as AriaComboBoxProps,
 } from 'react-aria-components';
 import { CaretDown, CaretUp, X } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import {
   fieldBase,
@@ -79,13 +80,14 @@ const iconBtn =
   'flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
 
 function Clear() {
+  const t = useMessages();
   const state = useContext(ComboBoxStateContext);
   if (!state?.inputValue) return null;
   return (
     <AriaButton
       slot={null}
       excludeFromTabOrder
-      aria-label="Clear"
+      aria-label={t('common.clear')}
       className={`${iconBtn} group-data-disabled:hidden`}
       onPress={() => {
         state.setSelectedKey(null);
@@ -119,6 +121,7 @@ export function ComboBox<T extends object>({
   placeholder,
   ...props
 }: ComboBoxProps<T>) {
+  const t = useMessages();
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
   return (
@@ -156,7 +159,7 @@ export function ComboBox<T extends object>({
             <AriaInput placeholder={placeholder} className={`${fieldText} flex-1 ${s.text}`} />
             {showClear && <Clear />}
             {showToggle && (
-              <AriaButton aria-label="Show options" className={iconBtn}>
+              <AriaButton aria-label={t('comboBox.show')} className={iconBtn}>
                 {isOpen ? (
                   <CaretUp aria-hidden className="text-icon-primary!" />
                 ) : (
@@ -176,7 +179,7 @@ export function ComboBox<T extends object>({
             className={`w-(--trigger-width) max-w-none! overflow-hidden rounded-(--shape-combo-box-field)! ${popoverClassName ?? ''}`}
           >
             <ListBox
-              aria-label={typeof label === 'string' ? label : 'Options'}
+              aria-label={typeof label === 'string' ? label : t('common.options')}
               items={items}
               size={size === 'sm' ? 'sm' : 'md'}
               {...listBoxProps}

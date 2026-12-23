@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button as AriaButton, Link as AriaLink } from 'react-aria-components';
 
@@ -48,13 +49,16 @@ export function FloatingToc({
   defaultOpen = false,
   onOpenChange,
   triggerMode = 'hover',
-  heading = 'Contents',
-  'aria-label': label = 'Table of contents',
+  heading: headingProp,
+  'aria-label': labelProp,
   activeId,
   align = 'center',
   strategy = 'fixed',
   className,
 }: FloatingTocProps) {
+  const t = useMessages();
+  const heading = headingProp === undefined ? t('floatingToc.heading') : headingProp;
+  const label = labelProp ?? t('floatingToc.label');
   const [openState, setOpenState] = useState(defaultOpen);
   const open = openProp ?? openState;
   const [seen, setSeen] = useState(items[0]?.id);

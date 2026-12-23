@@ -13,6 +13,7 @@ import {
   type ListBoxProps,
   type ModalOverlayProps,
 } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { Kbd } from '../Kbd/Kbd';
 import { ModalContainer, ModalOverlay, ModalTrigger } from '../Modal/Modal';
@@ -51,10 +52,12 @@ export function Command({
   backdrop = 'opaque',
   hideFooter,
   defaultInputValue,
-  'aria-label': ariaLabel = 'Command menu',
+  'aria-label': ariaLabelProp,
   children,
   ...props
 }: CommandProps) {
+  const t = useMessages();
+  const ariaLabel = ariaLabelProp ?? t('command.label');
   const { contains } = useFilter({ sensitivity: 'base' });
   return (
     <ModalOverlay isDismissable {...props} layout={`items-start justify-center pt-[12vh] p-16 ${backdrops[backdrop]}`}>
@@ -69,13 +72,13 @@ export function Command({
               >
                 <span className="flex items-center gap-4">
                   <Kbd variant="light">↑</Kbd>
-                  <Kbd variant="light">↓</Kbd> to navigate
+                  <Kbd variant="light">↓</Kbd> {t('command.keyNavigate')}
                 </span>
                 <span className="flex items-center gap-4">
-                  <Kbd variant="light">↵</Kbd> to select
+                  <Kbd variant="light">↵</Kbd> {t('command.keySelect')}
                 </span>
                 <span className="ml-auto flex items-center gap-4">
-                  <Kbd variant="light">esc</Kbd> to close
+                  <Kbd variant="light">esc</Kbd> {t('command.keyClose')}
                 </span>
               </div>
             )}
@@ -88,12 +91,15 @@ export function Command({
 
 /** Figma "Query": the search field with a Kbd "esc" hint; filters the list as you type. */
 Command.Input = function CommandInput({
-  placeholder = 'Search or type a command',
-  'aria-label': label = 'Search commands',
+  placeholder: placeholderProp,
+  'aria-label': labelProp,
 }: {
   placeholder?: string;
   'aria-label'?: string;
 }) {
+  const t = useMessages();
+  const placeholder = placeholderProp ?? t('command.placeholder');
+  const label = labelProp ?? t('command.search');
   return (
     <div className="p-16 pb-8">
       <SearchField size="lg" placeholder={placeholder} aria-label={label} autoFocus shortcut={<Kbd>esc</Kbd>} />
@@ -103,13 +109,16 @@ Command.Input = function CommandInput({
 
 /** Figma "Slot": `Command.Group`s and `Command.Item`s. Shows the empty state when nothing matches. */
 Command.List = function CommandList<T extends object>({
-  emptyTitle = 'Nothing found',
-  emptyDescription = 'Try another name.',
+  emptyTitle: emptyTitleProp,
+  emptyDescription: emptyDescriptionProp,
   ...props
 }: Omit<ListBoxProps<T>, 'className'> & { emptyTitle?: ReactNode; emptyDescription?: ReactNode }) {
+  const t = useMessages();
+  const emptyTitle = emptyTitleProp === undefined ? t('command.empty') : emptyTitleProp;
+  const emptyDescription = emptyDescriptionProp === undefined ? t('command.emptyHint') : emptyDescriptionProp;
   return (
     <ListBox
-      aria-label="Commands"
+      aria-label={t('command.commands')}
       renderEmptyState={() => (
         <EmptyState variant="no-results" size="sm" title={emptyTitle} description={emptyDescription} />
       )}

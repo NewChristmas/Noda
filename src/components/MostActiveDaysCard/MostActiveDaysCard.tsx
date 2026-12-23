@@ -1,6 +1,7 @@
 import { useId, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components';
 import { CaretLeft, CaretRight } from 'lucevias';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { seriesColor } from '../Chart/Chart';
 import { ChartCardHeader } from '../ChartCard/ChartCard';
 import { IconButton } from '../IconButton/IconButton';
@@ -57,7 +58,7 @@ const shift = (m: string, d: number) => {
 
 /** Month of daily activity rings with a month switcher and a selectable day. */
 export function MostActiveDaysCard({
-  title = 'Most active days',
+  title: titleProp,
   headline,
   unit,
   month,
@@ -65,13 +66,20 @@ export function MostActiveDaysCard({
   onMonthChange,
   monthNav = true,
   data,
-  ringNames = ['Move', 'Exercise', 'Stand'],
+  ringNames: ringNamesProp,
   selectedDate,
   defaultSelectedDate = null,
   onSelectedDateChange,
   className = '',
   ...props
 }: MostActiveDaysCardProps) {
+  const t = useMessages();
+  const title = titleProp === undefined ? t('mostActiveDaysCard.title') : titleProp;
+  const ringNames = ringNamesProp ?? [
+    t('mostActiveDaysCard.move'),
+    t('mostActiveDaysCard.exercise'),
+    t('mostActiveDaysCard.stand'),
+  ];
   const id = useId();
   const [m0, setM] = useState(defaultMonth);
   const [s0, setS] = useState<string | null>(defaultSelectedDate);
@@ -79,7 +87,12 @@ export function MostActiveDaysCard({
   const sel = selectedDate === undefined ? s0 : selectedDate;
   const [y, mo] = m.split('-').map(Number);
   const first = new Date(y, mo - 1, 1);
-  const name = (style: 'long' | 'short') => first.toLocaleString('en', { month: style });
+  const locale = useAppLocale() ?? 'en';
+  const name = (style: 'long' | 'short') => {
+    // A heading of its own, so it starts with a capital in languages that write months in lower case.
+    const text = first.toLocaleString(locale, { month: style });
+    return text[0].toLocaleUpperCase(locale) + text.slice(1);
+  };
   const go = (d: number) => {
     const n = shift(m, d);
     setM(n);
@@ -100,21 +113,27 @@ export function MostActiveDaysCard({
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label="Previous month"
+              aria-label={t('calendar.previousMonth')}
               icon={<CaretLeft />}
               onPress={() => go(-1)}
             />
             <span aria-live="polite" className="w-72 text-center text-p2 font-medium text-primary">
               {name('long')}
             </span>
-            <IconButton variant="ghost" size="sm" aria-label="Next month" icon={<CaretRight />} onPress={() => go(1)} />
+            <IconButton
+              variant="ghost"
+              size="sm"
+              aria-label={t('calendar.nextMonth')}
+              icon={<CaretRight />}
+              onPress={() => go(1)}
+            />
           </div>
         )}
       </div>
       <div className="flex flex-col gap-12 rounded-(--shape-chart-card-tile) bg-primary p-16">
         <div className="text-p2 font-medium text-primary">{name('short')}</div>
         <ToggleButtonGroup
-          aria-label={`Days of ${name('long')}`}
+          aria-label={t('mostActiveDaysCard.days', { month: name('long') })}
           selectionMode="single"
           selectedKeys={sel && days.includes(sel) ? [sel] : []}
           onSelectionChange={(k) => {
@@ -130,7 +149,7 @@ export function MostActiveDaysCard({
               <ToggleButton
                 key={d}
                 id={d}
-                aria-label={`${name('long')} ${i + 1}${v ? `: ${v.map((x, k) => `${ringNames[k]} ${Math.round(x * 100)}%`).join(', ')}` : ': no data'}`}
+                aria-label={`${new Date(y, mo - 1, i + 1).toLocaleString(locale, { month: 'long', day: 'numeric' })}${v ? `: ${v.map((x, k) => `${ringNames[k]} ${Math.round(x * 100)}%`).join(', ')}` : `: ${t('mostActiveDaysCard.noData')}`}`}
                 className={`flex cursor-default flex-col items-center gap-2 rounded-(--shape-most-active-days-card-day) border border-transparent px-4 py-4 outline-none transition-colors duration-(--duration-fast) motion-reduce:transition-none data-focus-visible:focus-ring data-hovered:bg-state-hover data-selected:border-(--text-color-primary) ${v ? 'text-primary' : 'text-tertiary'}`}
               >
                 <span aria-hidden className="text-p2 tabular-nums">

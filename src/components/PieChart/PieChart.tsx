@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Cell, Pie, PieChart as RPieChart, Tooltip } from 'recharts';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Chart, ChartDataTable, seriesColor, tooltipProps, useChartAnimation } from '../Chart/Chart';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 
@@ -72,10 +73,12 @@ export function PieChart({
   label,
   height = 200,
   valueFormatter,
-  shareOf = 'total',
+  shareOf: shareOfProp,
   animate,
   className = '',
 }: PieChartProps) {
+  const t = useMessages();
+  const shareOf = shareOfProp ?? t('pieChart.total');
   const isAnimationActive = useChartAnimation(animate);
   const [hovered, setHovered] = useState<number>();
   const active = hovered ?? activeIndex;
@@ -119,10 +122,10 @@ export function PieChart({
               caption={label}
               data={rows}
               xKey="name"
-              xLabel="Category"
+              xLabel={t('common.category')}
               series={[
-                { key: 'value', name: 'Amount' },
-                { key: 'share', name: 'Share' },
+                { key: 'value', name: t('pieChart.amount') },
+                { key: 'share', name: t('pieChart.share') },
               ]}
               format={((v: unknown) => (typeof v === 'string' ? v : fmt(v as number))) as never}
             />
@@ -143,7 +146,7 @@ export function PieChart({
                     label={slice.name}
                     payload={[
                       {
-                        name: `${percent(slice.value, total)} of ${shareOf}`,
+                        name: t('pieChart.shareOf', { percent: percent(slice.value, total), total: shareOf }),
                         value: slice.value,
                         color: data[i]?.color ?? seriesColor(i),
                       },

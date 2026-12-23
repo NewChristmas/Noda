@@ -7,6 +7,7 @@ import {
   type SelectProps as AriaSelectProps,
 } from 'react-aria-components';
 import { CaretUpDown } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
 import { cx } from '../../utils/cx';
@@ -42,6 +43,7 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
   className,
   ...props
 }: InlineSelectProps<T, M>) {
+  const t = useMessages();
   return (
     <AriaSelect {...(props as AriaSelectProps<T, M>)} className={`inline-flex self-start ${className ?? ''}`}>
       <AriaButton
@@ -79,7 +81,7 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
         showArrow={false}
         className="min-w-(--trigger-width) overflow-hidden bg-overlay! rounded-(--shape-inline-select-popover-container)! [--radius-outer:var(--shape-inline-select-popover-container)] [--pad:4px] [&_[role=option]]:nested-radius"
       >
-        <ListBox aria-label={props['aria-label'] ?? 'Options'} items={items} size="sm" {...listBoxProps}>
+        <ListBox aria-label={props['aria-label'] ?? t('common.options')} items={items} size="sm" {...listBoxProps}>
           {children}
         </ListBox>
       </PopoverSurface>

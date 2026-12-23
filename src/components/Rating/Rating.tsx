@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Heart, Star } from 'lucevias';
 import { Label, Radio, RadioGroup } from 'react-aria-components';
 
@@ -31,8 +32,6 @@ const sizes: Record<RatingSize, { px: number; gap: string; value: string; count:
   md: { px: 20, gap: 'gap-4', value: 'text-p2 font-medium', count: 'text-p2' },
   lg: { px: 28, gap: 'gap-4', value: 'text-p1 font-medium', count: 'text-p1' },
 };
-
-const format = new Intl.NumberFormat(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function Glyph({ icon, px }: { icon: RatingIcon; px: number }) {
   return icon === 'heart' ? (
@@ -76,6 +75,12 @@ export function Rating({
   className,
   ...props
 }: RatingProps) {
+  const t = useMessages();
+  const locale = useAppLocale();
+  const format = useMemo(
+    () => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    [locale],
+  );
   const [inner, setInner] = useState(defaultValue);
   const v = Math.min(5, Math.max(0, value ?? inner));
   const s = sizes[size];
@@ -90,7 +95,8 @@ export function Rating({
   const row = `flex items-center gap-8`;
 
   if (isReadOnly) {
-    const summary = `${v} out of 5 stars${count !== undefined ? `, ${count} reviews` : ''}`;
+    const summary =
+      t('rating.value', { value: v }) + (count !== undefined ? `, ${t('rating.reviews', { count })}` : '');
     return (
       <div className={root}>
         {label && <span className="text-p2 font-medium text-primary">{label}</span>}
@@ -108,7 +114,7 @@ export function Rating({
 
   return (
     <RadioGroup
-      aria-label={label ? undefined : (props['aria-label'] ?? 'Rating')}
+      aria-label={label ? undefined : (props['aria-label'] ?? t('rating.label'))}
       name={name}
       orientation="horizontal"
       isDisabled={isDisabled}
@@ -126,7 +132,7 @@ export function Rating({
             <Radio
               key={n}
               value={String(n)}
-              aria-label={`${n} ${n === 1 ? 'star' : 'stars'}`}
+              aria-label={t('rating.star', { count: n })}
               className="flex cursor-default rounded-4 outline-none transition-[scale,opacity] duration-(--duration-fast) ease-standard data-disabled:opacity-50 data-focus-visible:focus-ring data-pressed:scale-90 motion-reduce:transition-none"
             >
               <Icon icon={icon} px={s.px} fill={fillOf(n - 1)} />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type VideoHTMLAttributes } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 import { CornersOut, Pause, Play } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { MediaSeekBar, formatMediaTime, useMediaState } from '../AudioPlayer/AudioPlayer';
 import { ViewerButton } from '../ImageViewer/ImageViewer';
 
@@ -31,6 +32,7 @@ export function VideoPlayer({
   className = '',
   ...props
 }: VideoPlayerProps) {
+  const t = useMessages();
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const { time, duration, isPlaying, toggle, seek } = useMediaState(ref);
@@ -89,16 +91,22 @@ export function VideoPlayer({
           <ViewerButton
             size="lg"
             icon={isPlaying ? <Pause weight="fill" /> : <Play weight="fill" />}
-            aria-label={`${isPlaying ? 'Pause' : 'Play'} ${label}`}
+            aria-label={t(isPlaying ? 'mediaPlayer.pause' : 'mediaPlayer.play', { title: label })}
             onPress={toggle}
             className="absolute top-1/2 left-1/2 -translate-1/2"
           />
           <div className="absolute inset-x-0 bottom-0 flex h-48 items-center gap-12 pr-12 pl-16">
             <span className="text-p3 font-medium tabular-nums">{formatMediaTime(time)}</span>
-            <MediaSeekBar tone="inverse" value={time} duration={duration} onSeek={seek} aria-label={`Seek ${label}`} />
+            <MediaSeekBar
+              tone="inverse"
+              value={time}
+              duration={duration}
+              onSeek={seek}
+              aria-label={t('mediaPlayer.seekIn', { title: label })}
+            />
             {/* Figma: bare 16 px icon in a 24 px hit area, no surface. */}
             <AriaButton
-              aria-label="Fullscreen"
+              aria-label={t('mediaPlayer.fullscreen')}
               onPress={fullscreen}
               className="inline-flex size-24 shrink-0 cursor-default items-center justify-center rounded-full outline-none data-hovered:opacity-80 data-pressed:opacity-64 data-focus-visible:focus-ring [&_svg]:size-16"
             >

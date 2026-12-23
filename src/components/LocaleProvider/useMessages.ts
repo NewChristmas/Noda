@@ -16,3 +16,9 @@ export const LocaleContext = createContext<LocaleContextValue>({
 
 /** The texts of the current language: `const t = useMessages()`, then `t('common.close')`. */
 export const useMessages = () => useContext(LocaleContext).translate;
+
+/** The app's locale for numbers and dates: the component's own `locale` prop first; undefined without a provider. */
+export const useAppLocale = (own?: string) => {
+  const { locale } = useContext(LocaleContext);
+  return own ?? locale;
+};

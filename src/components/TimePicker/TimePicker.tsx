@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { Time } from '@internationalized/date';
 import { Clock } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { DateFieldBody, DateSegments, segmentRadius } from '../DateField/DateField';
 import { PopoverSurface } from '../Popover/Popover';
 import type { TimeFieldProps } from '../TimeField/TimeField';
@@ -128,6 +129,7 @@ export function TimePicker({
   disabledMinutes,
   ...props
 }: TimePickerProps) {
+  const t = useMessages();
   const [innerValue, setInnerValue] = useState<Time | null>(defaultValue ?? null);
   const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
   const time = value === undefined ? innerValue : value;
@@ -162,7 +164,7 @@ export function TimePicker({
             chromeRef={chromeRef}
             endContent={
               <AriaButton
-                aria-label="Choose time"
+                aria-label={t('timePicker.choose')}
                 className="flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
               >
                 <Clock aria-hidden />
@@ -185,10 +187,10 @@ export function TimePicker({
         offset={4}
         className="rounded-(--shape-time-picker-popover)!"
       >
-        <Dialog aria-label="Choose time" className="flex gap-4 p-8 outline-none">
+        <Dialog aria-label={t('timePicker.choose')} className="flex gap-4 p-8 outline-none">
           <Column
             maxHeight={maxH}
-            label="Hours"
+            label={t('timePicker.hours')}
             values={hours}
             selected={time?.hour}
             disabled={disabledHours}
@@ -201,7 +203,7 @@ export function TimePicker({
           <span aria-hidden className="w-px self-stretch bg-(--border-color-secondary)" />
           <Column
             maxHeight={maxH}
-            label="Minutes"
+            label={t('timePicker.minutes')}
             values={minutes}
             selected={time?.minute}
             disabled={disabledMinutes}

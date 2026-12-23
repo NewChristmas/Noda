@@ -7,6 +7,7 @@ import {
   type DropZoneProps as AriaDropZoneProps,
   type FileDropItem,
 } from 'react-aria-components';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { Progress } from '../Progress/Progress';
@@ -31,22 +32,42 @@ export interface UploadFile {
 
 const kb = 1000;
 const mb = kb * 1000;
-const fmt = (bytes: number, unit = bytes >= mb ? mb : kb) =>
-  `${(bytes / unit).toFixed(unit === mb ? 1 : 0)} ${unit === mb ? 'MB' : 'KB'}`;
-const metaOf = (f: UploadFile) => {
-  if (f.status === 'error') return f.error ?? 'Upload failed';
-  if (f.status === 'complete') return f.size ? fmt(f.size) : 'Uploaded';
-  const p = Math.round(f.progress ?? 0);
-  if (!f.size) return `${p} %`;
-  const unit = f.size >= mb ? mb : kb;
-  return `${fmt((f.size * p) / 100, unit).replace(/ [KM]B$/, '')} of ${fmt(f.size, unit)} · ${p} %`;
-};
-const statusText = (f: UploadFile) =>
-  f.status === 'complete'
-    ? `${f.name} uploaded`
-    : f.status === 'error'
-      ? `${f.name} failed: ${f.error ?? 'upload failed'}`
-      : '';
+
+/** The texts of a file: its size and progress under the name, and its result for screen readers. */
+function useFileText() {
+  const t = useMessages();
+  const locale = useAppLocale();
+  // One decimal for megabytes, none for kilobytes.
+  const number = (bytes: number, unit: number) => {
+    const digits = unit === mb ? 1 : 0;
+    const n = bytes / unit;
+    return locale
+      ? n.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+      : n.toFixed(digits);
+  };
+  const size = (bytes: number, unit = bytes >= mb ? mb : kb) =>
+    t(unit === mb ? 'upload.megabytes' : 'upload.kilobytes', { size: number(bytes, unit) });
+  return {
+    meta(f: UploadFile) {
+      if (f.status === 'error') return f.error ?? t('upload.failed');
+      if (f.status === 'complete') return f.size ? size(f.size) : t('upload.uploaded');
+      const percent = Math.round(f.progress ?? 0);
+      if (!f.size) return `${percent} %`;
+      const unit = f.size >= mb ? mb : kb;
+      return t('upload.progress', {
+        loaded: number((f.size * percent) / 100, unit),
+        total: size(f.size, unit),
+        percent,
+      });
+    },
+    status(f: UploadFile) {
+      if (f.status === 'complete') return t('upload.complete', { name: f.name });
+      if (f.status === 'error')
+        return t('upload.failedFile', { name: f.name, error: f.error ?? t('upload.failedReason') });
+      return '';
+    },
+  };
+}
 
 interface SelectProps {
   /** Called with the files picked in the dialog or dropped on the zone. */
@@ -77,8 +98,8 @@ export interface DropzoneProps extends SelectProps {
 
 export function Dropzone({
   size = 'md',
-  title = 'Drag files here or',
-  buttonLabel = 'browse',
+  title: titleProp,
+  buttonLabel: buttonLabelProp,
   hint,
   isInvalid,
   errorMessage,
@@ -86,9 +107,13 @@ export function Dropzone({
   accept,
   allowsMultiple = true,
   onSelect,
-  'aria-label': label = 'Upload files',
+  'aria-label': labelProp,
   className = '',
 }: DropzoneProps) {
+  const t = useMessages();
+  const title = titleProp === undefined ? t('upload.drag') : titleProp;
+  const buttonLabel = buttonLabelProp === undefined ? t('upload.browse') : buttonLabelProp;
+  const label = labelProp ?? t('upload.label');
   const compact = size === 'sm';
   const onDrop = async (e: Parameters<NonNullable<AriaDropZoneProps['onDrop']>>[0]) => {
     const files = await Promise.all(
@@ -123,7 +148,7 @@ export function Dropzone({
             <span
               className={`flex items-center gap-4 text-p2 font-medium ${isDisabled ? 'text-disabled' : 'text-primary'}`}
             >
-              {isDropTarget ? 'Drop to upload' : title}
+              {isDropTarget ? t('upload.drop') : title}
               {!isDropTarget && (
                 <FileTrigger
                   acceptedFileTypes={accept}
@@ -165,6 +190,8 @@ export interface FileItemProps {
 }
 
 export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: FileItemProps) {
+  const t = useMessages();
+  const text = useFileText();
   const sm = size === 'sm';
   const error = file.status === 'error';
   return (
@@ -183,20 +210,20 @@ export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: Fil
       <div className={`flex min-w-0 flex-1 flex-col ${sm ? 'gap-2' : 'gap-4'}`}>
         <span className={`truncate font-medium text-primary ${sm ? 'text-p3' : 'text-p2'}`}>{file.name}</span>
         <span className={`${sm ? 'text-c2' : 'text-p3'} ${error ? 'text-status-danger' : 'text-secondary'}`}>
-          {metaOf(file)}
+          {text.meta(file)}
         </span>
         {file.status === 'uploading' && (
-          <Progress size="sm" aria-label={`Uploading ${file.name}`} value={file.progress ?? 0} />
+          <Progress size="sm" aria-label={t('upload.uploading', { name: file.name })} value={file.progress ?? 0} />
         )}
       </div>
       <span role="status" className="sr-only">
-        {statusText(file)}
+        {text.status(file)}
       </span>
       {file.status === 'uploading' && (
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label={`Cancel upload of ${file.name}`}
+          aria-label={t('upload.cancel', { name: file.name })}
           icon={<X weight="light" />}
           onPress={() => onCancel?.(file)}
         />
@@ -205,7 +232,7 @@ export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: Fil
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label={`Retry ${file.name}`}
+          aria-label={t('upload.retry', { name: file.name })}
           icon={<ArrowClockwise />}
           onPress={() => onRetry(file)}
         />
@@ -214,7 +241,7 @@ export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: Fil
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label={`Remove ${file.name}`}
+          aria-label={t('common.remove', { name: file.name })}
           icon={<Trash />}
           onPress={() => onRemove?.(file)}
         />
@@ -243,7 +270,7 @@ const tile =
 
 export function PictureCard({
   file,
-  buttonLabel = 'Add photo',
+  buttonLabel: buttonLabelProp,
   isDisabled,
   onRemove,
   onRetry,
@@ -251,6 +278,9 @@ export function PictureCard({
   accept = ['image/*'],
   allowsMultiple = true,
 }: PictureCardProps) {
+  const t = useMessages();
+  const text = useFileText();
+  const buttonLabel = buttonLabelProp === undefined ? t('upload.addPhoto') : buttonLabelProp;
   if (!file) {
     return (
       <FileTrigger
@@ -280,7 +310,7 @@ export function PictureCard({
         <>
           <span aria-hidden className="absolute inset-0 bg-scrim" />
           <div className="relative w-64 [&_[role=progressbar]>div]:bg-(--noda-neutral-50)/30">
-            <Progress size="sm" aria-label={`Uploading ${file.name}`} value={file.progress ?? 0} />
+            <Progress size="sm" aria-label={t('upload.uploading', { name: file.name })} value={file.progress ?? 0} />
           </div>
         </>
       )}
@@ -290,14 +320,14 @@ export function PictureCard({
           <Warning aria-hidden className="relative size-20 text-icon-status-danger" />
           {onRetry ? (
             <AriaButton
-              aria-label={`Failed, retry ${file.name}`}
+              aria-label={t('upload.failedRetry', { name: file.name })}
               onPress={() => onRetry(file)}
               className="relative rounded-4 text-p3 text-status-danger outline-none data-focus-visible:focus-ring"
             >
-              Failed
+              {t('common.failed')}
             </AriaButton>
           ) : (
-            <span className="relative text-p3 text-status-danger">Failed</span>
+            <span className="relative text-p3 text-status-danger">{t('common.failed')}</span>
           )}
         </>
       )}
@@ -305,14 +335,14 @@ export function PictureCard({
         <IconButton
           variant="ghost"
           size="sm"
-          aria-label={`Remove ${file.name}`}
+          aria-label={t('common.remove', { name: file.name })}
           icon={<XCircle weight="fill" />}
           onPress={() => onRemove?.(file)}
           className="absolute top-0 right-0 size-24 rounded-full bg-transparent text-(--noda-neutral-50) [&_svg]:size-16 [&_svg]:drop-shadow-[0_0_2px_rgb(0_0_0/0.6)]"
         />
       )}
       <span role="status" className="sr-only">
-        {statusText(file)}
+        {text.status(file)}
       </span>
     </div>
   );
@@ -359,6 +389,7 @@ export function Upload({
   onRemove,
   className = '',
 }: UploadProps) {
+  const t = useMessages();
   const labelId = useId();
   const common = { accept, allowsMultiple, onSelect, isDisabled };
   const inline = type === 'pictures' ? undefined : files;
@@ -366,7 +397,7 @@ export function Upload({
     <div
       role="group"
       aria-labelledby={label ? labelId : undefined}
-      aria-label={label ? undefined : 'Upload files'}
+      aria-label={label ? undefined : t('upload.label')}
       className={`flex flex-col gap-12 ${className}`}
     >
       {label && (
@@ -394,7 +425,7 @@ export function Upload({
           >
             <Button variant="outline" size={size === 'sm' ? 'sm' : 'md'} isDisabled={isDisabled}>
               <Paperclip />
-              {buttonLabel ?? 'Attach file'}
+              {buttonLabel ?? t('upload.attach')}
             </Button>
           </FileTrigger>
           {(hint || (isInvalid && errorMessage)) && (

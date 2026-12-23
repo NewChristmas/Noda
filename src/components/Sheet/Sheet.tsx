@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Dialog, type ModalOverlayProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import {
   ModalBody,
   ModalContainer,
@@ -47,6 +48,7 @@ export function Sheet({
   'aria-label': ariaLabel,
   ...props
 }: SheetProps) {
+  const t = useMessages();
   const [step, setStep] = useState(0);
   const [drag, setDrag] = useState<{ from: number; dy: number } | null>(null);
   const v = variants[variant];
@@ -68,7 +70,7 @@ export function Sheet({
                 (last > 0 ? (
                   <button
                     type="button"
-                    aria-label={step < last ? 'Expand' : 'Collapse'}
+                    aria-label={t(step < last ? 'common.expand' : 'common.collapse')}
                     onClick={() => setStep(step < last ? step + 1 : step - 1)}
                     onPointerDown={(e) => {
                       e.currentTarget.setPointerCapture(e.pointerId);

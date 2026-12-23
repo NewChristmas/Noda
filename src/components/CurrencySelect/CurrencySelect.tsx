@@ -1,10 +1,13 @@
+import { useMemo } from 'react';
 import { Button as AriaButton, Select as AriaSelect, SelectValue, type Key } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { Flag } from '../PhoneField/Flag';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
 import { MenuPopover } from '../Menu/Menu';
 import { commonCurrencies, type Currency } from './currencies';
 import { cx } from '../../utils/cx';
+import { localNames } from '../../utils/localNames';
 
 export type CurrencySelectSize = 'sm' | 'md';
 export type CurrencySelectVariant = 'filled' | 'ghost';
@@ -63,9 +66,17 @@ export function CurrencySelect({
   size = 'md',
   variant = 'filled',
   isDisabled,
-  'aria-label': label = 'Currency',
+  'aria-label': labelProp,
   className = '',
 }: CurrencySelectProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('currencySelect.label');
+  const locale = useAppLocale();
+  // The built-in list is named in the app's language; your own list keeps its names.
+  const shown = useMemo(() => {
+    const name = currencies === commonCurrencies && localNames('currency', locale);
+    return currencies.map((c) => ({ ...c, id: c.code, name: name ? name(c.code, c.name) : c.name }));
+  }, [currencies, locale]);
   const s = sizes[size];
   const byCode = (code: Key | null) => currencies.find((c) => c.code === code);
   return (
@@ -111,7 +122,7 @@ export function CurrencySelect({
             />
           </AriaButton>
           <MenuPopover placement="bottom end" className="min-w-240">
-            <ListBox items={currencies.map((c) => ({ ...c, id: c.code }))} className="max-h-320">
+            <ListBox items={shown} className="max-h-320">
               {(c) => (
                 <ListBoxItem
                   id={c.code}

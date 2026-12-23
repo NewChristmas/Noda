@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { Key, Selection, SortDescriptor } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ActionBar } from '../ActionBar/ActionBar';
 import { Button } from '../Button/Button';
 import { EmptyState } from '../EmptyState/EmptyState';
@@ -121,6 +122,7 @@ function EditCell<T extends DataGridRow>({
   col: DataGridColumn<T>;
   onCommit: (rowId: string, colId: string, v: string) => void;
 }) {
+  const t = useMessages();
   const [editing, setEditing] = useState(false);
   const edit = col.editable!;
   const value = edit.value(row);
@@ -135,7 +137,7 @@ function EditCell<T extends DataGridRow>({
   if (editing) {
     return edit.type === 'select' ? (
       <NativeSelect
-        aria-label={`Edit ${String(col.header)}`}
+        aria-label={t('dataGrid.edit', { column: String(col.header) })}
         size="sm"
         defaultValue={value}
         autoFocus
@@ -149,7 +151,7 @@ function EditCell<T extends DataGridRow>({
       </NativeSelect>
     ) : (
       <Input
-        aria-label={`Edit ${String(col.header)}`}
+        aria-label={t('dataGrid.edit', { column: String(col.header) })}
         size="sm"
         defaultValue={value}
         autoFocus
@@ -164,7 +166,7 @@ function EditCell<T extends DataGridRow>({
   return (
     <div
       className="-mx-4 min-h-24 rounded-8 px-4"
-      title="Double-click or press F2 to edit"
+      title={t('dataGrid.editHint')}
       onDoubleClick={() => setEditing(true)}
       onKeyDown={(e) => (e.key === 'F2' || e.key === 'Enter') && setEditing(true)}
     >
@@ -207,6 +209,7 @@ function GridList<T extends DataGridRow>({
   onSelect: (k: Selection) => void;
   'aria-label'?: string;
 }) {
+  const t = useMessages();
   const head = columns.find((c) => c.isRowHeader) ?? columns[0];
   const rest = columns.filter((c) => c !== head);
   if (isLoading)
@@ -232,7 +235,7 @@ function GridList<T extends DataGridRow>({
           <EmptyState
             variant="no-data"
             size="sm"
-            title={emptyState?.title ?? 'No data'}
+            title={emptyState?.title ?? t('common.noData')}
             description={emptyState?.description}
             actions={emptyState?.actions}
           />
@@ -280,6 +283,7 @@ export function DataGrid<T extends DataGridRow>({
   listBelow,
   ...props
 }: DataGridProps<T>) {
+  const t = useMessages();
   const narrow = useNarrower(listBelow);
   const [selected, setSelected] = useState<Selection>(new Set(defaultSelectedKeys));
   const [open, setOpen] = useState<Set<Key>>(new Set(defaultExpandedKeys));
@@ -311,7 +315,9 @@ export function DataGrid<T extends DataGridRow>({
       : '';
   const hasPin = pinnedCols.length > 0;
 
-  const footerText = [count > 0 ? `${count} selected` : null, pagination?.label].filter(Boolean).join(' · ');
+  const footerText = [count > 0 ? t('common.selectedCount', { count }) : null, pagination?.label]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <div ref={narrow.ref} className="flex flex-col gap-12">
@@ -346,7 +352,7 @@ export function DataGrid<T extends DataGridRow>({
                     page={pagination.page}
                     pageCount={pagination.pageCount}
                     onPageChange={pagination.onPageChange}
-                    aria-label="Grid pagination"
+                    aria-label={t('dataGrid.pagination')}
                   />
                 }
               >
@@ -358,7 +364,7 @@ export function DataGrid<T extends DataGridRow>({
           <Table.Header>
             {expandable && (
               <Table.Column id={EXPAND} width={48} minWidth={48}>
-                <span className="sr-only">Expand</span>
+                <span className="sr-only">{t('common.expand')}</span>
               </Table.Column>
             )}
             {columns.map((c) => (
@@ -384,7 +390,7 @@ export function DataGrid<T extends DataGridRow>({
                 <EmptyState
                   variant="no-data"
                   size="sm"
-                  title={emptyState?.title ?? 'No data'}
+                  title={emptyState?.title ?? t('common.noData')}
                   description={emptyState?.description}
                   actions={emptyState?.actions}
                 />
@@ -396,7 +402,7 @@ export function DataGrid<T extends DataGridRow>({
                   <Table.Row key={i} id={`skeleton-${i}`}>
                     {columns.map((c) => (
                       <Table.Cell key={c.id} align={c.align}>
-                        {c.isRowHeader && <span className="sr-only">Loading</span>}
+                        {c.isRowHeader && <span className="sr-only">{t('common.loading')}</span>}
                         <CellSkeleton type={c.skeleton} row={i} align={c.align} />
                       </Table.Cell>
                     ))}
@@ -410,7 +416,7 @@ export function DataGrid<T extends DataGridRow>({
                           <IconButton
                             variant="ghost"
                             size="sm"
-                            aria-label={`${open.has(row.id) ? 'Collapse' : 'Expand'} row`}
+                            aria-label={t(open.has(row.id) ? 'dataGrid.collapseRow' : 'dataGrid.expandRow')}
                             aria-expanded={open.has(row.id)}
                             icon={
                               <CaretRight
@@ -455,7 +461,7 @@ export function DataGrid<T extends DataGridRow>({
             page={pagination.page}
             pageCount={pagination.pageCount}
             onPageChange={pagination.onPageChange}
-            aria-label="Grid pagination"
+            aria-label={t('dataGrid.pagination')}
           />
         </div>
       )}
@@ -471,7 +477,7 @@ export function DataGrid<T extends DataGridRow>({
                   onSelectAllMatching?.();
                 }}
               >
-                Select all {totalCount}
+                {t('dataGrid.selectAll', { count: totalCount ?? 0 })}
               </Button>
             )}
             {bulkActions}

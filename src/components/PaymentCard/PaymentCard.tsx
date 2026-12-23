@@ -2,6 +2,7 @@ import { Children, isValidElement, useState, type CSSProperties, type ReactEleme
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react';
 import { ArrowsClockwise, Eye, EyeSlash, Snowflake } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { PageDots } from '../PageDots/PageDots';
 
 export type PaymentCardAppearance = 'dark' | 'light' | 'accent';
@@ -130,6 +131,7 @@ export function PaymentCard({
   width = 340,
   className = '',
 }: PaymentCardProps) {
+  const t = useMessages();
   const reduce = useReducedMotion();
   const [innerVisible, setInnerVisible] = useState(defaultNumberVisible);
   const [innerFlipped, setInnerFlipped] = useState(defaultFlipped);
@@ -157,8 +159,12 @@ export function PaymentCard({
   return (
     <div
       role="group"
-      aria-roledescription="payment card"
-      aria-label={[typeof label === 'string' ? label : 'Card', tail && `ending ${tail}`, isFrozen && 'frozen']
+      aria-roledescription={t('paymentCard.role')}
+      aria-label={[
+        typeof label === 'string' ? label : t('paymentCard.card'),
+        tail && t('paymentCard.ending', { last4: tail }),
+        isFrozen && t('paymentCard.frozen'),
+      ]
         .filter(Boolean)
         .join(', ')}
       className={`relative shrink-0 ${className}`}
@@ -184,14 +190,14 @@ export function PaymentCard({
               <div className="flex gap-6">
                 {digitsOf(number) && (
                   <CardButton
-                    label={visible ? 'Hide card number' : 'Show card number'}
+                    label={t(visible ? 'paymentCard.hideNumber' : 'paymentCard.showNumber')}
                     onPress={() => setVisible(!visible)}
                   >
                     {visible ? <EyeSlash aria-hidden /> : <Eye aria-hidden />}
                   </CardButton>
                 )}
                 {cvv && (
-                  <CardButton label="Show back of card" onPress={() => setFlipped(true)}>
+                  <CardButton label={t('paymentCard.back')} onPress={() => setFlipped(true)}>
                     <ArrowsClockwise aria-hidden />
                   </CardButton>
                 )}
@@ -201,19 +207,21 @@ export function PaymentCard({
           <div className="mt-auto flex flex-col gap-12">
             <span>
               <CardNumber number={number} last4={last4} visible={visible} />
-              <span className="sr-only">{visible ? group(digitsOf(number)) : `Card number ending ${tail}`}</span>
+              <span className="sr-only">
+                {visible ? group(digitsOf(number)) : t('paymentCard.numberEnding', { last4: tail ?? '' })}
+              </span>
             </span>
             <div className="flex items-end justify-between gap-12">
               <div className="flex min-w-0 gap-20">
                 {holder && (
                   <span className="flex min-w-0 flex-col gap-2">
-                    <span className={`text-c2 ${s.muted}`}>Holder</span>
+                    <span className={`text-c2 ${s.muted}`}>{t('paymentCard.holder')}</span>
                     <span className="truncate text-p3 font-medium uppercase">{holder}</span>
                   </span>
                 )}
                 {expiry && (
                   <span className="flex flex-col gap-2">
-                    <span className={`text-c2 ${s.muted}`}>Expires</span>
+                    <span className={`text-c2 ${s.muted}`}>{t('paymentCard.expires')}</span>
                     <span className="text-p3 font-medium tabular-nums">{expiry}</span>
                   </span>
                 )}
@@ -241,14 +249,14 @@ export function PaymentCard({
               }}
             />
             <span className="flex flex-col items-end gap-2">
-              <span className={`text-c2 ${s.muted}`}>CVV</span>
+              <span className={`text-c2 ${s.muted}`}>{t('paymentCard.cvv')}</span>
               <span className="font-code text-p1 font-medium tracking-[0.12em] tabular-nums">{cvv}</span>
             </span>
           </div>
           <div className="mt-auto flex items-center justify-between px-20">
-            <span className={`text-c2 ${s.muted}`}>Keep this code private</span>
+            <span className={`text-c2 ${s.muted}`}>{t('paymentCard.private')}</span>
             {showControls && (
-              <CardButton label="Show front of card" onPress={() => setFlipped(false)}>
+              <CardButton label={t('paymentCard.front')} onPress={() => setFlipped(false)}>
                 <ArrowsClockwise aria-hidden />
               </CardButton>
             )}
@@ -271,7 +279,7 @@ export function PaymentCard({
               transition={{ type: 'spring', duration: 0.5, bounce: 0.4 }}
               className="flex items-center gap-6 rounded-full bg-(--noda-neutral-900)/55 px-12 py-6 text-p3 font-medium"
             >
-              <Snowflake aria-hidden className="size-16" /> Frozen
+              <Snowflake aria-hidden className="size-16" /> {t('paymentCard.frozenBadge')}
             </motion.span>
           </motion.div>
         )}
@@ -300,9 +308,11 @@ export function PaymentCardStack({
   activeIndex,
   defaultActiveIndex = 0,
   onActiveIndexChange,
-  'aria-label': label = 'Cards',
+  'aria-label': labelProp,
   className = '',
 }: PaymentCardStackProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('paymentCard.cards');
   const reduce = useReducedMotion();
   const cards = Children.toArray(children).filter(isValidElement) as ReactElement<PaymentCardProps>[];
   const [inner, setInner] = useState(defaultActiveIndex);
@@ -324,7 +334,7 @@ export function PaymentCardStack({
   return (
     <div
       role="group"
-      aria-roledescription="card stack"
+      aria-roledescription={t('paymentCard.stackRole')}
       aria-label={label}
       tabIndex={0}
       onKeyDown={(e) => {
@@ -375,8 +385,8 @@ export function PaymentCardStack({
           count={cards.length}
           page={active}
           onPageChange={go}
-          aria-label={`${label}: pick a card`}
-          getDotLabel={(i) => `Card ${i + 1}`}
+          aria-label={t('paymentCard.pick', { label })}
+          getDotLabel={(i) => t('paymentCard.cardNumber', { index: i + 1 })}
         />
       )}
     </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { File as FileIcon, FileImage, FilePdf, FileVideo, MusicNote, Play, X } from 'lucevias';
 import { Button as AriaButton, DropZone, FileTrigger, type FileDropItem } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 
 export type ChatAttachmentMedia = 'image' | 'video' | 'document' | 'audio' | 'unknown';
@@ -23,9 +24,10 @@ export interface ChatAttachmentProps {
 
 /** Figma "Remove": a 20 px circle in the corner of the attachment. */
 function Remove({ name, onPress, className = '' }: { name: string; onPress?: () => void; className?: string }) {
+  const t = useMessages();
   return (
     <AriaButton
-      aria-label={`Remove ${name}`}
+      aria-label={t('common.remove', { name })}
       onPress={onPress}
       className={`absolute -top-6 -right-6 z-10 flex size-20 cursor-default items-center justify-center rounded-full bg-inverse text-icon-inverse outline-none data-focus-visible:focus-ring [&_svg]:size-12 ${className}`}
     >
@@ -105,12 +107,14 @@ export const ChatAttachment = Object.assign(ChatAttachmentRoot, { Remove });
 export function ChatAttachmentGroup({
   children,
   className = '',
-  'aria-label': label = 'Attachments',
+  'aria-label': labelProp,
 }: {
   children: ReactNode;
   className?: string;
   'aria-label'?: string;
 }) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatAttachment.label');
   return (
     <div role="group" aria-label={label} className={`flex flex-wrap gap-8 ${className}`}>
       {children}
@@ -138,11 +142,15 @@ function Dropzone({
   accept,
   allowsMultiple = true,
   isDragging,
-  title = 'Drop to attach',
-  hint = 'Images, PDFs and audio up to 20 MB',
+  title: titleProp,
+  hint: hintProp,
   className = '',
-  'aria-label': label = 'Attach files',
+  'aria-label': labelProp,
 }: ChatAttachmentDropzoneProps) {
+  const t = useMessages();
+  const title = titleProp === undefined ? t('chatAttachment.drop') : titleProp;
+  const hint = hintProp === undefined ? t('chatAttachment.hint') : hintProp;
+  const label = labelProp ?? t('common.attachFiles');
   return (
     <DropZone
       aria-label={label}
@@ -163,7 +171,7 @@ function Dropzone({
         onSelect={(list) => onSelect?.(Array.from(list ?? []))}
       >
         <Button variant="outline" size="sm">
-          Browse files
+          {t('chatAttachment.browse')}
         </Button>
       </FileTrigger>
     </DropZone>

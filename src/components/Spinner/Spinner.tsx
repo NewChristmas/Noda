@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl';
 export type SpinnerColor = 'current' | 'accent' | 'success' | 'warning' | 'danger';
 
@@ -21,12 +22,9 @@ const colors: Record<SpinnerColor, string> = {
   danger: 'text-(color:--background-color-status-danger)',
 };
 
-export function Spinner({
-  size = 'md',
-  color = 'current',
-  className = '',
-  'aria-label': label = 'Loading',
-}: SpinnerProps) {
+export function Spinner({ size = 'md', color = 'current', className = '', 'aria-label': labelProp }: SpinnerProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('common.loading');
   const px = typeof size === 'number' ? size : boxes[size];
   // Stroke grows with the size: 2 px up to 16, 3 px up to 32, 4 px above. Drawn in a 24 viewBox, so scale it.
   const sw = ((px <= 16 ? 2 : px <= 32 ? 3 : 4) * 24) / px;

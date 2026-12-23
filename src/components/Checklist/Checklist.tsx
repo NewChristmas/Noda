@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type Transition } from 'motion/react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Checkbox, type CheckboxSize } from '../Checkbox/Checkbox';
 
 export interface ChecklistItemData {
@@ -37,13 +38,15 @@ const STAGGER = 0.03;
 export function Checklist({
   items,
   onDoneChange,
-  doneLabel = 'Done',
+  doneLabel: doneLabelProp,
   strikethrough = true,
   holdDuration = 450,
   size = 'md',
   'aria-label': label,
   className = '',
 }: ChecklistProps) {
+  const t = useMessages();
+  const doneLabel = doneLabelProp === undefined ? t('common.done') : doneLabelProp;
   const reduce = useReducedMotion();
   // Which group each row is drawn in. It follows `done` after the hold, so the strike registers first.
   const [placed, setPlaced] = useState<Record<string, boolean>>(() =>

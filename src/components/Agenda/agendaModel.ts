@@ -9,6 +9,7 @@ import {
   toCalendarDate,
 } from '@internationalized/date';
 import type { AgendaView, AgendaColor, AgendaStatus } from './Agenda';
+import type { Translate } from '../../locales/types';
 
 /** Figma `event`. A `CalendarDate` start/end makes it an all-day event (end inclusive); `CalendarDateTime` makes it a timed one (same day). */
 export interface AgendaEventData {
@@ -106,8 +107,8 @@ export function useTime(): Time {
     return (d) => ('hour' in d ? f.format(d.toDate('UTC')) : '');
   }, [locale]);
 }
-export const label = (e: AgendaEventData, hm: Time) =>
-  `${e.title}, ${isTimed(e) ? `${hm(e.start)} to ${hm(e.end)}` : 'all day'}`;
+export const label = (e: AgendaEventData, hm: Time, t: Translate) =>
+  `${e.title}, ${isTimed(e) ? t('agenda.timeRange', { start: hm(e.start), end: hm(e.end) }) : t('agenda.allDay')}`;
 export const days = (from: CalendarDate, n: number) => Array.from({ length: n }, (_, i) => from.add({ days: i }));
 export const covers = (e: AgendaEventData, d: CalendarDate) =>
   toCalendarDate(e.start).compare(d) <= 0 && toCalendarDate(e.end).compare(d) >= 0;

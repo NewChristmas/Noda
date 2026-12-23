@@ -21,6 +21,7 @@ import {
   type Key,
 } from 'react-aria-components';
 import { DotsSixVertical, DotsThree } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { RadioIndicator } from '../Radio/Radio';
@@ -77,6 +78,7 @@ export function ListView<T extends object>({
   onReorder,
   ...props
 }: ListViewProps<T>) {
+  const t = useMessages();
   const els = useRef(new Map<Key, HTMLElement>());
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -97,11 +99,10 @@ export function ListView<T extends object>({
     (key: Key, from: number, to: number, rows: { key: Key }[]) => {
       if (to === from || !onReorder) return;
       onReorder({ keys: new Set([key]), target: { key: rows[to].key, dropPosition: to > from ? 'after' : 'before' } });
-      setMessage(`Moved to position ${to + 1} of ${rows.length}`);
+      setMessage(t('listView.moved', { index: to + 1, total: rows.length }));
     },
-    [onReorder],
+    [onReorder, t],
   );
-
   // biome-ignore lint/correctness/useExhaustiveDependencies: `order` and `snapshot` only read refs and the DOM, so they never go stale.
   const start = useCallback(
     (key: Key, e: ReactPointerEvent) => {

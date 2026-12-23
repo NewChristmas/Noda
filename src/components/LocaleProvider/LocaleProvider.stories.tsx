@@ -5,6 +5,8 @@ import { en } from '../../locales/en';
 import { ru } from '../../locales/ru';
 import { Calendar } from '../Calendar/Calendar';
 import { DateRangePicker } from '../DatePicker/DatePicker';
+import { PhoneField } from '../PhoneField/PhoneField';
+import { RichTextEditor } from '../RichTextEditor/RichTextEditor';
 import { Transfer } from '../Transfer/Transfer';
 import { LocaleProvider } from './LocaleProvider';
 
@@ -93,5 +95,42 @@ export const NestedInteraction: Story = {
     await expect(canvas.getByRole('heading', { name: 'A, март 2026 г.' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Next month' })).toBeVisible();
     await expect(canvas.getByRole('heading', { name: 'B, March 2026' })).toBeInTheDocument();
+  },
+};
+
+/** Countries are named and sorted in the language; the English name still finds them. */
+export const CountriesInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { children: <PhoneField label="Телефон" defaultCountry="RU" /> },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Страна: Россия, +7' }));
+    const page = within(document.body);
+    const search = await page.findByRole('searchbox', { name: 'Поиск страны' });
+    await expect(page.getAllByRole('option')[0]).toHaveTextContent('Австралия');
+    await userEvent.type(search, 'герм');
+    await waitFor(() => expect(page.getAllByRole('option')).toHaveLength(1));
+    await userEvent.clear(search);
+    await userEvent.type(search, 'germany');
+    await waitFor(() => expect(page.getAllByRole('option')).toHaveLength(1));
+    await expect(page.getByRole('option')).toHaveTextContent('Германия');
+  },
+};
+
+/** The slash menu of the editor is filtered by the translated names. */
+export const EditorCommandsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { children: <RichTextEditor aria-label="Заметка" /> },
+  play: async ({ canvasElement }) => {
+    const box = await waitFor(() => {
+      const el = canvasElement.querySelector<HTMLElement>('.ProseMirror');
+      if (!el) throw new Error('The editor is not ready');
+      return el;
+    });
+    await expect(box.querySelector('[data-placeholder]')).toHaveAttribute('data-placeholder', 'Начните писать…');
+    await userEvent.click(box);
+    await userEvent.type(box, '/цит');
+    const page = within(document.body);
+    await waitFor(() => expect(page.getAllByRole('option')).toHaveLength(1));
+    await expect(page.getByRole('option')).toHaveTextContent('Цитата');
   },
 };

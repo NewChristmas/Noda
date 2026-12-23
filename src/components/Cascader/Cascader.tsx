@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button as AriaButton, FieldErrorContext, ListBox, ListBoxItem, type Key } from 'react-aria-components';
 import { CaretDown, CaretRight, CaretUp, Check } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText } from '../HelperText/HelperText';
 import {
   buttonFieldVariants,
@@ -89,7 +90,7 @@ export function Cascader({
   label,
   description,
   errorMessage,
-  placeholder = 'Select',
+  placeholder: placeholderProp,
   separator = ' / ',
   expandTrigger = 'hover',
   isRequired,
@@ -97,6 +98,8 @@ export function Cascader({
   isInvalid,
   className,
 }: CascaderProps) {
+  const t = useMessages();
+  const placeholder = placeholderProp ?? t('common.select');
   const [path, setPath] = useControlled(value, defaultValue, onChange);
   const [open, setOpen] = useControlled(isOpen, defaultOpen, onOpenChange);
   const [active, setActive] = useState<Key[]>(path);
@@ -197,7 +200,7 @@ export function Cascader({
       <PopoverSurface
         triggerRef={trigger}
         aria-labelledby={label ? labelId : undefined}
-        aria-label={label ? undefined : 'Options'}
+        aria-label={label ? undefined : t('common.options')}
         isOpen={open}
         onOpenChange={toggle}
         placement="bottom start"
@@ -216,7 +219,7 @@ export function Cascader({
               className={`max-h-[inherit] w-216 shrink-0 overflow-auto ${i > 0 ? 'border-l border-secondary' : ''}`}
             >
               <ListBox
-                aria-label={`Level ${i + 1}`}
+                aria-label={t('cascader.level', { level: i + 1 })}
                 autoFocus={i === 0 ? 'first' : false}
                 selectionMode="single"
                 disallowEmptySelection

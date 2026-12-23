@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { ChartCard, type ChartCardProps } from '../ChartCard/ChartCard';
 
 export interface HeatmapRow {
@@ -39,15 +40,19 @@ export function HeatmapChartCard({
   defaultActive = null,
   onActiveChange,
   legend = true,
-  legendLabels = ['Less', 'More'],
+  legendLabels: legendLabelsProp,
   cellLabel = (r, c) => `${r} · ${c}`,
-  formatValue = (v) => v.toLocaleString('en-US'),
+  formatValue: formatValueProp,
   labelEvery = 1,
   title,
   headline,
   className = '',
   ...props
 }: HeatmapChartCardProps) {
+  const t = useMessages();
+  const locale = useAppLocale();
+  const legendLabels = legendLabelsProp ?? [t('heatmapChart.less'), t('heatmapChart.more')];
+  const formatValue = formatValueProp ?? ((v: number) => v.toLocaleString(locale ?? 'en-US'));
   const [inner, setInner] = useState<HeatmapCell | null>(defaultActive);
   const [tab, setTab] = useState<HeatmapCell>({ row: 0, column: 0 });
   const grid = useRef<HTMLDivElement>(null);

@@ -1,22 +1,24 @@
 import { Children, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Button as AriaButton, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from 'react-aria-components';
 import { CaretRight, Terminal } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { SPRING } from '../Accordion/Accordion';
 import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Spinner } from '../Spinner/Spinner';
+import type { MessageKey } from '../../locales/types';
 
 export type ChatToolState =
   'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'approval-requested';
 
-const statuses: Record<ChatToolState, { label: string; color: BadgeColor }> = {
-  'input-streaming': { label: 'Running', color: 'accent' },
-  'input-available': { label: 'Pending', color: 'default' },
-  'output-available': { label: 'Completed', color: 'success' },
-  'output-error': { label: 'Error', color: 'danger' },
-  'approval-requested': { label: 'Needs approval', color: 'warning' },
-};
+const statuses = {
+  'input-streaming': { label: 'common.running', color: 'accent' },
+  'input-available': { label: 'common.pending', color: 'default' },
+  'output-available': { label: 'common.completed', color: 'success' },
+  'output-error': { label: 'common.error', color: 'danger' },
+  'approval-requested': { label: 'chatTool.needsApproval', color: 'warning' },
+} as const satisfies Record<ChatToolState, { label: MessageKey; color: BadgeColor }>;
 
 const motion = 'transition-[height,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
 const spring = { '--accordion-spring': SPRING } as CSSProperties;
@@ -60,14 +62,16 @@ export function ChatTool({
   input,
   output,
   errorText,
-  approvalText = <>Allow {toolName} to run with these parameters?</>,
+  approvalText: approvalTextProp,
   onApprove,
   onReject,
   renderCode = jsonCode,
   children,
   className,
 }: ChatToolProps) {
-  const { label, color } = statuses[state];
+  const t = useMessages();
+  const approvalText = approvalTextProp === undefined ? t('chatTool.approval', { tool: toolName }) : approvalTextProp;
+  const { color } = statuses[state];
   const approvals = useRef<HTMLDivElement>(null);
   const prev = useRef(state);
   // Figma a11y: when approval is requested, focus moves to Approve (only if the panel is open).
@@ -108,17 +112,19 @@ export function ChatTool({
             <Badge
               size="sm"
               color={color}
-              startContent={state === 'input-streaming' ? <Spinner size={12} aria-label="Running" /> : undefined}
+              startContent={
+                state === 'input-streaming' ? <Spinner size={12} aria-label={t('common.running')} /> : undefined
+              }
             >
-              {label}
+              {t(statuses[state].label)}
             </Badge>
           </span>
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
         <div className="flex flex-col gap-12 border-t border-secondary p-12">
-          {input && section('Parameters', renderCode(input, 'Parameters'))}
-          {output && section('Result', renderCode(output, 'Result'))}
+          {input && section(t('chatTool.parameters'), renderCode(input, t('chatTool.parameters')))}
+          {output && section(t('chatTool.result'), renderCode(output, t('chatTool.result')))}
           {state === 'output-error' && errorText && (
             <p
               role="alert"
@@ -131,10 +137,10 @@ export function ChatTool({
             <div ref={approvals} className="flex flex-wrap items-center gap-8">
               <p className="m-0 min-w-0 flex-1 text-p3 text-secondary">{approvalText}</p>
               <Button variant="secondary" size="sm" onPress={onReject}>
-                Reject
+                {t('chatTool.reject')}
               </Button>
               <Button size="sm" data-approve onPress={onApprove}>
-                Approve
+                {t('chatTool.approve')}
               </Button>
             </div>
           )}
@@ -165,6 +171,7 @@ export function ChatToolGroup({
   children,
   className,
 }: ChatToolGroupProps) {
+  const t = useMessages();
   return (
     <AriaDisclosure
       defaultExpanded={defaultExpanded}
@@ -179,7 +186,7 @@ export function ChatToolGroup({
             aria-hidden
             className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`}
           />
-          <span className="min-w-0 flex-1">{title ?? `Used ${Children.count(children)} tools`}</span>
+          <span className="min-w-0 flex-1">{title ?? t('chatTool.used', { count: Children.count(children) })}</span>
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>

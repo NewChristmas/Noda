@@ -1,5 +1,6 @@
 import { isValidElement } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps, composeRenderProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../../utils/cx';
 import { ellipsis, flatten } from '../../utils/label';
@@ -32,6 +33,7 @@ const sizes: Record<ButtonSize, { root: string; icon: number }> = {
 };
 
 export function Button({ variant = 'primary', size = 'md', fullWidth, className, children, ...props }: ButtonProps) {
+  const t = useMessages();
   return (
     <AriaButton
       {...props}
@@ -54,7 +56,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
         return (
           <>
             <span className="inline-flex shrink-0 enter-pop">
-              <Spinner size={sizes[size].icon} aria-label="Pending" />
+              <Spinner size={sizes[size].icon} aria-label={t('common.pending')} />
             </span>
             {ellipsis(isValidElement(first) ? rest : [first, ...rest])}
           </>

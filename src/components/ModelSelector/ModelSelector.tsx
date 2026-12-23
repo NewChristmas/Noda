@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Fragment } from 'react';
 import { TextArea, TextField } from 'react-aria-components';
 import { ArrowUp, CaretDown, Plus } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { Dropdown } from '../Dropdown/Dropdown';
 import { IconButton } from '../IconButton/IconButton';
@@ -22,11 +23,11 @@ export interface ModelProvider {
   models: ModelOption[];
 }
 
-const defaultEfforts: ModelOption[] = [
-  { id: 'low', name: 'Low' },
-  { id: 'medium', name: 'Medium' },
-  { id: 'high', name: 'High' },
-];
+const defaultEfforts = [
+  { id: 'low', name: 'modelSelector.low' },
+  { id: 'medium', name: 'modelSelector.medium' },
+  { id: 'high', name: 'modelSelector.high' },
+] as const;
 
 export type ModelSelectorMenu = 'model' | 'effort' | null;
 
@@ -61,7 +62,7 @@ export interface ModelSelectorProps {
 /** A message box with a model menu and an effort menu: an input group (textarea and a bottom row) with Attach, Model, Effort and Send. */
 export function ModelSelector({
   providers,
-  efforts = defaultEfforts,
+  efforts: effortsProp,
   model,
   defaultModel,
   onModelChange,
@@ -71,7 +72,7 @@ export function ModelSelector({
   value,
   defaultValue = '',
   onValueChange,
-  placeholder = 'Ask the agent to change your code...',
+  placeholder: placeholderProp,
   canSend,
   open,
   defaultOpen = null,
@@ -80,6 +81,9 @@ export function ModelSelector({
   onSubmit,
   className = '',
 }: ModelSelectorProps) {
+  const t = useMessages();
+  const efforts = effortsProp ?? defaultEfforts.map((e): ModelOption => ({ id: e.id, name: t(e.name) }));
+  const placeholder = placeholderProp ?? t('modelSelector.placeholder');
   const models = providers.flatMap((p) => p.models);
   const [innerModel, setInnerModel] = useState(defaultModel ?? models[0]?.id);
   const [innerEffort, setInnerEffort] = useState(defaultEffort ?? efforts[1]?.id ?? efforts[0]?.id);
@@ -118,7 +122,7 @@ export function ModelSelector({
     <form ref={formRef} onSubmit={submit} className={`w-full max-w-512 ${className}`}>
       <div className="flex flex-col rounded-(--shape-model-selector-input-group) border border-transparent bg-secondary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus-visible]:border-focus has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--border-color-focus)]">
         <TextField
-          aria-label="Message"
+          aria-label={t('common.message')}
           value={message}
           onChange={(v) => {
             setText(v);
@@ -137,21 +141,26 @@ export function ModelSelector({
             variant="outline"
             size="sm"
             icon={<Plus />}
-            aria-label="Attach files"
+            aria-label={t('common.attachFiles')}
             className={`rounded-16! ${trigger}`}
             onPress={onAttach}
           />
           <div className="ml-auto flex items-center gap-8">
             <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
               <Dropdown.Trigger>
-                <Button variant="outline" size="sm" aria-label={`Model: ${currentModel?.name}`} className={trigger}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label={t('modelSelector.modelValue', { name: currentModel?.name ?? '' })}
+                  className={trigger}
+                >
                   {currentModel?.name}
                   <CaretDown aria-hidden />
                 </Button>
               </Dropdown.Trigger>
               <Dropdown.Menu
                 size="sm"
-                aria-label="Model"
+                aria-label={t('modelSelector.model')}
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={[modelId]}
@@ -178,14 +187,19 @@ export function ModelSelector({
             </Dropdown>
             <Dropdown isOpen={openMenu === 'effort'} onOpenChange={toggle('effort')}>
               <Dropdown.Trigger>
-                <Button variant="outline" size="sm" aria-label={`Effort ${currentEffort?.name}`} className={trigger}>
-                  <span className="text-secondary">Effort</span> {currentEffort?.name}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label={t('modelSelector.effortValue', { name: currentEffort?.name ?? '' })}
+                  className={trigger}
+                >
+                  <span className="text-secondary">{t('modelSelector.effort')}</span> {currentEffort?.name}
                   <CaretDown aria-hidden />
                 </Button>
               </Dropdown.Trigger>
               <Dropdown.Menu
                 size="sm"
-                aria-label="Effort"
+                aria-label={t('modelSelector.effort')}
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={[effortId]}
@@ -196,7 +210,7 @@ export function ModelSelector({
                 }}
                 className="w-144 min-w-0! [&_header]:font-normal"
               >
-                <MenuSection title="Effort">
+                <MenuSection title={t('modelSelector.effort')}>
                   {efforts.map((m) => (
                     <MenuItem key={m.id} id={m.id} className={radio}>
                       {m.name}
@@ -210,7 +224,7 @@ export function ModelSelector({
               variant="primary"
               size="sm"
               icon={<ArrowUp aria-hidden />}
-              aria-label="Send"
+              aria-label={t('common.send')}
               className="rounded-16!"
               isDisabled={!sendable}
             />

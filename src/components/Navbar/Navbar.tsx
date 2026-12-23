@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export type NavbarVariant = 'desktop' | 'mobile';
@@ -31,6 +32,7 @@ export function Navbar({
   children,
   className,
 }: NavbarProps) {
+  const t = useMessages();
   const group = useId();
   const mobile = variant === 'mobile';
   return (
@@ -44,7 +46,7 @@ export function Navbar({
         start
       )}
       {!mobile && (
-        <nav aria-label={label ?? 'Main'} className="h-full">
+        <nav aria-label={label ?? t('common.main')} className="h-full">
           {/* The active underline slides from link to link when the page changes. */}
           <MotionConfig reducedMotion="user">
             <LayoutGroup id={group}>

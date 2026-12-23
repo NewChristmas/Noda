@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ChartCard, ChartCardTiles, type ChartCardProps } from '../ChartCard/ChartCard';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 
@@ -28,10 +29,10 @@ export interface ContributionsCardProps
 }
 
 const defaultPeriods = [
-  { id: 'weekly', label: 'Weekly' },
-  { id: 'monthly', label: 'Monthly' },
-  { id: 'yearly', label: 'Yearly' },
-];
+  { id: 'weekly', label: 'contributionsCard.weekly' },
+  { id: 'monthly', label: 'contributionsCard.monthly' },
+  { id: 'yearly', label: 'contributionsCard.yearly' },
+] as const;
 const alpha = [0, 30, 50, 75, 100];
 
 /** Year of daily activity as a grid, with stats and a period switch. */
@@ -42,12 +43,16 @@ export function ContributionsCard({
   period,
   defaultPeriod,
   onPeriodChange,
-  periods = defaultPeriods,
-  sectionLabel = 'Activity',
-  gridLabel = 'Contribution activity',
+  periods: periodsProp,
+  sectionLabel: sectionLabelProp,
+  gridLabel: gridLabelProp,
   className = '',
   ...props
 }: ContributionsCardProps) {
+  const t = useMessages();
+  const periods = periodsProp ?? defaultPeriods.map((p) => ({ ...p, label: t(p.label) }));
+  const sectionLabel = sectionLabelProp === undefined ? t('contributionsCard.activity') : sectionLabelProp;
+  const gridLabel = gridLabelProp ?? t('contributionsCard.grid');
   const [inner, setInner] = useState(defaultPeriod ?? periods[0].id);
   return (
     <ChartCard {...props} className={`w-672 ${className}`}>
@@ -58,7 +63,7 @@ export function ContributionsCard({
           <SegmentedControl
             size="sm"
             variant="ghost"
-            aria-label="Period"
+            aria-label={t('common.period')}
             selectedKey={period ?? inner}
             onSelectionChange={(k) => {
               setInner(String(k));

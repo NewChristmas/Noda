@@ -20,6 +20,7 @@ import {
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useCompactFormat,
   xAxisProps,
   valueAxisWidth,
   yAxisProps,
@@ -46,7 +47,8 @@ export function LineChart({
   className,
 }: LineChartProps) {
   const isAnimationActive = useChartAnimation(animate);
-  const tick = tickFormatter ?? yAxisProps.tickFormatter;
+  const compact = useCompactFormat();
+  const tick = tickFormatter ?? compact;
   return (
     <Chart
       label={label}

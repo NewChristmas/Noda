@@ -1,5 +1,6 @@
 import { Children, type ReactNode } from 'react';
 import { CheckCircle, Circle, ListChecks, ListDashes, Record } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Trace, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
 import { StatusCollapsible, StepRow } from '../ChainOfThought/ChainOfThought';
 
@@ -22,12 +23,13 @@ export interface QueueSectionProps {
 }
 
 export function QueueSection({ type, count, children, ...props }: QueueSectionProps) {
+  const t = useMessages();
   const n = count ?? Children.count(children);
   return (
     <StatusCollapsible
       {...props}
       icon={type === 'todo' ? <ListDashes /> : <ListChecks />}
-      title={`${n} ${type === 'todo' ? 'to do' : 'completed'}`}
+      title={t(type === 'todo' ? 'queue.todo' : 'queue.completed', { count: n })}
     >
       <Trace>{children}</Trace>
     </StatusCollapsible>

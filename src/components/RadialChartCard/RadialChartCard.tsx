@@ -1,3 +1,4 @@
+import { useMessages } from '../LocaleProvider/useMessages';
 import { ChartCard, ChartCardTiles, type ChartCardProps } from '../ChartCard/ChartCard';
 import { RadialChart, type RadialRing } from '../RadialChart/RadialChart';
 import { seriesColor } from '../Chart/Chart';
@@ -22,12 +23,14 @@ export function RadialChartCard({
   variant = 'rings',
   data,
   tiles,
-  centerLabel = 'of goal',
+  centerLabel: centerLabelProp,
   chartLabel,
   style,
   ...card
 }: RadialChartCardProps) {
-  const t = tiles ?? data.map((r) => ({ label: r.name, value: `${r.value}%` }));
+  const t = useMessages();
+  const centerLabel = centerLabelProp ?? t('radialChart.ofGoal');
+  const shown = tiles ?? data.map((r) => ({ label: r.name, value: `${r.value}%` }));
   return (
     <ChartCard {...card} style={{ width: 448, ...style }}>
       {/* The track is bg/primary: the card surface is bg/secondary. */}
@@ -41,7 +44,7 @@ export function RadialChartCard({
         centerLabel={centerLabel}
         label={chartLabel}
       />
-      <ChartCardTiles tiles={t.map((x, i) => ({ ...x, color: data[i]?.color ?? seriesColor(i) }))} />
+      <ChartCardTiles tiles={shown.map((x, i) => ({ ...x, color: data[i]?.color ?? seriesColor(i) }))} />
     </ChartCard>
   );
 }

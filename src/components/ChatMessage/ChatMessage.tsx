@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { Atom, WarningCircle } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { ChatLoader } from '../ChatLoader/ChatLoader';
@@ -42,11 +43,14 @@ export interface ChatMessageProps {
   className?: string;
 }
 
-const names: Record<ChatMessageRole, string> = { user: 'You', assistant: 'Assistant', system: 'System' };
+const names = { user: 'chatMessage.you', assistant: 'common.assistant', system: 'chatMessage.system' } as const;
 
 /** Figma "Avatar": 32 px circle with the assistant mark. */
 function ChatAvatar({ className = '', ...props }: AvatarProps) {
-  return <Avatar size={32} icon={<Atom aria-hidden />} aria-label="Assistant" className={className} {...props} />;
+  const t = useMessages();
+  return (
+    <Avatar size={32} icon={<Atom aria-hidden />} aria-label={t('common.assistant')} className={className} {...props} />
+  );
 }
 
 /** The body of a turn: a bubble for the user, plain full-width text for the assistant, a muted line for the system. ChatMessage already wraps `children` in it. */
@@ -81,6 +85,7 @@ function ChatMessageRoot({
   onRetry,
   className = '',
 }: ChatMessageProps) {
+  const t = useMessages();
   const user = role === 'user';
   const showAvatar = avatar ?? role === 'assistant';
   const avatarEl = showAvatar === true ? <ChatAvatar /> : showAvatar || null;
@@ -98,14 +103,14 @@ function ChatMessageRoot({
       <span className="min-w-0 flex-1">{error}</span>
       {onRetry && (
         <Button variant="danger-soft" size="sm" onPress={onRetry}>
-          Retry
+          {t('common.retry')}
         </Button>
       )}
     </div>
   ) : isLoading ? (
     <div className={`flex h-20 items-center gap-8 box-content ${lead}`}>
       <ChatLoader.Dots />
-      <TextShimmer>Thinking…</TextShimmer>
+      <TextShimmer>{t('chatMessage.thinking')}</TextShimmer>
     </div>
   ) : (
     children != null && (
@@ -136,7 +141,7 @@ function ChatMessageRoot({
   return (
     <RoleCtx.Provider value={role}>
       <article
-        aria-label={label ?? names[role]}
+        aria-label={label ?? t(names[role])}
         aria-busy={isStreaming || isLoading || undefined}
         className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}
       >

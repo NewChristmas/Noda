@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { X } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 import { ellipsis } from '../../utils/label';
 
@@ -116,6 +117,7 @@ export function Chip({
   children,
   ...props
 }: ChipProps) {
+  const t = useMessages();
   const [, , gap, , svg] = chipSizes[size].split(' ');
   const content = (
     <>
@@ -150,7 +152,9 @@ export function Chip({
         <AriaButton
           onPress={onRemove}
           isDisabled={isDisabled}
-          aria-label={removeLabel ?? `Remove${typeof children === 'string' ? ` ${children}` : ''}`}
+          aria-label={
+            removeLabel ?? (typeof children === 'string' ? t('common.remove', { name: children }) : t('chip.remove'))
+          }
           className={`${chipRemoveClasses} size-16`}
         >
           <X aria-hidden weight="light" className="size-12" />

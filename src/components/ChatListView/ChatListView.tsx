@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, type Key, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { ChatCircle } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export type ChatListViewVariant = 'default' | 'compact';
@@ -31,8 +32,10 @@ export function ChatListView({
   onSelectionChange,
   children,
   className = '',
-  'aria-label': label = 'Chats',
+  'aria-label': labelProp,
 }: ChatListViewProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('chatListView.label');
   return (
     <ListCtx.Provider value={{ variant, selectedKey, onSelectionChange }}>
       <nav aria-label={label} className={`flex flex-col gap-16 ${className}`}>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Toolbar, type ToolbarProps } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { cx } from '../../utils/cx';
 
@@ -33,10 +34,11 @@ export function ActionBar({
   className,
   ...props
 }: ActionBarProps) {
+  const t = useMessages();
   const isDefault = variant === 'default';
   return (
     <Toolbar
-      aria-label="Bulk actions"
+      aria-label={t('actionBar.label')}
       aria-live="polite"
       {...props}
       className={cx(
@@ -48,11 +50,11 @@ export function ActionBar({
         typeof className === 'string' ? className : '',
       )}
     >
-      <span className="text-p2 font-medium">{selectedCount} selected</span>
+      <span className="text-p2 font-medium">{t('common.selectedCount', { count: selectedCount })}</span>
       {onClear && (
         <CloseButton
           size="sm"
-          aria-label="Clear selection"
+          aria-label={t('actionBar.clear')}
           onPress={onClear}
           className={isDefault ? '' : 'text-icon-secondary'}
         />

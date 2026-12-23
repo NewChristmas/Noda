@@ -1,6 +1,7 @@
 import { Children, createContext, useContext, type ReactNode } from 'react';
 import { Button, Link } from 'react-aria-components';
 import { Check, ExclamationMark } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useTight } from '../../utils/useTight';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
@@ -71,7 +72,12 @@ const titleTone: Record<StepStatus, string> = {
   upcoming: 'text-secondary',
   error: 'text-status-danger',
 };
-const statusText: Partial<Record<StepStatus, string>> = { complete: 'Completed', error: 'Error' };
+const statusText = {
+  complete: 'common.completed',
+  error: 'common.error',
+  current: undefined,
+  upcoming: undefined,
+} as const;
 
 export interface StepProps {
   /** Figma "Status". */
@@ -87,13 +93,15 @@ export interface StepProps {
 }
 
 function Step({ status = 'upcoming', title, description, href, onPress }: StepProps) {
+  const t = useMessages();
   const { orientation, size, type } = useContext(Context);
   const vertical = orientation === 'vertical';
+  const state = statusText[status];
   const titleCn = `rounded-4 text-left text-p2 font-medium outline-none data-focus-visible:focus-ring ${titleTone[status]}`;
   const label = (
     <>
       {title}
-      {statusText[status] && <span className="sr-only">, {statusText[status]}</span>}
+      {state && <span className="sr-only">, {t(state)}</span>}
     </>
   );
   const connector = `group-last/step:hidden transition-colors duration-(--duration-slow) ease-standard motion-reduce:transition-none ${status === 'complete' ? 'bg-accent' : 'bg-(--border-color-primary)'}`;

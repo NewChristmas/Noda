@@ -1,3 +1,4 @@
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { ChartDataTable, seriesColor } from '../Chart/Chart';
 import { ChartCard, ChartCardTiles, type ChartCardProps } from '../ChartCard/ChartCard';
 
@@ -37,6 +38,8 @@ export function FunnelChartCard({
   style,
   ...card
 }: FunnelChartCardProps) {
+  const t = useMessages();
+  const locale = useAppLocale() ?? 'en';
   const n = steps.length;
   const w = W / n;
   const hs = steps.map((s) => (s.value / steps[0].value) * (H - 12));
@@ -108,15 +111,15 @@ export function FunnelChartCard({
           caption={chartLabel}
           data={rows}
           xKey="name"
-          xLabel="Step"
+          xLabel={t('funnelChart.step')}
           series={[
-            { key: 'value', name: 'Value' },
-            { key: 'share', name: 'Share of first step' },
+            { key: 'value', name: t('funnelChart.value') },
+            { key: 'share', name: t('funnelChart.share') },
           ]}
         />
       </div>
       <ChartCardTiles
-        tiles={(tiles ?? steps.map((s) => ({ label: s.name, value: s.value.toLocaleString('en') }))).map((x, i) => ({
+        tiles={(tiles ?? steps.map((s) => ({ label: s.name, value: s.value.toLocaleString(locale) }))).map((x, i) => ({
           ...x,
           color: fill(i),
         }))}

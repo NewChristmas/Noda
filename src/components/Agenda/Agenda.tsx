@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 import { I18nProvider, useLocale } from 'react-aria-components';
 import {
@@ -114,9 +115,11 @@ export function Agenda({
   startHour = 8,
   maxEventsPerCell = 2,
   firstDayOfWeek,
-  'aria-label': ariaLabel = 'Calendar',
+  'aria-label': ariaLabelProp,
   className = '',
 }: AgendaProps) {
+  const t = useMessages();
+  const ariaLabel = ariaLabelProp ?? t('agenda.label');
   const { locale } = useLocale();
   const [clock, setClock] = useState(() => toCalendarDateTime(getNow(getLocalTimeZone())));
   useEffect(() => {
@@ -167,7 +170,7 @@ export function Agenda({
     if (e && (ev.key === 'Delete' || ev.key === 'Backspace') && onEventDelete) {
       ev.preventDefault();
       onEventDelete(e.id);
-      setStatus(`${e.title} deleted`);
+      setStatus(t('agenda.deleted', { title: e.title }));
       return;
     }
     if (e && ev.altKey && onEventChange && ev.key.startsWith('Arrow')) {
@@ -188,7 +191,7 @@ export function Agenda({
         refocus.current = e.id;
         onEventChange(next);
         setStatus(
-          `${next.title}, ${label(next, hm).replace(`${next.title}, `, '')}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
+          `${next.title}, ${label(next, hm, t).replace(`${next.title}, `, '')}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
         );
       }
       return;
@@ -271,7 +274,7 @@ export function Agenda({
         landing.current = e.id;
         onEventChange({ ...e, ...next });
         setStatus(
-          `${e.title}, ${hm(next.start)} to ${hm(next.end)}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
+          `${e.title}, ${t('agenda.timeRange', { start: hm(next.start), end: hm(next.end) })}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
         );
       }
     };
@@ -316,7 +319,7 @@ export function Agenda({
       setDrag(null);
       if (commit) {
         onEventCreate!(range);
-        setStatus(`New event, ${hm(range.start)} to ${hm(range.end)}`);
+        setStatus(`${t('agenda.newEvent')}, ${t('agenda.timeRange', { start: hm(range.start), end: hm(range.end) })}`);
       }
     };
     const up = () => finish(true);
@@ -336,7 +339,7 @@ export function Agenda({
     const s = Math.min(base, 1380);
     const at = (m: number) => toCalendarDateTime(day).set({ hour: Math.floor(m / 60), minute: m % 60 });
     onEventCreate!({ start: at(s), end: at(Math.min(1439, s + 60)) });
-    setStatus(`New event, ${hm(at(s))}`);
+    setStatus(`${t('agenda.newEvent')}, ${hm(at(s))}`);
   };
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll back to the start hour whenever the view changes.
   useEffect(() => {
@@ -404,7 +407,9 @@ export function Agenda({
                 className="relative grid border-b border-secondary py-4"
                 style={{ ...cols, gridAutoRows: 24, rowGap: 4, minHeight: 64 }}
               >
-                <span className="col-start-1 row-start-1 pr-8 text-right text-c2 text-secondary">all-day</span>
+                <span className="col-start-1 row-start-1 pr-8 text-right text-c2 text-secondary">
+                  {t('agenda.allDayRow')}
+                </span>
                 {visible.map((d, i) => (
                   <div
                     key={d.toString()}

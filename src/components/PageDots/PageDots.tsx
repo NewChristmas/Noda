@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { motion, useReducedMotion, type Transition } from 'motion/react';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { useTight } from '../../utils/useTight';
 
 export type PageDotsSize = 'sm' | 'md';
@@ -43,10 +44,13 @@ export function PageDots({
   size = 'sm',
   inverse = false,
   isDisabled = false,
-  'aria-label': label = 'Pages',
-  getDotLabel = (i) => `Page ${i + 1}`,
+  'aria-label': labelProp,
+  getDotLabel: getDotLabelProp,
   className = '',
 }: PageDotsProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('pageDots.label');
+  const getDotLabel = getDotLabelProp ?? ((i: number) => t('pagination.page', { page: i + 1 }));
   const [inner, setInner] = useState(defaultPage);
   const current = Math.min(Math.max(page ?? inner, 0), Math.max(count - 1, 0));
   const reduce = useReducedMotion();

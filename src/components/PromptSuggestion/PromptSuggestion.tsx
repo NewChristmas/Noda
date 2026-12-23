@@ -1,5 +1,6 @@
 import { Children, createContext, useContext, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
+import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 import { isPart } from '../../utils/isPart';
 
@@ -20,8 +21,10 @@ export function PromptSuggestion({
   layout = 'chips',
   children,
   className,
-  'aria-label': label = 'Suggested prompts',
+  'aria-label': labelProp,
 }: PromptSuggestionProps) {
+  const t = useMessages();
+  const label = labelProp ?? t('promptSuggestion.label');
   const kids = Children.toArray(children);
   const header = kids.filter((c) => isPart(c, Header));
   const items = kids.filter((c) => !isPart(c, Header));
