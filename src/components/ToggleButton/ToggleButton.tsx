@@ -5,6 +5,7 @@ import {
   composeRenderProps,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { iconInset } from '../../utils/iconInset';
 import { ellipsis } from '../../utils/label';
 
 export type ToggleButtonVariant = 'outline' | 'ghost';
@@ -57,7 +58,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, children, .
           'data-selected:bg-accent-subtle data-selected:text-accent',
           'data-disabled:border-disabled data-disabled:data-selected:bg-state-disabled data-disabled:text-disabled',
           variants[v],
-          isIconOnly ? sizes[s].icon : sizes[s].label,
+          isIconOnly ? sizes[s].icon : cx(sizes[s].label, iconInset[s]),
           cn,
         ),
       )}

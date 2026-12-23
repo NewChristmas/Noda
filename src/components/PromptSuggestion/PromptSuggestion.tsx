@@ -93,6 +93,8 @@ function Item({ title, description, icon, tags, meta, isDisabled, onPress, class
           card
             ? 'flex w-full flex-col items-start gap-12 rounded-(--shape-prompt-suggestion-item-container-card) p-16'
             : 'inline-flex items-center gap-8 rounded-(--shape-prompt-suggestion-item-container-chip) px-16 py-8 text-p2',
+          // The icon is lighter than text, so its side gets 4 px less.
+          icon && !card ? 'ps-12' : '',
           className ?? '',
         )}
       >

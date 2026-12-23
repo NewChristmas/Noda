@@ -131,6 +131,7 @@ export function Chip({
       data-disabled={isDisabled || undefined}
       className={cx(
         chipClasses(variant, color, size),
+        startContent ? { sm: 'ps-4', md: 'ps-8', lg: 'ps-12' }[size] : '',
         // With a remove button the end padding shrinks, so the label sits in the optical centre of the chip.
         onRemove ? { sm: 'pe-4', md: 'pe-6', lg: 'pe-10' }[size] : '',
         onPress ? 'has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring' : '',

@@ -85,6 +85,9 @@ export function TabList<T extends object>({ className, ...props }: AriaTabListPr
   );
 }
 
+// An icon is lighter than text and has empty space of its own, so its side gets 4 px less.
+const iconPadding: Record<TabsSize, string> = { sm: 'ps-4', md: 'ps-8', lg: 'ps-12' };
+
 export function Tab({ title, icon, count, children, className, ...props }: TabProps) {
   const { variant, size, id } = useContext(Ctx);
   return (
@@ -97,6 +100,7 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
           'data-selected:text-primary data-disabled:text-disabled',
           tab[variant],
           sizes[size],
+          icon && (title ?? children) ? iconPadding[size] : '',
           cn,
         ),
       )}

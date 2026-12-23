@@ -380,7 +380,7 @@
   --text-p2--font-weight: 400;
   --text-p3: 12px;
   --text-p3--line-height: 16px;
-  --text-p3--letter-spacing: 0.01px;
+  --text-p3--letter-spacing: 0.12px;
   --text-p3--font-weight: 400;
   --text-c1: 14px;
   --text-c1--line-height: 20px;
@@ -388,15 +388,15 @@
   --text-c1--font-weight: 600;
   --text-c2: 12px;
   --text-c2--line-height: 16px;
-  --text-c2--letter-spacing: 0.04px;
+  --text-c2--letter-spacing: 0.12px;
   --text-c2--font-weight: 600;
   --text-c3: 10px;
   --text-c3--line-height: 14px;
-  --text-c3--letter-spacing: 0.06px;
+  --text-c3--letter-spacing: 0.2px;
   --text-c3--font-weight: 600;
   --text-c4: 9px;
   --text-c4--line-height: 12px;
-  --text-c4--letter-spacing: 0.08px;
+  --text-c4--letter-spacing: 0.18px;
   --text-c4--font-weight: 600;
 
   --shadow-1: 0 1px 3px 0 var(--noda-shadow-key), 0 1px 2px 0 var(--noda-shadow-ambient);
