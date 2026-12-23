@@ -122,10 +122,11 @@ export const PointerOpenKeepsFieldFocus: Story = {
     const button = await c.findByRole('button', { name: /choose date/i });
     await userEvent.click(button);
     await screen.findByRole('dialog');
-    await expect(document.activeElement?.getAttribute('role')).toBe('spinbutton');
+    await waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('spinbutton'));
     // Alt+ArrowDown moves a keyboard user from the field into the calendar.
     await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
-    await expect(document.activeElement).toBe(await day(/March 14, 2026/));
+    const march14 = await day(/March 14, 2026/);
+    await waitFor(() => expect(document.activeElement).toBe(march14));
     // Pressing the trigger of an open picker closes it.
     await userEvent.click(button);
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
