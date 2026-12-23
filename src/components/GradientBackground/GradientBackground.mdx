@@ -1,0 +1,99 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './GradientBackground.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Gradient Background"
+  description="A calm, slowly moving colour backdrop for hero sections and call-to-action blocks. Four palettes share one structure."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="How it works" description="One fragment shader on a WebGL canvas behind the content.">
+
+Three soft ellipses of accent colour sit on `bg/primary` and orbit on one loop, each a third of the loop behind the previous. A fade mask keeps the colour opaque at the bottom and melts it into the background at the top. The colours are accent tokens, so they switch to their dark-theme values on their own. Gradient Background is built on `ShaderBackground`: it renders at a capped pixel ratio, pauses off screen and in hidden tabs, holds a still frame under reduced motion and shows a CSS gradient without WebGL.
+
+</Section>
+
+<Section title="Measurements" description="Defaults.">
+
+<MeasureTable rows={[
+  ['Blobs', '—', 'Ellipses 70 % of the box, blur 80; Floor 80 % × 60 %, blur 48'],
+  ['Opacity', '—', '`intensity` 0.75'],
+  ['Orbit', 'in-out sine', '(0,0) → (12 %, −8 %) → (−10 %, 6 %) → (0,0), scale 1 → 1.15 → 0.95 → 1, `speed` 20 s per loop'],
+  ['Fade', '—', '`fade` 1: opaque at the bottom, background at the top'],
+  ['Pixel ratio', '—', 'Up to 1 (`dpr`): the picture is soft'],
+]} />
+
+</Section>
+
+<Section title="Palettes" description="Blob 1, 2 and 3 of each variant.">
+
+<MeasureTable rows={[
+  ['Lagoon', '—', '`accent/teal/300`, `accent/blue/400`, `accent/teal/600`'],
+  ['Iris', '—', '`accent/purple/300`, `accent/indigo/400`, `accent/magenta/300`'],
+  ['Apricot', '—', '`accent/orange/300`, `accent/yellow/300`, `accent/red/300`'],
+  ['Floor', '—', '`accent/orange/400`, `accent/magenta/500`, `accent/blue/500`'],
+]} />
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Hero sections and call-to-action blocks.">
+
+- Use it behind a **hero or a call-to-action block**. It is decoration: the page must work without it.
+- Give the root a height; the colour fills it.
+- Keep `fade` on so the top meets the page and the text sits on the calm part.
+- One animated background per view.
+
+</Section>
+
+<Section title="Content on top" description="Text goes on the faded top.">
+
+<Frame of={Stories.WithContent} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="Decoration only.">
+
+- The canvas is `aria-hidden`. Content inside is read as normal.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame.">
+
+Under `prefers-reduced-motion: reduce`, or with `speed` 0, the blobs hold still. Off screen the loop is paused.
+
+</Section>
+
+<Section title="Contrast" description="Text on top must meet 4.5:1.">
+
+Check text against the strongest colour it can sit on while the blobs move, or lower `intensity`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

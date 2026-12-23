@@ -507,4 +507,8 @@ export const en = {
   'upload.retry': 'Retry {name}',
   'upload.uploaded': 'Uploaded',
   'upload.uploading': 'Uploading {name}',
+  'voiceOrb.idle': 'Tap to speak',
+  'voiceOrb.listening': 'Listening…',
+  'voiceOrb.thinking': 'Thinking…',
+  'voiceOrb.speaking': 'Speaking…',
 } as const satisfies Dictionary;

@@ -1,0 +1,89 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './VoiceOrb.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Voice Orb"
+  description="The face of a voice assistant: a sphere of dots that breathes, catches sound, turns into a spinning ring while thinking and ripples when it speaks."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="States" description="Idle, Listening, Thinking, Speaking.">
+
+<Frame of={Stories.States} />
+
+</Section>
+
+<Section title="Motion" description="Drawn on a canvas; every dot glides to its new shape when the state changes.">
+
+<MeasureTable rows={[
+  ['Idle', 'in-out sine', 'The sphere turns 0.15 rad/s and breathes, scale 1 → 1.03 → 1 in a 4 s loop'],
+  ['Listening', 'in-out sine', 'A third of the dots jump out by `level` × 25 % and take the accent colour'],
+  ['Thinking', 'linear', 'A tilted ring; a light runs round at 2 rad/s (π s per lap)'],
+  ['Speaking', 'in-out sine', 'Waves run pole to pole, `level` × 12 %; the crests take the accent colour'],
+  ['State change', '0.2, 0, 0, 1', '320 ms: every dot glides from where it is'],
+  ['Reduced motion', '—', 'One still frame per state'],
+]} />
+
+</Section>
+
+<Section title="Anatomy" description="Tokens.">
+
+<MeasureTable rows={[
+  ['Resting dot', '—', 'Radius 1–1.6 and opacity by depth, `text/primary`'],
+  ['Moving dot', '—', 'Listening, thinking light, speaking crests: `bg/accent`'],
+  ['Label', '—', 'P2, `text/secondary`, announced politely when the state changes'],
+  ['Button', '—', 'With `onPress` the whole orb, focus ring `border/focus` on keyboard focus'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="One orb per screen, where the user talks to the assistant.">
+
+- Pass the microphone or voice loudness to `level` (0–1) as it changes; without it the orb shows a calm made-up level.
+- Use `onPress` to start and stop listening; the orb becomes a button.
+- Keep the label on unless the state is shown elsewhere on screen.
+
+<Frame of={Stories.Pressable} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What a screen reader hears.">
+
+- The canvas is hidden from screen readers. The label is a polite live region: a new state is announced once.
+- With `onPress` the orb is a button named by the current label (or `aria-label`). It works with Enter and Space.
+- With `label={false}` the text stays for screen readers only.
+
+</Section>
+
+<Section title="Reduced motion" description="A still frame per state.">
+
+Under `prefers-reduced-motion: reduce` the orb draws one still picture for each state, with no glide between them.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

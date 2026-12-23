@@ -345,6 +345,13 @@ export { Boreal, type BorealProps, type BorealLayer } from './components/Boreal/
 export { Strand, type StrandProps } from './components/Strand/Strand';
 export { Lumen, type LumenProps, type LumenDirection } from './components/Lumen/Lumen';
 export { Drape, type DrapeProps } from './components/Drape/Drape';
+export {
+  GradientBackground,
+  gradientBackgroundPalettes,
+  type GradientBackgroundProps,
+  type GradientBackgroundVariant,
+} from './components/GradientBackground/GradientBackground';
+export { VoiceOrb, type VoiceOrbProps, type VoiceOrbState } from './components/VoiceOrb/VoiceOrb';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export {
   Kpi,
