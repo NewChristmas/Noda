@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Dialog, type ModalOverlayProps } from 'react-aria-components';
+import { useBottomBar } from '../../utils/bottomBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import {
   ModalBody,
@@ -129,7 +130,12 @@ Sheet.Body = function SheetBody({ children, className }: { children?: ReactNode;
   return <ModalBody className={`flex-1 px-24 pb-24 ${className ?? ''}`}>{children}</ModalBody>;
 };
 
-/** Figma "Footer": one full-width primary button; bottom 36 for the home indicator. */
-Sheet.Footer = function SheetFooter({ children }: { children?: ReactNode }) {
-  return <div className="flex flex-col px-24 pb-36 [&>*]:w-full">{children}</div>;
+/** Figma "Footer": one full-width primary button; bottom 36 for the home indicator. A second button goes 8 px apart. */
+Sheet.Footer = function SheetFooter({ children, className }: { children?: ReactNode; className?: string }) {
+  const bar = useBottomBar<HTMLDivElement>();
+  return (
+    <div ref={bar} className={`flex flex-col gap-8 px-24 pb-36 [&>*]:w-full ${className ?? ''}`}>
+      {children}
+    </div>
+  );
 };

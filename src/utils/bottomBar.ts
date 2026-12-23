@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
-/** Bars that stick to the bottom of the screen: Tab Bar and Bottom Action Bar. */
+/** Bars that stick to the bottom of the screen: Tab Bar, Bottom Action Bar and the footers of Sheet and Drawer. */
 const bars = new Set<HTMLElement>();
 const listeners = new Set<() => void>();
 const notify = () => {
@@ -62,11 +62,14 @@ export function useBottomInset(target: RefObject<HTMLElement | null>, isActive: 
     listeners.add(update);
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, { capture: true, passive: true });
+    // A sheet or a drawer has arrived at its place.
+    window.addEventListener('transitionend', measure, { capture: true });
     return () => {
       listeners.delete(update);
       observer.disconnect();
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, { capture: true });
+      window.removeEventListener('transitionend', measure, { capture: true });
     };
   }, [target, isActive, reach]);
   return inset;

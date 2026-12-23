@@ -91,6 +91,19 @@ export const MediumAndLarge: Story = open('attached', ['medium', 'large']);
 export const WithoutHandle: Story = open('attached', ['medium'], { isDraggable: false });
 export const WithoutFooter: Story = open('attached', ['medium'], {}, false);
 
+/** Two buttons in the footer: 8 px apart. */
+export const TwoActions: Story = {
+  render: (args) => (
+    <Sheet {...args} detents={['fit']} isOpen>
+      <Sheet.Header>Payment details</Sheet.Header>
+      <Sheet.Footer>
+        <Button>Repeat</Button>
+        <Button variant="secondary">Download receipt</Button>
+      </Sheet.Footer>
+    </Sheet>
+  ),
+};
+
 export const SheetInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
