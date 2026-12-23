@@ -5,7 +5,7 @@ import { QuickAction, QuickActions } from './QuickActions';
 const meta = {
   title: 'Buttons/Quick Actions',
   component: QuickActions,
-  args: { variant: 'tile', solidIcons: false, 'aria-label': 'Account actions', children: null },
+  args: { variant: 'tile', glass: false, 'aria-label': 'Account actions', children: null },
   argTypes: { variant: { control: 'inline-radio', options: ['tile', 'round'] }, children: { control: false } },
   decorators: [
     (Story) => (
@@ -26,8 +26,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-
-export const SolidIcons: Story = { args: { solidIcons: true } };
 
 export const Round: Story = {
   args: { variant: 'round' },

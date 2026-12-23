@@ -17,11 +17,11 @@ export const EdgeCases: StoryObj<typeof meta> = {
       <HomeHeader
         aria-label="Everything, long"
         startContent={<Avatar name="Anna Kuznetsova" />}
-        search={<SearchField aria-label="Search the app" placeholder={long.label} />}
+        search={<SearchField variant="glass" aria-label="Search the app" placeholder={long.label} />}
         actions={
           <>
-            <IconButton variant="tertiary" aria-label="Receipts" icon={<Receipt aria-hidden />} />
-            <IconButton variant="tertiary" aria-label="Notifications, 3 new" dot icon={<Bell aria-hidden />} />
+            <IconButton variant="glass" aria-label="Receipts" icon={<Receipt aria-hidden />} />
+            <IconButton variant="glass" aria-label="Notifications, 3 new" dot icon={<Bell aria-hidden />} />
           </>
         }
       >
@@ -34,7 +34,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
           caption={long.text}
           chartData={[3, 1, 2]}
         >
-          <QuickActions solidIcons aria-label="Account actions">
+          <QuickActions glass aria-label="Account actions">
             <QuickAction icon={<Plus />}>Top up the balance</QuickAction>
             <QuickAction icon={<ArrowUpRight />}>Transfer</QuickAction>
             <QuickAction icon={<Plus />}>Subscriptions</QuickAction>

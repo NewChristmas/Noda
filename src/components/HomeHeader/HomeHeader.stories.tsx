@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowUpRight, Bell, Plus, Receipt, Repeat } from 'lucevias';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import placeholder from '../../../.storybook/assets/placeholder.jpg';
 import { Avatar } from '../Avatar/Avatar';
 import { BalanceCard } from '../BalanceCard/BalanceCard';
+import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
+import { Boreal } from '../Boreal/Boreal';
+import { Progress } from '../Progress/Progress';
 import { QuickAction, QuickActions } from '../QuickActions/QuickActions';
 import { SegmentedControl, SegmentedControlItem } from '../SegmentedControl/SegmentedControl';
 import { SearchField } from '../SearchField/SearchField';
@@ -25,20 +28,20 @@ const profile = (
 
 const buttons = (
   <>
-    <IconButton variant="tertiary" aria-label="Receipts" icon={<Receipt aria-hidden />} />
-    <IconButton variant="tertiary" aria-label="Notifications, 3 new" dot icon={<Bell aria-hidden />} />
+    <IconButton variant="glass" aria-label="Receipts" icon={<Receipt aria-hidden />} />
+    <IconButton variant="glass" aria-label="Notifications, 3 new" dot icon={<Bell aria-hidden />} />
   </>
 );
 
-const quickActions = (
-  <QuickActions solidIcons aria-label="Account actions">
+const quickActions = (glass: boolean) => (
+  <QuickActions glass={glass} aria-label="Account actions">
     <QuickAction icon={<Plus />}>Top up</QuickAction>
     <QuickAction icon={<ArrowUpRight />}>Send</QuickAction>
     <QuickAction icon={<Repeat />}>Exchange</QuickAction>
   </QuickActions>
 );
 
-const balance = (
+const balance = (glass: boolean) => (
   <BalanceCard
     variant="plain"
     title="Total balance"
@@ -48,7 +51,7 @@ const balance = (
     caption="Updated today, 9:41"
     chartData={rising}
   >
-    {quickActions}
+    {quickActions(glass)}
   </BalanceCard>
 );
 
@@ -56,15 +59,18 @@ const meta = {
   title: 'Layout/Home Header',
   component: HomeHeader,
   args: {
-    glow: 'success',
+    variant: 'drape',
+    tone: 'success',
     startContent: profile,
-    search: <SearchField placeholder="Search" />,
+    search: <SearchField variant="glass" placeholder="Search" />,
     actions: buttons,
-    children: balance,
+    children: balance(true),
   },
   argTypes: {
-    glow: { control: 'inline-radio', options: ['neutral', 'success', 'info', 'danger'] },
-    glowColor: { control: 'color' },
+    variant: { control: 'inline-radio', options: ['drape', 'glow'] },
+    tone: { control: 'inline-radio', options: ['neutral', 'success', 'info', 'danger'] },
+    color: { control: 'color' },
+    background: { control: false },
     startContent: { control: false },
     search: { control: false },
     actions: { control: false },
@@ -95,8 +101,9 @@ export const FollowsTheBalance: Story = {
     const account = accounts[key];
     const isUp = account.trend === 'up';
     return (
-      <HomeHeader {...args} glow={isUp ? 'success' : 'danger'}>
+      <HomeHeader {...args} tone={isUp ? 'success' : 'danger'}>
         <SegmentedControl
+          variant="glass"
           aria-label="Account"
           selectedKey={key}
           onSelectionChange={(next) => setKey(next as keyof typeof accounts)}
@@ -119,34 +126,65 @@ export const FollowsTheBalance: Story = {
           caption="this week"
           chartData={[...account.chart]}
         >
-          {quickActions}
+          {quickActions(true)}
         </BalanceCard>
       </HomeHeader>
     );
   },
 };
 
-export const BrandColor: Story = { args: { glowColor: 'var(--noda-purple-400)' } };
+export const BrandColor: Story = { args: { color: '#8346d1' } };
 
-export const WithoutSearch: Story = { args: { search: undefined, glow: 'neutral' } };
-
-export const AlwaysDark: Story = {
-  render: (args) => (
-    <div data-theme="dark">
-      <HomeHeader {...args} />
-    </div>
-  ),
+/** The controls of the top row sit on a plain surface here, so they are not glass. The tiles let the light through by themselves. */
+export const Glow: Story = {
+  args: {
+    variant: 'glow',
+    children: balance(false),
+    search: <SearchField placeholder="Search" />,
+    actions: (
+      <>
+        <IconButton variant="tertiary" aria-label="Receipts" icon={<Receipt aria-hidden />} />
+        <IconButton variant="tertiary" aria-label="Notifications, 3 new" dot icon={<Bell aria-hidden />} />
+      </>
+    ),
+  },
 };
+
+export const CustomContent: Story = {
+  args: {
+    tone: 'info',
+    search: undefined,
+    children: (
+      <div className="flex flex-col gap-24">
+        <div className="flex flex-col gap-4">
+          <h1 className="m-0 font-heading text-h2">Good morning, Anna</h1>
+          <p className="m-0 text-p2 text-secondary">Two lessons left to keep your 12-day streak.</p>
+        </div>
+        <div className="flex flex-col gap-16 rounded-(--shape-card-container) p-16 glass">
+          <Progress label="Daily goal" showValueLabel valueLabel="3 of 5 lessons" value={60} />
+          <Button className="w-full">Continue</Button>
+        </div>
+      </div>
+    ),
+  },
+};
+
+export const CustomBackground: Story = { args: { background: <Boreal /> } };
 
 export const HomeHeaderInteraction: Story = {
   ...FollowsTheBalance,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const light = () => getComputedStyle(canvasElement.querySelector('.noda-home-header-glow')!).color;
-    const before = light();
     await userEvent.click(canvas.getByRole('radio', { name: 'Travel' }));
     await expect(canvas.getByRole('region', { name: 'Travel account' })).toBeVisible();
-    await waitFor(() => expect(light()).not.toBe(before));
+    // The sliding thumb goes under the labels: nothing may cover the one it leaves.
+    const label = canvas.getByText('Main');
+    const box = label.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(label.contains(top) || top?.contains(label)).toBe(true);
+    // Fast switching ends on the last choice.
+    for (const name of ['Main', 'Travel', 'Main']) await userEvent.click(canvas.getByRole('radio', { name }));
+    await expect(canvas.getByRole('region', { name: 'Main account' })).toBeVisible();
   },
 };

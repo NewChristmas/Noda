@@ -34,3 +34,10 @@
     animation: none;
   }
 }
+/* The cloth is bright at the bottom and sinks into the surface behind the text. */
+.noda-home-header-cloth {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(to top, #000 0, rgb(0 0 0 / 0.85) 30%, rgb(0 0 0 / 0.5) 62%, rgb(0 0 0 / 0.35) 100%);
+}

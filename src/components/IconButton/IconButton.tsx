@@ -4,7 +4,8 @@ import { useMessages } from '../LocaleProvider/useMessages';
 import { Spinner } from '../Spinner/Spinner';
 import { cx } from '../../utils/cx';
 
-export type IconButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft';
+export type IconButtonVariant =
+  'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger' | 'danger-soft' | 'glass';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
 
 export interface IconButtonProps extends Omit<AriaButtonProps, 'children'> {
@@ -25,6 +26,7 @@ const variants: Record<IconButtonVariant, string> = {
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
   'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
+  glass: 'glass text-primary data-hovered:state-hover data-pressed:state-pressed',
 };
 
 const sizes: Record<IconButtonSize, { root: string; icon: number }> = {

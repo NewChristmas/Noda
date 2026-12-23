@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft'],
+      options: ['primary', 'secondary', 'tertiary', 'outline', 'ghost', 'danger', 'danger-soft', 'glass'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },

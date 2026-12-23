@@ -119,10 +119,22 @@ export function Drape({
     return out;
   }, [key]);
 
+  // New colours flow into the old ones instead of jumping. The first frame starts on the right ones.
+  const shown = useRef<Float32Array | null>(null);
   const onFrame = (f: ShaderFrame) => {
-    const moving = step(f.delta);
+    let moving = step(f.delta);
+    if (!shown.current || f.still) shown.current = flat.slice();
+    const now = shown.current;
+    for (let i = 0; i < now.length; i++) {
+      const left = flat[i] - now[i];
+      if (Math.abs(left) < 0.002) now[i] = flat[i];
+      else {
+        now[i] += left * (1 - Math.exp(-f.delta * 7));
+        moving = true;
+      }
+    }
     const p = pointer.current;
-    f.setArray('uColors', flat, 3);
+    f.setArray('uColors', now, 3);
     f.set('uBack', ...hexToRgb(backgroundColor));
     f.set('uScale', scale);
     f.set('uDistortion', distortion);

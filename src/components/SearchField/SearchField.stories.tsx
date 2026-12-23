@@ -9,7 +9,7 @@ const meta = {
   component: SearchField,
   args: { 'aria-label': 'Search transactions', placeholder: 'Search transactions', variant: 'filled', size: 'md' },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['filled', 'outline'] },
+    variant: { control: 'inline-radio', options: ['filled', 'outline', 'glass'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     isDisabled: { control: 'boolean' },
     shortcut: { control: false },

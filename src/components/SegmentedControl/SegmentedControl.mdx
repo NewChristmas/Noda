@@ -17,7 +17,7 @@ import { SegmentedControl } from './SegmentedControl';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="Two variants: a raised segment on a track, or a tinted segment without a track.">
+<Section title="Tokens & specs" description="Three variants: a raised segment on a track, or a tinted segment without a track, or a translucent track for colourful surfaces.">
 
 <TokenTable rows={[
   ['default track', 'bg/secondary', 'Track behind the segments'],
@@ -74,7 +74,7 @@ Size → `size`, Variant → `variant`, Slot → `children` (`SegmentedControl.I
 | Prop | Values |
 |---|---|
 | `size` | `sm` 32 px, `md` 40 px, `lg` 48 px (track height) |
-| `variant` | `default` (raised segment on a `bg/secondary` track), `ghost` (no track, `bg/tertiary` selected segment) |
+| `variant` | `default` (raised segment on a `bg/secondary` track), `ghost` (no track, `bg/tertiary` selected segment), `glass` (translucent track for photos and animated backgrounds) |
 
 The selected segment slides to the new option; it does not animate with reduced motion.
 

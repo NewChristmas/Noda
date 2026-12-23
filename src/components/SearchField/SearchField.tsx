@@ -11,7 +11,7 @@ import { fieldBase, fieldText, fieldVariants, type InputSize } from '../Input/In
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
-export type SearchFieldVariant = 'filled' | 'outline';
+export type SearchFieldVariant = 'filled' | 'outline' | 'glass';
 
 export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' | 'className'> {
   variant?: SearchFieldVariant;
@@ -29,6 +29,9 @@ const sizes: Record<InputSize, { box: string; text: string; icon: string; close:
   md: { box: 'h-40 px-12', text: 'text-p2', icon: '[&_svg]:size-20', close: 'sm' },
   lg: { box: 'h-48 px-16', text: 'text-p1', icon: '[&_svg]:size-20', close: 'md' },
 };
+
+const glass =
+  'glass border border-transparent not-focus-within:data-hovered:state-hover focus-within:border-(--border-color-focus) data-disabled:opacity-50';
 
 export function SearchField({
   variant = 'filled',
@@ -55,7 +58,7 @@ export function SearchField({
               s.box,
               s.icon,
               s.text,
-              fieldVariants[variant],
+              variant === 'glass' ? glass : fieldVariants[variant],
             )}
           >
             <MagnifyingGlass aria-hidden />
