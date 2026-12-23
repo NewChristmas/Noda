@@ -1,0 +1,111 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './DescriptionList.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Description List"
+  description="Labels with their values: a receipt, payment details, the summary before a confirmation."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Label', 'text/secondary', 'Paragraph/P2'],
+  ['Value', 'text/primary', 'Paragraph/P2, digits of equal width'],
+  ['Emphasized row', 'text/primary', 'Label and value, semibold'],
+  ['Divider', 'border/secondary', '`showDividers`'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Gap between rows', 'spacing/12', '12 px; with dividers 12 px above and below each line'],
+  ['Gap between label and value', 'spacing/16', '16 px; vertical 2 px'],
+  ['Label width', '—', 'Up to a half of the row; with `align="start"` a third'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="After copying, a check mark pops in for two seconds.">
+
+<Frame of={Stories.Copyable} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- Details of one thing: a payment, an order, an account.
+- For many things with the same fields use [Table](?path=/docs/data-display-table--docs).
+- For rows people press or change use [List Item](?path=/docs/data-display-list-item--docs) or [Cell](?path=/docs/forms-cell--docs).
+
+</Section>
+
+<Section title="Alignment" description="`end` suits receipts and narrow panels. On a wide page use `start`, so the eye doesn’t have to cross an empty row.">
+
+<Frame of={Stories.AlignStart} />
+
+</Section>
+
+<Section title="Long values" description="Long text wraps. For addresses and messages use `orientation` set to `vertical`.">
+
+<Frame of={Stories.Vertical} />
+
+</Section>
+
+<Section title="Total" description="`isEmphasized` marks the row people look for first. One per list, usually the last.">
+
+<Frame of={Stories.WithDividers} />
+
+</Section>
+
+<Section title="Copying" description="Give account numbers and codes a `copyText`. Show the number in groups and copy it without spaces.">
+
+<Frame of={Stories.Copyable} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Only copy buttons take the focus.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves to the next copy button'],
+  ['Enter / Space', 'Copies the value'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The list is a `dl`, so every value is read together with its label.
+- The copy button is named after the label: “Copy: IBAN”. When the label is not a string, set `copyLabel`.
+- “Copied” is announced.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

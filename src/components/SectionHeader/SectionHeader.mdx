@@ -1,0 +1,94 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SectionHeader.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Section Header"
+  description="The title of a part of the page, with a description and an action. Section puts it on a surface together with the content."
+  status="beta"
+  updated="December 2026"
+  of={Stories.OnSurface}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Title', 'text/primary', 'Header/H5'],
+  ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Divider', 'border/secondary', '`showDivider`'],
+  ['Section: outline', ['bg/primary', 'border/secondary'], 'On a bg/primary page'],
+  ['Section: filled', 'bg/secondary', 'On a bg/primary page'],
+  ['Section: island', 'bg/primary', 'On a bg/secondary page'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['First line of the title', '—', '32 px, the height of a small button, so the actions line up with it'],
+  ['Section padding', 'spacing/16', '16 px; with `isFlush` the content has none at the sides'],
+  ['Section corner radius', 'shape/card/container', 'Follows the shape mode'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+- `SectionHeader` alone: above a table, a grid of cards or a form that sits right on the page.
+- `Section`: a part of the page on its own surface. It draws the header from the same props.
+- For one item in a set, such as a product or an article, use [Card](?path=/docs/data-display-card--docs). For a metric or a chart on a dashboard use [Widget](?path=/docs/data-display-widget--docs).
+
+<Frame of={Stories.WithDivider} />
+
+</Section>
+
+<Section title="Surfaces" description="Pick the variant by the color of the page.">
+
+<Frame of={Stories.Variants} />
+
+</Section>
+
+<Section title="Actions" description="One small action: a Button `sm`, an Icon Button `sm` or a Link. The action for the whole page belongs in the Page Header.">
+
+<Frame of={Stories.WithLink} />
+
+</Section>
+
+<Section title="Lists" description="`isFlush` lets a List or a Table reach the edges of the surface, so its rows highlight across the full width.">
+
+<Frame of={Stories.OnSurface} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers">
+
+- The title is an `h2`. Set `titleLevel` to 3 inside another section, so the headings keep their order.
+- `Section` is a region named by its title. Without a title, pass `aria-label`.
+- For a region of your own, pass `titleId` and point `aria-labelledby` at it.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
