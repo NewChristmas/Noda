@@ -58,9 +58,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     env:
-      VISUAL_SHARD: ${{ matrix.shard }}/4
+      VISUAL_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -122,4 +122,6 @@ jobs:
           path: playwright-report
       - run: node scripts/visual-report.mjs visual-results
         env:
+          # A shard that ran out of time or crashed leaves no results: without this the rest would pass for the whole.
+          VISUAL_COMPLETE: ${{ needs.compare.result == 'success' }}
           VISUAL_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'visual-approved') && github.event.action != 'synchronize' }}

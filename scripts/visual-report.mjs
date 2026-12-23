@@ -1,5 +1,6 @@
 // Sums up the screenshot comparison of a pull request: `node scripts/visual-report.mjs <dir with *.json results>`.
-// Fails when a story looks different from the base branch, unless VISUAL_APPROVED=true, and always when a story is broken.
+// Fails when a story looks different from the base branch, unless VISUAL_APPROVED=true, and always when a story is broken
+// or a part of the comparison did not finish (VISUAL_COMPLETE=false).
 import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -31,6 +32,7 @@ for (const file of files) {
 }
 
 const approved = process.env.VISUAL_APPROVED === 'true';
+const incomplete = process.env.VISUAL_COMPLETE === 'false';
 const list = (title, items) =>
   items.length
     ? `<details><summary><b>${title}: ${items.length}</b></summary>\n\n${items
@@ -40,6 +42,9 @@ const list = (title, items) =>
     : `${title}: 0\n`;
 const summary = [
   '## Visual changes against the base branch',
+  incomplete
+    ? "**Not every story was compared:** a `compare` job did not finish. The label can't approve what nobody has seen: re-run the failed jobs."
+    : '',
   `Screenshots compared: ${total}`,
   list('Broken', broken),
   list('Changed', changed),
@@ -48,7 +53,9 @@ const summary = [
   changed.length > 0 && !approved
     ? 'If every change is intended, add the label `visual-approved` to the pull request. A new push removes it.'
     : '',
-].join('\n\n');
+]
+  .filter(Boolean)
+  .join('\n\n');
 
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
@@ -57,4 +64,4 @@ if (total === 0) {
   console.error('No results: the screenshot jobs did not run.');
   process.exit(1);
 }
-if (broken.length > 0 || (changed.length > 0 && !approved)) process.exit(1);
+if (incomplete || broken.length > 0 || (changed.length > 0 && !approved)) process.exit(1);
