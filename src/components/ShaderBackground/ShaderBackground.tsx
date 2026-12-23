@@ -99,13 +99,13 @@ export interface Tune {
   frames: number;
 }
 
-/** Hints that the device is weak: little memory, few cores or the user asked to save data. */
+/** Hints that the device is weak: at most 2 GB of memory, at most 2 cores, or the user asked to save data. */
 function weakDevice() {
   if (typeof navigator === 'undefined') return false;
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   return (
     (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
-    (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 4) ||
+    (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 2) ||
     nav.connection?.saveData === true
   );
 }
@@ -261,7 +261,9 @@ export function ShaderBackground({
     };
 
     const resize = () => {
-      const ratio = Math.max(0.5, Math.min(devicePixelRatio || 1, live.current.dpr, 2) * tune.scale);
+      // A still frame (reduced motion) costs one draw, so it keeps full quality.
+      const scale = reduce.matches ? 1 : tune.scale;
+      const ratio = Math.max(0.5, Math.min(devicePixelRatio || 1, live.current.dpr, 2) * scale);
       const w = Math.max(1, Math.round(box.clientWidth * ratio));
       const h = Math.max(1, Math.round(box.clientHeight * ratio));
       if (cv!.width !== w || cv!.height !== h) {
