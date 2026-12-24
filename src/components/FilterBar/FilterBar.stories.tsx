@@ -169,7 +169,11 @@ export const MenusInteraction: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     // Several options: the list stays open.
-    await userEvent.click(canvas.getByRole('button', { name: 'Status' }));
+    const status = canvas.getByRole('button', { name: 'Status' });
+    const caret = status.querySelector('svg')!;
+    await userEvent.click(status);
+    // The caret turns over while the list is open.
+    await waitFor(() => expect(getComputedStyle(caret).rotate).toBe('180deg'));
     await userEvent.click(await screen.findByRole('option', { name: 'Failed' }));
     await userEvent.click(screen.getByRole('option', { name: 'Pending' }));
     await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith({ status: ['pending', 'failed'] }));
@@ -177,6 +181,7 @@ export const MenusInteraction: Story = {
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
     // Focus comes back after the list's exit animation; under load that can take a few frames.
     await waitFor(() => expect(canvas.getByRole('button', { name: /Status/ })).toHaveFocus());
+    await waitFor(() => expect(getComputedStyle(caret).rotate).toBe('none'));
 
     // One option: the list closes.
     await userEvent.click(canvas.getByRole('button', { name: 'Account' }));
