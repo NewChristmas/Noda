@@ -2,6 +2,7 @@ import { createContext, useContext, useRef, useState, type HTMLAttributes } from
 import { useMessages } from '../LocaleProvider/useMessages';
 import type { MenuProps } from '../Menu/Menu';
 import { Menu as BaseMenu, MenuPopover } from '../Menu/Menu';
+import { usePressAndHold } from '../../utils/usePressAndHold';
 
 type Point = { x: number; y: number } | null;
 const Ctx = createContext<{
@@ -22,13 +23,10 @@ function ContextMenuRoot({ children, defaultPoint = null }: { children: React.Re
   return <Ctx.Provider value={{ point, setPoint, anchor }}>{children}</Ctx.Provider>;
 }
 
-const LONG_PRESS_MS = 500;
-
 /** The trigger area: right click, long press (touch), Shift+F10 or the context-menu key (focus it first; it is focusable by default). */
 function Trigger({ className, tabIndex = 0, ...props }: HTMLAttributes<HTMLDivElement>) {
   const { setPoint } = useCtx();
-  const timer = useRef<number>(undefined);
-  const cancel = () => window.clearTimeout(timer.current);
+  const hold = usePressAndHold(setPoint);
   return (
     <div
       tabIndex={tabIndex}
@@ -47,15 +45,9 @@ function Trigger({ className, tabIndex = 0, ...props }: HTMLAttributes<HTMLDivEl
         props.onKeyDown?.(e);
       }}
       onPointerDown={(e) => {
-        if (e.pointerType === 'touch') {
-          const { clientX: x, clientY: y } = e;
-          timer.current = window.setTimeout(() => setPoint({ x, y }), LONG_PRESS_MS);
-        }
+        hold.handlers?.onPointerDown(e);
         props.onPointerDown?.(e);
       }}
-      onPointerUp={cancel}
-      onPointerMove={cancel}
-      onPointerCancel={cancel}
       className={`rounded-(--shape-context-menu-trigger-area) outline-none focus-visible:focus-ring ${className ?? ''}`}
     />
   );

@@ -13,6 +13,7 @@ import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
+import { plainSpaces } from '../../utils/plainSpaces';
 
 /** Segment radii from the shape tokens. Shared by Date Field, Date Range Field, Time Field and (later) Date Picker. */
 export const segmentRadius = {
@@ -47,7 +48,16 @@ const segment =
 export function DateSegments({ radius, slot }: { radius: Partial<Record<string, string>>; slot?: 'start' | 'end' }) {
   return (
     <DateInput slot={slot} className="flex items-center">
-      {(s) => <DateSegment segment={s} className={`${segment} ${radius[s.type] ?? ''}`} />}
+      {(s) => {
+        const text = plainSpaces(s.text);
+        return (
+          <DateSegment
+            // React Aria finds the first segment, the one with the description, by identity: copy only what changes.
+            segment={text === s.text ? s : { ...s, text }}
+            className={`${segment} ${radius[s.type] ?? ''}`}
+          />
+        );
+      }}
     </DateInput>
   );
 }

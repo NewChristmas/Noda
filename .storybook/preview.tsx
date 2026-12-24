@@ -109,7 +109,7 @@ const preview: Preview = {
           'Getting started',
           'Choosing a component',
           'Foundations',
-          ['Colors', 'Typography', 'Spacing and radius', 'Layout', 'Elevation', 'Shape', 'Motion'],
+          ['Colors', 'Typography', 'Spacing and radius', 'Layout', 'Elevation', 'Shape', 'Motion', 'Gestures'],
           'Patterns',
           '*',
         ],

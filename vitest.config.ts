@@ -30,6 +30,21 @@ export default mergeConfig(
             browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser }] },
           },
         },
+        // Gestures with a real finger on a phone screen. Only Chromium takes touches from a test.
+        {
+          extends: true,
+          test: {
+            name: 'touch',
+            include: ['src/**/*.touch.test.tsx'],
+            setupFiles: ['.storybook/touch.setup.ts'],
+            browser: {
+              enabled: true,
+              headless: true,
+              provider: playwright({ contextOptions: { hasTouch: true, isMobile: true } }),
+              instances: [{ browser: 'chromium', viewport: { width: 390, height: 844 } }],
+            },
+          },
+        },
       ],
     },
   }),

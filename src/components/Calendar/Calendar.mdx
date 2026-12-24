@@ -96,6 +96,17 @@ The current day has a 1 px `border/accent` ring and `text/accent`. It defaults t
 
 </Section>
 
+<Section title="Server rendering" description="Two months in Russian, Ukrainian or Bulgarian.">
+
+In these languages Node.js and browsers write the year of a month range with different spaces, and React reports a hydration mismatch. A calendar in a popover is not affected. One that is on the page from the start renders only in the browser. In Next.js:
+
+```tsx
+'use client';
+const Dates = dynamic(() => import('./Dates'), { ssr: false }); // Dates renders <RangeCalendar numberOfMonths={2} />
+```
+
+</Section>
+
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont

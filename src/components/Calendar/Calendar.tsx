@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import {
   Calendar as AriaCalendar,
   CalendarCell,
@@ -6,6 +7,7 @@ import {
   CalendarGridHeader,
   CalendarHeaderCell,
   Heading,
+  HeadingContext,
   RangeCalendar as AriaRangeCalendar,
   composeRenderProps,
   type CalendarProps as AriaCalendarProps,
@@ -17,6 +19,7 @@ import { CaretLeft, CaretRight } from 'lucevias';
 import { IconButton } from '../IconButton/IconButton';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
+import { plainSpaces } from '../../utils/plainSpaces';
 
 interface Extras {
   /** Day that gets the "today" marker. Default: the real current day. Pin it in tests and stories. */
@@ -41,6 +44,8 @@ const root = 'flex w-fit flex-col gap-8 p-12 text-primary';
 
 function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean }) {
   const t = useMessages();
+  const heading = useContext(HeadingContext);
+  const title = heading && 'children' in heading ? heading.children : undefined;
   const multi = numberOfMonths > 1;
   return (
     <>
@@ -52,7 +57,9 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
           aria-label={t('calendar.previousMonth')}
           icon={<CaretLeft aria-hidden />}
         />
-        <Heading className="flex-1 text-center text-p1 font-medium" />
+        <Heading className="flex-1 text-center text-p1 font-medium">
+          {typeof title === 'string' ? plainSpaces(title) : title}
+        </Heading>
         <IconButton
           slot="next"
           variant="ghost"

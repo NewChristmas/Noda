@@ -38,6 +38,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/ChoosingComponent.mdx` | Which component to take when several look alike. Add a row when a new component has a close neighbour. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
 | `scripts/ai-docs.mjs` | Writes the documentation for AI assistants (`llms.txt`, a file per component, `components.json`) into `dist/`. |
+| `package-tests/` | Two small apps that install the built package: without a framework and on Next.js. |
 | `visual/` | Screenshot tests of every story, light and dark. The screenshots themselves are not committed. |
 | `.changeset/` | One note per change, collected into the release notes. |
 
@@ -150,7 +151,29 @@ npm run test:webkit -- src/components/Sheet
 npm run test:firefox -- src/components/Sheet
 ```
 
-The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. Simulate a finger with `touchDrag` from `.storybook/touch.ts`: only Chromium can construct `TouchEvent`.
+The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. A story that needs a finger in every browser takes `touchDrag` from `.storybook/touch.ts`: it sends made-up events, because only Chromium can construct `TouchEvent`. It does not replace the tests below.
+
+**Gestures** are tested with a real finger in `<Name>.touch.test.tsx`, on a phone-sized screen in Chromium. `npm test` runs them; alone: `npx vitest run --project touch`. The helpers in `.storybook/finger.ts` send touches through the browser, which then scrolls, cancels the pointer or clicks by itself:
+
+```tsx
+import { composeStories } from '@storybook/react-vite';
+import { press, swipe } from '../../../.storybook/finger';
+import * as stories from './Sheet.stories';
+
+const { AttachedMedium } = composeStories(stories);
+
+test('an interrupted swipe puts the sheet back', async () => {
+  await AttachedMedium.run();
+  const finger = await press(handle());
+  await finger.move([[0, 150]]);
+  await finger.cancel(); // a call came in
+  // …
+});
+```
+
+- Test the gesture, one that is too short, one that is cancelled, and a swipe that only wants to scroll. A swipe in one step (`steps: 1`) is a fast one.
+- Wait for an entrance animation to end before you press: the finger goes to where the element is now.
+- Every gesture has another way for the keyboard and screen readers. Add it to the table in `src/foundations/Gestures.mdx`.
 
 **Clicks, keyboard and states** are checked in an interaction story with a `play` function. Hide it from the sidebar and the docs with the two tags:
 
@@ -183,6 +206,28 @@ The **Visual** workflow takes a screenshot of every story, light and dark, and o
 - Look at every changed and new story. If all of it is intended, add the label `visual-approved`; the next push removes it.
 - If a part of the comparison ran out of time, the check fails even with the label. Re-run the failed jobs.
 
+### The package outside the repository
+
+The **Package** workflow checks what an app gets from npm. The `package` check installs the result of `npm pack` in two apps from `package-tests/`:
+
+- `plain`, without a framework: the types, both stylesheets, a render on the server, every path in `exports` and every library the built files import.
+- `next`, on Next.js with Server Components: a production build with Turbopack and with webpack.
+
+```bash
+npm run build && npm run test:package     # about 2 minutes; add `-- plain` or `-- next` for one of them
+PACKAGE_TEST_DIR=/tmp/noda npm run test:package -- next     # keeps the app: `npx next start` in /tmp/noda/next opens it
+```
+
+A new entry in `exports` is checked by itself. If it needs a library the app installs, add it to `needsLibrary` in `scripts/package-test.mjs`.
+
+**Size.** The `size` check compares the minified and gzipped size of Button, a form, each entry and `styles.css` with the base branch. The difference stands in the list of checks, the whole table in the summary of the run. When a line grows by more than 5%, the check fails until the description of the pull request has a reason:
+
+```
+Package size: the date fields now bring the calendars of all regions
+```
+
+Add the line, then re-run the failed check.
+
 ## Code style
 
 [Biome](https://biomejs.dev) lints and formats the code. CI fails on lint errors and unformatted files.
@@ -213,6 +258,7 @@ npm run check
 npm test
 npm run test:dark
 npm run build
+npm run test:package
 npm run build-storybook
 npx playwright test -g "docs "
 ```

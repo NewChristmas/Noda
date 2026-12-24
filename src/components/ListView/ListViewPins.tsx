@@ -1,14 +1,4 @@
-import {
-  Children,
-  isValidElement,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { Children, isValidElement, useCallback, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import {
   Collection,
   GridListHeader,
@@ -56,48 +46,6 @@ export function usePins({ pinnedKeys, defaultPinnedKeys, onPinnedChange }: PinOp
     [stable, isControlled, onPinnedChange],
   );
   return { isOn: !!(isControlled || defaultPinnedKeys || onPinnedChange), pinned: stable, toggle };
-}
-
-const HOLD_MS = 500;
-const HOLD_SLOP = 8;
-
-/** Press and hold with a finger or a pen. A mouse has the pin button on hover. */
-export function usePressAndHold(onHold?: () => void) {
-  const [isHolding, setHolding] = useState(false);
-  const cancel = useRef<() => void>(undefined);
-  useEffect(() => () => cancel.current?.(), []);
-  if (!onHold) return { isHolding: false, handlers: undefined };
-
-  const onPointerDown = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse' || (e.target as Element).closest('button, a, input, label')) return;
-    cancel.current?.();
-    const { clientX: x, clientY: y } = e;
-    const listeners = new AbortController();
-    const stop = () => {
-      clearTimeout(timer);
-      listeners.abort();
-      setHolding(false);
-    };
-    const timer = setTimeout(() => {
-      stop();
-      onHold();
-    }, HOLD_MS);
-    cancel.current = stop;
-    setHolding(true);
-    // On the window: React Aria releases the pointer, so a fast swipe leaves the row before its first move and the
-    // row never hears of it.
-    const options = { signal: listeners.signal, capture: true };
-    window.addEventListener(
-      'pointermove',
-      (move) => {
-        if (Math.hypot(move.clientX - x, move.clientY - y) > HOLD_SLOP) stop();
-      },
-      options,
-    );
-    window.addEventListener('pointerup', stop, options);
-    window.addEventListener('pointercancel', stop, options);
-  };
-  return { isHolding, handlers: { onPointerDown } };
 }
 
 type PinnedSectionsProps<T> = Pick<GridListProps<T>, 'items' | 'children' | 'dependencies'> & {

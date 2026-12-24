@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { RichTextEditor, defaultSuggestionItems } from './RichTextEditor';
@@ -102,6 +103,40 @@ export const Controlled: Story = {
         </pre>
       </div>
     );
+  },
+};
+
+/** The command menu stays at the "/" while the page scrolls, opens upwards near the bottom edge and closes on a press outside. */
+export const SlashMenuInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultValue: '', label: undefined, 'aria-label': 'Comment', toolbar: false },
+  render: (args) => (
+    <div data-testid="page" className="h-screen overflow-auto">
+      <div className="h-screen" />
+      <RichTextEditor {...args} />
+      <div className="h-screen" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement).getByTestId('page');
+    const editor = within(canvasElement).getByRole('textbox');
+    const slash = () => (editor.querySelector('.suggestion') as Element).getBoundingClientRect();
+    const menu = () => (screen.getByRole('listbox').parentElement as Element).getBoundingClientRect();
+    const scrollTo = (top: number) => {
+      page.scrollTop += slash().top - top;
+    };
+    editor.scrollIntoView();
+    await userEvent.click(editor);
+    await userEvent.keyboard('/');
+    await screen.findByRole('listbox');
+    for (const top of [80, 40]) {
+      scrollTo(top);
+      await waitFor(() => expect(Math.abs(menu().top - slash().bottom - 8)).toBeLessThanOrEqual(1));
+    }
+    scrollTo(window.innerHeight - 60);
+    await waitFor(() => expect(Math.abs(slash().top - menu().bottom - 8)).toBeLessThanOrEqual(1));
+    await userEvent.click(page);
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   },
 };
 

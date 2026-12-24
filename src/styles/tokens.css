@@ -111,6 +111,8 @@
   --noda-indigo-700: #2d2b76;
   --noda-indigo-800: #181844;
   --noda-indigo-900: #08062a;
+  --noda-neutral-350: #b8b8b8;
+  --noda-neutral-550: #666666;
 }
 
 @theme static {
@@ -124,8 +126,8 @@
 
   --text-color-primary: var(--noda-neutral-800);
   --text-color-secondary: var(--noda-neutral-600);
-  --text-color-tertiary: var(--noda-neutral-500);
-  --text-color-placeholder: var(--noda-neutral-600);
+  --text-color-tertiary: var(--noda-neutral-550);
+  --text-color-placeholder: var(--noda-neutral-550);
   --text-color-disabled: var(--noda-neutral-400);
   --text-color-inverse: var(--noda-neutral-50);
   --text-color-on-color: var(--noda-neutral-50);
@@ -134,7 +136,7 @@
   --text-color-link-hover: var(--noda-blue-700);
   --text-color-link-pressed: var(--noda-blue-800);
   --text-color-link-visited: var(--noda-magenta-700);
-  --text-color-link-muted: var(--noda-neutral-500);
+  --text-color-link-muted: var(--noda-neutral-550);
   --text-color-link-inverse: var(--noda-blue-300);
   --text-color-status-info: var(--noda-blue-600);
   --text-color-status-success: var(--noda-green-600);
@@ -320,6 +322,7 @@
   --color-icon-accent: var(--noda-neutral-900);
   --border-color-accent: var(--noda-neutral-900);
   --border-color-overlay: #00000000;
+  --text-color-on-warning-strong: var(--noda-neutral-50);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -420,21 +423,21 @@
   --text-color-primary: var(--noda-neutral-100);
   --text-color-secondary: var(--noda-neutral-200);
   --text-color-tertiary: var(--noda-neutral-300);
-  --text-color-placeholder: var(--noda-neutral-200);
+  --text-color-placeholder: var(--noda-neutral-350);
   --text-color-disabled: var(--noda-neutral-500);
   --text-color-inverse: var(--noda-neutral-800);
   --text-color-on-color: var(--noda-neutral-900);
   --text-color-on-warning: var(--noda-neutral-800);
-  --text-color-link-default: var(--noda-blue-400);
+  --text-color-link-default: var(--noda-blue-300);
   --text-color-link-hover: var(--noda-blue-100);
   --text-color-link-pressed: var(--noda-blue-50);
   --text-color-link-visited: var(--noda-magenta-200);
   --text-color-link-muted: var(--noda-neutral-300);
   --text-color-link-inverse: var(--noda-blue-600);
-  --text-color-status-info: var(--noda-blue-400);
-  --text-color-status-success: var(--noda-green-400);
-  --text-color-status-warning: var(--noda-yellow-400);
-  --text-color-status-danger: var(--noda-red-400);
+  --text-color-status-info: var(--noda-blue-300);
+  --text-color-status-success: var(--noda-green-300);
+  --text-color-status-warning: var(--noda-yellow-300);
+  --text-color-status-danger: var(--noda-red-300);
   --text-color-status-inverse-success: var(--noda-green-600);
   --text-color-status-inverse-warning: var(--noda-yellow-600);
   --text-color-status-inverse-danger: var(--noda-red-600);
@@ -609,6 +612,7 @@
   --color-icon-accent: var(--noda-neutral-50);
   --border-color-accent: var(--noda-neutral-50);
   --border-color-overlay: color-mix(in srgb, var(--noda-neutral-50) 20%, transparent);
+  --text-color-on-warning-strong: var(--noda-neutral-50);
 }
 
 /* Shape: per-component corner radius, 4 modes, switched by data-shape on any ancestor. */

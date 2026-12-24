@@ -123,6 +123,7 @@ export function ImageViewer({
                 style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
                 className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
               />
+              {/* On a phone the arrows are out of sight, but there for a screen reader, which takes the swipes for itself. */}
               {total > 1 && (
                 <>
                   <ViewerButton
@@ -130,14 +131,14 @@ export function ImageViewer({
                     aria-label={t('imageViewer.previous')}
                     isDisabled={index === 0}
                     onPress={() => go(-1)}
-                    className="absolute top-1/2 left-16 max-md:hidden -translate-y-1/2"
+                    className="absolute top-1/2 left-16 max-md:not-data-focus-visible:sr-only -translate-y-1/2"
                   />
                   <ViewerButton
                     icon={<CaretRight />}
                     aria-label={t('imageViewer.next')}
                     isDisabled={index === total - 1}
                     onPress={() => go(1)}
-                    className="absolute top-1/2 right-16 max-md:hidden -translate-y-1/2"
+                    className="absolute top-1/2 right-16 max-md:not-data-focus-visible:sr-only -translate-y-1/2"
                   />
                 </>
               )}
