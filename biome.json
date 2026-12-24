@@ -10,6 +10,7 @@
       "src/**/*.{ts,tsx,css}",
       ".storybook/**/*.{ts,tsx,css}",
       "scripts/**/*.mjs",
+      "package-tests/**/*.{ts,tsx,mjs}",
       "visual/**/*.ts",
       "*.ts",
       "!src/styles/tokens.css",

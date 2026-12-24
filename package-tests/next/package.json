@@ -1,0 +1,8 @@
+{
+  "name": "noda-test-next",
+  "private": true,
+  "dependencies": {
+    "@types/node": "22.20.8",
+    "next": "16.5.3"
+  }
+}

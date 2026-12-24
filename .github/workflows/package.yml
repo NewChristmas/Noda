@@ -1,0 +1,77 @@
+name: Package
+# The package as an app gets it from npm: does it work outside this repository, and how much does it weigh.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Installs the result of `npm pack` in an empty project and in a Next.js app, and builds both.
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:package
+
+  # Compares the size with the base branch, built in the same run.
+  size:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Reads the reason for a bigger package from the description.
+      pull-requests: read
+      # Shows the difference in the list of checks.
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          # The token of this job can write, so the scripts of the installed packages must not find it.
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # GitHub checks out the pull request merged into its base: the first parent is the base itself.
+      - name: Build the base branch
+        run: |
+          git worktree add ../base HEAD^1
+          cd ../base
+          npm ci
+          npx vite build --logLevel warn
+      - run: npx vite build --logLevel warn
+      # Both are measured by the script of the pull request, so a change in the script is not a difference in size.
+      - run: node scripts/package-size.mjs measure ../base base.json
+      - run: node scripts/package-size.mjs measure . head.json
+      - id: report
+        run: node scripts/package-size.mjs report base.json head.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+      - if: ${{ !cancelled() && steps.report.outputs.line }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent
+          -f context="Package size" -f state="$STATE" -f description="$LINE"
+          -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          STATE: ${{ steps.report.outcome == 'success' && 'success' || 'failure' }}
+          LINE: ${{ steps.report.outputs.line }}
