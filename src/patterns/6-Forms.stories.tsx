@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretLeft, Lightning, Package, Storefront } from 'lucevias';
+import { Lightning, Package, Storefront } from 'lucevias';
 import { Button } from '../components/Button/Button';
 import { Checkbox, CheckboxGroup } from '../components/Checkbox/Checkbox';
-import { IconButton } from '../components/IconButton/IconButton';
 import { InputOtp } from '../components/InputOtp/InputOtp';
 import { Link } from '../components/Link/Link';
 import { ModalTrigger } from '../components/Modal/Modal';
 import { ResponsiveDialog } from '../components/ResponsiveDialog/ResponsiveDialog';
-import { Navbar } from '../components/Navbar/Navbar';
+import { Navbar, NavbarBackButton } from '../components/Navbar/Navbar';
 import { RadioButton, RadioButtonGroup } from '../components/RadioButton/RadioButton';
 import { TextField } from '../components/TextField/TextField';
 import { Island, Screen } from './Screen';
@@ -39,15 +38,7 @@ export const LongFormWithError: Story = {
     },
   },
   render: () => (
-    <Screen
-      header={
-        <Navbar
-          variant="mobile"
-          start="New payee"
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-        />
-      }
-    >
+    <Screen header={<Navbar variant="mobile" start="New payee" menu={<NavbarBackButton aria-label="Back" />} />}>
       <Island title="Payee">
         <div className="flex flex-col gap-16 px-16 pt-8 pb-16">
           <TextField label="Name" defaultValue="Anna Kuznetsova" />
@@ -96,13 +87,7 @@ export const RichChoice: Story = {
   },
   render: () => (
     <Screen
-      header={
-        <Navbar
-          variant="mobile"
-          start="Delivery"
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-        />
-      }
+      header={<Navbar variant="mobile" start="Delivery" menu={<NavbarBackButton aria-label="Back" />} />}
       footer={
         <Button size="lg" fullWidth>
           Continue
@@ -139,15 +124,7 @@ function OtpScreen() {
     setError(undefined);
   };
   return (
-    <Screen
-      header={
-        <Navbar
-          variant="mobile"
-          start=""
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-        />
-      }
-    >
+    <Screen header={<Navbar variant="mobile" start="" menu={<NavbarBackButton aria-label="Back" />} />}>
       <div className="flex flex-col gap-24 px-16 pt-8">
         <div className="flex flex-col gap-8">
           <h1 className="m-0 font-heading text-h3">Enter the code</h1>

@@ -1,34 +1,39 @@
+import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Bell, List } from 'lucevias';
+import { ArrowUpRight, Bell, Clock, FileText, Gear, List, Plus, Question, Repeat, Snowflake } from 'lucevias';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Avatar } from '../Avatar/Avatar';
+import { BalanceCard } from '../BalanceCard/BalanceCard';
+import { Button } from '../Button/Button';
 import { Drawer, DrawerBody, DrawerHeader, DrawerTrigger } from '../Drawer/Drawer';
-import { IconButton } from '../IconButton/IconButton';
 import { Link } from '../Link/Link';
+import { List as ItemList, ListItem } from '../ListItem/ListItem';
+import { QuickAction, QuickActions } from '../QuickActions/QuickActions';
 import { SearchField } from '../SearchField/SearchField';
-import { Navbar, NavbarBrand, NavbarLink } from './Navbar';
+import { Navbar, NavbarBackButton, NavbarBrand, NavbarButton, NavbarLink, NavbarMenu, NavbarProgress } from './Navbar';
 
 const meta = {
   title: 'Navigation/Navbar',
   component: Navbar,
   args: { variant: 'desktop' },
-  argTypes: { variant: { control: 'inline-radio', options: ['desktop', 'mobile'] } },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['desktop', 'mobile'] },
+    align: { control: 'inline-radio', options: ['start', 'center'] },
+    surface: { control: 'inline-radio', options: ['primary', 'secondary'] },
+    buttons: { control: 'inline-radio', options: ['filled', 'plain'] },
+  },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 480 } } },
 } satisfies Meta<typeof Navbar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const bell = (
-  <span className="relative">
-    <IconButton variant="ghost" size="sm" icon={<Bell />} aria-label="Notifications, 3 new" />
-    <span aria-hidden className="absolute top-4 right-4 size-8 rounded-full bg-status-danger" />
-  </span>
-);
+const bell = <NavbarButton icon={<Bell aria-hidden />} dot aria-label="Notifications, 3 new" />;
 
 const actions = (
   <>
-    <SearchField size="sm" placeholder="Search transactions" aria-label="Search transactions" className="w-240" />
+    <SearchField size="md" placeholder="Search transactions" aria-label="Search transactions" className="w-240" />
     {bell}
-    <Avatar name="Anna Kuznetsova" size={32} color="blue" />
+    <Avatar name="Anna Kuznetsova" size={40} color="blue" />
   </>
 );
 
@@ -85,7 +90,7 @@ export const Preview: Story = {
         <Navbar
           variant="mobile"
           start="Payments"
-          menu={<IconButton variant="ghost" icon={<List />} aria-label="Menu" />}
+          menu={<NavbarButton icon={<List aria-hidden />} aria-label="Menu" />}
           endContent={bell}
         />
       </div>
@@ -105,7 +110,7 @@ export const Mobile: Story = {
         start="Payments"
         menu={
           <DrawerTrigger>
-            <IconButton variant="ghost" icon={<List />} aria-label="Menu" />
+            <NavbarButton icon={<List aria-hidden />} aria-label="Menu" />
             <Drawer placement="left" size="sm" aria-label="Main menu">
               <DrawerHeader>Perfect Bank</DrawerHeader>
               <DrawerBody>
@@ -130,6 +135,257 @@ export const Mobile: Story = {
         }
         endContent={bell}
       />
+    </div>
+  ),
+};
+
+const rows = [
+  ['Groceries', 'Today, 14:20', '−$42.80'],
+  ['Taxi', 'Today, 9:05', '−$11.40'],
+  ['Coffee shop', 'Yesterday, 8:47', '−$4.50'],
+  ['From Anna', 'Yesterday, 19:12', '+$120.00'],
+  ['Subscription', 'December 21', '−$9.99'],
+  ['Groceries', 'December 20', '−$63.15'],
+  ['Taxi', 'December 19', '−$8.20'],
+  ['Coffee shop', 'December 19', '−$5.10'],
+];
+
+const Payments = ({ variant }: { variant?: 'plain' | 'inset' }) => (
+  <ItemList header="Payments" variant={variant}>
+    {rows.map(([title, description, amount]) => (
+      <ListItem key={title + description} title={title} description={description} endContent={amount} />
+    ))}
+  </ItemList>
+);
+
+/** A phone screen that scrolls on its own. */
+const Screen = ({ tinted, children }: { tinted?: boolean; children: React.ReactNode }) => (
+  <section
+    aria-label="Screen"
+    tabIndex={0}
+    className={`mx-auto h-560 w-390 max-w-full overflow-y-auto rounded-24 border border-secondary ${tinted ? 'bg-secondary' : 'bg-primary'}`}
+  >
+    {children}
+  </section>
+);
+const phone = { layout: 'padded', docs: { story: { inline: false, iframeHeight: 600 } } };
+
+/** Links in the middle, a section with a panel, and the main button at the end. */
+export const Centered: Story = {
+  args: { align: 'center' },
+  render: (args) => (
+    <Page>
+      <Navbar
+        {...args}
+        start={
+          <NavbarBrand mark="P" href="#">
+            Perfect Bank
+          </NavbarBrand>
+        }
+        endContent={
+          <>
+            {bell}
+            <Button>Send</Button>
+          </>
+        }
+      >
+        <NavbarLink href="#home">Home</NavbarLink>
+        <NavbarLink href="#cards" isActive>
+          Cards
+        </NavbarLink>
+        <NavbarMenu title="Payments">
+          <ItemList aria-label="Payments">
+            <ListItem
+              href="#transfers"
+              title="Transfers"
+              description="By phone number or card"
+              startContent={<ArrowUpRight aria-hidden className="size-20" />}
+            />
+            <ListItem
+              href="#exchange"
+              title="Exchange"
+              description="At the current rate"
+              startContent={<Repeat aria-hidden className="size-20" />}
+            />
+          </ItemList>
+        </NavbarMenu>
+      </Navbar>
+    </Page>
+  ),
+};
+
+function AccountScreen(props: React.ComponentProps<typeof Navbar>) {
+  const balance = useRef<HTMLDivElement>(null);
+  return (
+    <Screen tinted>
+      <Navbar
+        {...props}
+        variant="mobile"
+        surface="secondary"
+        menu={<NavbarBackButton aria-label="Back" />}
+        endContent={bell}
+        summaryOf={balance}
+        summary={
+          <span className="flex flex-col items-center">
+            <span className="text-p3 font-normal text-secondary">Main account</span>
+            <span className="tabular-nums">$12,600.78</span>
+          </span>
+        }
+      />
+      <div>
+        <div ref={balance} className="p-16">
+          <BalanceCard variant="plain" title="Main account" value={12600.78} currency="USD" locale="en-US" />
+        </div>
+        <Payments variant="inset" />
+      </div>
+    </Screen>
+  );
+}
+
+/** Scroll the page: when the balance leaves, its short version takes the middle of the bar. */
+export const Summary: Story = { parameters: phone, render: (args) => <AccountScreen {...args} /> };
+
+/** Test-only: the summary shows only after the balance has scrolled away. */
+export const SummaryInteraction: Story = {
+  ...Summary,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const screen = within(canvasElement).getByRole('region', { name: 'Screen' });
+    const bar = canvasElement.querySelector('header')!;
+    const summary = within(bar).getByText('$12,600.78').closest('[aria-hidden], [inert]');
+    await expect(summary).toHaveAttribute('aria-hidden', 'true');
+    await expect(bar).not.toHaveAttribute('data-scrolled');
+    screen.scrollTop = 300;
+    await waitFor(() => expect(bar).toHaveAttribute('data-scrolled'));
+    await expect(within(bar).getByText('$12,600.78').closest('[aria-hidden="true"]')).toBeNull();
+    screen.scrollTop = 0;
+    await waitFor(() => expect(bar).not.toHaveAttribute('data-scrolled'));
+    await expect(within(bar).getByText('$12,600.78').closest('[aria-hidden="true"]')).not.toBeNull();
+  },
+};
+
+/** Press the title: it opens into the parts of the section. */
+export const TitleMenu: Story = {
+  parameters: phone,
+  render: (args) => (
+    <Screen>
+      <Navbar
+        {...args}
+        variant="mobile"
+        menu={<NavbarBackButton aria-label="Back" />}
+        endContent={bell}
+        start={
+          <NavbarMenu title="Card •• 4821" description="Main account">
+            <QuickActions aria-label="Card actions">
+              <QuickAction icon={<Plus />}>Top up</QuickAction>
+              <QuickAction icon={<Snowflake />}>Freeze</QuickAction>
+              <QuickAction icon={<FileText />}>Details</QuickAction>
+            </QuickActions>
+            <ItemList aria-label="Card sections">
+              <ListItem
+                lines={1}
+                href="#payments"
+                title="Payments"
+                startContent={<Clock aria-hidden className="size-20" />}
+              />
+              <ListItem
+                lines={1}
+                href="#settings"
+                title="Card settings"
+                startContent={<Gear aria-hidden className="size-20" />}
+              />
+            </ItemList>
+          </NavbarMenu>
+        }
+      />
+      <Payments />
+    </Screen>
+  ),
+};
+
+/** Test-only: the panel opens from the title, closes with its button and Escape, and gives the focus back. */
+export const TitleMenuInteraction: Story = {
+  ...TitleMenu,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const title = within(canvasElement).getByRole('button', { name: 'Card •• 4821' });
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(title);
+    const panel = await body.findByRole('dialog', { name: 'Card •• 4821' });
+    await expect(within(panel).getByRole('link', { name: 'Card settings' })).toBeInTheDocument();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(title).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    await body.findByRole('dialog');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(title).toHaveFocus());
+  },
+};
+
+function FlowScreen(props: React.ComponentProps<typeof Navbar>) {
+  const [step, setStep] = useState(1);
+  return (
+    <Screen>
+      <Navbar
+        {...props}
+        variant="mobile"
+        menu={
+          <NavbarBackButton
+            action={step === 1 ? 'close' : 'back'}
+            aria-label={step === 1 ? 'Close' : 'Back'}
+            onPress={() => setStep(Math.max(1, step - 1))}
+          />
+        }
+        start={<NavbarProgress value={step} max={3} aria-label={`Step ${step} of 3`} />}
+        endContent={<NavbarButton icon={<Question aria-hidden />} aria-label="Help" />}
+      />
+      <div className="flex flex-col gap-24 p-16">
+        <h2 className="m-0 font-heading text-h2">{['Who to?', 'How much?', 'All correct?'][step - 1]}</h2>
+        <Button size="lg" fullWidth isDisabled={step === 3} onPress={() => setStep(step + 1)}>
+          Next
+        </Button>
+      </div>
+    </Screen>
+  );
+}
+
+/** Steps of a flow: the first one closes it, the next ones go back. */
+export const Steps: Story = { parameters: phone, render: (args) => <FlowScreen {...args} /> };
+
+/** Test-only: the cross turns into an arrow and the steps fill. */
+export const StepsInteraction: Story = {
+  ...Steps,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole('img', { name: 'Step 1 of 3' })).toBeInTheDocument();
+    await expect(c.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+    await userEvent.click(c.getByRole('button', { name: 'Next' }));
+    await expect(c.getByRole('img', { name: 'Step 2 of 3' })).toBeInTheDocument();
+    await userEvent.click(c.getByRole('button', { name: 'Back' }));
+    await expect(c.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+  },
+};
+
+/** Buttons on their own surface and without it. The press area is the same. */
+export const Buttons: Story = {
+  parameters: { layout: 'padded', docs: { story: { inline: false, iframeHeight: 220 } } },
+  render: (args) => (
+    <div className="mx-auto flex w-390 max-w-full flex-col gap-16">
+      {(['filled', 'plain'] as const).map((buttons) => (
+        <article key={buttons} className="border border-secondary">
+          <Navbar
+            {...args}
+            variant="mobile"
+            buttons={buttons}
+            start="Payments"
+            menu={<NavbarBackButton aria-label="Back" />}
+            endContent={bell}
+          />
+        </article>
+      ))}
     </div>
   ),
 };

@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretLeft } from 'lucevias';
 import { Button } from '../components/Button/Button';
-import { IconButton } from '../components/IconButton/IconButton';
-import { Navbar } from '../components/Navbar/Navbar';
+import { Navbar, NavbarBackButton } from '../components/Navbar/Navbar';
 import { Island, Screen } from './Screen';
 import { PaymentRows } from './data';
 
@@ -22,13 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const note = (story: string) => ({ docs: { description: { story } } });
-const header = (
-  <Navbar
-    variant="mobile"
-    start="Account"
-    menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-  />
-);
+const header = <Navbar variant="mobile" start="Account" menu={<NavbarBackButton aria-label="Back" />} />;
 
 export const CardWithRows: Story = {
   name: '2.1 · Card with a title and rows',

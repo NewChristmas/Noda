@@ -9,7 +9,7 @@ import { Link } from '../Link/Link';
   title="Navbar"
   description="Top navigation for desktop and mobile."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Preview}
 />
 
@@ -20,7 +20,11 @@ import { Link } from '../Link/Link';
 <Section title="Tokens & specs" description="Two layouts, set with `variant`.">
 
 <TokenTable rows={[
-  ['Bar', ['bg/primary', 'border/secondary'], '1 px border at the bottom'],
+  ['Bar', ['bg/primary', 'bg/secondary'], '80 % with a blur, so the page shows through. `surface` picks the colour of the page under it'],
+  ['Border', 'border/secondary', '1 px at the bottom, only while the page is scrolled under the bar'],
+  ['Button', ['bg/secondary', 'bg/primary'], '`NavbarButton`: the opposite of the bar. With `buttons="plain"` there is no surface'],
+  ['Steps', ['bg/accent', 'bg/tertiary'], '`NavbarProgress`: done and left'],
+  ['Menu panel', ['bg/overlay', 'shape/popover/body'], '`NavbarMenu`'],
   ['Link', 'text/secondary', 'Hover turns `text/primary`'],
   ['Active link', ['text/primary', 'bg/accent'], '`isActive`, with `aria-current="page"`: medium weight and a bottom indicator'],
   ['Brand mark', ['bg/accent', 'text/on-color', 'shape/navbar/logo'], 'radius/12 in the default shape mode'],
@@ -32,10 +36,11 @@ import { Link } from '../Link/Link';
 <Section title="Measurements" description="Sizes of the two variants.">
 
 <MeasureTable rows={[
-  ['desktop', '—', '1280 × 64 px'],
-  ['mobile', '—', '390 × 56 px'],
-  ['Link padding x', 'spacing/12', 'Desktop link'],
-  ['Bar padding x', ['spacing/24', 'spacing/12'], 'desktop · mobile'],
+  ['desktop', '—', '72 px high'],
+  ['mobile', '—', '64 px high, plus the safe area at the top of the screen'],
+  ['Button', '—', '40 with a 20 px icon on desktop, 48 with a 24 px icon on mobile'],
+  ['Link padding x', 'spacing/16', 'Desktop link'],
+  ['Bar padding x', ['spacing/32', 'spacing/16'], 'desktop · mobile. With `buttons="plain"` the mobile bar has 4 px, so the icons stand on the 16 px margin'],
 ]} />
 
 </Section>
@@ -60,6 +65,7 @@ Figma Type → `variant`; Navbar Link State → `isActive` on `NavbarLink` (hove
 | Top bar on desktop, [Tab Bar](?path=/docs/navigation-tab-bar--docs) on mobile | One layout for every screen size |
 
 - Keep the navbar **sticky**; hide it on scroll down only on mobile.
+- Put the bar right before the page in the element that scrolls: that is how it knows the page has moved under it.
 
 </Section>
 
@@ -67,16 +73,52 @@ Figma Type → `variant`; Navbar Link State → `isActive` on `NavbarLink` (hove
 
 | Variant | Size | Content |
 |---|---|---|
-| `desktop` | 1280 × 64 | `start` (`NavbarBrand`), `NavbarLink`s, `endContent` (search, notifications, avatar) |
-| `mobile` | 390 × 56 | `menu` button, title in `start`, `endContent` |
+| `desktop` | 72 px | `start` (`NavbarBrand`), `NavbarLink`s, `endContent` (search, notifications, avatar) |
+| `mobile` | 64 px | `menu` button, title in `start`, `endContent` |
 
 <Frame of={Stories.Desktop} />
+
+With `align="center"` the links stay in the middle of the bar.
+
+<Frame of={Stories.Centered} />
+
+</Section>
+
+<Section title="Buttons" description="With a surface or without it.">
+
+Use `NavbarButton` for the actions and `NavbarBackButton` for the way back. Set `buttons` on the bar to change all of them; `variant` on a button changes one. The press area stays the same.
+
+<Frame of={Stories.Buttons} />
+
+</Section>
+
+<Section title="Summary on scroll" description="The main thing on the page stays in sight.">
+
+Pass the short version in `summary` and a ref to the full one in `summaryOf`. The summary takes the place of the title once the full version has left the screen.
+
+<Frame of={Stories.Summary} />
+
+</Section>
+
+<Section title="Section menu" description="The title opens the parts of the section.">
+
+Put a `NavbarMenu` in `start` on mobile, or among the links on desktop. The panel takes quick actions and links. To close it when a link is followed, control it with `isOpen` and `onOpenChange`.
+
+<Frame of={Stories.TitleMenu} />
+
+</Section>
+
+<Section title="Steps" description="Where the person is in a flow.">
+
+Put a `NavbarProgress` in `start`. On the first step `NavbarBackButton` has `action="close"`, on the next ones `action="back"`.
+
+<Frame of={Stories.Steps} />
 
 </Section>
 
 <Section title="Mobile menu" description="The mobile top bar has a menu button on the left.">
 
-Put a `DrawerTrigger` with an `IconButton` and a [Drawer](?path=/docs/overlays-drawer--docs) in `menu`: the button gets `aria-expanded` and the drawer traps focus.
+Put a `DrawerTrigger` with a `NavbarButton` and a [Drawer](?path=/docs/overlays-drawer--docs) in `menu`: the button gets `aria-expanded` and the drawer traps focus.
 
 <Frame of={Stories.Mobile} />
 
@@ -101,7 +143,8 @@ Put a `DrawerTrigger` with an `IconButton` and a [Drawer](?path=/docs/overlays-d
 
 <KeyTable rows={[
   ['Tab', 'Moves through the links and actions'],
-  ['Enter', 'Follows the link'],
+  ['Enter', 'Follows the link, opens a `NavbarMenu`'],
+  ['Esc', 'Closes the menu and returns the focus to its button'],
 ]} />
 
 </Section>
@@ -110,6 +153,9 @@ Put a `DrawerTrigger` with an `IconButton` and a [Drawer](?path=/docs/overlays-d
 
 - The navbar is a `<header>` with a `<nav aria-label="Main">`.
 - Links are real `<a href>` elements; the current page has `aria-current="page"`.
+- `NavbarMenu` opens a dialog named after the section.
+- `NavbarProgress` is one image: say the step in `aria-label`, for example “Step 2 of 4”.
+- A hidden summary is hidden from screen readers too.
 - **Notifications.** Put the count in the label: `aria-label="Notifications, 3 new"`.
 
 </Section>
