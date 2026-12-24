@@ -113,6 +113,9 @@ export const CountriesInteraction: Story = {
     await userEvent.type(search, 'germany');
     await waitFor(() => expect(page.getAllByRole('option')).toHaveLength(1));
     await expect(page.getByRole('option')).toHaveTextContent('Германия');
+    // React Aria highlights the new first option half a second after the list has changed. Until then the field can still
+    // point at an option that is gone, which fails the accessibility check.
+    await waitFor(() => expect(search).toHaveAttribute('aria-activedescendant', page.getByRole('option').id));
   },
 };
 
