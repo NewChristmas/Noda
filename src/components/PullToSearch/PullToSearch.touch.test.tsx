@@ -35,11 +35,27 @@ test('a pull taken back does not open it', async () => {
   expect(onOpenChange).not.toHaveBeenCalled();
 });
 
+/** Where the list stops. On a slow machine it still catches up with the finger after the finger is gone. */
+const stopped = async (list: Element) => {
+  let last = -1;
+  await expect
+    .poll(
+      () => {
+        const moved = list.scrollTop - last;
+        last = list.scrollTop;
+        return moved;
+      },
+      { interval: 100 },
+    )
+    .toBe(0);
+  return last;
+};
+
 test('swipes up and down scroll the list', async () => {
   const { list, onOpenChange } = await start();
   await swipe(list, { y: -150 });
   await expect.poll(() => list.scrollTop).toBeGreaterThan(100);
-  const scrolled = list.scrollTop;
+  const scrolled = await stopped(list);
   await swipe(list, { y: 60 });
   await expect.poll(() => list.scrollTop).toBeLessThan(scrolled);
   expect(onOpenChange).not.toHaveBeenCalled();
