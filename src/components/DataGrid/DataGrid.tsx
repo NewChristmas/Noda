@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { Key, Selection, SortDescriptor } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
@@ -150,13 +151,31 @@ function EditCell<T extends DataGridRow>({
   const [editing, setEditing] = useState(false);
   const edit = col.editable!;
   const value = edit.value(row);
+  const view = useRef<HTMLDivElement>(null);
+  // The grid focuses the cell around this content, so the keys are heard there.
+  useEffect(() => {
+    const cell = view.current?.closest<HTMLElement>('[data-editable]');
+    if (editing || !cell) return;
+    const start = (e: globalThis.KeyboardEvent) => {
+      if (e.target !== cell || (e.key !== 'F2' && e.key !== 'Enter')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setEditing(true);
+    };
+    cell.addEventListener('keydown', start);
+    return () => cell.removeEventListener('keydown', start);
+  }, [editing]);
   const done = (v?: string) => {
     setEditing(false);
     if (v !== undefined && v !== value) onCommit(row.id, col.id, v);
   };
   const keys = (e: KeyboardEvent) => {
     e.stopPropagation();
-    if (e.key === 'Escape') done();
+    if (e.key !== 'Escape' && e.key !== 'Enter') return;
+    // Back to the cell, so the arrow keys go on from here. Leaving the field saves, so Escape closes it first.
+    const cell = e.currentTarget.closest<HTMLElement>('[data-editable]');
+    if (e.key === 'Escape') flushSync(() => done());
+    cell?.focus();
   };
   if (editing) {
     return edit.type === 'select' ? (
@@ -179,20 +198,17 @@ function EditCell<T extends DataGridRow>({
         size="sm"
         defaultValue={value}
         autoFocus
-        onKeyDown={(e) => {
-          keys(e);
-          if (e.key === 'Enter') done(e.currentTarget.value);
-        }}
+        onKeyDown={keys}
         onBlur={(e) => done(e.target.value)}
       />
     );
   }
   return (
     <div
+      ref={view}
       className="-mx-4 min-h-24 rounded-8 px-4"
       title={t('dataGrid.editHint')}
       onDoubleClick={() => setEditing(true)}
-      onKeyDown={(e) => (e.key === 'F2' || e.key === 'Enter') && setEditing(true)}
     >
       <CellContent>{col.cell(row)}</CellContent>
     </div>

@@ -317,6 +317,30 @@ export const Editable: Story = {
   },
 };
 
+/** Test-only: F2 and Enter edit the focused cell, Enter saves, Escape cancels, and the focus returns to the cell. */
+export const EditableKeyboardInteraction: Story = {
+  ...Editable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    const amount = canvas.getByText('$24.10');
+    const cell = amount.closest('[role="gridcell"]');
+    await userEvent.click(amount);
+    await expect(cell).toHaveFocus();
+    await userEvent.keyboard('{F2}');
+    const input = canvas.getByRole('textbox');
+    await expect(input).toHaveFocus();
+    await userEvent.clear(input);
+    await userEvent.type(input, '30{Enter}');
+    await expect(cell).toHaveTextContent('$30.00');
+    await expect(cell).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    await userEvent.type(canvas.getByRole('textbox'), '99{Escape}');
+    await expect(cell).toHaveTextContent('$30.00');
+    await expect(cell).toHaveFocus();
+  },
+};
+
 export const BulkActions: Story = {
   args: {
     defaultSelectedKeys: ['coffee', 'spotify'],
