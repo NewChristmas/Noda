@@ -27,7 +27,7 @@ export function BottomActionBar({
 }: BottomActionBarProps) {
   const bar = useBottomBar<HTMLDivElement>();
   return (
-    <div {...props} ref={bar} data-bottom-action-bar className={`sticky bottom-0 z-10 ${className}`}>
+    <div {...props} ref={bar} data-bottom-action-bar className={`sticky bottom-0 z-sticky ${className}`}>
       {!hideFade && (
         <div
           aria-hidden

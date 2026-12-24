@@ -115,7 +115,7 @@ export function PullToSearch({
           onPress={open}
           aria-keyshortcuts="/"
           aria-label={searchLabel ?? t('common.search')}
-          className="pointer-events-none absolute start-1/2 top-8 z-20 flex size-40 -translate-x-1/2 items-center justify-center rounded-full bg-overlay text-icon-primary opacity-0 shadow-2 outline-none data-focus-visible:focus-ring data-focus-visible:opacity-100 [&_svg]:size-20"
+          className="pointer-events-none absolute start-1/2 top-8 z-floating flex size-40 -translate-x-1/2 items-center justify-center rounded-full bg-overlay text-icon-primary opacity-0 shadow-2 outline-none data-focus-visible:focus-ring data-focus-visible:opacity-100 [&_svg]:size-20"
         >
           <MagnifyingGlass aria-hidden />
         </AriaButton>
@@ -126,7 +126,7 @@ export function PullToSearch({
         data-state={isOpen ? 'open' : isReady ? 'ready' : 'pulling'}
         data-dragging={isDragging || undefined}
         style={{ height: isOpen ? FIELD_ROOM : pull, '--pull': progress } as CSSProperties}
-        className="noda-pull-search relative z-10 shrink-0"
+        className="noda-pull-search relative z-sticky shrink-0"
       >
         <div className="noda-pull-search-shadow absolute inset-x-16 bottom-8">
           <div

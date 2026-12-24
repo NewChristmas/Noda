@@ -162,7 +162,7 @@ function StackItem({
         // its content fades out and it dims a little, so the stack reads as cards behind one another instead of stacked outlines.
         !front
           ? cx(
-              '[&>*]:max-h-(--hf) [&>*]:overflow-hidden [&>*]:brightness-[.82] [&>*]:transition-[filter,max-height] [&>*>*]:opacity-0 [&>*>*]:transition-opacity',
+              '[&>*]:max-h-(--hf) [&>*]:overflow-hidden [&>*]:brightness-[.82] [&>*]:transition-[filter,max-height] motion-reduce:[&>*]:transition-[filter] [&>*>*]:opacity-0 [&>*>*]:transition-opacity',
               'group-data-hovered/region:[&>*]:max-h-none group-data-hovered/region:[&>*]:brightness-100 group-data-hovered/region:[&>*>*]:opacity-100',
               'group-has-focus-visible/region:[&>*]:max-h-none group-has-focus-visible/region:[&>*]:brightness-100 group-has-focus-visible/region:[&>*>*]:opacity-100',
             )
@@ -206,7 +206,7 @@ export function ToastRegion({
         } as CSSProperties
       }
       // Above page and overlays; toasts are the top layer.
-      className={`group/region fixed bottom-(--toast-bottom) left-1/2 z-[1000] w-[min(360px,calc(100vw-32px))] -translate-x-1/2 outline-none md:right-16 md:left-auto md:translate-x-0 ${stacked ? '' : 'flex flex-col gap-8'} ${className}`}
+      className={`group/region fixed bottom-(--toast-bottom) left-1/2 z-toast w-[min(360px,calc(100vw-32px))] -translate-x-1/2 outline-none md:right-16 md:left-auto md:translate-x-0 ${stacked ? '' : 'flex flex-col gap-8'} ${className}`}
     >
       {({ toast: t }) => {
         const isLeaving = shown.isLeaving(t.key);

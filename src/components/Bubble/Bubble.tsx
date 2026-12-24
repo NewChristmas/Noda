@@ -66,7 +66,7 @@ export function BubbleReactions({ side = 'bottom', align = 'end', className = ''
       data-slot="bubble-reactions"
       data-side={side}
       data-align={align}
-      className={`absolute z-10 flex w-fit shrink-0 items-center justify-center gap-4 rounded-(--shape-bubble-reactions) bg-tertiary px-8 py-2 text-p2 shadow-[0_0_0_3px_var(--background-color-primary)] has-[button]:p-0 ${pos} ${className}`}
+      className={`absolute z-1 flex w-fit shrink-0 items-center justify-center gap-4 rounded-(--shape-bubble-reactions) bg-tertiary px-8 py-2 text-p2 shadow-[0_0_0_3px_var(--background-color-primary)] has-[button]:p-0 ${pos} ${className}`}
       {...props}
     />
   );

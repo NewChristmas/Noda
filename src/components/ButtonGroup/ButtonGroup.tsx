@@ -25,7 +25,7 @@ export function ButtonGroup({ isAttached = true, orientation = 'horizontal', cla
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex max-w-full [--r:var(--shape-button-group-container)] [&>*]:relative [&>*]:data-focus-visible:z-10',
+          'inline-flex max-w-full [--r:var(--shape-button-group-container)] [&>*]:relative [&>*]:data-focus-visible:z-1',
           isAttached ? attached[orientation] : `gap-8 ${orientation === 'vertical' ? 'flex-col' : 'flex-wrap'}`,
           cn,
         ),
