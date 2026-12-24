@@ -40,7 +40,7 @@ export function ColorFieldSwatch({ size = 'md' }: { size?: InputSize }) {
   ) : (
     <span
       aria-hidden
-      className={`relative block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
+      className={`relative block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-fill-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
     />
   );
 }

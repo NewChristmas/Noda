@@ -56,7 +56,7 @@ export function RadioIndicator({
   const s = sizes[size];
   const fill = isDisabled
     ? isSelected
-      ? 'bg-tertiary border-transparent'
+      ? 'bg-fill-tertiary border-transparent'
       : 'bg-state-disabled border-disabled'
     : isSelected
       ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent'}`

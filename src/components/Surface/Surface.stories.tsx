@@ -1,13 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, PaperPlaneTilt, Plus } from 'lucevias';
 import { expect } from 'storybook/test';
+import { Avatar } from '../Avatar/Avatar';
+import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
+import { Chip } from '../Chip/Chip';
 import { CurrencyExchange } from '../CurrencyExchange/CurrencyExchange';
 import { IconButton } from '../IconButton/IconButton';
+import { Kbd } from '../Kbd/Kbd';
+import { NumberStepper } from '../NumberStepper/NumberStepper';
+import { Progress } from '../Progress/Progress';
 import { QuickAction, QuickActions } from '../QuickActions/QuickActions';
 import { SearchField } from '../SearchField/SearchField';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
+import { Skeleton } from '../Skeleton/Skeleton';
+import { SliderField } from '../SliderField/SliderField';
 import { Tabs } from '../Tabs/Tabs';
+import { ToggleButton } from '../ToggleButton/ToggleButton';
+import { TrendChip } from '../TrendChip/TrendChip';
 import { Surface, type SurfaceVariant } from './Surface';
 
 const meta = {
@@ -71,6 +81,74 @@ export const ControlsInside: Story = {
       </div>
     </Surface>
   ),
+};
+
+const smallParts = (
+  <>
+    <div className="flex flex-wrap items-center gap-8">
+      <Chip>Design</Chip>
+      <Chip onRemove={() => {}}>Filter</Chip>
+      <Badge>Draft</Badge>
+      <TrendChip trend="neutral" variant="secondary">
+        0.4%
+      </TrendChip>
+      <Kbd>K</Kbd>
+      <Avatar name="Anna Kim" size={32} />
+    </div>
+    <SliderField label="Opacity" unit="%" defaultValue={40} />
+    <Progress label="Upload" value={60} />
+    <div className="flex items-center gap-12">
+      <NumberStepper aria-label="Quantity" defaultValue={2} />
+      <ToggleButton defaultSelected>Bold</ToggleButton>
+      <Skeleton shape="text" className="flex-1" />
+    </div>
+  </>
+);
+
+/** Chips, badges, tracks and placeholders do the same. In a white card on the grey surface they are grey again. */
+export const SmallPartsInside: Story = {
+  render: () => (
+    <Surface variant="secondary" className="flex max-w-400 flex-col gap-16">
+      {smallParts}
+      <div className="flex gap-8 rounded-16 bg-primary p-16">
+        <Chip>In a card</Chip>
+        <Badge>Draft</Badge>
+      </div>
+    </Surface>
+  ),
+};
+
+/** Every small fill differs from what it lies on, in both themes. */
+export const SmallPartsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div>
+      {(['light', 'dark'] as const).map((theme) => (
+        <div key={theme} data-theme={theme} className="bg-primary p-16 text-primary">
+          {(['default', 'secondary', 'tertiary'] as const).map((variant) => (
+            <Surface key={variant} variant={variant} data-testid={`${theme} ${variant}`}>
+              {smallParts}
+              <div className="bg-primary">{smallParts}</div>
+            </Surface>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const fill = (el: Element) => getComputedStyle(el).backgroundColor;
+    const under = (el: Element): string => {
+      const parent = el.parentElement as Element;
+      return fill(parent) === 'rgba(0, 0, 0, 0)' ? under(parent) : fill(parent);
+    };
+    for (const theme of ['light', 'dark'])
+      for (const variant of ['default', 'secondary', 'tertiary']) {
+        const filled = canvas.getByTestId(`${theme} ${variant}`).querySelectorAll('[class*="bg-fill-"]');
+        await expect(filled.length).toBeGreaterThanOrEqual(20);
+        for (const el of filled)
+          await expect(fill(el), `${theme} ${variant}: ${el.outerHTML.slice(0, 80)}`).not.toBe(under(el));
+      }
+  },
 };
 
 const surfaces = ['default', 'secondary', 'tertiary'] as const;

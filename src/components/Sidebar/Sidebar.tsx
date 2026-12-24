@@ -122,7 +122,7 @@ export function NavItem({ level = 1, label, icon, badge, href, isSelected, isDis
         isDisabled
           ? 'cursor-default text-disabled'
           : isSelected
-            ? 'bg-accent-subtle font-medium text-primary'
+            ? 'bg-fill-selected font-medium text-primary'
             : 'text-primary data-hovered:state-hover data-pressed:state-pressed'
       } ${rail === 'rail' ? 'flex' : 'w-full'}`}
     >
@@ -195,7 +195,7 @@ export function SidebarGroup({
             <AriaButton
               aria-label={label}
               onPress={expand}
-              className={`${base} ${size.rail} ${isSelected ? 'bg-accent-subtle text-icon-accent' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}
+              className={`${base} ${size.rail} ${isSelected ? 'bg-fill-selected text-icon-accent' : 'text-icon-secondary data-hovered:state-hover data-pressed:state-pressed'} [&_svg]:size-20`}
             >
               {icon}
             </AriaButton>

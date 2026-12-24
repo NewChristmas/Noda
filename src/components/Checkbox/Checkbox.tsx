@@ -55,7 +55,7 @@ export function CheckboxIndicator({
       ? 'border-transparent'
       : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
   const fill = isDisabled
-    ? 'bg-tertiary'
+    ? 'bg-fill-tertiary'
     : isInvalid
       ? 'bg-status-danger'
       : isHovered

@@ -185,6 +185,7 @@ export function ChartCard({
       role="group"
       aria-labelledby={id}
       {...props}
+      data-surface="secondary"
       className={`flex w-480 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}
     >
       <ChartCardHeader

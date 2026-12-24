@@ -112,7 +112,7 @@ export function Passcode({
             key={d}
             isDisabled={locked}
             onPress={() => press(d)}
-            className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}
+            className={`${key} bg-fill-secondary font-heading text-h2 data-pressed:state-pressed`}
           >
             {d}
           </AriaButton>
@@ -122,7 +122,7 @@ export function Passcode({
             aria-label={t('passcode.biometrics')}
             isDisabled={locked}
             onPress={onBiometric}
-            className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-32`}
+            className={`${key} text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-32`}
           >
             <Fingerprint />
           </AriaButton>
@@ -132,7 +132,7 @@ export function Passcode({
         <AriaButton
           isDisabled={locked}
           onPress={() => press('0')}
-          className={`${key} bg-secondary font-heading text-h2 data-pressed:bg-tertiary`}
+          className={`${key} bg-fill-secondary font-heading text-h2 data-pressed:state-pressed`}
         >
           0
         </AriaButton>
@@ -140,7 +140,7 @@ export function Passcode({
           aria-label={t('passcode.delete')}
           isDisabled={locked || !code.length}
           onPress={erase}
-          className={`${key} text-icon-primary data-pressed:bg-tertiary [&_svg]:size-28`}
+          className={`${key} text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-28`}
         >
           <Backspace />
         </AriaButton>

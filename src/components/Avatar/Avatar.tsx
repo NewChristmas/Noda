@@ -18,7 +18,7 @@ export type AvatarSize = 20 | 24 | 32 | 40 | 48 | 56 | 72 | 96;
 export type AvatarStatus = 'online' | 'busy' | 'away' | 'offline';
 
 const colors: Record<AvatarColor, string> = {
-  default: 'bg-tertiary text-primary',
+  default: 'bg-fill-tertiary text-primary',
   blue: 'bg-accent-blue-100 text-accent-blue-600',
   teal: 'bg-accent-teal-100 text-accent-teal-600',
   orange: 'bg-accent-orange-100 text-accent-orange-500',
@@ -223,7 +223,7 @@ export function AvatarGroup({
           aria-label={t('common.moreCount', { count: hidden })}
           // A circle that grows into a pill for a long number.
           style={{ marginInlineStart: shown.length ? -overlap[size] : 0, height: size, minWidth: size }}
-          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-tertiary px-4 text-primary ${sizes[size].text} ${letterNudge[size] ?? ''}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-full bg-fill-tertiary px-4 text-primary ${sizes[size].text} ${letterNudge[size] ?? ''}`}
         >
           {renderCount(hidden)}
         </span>

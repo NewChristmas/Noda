@@ -93,16 +93,19 @@
 
 /*
  * Fills on a grey surface. bg/secondary is the fill of quiet controls and also the background of tinted screens, so there
- * the two would merge. `data-surface` says what is under the controls; Button, Search Field, Segmented Control and others
- * read these variables and fall back to their usual token. Card, Section, Surface and the dialogs set it themselves.
+ * the two would merge. `data-surface` says what is under the controls; the `bg-fill-*` utilities below read these variables
+ * and fall back to the usual token. Card, Section, Surface and the dialogs set it themselves.
  * `secondary`, `tertiary`: the tokens of the same name. `overlay`: bg/overlay, which is grey only in the dark theme. `primary`: back to normal.
  */
 @layer base {
+  /* A bg/primary card inside a grey screen is a normal surface again. */
+  .bg-primary,
   [data-theme],
   [data-surface] {
     --fill-secondary: initial;
     --fill-tertiary: initial;
     --fill-track: initial;
+    --fill-selected: initial;
     --surface: initial;
   }
   [data-surface="secondary"],
@@ -115,6 +118,8 @@
     /* bg/tertiary is its own step in the dark theme. */
     @variant dark {
       --fill-tertiary: initial;
+      /* bg/accent-subtle is the same grey as the surface there. */
+      --fill-selected: var(--background-color-accent-muted);
     }
   }
   [data-surface="tertiary"] {
@@ -122,13 +127,47 @@
     @variant dark {
       --fill-tertiary: var(--background-color-primary);
       --fill-track: var(--background-color-strong);
+      --fill-selected: var(--background-color-strong);
     }
   }
   [data-surface="overlay"] {
     @variant dark {
       --fill-secondary: var(--background-color-primary);
       --fill-track: var(--background-color-accent-muted);
+      --fill-selected: var(--background-color-accent-muted);
       --surface: var(--background-color-overlay);
+    }
+  }
+}
+
+/*
+ * Quiet fills: use these instead of `bg-secondary`, `bg-tertiary` and `bg-accent-subtle` for whatever lies on a surface: a
+ * control, a chip, a badge, a track. On a grey surface they take a color that shows there. What is inside such an element no
+ * longer lies on that surface, so the variables go back to normal for its children.
+ */
+@utility bg-fill-secondary {
+  background-color: var(--fill-secondary, var(--background-color-secondary));
+  @apply fills-reset;
+}
+@utility bg-fill-tertiary {
+  background-color: var(--fill-tertiary, var(--background-color-tertiary));
+  @apply fills-reset;
+}
+@utility bg-fill-track {
+  background-color: var(--fill-track, var(--background-color-secondary));
+  @apply fills-reset;
+}
+@utility bg-fill-selected {
+  background-color: var(--fill-selected, var(--background-color-accent-subtle));
+}
+@utility fills-reset {
+  > :where(:not([data-surface])) {
+    --fill-secondary: initial;
+    --fill-tertiary: initial;
+    --fill-track: initial;
+    --fill-selected: initial;
+    @variant dark {
+      --fill-selected: var(--background-color-accent-muted);
     }
   }
 }

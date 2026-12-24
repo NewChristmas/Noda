@@ -95,7 +95,7 @@ export function CodeBlock({
     <div
       data-highlighted={tokens ? '' : undefined}
       className={cx(
-        'relative overflow-hidden rounded-(--shape-code-block-container) [--pad:4px] [--radius-outer:var(--shape-code-block-container)] bg-secondary text-primary',
+        'relative overflow-hidden rounded-(--shape-code-block-container) [--pad:4px] [--radius-outer:var(--shape-code-block-container)] [--code-fill:var(--fill-secondary,var(--background-color-secondary))] bg-(--code-fill) text-primary',
         syntaxColors,
         className ?? '',
       )}
@@ -103,7 +103,7 @@ export function CodeBlock({
       {header ? (
         <Header language={language}>{copyButton && copy}</Header>
       ) : (
-        copyButton && <div className="absolute top-4 right-4 z-1 nested-radius bg-secondary">{copy}</div>
+        copyButton && <div className="absolute top-4 right-4 z-1 nested-radius bg-(--code-fill)">{copy}</div>
       )}
       <pre
         tabIndex={0}
@@ -118,7 +118,7 @@ export function CodeBlock({
               className={cx(
                 'block min-h-20 whitespace-pre [counter-increment:line]',
                 showLineNumbers
-                  ? "before:sticky before:left-0 before:mr-16 before:inline-block before:w-[calc(var(--digits)*1ch)] before:bg-secondary before:text-right before:text-secondary before:content-[counter(line)_/_'']"
+                  ? "before:sticky before:left-0 before:mr-16 before:inline-block before:w-[calc(var(--digits)*1ch)] before:bg-(--code-fill) before:text-right before:text-secondary before:content-[counter(line)_/_'']"
                   : '',
               )}
             >

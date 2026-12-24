@@ -56,7 +56,7 @@ export function Progress({
               )}
             </div>
           )}
-          <div className={`overflow-hidden rounded-(--shape-progress-bar-track) bg-tertiary ${tracks[size]}`}>
+          <div className={`overflow-hidden rounded-(--shape-progress-bar-track) bg-fill-tertiary ${tracks[size]}`}>
             <div
               className={`h-full rounded-(--shape-progress-bar-fill) transition-[width] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${fills[color]} ${isIndeterminate ? indeterminate : ''}`}
               style={isIndeterminate ? undefined : { width: `${percentage}%` }}

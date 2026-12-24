@@ -24,6 +24,7 @@ export function Toolbar({ variant = 'plain', orientation = 'horizontal', classNa
     <AriaToolbar
       {...props}
       orientation={orientation}
+      data-surface={variant === 'plain' ? undefined : variant === 'surface' ? 'secondary' : 'primary'}
       className={composeRenderProps(className, (cn) =>
         cx(
           'inline-flex items-center gap-4 p-4 rounded-(--shape-toolbar-container) [--radius-outer:var(--shape-toolbar-container)] [--pad:4px] [&_button]:nested-radius',

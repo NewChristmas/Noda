@@ -26,7 +26,7 @@ const icons = { default: Info, accent: Info, success: CheckCircle, warning: Warn
 
 const surfaces: Record<AlertVariant, Record<AlertColor, string>> = {
   soft: {
-    default: 'bg-secondary',
+    default: 'bg-fill-secondary',
     accent: 'bg-status-info-subtle',
     success: 'bg-status-success-subtle',
     warning: 'bg-status-warning-subtle',

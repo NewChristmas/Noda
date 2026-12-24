@@ -41,7 +41,9 @@ export function Meter({
               {valueLabel && <span className="ml-auto text-secondary">{valueLabel}</span>}
             </div>
           )}
-          <div className={`overflow-hidden rounded-(--shape-meter-track) bg-tertiary ${size === 'sm' ? 'h-4' : 'h-8'}`}>
+          <div
+            className={`overflow-hidden rounded-(--shape-meter-track) bg-fill-tertiary ${size === 'sm' ? 'h-4' : 'h-8'}`}
+          >
             <div
               className={`h-full rounded-(--shape-meter-fill) transition-[width] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${fills[color]}`}
               style={{ width: `${percentage}%` }}

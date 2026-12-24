@@ -165,7 +165,7 @@ export function Table({
   );
   return (
     <TableContext.Provider value={{ size, header, pinSelection }}>
-      <div className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
+      <div data-surface="secondary" className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
         {/* The box around the bars has the max height, so they count towards it like native ones. */}
         <div
           className={ownBars ? 'relative flex flex-col [--scrollbar-thumb:var(--border-color-strong)]' : 'contents'}

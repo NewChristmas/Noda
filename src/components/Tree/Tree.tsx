@@ -259,7 +259,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
           'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
           s.row,
           isDisabled ? 'text-disabled' : 'data-hovered:bg-state-hover',
-          isSelected && !isDisabled ? 'bg-accent-subtle' : '',
+          isSelected && !isDisabled ? 'bg-fill-selected' : '',
           cn,
         ),
       )}

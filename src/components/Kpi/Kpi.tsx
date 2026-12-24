@@ -70,7 +70,7 @@ function Chart({
   const tone = tones[status];
   if (chart === 'progress')
     return (
-      <div aria-hidden className="h-4 w-full overflow-hidden rounded-(--shape-kpi-progress) bg-secondary">
+      <div aria-hidden className="h-4 w-full overflow-hidden rounded-(--shape-kpi-progress) bg-fill-secondary">
         <div
           className={`h-full rounded-(--shape-kpi-progress-fill) transition-[width] duration-(--duration-slower) ease-standard motion-reduce:transition-none ${tone.bg}`}
           style={{ width: `${progress}%` }}
@@ -170,7 +170,7 @@ Kpi.Icon = function KpiIcon({ className = '', ...props }: HTMLAttributes<HTMLSpa
     <span
       aria-hidden
       {...props}
-      className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-kpi-icon-box) bg-secondary text-icon-primary [&_svg]:size-16 ${className}`}
+      className={`flex size-32 shrink-0 items-center justify-center rounded-(--shape-kpi-icon-box) bg-fill-secondary text-icon-primary [&_svg]:size-16 ${className}`}
     />
   );
 };

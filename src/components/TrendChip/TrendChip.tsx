@@ -10,20 +10,20 @@ export type TrendChipSize = 'sm' | 'md' | 'lg';
 const colors: Record<Trend, Record<TrendChipVariant, string>> = {
   up: {
     primary: 'bg-status-success text-on-color',
-    secondary: 'bg-tertiary dark:bg-secondary text-status-success',
+    secondary: 'bg-fill-secondary text-status-success',
     soft: 'bg-status-success-subtle text-status-success',
     tertiary: 'text-status-success',
   },
   down: {
     primary: 'bg-status-danger text-on-color',
-    secondary: 'bg-tertiary dark:bg-secondary text-status-danger',
+    secondary: 'bg-fill-secondary text-status-danger',
     soft: 'bg-status-danger-subtle text-status-danger',
     tertiary: 'text-status-danger',
   },
   neutral: {
     primary: 'bg-inverse text-inverse',
-    secondary: 'bg-tertiary text-secondary',
-    soft: 'bg-secondary text-secondary',
+    secondary: 'bg-fill-tertiary text-secondary',
+    soft: 'bg-fill-secondary text-secondary',
     tertiary: 'text-secondary',
   },
 };

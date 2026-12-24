@@ -33,12 +33,12 @@ const icons = {
   success: CheckCircle,
 };
 const tones: Record<EmptyStateVariant, string> = {
-  'no-data': 'bg-secondary text-secondary',
-  'no-results': 'bg-secondary text-secondary',
-  'no-access': 'bg-secondary text-secondary',
+  'no-data': 'bg-fill-secondary text-secondary',
+  'no-results': 'bg-fill-secondary text-secondary',
+  'no-access': 'bg-fill-secondary text-secondary',
   error: 'bg-status-danger-subtle text-status-danger',
   offline: 'bg-status-warning-subtle text-status-warning',
-  'first-use': 'bg-accent-subtle text-accent',
+  'first-use': 'bg-fill-selected text-accent',
   success: 'bg-status-success-subtle text-status-success',
 };
 const surfaces: Record<EmptyStateSurface, string> = {
@@ -92,6 +92,7 @@ export function EmptyState({
   return (
     <div
       {...props}
+      data-surface={surface === 'background' && !full ? 'secondary' : undefined}
       className={`flex w-full flex-col items-center text-center ${s.root} ${full ? '' : surfaces[surface]} ${className}`}
     >
       {media ?? (

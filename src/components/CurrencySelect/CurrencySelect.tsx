@@ -98,7 +98,7 @@ export function CurrencySelect({
               'data-focus-visible:focus-ring data-disabled:text-disabled',
               s.h,
               s.text,
-              variant === 'filled' ? 'bg-tertiary data-hovered:bg-state-hover' : 'data-hovered:bg-state-hover',
+              variant === 'filled' ? 'bg-fill-tertiary data-hovered:bg-state-hover' : 'data-hovered:bg-state-hover',
               isOpen ? 'bg-state-pressed' : '',
             )}
           >

@@ -133,6 +133,14 @@ const names = (group: string) =>
 const textNames = names('text');
 const backgroundNames = names('background');
 
+/** A quiet fill is its usual token, or on a grey surface one of the others (`data-surface` in noda.css). */
+const fills: Record<string, string[]> = {
+  'fill-secondary': ['secondary', 'primary'],
+  'fill-tertiary': ['tertiary', 'primary'],
+  'fill-track': ['secondary', 'accent-muted'],
+  'fill-selected': ['accent-subtle', 'accent-muted'],
+};
+
 /** Pairs in one class string. A state changes only what it names: in `bg-primary text-link-default hover:bg-secondary` the text stays. */
 function pairsIn(classes: string) {
   const byState = new Map<string, { text?: string; background?: string; layer?: string }>();
@@ -142,13 +150,18 @@ function pairsIn(classes: string) {
     if (layer) byState.set(on ?? '', { ...byState.get(on ?? ''), layer });
     const [, state, kind, name] = word.match(/^(.*:)?(text|bg)-([a-z-]+(?:\/\d+)?)!?$/) ?? [];
     const key = kind === 'text' ? 'text' : 'background';
-    if (!name || !(kind === 'text' ? textNames : backgroundNames).includes(name.split('/')[0])) continue;
+    if (
+      !name ||
+      !(kind === 'text' ? textNames : [...backgroundNames, ...Object.keys(fills)]).includes(name.split('/')[0])
+    )
+      continue;
     byState.set(state ?? '', { ...byState.get(state ?? ''), [key]: name });
   }
   const base = byState.get('');
   return [...byState.values()].flatMap((own) => {
     const { text, background, layer } = { ...base, ...own };
-    return text && background ? [`${text} on ${background}${layer ? ` + ${layer}` : ''}`] : [];
+    if (!text || !background) return [];
+    return (fills[background] ?? [background]).map((bg) => `${text} on ${bg}${layer ? ` + ${layer}` : ''}`);
   });
 }
 

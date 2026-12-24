@@ -7,7 +7,7 @@ export interface KbdProps extends HTMLAttributes<HTMLElement> {
 }
 
 const variants: Record<KbdVariant, string> = {
-  default: 'border border-primary bg-secondary',
+  default: 'border border-primary bg-fill-secondary',
   light: 'border border-primary',
 };
 

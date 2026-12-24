@@ -181,7 +181,7 @@ export function HoldButton({
         }}
         onContextMenu={(e) => e.preventDefault()}
         style={{ width: FULL }}
-        className={`relative inline-block h-56 touch-none select-none overflow-hidden rounded-full bg-secondary text-p1 font-medium text-primary shadow-[inset_0_0_0_1px_var(--border-color-secondary)] outline-none will-change-[width,transform] focus-visible:focus-ring enabled:cursor-pointer disabled:opacity-50 data-done:bg-status-success ${className ?? ''}`}
+        className={`relative inline-block h-56 touch-none select-none overflow-hidden rounded-full bg-fill-secondary text-p1 font-medium text-primary shadow-[inset_0_0_0_1px_var(--border-color-secondary)] outline-none will-change-[width,transform] focus-visible:focus-ring enabled:cursor-pointer disabled:opacity-50 data-done:bg-status-success ${className ?? ''}`}
       >
         <span className={`${labelCls}${done ? 'opacity-0 blur-[4px]' : ''}`}>{content}</span>
         <span

@@ -12,7 +12,7 @@ export type ChipSize = 'sm' | 'md' | 'lg';
 
 export const chipColors: Record<ChipColor, Record<ChipVariant, string>> = {
   default: {
-    soft: 'bg-secondary text-primary',
+    soft: 'bg-fill-secondary text-primary',
     outline: 'border border-primary text-primary',
     solid: 'bg-inverse text-inverse',
   },

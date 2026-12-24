@@ -101,7 +101,7 @@ function Item({ title, description, icon, tags, meta, isDisabled, onPress, class
         {card ? (
           <>
             {icon && (
-              <span className="flex rounded-(--shape-prompt-suggestion-item-icon-box) bg-secondary p-8 text-icon-secondary [&_svg]:size-20">
+              <span className="flex rounded-(--shape-prompt-suggestion-item-icon-box) bg-fill-secondary p-8 text-icon-secondary [&_svg]:size-20">
                 {icon}
               </span>
             )}

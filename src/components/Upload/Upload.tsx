@@ -199,7 +199,7 @@ export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: Fil
       className={`flex items-center rounded-(--shape-file-item-container) border ${sm ? 'gap-8 p-8' : 'gap-12 py-12 pr-8 pl-12'} ${error ? 'border-status-danger bg-status-danger-subtle' : 'border-secondary bg-primary'}`}
     >
       <span
-        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-(--shape-file-item-preview) text-icon-secondary ${sm ? 'size-28 [&>svg]:size-16' : 'size-40 [&>svg]:size-20'} ${error ? 'bg-primary' : 'bg-secondary'}`}
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-(--shape-file-item-preview) text-icon-secondary ${sm ? 'size-28 [&>svg]:size-16' : 'size-40 [&>svg]:size-20'} ${error ? 'bg-primary' : 'bg-fill-secondary'}`}
       >
         {file.previewSrc ? (
           <img src={file.previewSrc} alt="" className="size-full object-cover" />
@@ -290,7 +290,7 @@ export function PictureCard({
       >
         <AriaButton
           isDisabled={isDisabled}
-          className={`${tile} cursor-default border border-dashed border-strong bg-secondary text-p3 text-secondary outline-none data-disabled:border-disabled data-disabled:bg-state-disabled data-disabled:text-disabled data-focus-visible:focus-ring data-hovered:border-strong-hover`}
+          className={`${tile} cursor-default border border-dashed border-strong bg-fill-secondary text-p3 text-secondary outline-none data-disabled:border-disabled data-disabled:bg-state-disabled data-disabled:text-disabled data-focus-visible:focus-ring data-hovered:border-strong-hover`}
         >
           <CloudArrowUp className="size-24" aria-hidden />
           {buttonLabel}
@@ -301,7 +301,7 @@ export function PictureCard({
   const error = file.status === 'error';
   return (
     <div
-      className={`${tile} ${file.status === 'uploading' && !file.previewSrc ? 'bg-(--noda-neutral-800)' : 'bg-secondary'} ${error ? 'border border-status-danger' : ''}`}
+      className={`${tile} ${file.status === 'uploading' && !file.previewSrc ? 'bg-(--noda-neutral-800)' : 'bg-fill-secondary'} ${error ? 'border border-status-danger' : ''}`}
     >
       {file.previewSrc && (
         <img src={file.previewSrc} alt={file.name} className="absolute inset-0 size-full object-cover" />

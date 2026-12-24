@@ -36,6 +36,7 @@ export function BottomActionBar({
       )}
       {/* Figma pads 36 at the bottom on a phone: 8 plus the home indicator. In an App Layout with a Tab Bar, 8 plus that bar. */}
       <div
+        data-surface="secondary"
         className={`flex gap-8 bg-secondary px-16 pt-8 pb-[calc(8px+var(--bottom-nav-height,env(safe-area-inset-bottom,0px)))] ${layouts[layout]}`}
       >
         {children}

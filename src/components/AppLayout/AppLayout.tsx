@@ -208,6 +208,7 @@ export function AppLayout({
       }}
     >
       <div
+        data-surface={card ? 'secondary' : undefined}
         className={`flex h-full min-h-0 w-full text-primary ${card ? 'gap-8 bg-secondary p-8' : 'bg-primary'} ${className}`}
       >
         <a

@@ -22,7 +22,7 @@ const variants: Record<ThemeToggleVariant, string> = {
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   outline:
     'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:bg-state-pressed',
-  secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
+  secondary: 'bg-fill-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
 };
 
 const sizes: Record<ThemeToggleSize, string> = {

@@ -149,7 +149,7 @@ export function AudioPlayer({ src, title, onMenu, preload = 'metadata', classNam
   const { time, duration, isPlaying, isLoading, toggle, seek } = useMediaState(ref);
   const started = time > 0 || isPlaying;
   return (
-    <div {...props} className={`flex items-center gap-12 rounded-16 bg-secondary p-12 ${className}`}>
+    <div {...props} className={`flex items-center gap-12 rounded-16 bg-fill-secondary p-12 ${className}`}>
       <audio ref={ref} src={src || undefined} preload={preload} />
       <IconButton
         size="md"
