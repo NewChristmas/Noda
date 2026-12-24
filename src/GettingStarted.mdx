@@ -18,7 +18,7 @@ export const Out = ({ href, children }) => <a data-doc-link href={href} target="
 
 <div className="flex flex-col gap-64">
 
-<Section title="Install" description="React 18 or later. Noda ships compiled CSS, so the app needs no CSS tooling.">
+<Section title="Install" description="React 18 or later. The app needs no CSS tooling, and works with Tailwind CSS v4 if you use it.">
 
 ```bash
 npm install noda-ui lucevias
@@ -47,6 +47,20 @@ root.render(
 ```
 
 <Callout tone="tip">Import `noda-ui/styles.css` before your own styles, so your overrides win.</Callout>
+
+</Section>
+
+<Section title="With Tailwind" description="For apps that use Tailwind CSS v4. Import this file instead of noda-ui/styles.css.">
+
+```css
+/* app.css */
+@import "tailwindcss";
+@import "noda-ui/tailwind.css";
+```
+
+Every class in the examples then works in your code too, with any value and variant: `flex gap-12 md:p-24 bg-secondary`. One unit is one pixel, and Tailwind's default colors, radii and text sizes are replaced by Noda tokens.
+
+<Callout tone="warning">`noda-ui/styles.css` has only the classes the components use. Without Tailwind, write your layout in your own CSS with the tokens. Don't combine this file with Tailwind's default theme: the components become four times larger.</Callout>
 
 </Section>
 

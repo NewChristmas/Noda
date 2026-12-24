@@ -15,7 +15,7 @@ npm install noda-ui lucevias
 ```
 
 ```tsx
-// Once, at the root of the app, before the app's own styles.
+// Once, at the root of the app, before the app's own styles. With Tailwind CSS v4 in the app, see "Style the app's own layout".
 import 'noda-ui/styles.css';
 import { ToastRegion, TooltipProvider } from 'noda-ui';
 
@@ -36,6 +36,10 @@ root.render(
 
 ## Style the app's own layout
 
-- `styles.css` always contains the design tokens as CSS variables. Use them in the app's CSS: `background: var(--background-color-secondary)`, `border-radius: var(--radius-12)`. All names are in the list of tokens.
-- `styles.css` is not a full utility framework: it has only the utility classes the components use themselves. The examples use classes such as `flex gap-12` for layout, where one unit is one pixel. A class that isn't in `styles.css` does nothing, so write app layout in the app's own CSS.
+First look whether the app uses Tailwind CSS v4 (`tailwindcss` in its `package.json`).
+
+- **With Tailwind:** the main CSS file has `@import "tailwindcss";` and then `@import "noda-ui/tailwind.css";`, and nothing imports `noda-ui/styles.css`. All utility classes work, on the Noda scale: one unit is one pixel (`p-16` is 16 px), colors, radii and text sizes are the tokens (`bg-secondary`, `rounded-12`, `text-p2`). Tailwind's default colors, radii and text sizes don't exist.
+- **Without Tailwind:** the app imports `noda-ui/styles.css`. It is not a utility framework: it has only the classes the components use themselves, and any other class does nothing. The examples use classes such as `flex gap-12` for layout; write that layout in the app's own CSS instead.
+- Never load `noda-ui/styles.css` together with Tailwind's default theme: the components become four times larger. If the app must keep the default Tailwind scale, it keeps `styles.css` and uses `@import "tailwindcss" prefix(tw);`.
+- Both files contain the design tokens as CSS variables: `background: var(--background-color-secondary)`, `border-radius: var(--radius-12)`. All names are in the list of tokens.
 - No raw colors and no made-up tokens. `--noda-*` variables are internal.

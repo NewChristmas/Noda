@@ -30,7 +30,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/index.ts` | The public API (`noda-ui`). Anything not exported here or in the entries below is internal. |
 | `src/charts.ts`, `src/map.ts`, `src/editor.ts` | Separate entries `noda-ui/charts`, `noda-ui/map`, `noda-ui/editor` for parts built on large libraries. A new chart goes in `charts.ts`, not `index.ts`. |
 | `src/styles/noda.css` | Tokens import, base styles and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
-| `src/styles/index.css`, `library.css` | Tailwind entry points: `index.css` for Storybook and the docs site (scans stories too), `library.css` for the npm build (components only). |
+| `src/styles/index.css`, `library.css` | Tailwind entry points: `index.css` for Storybook and the docs site (scans stories too), `library.css` for the npm build (components only). `scripts/tailwind-entry.mjs` makes `dist/tailwind.css`, for apps with their own Tailwind, from `noda.css`, `tokens.css` and the components' CSS, and checks that both files give the components the same classes. |
 | `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
 | `src/locales/` | Built-in texts of the components: `en.ts` is the source, one file per other language. |
 | `src/utils/` | Small helpers shared by components, such as `cx()`. |

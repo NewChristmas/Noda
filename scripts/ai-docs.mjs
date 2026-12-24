@@ -228,7 +228,7 @@ write(
   'llms/tokens.md',
   blocks(
     '# Design tokens',
-    '> CSS variables from `noda-ui/styles.css`. Colors follow `data-theme` by themselves. A name that is not here does not exist.',
+    '> CSS variables from `noda-ui/styles.css` and `noda-ui/tailwind.css`. Colors follow `data-theme` by themselves. A name that is not here does not exist.',
     code(
       'css',
       '.panel {\n  padding: 16px;\n  background: var(--background-color-secondary);\n  border-radius: var(--radius-12);\n  color: var(--text-color-primary);\n}',
