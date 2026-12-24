@@ -1,0 +1,107 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './NumberTicker.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Number Ticker"
+  description="Odometer number: every digit rolls to its new value and counts in from zero the first time it is seen."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Motion" description="The number moves only when it is first seen and when it changes.">
+
+<MeasureTable rows={[
+  ['Digit roll', '900 ms · ease/standard', 'Up when the number grows, down when it shrinks'],
+  ['Count-in', '900 ms · ease/standard', 'From 0 the first time the number is on screen; `delay` postpones it'],
+  ['New column', '900 ms · ease/standard', '9,999 → 10,000: the new digit rolls in from 0'],
+  ['Reduced motion', '0 ms', 'The value appears at once'],
+]} />
+
+</Section>
+
+<Section title="Anatomy" description="Digits move, everything else stays.">
+
+<TokenTable rows={[
+  ['Digit column', 'text/primary', 'A window one line tall; a strip of digits moves inside it'],
+  ['Static character', 'text/primary', 'Currency, separators, percent and sign never animate'],
+]} />
+
+</Section>
+
+<Section title="Formats" description="Number, currency and percent.">
+
+<Frame of={Stories.Formats} />
+
+</Section>
+
+<Section title="Props" description="Figma properties map to code props.">
+
+Format → `format`, Value → `value`. Also `locale`, `duration` and `delay`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="Where a number changes while people are looking.">
+
+| Case | Use |
+|---|---|
+| KPIs, prices and counters that update live | Number Ticker |
+| Headline numbers that count in on a landing page | Number Ticker |
+| Static numbers, dense tables | [Number Value](?path=/docs/data-display-number-value--docs) |
+| Values that change many times per second | [Number Value](?path=/docs/data-display-number-value--docs) |
+
+- Size, weight and colour come from the parent. Figures are tabular, so the width stays steady.
+- Keep one ticker per view in focus; rolling everywhere becomes noise.
+- Pass the raw number; formatting comes from `format` and `locale`.
+
+</Section>
+
+<Section title="Live value" description="The digits roll in the direction of the change.">
+
+<Frame of={Stories.LiveValue} />
+
+</Section>
+
+<Section title="Several numbers" description="A small `delay` starts them one after another.">
+
+<Frame of={Stories.Staggered} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers" description="The final number, once.">
+
+- The formatted value sits in a visually hidden polite live region, so a change is read once, as a whole number.
+- The rolling columns are `aria-hidden`.
+- With reduced motion on, nothing rolls and the value appears at once.
+
+</Section>
+
+<Section title="Contrast" description="The colour comes from the parent. These are the usual pairs, measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
