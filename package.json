@@ -76,6 +76,8 @@
     "check": "biome ci .",
     "test": "vitest run",
     "test:dark": "STORYBOOK_THEME=dark vitest run --project storybook",
+    "test:webkit": "STORYBOOK_BROWSER=webkit vitest run --project storybook",
+    "test:firefox": "STORYBOOK_BROWSER=firefox vitest run --project storybook",
     "test:watch": "vitest",
     "build": "vite build && node scripts/server-entries.mjs && tsc -p tsconfig.build.json && node scripts/ai-docs.mjs",
     "changeset": "changeset",
