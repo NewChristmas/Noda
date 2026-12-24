@@ -1,6 +1,7 @@
 ## Rules
 
 - Use only the components, props and values listed in these files. They are generated from the code of this version. If something is not listed, it does not exist: compose it from what is listed, or tell the person it is missing.
+- Several components can look right for one job. The file “Choosing a component” in the reference says which one to take.
 - Read a component's file before using it. It has the exact import, every prop with its values and default, examples that type-check, and when to use the component.
 - The lists leave out what works everywhere: `className`, `style`, `ref`, `data-*` and `aria-*` attributes, and the less common focus, hover, key and pointer handlers of the underlying element.
 - Components are built on React Aria. Use `onPress`, not `onClick`; `isDisabled`, `isRequired` and `isInvalid`, not `disabled`, `required` and `invalid`, unless the component's file lists those.

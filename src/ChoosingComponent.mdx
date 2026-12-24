@@ -1,0 +1,123 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Hero, Section } from '../.storybook/blocks';
+
+<Meta title="Choosing a component" />
+
+<Hero
+  title="Choosing a component"
+  description="Some components look alike and do different jobs. Find what you need to do; the row names the component."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Something opens over the page" description="Ask how much attention it needs. The less it interrupts, the better.">
+
+| What people need | Component |
+|---|---|
+| The name of an icon button, or the full text of a cut line | [Tooltip](?path=/docs/overlays-tooltip--docs) |
+| A quick look at a person or a link, on hover | [Hover Card](?path=/docs/overlays-hover-card--docs) |
+| A few controls or details next to the button that opened them | [Popover](?path=/docs/overlays-popover--docs) |
+| A list of actions behind a button | [Dropdown](?path=/docs/overlays-dropdown--docs) |
+| A short task or decision that stops the flow | [Modal](?path=/docs/overlays-modal--docs) |
+| The same short task on a desktop and on a phone | [Responsive Dialog](?path=/docs/overlays-responsive-dialog--docs) |
+| Details, filters or a longer form, with the page still in view, on a desktop | [Drawer](?path=/docs/overlays-drawer--docs) |
+| Details, filters or quick actions on a phone | [Sheet](?path=/docs/overlays-sheet--docs) |
+
+- A tooltip never holds a button or anything people can’t do without: touch screens don’t show it.
+- Don’t open a modal from a modal. A long form gets a page of its own.
+
+</Section>
+
+<Section title="Asking to confirm" description="Match the friction to what can be lost.">
+
+| What happens | Component |
+|---|---|
+| It can be undone | Don’t ask. Do it and show a [Toast](?path=/docs/feedback-toast--docs) with “Undo” |
+| A small, low-risk action on one row | [Popconfirm](?path=/docs/overlays-popconfirm--docs) |
+| It costs money, touches many items or can’t be undone | [Alert Dialog](?path=/docs/overlays-alert-dialog--docs) |
+
+</Section>
+
+<Section title="Picking from a list" description="Count the options, then ask whether other values are allowed.">
+
+| Options | Component |
+|---|---|
+| 2–4, one choice, all worth seeing at once | [Radio](?path=/docs/forms-radio--docs) |
+| 5–15, one or several, in a form | [Select](?path=/docs/selection-select--docs) |
+| A plain list in a phone form | [Native Select](?path=/docs/selection-native-select--docs) |
+| More than 15: people type to find a bank, a city, a country | [Combo Box](?path=/docs/selection-combo-box--docs) |
+| Any text, with suggestions on the way | [Autocomplete](?path=/docs/selection-autocomplete--docs) |
+| 2–4 levels, each one narrows the next | [Cascader](?path=/docs/selection-cascader--docs) |
+| Search across the app or a long list on the page | [Search Field](?path=/docs/forms-search-field--docs) |
+
+- Combo Box and Autocomplete look the same. In a Combo Box the value comes from the list; in an Autocomplete the list only helps to type.
+- Rows that do something, such as “Copy” or “Delete”, are a [Menu](?path=/docs/overlays-menu--docs), not a Select.
+
+</Section>
+
+<Section title="On or off">
+
+| What it does | Component |
+|---|---|
+| Changes a setting at once | [Switch](?path=/docs/forms-switch--docs) |
+| Is saved later with the form, or is one of several independent options | [Checkbox](?path=/docs/forms-checkbox--docs) |
+| Is a button that stays pressed: bold text, hidden balances | [Toggle Button](?path=/docs/buttons-toggle-button--docs) |
+| Filters a list | [Chip](?path=/docs/data-display-chip--docs) |
+
+</Section>
+
+<Section title="Telling people something" description="Ask who started it and how long it stays true.">
+
+| The message | Component |
+|---|---|
+| The result of what a person just did; it can disappear | [Toast](?path=/docs/feedback-toast--docs) |
+| The state of a page, a form or an account; it stays until it is fixed or closed | [Alert](?path=/docs/feedback-alert--docs) |
+| A count or a dot: something new is waiting there | [Notification](?path=/docs/feedback-notification--docs) |
+| The status of one item: “Paid”, “Pending” | [Badge](?path=/docs/data-display-badge--docs) |
+| There is nothing to show yet, nothing was found, or it didn’t load | [Empty State](?path=/docs/feedback-empty-state--docs) |
+| An answer is needed before going on | [Alert Dialog](?path=/docs/overlays-alert-dialog--docs) |
+
+- Never put the only way to do something in a toast.
+- What is wrong with one field goes under that field, not in an alert.
+
+</Section>
+
+<Section title="Waiting">
+
+| The wait | Component |
+|---|---|
+| Under 300 ms | Nothing |
+| Content with a known shape | [Skeleton](?path=/docs/feedback-skeleton--docs) |
+| Short, and nobody knows how long | [Spinner](?path=/docs/feedback-spinner--docs) |
+| How much is done is known | [Progress](?path=/docs/feedback-progress--docs) |
+| A button was pressed and works | `isPending` on [Button](?path=/docs/buttons-button--docs) |
+
+</Section>
+
+<Section title="Switching what is shown">
+
+| What changes | Component |
+|---|---|
+| Another view of the same data: list or map, day or week | [Segmented Control](?path=/docs/navigation-segmented-control--docs) |
+| Another section of the page: accounts, cards, deposits | [Tabs](?path=/docs/navigation-tabs--docs) |
+| The next of 3–6 steps in order | [Stepper](?path=/docs/navigation-stepper--docs) |
+| Sections people open one under another | [Accordion](?path=/docs/data-display-accordion--docs) |
+| One block of extra detail | [Disclosure](?path=/docs/data-display-disclosure--docs) |
+| The main screens of a phone app | [Tab Bar](?path=/docs/navigation-tab-bar--docs) |
+
+</Section>
+
+<Section title="Showing many records">
+
+| What people do with them | Component |
+|---|---|
+| Read one record per line | [List Item](?path=/docs/data-display-list-item--docs) |
+| Browse and pick: files, contacts | [List View](?path=/docs/data-display-list-view--docs) |
+| Compare the same fields across records | [Table](?path=/docs/data-display-table--docs) |
+| Work with them: resize columns, edit cells, act in bulk | [Data Grid](?path=/docs/data-display-data-grid--docs) |
+| Open nested levels: folders, categories | [Tree](?path=/docs/data-display-tree--docs) |
+
+</Section>
+
+</div>

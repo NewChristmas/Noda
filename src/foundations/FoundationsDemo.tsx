@@ -14,17 +14,23 @@ const vars = (b: string, prefix: string) =>
     .filter((m) => m[1].startsWith(prefix))
     .map((m) => [m[1], m[2].trim()] as const);
 const theme = block('@theme static');
+const light = Object.fromEntries(vars(theme, ''));
 const dark = Object.fromEntries(vars(block('[data-theme="dark"], .dark'), ''));
 /** `var(--noda-blue-600)` → `blue-600`; anything else as written. */
 const short = (v = '—') =>
   v.replace(/var\(--noda-([\w-]+)\)/g, '$1').replace(/color-mix\(in srgb, (\S+) (\d+%), transparent\)/, '$1 at $2');
 
-function Swatch({ value, mode }: { value: string; mode: 'light' | 'dark' }) {
+/** The values are written out: on a dark page a nested `data-theme="light"` would still show the dark ones. */
+function Swatch({ name, mode }: { name: string; mode: 'light' | 'dark' }) {
+  const valueOf = (token: string) => (mode === 'dark' && dark[token]) || light[token];
   return (
-    <span data-theme={mode} className="inline-flex size-32 shrink-0 rounded-8 bg-primary p-4">
+    <span
+      className="inline-flex size-32 shrink-0 rounded-8 p-4"
+      style={{ background: valueOf('background-color-primary') }}
+    >
       <span
         className="size-full rounded-4 shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_12%,transparent)]"
-        style={{ background: value, color: 'var(--text-color-primary)' }}
+        style={{ background: valueOf(name), color: valueOf('text-color-primary') }}
       />
     </span>
   );
@@ -45,10 +51,9 @@ export function SemanticColors({ group }: { group: keyof typeof groups }) {
       head={['Light', 'Dark', 'Class', 'Light value', 'Dark value']}
       kinds={['text', 'text', 'text', 'muted', 'muted']}
       rows={vars(theme, `${group}-`).map(([name, value]) => {
-        const v = `var(--${name})`;
         return [
-          <Swatch value={v} mode="light" />,
-          <Swatch value={v} mode="dark" />,
+          <Swatch name={name} mode="light" />,
+          <Swatch name={name} mode="dark" />,
           <span className="whitespace-nowrap">
             <Token>{cls + name.slice(group.length + 1)}</Token>
           </span>,

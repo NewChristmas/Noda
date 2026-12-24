@@ -34,7 +34,8 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
 | `src/locales/` | Built-in texts of the components: `en.ts` is the source, one file per other language. |
 | `src/utils/` | Small helpers shared by components, such as `cx()`. |
-| `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
+| `src/foundations/` | Docs pages for colors, type, spacing, layout, shape, elevation and motion. nodaui.com shows them too: a new page appears there by itself. |
+| `src/ChoosingComponent.mdx` | Which component to take when several look alike. Add a row when a new component has a close neighbour. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
 | `scripts/ai-docs.mjs` | Writes the documentation for AI assistants (`llms.txt`, a file per component, `components.json`) into `dist/`. |
 | `visual/` | Screenshot tests of every story, light and dark. The screenshots themselves are not committed. |

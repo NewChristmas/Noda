@@ -2,7 +2,7 @@
  * Writes the documentation AI assistants read, so they use the components that exist and don't invent props:
  *   llms.txt          what Noda is, the rules, and an index of everything below
  *   llms/<name>.md    one file per component: import, props, types, examples, guidelines, accessibility
- *   llms/icons.md, llms/tokens.md, llms/patterns.md
+ *   llms/choosing.md, llms/layout.md, llms/patterns.md, llms/icons.md, llms/tokens.md
  *   components.json   the same props as data, for tools
  * Everything is generated from the code, the stories and the docs pages, so it always matches the version it ships with.
  *
@@ -57,7 +57,11 @@ const pages = groups.map((group) => {
 });
 close();
 
-const linkTo = (id) => storybookIds.has(id) && `./${storybookIds.get(id)}.md`;
+const pageIds = { 'foundations-layout': 'layout', 'choosing-a-component': 'choosing' };
+const linkTo = (id) => {
+  const slug = storybookIds.get(id) ?? pageIds[id];
+  return slug && `./${slug}.md`;
+};
 for (const page of pages) {
   page.docs = page.mdx ? readDocs(page.mdx, linkTo) : { stories: [], markdown: '' };
   page.description = page.docs.description || page.components[0]?.description || '';
@@ -244,6 +248,13 @@ write(
   ),
 );
 write('llms/patterns.md', `${readDocs(read('src/patterns/Principles.mdx'), linkTo).markdown}\n`);
+for (const [slug, path] of [
+  ['choosing', 'src/ChoosingComponent.mdx'],
+  ['layout', 'src/foundations/Layout.mdx'],
+]) {
+  const { title, description, markdown } = readDocs(read(path), linkTo);
+  write(`llms/${slug}.md`, blocks(`# ${title}`, `> ${description}`, markdown));
+}
 
 // 4. The index and the data file.
 const categories = Map.groupBy(pages, (page) => page.category);
@@ -256,6 +267,12 @@ write(
     `> ${description} Version ${version}.`,
     read('scripts/ai-docs/guide.md').trim(),
     `## Reference\n\n${[
+      [
+        'choosing',
+        'Choosing a component',
+        'which one to take when several look alike, such as Modal, Sheet, Drawer and Popover',
+      ],
+      ['layout', 'Layout', 'spacing, alignment, corners and hierarchy, with numbers'],
       ['icons', 'Icons', 'every icon name'],
       ['tokens', 'Design tokens', 'every CSS variable'],
       ['patterns', 'Principles', 'how components make a screen'],
