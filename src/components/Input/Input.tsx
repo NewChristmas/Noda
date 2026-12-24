@@ -25,7 +25,7 @@ export const fieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-secondary not-focus-within:not-data-invalid:data-hovered:bg-tertiary focus-within:border-(--ring) focus-within:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-(--fill-secondary,var(--background-color-secondary)) not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
   underlined:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
 };
@@ -39,7 +39,7 @@ export const buttonFieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-tertiary data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-(--fill-secondary,var(--background-color-secondary)) not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
   underlined:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
 };

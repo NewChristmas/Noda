@@ -1,4 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Bell, PaperPlaneTilt, Plus } from 'lucevias';
+import { expect } from 'storybook/test';
+import { Button } from '../Button/Button';
+import { CurrencyExchange } from '../CurrencyExchange/CurrencyExchange';
+import { IconButton } from '../IconButton/IconButton';
+import { QuickAction, QuickActions } from '../QuickActions/QuickActions';
+import { SearchField } from '../SearchField/SearchField';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
+import { Tabs } from '../Tabs/Tabs';
 import { Surface, type SurfaceVariant } from './Surface';
 
 const meta = {
@@ -36,4 +45,76 @@ export const Nested: Story = {
       </Surface>
     </Surface>
   ),
+};
+
+/** Quiet controls take another fill on a grey surface, so they don't merge with it. */
+export const ControlsInside: Story = {
+  render: () => (
+    <Surface variant="secondary" className="flex max-w-400 flex-col gap-16">
+      <div className="flex items-center gap-8">
+        <SearchField className="min-w-0 flex-1" placeholder="Search" />
+        <IconButton variant="secondary" icon={<Bell />} aria-label="Notifications" />
+      </div>
+      <SegmentedControl aria-label="Period" defaultSelectedKey="week">
+        <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+        <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+        <SegmentedControl.Item value="year">Year</SegmentedControl.Item>
+      </SegmentedControl>
+      <QuickActions variant="round" aria-label="Actions">
+        <QuickAction icon={<Plus />}>Add</QuickAction>
+        <QuickAction icon={<PaperPlaneTilt />}>Send</QuickAction>
+      </QuickActions>
+      <CurrencyExchange defaultFrom="USD" defaultTo="EUR" defaultAmount="250" rate={0.92} locale="en-US" />
+      <div className="flex gap-8">
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="tertiary">Tertiary</Button>
+      </div>
+    </Surface>
+  ),
+};
+
+const surfaces = ['default', 'secondary', 'tertiary'] as const;
+/** Every quiet fill differs from the surface under it, in both themes. */
+export const FillsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div>
+      {(['light', 'dark'] as const).map((theme) => (
+        <div key={theme} data-theme={theme} className="bg-primary p-16 text-primary">
+          {surfaces.map((variant) => (
+            <Surface key={variant} variant={variant} data-testid={`${theme} ${variant}`}>
+              <SearchField aria-label={`Search ${theme} ${variant}`} />
+              <IconButton variant="secondary" icon={<Bell />} aria-label="Secondary" />
+              <IconButton variant="tertiary" icon={<Bell />} aria-label="Tertiary" />
+              <SegmentedControl aria-label={`Period ${theme} ${variant}`} defaultSelectedKey="a">
+                <SegmentedControl.Item value="a">Week</SegmentedControl.Item>
+                <SegmentedControl.Item value="b">Month</SegmentedControl.Item>
+              </SegmentedControl>
+              <Tabs variant="pill" defaultSelectedKey="a">
+                <Tabs.List aria-label={`View ${theme} ${variant}`}>
+                  <Tabs.Tab id="a">List</Tabs.Tab>
+                  <Tabs.Tab id="b">Board</Tabs.Tab>
+                </Tabs.List>
+                <Tabs.Panel id="a">A list</Tabs.Panel>
+              </Tabs>
+              <QuickActions aria-label={`Actions ${theme} ${variant}`}>
+                <QuickAction icon={<Plus />}>Add</QuickAction>
+              </QuickActions>
+            </Surface>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const fill = (el: Element) => getComputedStyle(el).backgroundColor;
+    for (const theme of ['light', 'dark'])
+      for (const variant of surfaces) {
+        const surface = canvas.getByTestId(`${theme} ${variant}`);
+        const controls = surface.querySelectorAll('[role=group]:has(input), [role=radiogroup], [role=tablist], button');
+        const filled = [...controls].filter((el) => el.getAttribute('aria-label') !== 'Clear search');
+        await expect(filled).toHaveLength(6);
+        for (const el of filled) await expect(fill(el), el.outerHTML.slice(0, 80)).not.toBe(fill(surface));
+      }
+  },
 };

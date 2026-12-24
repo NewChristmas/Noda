@@ -69,6 +69,7 @@ export function ModalContainer({
 }: ModalContainerProps) {
   return (
     <AriaModal
+      data-surface="overlay"
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(

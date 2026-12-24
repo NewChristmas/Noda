@@ -32,6 +32,7 @@ export function Card({
 }: CardProps) {
   return (
     <article
+      data-surface={variant === 'filled' ? 'secondary' : 'primary'}
       {...props}
       data-selected={isSelected || undefined}
       data-orientation={orientation}

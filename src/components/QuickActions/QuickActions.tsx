@@ -59,7 +59,7 @@ export function QuickAction({ icon, children, className = '', ...props }: QuickA
         'group-data-[variant=tile]/qa:rounded-(--shape-card-container) group-data-[variant=tile]/qa:px-8 group-data-[variant=tile]/qa:py-12',
         glass
           ? 'group-data-[variant=tile]/qa:glass group-data-[variant=tile]/qa:data-hovered:state-hover group-data-[variant=tile]/qa:data-pressed:state-pressed'
-          : 'group-data-[variant=tile]/qa:bg-(--quick-action-surface,var(--background-color-secondary)) group-data-[variant=tile]/qa:data-hovered:bg-state-hover group-data-[variant=tile]/qa:data-pressed:bg-state-pressed',
+          : 'group-data-[variant=tile]/qa:bg-(--quick-action-surface,var(--fill-secondary,var(--background-color-secondary))) group-data-[variant=tile]/qa:data-hovered:bg-state-hover group-data-[variant=tile]/qa:data-pressed:bg-state-pressed',
         'group-data-[variant=round]/qa:rounded-12 group-data-[variant=round]/qa:py-4',
         className,
       )}
@@ -73,7 +73,7 @@ export function QuickAction({ icon, children, className = '', ...props }: QuickA
           'group-data-[variant=round]/qa:size-48 group-data-[variant=round]/qa:rounded-full',
           glass
             ? 'group-data-[variant=round]/qa:glass group-data-[variant=round]/qa:group-data-hovered/action:state-hover group-data-[variant=round]/qa:group-data-pressed/action:state-pressed'
-            : 'group-data-[variant=round]/qa:bg-(--quick-action-surface,var(--background-color-secondary)) group-data-[variant=round]/qa:group-data-hovered/action:bg-state-hover group-data-[variant=round]/qa:group-data-pressed/action:bg-state-pressed',
+            : 'group-data-[variant=round]/qa:bg-(--quick-action-surface,var(--fill-secondary,var(--background-color-secondary))) group-data-[variant=round]/qa:group-data-hovered/action:bg-state-hover group-data-[variant=round]/qa:group-data-pressed/action:bg-state-pressed',
         )}
       >
         {icon}

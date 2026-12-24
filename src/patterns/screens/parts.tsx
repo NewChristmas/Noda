@@ -22,7 +22,10 @@ export function AppScreen({
   children?: ReactNode;
 }) {
   return (
-    <main className={`flex min-h-dvh flex-col text-primary ${tone === 'tinted' ? 'bg-secondary' : 'bg-primary'}`}>
+    <main
+      data-surface={tone === 'tinted' ? 'secondary' : undefined}
+      className={`flex min-h-dvh flex-col text-primary ${tone === 'tinted' ? 'bg-secondary' : 'bg-primary'}`}
+    >
       <div
         className={`mx-auto flex w-full flex-1 flex-col px-16 pt-8 pb-24 ${
           // A form reads best narrow; a settings page may be a little wider.

@@ -19,8 +19,10 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'children'> {
 
 const variants: Record<IconButtonVariant, string> = {
   primary: 'bg-accent text-on-color data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed',
-  secondary: 'bg-tertiary text-primary data-hovered:state-hover data-pressed:state-pressed',
-  tertiary: 'bg-secondary text-primary data-hovered:state-hover data-pressed:state-pressed',
+  secondary:
+    'bg-(--fill-tertiary,var(--background-color-tertiary)) text-primary data-hovered:state-hover data-pressed:state-pressed',
+  tertiary:
+    'bg-(--fill-secondary,var(--background-color-secondary)) text-primary data-hovered:state-hover data-pressed:state-pressed',
   outline:
     'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',

@@ -710,9 +710,9 @@
   --shape-cascader-popover: var(--radius-20);
   --shape-cascader-option-container: var(--radius-12);
   --shape-combo-box-field: var(--radius-16);
-  --shape-emoji-picker-panel-container: var(--radius-16);
+  --shape-emoji-picker-panel-container: var(--radius-24);
   --shape-emoji-picker-panel-category: var(--radius-8);
-  --shape-emoji-picker-panel-search: var(--radius-12);
+  --shape-emoji-picker-panel-search: var(--radius-16);
   --shape-emoji-picker-trigger-container: var(--radius-8);
   --shape-emoji-picker-item-container: var(--radius-8);
   --shape-emoji-picker-skin-tone-container: var(--radius-8);
@@ -800,7 +800,7 @@
   --shape-item-card-container: var(--radius-20);
   --shape-item-card-icon-box: var(--radius-12);
   --shape-item-card-group-container: var(--radius-20);
-  --shape-kanban-column-container: var(--radius-16);
+  --shape-kanban-column-container: var(--radius-24);
   --shape-kanban-column-header-label: var(--radius-80);
   --shape-kanban-card-container-sm: var(--radius-16);
   --shape-kanban-card-container-md: var(--radius-16);
@@ -1236,7 +1236,7 @@
   --shape-cascader-popover: var(--radius-32);
   --shape-cascader-option-container: var(--radius-20);
   --shape-combo-box-field: var(--radius-24);
-  --shape-emoji-picker-panel-container: var(--radius-24);
+  --shape-emoji-picker-panel-container: var(--radius-36);
   --shape-emoji-picker-panel-category: var(--radius-12);
   --shape-emoji-picker-panel-search: var(--radius-20);
   --shape-emoji-picker-trigger-container: var(--radius-12);
@@ -1326,7 +1326,7 @@
   --shape-item-card-container: var(--radius-32);
   --shape-item-card-icon-box: var(--radius-20);
   --shape-item-card-group-container: var(--radius-32);
-  --shape-kanban-column-container: var(--radius-24);
+  --shape-kanban-column-container: var(--radius-36);
   --shape-kanban-column-header-label: var(--radius-80);
   --shape-kanban-card-container-sm: var(--radius-24);
   --shape-kanban-card-container-md: var(--radius-24);
@@ -1499,7 +1499,7 @@
   --shape-cascader-popover: var(--radius-40);
   --shape-cascader-option-container: var(--radius-80);
   --shape-combo-box-field: var(--radius-80);
-  --shape-emoji-picker-panel-container: var(--radius-32);
+  --shape-emoji-picker-panel-container: var(--radius-48);
   --shape-emoji-picker-panel-category: var(--radius-80);
   --shape-emoji-picker-panel-search: var(--radius-80);
   --shape-emoji-picker-trigger-container: var(--radius-80);
@@ -1589,7 +1589,7 @@
   --shape-item-card-container: var(--radius-40);
   --shape-item-card-icon-box: var(--radius-80);
   --shape-item-card-group-container: var(--radius-40);
-  --shape-kanban-column-container: var(--radius-32);
+  --shape-kanban-column-container: var(--radius-48);
   --shape-kanban-column-header-label: var(--radius-80);
   --shape-kanban-card-container-sm: var(--radius-32);
   --shape-kanban-card-container-md: var(--radius-32);

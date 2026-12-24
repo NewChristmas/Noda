@@ -26,7 +26,7 @@ const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedContro
 });
 
 const tracks: Record<SegmentedControlVariant, string> = {
-  default: 'bg-secondary',
+  default: 'bg-(--fill-track,var(--background-color-secondary))',
   ghost: '',
   glass: 'glass',
 };

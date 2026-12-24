@@ -80,6 +80,48 @@
 }
 
 /*
+ * Fills on a grey surface. bg/secondary is the fill of quiet controls and also the background of tinted screens, so there
+ * the two would merge. `data-surface` says what is under the controls; Button, Search Field, Segmented Control and others
+ * read these variables and fall back to their usual token. Card, Section, Surface and the dialogs set it themselves.
+ * `secondary`, `tertiary`: the tokens of the same name. `overlay`: bg/overlay, which is grey only in the dark theme. `primary`: back to normal.
+ */
+@layer base {
+  [data-theme],
+  [data-surface] {
+    --fill-secondary: initial;
+    --fill-tertiary: initial;
+    --fill-track: initial;
+    --surface: initial;
+  }
+  [data-surface="secondary"],
+  [data-surface="tertiary"] {
+    --fill-secondary: var(--background-color-primary);
+    --fill-tertiary: var(--background-color-primary);
+    /* The selected segment is bg/primary, so the track is a step darker than the surface instead. */
+    --fill-track: var(--background-color-accent-muted);
+    --surface: var(--background-color-secondary);
+    /* bg/tertiary is its own step in the dark theme. */
+    @variant dark {
+      --fill-tertiary: initial;
+    }
+  }
+  [data-surface="tertiary"] {
+    --surface: var(--background-color-tertiary);
+    @variant dark {
+      --fill-tertiary: var(--background-color-primary);
+      --fill-track: var(--background-color-strong);
+    }
+  }
+  [data-surface="overlay"] {
+    @variant dark {
+      --fill-secondary: var(--background-color-primary);
+      --fill-track: var(--background-color-accent-muted);
+      --surface: var(--background-color-overlay);
+    }
+  }
+}
+
+/*
  * Motion helpers (see Foundations → Motion). Each one has a reduced-motion fallback.
  * press-scale: a short squeeze while a pressable is held. The element's transition list must include `scale`.
  */
