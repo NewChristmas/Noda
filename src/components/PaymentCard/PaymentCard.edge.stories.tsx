@@ -16,6 +16,17 @@ export const EdgeCases: StoryObj<typeof meta> = {
         expiry="08/29"
         cvv="417"
       />
+      <div className="w-240">
+        <PaymentCard
+          width="full"
+          label={long.label}
+          number="4000 1234 5678 4821"
+          defaultNumberVisible
+          holder="Maximiliana Konstantinopolskaya-Weatherington"
+          expiry="08/29"
+          cvv="417"
+        />
+      </div>
     </Edge>
   ),
 };

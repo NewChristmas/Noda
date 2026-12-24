@@ -4,8 +4,11 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
+  useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react';
@@ -18,6 +21,7 @@ import { Scroll } from '../Scroll/Scroll';
 import { Separator } from '../Separator/Separator';
 import type { SidebarProps } from '../Sidebar/Sidebar';
 import { Tooltip } from '../Tooltip/Tooltip';
+import { cx } from '../../utils/cx';
 
 export type AppLayoutSidebarVariant = 'sidebar' | 'inset' | 'floating';
 export type AppLayoutSidebarCollapsible = 'expanded' | 'icon' | 'offcanvas' | 'mobile';
@@ -39,6 +43,11 @@ export interface AppLayoutProps {
   toolbar?: ReactNode;
   /** Figma "Footer": a row pinned to the bottom of the body. */
   footer?: ReactNode;
+  /**
+   * A `TabBar` for phones: it floats over the bottom of the page, and the page, the footer, a `BottomActionBar` at the end
+   * of the page and toasts leave room for it. Shown only while the layout is mobile.
+   */
+  bottomNav?: ReactNode;
   /** Figma "Aside": content of the right panel (320 px, a sheet below 1024 px). */
   aside?: ReactNode;
   asideTitle?: string;
@@ -62,6 +71,22 @@ interface Ctx {
   toggleAside: () => void;
   sidebarId: string;
 }
+/** Height of an element, kept up to date; 0 while it is not on the page. */
+function useHeight<T extends HTMLElement>(isShown: boolean) {
+  const ref = useRef<T>(null);
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!isShown || !el) return setHeight(0);
+    const measure = () => setHeight(el.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isShown]);
+  return [ref, height] as const;
+}
+
 const LayoutCtx = createContext<Ctx | null>(null);
 
 const useQuery = (q: string) =>
@@ -75,6 +100,16 @@ const useQuery = (q: string) =>
     () => true,
   );
 
+// Keyboard focus stops above the nav instead of under it.
+const UNDER_NAV_SCROLL = '[&>:first-child]:scroll-pb-[calc(var(--bottom-nav-height)+16px)]';
+// The page ends above the nav. A Bottom Action Bar at its end goes to the bottom of the screen, from edge to edge.
+const UNDER_NAV_PAGE = cx(
+  'min-h-full pb-[calc(16px+var(--bottom-nav-height))]! has-[>[data-bottom-action-bar]]:flex has-[>[data-bottom-action-bar]]:flex-col has-[>[data-bottom-action-bar]]:pb-0!',
+  // The end side also crosses the 10 px that Scroll keeps for its bar.
+  '[&>[data-bottom-action-bar]]:-ms-24 [&>[data-bottom-action-bar]]:-me-34 [&>[data-bottom-action-bar]]:mt-auto',
+  'max-md:[&>[data-bottom-action-bar]]:-ms-16 max-md:[&>[data-bottom-action-bar]]:-me-26',
+);
+
 /** Figma App Layout: sidebar, header, toolbar, scrolling content, footer and an aside, with the landmarks wired. */
 export function AppLayout({
   sidebarVariant = 'sidebar',
@@ -86,6 +121,7 @@ export function AppLayout({
   navbar,
   toolbar,
   footer,
+  bottomNav,
   aside,
   asideTitle: asideTitleProp,
   asideFooter,
@@ -106,6 +142,10 @@ export function AppLayout({
   const state = sidebarCollapsible ?? innerState;
   const isMobile = state === 'mobile' || !wide;
   const isAsideOpen = asideOpen ?? innerAside;
+  const hasBottomNav = !!bottomNav && isMobile;
+  const [nav, navHeight] = useHeight<HTMLDivElement>(hasBottomNav);
+  // The nav covers whatever is lowest: the footer, or the page when there is no footer.
+  const pageUnderNav = hasBottomNav && !footer;
 
   const toggleSidebar = () => {
     if (isMobile) return setDrawer((o) => !o);
@@ -180,7 +220,10 @@ export function AppLayout({
         <div
           className={`flex min-w-0 flex-1 ${card ? 'overflow-hidden rounded-(--shape-app-layout-body) border border-secondary bg-primary' : ''}`}
         >
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div
+            className="relative flex min-w-0 flex-1 flex-col"
+            style={hasBottomNav ? ({ '--bottom-nav-height': `${navHeight}px` } as CSSProperties) : undefined}
+          >
             {navbar}
             {toolbar && (
               <div className="flex shrink-0 items-center gap-8 border-b border-secondary bg-primary px-24 py-8 max-md:px-16">
@@ -188,14 +231,24 @@ export function AppLayout({
               </div>
             )}
             <main id={`${id}-main`} className="min-h-0 flex-1 rounded-(--shape-app-layout-content)">
-              <Scroll aria-label={t('appLayout.content')} className="h-full">
-                <div className="p-24 max-md:p-16">{children}</div>
+              <Scroll aria-label={t('appLayout.content')} className={cx('h-full', pageUnderNav && UNDER_NAV_SCROLL)}>
+                <div className={cx('p-24 max-md:p-16', pageUnderNav && UNDER_NAV_PAGE)}>{children}</div>
               </Scroll>
             </main>
             {footer && (
-              <footer className="shrink-0 border-t border-secondary bg-primary px-24 py-12 text-c1 text-secondary max-md:px-16">
+              <footer
+                className={cx(
+                  'shrink-0 border-t border-secondary bg-primary px-24 py-12 text-c1 text-secondary max-md:px-16',
+                  hasBottomNav && 'pb-(--bottom-nav-height)',
+                )}
+              >
                 {footer}
               </footer>
+            )}
+            {hasBottomNav && (
+              <div ref={nav} className="absolute inset-x-0 bottom-0 z-10">
+                {bottomNav}
+              </div>
             )}
           </div>
           {aside && isAsideOpen && roomy && (

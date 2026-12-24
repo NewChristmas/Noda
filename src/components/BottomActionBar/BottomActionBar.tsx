@@ -27,16 +27,16 @@ export function BottomActionBar({
 }: BottomActionBarProps) {
   const bar = useBottomBar<HTMLDivElement>();
   return (
-    <div {...props} ref={bar} className={`sticky bottom-0 z-10 ${className}`}>
+    <div {...props} ref={bar} data-bottom-action-bar className={`sticky bottom-0 z-10 ${className}`}>
       {!hideFade && (
         <div
           aria-hidden
           className="pointer-events-none h-24 bg-linear-to-b from-transparent to-(--background-color-secondary)"
         />
       )}
-      {/* Figma pads 36 at the bottom on a phone: 8 plus the home indicator. */}
+      {/* Figma pads 36 at the bottom on a phone: 8 plus the home indicator. In an App Layout with a Tab Bar, 8 plus that bar. */}
       <div
-        className={`flex gap-8 bg-secondary px-16 pt-8 pb-[calc(8px+env(safe-area-inset-bottom,0px))] ${layouts[layout]}`}
+        className={`flex gap-8 bg-secondary px-16 pt-8 pb-[calc(8px+var(--bottom-nav-height,env(safe-area-inset-bottom,0px)))] ${layouts[layout]}`}
       >
         {children}
       </div>

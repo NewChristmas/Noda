@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import type { SortDescriptor } from 'react-aria-components';
 import { DownloadSimple, ShareNetwork, Trash } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
@@ -399,6 +399,127 @@ export const SelectAllMatching: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Select all 128' }));
     await expect(canvas.getByText('128 selected')).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'Select all 128' })).toBeNull();
+  },
+};
+
+/** `onRowAction`: press a row, or press Enter on it, to open its details. */
+export const RowAction: Story = {
+  render: function Render(args) {
+    const [opened, setOpened] = useState<Payment>();
+    return (
+      <div className="flex flex-col gap-12">
+        <PaymentGrid
+          {...args}
+          onRowAction={(row) => {
+            args.onRowAction?.(row);
+            setOpened(row);
+          }}
+        />
+        <p className="text-p2 text-secondary">{opened ? `Opened: ${opened.merchant}` : 'Press a row to open it.'}</p>
+      </div>
+    );
+  },
+};
+
+const actionColumns: DataGridColumn<Payment>[] = [
+  { id: 'merchant', header: 'Merchant', cell: (p) => p.merchant, isRowHeader: true },
+  {
+    id: 'receipt',
+    header: 'Receipt',
+    cell: (p) => (
+      <a className="text-link-default" href="#receipt">
+        Receipt {p.id}
+      </a>
+    ),
+  },
+  {
+    id: 'category',
+    header: 'Category',
+    cell: (p) => p.category,
+    editable: { type: 'text', value: (p) => p.category },
+  },
+];
+
+/** Test-only: a press and Enter open the row; the checkbox, a link and an editable cell do not. */
+export const RowActionInteraction: Story = {
+  args: { columns: actionColumns, onRowAction: fn(), onSelectionChange: fn(), disabledKeys: ['uber'] },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, args }) => {
+    const row = (name: string) => within(canvas.getByRole('row', { name: new RegExp(name) }));
+    await userEvent.click(canvas.getByText('Coffee Lab'));
+    await expect(args.onRowAction).toHaveBeenCalledTimes(1);
+    await expect(args.onRowAction).toHaveBeenLastCalledWith(payments[0]);
+    await expect(args.onSelectionChange).not.toHaveBeenCalled();
+
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    await expect(args.onRowAction).toHaveBeenCalledTimes(2);
+
+    await userEvent.click(canvas.getByRole('link', { name: 'Receipt coffee' }));
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(canvas.getByText('Uber'));
+    await userEvent.dblClick(canvas.getByText('Food & drink'));
+    await expect(canvas.getByRole('textbox')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onRowAction).toHaveBeenCalledTimes(2);
+
+    await userEvent.click(row('Coffee Lab').getByRole('checkbox'));
+    await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
+    // With a selection, a press on another row adds it.
+    await userEvent.click(canvas.getByText('Spotify'));
+    await expect(args.onSelectionChange).toHaveBeenCalledTimes(2);
+    await expect(args.onRowAction).toHaveBeenCalledTimes(2);
+  },
+};
+
+/** Test-only: rows of the narrow list open too. */
+export const RowActionListInteraction: Story = {
+  args: { listBelow: 2000, onRowAction: fn() },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, args }) => {
+    await userEvent.click(await canvas.findByText('Spotify'));
+    await expect(args.onRowAction).toHaveBeenCalledTimes(1);
+    await expect(args.onRowAction).toHaveBeenLastCalledWith(payments[2]);
+  },
+};
+
+const longName = 'Municipal water supply and sewerage company of the northern districts';
+
+/** `width` holds without resizing: the row header takes the room that is left, and long text ends with an ellipsis. */
+export const ColumnWidths: Story = {
+  args: {
+    rows: [{ ...payments[0], merchant: longName, category: longName }, ...payments.slice(1, 3)],
+    columns: [
+      { id: 'merchant', header: 'Merchant', cell: (p) => p.merchant, isRowHeader: true, width: 200 },
+      { id: 'category', header: 'Category', cell: (p) => p.category, width: 160 },
+      { id: 'amount', header: 'Amount', cell: (p) => money(p.amount), align: 'end', width: 120 },
+    ] satisfies DataGridColumn<Payment>[],
+  },
+};
+
+/** Test-only: declared widths are exact in a wide container and never shrink in a narrow one. */
+export const ColumnWidthsInteraction: Story = {
+  ...ColumnWidths,
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <>
+      <div className="w-[800px]">
+        <PaymentGrid {...args} aria-label="Wide" />
+      </div>
+      <div className="w-320">
+        <PaymentGrid {...args} aria-label="Narrow" />
+      </div>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const widths = (name: string) =>
+      within(canvas.getByRole('grid', { name }))
+        .getAllByRole('columnheader')
+        .map((el) => Math.round(el.getBoundingClientRect().width));
+    await expect(widths('Wide')).toEqual([48, 792 - 48 - 160 - 120, 160, 120]);
+    await expect(widths('Narrow')).toEqual([48, 200, 160, 120]);
+    const text = within(canvas.getByRole('grid', { name: 'Narrow' })).getAllByText(longName)[0];
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
+    await expect(getComputedStyle(text).textOverflow).toBe('ellipsis');
   },
 };
 

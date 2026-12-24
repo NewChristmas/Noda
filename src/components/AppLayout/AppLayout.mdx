@@ -23,6 +23,7 @@ import * as Stories from './AppLayout.stories';
   ['inset, floating', ['bg/secondary', 'border/secondary'], 'Shell with 8 px padding; the sidebar and the body are cards'],
   ['Floating sidebar', 'Elevation/Level 2', 'Shadow instead of a border'],
   ['Header, toolbar, footer', ['bg/primary', 'border/secondary'], 'Hairline between the rows and the content'],
+  ['Bottom nav', 'Tab Bar', 'Floats over the page, only while the layout is mobile'],
   ['Aside', ['bg/primary', 'border/secondary'], 'Left border; a right Drawer below 1024 px'],
 ]} />
 
@@ -45,7 +46,7 @@ import * as Stories from './AppLayout.stories';
 
 <Section title="Props" description="All Figma properties map to code props.">
 
-Variant → `sidebarVariant`, State → `sidebarCollapsible`, Aside → `aside` / `asideOpen`, Toolbar → `toolbar`, Footer → `footer`, Slot → `children`, Header → `navbar` (`AppLayout.Header`), Header Viewport → `AppLayout.MenuToggle`. Extras: `collapseTo`, `asideTitle`, `asideFooter`, `onAsideOpenChange`, `onSidebarCollapsibleChange`.
+Variant → `sidebarVariant`, State → `sidebarCollapsible`, Aside → `aside` / `asideOpen`, Toolbar → `toolbar`, Footer → `footer`, Slot → `children`, Header → `navbar` (`AppLayout.Header`), Header Viewport → `AppLayout.MenuToggle`. Extras: `bottomNav`, `collapseTo`, `asideTitle`, `asideFooter`, `onAsideOpenChange`, `onSidebarCollapsibleChange`.
 
 <Controls of={Stories.Playground} />
 
@@ -96,6 +97,18 @@ Variant → `sidebarVariant`, State → `sidebarCollapsible`, Aside → `aside` 
 
 </Section>
 
+<Section title="Bottom navigation" description="`bottomNav` takes a Tab Bar for the 3 to 5 main sections on a phone.">
+
+It shows only while the layout is mobile; on wide screens the sidebar does the same job. The Tab Bar floats over the page, and the page ends above it. The `footer` and toasts leave room for it too. Keep the sidebar for the rest of the sections: it stays behind the menu button.
+
+<Frame of={Stories.BottomNav} />
+
+Put a Bottom Action Bar last among the page's own elements, not inside a wrapper: it moves to the bottom of the screen, and its button stays above the Tab Bar.
+
+<Frame of={Stories.BottomNavWithAction} />
+
+</Section>
+
 <Section title="Header, aside, toolbar, footer" description="Optional slots around the scrolling content.">
 
 `navbar` takes `AppLayout.Header`: the sidebar trigger, breadcrumbs (`children`), `actions` and, when there is an `aside`, the aside trigger. `aside` (with `asideTitle`, `asideFooter`, `asideOpen`), `toolbar` and `footer` are optional slots. The toolbar and footer stay pinned; only the content scrolls.
@@ -115,6 +128,7 @@ Variant → `sidebarVariant`, State → `sidebarCollapsible`, Aside → `aside` 
 | Sidebar | `<nav aria-label="Main">` |
 | Header | `<header>` (banner) |
 | Content | `<main>`, the target of a "Skip to content" link |
+| Bottom nav | `<nav aria-label="Sections">`, from the Tab Bar |
 | Aside | `<aside aria-label="Details">` |
 
 </Section>

@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowsLeftRight, Bell, ChartLine, CreditCard, Gear, House, MagnifyingGlass, Question } from 'lucevias';
+import { expect, screen, waitFor } from 'storybook/test';
 import { Avatar } from '../Avatar/Avatar';
 import { Breadcrumbs } from '../Breadcrumbs/Breadcrumbs';
+import { BottomActionBar } from '../BottomActionBar/BottomActionBar';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { NavItem, Sidebar, SidebarGroup, SidebarProfile } from '../Sidebar/Sidebar';
 import { Surface } from '../Surface/Surface';
+import { TabBar, TabBarItem } from '../TabBar/TabBar';
+import { ToastRegion, toastQueue } from '../Toast/Toast';
 import { AppLayout, AppLayoutHeader } from './AppLayout';
 
 const sidebar = (
@@ -105,6 +109,7 @@ const meta = {
     asideOpen: { control: 'boolean' },
     toolbar: { control: false },
     footer: { control: false },
+    bottomNav: { control: false },
     aside: { control: false },
     sidebar: { control: false },
     navbar: { control: false },
@@ -147,6 +152,96 @@ export const Offcanvas: Story = { args: { sidebarCollapsible: 'offcanvas' } };
 export const Mobile: Story = {
   args: { sidebarCollapsible: 'mobile' },
   parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' } },
+};
+
+const tabBar = (
+  <TabBar>
+    <TabBarItem icon={<House />} href="#home" isSelected>
+      Home
+    </TabBarItem>
+    <TabBarItem icon={<CreditCard />} href="#cards">
+      Cards
+    </TabBarItem>
+    <TabBarItem icon={<ArrowsLeftRight />} href="#payments">
+      Payments
+    </TabBarItem>
+    <TabBarItem icon={<ChartLine />} href="#analytics">
+      Analytics
+    </TabBarItem>
+  </TabBar>
+);
+
+/** `bottomNav`: on a phone the Tab Bar floats over the page. On a wide screen only the sidebar shows. */
+export const BottomNav: Story = { ...Mobile, args: { sidebarCollapsible: 'mobile', bottomNav: tabBar } };
+
+const transfer = (
+  <>
+    <h1 className="font-heading text-h4 text-primary">Transfer</h1>
+    <p className="mt-4 text-p2 text-secondary">Check the details before you send the money.</p>
+    <BottomActionBar>
+      <Button size="lg">Send</Button>
+    </BottomActionBar>
+  </>
+);
+
+/** A Bottom Action Bar at the end of the page sits above the Tab Bar. */
+export const BottomNavWithAction: Story = { ...BottomNav, args: { ...BottomNav.args, children: transfer } };
+
+const boxOf = (el: Element | null) => (el as Element).getBoundingClientRect();
+
+/** Test-only: the end of the page scrolls clear of the Tab Bar. */
+export const BottomNavInteraction: Story = {
+  ...BottomNav,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, canvasElement }) => {
+    const scroller = canvas.getByLabelText('Page content');
+    const last = scroller.querySelector('.h-320');
+    await waitFor(() => {
+      scroller.scrollTop = scroller.scrollHeight;
+      expect(boxOf(last).bottom).toBeLessThanOrEqual(boxOf(canvasElement.querySelector('nav ul')).top);
+    });
+  },
+};
+
+/** Test-only: the action and a toast stay above the Tab Bar, and the bar reaches both edges of the screen. */
+export const BottomNavActionInteraction: Story = {
+  ...BottomNavWithAction,
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <>
+      <AppLayout {...args} />
+      <ToastRegion />
+    </>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const key = toastQueue.add({ title: 'Template saved' });
+    try {
+      const send = canvas.getByRole('button', { name: 'Send' });
+      const tabs = canvasElement.querySelector('nav ul');
+      const bar = canvasElement.querySelector('[data-bottom-action-bar]');
+      const toast = (await screen.findByText('Template saved')).closest('[role="alertdialog"]');
+      await waitFor(() => {
+        expect(boxOf(send).bottom).toBeLessThanOrEqual(boxOf(tabs).top);
+        expect(boxOf(toast).bottom).toBeLessThanOrEqual(boxOf(send).top);
+      });
+      const page = boxOf(canvas.getByRole('main'));
+      await expect(Math.abs(boxOf(bar).left - page.left)).toBeLessThan(1);
+      await expect(Math.abs(boxOf(bar).right - page.right)).toBeLessThan(1);
+      await expect(Math.abs(boxOf(bar).bottom - page.bottom)).toBeLessThan(1);
+    } finally {
+      toastQueue.close(key);
+    }
+  },
+};
+
+/** Test-only: a wide layout keeps the sidebar and leaves the Tab Bar out. */
+export const BottomNavWideInteraction: Story = {
+  args: { bottomNav: tabBar, footer: 'Last synced 2 minutes ago' },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    const wide = matchMedia('(min-width: 768px)').matches;
+    await expect(canvas.queryByRole('navigation', { name: 'Sections' }) === null).toBe(wide);
+  },
 };
 
 export const WithAsideToolbarFooter: Story = {
