@@ -65,3 +65,14 @@ export const DateFieldInteraction: Story = {
     await expect(day).toHaveAttribute('aria-valuenow', '16');
   },
 };
+
+/** The first segment, and only it, reads the helper text aloud. */
+export const DescriptionInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { description: 'As in your passport' },
+  play: async ({ canvas }) => {
+    const [first, ...others] = canvas.getAllByRole('spinbutton');
+    await expect(first).toHaveAccessibleDescription(/As in your passport/);
+    for (const segment of others) await expect(segment).not.toHaveAttribute('aria-describedby');
+  },
+};

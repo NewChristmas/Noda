@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import {
   Cell as AriaCell,
   Column as AriaColumn,
@@ -21,6 +30,7 @@ import { ArrowDown, ArrowUp, CaretUpDown } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
+import { ScrollBar } from '../Scroll/ScrollBar';
 import { cx } from '../../utils/cx';
 
 export type TableVariant = 'plain' | 'striped' | 'grouped';
@@ -58,6 +68,7 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'children
 
 const rowHeight: Record<TableSize, string> = { sm: 'h-40', md: 'h-48', lg: 'h-56' };
 const headHeight: Record<TableHeaderSize, string> = { default: 'h-44', compact: 'h-32' };
+const headPixels: Record<TableHeaderSize, number> = { default: 44, compact: 32 };
 const alignClass: Record<TableAlign, string> = { start: 'text-start', center: 'text-center', end: 'text-end' };
 const justify: Record<TableAlign, string> = { start: 'justify-start', center: 'justify-center', end: 'justify-end' };
 
@@ -73,16 +84,17 @@ const body = cx(
   '[&_thead>tr>th:last-child]:rounded-tr-[calc(var(--shape-table-container)-4px)]',
 );
 
-/** Tracks whether the scroller can still scroll sideways at each edge (drives the end fade and the pinned-column shadow). */
+/** Tracks whether the scroller can still scroll sideways at each edge (drives the end fade and the pinned-column shadow), and whether it scrolls down. */
 function useScrollX() {
   const ref = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ start: false, end: false });
+  const [edge, setEdge] = useState({ start: false, end: false, down: false });
   const measure = useCallback(() => {
     const el = ref.current;
     if (!el) return;
     const start = el.scrollLeft > 1;
     const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-    setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
+    const down = el.scrollHeight > el.clientHeight + 1;
+    setEdge((e) => (e.start === start && e.end === end && e.down === down ? e : { start, end, down }));
   }, []);
   useEffect(() => {
     measure();
@@ -95,6 +107,15 @@ function useScrollX() {
   }, [measure]);
   return { ref, edge, measure };
 }
+
+const never = () => () => {};
+/** True in Firefox, whose native scrollbar can't start its track under the header. */
+const useOwnBars = () =>
+  useSyncExternalStore(
+    never,
+    () => !CSS.supports('selector(::-webkit-scrollbar)'),
+    () => false,
+  );
 
 /** Figma Table: header, rows of typed cells, selection, sorting and a footer. Build it from `Table.Header`, `Table.Column`, `Table.Body`, `Table.Row` and `Table.Cell`. */
 export function Table({
@@ -119,40 +140,65 @@ export function Table({
       {children}
     </AriaTable>
   );
-  // With maxHeight the vertical scrollbar track starts under the sticky header (WebKit/Blink; elsewhere the native bar spans the full height).
   const { ref, edge, measure } = useScrollX();
+  // With maxHeight the vertical scrollbar starts under the sticky header. Chrome and Safari can do it with their native bar, Firefox gets the bars of Scroll.
+  const ownBars = useOwnBars() && maxHeight !== undefined;
+  const scroller = useCallback(() => ref.current, [ref]);
   // Fade the edge that has more to scroll to (the ScrollShadow technique); the start edge is left alone when pinned columns cover it.
   const fadeStart = edge.start && !pinSelection ? 'transparent' : 'black';
   const mask =
     edge.start || edge.end
       ? `linear-gradient(to right, ${fadeStart}, black 40px, black calc(100% - 40px), ${edge.end ? 'transparent' : 'black'})`
       : undefined;
-  // While the table scrolls sideways, pb-12 keeps the sideways scrollbar below the last row, off the rounded corners of the body card. The Firefox rule styles its bar (it cannot start the vertical track under the header).
-  const scroll = `group/scroll overflow-auto [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-color:var(--border-color-strong)_transparent] [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-width:thin] ${minWidth && (edge.start || edge.end) ? 'pb-12' : ''} ${maxHeight ? `[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong) ${header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44'}` : ''}`;
+  // While the table scrolls sideways, pb-12 keeps the sideways scrollbar below the last row, off the rounded corners of the body card. The Firefox rule styles its native bar, used without maxHeight.
+  const scroll = cx(
+    'group/scroll overflow-auto',
+    ownBars
+      ? cx('min-h-0 [scrollbar-width:none]', edge.down && 'me-10', (edge.start || edge.end) && 'mb-10')
+      : '[@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-color:var(--border-color-strong)_transparent] [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-width:thin]',
+    minWidth && (edge.start || edge.end) && 'pb-12',
+    maxHeight &&
+      cx(
+        '[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong)',
+        header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44',
+      ),
+  );
   return (
     <TableContext.Provider value={{ size, header, pinSelection }}>
       <div className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
-        {isResizable ? (
-          <ResizableTableContainer
-            ref={ref}
-            onScroll={measure}
-            data-scrolled-x={edge.start || undefined}
-            className={scroll}
-            style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}
-          >
-            {table}
-          </ResizableTableContainer>
-        ) : (
-          <div
-            ref={ref}
-            onScroll={measure}
-            data-scrolled-x={edge.start || undefined}
-            className={scroll}
-            style={{ maxHeight, maskImage: mask, WebkitMaskImage: mask }}
-          >
-            {table}
-          </div>
-        )}
+        {/* The box around the bars has the max height, so they count towards it like native ones. */}
+        <div
+          className={ownBars ? 'relative flex flex-col [--scrollbar-thumb:var(--border-color-strong)]' : 'contents'}
+          style={ownBars ? { maxHeight } : undefined}
+        >
+          {isResizable ? (
+            <ResizableTableContainer
+              ref={ref}
+              onScroll={measure}
+              data-scrolled-x={edge.start || undefined}
+              className={scroll}
+              style={{ maxHeight: ownBars ? undefined : maxHeight, maskImage: mask, WebkitMaskImage: mask }}
+            >
+              {table}
+            </ResizableTableContainer>
+          ) : (
+            <div
+              ref={ref}
+              onScroll={measure}
+              data-scrolled-x={edge.start || undefined}
+              className={scroll}
+              style={{ maxHeight: ownBars ? undefined : maxHeight, maskImage: mask, WebkitMaskImage: mask }}
+            >
+              {table}
+            </div>
+          )}
+          {ownBars && (
+            <>
+              <ScrollBar scroller={scroller} orientation="vertical" start={headPixels[header]} />
+              <ScrollBar scroller={scroller} orientation="horizontal" />
+            </>
+          )}
+        </div>
         {footer}
       </div>
     </TableContext.Provider>
