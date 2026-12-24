@@ -30,7 +30,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run test:${{ matrix.browser }} -- --shard=${{ matrix.shard }}/3
+      # About one Firefox start in seventy crashes on a bug in Firefox itself: MOZ_RELEASE_ASSERT(!ModuleIsLinked(module)) in its
+      # module loader. Only that crash gets a second run. A failed test fails the job at once.
+      - name: Run the stories
+        shell: bash
+        run: |
+          run() { npm run test:${{ matrix.browser }} -- --shard=${{ matrix.shard }}/3 2>&1 | tee run.log; }
+          run && exit
+          if grep -q 'page crashed while running tests' run.log && ! grep -qE 'Tests .*failed|Test Files .*failed' run.log; then
+            echo "::warning::${{ matrix.browser }} crashed, no test failed. Running this part again."
+            run
+          else
+            exit 1
+          fi
 
   # One name for the branch rules, whatever the matrix above looks like. It always runs: GitHub counts a skipped job as passed.
   browsers:
