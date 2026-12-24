@@ -451,7 +451,7 @@ const actionColumns: DataGridColumn<Payment>[] = [
     id: 'receipt',
     header: 'Receipt',
     cell: (p) => (
-      <a className="text-link-default" href="#receipt">
+      <a className="underline" href="#receipt">
         Receipt {p.id}
       </a>
     ),
