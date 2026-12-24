@@ -244,7 +244,7 @@ Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stor
 
 **Colors or radii don't change.** `data-theme` and `data-shape` must be on `<html>` or an ancestor of the components — overlays render in a portal at the end of `<body>`.
 
-**Tooltips throw "useContext must be used within GlobalTooltipProvider".** Wrap the app in `TooltipProvider`.
+**Tooltips throw "Tooltip needs a TooltipProvider".** Wrap the app in `TooltipProvider`.
 
 **The map is blank.** Call `setWorkerUrl()` and import the map engine's stylesheet in your app (see the Map docs).
 
