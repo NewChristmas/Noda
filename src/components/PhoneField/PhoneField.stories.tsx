@@ -75,6 +75,8 @@ export const PhoneFieldInteraction: Story = {
     await userEvent.type(await screen.findByRole('searchbox', { name: 'Search country' }), 'Armenia');
     await userEvent.click(await screen.findByRole('option', { name: /Armenia/ }));
     await waitFor(() => expect(c.getByRole('button', { name: /Country: Armenia, \+374/ })).toBeInTheDocument());
+    // The accessibility check runs next: let the closing popover go first.
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Country' })).not.toBeInTheDocument());
   },
 };
 

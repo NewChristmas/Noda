@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { flagLoaders } from './flags';
 
-// Lazy on purpose: every flag is its own chunk (4.8 MB in all). Plain string modules, so any bundler can load them.
+// Lazy on purpose: every flag is its own chunk (0.8 MB in all). Plain string modules, so any bundler can load them.
 // Shown through <img>, so ids inside SVGs never clash.
 const cache = new Map<string, string>();
 const listeners = new Set<() => void>();

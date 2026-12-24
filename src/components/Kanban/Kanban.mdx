@@ -29,6 +29,7 @@ import * as Stories from './Kanban.stories';
   ['Focus ring', 'border/focus', 'On the card, keyboard focus only'],
   ['Card title', 'text/primary', 'Medium; size depends on `size`'],
   ['Label and meta', 'text/secondary', 'Paragraph/C1'],
+  ['Card count', ['text/tertiary', 'text/secondary', 'accent 600'], '`plain` · `tinted` neutral · `tinted` with a color'],
   ['Drop indicator', ['bg/accent-subtle', 'border/accent'], 'Dashed outline, 64 px high where the card will land'],
   ['Empty column', 'border/primary', 'Dashed outline; “No tasks yet” in `text/secondary`'],
 ]} />
@@ -154,6 +155,7 @@ Pass `onAddCard` to show a “New task” button under each column and an add ac
   { fg: 'text/secondary', bg: 'bg/primary' },
   { fg: 'text/primary', bg: 'bg/secondary' },
   { fg: 'text/primary', bg: 'bg/accent-subtle' },
+  { fg: 'text/secondary', bg: 'bg/tertiary' },
 ]} />
 
 </Section>

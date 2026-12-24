@@ -70,7 +70,7 @@ const cards: Record<KanbanSize, { root: string; title: string }> = {
   lg: { root: 'gap-12 p-16 rounded-(--shape-kanban-card-container-lg)', title: 'text-p1' },
 };
 const colors: Record<KanbanColor, { dot: string; pill: string; count: string; tint: string }> = {
-  neutral: { dot: 'bg-strong', pill: 'bg-tertiary text-primary', count: 'text-tertiary', tint: 'bg-secondary' },
+  neutral: { dot: 'bg-strong', pill: 'bg-tertiary text-primary', count: 'text-secondary', tint: 'bg-secondary' },
   blue: {
     dot: 'bg-accent-blue-500',
     pill: 'bg-accent-blue-100 text-accent-blue-800',
