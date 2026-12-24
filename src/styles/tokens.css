@@ -141,7 +141,7 @@
   --text-color-status-info: var(--noda-blue-600);
   --text-color-status-success: var(--noda-green-600);
   --text-color-status-warning: var(--noda-yellow-600);
-  --text-color-status-danger: var(--noda-red-500);
+  --text-color-status-danger: var(--noda-red-600);
   --text-color-status-inverse-success: var(--noda-green-400);
   --text-color-status-inverse-warning: var(--noda-yellow-400);
   --text-color-status-inverse-danger: var(--noda-red-400);
