@@ -37,7 +37,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/foundations/` | Docs pages for colors, type, spacing, shape, elevation and motion. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
 | `scripts/ai-docs.mjs` | Writes the documentation for AI assistants (`llms.txt`, a file per component, `components.json`) into `dist/`. |
-| `visual/` | Screenshot tests of every story, light and dark. |
+| `visual/` | Screenshot tests of every story, light and dark. The screenshots themselves are not committed. |
 | `.changeset/` | One note per change, collected into the release notes. |
 
 ## Anatomy of a component
@@ -109,6 +109,17 @@ Rules:
   ```
 
 - **State styles use data attributes** that React Aria sets: `data-hovered:`, `data-pressed:`, `data-selected:`, `data-disabled:`, `data-focus-visible:focus-ring`.
+- **Start and end, not left and right.** New code names sides by the reading direction, so a right-to-left language later won't need a rewrite. Right-to-left itself is not supported before 1.0, and older code still has left and right: change it only in lines you edit anyway.
+
+  | Instead of | Write |
+  |---|---|
+  | `ml-8`, `mr-8`, `pl-8`, `pr-8` | `ms-8`, `me-8`, `ps-8`, `pe-8` |
+  | `left-0`, `right-0` | `inset-s-0`, `inset-e-0` (`start-0` and `end-0` in older code are the same) |
+  | `text-left`, `text-right` | `text-start`, `text-end` |
+  | `border-l`, `border-r` | `border-s`, `border-e` |
+  | `rounded-l-8`, `rounded-r-8` | `rounded-s-8`, `rounded-e-8` |
+
+  Left and right stay where the side is physical: a position measured from the pointer or a swipe, a chart axis, `left-1/2 -translate-x-1/2` for centering.
 - **Themes and shapes** come from `data-theme` and `data-shape` on an ancestor. Components never read the theme in JavaScript.
 - **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. Selected states use `accent-muted`.
 
