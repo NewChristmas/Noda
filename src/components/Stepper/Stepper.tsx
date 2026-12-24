@@ -1,12 +1,15 @@
-import { Children, createContext, useContext, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, type ReactElement, type ReactNode } from 'react';
 import { Button, Link } from 'react-aria-components';
 import { Check, ExclamationMark } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
+import { cx } from '../../utils/cx';
+import { flatten } from '../../utils/label';
 import { useTight } from '../../utils/useTight';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 export type StepperSize = 'sm' | 'md' | 'lg';
 export type StepperType = 'number' | 'bullet';
+export type StepperVariant = 'full' | 'compact';
 export type StepStatus = 'complete' | 'current' | 'upcoming' | 'error';
 
 const Context = createContext<{ orientation: StepperOrientation; size: StepperSize; type: StepperType }>({
@@ -16,6 +19,8 @@ const Context = createContext<{ orientation: StepperOrientation; size: StepperSi
 });
 
 export interface StepperProps {
+  /** `full` names every step. `compact` is for a phone: the current step, “Step 2 of 5” and a bar per step. */
+  variant?: StepperVariant;
   /** Figma "Orientation". Use vertical below 600 px or for long labels. A horizontal stepper that does not fit turns vertical. */
   orientation?: StepperOrientation;
   /** Figma "Size": indicator 24, 32 or 40 px. */
@@ -29,8 +34,66 @@ export interface StepperProps {
   className?: string;
 }
 
+const bars: Record<StepperSize, string> = { sm: 'h-4', md: 'h-4', lg: 'h-6' };
+const barTone: Record<StepStatus, string> = {
+  complete: 'bg-accent',
+  current: 'bg-accent',
+  upcoming: 'bg-tertiary',
+  error: 'bg-status-danger',
+};
+
+function CompactStepper({ size = 'md', className, children, 'aria-label': label }: StepperProps) {
+  const t = useMessages();
+  const steps = flatten(children).filter((c): c is ReactElement<StepProps> => isValidElement(c));
+  // The step to look at: the current one, else the one with an error, else the last completed.
+  const find = (status: StepStatus) => steps.findIndex((s) => (s.props.status ?? 'upcoming') === status);
+  const done = steps.filter((s) => s.props.status === 'complete').length;
+  const index = [find('current'), find('error'), Math.max(done - 1, 0)].find((i) => i >= 0) ?? 0;
+  const shown = steps[index]?.props;
+  if (!shown) return null;
+  return (
+    <div className={cx('flex w-full flex-col gap-8', className)}>
+      {/* The list below says the same to a screen reader. */}
+      <div aria-hidden className={cx('flex items-baseline gap-12', size === 'lg' ? 'text-p1' : 'text-p2')}>
+        <span className={cx('min-w-0 flex-1 truncate font-medium', titleTone[shown.status ?? 'upcoming'])}>
+          {shown.title}
+        </span>
+        <span className="shrink-0 text-p3 text-secondary tabular-nums">
+          {t('stepper.stepOf', { index: index + 1, total: steps.length })}
+        </span>
+      </div>
+      <ol aria-label={label} className="flex gap-4">
+        {steps.map(({ props: step }, i) => {
+          const status = step.status ?? 'upcoming';
+          const state = statusText[status];
+          return (
+            <li
+              key={i}
+              aria-current={status === 'current' ? 'step' : undefined}
+              className={cx(
+                'relative min-w-0 flex-1 rounded-full transition-colors duration-(--duration-slow) ease-standard motion-reduce:transition-none',
+                bars[size],
+                barTone[status],
+              )}
+            >
+              <span className="sr-only">
+                {step.title}
+                {state && `, ${t(state)}`}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 /** Progress through an ordered flow. */
-export function Stepper({
+export function Stepper({ variant = 'full', ...props }: StepperProps) {
+  return variant === 'compact' ? <CompactStepper {...props} /> : <FullStepper {...props} />;
+}
+
+function FullStepper({
   orientation: preferred = 'horizontal',
   size = 'md',
   type = 'number',

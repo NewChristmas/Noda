@@ -496,6 +496,10 @@ export const ru: Messages = {
   'slider.maximum': 'Максимум',
   'slider.minimum': 'Минимум',
 
+  'socialButton.continue': 'Продолжить с {name}',
+  'socialButton.signIn': 'Войти через {name}',
+  'socialButton.signUp': 'Зарегистрироваться через {name}',
+
   'stackTrace.failed': 'Ошибка: {error}',
   'stackTrace.frames': 'Кадры фреймворка',
   'stackTrace.frameworkCount': {
@@ -506,6 +510,8 @@ export const ru: Messages = {
   },
   'stackTrace.in': '{function} в {file}',
   'stackTrace.label': 'Трассировка стека',
+
+  'stepper.stepOf': 'Шаг {index} из {total}',
 
   'tabBar.label': 'Разделы',
 

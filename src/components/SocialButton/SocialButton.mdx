@@ -1,0 +1,119 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './SocialButton.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Social Button"
+  description="Signs a person in with an account they already have: Apple, Google, Facebook, Microsoft, GitHub or X."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="The button follows the theme; the mark keeps the colours its owner requires.">
+
+<TokenTable rows={[
+  ['outline', ['bg/primary', 'border/strong', 'text/primary'], 'Hover border/strong-hover, state layer on hover and pressed'],
+  ['solid', ['bg/inverse', 'text/inverse'], 'Black in the light theme, white in the dark one; 90% opacity on hover, 80% pressed'],
+  ['Mark', '—', 'Google, Microsoft and Facebook in their own colours; Apple, GitHub and X in the colour of the text'],
+  ['Focus ring', 'border/focus', '2 px ring with a 2 px bg/primary gap, on keyboard focus only'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The same heights and corners as Button, so both line up in one column.">
+
+<MeasureTable rows={[
+  ['Height', '—', 'md 40 px · lg 48 px'],
+  ['Padding x', ['spacing/16', 'spacing/20'], 'md · lg; 4 px less on the side of the mark'],
+  ['Mark', '—', '20 px'],
+  ['Gap', 'spacing/8', 'Between the mark and the words'],
+  ['Icon only', '—', 'A square as wide as it is high'],
+  ['Corner radius', 'shape/button/container', 'radius/16 in the default shape mode; follows `data-shape`'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+`provider` sets the mark and the name, `action` the words, `variant` the look, `isIconOnly` leaves only the mark. Social Button also accepts the standard `Button` props, such as `onPress` and `isPending`.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use" description="On the sign-in and sign-up screens, next to your own form.">
+
+- Offer only the providers your users have. Two or three are enough.
+- Show the same providers in the same order on sign-in and sign-up, so people find the one they used before.
+- The button does not sign in by itself: start the provider’s own flow in `onPress`.
+
+<Frame of={Stories.Providers} />
+
+</Section>
+
+<Section title="One variant for all" description="Providers ask to be no less visible than the ones beside them.">
+
+Give every button on the screen the same `variant`, `size` and width. Use `outline` when your own main button is on the screen too, and `solid` when signing in with a provider is the main way.
+
+<Frame of={Stories.Solid} />
+
+</Section>
+
+<Section title="Icon only" description="Three or more providers in one row.">
+
+Write the way in next to the row, for example “Or sign in with”. The full words stay as the accessible name.
+
+<Frame of={Stories.IconOnly} />
+
+</Section>
+
+<Section title="Waiting" description="The provider’s window can stay open for a while.">
+
+Set `isPending` on the pressed button and `isDisabled` on the others until the person comes back.
+
+<Frame of={Stories.Pending} />
+
+</Section>
+
+<Section title="Rules of the providers">
+
+- Do not change the words: providers allow “Continue with”, “Sign in with” and “Sign up with”. Translations are fine.
+- Do not recolour or stretch the marks, and do not use a mark for anything but signing in.
+- Rules change. Check the provider’s current ones before a release; an app in an app store may have to use the provider’s own button.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Moves focus to the button'],
+  ['Enter / Space', 'Presses the button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The words are the name of the button, also when only the mark is shown.
+- The mark is `aria-hidden`.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
