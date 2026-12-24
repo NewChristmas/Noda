@@ -38,6 +38,7 @@ import { Stepper } from './Stepper';
   ['Indicator', '—', 'sm 24 px · md 32 px · lg 40 px'],
   ['Connector', '—', '2 px; drawn between steps and hidden after the last'],
   ['Gap', ['spacing/8', 'spacing/12'], 'Between indicator and text: horizontal · vertical'],
+  ['Compact bars', 'spacing/4', 'sm and md 4 px high · lg 6 px, 4 px apart'],
   ['Line gap', 'spacing/12', 'Horizontal: from the text to the line and from the line to the next step'],
 ]} />
 
@@ -45,7 +46,7 @@ import { Stepper } from './Stepper';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Orientation → `orientation`, Size → `size`, Type → `type`, Step Status → `status`, Title → `title`, Description → `description`; Connector is drawn between steps and hidden after the last. Added: `href`, `onPress`, `aria-label`.
+Orientation → `orientation`, Size → `size`, Type → `type`, Step Status → `status`, Title → `title`, Description → `description`; Connector is drawn between steps and hidden after the last. Added: `variant`, `href`, `onPress`, `aria-label`.
 
 <Controls of={Stories.Playground} />
 
@@ -72,6 +73,14 @@ The indicator is 24 px (`sm`), 32 (`md`) or 40 (`lg`).
 <Frame of={Stories.Sizes} />
 
 <Frame of={Stories.Bullets} />
+
+</Section>
+
+<Section title="Compact for phones" description="The compact variant shows the current step, its number and a bar per step.">
+
+Use it in a full-screen flow on a phone, where the names of all the steps do not fit. A bar fills when its step is complete or current. Steps are not clickable in this variant: give the screen a “Back” button. `orientation` and `type` do not apply.
+
+<Frame of={Stories.Compact} />
 
 </Section>
 
@@ -119,6 +128,7 @@ Give a step `href` or `onPress` to make its title a link or button.
 
 - An ordered list (`aria-label`, for example “Checkout steps”). The current step has `aria-current="step"`.
 - Complete and error steps add visually hidden “Completed” or “Error” text; the indicator is `aria-hidden`.
+- The compact variant is the same list: every step is read with its name and status.
 - Clickable steps are a real link or button inside the list item.
 
 </Section>

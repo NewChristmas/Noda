@@ -5,8 +5,9 @@ import { Stepper } from './Stepper';
 const meta = {
   title: 'Navigation/Stepper',
   component: Stepper,
-  args: { orientation: 'horizontal', size: 'md', type: 'number', 'aria-label': 'Checkout steps' },
+  args: { variant: 'full', orientation: 'horizontal', size: 'md', type: 'number', 'aria-label': 'Checkout steps' },
   argTypes: {
+    variant: { control: 'inline-radio', options: ['full', 'compact'] },
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     type: { control: 'inline-radio', options: ['number', 'bullet'] },
@@ -72,6 +73,37 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+/** On a phone: the current step, its number and a bar per step. */
+export const Compact: Story = {
+  render: () => (
+    <div className="max-w-360">
+      <Stepper variant="compact" aria-label="Sign-up steps">
+        <Stepper.Step status="complete" title="Account" />
+        <Stepper.Step status="current" title="Phone number" />
+        <Stepper.Step status="upcoming" title="Passcode" />
+        <Stepper.Step status="upcoming" title="Face ID" />
+      </Stepper>
+    </div>
+  ),
+};
+
+/** The compact list still names every step for a screen reader. */
+export const CompactInteraction: Story = {
+  ...Compact,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Step 2 of 4')).toBeVisible();
+    const steps = within(canvas.getByRole('list', { name: 'Sign-up steps' })).getAllByRole('listitem');
+    await expect(steps.map((s) => s.textContent)).toEqual([
+      'Account, Completed',
+      'Phone number',
+      'Passcode',
+      'Face ID',
+    ]);
+    await expect(steps[1]).toHaveAttribute('aria-current', 'step');
+  },
 };
 
 export const WithError: Story = {

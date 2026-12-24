@@ -17,6 +17,19 @@ export const EdgeCases: StoryObj<typeof meta> = {
         <Stepper.Step status="error" title={long.word} description={long.text} />
         <Stepper.Step status="upcoming" title={long.label} />
       </Stepper>
+      <Stepper aria-label="Compact" variant="compact">
+        <Stepper.Step status="complete" title="Address" />
+        <Stepper.Step status="error" title={long.label} />
+      </Stepper>
+      <Stepper aria-label="Compact, all done" variant="compact" size="lg">
+        <Stepper.Step status="complete" title="Address" />
+        <Stepper.Step status="complete" title={long.word} />
+      </Stepper>
+      <Stepper aria-label="Compact, not started" variant="compact" size="sm">
+        {Array.from({ length: 12 }, (_, i) => (
+          <Stepper.Step key={i} title={`Step ${i + 1}`} />
+        ))}
+      </Stepper>
     </Edge>
   ),
 };

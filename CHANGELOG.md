@@ -1,5 +1,28 @@
 # noda-ui
 
+## 0.6.0
+
+### Minor Changes
+
+- decdb08: Two new animated components. Gradient Background is a calm, slowly moving colour backdrop for hero sections and call-to-action blocks, with the Lagoon, Iris, Apricot and Floor palettes and `speed`, `intensity` and `fade`. Voice Orb is the face of a voice assistant: a sphere of dots that breathes, catches sound, turns into a spinning ring while thinking and ripples when it speaks, with `level`, `label` and `onPress`.
+- c4daf20: Optical corrections: things that measured even now also look even.
+  
+  - Button, Toggle Button, Tabs, Chip and the chips of Prompt Suggestion: 4 px less padding on the icon side.
+  - Trend Chip: the arrow side is tighter than the text side in every size; without the arrow both sides are equal.
+  - FAB: an extended button gets 4 px more after the label.
+  - Table and Data Grid: the selection checkbox sits in the middle of the row (it was 2 px high).
+  - Avatar: initials of the sizes 56 and 72 are centred.
+  - Badge: `soft` `accent` stays visible on a selected row and on a dark card.
+  - Small text (9, 10 and 12 px) has a little more letter spacing.
+
+### Patch Changes
+
+- 0728462: Animated backgrounds go easier on weak phones. A new `quality` prop on every background (`auto` by default) starts lighter on devices with little memory, 2 or fewer cores or data saving on, and when frames slow down renders at a lower resolution, then at 30 frames per second. `low` starts there, `high` keeps full quality.
+- d49cd64: Select, Combo Box, Cascader, Phone Field, Model Selector, Cell and Prompt Input: the caret turns over smoothly while the list is open. The new utility `caret-turn` does the same for a caret in your own button, such as the trigger of a Dropdown.
+- de06546: Filter Bar: the caret of a filter turns over while its list is open, and the space after it is tighter.
+- b7e6d6d: Kanban: the card count in a neutral column of the `tinted` board is darker in the light theme, so it meets the 4.5 : 1 contrast norm.
+- b7e6d6d: Phone Field and Currency Select: flags are much lighter. No flag is over 20 KB now (Peru was 648 KB, the Dominican Republic 508 KB), and all of them together went from 4.4 MB to 0.8 MB. They look the same. The unpacked package is less than half its former size.
+
 ## 0.5.0
 
 ### Minor Changes
