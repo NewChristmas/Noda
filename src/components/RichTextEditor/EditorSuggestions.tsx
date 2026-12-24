@@ -1,9 +1,10 @@
 /** Slash commands: the suggestion items, their menu and the editor extension that opens it. */
-import { useMessages } from '../LocaleProvider/useMessages';
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Extension, type ChainedCommands } from '@tiptap/react';
-import Suggestion from '@tiptap/suggestion';
+import Suggestion, { type SuggestionMount, type SuggestionProps } from '@tiptap/suggestion';
 import { CodeBlock, ListBullets, ListNumbers, TextH, TextHOne, TextHTwo, TextIndent } from 'lucevias';
+import { useMessages } from '../LocaleProvider/useMessages';
 import type { Translate } from '../../locales/types';
 
 export interface SuggestionItem {
@@ -148,8 +149,22 @@ export function SuggestionMenu({
 export interface SlashState {
   items: SuggestionItem[];
   index: number;
-  rect: DOMRect | null;
   command: (item: SuggestionItem) => void;
+  /** Keeps an element next to the "/" while the page scrolls or resizes; returns the clean-up. */
+  mount: SuggestionMount;
+}
+
+/** The open command menu. It follows the "/", opens upwards when there is no room below and closes on a press outside. */
+export function SlashMenu({ state }: { state: SlashState }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { mount } = state;
+  useLayoutEffect(() => (ref.current ? mount(ref.current) : undefined), [mount]);
+  return createPortal(
+    <div ref={ref} className="fixed top-0 left-0 z-50">
+      <SuggestionMenu items={state.items} selectedIndex={state.index} onSelect={state.command} />
+    </div>,
+    document.body,
+  );
 }
 
 // Typing "/" opens the menu; the Suggestion plugin owns the query, this extension only mirrors its state into React.
@@ -163,15 +178,19 @@ export const Slash = Extension.create<{ items: () => SuggestionItem[]; onChange:
       cur = s;
       onChange(s);
     };
+    const show = ({ items, command, mount }: SuggestionProps<SuggestionItem, SuggestionItem>) =>
+      set({ items, index: 0, command, mount });
     return [
       Suggestion<SuggestionItem, SuggestionItem>({
         editor: this.editor,
         char: '/',
+        offset: { mainAxis: 8 },
+        floatingUi: { strategy: 'fixed' },
         items: ({ query }) => items().filter((i) => i.label.toLowerCase().includes(query.toLowerCase())),
         command: ({ editor, range, props }) => props.run(editor.chain().focus().deleteRange(range)).run(),
         render: () => ({
-          onStart: (p) => set({ items: p.items, index: 0, rect: p.clientRect?.() ?? null, command: p.command }),
-          onUpdate: (p) => set({ items: p.items, index: 0, rect: p.clientRect?.() ?? null, command: p.command }),
+          onStart: show,
+          onUpdate: show,
           onKeyDown: ({ event }) => {
             if (!cur) return false;
             const n = cur.items.length;

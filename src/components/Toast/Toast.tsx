@@ -1,4 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { CheckCircle, Info, Warning, WarningCircle } from 'lucevias';
 import {
   Button as AriaButton,
@@ -14,6 +24,7 @@ import { CloseButton } from '../CloseButton/CloseButton';
 import { Spinner } from '../Spinner/Spinner';
 import { useBottomInset } from '../../utils/bottomBar';
 import { cx } from '../../utils/cx';
+import { LeavingQueue } from './leavingToasts';
 
 export type ToastType = 'default' | 'success' | 'warning' | 'danger' | 'loading';
 export type ToastVariant = 'surface' | 'inverse';
@@ -89,25 +100,33 @@ const MARGIN = 16;
 const GAP = 8;
 const PEEK = 10;
 
+// A closed toast fades out and slides back down; with reduced motion it only fades. `LeavingQueue` removes it afterwards.
+const leavingMotion =
+  'pointer-events-none opacity-0! duration-(--duration-medium) ease-exit transition-[translate,scale,opacity] motion-reduce:transition-opacity';
+
 /** One toast in the collapsed stack. Reports its height so the expanded offsets are exact. */
 function StackItem({
   id,
-  index,
   count,
-  offset,
-  front,
+  isLeaving,
   onHeight,
   children,
+  ...place
 }: {
   id: string;
   index: number;
   count: number;
   offset: number;
-  front: boolean;
+  isLeaving: boolean;
   onHeight: (id: string, h: number) => void;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  // A leaving toast stays where it was while the others take its place.
+  const last = useRef(place);
+  if (!isLeaving) last.current = place;
+  const { index, offset } = last.current;
+  const front = index === 0;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -120,15 +139,18 @@ function StackItem({
       ref={ref}
       style={
         {
-          zIndex: count - index,
-          '--yc': `${-index * PEEK}px`,
+          // A leaving toast fades out above the one that takes its place.
+          zIndex: 2 * (count - index) + (isLeaving ? 1 : 0),
+          '--yc': `calc(${-index * PEEK}px + var(--leave, 0px))`,
           '--sc': 1 - index * 0.05,
-          '--ye': `${-offset}px`,
+          '--ye': `calc(${-offset}px + var(--leave, 0px))`,
         } as CSSProperties
       }
       className={cx(
         'absolute inset-x-0 bottom-0 origin-bottom translate-y-(--yc) scale-(--sc)',
-        'transition-[translate,scale,opacity] duration-(--duration-slow) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
+        isLeaving
+          ? cx(leavingMotion, '[--leave:16px] motion-reduce:[--leave:0px]')
+          : 'transition-[translate,scale,opacity] duration-(--duration-slow) ease-enter starting:translate-y-16 starting:opacity-0 motion-reduce:transition-none',
         // Expanded = region hovered or focus inside. Class names are written out in full so Tailwind can see them.
         "before:absolute before:inset-x-0 before:top-full before:h-8 before:content-['']",
         'group-data-hovered/region:translate-y-(--ye) group-data-hovered/region:scale-100 group-has-focus-visible/region:translate-y-(--ye) group-has-focus-visible/region:scale-100',
@@ -164,13 +186,17 @@ export function ToastRegion({
   const label = labelProp ?? translate('toast.region');
   const [heights, setHeights] = useState<Record<string, number>>({});
   const setHeight = (id: string, h: number) => setHeights((p) => (p[id] === h ? p : { ...p, [id]: h }));
-  const visible = queue.visibleToasts;
-  const front = heights[visible[0]?.key] ?? 58;
+  const shown = useMemo(() => new LeavingQueue(queue), [queue]);
+  const subscribe = useCallback((fn: () => void) => shown.subscribe(fn), [shown]);
+  const getToasts = () => shown.visibleToasts;
+  const toasts = useSyncExternalStore(subscribe, getToasts, getToasts);
+  const visible = toasts.filter((t) => !shown.isLeaving(t.key));
+  const front = heights[(visible[0] ?? toasts[0])?.key] ?? 58;
   const region = useRef<HTMLDivElement>(null);
-  const inset = Math.max(bottomOffset, useBottomInset(region, visible.length > 0, MARGIN + front));
+  const inset = Math.max(bottomOffset, useBottomInset(region, toasts.length > 0, MARGIN + front));
   return (
     <AriaToastRegion
-      queue={queue}
+      queue={shown}
       aria-label={label}
       ref={region}
       style={
@@ -183,6 +209,7 @@ export function ToastRegion({
       className={`group/region fixed bottom-(--toast-bottom) left-1/2 z-[1000] w-[min(360px,calc(100vw-32px))] -translate-x-1/2 outline-none md:right-16 md:left-auto md:translate-x-0 ${stacked ? '' : 'flex flex-col gap-8'} ${className}`}
     >
       {({ toast: t }) => {
+        const isLeaving = shown.isLeaving(t.key);
         const index = visible.findIndex((x) => x.key === t.key);
         const offset = visible.slice(0, index).reduce((sum, x) => sum + (heights[x.key] ?? 58) + GAP, 0);
         const wrap = (node: ReactElement): ReactElement =>
@@ -192,7 +219,7 @@ export function ToastRegion({
               index={index}
               count={visible.length}
               offset={offset}
-              front={index === 0}
+              isLeaving={isLeaving}
               onHeight={setHeight}
             >
               {node}
@@ -220,7 +247,9 @@ export function ToastRegion({
               inverse
                 ? 'bg-inverse text-inverse'
                 : 'bg-overlay text-primary dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
-              'transition-[opacity,translate] duration-(--duration-slow) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
+              isLeaving && !stacked
+                ? cx(leavingMotion, 'translate-y-8 motion-reduce:translate-y-0')
+                : 'transition-[opacity,translate] duration-(--duration-slow) ease-enter starting:translate-y-8 starting:opacity-0 motion-reduce:transition-none',
               'data-focus-visible:focus-ring',
             )}
           >
@@ -245,6 +274,7 @@ export function ToastRegion({
             {action && (
               <AriaButton
                 onPress={() => {
+                  if (isLeaving) return;
                   action.onPress?.();
                   queue.close(t.key);
                 }}

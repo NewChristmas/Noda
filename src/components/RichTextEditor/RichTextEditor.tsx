@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 import { TextField as AriaTextField } from 'react-aria-components';
 import { EditorContent, EditorContext, useEditor, useEditorState, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -12,7 +11,14 @@ import { cx } from '../../utils/cx';
 import { EditorCtx } from './editorCommands';
 import { LinkPopover, RteToolbar } from './EditorToolbar';
 import { BubbleMenu, FloatingMenu } from './EditorMenus';
-import { type SuggestionItem, localizedItems, SuggestionMenu, type SlashState, Slash } from './EditorSuggestions';
+import {
+  type SuggestionItem,
+  localizedItems,
+  SuggestionMenu,
+  type SlashState,
+  Slash,
+  SlashMenu,
+} from './EditorSuggestions';
 
 export type { LinkPopoverProps } from './EditorToolbar';
 export type { SuggestionItem, SuggestionMenuProps } from './EditorSuggestions';
@@ -227,13 +233,7 @@ function RichTextEditorRoot({
           </div>
           {editor && bubbleMenu && editable && <BubbleMenu editor={editor} />}
           {editor && floatingMenu && editable && <FloatingMenu editor={editor} />}
-          {slash?.rect &&
-            createPortal(
-              <div style={{ position: 'fixed', left: slash.rect.left, top: slash.rect.bottom + 8 }} className="z-50">
-                <SuggestionMenu items={slash.items} selectedIndex={slash.index} onSelect={slash.command} />
-              </div>,
-              document.body,
-            )}
+          {slash && <SlashMenu state={slash} />}
           {description && <HelperText size="sm">{description}</HelperText>}
           <HelperText type="error" size="sm">
             {errorMessage}

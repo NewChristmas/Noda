@@ -6,7 +6,7 @@ import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableProps } from './Table';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 interface Tx {
   id: string;
@@ -342,6 +342,23 @@ export const StickyHeader: Story = {
   render: (args) => (
     <Demo {...args} rows={[...transactions, ...transactions.map((t) => ({ ...t, id: `${t.id}2` }))]} maxHeight={220} />
   ),
+};
+
+/** Firefox can't start its native scrollbar under the header, so there the table draws the bar itself. */
+export const StickyHeaderBarInteraction: Story = {
+  ...StickyHeader,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const scroller = within(canvasElement).getByRole('grid').parentElement as HTMLElement;
+    const header = within(canvasElement).getAllByRole('columnheader')[0];
+    const bar = scroller.parentElement?.querySelector(':scope > [aria-hidden]');
+    if (CSS.supports('selector(::-webkit-scrollbar)')) return expect(bar).toBeNull();
+    const top = () => bar?.firstElementChild?.getBoundingClientRect().top ?? 0;
+    const start = top();
+    await expect(start).toBeGreaterThanOrEqual(header.getBoundingClientRect().bottom);
+    scroller.scrollTop = 100;
+    await waitFor(() => expect(top()).toBeGreaterThan(start));
+  },
 };
 
 export const Empty: Story = {

@@ -133,6 +133,56 @@ export const ToastInteraction: Story = {
   },
 };
 
+/** A closed toast fades out before it leaves the page, and the next one moves to the front meanwhile. */
+export const LeavingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <Static stacked toasts={[{ title: 'Payment sent' }, { title: 'Card frozen' }]} />,
+  play: async () => {
+    // The newest toast is in front.
+    const front = await screen.findByRole('alertdialog', { name: 'Card frozen' });
+    const next = screen.getByRole('alertdialog', { name: 'Payment sent' });
+    const layer = front.parentElement as HTMLElement;
+    await waitFor(() => expect(getComputedStyle(layer).opacity).toBe('1'));
+    const seen: number[] = [];
+    const watch = () => {
+      if (!layer.isConnected) return;
+      seen.push(Number(getComputedStyle(layer).opacity));
+      requestAnimationFrame(watch);
+    };
+    within(front).getByRole('button', { name: 'Close' }).click();
+    watch();
+    await waitFor(() => expect(front).not.toBeInTheDocument());
+    await expect(seen.some((opacity) => opacity > 0 && opacity < 1)).toBe(true);
+    await expect(next).toBeInTheDocument();
+    await waitFor(() => expect(getComputedStyle(next.parentElement as HTMLElement).scale).toMatch(/^(1|none)$/));
+  },
+};
+
+/** An action runs once, even when its button is pressed again while the toast leaves. */
+export const ActionOnceInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function ActionOnce() {
+    const [count, setCount] = useState(0);
+    const [queue] = useState(() =>
+      open([{ title: 'Card frozen', action: { label: 'Undo', onPress: () => setCount((n) => n + 1) } }]),
+    );
+    return (
+      <>
+        <p>Undone: {count}</p>
+        <ToastRegion queue={queue} />
+      </>
+    );
+  },
+  play: async () => {
+    const undo = await screen.findByRole('button', { name: 'Undo' });
+    undo.click();
+    await screen.findByText('Undone: 1');
+    undo.click();
+    await waitFor(() => expect(undo).not.toBeInTheDocument());
+    await expect(screen.getByText('Undone: 1')).toBeInTheDocument();
+  },
+};
+
 /** With a bar at the bottom of the screen, toasts sit above it. */
 export const AboveBottomBarInteraction: Story = {
   tags: ['!dev', '!autodocs'],
@@ -158,6 +208,34 @@ export const AboveBottomBarInteraction: Story = {
     await waitFor(() => expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(bar.top));
     await userEvent.click(canvas.getByRole('button', { name: 'Hide the bar' }));
     await waitFor(() => expect(window.innerHeight - region.getBoundingClientRect().bottom).toBe(16));
+  },
+};
+
+/** A bar that moves without changing its size, here because the page above it grew, still pushes the toasts up. */
+export const BarMovesInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function BarMoves() {
+    const [queue] = useState(() => open([{ title: 'Payment sent' }]));
+    return (
+      <div className="flex h-screen flex-col">
+        <div data-testid="page" />
+        <BottomActionBar data-testid="bar">
+          <Button size="lg">Continue</Button>
+        </BottomActionBar>
+        <ToastRegion queue={queue} />
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    const region = await screen.findByRole('region');
+    const bar = canvas.getByTestId('bar');
+    await waitFor(() => expect(window.innerHeight - region.getBoundingClientRect().bottom).toBe(16));
+    // The end of any transition used to measure the bars again and hid the bug.
+    await waitFor(() => expect(document.getAnimations()).toHaveLength(0));
+    canvas.getByTestId('page').style.flexGrow = '1';
+    await waitFor(() =>
+      expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(bar.getBoundingClientRect().top),
+    );
   },
 };
 
