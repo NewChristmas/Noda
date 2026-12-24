@@ -1,9 +1,17 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import viteConfig from './vite.config.ts';
 
-// Every story is a test: it must render without errors and pass axe (a11y) checks, in a real Chromium.
+// Every story is a test: it must render without errors and pass axe (a11y) checks, in a real browser.
+// Chromium by default; `npm run test:webkit` and `npm run test:firefox` set STORYBOOK_BROWSER.
+// `loadEnv` instead of `process.env`: the repository has no Node types.
+const browser = (loadEnv('test', '.', 'STORYBOOK_').STORYBOOK_BROWSER ?? 'chromium') as
+  | 'chromium'
+  | 'webkit'
+  | 'firefox';
+
 export default mergeConfig(
   viteConfig,
   defineConfig({
@@ -19,7 +27,7 @@ export default mergeConfig(
           plugins: [storybookTest()],
           test: {
             name: 'storybook',
-            browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser: 'chromium' }] },
+            browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser }] },
           },
         },
       ],

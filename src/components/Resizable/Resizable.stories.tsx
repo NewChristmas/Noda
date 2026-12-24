@@ -193,6 +193,8 @@ export const DragExpandsCollapsed: Story = {
     handle.focus();
     await userEvent.keyboard('{Enter}');
     await expect(canvasElement.querySelector('[data-collapsed]')).not.toBeNull();
+    // Simulated pointers can't be captured in Firefox: it throws for a pointer that doesn't exist.
+    handle.setPointerCapture = () => {};
     const { x, y } = handle.getBoundingClientRect();
     await userEvent.pointer([
       { keys: '[MouseLeft>]', target: handle, coords: { clientX: x, clientY: y + 20 } },
