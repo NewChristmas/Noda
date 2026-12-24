@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { Key, Selection, SortDescriptor } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
@@ -12,6 +13,7 @@ import { NativeSelect } from '../NativeSelect/NativeSelect';
 import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableAlign, type TableProps } from '../Table/Table';
+import { cx } from '../../utils/cx';
 
 export interface DataGridRow {
   id: string /** Nested rows: they show under the row when it is expanded. */;
@@ -41,7 +43,10 @@ export interface DataGridColumn<T extends DataGridRow> {
   header: ReactNode;
   /** Figma "Table Cell › Type": renders the cell. */
   cell: (row: T) => ReactNode;
-  /** Pixels. Required for pinned columns; the default width when resizing. */
+  /**
+   * Pixels. Required for pinned columns; the default width when resizing. Room that is left goes to the columns without
+   * a width, or to the row header when every column has one. Plain text that does not fit ends with an ellipsis.
+   */
   width?: number;
   minWidth?: number;
   align?: TableAlign;
@@ -100,11 +105,31 @@ export interface DataGridProps<T extends DataGridRow>
   totalCount?: number;
   /** Called when “Select all N” is pressed: from then on the selection means every row that matches, not only this page. */
   onSelectAllMatching?: () => void;
+  /**
+   * Called when a row is pressed, or Enter is pressed on it: open its details. Links, buttons and checkboxes inside the
+   * row keep their own press, and editable cells still edit. While rows are selected, a press selects instead.
+   */
+  onRowAction?: (row: T) => void;
   /** Called when an editable cell is committed. */
   onCellEdit?: (rowId: string, columnId: string, value: string) => void;
 }
 
 const EXPAND = '__expand';
+/** Room for a column without a `width` before the grid starts to scroll sideways. */
+const MIN_WIDTH = 120;
+
+/** Parts of a row that answer a press or Enter themselves. */
+const OWN_PRESS = 'a, button, input, select, textarea, [data-editable]';
+
+/** Plain text gets an ellipsis; anything else lays itself out. */
+function CellContent({ children }: { children: ReactNode }) {
+  if (typeof children !== 'string' && typeof children !== 'number') return children;
+  return (
+    <span className="block truncate" title={String(children)}>
+      {children}
+    </span>
+  );
+}
 
 function flatten<T extends DataGridRow>(rows: T[], open: Set<Key>, level = 0): { row: T; level: number }[] {
   return rows.flatMap((row) => [
@@ -126,13 +151,31 @@ function EditCell<T extends DataGridRow>({
   const [editing, setEditing] = useState(false);
   const edit = col.editable!;
   const value = edit.value(row);
+  const view = useRef<HTMLDivElement>(null);
+  // The grid focuses the cell around this content, so the keys are heard there.
+  useEffect(() => {
+    const cell = view.current?.closest<HTMLElement>('[data-editable]');
+    if (editing || !cell) return;
+    const start = (e: globalThis.KeyboardEvent) => {
+      if (e.target !== cell || (e.key !== 'F2' && e.key !== 'Enter')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setEditing(true);
+    };
+    cell.addEventListener('keydown', start);
+    return () => cell.removeEventListener('keydown', start);
+  }, [editing]);
   const done = (v?: string) => {
     setEditing(false);
     if (v !== undefined && v !== value) onCommit(row.id, col.id, v);
   };
   const keys = (e: KeyboardEvent) => {
     e.stopPropagation();
-    if (e.key === 'Escape') done();
+    if (e.key !== 'Escape' && e.key !== 'Enter') return;
+    // Back to the cell, so the arrow keys go on from here. Leaving the field saves, so Escape closes it first.
+    const cell = e.currentTarget.closest<HTMLElement>('[data-editable]');
+    if (e.key === 'Escape') flushSync(() => done());
+    cell?.focus();
   };
   if (editing) {
     return edit.type === 'select' ? (
@@ -155,22 +198,19 @@ function EditCell<T extends DataGridRow>({
         size="sm"
         defaultValue={value}
         autoFocus
-        onKeyDown={(e) => {
-          keys(e);
-          if (e.key === 'Enter') done(e.currentTarget.value);
-        }}
+        onKeyDown={keys}
         onBlur={(e) => done(e.target.value)}
       />
     );
   }
   return (
     <div
+      ref={view}
       className="-mx-4 min-h-24 rounded-8 px-4"
       title={t('dataGrid.editHint')}
       onDoubleClick={() => setEditing(true)}
-      onKeyDown={(e) => (e.key === 'F2' || e.key === 'Enter') && setEditing(true)}
     >
-      {col.cell(row)}
+      <CellContent>{col.cell(row)}</CellContent>
     </div>
   );
 }
@@ -198,6 +238,7 @@ function GridList<T extends DataGridRow>({
   selectionMode,
   selected,
   onSelect,
+  onRowAction,
   'aria-label': label,
 }: {
   columns: DataGridColumn<T>[];
@@ -207,6 +248,7 @@ function GridList<T extends DataGridRow>({
   selectionMode?: DataGridProps<T>['selectionMode'];
   selected: Selection;
   onSelect: (k: Selection) => void;
+  onRowAction?: (key: Key) => void;
   'aria-label'?: string;
 }) {
   const t = useMessages();
@@ -230,6 +272,7 @@ function GridList<T extends DataGridRow>({
       selectionMode={selectionMode}
       selectedKeys={selected}
       onSelectionChange={onSelect}
+      onAction={onRowAction}
       renderEmptyState={() => (
         <div className="flex justify-center">
           <EmptyState
@@ -243,7 +286,11 @@ function GridList<T extends DataGridRow>({
       )}
     >
       {(row) => (
-        <ListView.Item id={row.id} textValue={String(head.exportValue?.(row) ?? row.id)}>
+        <ListView.Item
+          id={row.id}
+          textValue={String(head.exportValue?.(row) ?? row.id)}
+          className={onRowAction && 'cursor-pointer!'}
+        >
           <div className="col-start-3 row-span-2 row-start-1 flex min-w-0 flex-col gap-4 py-4">
             <div className="text-p2 font-medium text-primary">{head.cell(row)}</div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-12 gap-y-2 text-p3">
@@ -277,10 +324,12 @@ export function DataGrid<T extends DataGridRow>({
   isLoading,
   emptyState,
   onCellEdit,
+  onRowAction,
   selectionMode,
   totalCount,
   onSelectAllMatching,
   listBelow,
+  className,
   ...props
 }: DataGridProps<T>) {
   const t = useMessages();
@@ -314,13 +363,41 @@ export function DataGrid<T extends DataGridRow>({
       ? `sticky ${head ? 'z-3' : 'z-1'} ${c === lastPinned ? 'border-e border-primary group-data-scrolled-x/scroll:shadow-[6px_0_8px_-4px_rgb(0_0_0/0.12)]' : ''}`
       : '';
   const hasPin = pinnedCols.length > 0;
+  // Column widths hold only in a fixed table layout. A resizable table brings its own.
+  const hasWidths = !resizable && columns.some((c) => c.width);
+  // One column must take the room that is left, or the browser stretches all of them, checkboxes too.
+  const filler = columns.every((c) => c.width) ? (columns.find((c) => c.isRowHeader) ?? columns[0]) : undefined;
+  const columnStyle = (c: DataGridColumn<T>) => ({
+    ...pin(c),
+    ...(hasWidths && c !== filler && { width: c.width }),
+  });
+  const minWidth = base + columns.reduce((n, c) => n + (c.width ?? c.minWidth ?? MIN_WIDTH), 0);
+
+  // Where the last press or key press began.
+  const pressedOn = useRef<EventTarget>(null);
+  const rowAction =
+    onRowAction && !isLoading
+      ? (key: Key) => {
+          if (pressedOn.current instanceof Element && pressedOn.current.closest(OWN_PRESS)) return;
+          const row = flat.find((f) => f.row.id === key)?.row;
+          if (row) onRowAction(row);
+        }
+      : undefined;
+  const trackPress = (e: SyntheticEvent) => {
+    pressedOn.current = e.target;
+  };
 
   const footerText = [count > 0 ? t('common.selectedCount', { count }) : null, pagination?.label]
     .filter(Boolean)
     .join(' · ');
 
   return (
-    <div ref={narrow.ref} className="flex flex-col gap-12">
+    <div
+      ref={narrow.ref}
+      className="flex flex-col gap-12"
+      onPointerDownCapture={trackPress}
+      onKeyDownCapture={trackPress}
+    >
       {toolbar && <div className="flex items-center gap-8">{toolbar}</div>}
       {narrow.on ? (
         <GridList
@@ -331,6 +408,7 @@ export function DataGrid<T extends DataGridRow>({
           selectionMode={selectionMode}
           selected={selected}
           onSelect={select}
+          onRowAction={rowAction}
           aria-label={props['aria-label']}
         />
       ) : (
@@ -339,9 +417,11 @@ export function DataGrid<T extends DataGridRow>({
           selectionMode={selectionMode}
           selectedKeys={selected}
           onSelectionChange={select}
+          onRowAction={rowAction}
+          className={cx(hasWidths && '[&_table]:table-fixed', className)}
           isResizable={resizable}
           pinSelection={hasPin}
-          minWidth={hasPin ? base + columns.reduce((n, c) => n + (c.width ?? 0), 0) : undefined}
+          minWidth={hasPin || hasWidths ? minWidth : undefined}
           aria-busy={isLoading || undefined}
           footer={
             pagination && (
@@ -363,7 +443,7 @@ export function DataGrid<T extends DataGridRow>({
         >
           <Table.Header>
             {expandable && (
-              <Table.Column id={EXPAND} width={48} minWidth={48}>
+              <Table.Column id={EXPAND} width={48} minWidth={48} className="w-48">
                 <span className="sr-only">{t('common.expand')}</span>
               </Table.Column>
             )}
@@ -378,7 +458,7 @@ export function DataGrid<T extends DataGridRow>({
                 defaultWidth={c.width}
                 minWidth={c.minWidth}
                 className={pinClass(c, true)}
-                style={pin(c)}
+                style={columnStyle(c)}
               >
                 {c.header}
               </Table.Column>
@@ -409,7 +489,7 @@ export function DataGrid<T extends DataGridRow>({
                   </Table.Row>
                 ))
               : flat.map(({ row, level }) => (
-                  <Table.Row key={row.id} id={row.id} aria-level={level + 1}>
+                  <Table.Row key={row.id} id={row.id} aria-level={level + 1} className={rowAction && 'cursor-pointer!'}>
                     {expandable && (
                       <Table.Cell className="pe-0">
                         {row.children?.length ? (
@@ -438,13 +518,15 @@ export function DataGrid<T extends DataGridRow>({
                       <Table.Cell
                         key={c.id}
                         align={c.align}
-                        className={pinClass(c)}
+                        data-editable={c.editable ? '' : undefined}
+                        // Fixed columns: content that does not fit is cut, not laid over the next cell.
+                        className={cx((hasWidths || resizable) && 'overflow-hidden', pinClass(c))}
                         style={{ ...pin(c), ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}) }}
                       >
                         {c.editable ? (
                           <EditCell row={row} col={c} onCommit={(r, col, v) => onCellEdit?.(r, col, v)} />
                         ) : (
-                          c.cell(row)
+                          <CellContent>{c.cell(row)}</CellContent>
                         )}
                       </Table.Cell>
                     ))}

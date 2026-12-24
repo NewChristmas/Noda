@@ -1,9 +1,18 @@
-import { Children, isValidElement, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  isValidElement,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react';
 import { ArrowsClockwise, Eye, EyeSlash, Snowflake } from 'lucevias';
 import { Button as AriaButton } from 'react-aria-components';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { PageDots } from '../PageDots/PageDots';
+import { cx } from '../../utils/cx';
 
 export type PaymentCardAppearance = 'dark' | 'light' | 'accent';
 
@@ -36,8 +45,11 @@ export interface PaymentCardProps {
   isFrozen?: boolean;
   /** The eye and flip buttons on the card. Default true. */
   showControls?: boolean;
-  /** Width in px; the height follows the bank-card ratio. Default 340. */
-  width?: number;
+  /**
+   * Width in px, or `full` to fill the container up to 400 px. The height follows the bank-card ratio.
+   * The card reads well from 240 px. Default 340.
+   */
+  width?: number | 'full';
   className?: string;
 }
 
@@ -59,6 +71,10 @@ const surfaces: Record<PaymentCardAppearance, { bg: string; text: string; muted:
   },
 };
 
+// `full` stops at 400 px: a wider card looks like a poster, not a card.
+const widthClass = (width: number | 'full') => (width === 'full' ? 'w-full max-w-400' : '');
+const widthStyle = (width: number | 'full') => (width === 'full' ? undefined : width);
+
 const digitsOf = (n?: string) => (n ?? '').replace(/\D/g, '');
 const group = (d: string) => d.replace(/(.{4})(?=.)/g, '$1 ');
 
@@ -72,7 +88,7 @@ function CardNumber({ number, last4, visible }: { number?: string; last4?: strin
   return (
     <span
       aria-hidden
-      className="inline-flex font-code text-[17px] leading-none tracking-[0.06em] whitespace-pre tabular-nums"
+      className="inline-flex font-code text-[17px] leading-none @max-[262px]:text-[15px] tracking-[0.06em] whitespace-pre tabular-nums"
     >
       {[...shown].map((ch, i) => (
         <span key={i} className="relative inline-flex overflow-hidden">
@@ -167,8 +183,8 @@ export function PaymentCard({
       ]
         .filter(Boolean)
         .join(', ')}
-      className={`relative shrink-0 ${className}`}
-      style={{ width, aspectRatio: '1.586', perspective: 1200 }}
+      className={cx('@container relative shrink-0', widthClass(width), className)}
+      style={{ width: widthStyle(width), aspectRatio: '1.586', perspective: 1200 }}
     >
       <motion.div
         className="relative size-full"
@@ -238,8 +254,8 @@ export function PaymentCard({
           aria-hidden={!flipped || undefined}
           inert={!flipped || undefined}
         >
-          <div aria-hidden className="mt-4 h-40 w-full" style={{ background: 'rgb(0 0 0 / 0.75)' }} />
-          <div className="mt-16 flex items-center gap-12 px-20">
+          <div aria-hidden className="mt-4 h-40 w-full @max-[280px]:h-28" style={{ background: 'rgb(0 0 0 / 0.75)' }} />
+          <div className="mt-16 flex items-center gap-12 px-20 @max-[280px]:mt-8">
             <div
               aria-hidden
               className="h-36 flex-1 rounded-6"
@@ -323,11 +339,13 @@ export function PaymentCardStack({
     onActiveIndexChange?.(next);
   };
   const width = cards[0]?.props.width ?? 340;
+  const stack = useRef<HTMLDivElement>(null);
   const PEEK = 14;
   const visibleBehind = Math.min(cards.length - 1, 2);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > width * 0.25 || Math.abs(info.velocity.x) > 500)
+    const cardWidth = stack.current?.offsetWidth ?? 340;
+    if (Math.abs(info.offset.x) > cardWidth * 0.25 || Math.abs(info.velocity.x) > 500)
       go(active + (info.offset.x < 0 ? 1 : -1));
   };
 
@@ -350,7 +368,11 @@ export function PaymentCardStack({
       className={`flex flex-col items-center gap-12 rounded-(--shape-card-container) outline-none focus-visible:focus-ring ${className}`}
     >
       {/* isolate: the z-indexes of the stack stay inside it. */}
-      <div className="relative isolate" style={{ width, aspectRatio: '1.586', marginTop: visibleBehind * PEEK }}>
+      <div
+        ref={stack}
+        className={cx('relative isolate', widthClass(width))}
+        style={{ width: widthStyle(width), aspectRatio: '1.586', marginTop: visibleBehind * PEEK }}
+      >
         {cards.map((card, i) => {
           const depth = (i - active + cards.length) % cards.length;
           const front = depth === 0;

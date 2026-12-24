@@ -127,8 +127,8 @@ export function Table({
     edge.start || edge.end
       ? `linear-gradient(to right, ${fadeStart}, black 40px, black calc(100% - 40px), ${edge.end ? 'transparent' : 'black'})`
       : undefined;
-  // pb-12 keeps the sideways scrollbar below the last row, off the rounded corners of the body card. The Firefox rule styles its bar (it cannot start the vertical track under the header).
-  const scroll = `group/scroll overflow-auto [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-color:var(--border-color-strong)_transparent] [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-width:thin] ${minWidth ? 'pb-12' : ''} ${maxHeight ? `[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong) ${header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44'}` : ''}`;
+  // While the table scrolls sideways, pb-12 keeps the sideways scrollbar below the last row, off the rounded corners of the body card. The Firefox rule styles its bar (it cannot start the vertical track under the header).
+  const scroll = `group/scroll overflow-auto [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-color:var(--border-color-strong)_transparent] [@supports(not_selector(::-webkit-scrollbar))]:[scrollbar-width:thin] ${minWidth && (edge.start || edge.end) ? 'pb-12' : ''} ${maxHeight ? `[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong) ${header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44'}` : ''}`;
   return (
     <TableContext.Provider value={{ size, header, pinSelection }}>
       <div className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
@@ -171,7 +171,7 @@ function Header({
         <AriaColumn
           width={48}
           minWidth={48}
-          className={`sticky top-0 ${pinSelection ? 'left-0 z-3' : 'z-2'} bg-secondary ps-16 text-start ${headHeight[header]}`}
+          className={`sticky top-0 ${pinSelection ? 'left-0 z-3' : 'z-2'} w-48 bg-secondary ps-16 text-start ${headHeight[header]}`}
         >
           {/* Not inline, or the space for descenders lifts the box above the middle of the row. */}
           {selectionMode === 'multiple' && (

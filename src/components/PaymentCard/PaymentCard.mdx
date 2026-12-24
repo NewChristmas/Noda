@@ -43,7 +43,7 @@ import * as Stories from './PaymentCard.stories';
 <Section title="Measurements">
 
 <MeasureTable rows={[
-  ['Size', '—', '340 px wide by default (`width`), height at the bank-card ratio 1 : 1.586'],
+  ['Size', '—', '340 px wide by default (`width`), or as wide as the container up to 400 px (`width="full"`); height at the bank-card ratio 1 : 1.586'],
   ['Padding', '—', '20 px'],
   ['Stack', '—', 'Cards behind step up 14 px and shrink 6 % each; two are visible'],
 ]} />
@@ -79,6 +79,14 @@ Data: `label`, `number` or `last4`, `holder`, `expiry`, `cvv`, `brand`. Look: `a
 <Section title="States">
 
 <Frame of={Stories.Frozen} />
+
+</Section>
+
+<Section title="Width" description="`width=&quot;full&quot;` fills the container, for example the width of a phone screen.">
+
+The card keeps its ratio and stops at 400 px. It reads well from 240 px: below 262 px the number gets a little smaller so all 16 digits fit. In a stack, give every card the same `width`.
+
+<Frame of={Stories.FullWidth} />
 
 </Section>
 
