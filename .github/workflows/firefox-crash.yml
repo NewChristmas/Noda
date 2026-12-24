@@ -5,7 +5,7 @@ on:
 jobs:
   loop:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -22,8 +22,12 @@ jobs:
       - run: |
           sudo sysctl -w kernel.core_pattern=/tmp/core.%e.%p.%s || true
           ulimit -c unlimited
-          for i in $(seq 8); do
-            DEBUG=pw:browser npm run test:firefox -- src/components/Map/ src/components/DataGrid/ src/components/Table/ src/components/FilterBar/ src/components/HomeHeader/ src/components/Agenda/ src/patterns/ > log 2>&1
-            echo "RESULT ${{ matrix.os }} $i exit=$? crashed=$(grep -c 'page crashed' log) $(grep Duration log | cut -c1-40)"
+          for i in $(seq 14); do
+            rm -rf node_modules/.cache node_modules/.vite /tmp/core.*
+            shard=$(( i % 2 + 2 ))
+            # Both crashes came within 20 s of the start, so the rest of the part is not needed.
+            DEBUG=pw:browser timeout -s INT -k 5 50 npm run test:firefox -- --shard=$shard/3 > log 2>&1
+            echo "RESULT ${{ matrix.os }} $shard crashed=$(grep -c 'page crashed' log) files=$(grep -c '✓.*storybook (firefox)' log) $(grep 'Duration' log | cut -c1-40)"
             if grep -q 'page crashed' log; then grep -E 'pw:browser' log | grep -viE 'console|JavaScript' | tail -n 40; ls -la /tmp/core.* 2>/dev/null; free -m; sudo dmesg | tail -n 15; fi
+            pkill -f vitest || true; pkill -f firefox || true
           done
