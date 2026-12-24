@@ -8,8 +8,9 @@ permissions:
   contents: read
 
 concurrency:
-  # Only the `visual-approved` label starts a new comparison; any other label gets its own group and does nothing.
-  group: visual-${{ github.event.pull_request.number }}-${{ github.event.action == 'labeled' && github.event.label.name != 'visual-approved' && github.run_id || 'run' }}
+  # Any label starts a new comparison, not only `visual-approved`. Skipping the others would leave a newer, skipped `visual`
+  # on the pull request, and GitHub counts a skipped check as passed: a label could then hide a red one.
+  group: visual-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -26,7 +27,6 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
 
   storybook:
-    if: github.event.action != 'labeled' || github.event.label.name == 'visual-approved'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -96,10 +96,15 @@ jobs:
 
   visual:
     needs: compare
-    if: ${{ !cancelled() && needs.compare.result != 'skipped' }}
+    # Also runs when nothing was compared, so a Storybook that doesn't build fails this check instead of skipping it.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - if: needs.compare.result == 'skipped'
+        run: |
+          echo "::error::Nothing was compared: a Storybook build failed."
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

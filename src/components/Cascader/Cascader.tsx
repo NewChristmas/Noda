@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button as AriaButton, FieldErrorContext, ListBox, ListBoxItem, type Key } from 'react-aria-components';
-import { CaretDown, CaretRight, CaretUp, Check } from 'lucevias';
+import { CaretDown, CaretRight, Check } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText } from '../HelperText/HelperText';
 import {
@@ -148,7 +148,6 @@ export function Cascader({
   };
 
   const columns = columnsFor(options, active);
-  const Caret = open ? CaretUp : CaretDown;
 
   return (
     <div data-disabled={isDisabled || undefined} className={`group flex flex-col gap-8 ${className ?? ''}`}>
@@ -187,7 +186,7 @@ export function Cascader({
           {/* rtl puts the ellipsis at the start of a long path; bdi keeps the text itself left-to-right. */}
           <bdi id={`${labelId}-value`}>{text || placeholder}</bdi>
         </span>
-        <Caret aria-hidden className="text-icon-primary!" />
+        <CaretDown aria-hidden className="text-icon-primary! caret-turn" />
       </AriaButton>
       {description && <HelperText size="sm">{description}</HelperText>}
       <FieldErrorContext.Provider

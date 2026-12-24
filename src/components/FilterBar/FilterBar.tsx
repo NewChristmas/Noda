@@ -88,10 +88,7 @@ function FilterMenu({ filter, ids, onPick }: { filter: FilterBarFilter; ids: str
             <span className="sr-only">{t('common.selectedCount', { count: ids.length })}</span>
           </Badge>
         )}
-        <CaretDown
-          aria-hidden
-          className="size-16! text-icon-secondary transition-[rotate] duration-(--duration-medium) ease-standard in-aria-expanded:rotate-180 motion-reduce:transition-none"
-        />
+        <CaretDown aria-hidden className="size-16! text-icon-secondary caret-turn" />
       </Button>
       <PopoverSurface
         placement="bottom start"

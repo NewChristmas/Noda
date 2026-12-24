@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
+import { touchDrag } from '../../../.storybook/touch';
 import { Avatar, type AvatarColor } from '../Avatar/Avatar';
 import { PullToRefresh, PullToRefreshIndicator, type PullToRefreshProps } from './PullToRefresh';
 
@@ -91,23 +92,6 @@ export const States: Story = {
   ),
 };
 
-const drag = async (el: Element, distance: number) => {
-  const box = el.getBoundingClientRect();
-  const fire = (type: string, y: number) =>
-    el.dispatchEvent(
-      new TouchEvent(type, {
-        bubbles: true,
-        touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientY: box.top + y })],
-      }),
-    );
-  fire('touchstart', 10);
-  for (let i = 1; i <= 5; i++) {
-    fire('touchmove', 10 + (distance * i) / 5);
-    await new Promise((r) => requestAnimationFrame(r));
-  }
-  fire('touchend', 10 + distance);
-};
-
 export const PullInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
@@ -116,9 +100,9 @@ export const PullInteraction: Story = {
     const c = within(canvasElement);
     const list = canvasElement.querySelector('[aria-label="Activity"]')!;
     // A short pull springs back.
-    await drag(list, 30);
+    await touchDrag(list, 30);
     await expect(args.onRefresh).not.toHaveBeenCalled();
-    await drag(list, 200);
+    await touchDrag(list, 200);
     await expect(args.onRefresh).toHaveBeenCalledOnce();
     await expect(c.getByRole('status')).toHaveTextContent('Updating');
     await waitFor(() => expect(c.getByText('Updated just now')).toBeVisible());

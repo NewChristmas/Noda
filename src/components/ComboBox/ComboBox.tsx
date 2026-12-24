@@ -7,7 +7,7 @@ import {
   Input as AriaInput,
   type ComboBoxProps as AriaComboBoxProps,
 } from 'react-aria-components';
-import { CaretDown, CaretUp, X } from 'lucevias';
+import { CaretDown, X } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import {
@@ -160,11 +160,7 @@ export function ComboBox<T extends object>({
             {showClear && <Clear />}
             {showToggle && (
               <AriaButton aria-label={t('comboBox.show')} className={iconBtn}>
-                {isOpen ? (
-                  <CaretUp aria-hidden className="text-icon-primary!" />
-                ) : (
-                  <CaretDown aria-hidden className="text-icon-primary!" />
-                )}
+                <CaretDown aria-hidden className="text-icon-primary! caret-turn" />
               </AriaButton>
             )}
           </Group>

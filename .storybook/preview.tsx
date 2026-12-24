@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { Primary, Stories, Title } from '@storybook/addon-docs/blocks';
+import { configure } from 'storybook/test';
 import { exceptions } from './a11y-exceptions';
 import { NodaDocsContainer } from './container';
 import '../src/styles/index.css';
@@ -7,6 +8,10 @@ import './docs.css';
 import { LocaleProvider } from '../src/components/LocaleProvider/LocaleProvider';
 import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
 import { ru } from '../src/locales/ru';
+
+// `waitFor` and `findBy…` give up after a second by default. Safari and Firefox on a CI runner sometimes need longer to
+// deliver a scroll event or end an animation while a heavy story, such as a map, draws next to them.
+configure({ asyncUtilTimeout: 5000 });
 
 // Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
 if (typeof document !== 'undefined') {

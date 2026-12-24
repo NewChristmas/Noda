@@ -130,6 +130,16 @@ Rules:
 
 Stories are the tests. `npm test` renders every story in Chromium and runs axe on it.
 
+**Safari and Firefox.** On a pull request the **Browsers** workflow runs the same stories in WebKit (Safari's engine) and Firefox. Locally:
+
+```bash
+npx playwright install webkit firefox   # once
+npm run test:webkit -- src/components/Sheet
+npm run test:firefox -- src/components/Sheet
+```
+
+The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. Simulate a finger with `touchDrag` from `.storybook/touch.ts`: only Chromium can construct `TouchEvent`.
+
 **Clicks, keyboard and states** are checked in an interaction story with a `play` function. Hide it from the sidebar and the docs with the two tags:
 
 ```tsx

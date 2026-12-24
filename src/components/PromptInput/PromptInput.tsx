@@ -179,7 +179,7 @@ function PromptInputAction({ icon, label, end: _end, ...props }: ActionProps) {
   return label ? (
     <Button variant="ghost" size="sm" {...props}>
       {label}
-      <CaretDown aria-hidden />
+      <CaretDown aria-hidden className="caret-turn" />
     </Button>
   ) : (
     <IconButton variant="ghost" size="sm" icon={icon} {...props} />
