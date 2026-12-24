@@ -1,0 +1,42 @@
+name: Browsers
+# The same stories, interactions and accessibility checks as `npm test`, in Safari's engine and in Firefox.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+        # WebKit keeps the memory of every story it has shown and runs out of it on the whole set: a part gets a new browser.
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run test:${{ matrix.browser }} -- --shard=${{ matrix.shard }}/3
+
+  # One name for the branch rules, whatever the matrix above looks like. It always runs: GitHub counts a skipped job as passed.
+  browsers:
+    needs: stories
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.stories.result }}" = success

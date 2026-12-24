@@ -79,7 +79,8 @@ function FilterMenu({ filter, ids, onPick }: { filter: FilterBarFilter; ids: str
   const mode = filter.selectionMode ?? 'multiple';
   return (
     <PopoverTrigger>
-      <Button variant="outline" data-filter-trigger="">
+      {/* The caret is small: 8 px of padding puts it as far from the edge as from the label. */}
+      <Button variant="outline" data-filter-trigger="" className="pe-8!">
         {filter.label}
         {ids.length > 0 && (
           <Badge size="sm" color="accent" className="min-w-20 enter-pop">
@@ -87,7 +88,7 @@ function FilterMenu({ filter, ids, onPick }: { filter: FilterBarFilter; ids: str
             <span className="sr-only">{t('common.selectedCount', { count: ids.length })}</span>
           </Badge>
         )}
-        <CaretDown aria-hidden className="size-16! text-icon-secondary" />
+        <CaretDown aria-hidden className="size-16! text-icon-secondary caret-turn" />
       </Button>
       <PopoverSurface
         placement="bottom start"
