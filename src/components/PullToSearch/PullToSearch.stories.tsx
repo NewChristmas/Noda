@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MagnifyingGlass } from 'lucevias';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { touchDrag } from '../../../.storybook/touch';
 import { Avatar } from '../Avatar/Avatar';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { IconButton } from '../IconButton/IconButton';
@@ -108,23 +109,6 @@ export const WithButton: Story = {
   },
 };
 
-const drag = async (el: Element, distance: number) => {
-  const fire = (type: string, y: number) =>
-    el.dispatchEvent(
-      new TouchEvent(type, {
-        bubbles: true,
-        cancelable: true,
-        touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientY: y })],
-      }),
-    );
-  fire('touchstart', 100);
-  for (let i = 1; i <= 5; i++) {
-    fire('touchmove', 100 + (distance * i) / 5);
-    await new Promise((r) => requestAnimationFrame(r));
-  }
-  fire('touchend', 100 + distance);
-};
-
 export const PullInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onChange: fn(), onOpenChange: fn() },
@@ -132,9 +116,9 @@ export const PullInteraction: Story = {
     const c = within(canvasElement);
     const list = c.getByRole('region', { name: 'People' });
     // A short pull springs back.
-    await drag(list, 30);
+    await touchDrag(list, 30);
     await expect(args.onOpenChange).not.toHaveBeenCalled();
-    await drag(list, 200);
+    await touchDrag(list, 200);
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true);
     const field = c.getByRole('searchbox');
     await expect(field).toHaveFocus();

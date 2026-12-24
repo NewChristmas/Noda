@@ -117,10 +117,7 @@ export function CurrencySelect({
                 );
               }}
             </SelectValue>
-            <CaretDown
-              aria-hidden
-              className={`size-16 shrink-0 text-icon-secondary transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
-            />
+            <CaretDown aria-hidden className="size-16 shrink-0 text-icon-secondary caret-turn" />
           </AriaButton>
           <MenuPopover placement="bottom end" className="min-w-240">
             <ListBox items={shown} className="max-h-320">

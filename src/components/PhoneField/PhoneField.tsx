@@ -186,7 +186,7 @@ export function PhoneField({
         >
           <Flag name={country.flag} size={size === 'sm' ? 16 : 20} />
           <span className="tabular-nums">+{country.dial}</span>
-          <CaretDown aria-hidden className="size-16 text-icon-secondary" />
+          <CaretDown aria-hidden className="size-16 text-icon-secondary caret-turn" />
         </AriaButton>
         <Input ref={input} placeholder={placeholder ?? country.mask} className={`${fieldText} px-12 tabular-nums`} />
       </Group>
