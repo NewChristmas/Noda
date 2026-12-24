@@ -51,7 +51,7 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
                   ? t('photoGrid.openNamed', { index: i + 1, total: images.length, name: img.alt })
                   : t('photoGrid.open', { index: i + 1, total: images.length })
             }
-            className="relative min-h-0 min-w-0 cursor-default outline-none focus-visible:z-10 focus-visible:focus-ring"
+            className="relative min-h-0 min-w-0 cursor-default outline-none focus-visible:z-1 focus-visible:focus-ring"
           >
             <Image src={img.src} alt="" radius="0" wrapperClassName="h-full" />
             {isMore && (

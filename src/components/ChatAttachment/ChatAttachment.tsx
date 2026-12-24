@@ -29,7 +29,7 @@ function Remove({ name, onPress, className = '' }: { name: string; onPress?: () 
     <AriaButton
       aria-label={t('common.remove', { name })}
       onPress={onPress}
-      className={`absolute -top-6 -right-6 z-10 flex size-20 cursor-default items-center justify-center rounded-full bg-inverse text-icon-inverse outline-none data-focus-visible:focus-ring [&_svg]:size-12 ${className}`}
+      className={`absolute -top-6 -right-6 z-1 flex size-20 cursor-default items-center justify-center rounded-full bg-inverse text-icon-inverse outline-none data-focus-visible:focus-ring [&_svg]:size-12 ${className}`}
     >
       <X aria-hidden weight="light" />
     </AriaButton>

@@ -108,7 +108,7 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
                   index={i}
                   aria-label={state.values.length > 1 ? t(i === 0 ? 'slider.minimum' : 'slider.maximum') : undefined}
                   className={({ isFocusVisible }) =>
-                    `z-10 flex items-center justify-center bg-accent outline-none group-data-[orientation=vertical]/slider:left-1/2 group-data-[orientation=horizontal]/slider:top-1/2 ${kind.thumb} ${s.thumbRadius} ${isFocusVisible ? 'focus-ring' : ''}`
+                    `z-1 flex items-center justify-center bg-accent outline-none group-data-[orientation=vertical]/slider:left-1/2 group-data-[orientation=horizontal]/slider:top-1/2 ${kind.thumb} ${s.thumbRadius} ${isFocusVisible ? 'focus-ring' : ''}`
                   }
                 >
                   {({ isDragging }) => (
@@ -150,7 +150,7 @@ function Steps() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none relative z-[1] col-span-2 col-start-1 row-start-2 mx-(--inset) self-center group-data-[orientation=vertical]/slider:col-span-1 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-3 group-data-[orientation=vertical]/slider:mx-0 group-data-[orientation=vertical]/slider:my-(--inset) group-data-[orientation=vertical]/slider:w-full group-data-[orientation=vertical]/slider:self-stretch group-data-disabled/slider:opacity-50"
+      className="pointer-events-none relative z-1 col-span-2 col-start-1 row-start-2 mx-(--inset) self-center group-data-[orientation=vertical]/slider:col-span-1 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-3 group-data-[orientation=vertical]/slider:mx-0 group-data-[orientation=vertical]/slider:my-(--inset) group-data-[orientation=vertical]/slider:w-full group-data-[orientation=vertical]/slider:self-stretch group-data-disabled/slider:opacity-50"
     >
       {Array.from({ length: count + 1 }, (_, i) => {
         const v = minValue + i * step;

@@ -122,6 +122,17 @@ Rules:
   | `rounded-l-8`, `rounded-r-8` | `rounded-s-8`, `rounded-e-8` |
 
   Left and right stay where the side is physical: a position measured from the pointer or a swipe, a chart axis, `left-1/2 -translate-x-1/2` for centering.
+- **Layers have names.** What covers what on a page is one scale in `src/styles/noda.css`. A number (`z-1` to `z-9`) is only for the order of the parts inside one component, so nothing inside a component can cover a bar or a dialog. `npm test` fails on `z-10` and above.
+
+  | Class | For | Value |
+  |---|---|---|
+  | `z-sticky` | Bars that stay while the page scrolls: Navbar, Tab Bar, Bottom Action Bar | 10 |
+  | `z-floating` | What hangs over the page and its bars: Floating TOC, the skip link | 20 |
+  | `z-popup` | A menu at the text cursor | 50 |
+  | `z-dialog` | Modal, Sheet, Drawer, Image Viewer | 100 |
+  | `z-toast` | Toasts, seen over a dialog too | 1000 |
+
+  Popovers, menus and tooltips built on React Aria get 100000 from it: don't set a layer on them. A component whose parts go under its content (`-z-1`) also gets `isolate`.
 - **Themes and shapes** come from `data-theme` and `data-shape` on an ancestor. Components never read the theme in JavaScript.
 - **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. Selected states use `accent-muted`.
 
@@ -129,6 +140,7 @@ Rules:
 
 - Every story is checked with axe in a real browser, in the light theme (`npm test`) and in the dark one (`npm run test:dark`). A story that fails the check fails the build.
 - `.storybook/a11y-exceptions.ts` lists the findings that are not defects, each with its reason. Fix real violations in the component instead of adding a line.
+- **Text contrast** is at least 4.5:1 in both themes. `src/styles/contrast.test.ts` checks every text token on the backgrounds it is meant for, and every `bg-…` and `text-…` that stand in one class string of a component. A new text token needs a line in its table. When a new pair fails, choose another color: the list of known weak pairs only gets shorter.
 - Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
 - Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
 - Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.
@@ -138,6 +150,7 @@ Rules:
 - Pressables squeeze slightly while held: add `press-scale`, and include `scale` in the element's `transition`.
 - Things that appear use `enter-rise` or `enter-pop`. Entering uses `--ease-enter`, leaving uses `--ease-exit`.
 - With reduced motion on, only colour and opacity animate: add `motion-reduce:` variants or check `prefers-reduced-motion`.
+- `npm run test:motion` runs every story with reduced motion on and fails when something still moves. It names the element and the property.
 
 ## Tests
 
@@ -257,6 +270,7 @@ npx tsc --noEmit -p .
 npm run check
 npm test
 npm run test:dark
+npm run test:motion
 npm run build
 npm run test:package
 npm run build-storybook

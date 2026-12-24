@@ -192,11 +192,11 @@ function MapRoot({
         {children}
         {controls && <Controls position={controlsPosition} {...controlsProps} />}
       </MapCtx.Provider>
-      <p className={`absolute bottom-0 ${attrSide} z-10 max-w-full bg-overlay/80 px-8 py-2 text-c2 text-secondary`}>
+      <p className={`absolute bottom-0 ${attrSide} z-3 max-w-full bg-overlay/80 px-8 py-2 text-c2 text-secondary`}>
         {credit}
       </p>
       {isLoading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/60 rounded-(--shape-map-overlay)">
+        <div className="absolute inset-0 z-4 flex items-center justify-center bg-primary/60 rounded-(--shape-map-overlay)">
           <Spinner size="lg" aria-label={t('map.loading')} />
         </div>
       )}

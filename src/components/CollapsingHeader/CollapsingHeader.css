@@ -92,6 +92,9 @@
   .noda-collapsing-header-bar-title {
     translate: none;
   }
+  .noda-collapsing-header-bar-title {
+    transition: opacity var(--duration-medium) var(--ease-standard);
+  }
   .noda-collapsing-header-title {
     scale: none;
   }

@@ -183,7 +183,7 @@ export function MarkerPopup({ title, subtitle, meta, onClose, className = '' }: 
       }}
       // Clicks inside must not pan the map.
       onMouseDown={(e) => e.stopPropagation()}
-      className={`absolute bottom-full left-1/2 z-10 mb-12 flex w-220 -translate-x-1/2 items-start gap-8 border border-secondary bg-overlay p-12 text-left shadow-3 rounded-(--shape-map-popup-container) ${className}`}
+      className={`absolute bottom-full left-1/2 z-1 mb-12 flex w-220 -translate-x-1/2 items-start gap-8 border border-secondary bg-overlay p-12 text-left shadow-3 rounded-(--shape-map-popup-container) ${className}`}
     >
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-p2 font-medium text-primary">{title}</span>

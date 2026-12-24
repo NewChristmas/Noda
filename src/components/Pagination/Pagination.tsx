@@ -154,7 +154,7 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
           layoutId="pagination-current"
           transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
           aria-hidden
-          className="absolute inset-0 -z-10 rounded-[inherit] bg-accent"
+          className="absolute inset-0 -z-1 rounded-[inherit] bg-accent"
         />
       )}
       {type === 'previous' ? <CaretLeft aria-hidden /> : type === 'next' ? <CaretRight aria-hidden /> : page}

@@ -3,6 +3,18 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
+/*
+ * Layers: what covers what on a page, from the bottom up. Popovers, menus and tooltips lie over all of them: React Aria gives
+ * them z-index 100000. Inside a component the parts are ordered with `z-1` to `z-9`, so they never rise above a layer.
+ */
+@theme static {
+  --z-index-sticky: 10; /* bars that stay while the page scrolls */
+  --z-index-floating: 20; /* what hangs over the page and its bars */
+  --z-index-popup: 50; /* a menu at the text cursor */
+  --z-index-dialog: 100; /* modals, sheets, drawers */
+  --z-index-toast: 1000; /* seen over a dialog too */
+}
+
 @layer base {
   body {
     @apply bg-primary font-body text-p2 text-primary;

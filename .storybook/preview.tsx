@@ -3,6 +3,7 @@ import { Primary, Stories, Title } from '@storybook/addon-docs/blocks';
 import { configure } from 'storybook/test';
 import { exceptions } from './a11y-exceptions';
 import { NodaDocsContainer } from './container';
+import { watchMotion } from './reduced-motion';
 import '../src/styles/index.css';
 import './docs.css';
 import { LocaleProvider } from '../src/components/LocaleProvider/LocaleProvider';
@@ -24,6 +25,10 @@ if (typeof document !== 'undefined') {
   );
   document.addEventListener('submit', (e) => e.preventDefault(), true);
 }
+
+// `npm run test:motion` runs the stories with reduced motion on: here movement is the only thing checked, axe has its own runs.
+const isMotionRun = import.meta.env.STORYBOOK_MOTION === 'reduce';
+let motionWatch: ReturnType<typeof watchMotion> | undefined;
 
 const preview: Preview = {
   // Every component gets a docs page: title, main example, then all stories with their code.
@@ -63,6 +68,7 @@ const preview: Preview = {
   // `npm run test:dark` sets STORYBOOK_THEME=dark, so every story and its axe check also run in the dark theme.
   initialGlobals: { theme: import.meta.env.STORYBOOK_THEME ?? 'light', shape: 'default' },
   beforeEach: (context) => {
+    if (isMotionRun) motionWatch = watchMotion();
     const off = exceptions[context.id.split('--')[0]] ?? [];
     const a11y = context.parameters.a11y;
     context.parameters = {
@@ -80,6 +86,11 @@ const preview: Preview = {
         },
       },
     };
+  },
+  afterEach: async () => {
+    const moved = await motionWatch?.stop();
+    motionWatch = undefined;
+    if (moved?.length) throw new Error(`Moves with reduced motion on:\n${moved.join('\n')}`);
   },
   decorators: [
     (Story, { globals }) => {
@@ -116,7 +127,7 @@ const preview: Preview = {
       },
     },
     // axe violations fail the story tests (npm test).
-    a11y: { test: 'error' },
+    a11y: { test: isMotionRun ? 'off' : 'error' },
     docs: {
       // Docs colors come from Noda tokens (docs.css); the container switches the Storybook docs theme with the Theme toggle.
       container: NodaDocsContainer,

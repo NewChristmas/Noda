@@ -110,7 +110,7 @@ export function CollapsingHeader({
       className={cx('noda-collapsing-header relative text-primary', className)}
     >
       {/* No height of its own: the bar lies over the header. */}
-      <div className="sticky top-0 z-10 h-0">
+      <div className="sticky top-0 z-sticky h-0">
         <div
           ref={bar}
           inert={isBarHidden || undefined}

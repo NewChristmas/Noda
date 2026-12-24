@@ -160,7 +160,7 @@ export function SlashMenu({ state }: { state: SlashState }) {
   const { mount } = state;
   useLayoutEffect(() => (ref.current ? mount(ref.current) : undefined), [mount]);
   return createPortal(
-    <div ref={ref} className="fixed top-0 left-0 z-50">
+    <div ref={ref} className="fixed top-0 left-0 z-popup">
       <SuggestionMenu items={state.items} selectedIndex={state.index} onSelect={state.command} />
     </div>,
     document.body,

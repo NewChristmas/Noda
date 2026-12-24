@@ -59,7 +59,7 @@ export function CursorFollow({
       {children}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute top-0 left-0 z-10"
+        className="pointer-events-none absolute top-0 left-0 z-5"
         style={{ x: lag ? sx : x, y: lag ? sy : y }}
       >
         <motion.div

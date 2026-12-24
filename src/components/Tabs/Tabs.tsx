@@ -53,8 +53,8 @@ const tab: Record<TabsVariant, string> = {
 
 const indicator: Record<TabsVariant, string> = {
   underline: 'inset-x-0 bottom-0 h-2 rounded-2 bg-accent',
-  pill: 'inset-0 -z-10 rounded-[inherit] bg-primary shadow-1',
-  segmented: 'inset-0 -z-10 rounded-[inherit] bg-primary shadow-1',
+  pill: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1',
+  segmented: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1',
 };
 
 const sizes: Record<TabsSize, string> = {
@@ -113,7 +113,7 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
               layoutId={`tab-hover-${id}`}
               aria-hidden
               transition={{ type: 'spring', bounce: 0, duration: 0.25 }}
-              className="absolute inset-x-0 inset-y-4 -z-10 rounded-(--shape-tab-container-pill) bg-state-hover"
+              className="absolute inset-x-0 inset-y-4 -z-1 rounded-(--shape-tab-container-pill) bg-state-hover"
             />
           )}
           {/* Shared layout element: motion animates it with transforms only (no width/left), so tabs of different widths do not jank. */}
