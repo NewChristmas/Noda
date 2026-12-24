@@ -1,0 +1,29 @@
+name: Firefox crash (temporary)
+on:
+  push:
+    branches: [claude/project-thread-in5i7e]
+jobs:
+  loop:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04]
+        n: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox
+      - run: |
+          sudo sysctl -w kernel.core_pattern=/tmp/core.%e.%p.%s || true
+          ulimit -c unlimited
+          for i in $(seq 8); do
+            DEBUG=pw:browser npm run test:firefox -- src/components/Map/ src/components/DataGrid/ src/components/Table/ src/components/FilterBar/ src/components/HomeHeader/ src/components/Agenda/ src/patterns/ > log 2>&1
+            echo "RESULT ${{ matrix.os }} $i exit=$? crashed=$(grep -c 'page crashed' log) $(grep Duration log | cut -c1-40)"
+            if grep -q 'page crashed' log; then grep -E 'pw:browser' log | grep -viE 'console|JavaScript' | tail -n 40; ls -la /tmp/core.* 2>/dev/null; free -m; sudo dmesg | tail -n 15; fi
+          done
