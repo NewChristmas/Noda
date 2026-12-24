@@ -17,7 +17,7 @@ InlineSelect InputGroup Kbd Lacquer Link ListBox Lumen Map Markdown Marker Model
 MostActiveDaysCard NativeSelect Navbar Notification Passcode PhotoGrid Plan Popconfirm Popover PressableFeedback
 PromptInput PullToRefresh Queue RadarChart RadialChartCard Resizable ResponsiveDialog RichTextEditor SankeyChartCard
 ScatterChartCard Scroll ScrollProgress ScrollShadow Separator Sheet Skeleton Spinner StackTrace Strand Subagent
-Surface Table Task Terminal TestResults TextLoop TextShimmer ThemeToggle TimeField TimePicker Toast Toolbar Tooltip
+Surface Table Task Terminal TestResults TextLoop TextShimmer ThemeToggle TimeField TimePicker Toast Toolbar
 Trace Transfer Tree Velour VideoPlayer
 `
   .trim()
