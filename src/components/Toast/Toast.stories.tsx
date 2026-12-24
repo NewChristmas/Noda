@@ -143,16 +143,15 @@ export const LeavingInteraction: Story = {
     const next = screen.getByRole('alertdialog', { name: 'Payment sent' });
     const layer = front.parentElement as HTMLElement;
     await waitFor(() => expect(getComputedStyle(layer).opacity).toBe('1'));
-    const seen: number[] = [];
-    const watch = () => {
-      if (!layer.isConnected) return;
-      seen.push(Number(getComputedStyle(layer).opacity));
-      requestAnimationFrame(watch);
-    };
+    // Read at the moment the toast starts to leave: a busy machine may draw no frame before the end.
+    const transitions = new Promise<string[]>((resolve) => {
+      new MutationObserver(() =>
+        resolve(layer.getAnimations().map((a) => (a as CSSTransition).transitionProperty)),
+      ).observe(layer, { attributeFilter: ['class'] });
+    });
     within(front).getByRole('button', { name: 'Close' }).click();
-    watch();
+    await expect(await transitions).toContain('opacity');
     await waitFor(() => expect(front).not.toBeInTheDocument());
-    await expect(seen.some((opacity) => opacity > 0 && opacity < 1)).toBe(true);
     await expect(next).toBeInTheDocument();
     await waitFor(() => expect(getComputedStyle(next.parentElement as HTMLElement).scale).toMatch(/^(1|none)$/));
   },
