@@ -601,6 +601,12 @@
   --color-accent-indigo-700: var(--noda-indigo-200);
   --color-accent-indigo-800: var(--noda-indigo-100);
   --color-accent-indigo-900: var(--noda-indigo-50);
+  --color-chart-series-1: var(--noda-blue-400);
+  --color-chart-series-2: var(--noda-orange-300);
+  --color-chart-series-3: var(--noda-teal-300);
+  --color-chart-series-4: var(--noda-indigo-400);
+  --color-chart-series-5: var(--noda-lime-300);
+  --color-chart-series-6: var(--noda-magenta-300);
   --noda-shadow-key: color-mix(in srgb, var(--noda-neutral-900) 56%, transparent);
   --noda-shadow-ambient: color-mix(in srgb, var(--noda-neutral-900) 32%, transparent);
   --background-color-accent: var(--noda-neutral-50);
