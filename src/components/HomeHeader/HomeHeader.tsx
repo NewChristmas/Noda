@@ -89,7 +89,7 @@ export function HomeHeader({
       )}
     >
       {background && (
-        <div aria-hidden className="absolute inset-0 -z-10 *:size-full">
+        <div aria-hidden className="absolute inset-0 -z-1 *:size-full">
           {background}
           {/* Keeps text readable on any picture. */}
           <div className="absolute inset-0 bg-(--noda-neutral-900)/60" />

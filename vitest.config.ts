@@ -7,10 +7,10 @@ import viteConfig from './vite.config.ts';
 // Every story is a test: it must render without errors and pass axe (a11y) checks, in a real browser.
 // Chromium by default; `npm run test:webkit` and `npm run test:firefox` set STORYBOOK_BROWSER.
 // `loadEnv` instead of `process.env`: the repository has no Node types.
-const browser = (loadEnv('test', '.', 'STORYBOOK_').STORYBOOK_BROWSER ?? 'chromium') as
-  | 'chromium'
-  | 'webkit'
-  | 'firefox';
+const env = loadEnv('test', '.', 'STORYBOOK_');
+const browser = (env.STORYBOOK_BROWSER ?? 'chromium') as 'chromium' | 'webkit' | 'firefox';
+// `npm run test:motion`: the system setting "reduce motion" is on, and .storybook/reduced-motion.ts watches for movement.
+const contextOptions = env.STORYBOOK_MOTION === 'reduce' ? { reducedMotion: 'reduce' as const } : {};
 
 export default mergeConfig(
   viteConfig,
@@ -21,13 +21,19 @@ export default mergeConfig(
       maxWorkers: 4,
       projects: [
         // Pure-function tests for the docs kit (no browser).
-        { test: { name: 'unit', include: ['.storybook/**/*.test.ts', 'src/**/*.test.ts'] } },
+        // `css`: without it Vitest hands out empty stylesheets, and the contrast test reads tokens.css.
+        { test: { name: 'unit', css: true, include: ['.storybook/**/*.test.ts', 'src/**/*.test.ts'] } },
         {
           extends: true,
           plugins: [storybookTest()],
           test: {
             name: 'storybook',
-            browser: { enabled: true, headless: true, provider: playwright({}), instances: [{ browser }] },
+            browser: {
+              enabled: true,
+              headless: true,
+              provider: playwright({ contextOptions }),
+              instances: [{ browser }],
+            },
           },
         },
         // Gestures with a real finger on a phone screen. Only Chromium takes touches from a test.

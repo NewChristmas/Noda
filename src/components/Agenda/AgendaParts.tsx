@@ -177,7 +177,7 @@ export function AgendaDayHeader({
 /** Figma "Agenda Current Time": time badge and line across the time grid. */
 export function AgendaCurrentTime({ time, style }: { time: string; style?: React.CSSProperties }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-10 flex h-20 items-center" style={style}>
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-3 flex h-20 items-center" style={style}>
       <span className="ml-6 min-w-42 whitespace-nowrap rounded-(--shape-agenda-current-time-badge) bg-accent px-4 py-2 text-center text-c2 text-on-color">
         {time}
       </span>

@@ -117,7 +117,7 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
             <motion.span
               layoutId={`segment-${id}`}
               transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
-              className={`absolute inset-0 -z-10 rounded-[inherit] ${
+              className={`absolute inset-0 -z-1 rounded-[inherit] ${
                 rp.isDisabled ? 'bg-state-disabled' : thumbs[variant]
               }`}
             />

@@ -37,7 +37,7 @@ export function Navbar({
   const mobile = variant === 'mobile';
   return (
     <header
-      className={`sticky top-0 z-10 flex items-center border-b border-secondary bg-primary ${mobile ? 'h-56 gap-8 px-12' : 'h-64 gap-32 px-24'} ${className ?? ''}`}
+      className={`sticky top-0 z-sticky flex items-center border-b border-secondary bg-primary ${mobile ? 'h-56 gap-8 px-12' : 'h-64 gap-32 px-24'} ${className ?? ''}`}
     >
       {mobile && menu}
       {mobile ? (

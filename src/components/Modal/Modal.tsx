@@ -36,8 +36,7 @@ export function ModalOverlay({
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          // Above everything a page may lift (sticky bars, card stacks), below toasts (1000) and popovers (React Aria sets 100000).
-          'z-100 fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
+          'z-dialog fixed top-0 left-0 flex h-(--visual-viewport-height) w-full overflow-y-auto',
           layout,
           'transition-opacity duration-[var(--modal-enter,var(--duration-slower))] ease-enter motion-reduce:transition-none data-entering:opacity-0 data-exiting:opacity-0 data-exiting:duration-(--duration-medium) data-exiting:ease-exit',
           cn,
