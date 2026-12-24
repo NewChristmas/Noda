@@ -62,7 +62,7 @@ export function CellSelect({ variant = 'default', label, options, className, ...
       </span>
       <Button className="flex max-w-3/5 min-w-0 items-center gap-4 text-secondary outline-none after:absolute after:inset-0 after:rounded-[inherit] data-disabled:text-disabled [&_svg]:size-20">
         <SelectValue className="min-w-0 truncate text-p2" />
-        <CaretDown aria-hidden className="shrink-0" />
+        <CaretDown aria-hidden className="shrink-0 caret-turn" />
       </Button>
       <Popover className="w-(--trigger-width) min-w-160 rounded-12 border border-secondary bg-primary p-4 shadow-2">
         <ListBox className="outline-none">

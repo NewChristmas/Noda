@@ -6,7 +6,7 @@ import {
   composeRenderProps,
   type SelectProps as AriaSelectProps,
 } from 'react-aria-components';
-import { CaretDown, CaretUp } from 'lucevias';
+import { CaretDown } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { chipClasses } from '../Chip/Chip';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
@@ -136,11 +136,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
                 }}
               </SelectValue>
             </span>
-            {isOpen ? (
-              <CaretUp aria-hidden className="text-icon-primary!" />
-            ) : (
-              <CaretDown aria-hidden className="text-icon-primary!" />
-            )}
+            <CaretDown aria-hidden className="text-icon-primary! caret-turn" />
           </AriaButton>
           {description && <HelperText size="sm">{description}</HelperText>}
           <HelperText type="error" size="sm">

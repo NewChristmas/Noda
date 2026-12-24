@@ -93,6 +93,16 @@
     }
   }
 }
+/* caret-turn: the caret of a button turns over while its list is open, that is while the button has `aria-expanded`. */
+@utility caret-turn {
+  transition: rotate var(--duration-medium) var(--ease-standard);
+  [aria-expanded="true"] > & {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
 /* Enter keyframes start at 1% opacity, not 0, so testing tools treat a just-mounted element as visible. */
 @keyframes noda-enter-rise {
   from {

@@ -155,7 +155,7 @@ export function ModelSelector({
                   className={trigger}
                 >
                   {currentModel?.name}
-                  <CaretDown aria-hidden />
+                  <CaretDown aria-hidden className="caret-turn" />
                 </Button>
               </Dropdown.Trigger>
               <Dropdown.Menu
@@ -194,7 +194,7 @@ export function ModelSelector({
                   className={trigger}
                 >
                   <span className="text-secondary">{t('modelSelector.effort')}</span> {currentEffort?.name}
-                  <CaretDown aria-hidden />
+                  <CaretDown aria-hidden className="caret-turn" />
                 </Button>
               </Dropdown.Trigger>
               <Dropdown.Menu

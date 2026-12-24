@@ -46,7 +46,7 @@ export const Playground: Story = {
     <Dropdown {...args}>
       <Dropdown.Trigger>
         <Button variant="secondary">
-          Card <CaretDown aria-hidden />
+          Card <CaretDown aria-hidden className="caret-turn" />
         </Button>
       </Dropdown.Trigger>
       {menu}
@@ -59,7 +59,7 @@ const open = (placement: DropdownPlacement): Story => ({
     <Dropdown {...args} placement={placement} defaultOpen>
       <Dropdown.Trigger>
         <Button variant="secondary">
-          Card <CaretDown aria-hidden />
+          Card <CaretDown aria-hidden className="caret-turn" />
         </Button>
       </Dropdown.Trigger>
       {menu}
