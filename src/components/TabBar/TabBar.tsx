@@ -33,7 +33,7 @@ export function TabBar({ 'aria-label': label, children, showLabels = true, class
     <nav
       ref={bar}
       aria-label={label ?? t('tabBar.label')}
-      className={`sticky bottom-0 z-10 px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
+      className={`sticky bottom-0 z-sticky px-16 pt-8 pb-[max(16px,env(safe-area-inset-bottom))] ${className ?? ''}`}
     >
       <ul className="mx-auto flex max-w-480 rounded-(--shape-tabs-container-pill) border border-secondary bg-overlay p-4 shadow-3 supports-backdrop-filter:bg-[color-mix(in_srgb,var(--background-color-overlay)_72%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150">
         <LabelsContext.Provider value={showLabels}>{children}</LabelsContext.Provider>

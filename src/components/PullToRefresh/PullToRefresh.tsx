@@ -105,7 +105,7 @@ export function PullToRefresh({
       className={`relative overflow-y-auto overscroll-y-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] ${dragging ? 'select-none' : ''} ${className}`}
     >
       <div
-        className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center ${settling ? 'transition-[translate,opacity,scale] duration-(--duration-medium) ease-(--ease-enter) motion-reduce:transition-opacity' : ''}`}
+        className={`pointer-events-none absolute inset-x-0 top-0 z-sticky flex justify-center ${settling ? 'transition-[translate,opacity,scale] duration-(--duration-medium) ease-(--ease-enter) motion-reduce:transition-opacity' : ''}`}
         style={{
           translate: `0 ${offset - 48}px`,
           opacity: offset > 0 ? Math.min(1, offset / (threshold * 0.4)) : 0,

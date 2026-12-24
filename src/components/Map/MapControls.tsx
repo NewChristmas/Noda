@@ -58,7 +58,7 @@ export function Controls({
   }, [map]);
   const off = !map;
   return (
-    <div className={`absolute z-10 flex flex-col items-center gap-8 ${positions[position]} ${className}`}>
+    <div className={`absolute z-3 flex flex-col items-center gap-8 ${positions[position]} ${className}`}>
       {showFullscreen && (
         <div
           className={`${box} rounded-(--shape-map-controls-fullscreen) [--radius-outer:var(--shape-map-controls-fullscreen)]`}

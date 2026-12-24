@@ -1,5 +1,63 @@
 # noda-ui
 
+## 0.7.0
+
+### Minor Changes
+
+- 1d7a8c8: Phone navigation in App Layout, rows that open in Data Grid, and a Payment Card that fills its container.
+  
+  - App Layout: `bottomNav` takes a Tab Bar for phones. The page, the footer, a Bottom Action Bar at the end of the page and toasts leave room for it.
+  - Data Grid: `onRowAction` runs when a row is pressed or Enter is pressed on it. Checkboxes, links and buttons in the row, and editable cells, keep their own press.
+  - Data Grid: a column's `width` now works without `allowsResizing`, and plain text that does not fit ends with an ellipsis.
+  - Data Grid: F2 and Enter edit the focused cell, as documented (only a double-click worked), and the focus returns to the cell afterwards.
+  - Payment Card and Payment Card Stack: `width="full"` fills the container up to 400 px. The card reads well from 240 px.
+  
+  **What to do in your projects**
+  - Data Grid: if your columns have a `width` but no `allowsResizing`, check how they look. The widths used to be ignored; now they are exact, the row header takes the room that is left, and a grid that does not fit scrolls sideways. Remove `width` from a column to let it stretch.
+  - Data Grid: in columns with a `width`, long text no longer wraps. To wrap it, return an element from `cell`, such as `<span>{row.note}</span>`.
+- 00b8f63: Charts in the dark theme use their own lighter series colors, as in Figma. Before, the light theme colors were used in both themes.
+- 90d3878: New Number Ticker: an odometer number whose digits roll up when it grows and down when it shrinks, and count in from zero the first time it is on screen.
+- 05847ac: New Social Button: signs people in with Apple, Google, Facebook, Microsoft, GitHub or X. It comes in two looks and two sizes, with the words or with the mark only.
+- 05847ac: Stepper: the new `variant="compact"` fits a phone. It shows the current step, "Step 2 of 5" and a bar per step.
+- 1a9a157: New stylesheet `noda-ui/tailwind.css` for apps that use Tailwind CSS v4: your own Tailwind makes the classes for the components and for your code, so any class on Noda tokens works, with any value and variant.
+  
+  `noda-ui/styles.css` stays for apps without Tailwind. It has only the classes the components use, so other classes do nothing there.
+  
+  **What to do in your projects**
+  - If your app uses Tailwind, replace the import of `noda-ui/styles.css` with these lines in your main CSS file:
+  
+    ```css
+    @import "tailwindcss";
+    @import "noda-ui/tailwind.css";
+    ```
+  
+  - If your app has pages on the default Tailwind scale (`p-4` is 16 px), keep `noda-ui/styles.css` and use `@import "tailwindcss" prefix(tw);`.
+- eb67295: Easier to read text colors. In the dark theme links and status text are one step lighter: 8.9 : 1 or better on `bg-primary`. In the light theme `text-tertiary` and `text-link-muted` are darker: 5.3 : 1 on grey. Placeholders are dimmer than entered text in both themes and stay above 4.5 : 1, so an empty field no longer looks filled. New token `text-on-warning-strong` for text on `bg-status-warning-strong`; Badge and Notification use it.
+- d6ba71b: Tooltip is placed the same way as Popover and the other overlays, and the package has two dependencies fewer. The look, the props and the glide between triggers stay the same.
+  
+  - The pointer can move onto the tooltip without closing it.
+  - Tapping a button on a touch screen no longer opens its tooltip.
+  - Clicking a button before its tooltip appears cancels the tooltip.
+  - `TooltipProvider` takes `openDelay` and `closeDelay`; the undocumented `id` and `transition` props are gone.
+
+### Patch Changes
+
+- 37db772: The documentation for AI assistants has two more pages: which component to choose when several look alike (`llms/choosing.md`), and layout rules with numbers for spacing, alignment and corners (`llms/layout.md`).
+- 7d7a42b: Rich Text Editor: the command menu stays next to the `/` while the page scrolls, opens upwards when there is no room below and closes on a press outside.
+- 9c599f4: Gestures, tested with real touches:
+  
+  - Sheet: an interrupted swipe, for example by a call, no longer leaves the sheet halfway down. Dragging the handle up with a mouse makes a sheet with two heights taller; it used to go back at once.
+  - Context Menu: press and hold opens the menu when the finger trembles a little.
+  - List View: a row goes back when its drag is interrupted, instead of moving to where the finger was.
+  - Image Viewer: on a phone, screen readers have the “Previous photo” and “Next photo” buttons.
+- 1a9a157: Button and Toggle Button with an icon and a label: the padding on the icon side is 4 px smaller, as 0.6.0 announced. The classes for it were missing from `styles.css`, so apps still had the old padding.
+- 05847ac: Passcode: a second wrong code typed right after the first one is cleared too, and the first digits of a new try are no longer lost.
+- 7d7a42b: Calendar, Date Field and Time Field: no more hydration warnings in Next.js for two months side by side and for 12-hour time.
+- 7d7a42b: Table and Data Grid: with `maxHeight`, the scrollbar in Firefox starts under the header, as in Chrome and Safari.
+- 7d7a42b: Toast: a closed toast fades out and slides down instead of disappearing at once. The next one comes to the front right away; before, it could stay behind as an empty card. With reduced motion the toast only fades.
+- 7d7a42b: Toast: toasts stay above a Tab Bar, a Bottom Action Bar or the footer of a Sheet or Drawer also when the bar moves without changing its size.
+- 4acded6: The types no longer point to CSS files that are not in the package. Apps that check the types of their libraries (`skipLibCheck: false`) got an error for each of them.
+
 ## 0.6.0
 
 ### Minor Changes

@@ -104,7 +104,7 @@ export function Navbar({
           ref={bar}
           data-scrolled={scrolled || undefined}
           className={cx(
-            'sticky top-0 z-10 border-b bg-(--navbar-surface) transition-colors duration-(--duration-medium) ease-standard motion-reduce:transition-none',
+            'sticky top-0 z-sticky border-b bg-(--navbar-surface) transition-colors duration-(--duration-medium) ease-standard motion-reduce:transition-none',
             'supports-backdrop-filter:bg-[color-mix(in_srgb,var(--navbar-surface)_80%,transparent)] supports-backdrop-filter:backdrop-blur-xl supports-backdrop-filter:backdrop-saturate-150',
             surface === 'primary'
               ? '[--navbar-surface:var(--background-color-primary)] [--navbar-button-surface:var(--background-color-secondary)]'

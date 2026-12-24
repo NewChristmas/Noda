@@ -168,7 +168,7 @@ export function FloatingToc({
       ref={root}
       data-placement={placement}
       data-open={open || undefined}
-      className={`${strategy === 'absolute' ? 'absolute' : 'fixed'} z-20 ${{ top: 'top-24', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-24' }[align]} ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
+      className={`${strategy === 'absolute' ? 'absolute' : 'fixed'} z-floating ${{ top: 'top-24', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-24' }[align]} ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
       onPointerEnter={mouse(() => schedule(true, 200))}
       onPointerLeave={mouse(() => schedule(false, 300))}
       onKeyDown={(e) => {

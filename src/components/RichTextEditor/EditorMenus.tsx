@@ -68,7 +68,7 @@ export function BubbleMenu({ editor: prop, isStatic }: MenuProps) {
   const editor = useEd(prop);
   if (!editor) return null;
   const body = (
-    <div className={`z-10 w-max ${menuSurface}`}>
+    <div className={`w-max ${menuSurface}`}>
       <BubbleBody editor={editor} />
     </div>
   );
@@ -101,7 +101,7 @@ export function FloatingMenu({ editor: prop, isStatic }: MenuProps) {
   const editor = useEd(prop);
   if (!editor) return null;
   const body = (
-    <div className={`z-10 w-max ${menuSurface} [&]:rounded-(--shape-rich-text-editor-floating-menu-container)`}>
+    <div className={`w-max ${menuSurface} [&]:rounded-(--shape-rich-text-editor-floating-menu-container)`}>
       <FloatingBody editor={editor} />
     </div>
   );

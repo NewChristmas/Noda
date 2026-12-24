@@ -212,7 +212,7 @@ export function AppLayout({
       >
         <a
           href={`#${id}-main`}
-          className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-10 focus:focus-ring"
+          className="sr-only rounded-8 bg-primary px-12 py-8 text-p2 focus:not-sr-only focus:absolute focus:top-8 focus:left-8 focus:z-floating focus:focus-ring"
         >
           {t('appLayout.skipToContent')}
         </a>
@@ -246,7 +246,7 @@ export function AppLayout({
               </footer>
             )}
             {hasBottomNav && (
-              <div ref={nav} className="absolute inset-x-0 bottom-0 z-10">
+              <div ref={nav} className="absolute inset-x-0 bottom-0 z-sticky">
                 {bottomNav}
               </div>
             )}
