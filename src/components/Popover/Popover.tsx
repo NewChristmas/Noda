@@ -45,6 +45,7 @@ export function PopoverSurface({
   const arrow = showArrow ?? placement !== 'none';
   return (
     <AriaPopover
+      data-surface="overlay"
       {...props}
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}

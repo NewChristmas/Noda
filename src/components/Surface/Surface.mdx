@@ -79,6 +79,26 @@ Variant → `variant`, Slot → `children`. `as` picks the element; any other pr
 
 </Section>
 
+<Section title="Controls on grey" description="Quiet controls use the same grey as the surface, so on it they take another fill.">
+
+Search Field, filled fields, Button, Icon Button, Segmented Control, Tabs, Quick Actions and Currency Exchange turn `bg/primary` on a grey surface, and the track of Segmented Control and Tabs turns `bg/accent-muted`. Surface, Card, Section, Balance Card and dialogs tell them what is under them. On your own grey container set `data-surface`:
+
+```tsx
+<main className="bg-secondary" data-surface="secondary">
+  <SearchField />
+</main>
+```
+
+| Value | For a container with |
+|---|---|
+| `secondary`, `tertiary` | `bg/secondary`, `bg/tertiary` |
+| `overlay` | `bg/overlay`: grey in the dark theme only |
+| `primary` | `bg/primary` inside a grey container: the usual fills again |
+
+<Frame of={Stories.ControlsInside} />
+
+</Section>
+
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont

@@ -86,6 +86,7 @@ export function Section({
   return (
     <section
       aria-labelledby={title ? id : undefined}
+      data-surface={variant === 'filled' ? 'secondary' : 'primary'}
       {...props}
       className={cx(
         'relative w-full rounded-(--shape-card-container) text-primary',

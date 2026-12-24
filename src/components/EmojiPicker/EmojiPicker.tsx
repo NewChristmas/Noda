@@ -372,7 +372,10 @@ function PanelBody({
 /** Figma Emoji Picker Panel on its own: the inline picker (own surface, border, shadow). */
 function Panel(props: EmojiPickerPanelProps) {
   return (
-    <div className="inline-block overflow-hidden rounded-(--shape-emoji-picker-panel-container) border border-secondary bg-overlay shadow-3">
+    <div
+      data-surface="overlay"
+      className="inline-block overflow-hidden rounded-(--shape-emoji-picker-panel-container) border border-secondary bg-overlay shadow-3"
+    >
       <PanelBody {...props} />
     </div>
   );

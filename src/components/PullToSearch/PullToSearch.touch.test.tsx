@@ -15,8 +15,7 @@ const start = async () => {
 test('a pull past the threshold opens the search with the cursor in it', async () => {
   const { list, onOpenChange } = await start();
   await swipe(list, { y: 200 });
-  // The browser can hand the lift to the page a moment after it has taken the touch.
-  await expect.poll(() => onOpenChange.mock.calls).toEqual([[true]]);
+  expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
   expect(document.activeElement).toBe(screen.getByRole('searchbox'));
 });
 
