@@ -107,8 +107,9 @@ const preview: Preview = {
       storySort: {
         order: [
           'Getting started',
+          'Choosing a component',
           'Foundations',
-          ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion', 'Gestures'],
+          ['Colors', 'Typography', 'Spacing and radius', 'Layout', 'Elevation', 'Shape', 'Motion', 'Gestures'],
           'Patterns',
           '*',
         ],

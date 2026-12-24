@@ -1,0 +1,162 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DocTable, DoDont, Hero, Section } from '../../.storybook/blocks';
+import { CornersExample, HierarchyExample, SpacingExample } from './LayoutDemo';
+
+<Meta title="Foundations/Layout" />
+
+<Hero
+  title="Layout"
+  description="How much space goes where, what lines up with what, and how corners and text show what matters. Numbers for a phone and for a desktop, in pixels."
+  updated="December 2026"
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="In this order" description="Go from the whole screen to its details.">
+
+1. **Name one main thing.** An amount, a title or an action. It is the largest or has the most contrast; the rest is quieter.
+2. **Split the content into groups** by meaning.
+3. **Set spacing from large to small:** screen edges, between sections, inside a section, inside an element.
+4. **Find one or two left lines** and put everything on them, icons and avatars too.
+5. **Count inner corners** from the outer ones.
+
+</Section>
+
+<Section title="Spacing" description="The main steps are 4, 8, 12, 16, 24, 32 and 48. The distance inside a group is smaller than the distance between groups, and the difference is easy to see.">
+
+<DocTable
+  head={['Where', 'Phone', 'Desktop']}
+  rows={[
+    ['Screen edges, left and right', '16', '24'],
+    ['Between sections and cards', '16', '24'],
+    ['Page title to content', '16', '24'],
+    ['Padding of a card or section', '16', '16–24'],
+    ['Padding of a dialog or sheet', '24', '24'],
+    ['Dialog header to body to footer', '24', '24'],
+    ['Between form fields', '16', '16'],
+    ['Between equal tiles or rows', '8', '8'],
+    ['Label to its field', '8', '8'],
+    ['Title to its description', '4', '4'],
+    ['Icon to text', '8', '8'],
+    ['Avatar to text', '12–16', '12–16'],
+  ]}
+/>
+
+<DoDont
+  doExample={<SpacingExample grouped />}
+  doText="Put 8 inside a group and 24 between groups. The groups read without lines."
+  dontExample={<SpacingExample grouped={false} />}
+  dontText="Don’t use one distance everywhere: a title then belongs to nothing."
+/>
+
+- The padding of a container is never smaller than the gaps inside it. 24 around and 16 between is right, the other way round is not.
+- A title is closer to its own content than to the section above.
+- Separate with space first, then with a background, and only then with a border. A border inside a border is noise: give inner tiles a fill.
+
+</Section>
+
+<Section title="Padding inside elements" description="Text never touches the edge of its background.">
+
+<DocTable
+  head={['Height of the element', 'Padding left and right']}
+  rows={[
+    ['32–40', '12–16'],
+    ['48', '16–20'],
+    ['From 28, when space is tight', 'Never less than 8'],
+  ]}
+/>
+
+- When there is no room, the empty space shrinks first (12 to 8), then the text gets an ellipsis. Text never takes the padding.
+- Check with the longest label and in every language of the app: Russian is often longer than English.
+
+</Section>
+
+<Section title="Alignment" description="Few lines, and everything sits on them.">
+
+- All blocks of a screen start on one left line: the page title, filters, cards. Inside a card there is a second one: its title, icons or avatars, fields.
+- Align what people see. A button without a background ends at its icon, not at its invisible square, so a “Back” arrow moves 12 to the left.
+- An icon next to one line of text is centred on it. With a description under the title, the icon lines up with the first line and an avatar with the middle of both.
+- Dividers in one list have the same length and start on the same line.
+- Text goes left. Numbers and amounts go right, with `tabular-nums`. Centre only what is short and alone: the amount of a transfer, an empty state.
+- Elements in one row have the same height and the same corners.
+
+</Section>
+
+<Section title="Corners" description="Inner radius = outer radius − the gap between them.">
+
+<DocTable
+  head={['Gap', 'What to do']}
+  kinds={['text', 'muted']}
+  rows={[
+    ['Up to 8', 'Always the formula: 16 with a gap of 4 gives 12, 20 with 4 gives 16, 20 with 8 gives 12'],
+    ['9–16', 'The formula, or the usual radius of the control, but not more than the outer one'],
+    ['More than 16', 'A surface of its own: take its radius from its token'],
+  ]}
+/>
+
+<DoDont
+  doExample={<CornersExample inner={12} />}
+  doText="Use 12 inside 16 with a gap of 4. The corners run in parallel."
+  dontExample={<CornersExample inner={16} />}
+  dontText="Don’t repeat the outer radius inside: the gap gets thicker in the corners."
+/>
+
+- The `nested-radius` utility does the math from `--radius-outer` and `--pad`, so it stays right in every [shape mode](?path=/docs/foundations-shape--docs).
+- Fully round parts, such as avatars, dots, chips and switches, don’t follow the formula.
+- The larger the surface, the larger the radius: a control has 16, a card 20, a dialog 36.
+
+</Section>
+
+<Section title="Hierarchy" description="Size, weight and color. One difference needs one or two of them, not all three.">
+
+<DoDont
+  doExample={<HierarchyExample clear />}
+  doText="Make one thing the main one, and give the screen one primary button."
+  dontExample={<HierarchyExample clear={false} />}
+  dontText="Don’t make everything strong: then nothing stands out."
+/>
+
+- Three levels of text are enough: main (`text-primary`, large or medium weight), regular, and secondary (`text-secondary`).
+- One `primary` action per screen. The others are `secondary`, `outline` or `ghost`.
+- Blue and status colors are rare. The name of a row is `text-primary`; blue stays for links such as “See all”.
+- A total stands apart from its parts: a line, more space, medium weight.
+- A background differs from the one under it. On a `bg-secondary` screen a track needs `bg-tertiary`.
+- A line of text has 60–75 characters. A form is at most 560 wide.
+- With little content make the dialog smaller instead of stretching the empty space.
+
+</Section>
+
+<Section title="Optical corrections" description="The eye sees the mass of a shape, not its box. Align by numbers first, then correct what still looks off, usually by 1–4.">
+
+<Callout tone="note">The components already have these corrections. You need them for your own parts.</Callout>
+
+<DocTable
+  head={['Where', 'Correction']}
+  kinds={['text', 'muted']}
+  rows={[
+    ['Icon and text on one background', 'Padding on the side of the icon is 4 smaller: 8 and 12 at a height of 32, 12 and 16 at 40, 16 and 20 at 48'],
+    ['Small label, 20–24 high', 'The difference is 2: 4 and 6'],
+    ['Button without a background at the edge of the content', 'Moves out by its own padding; the area to press stays the same'],
+    ['Large number next to a small caption', 'A common baseline (`items-baseline`), not the centre'],
+    ['Checkbox, icon or avatar in a table cell', 'Wrap it in `flex`: an inline element sits 1–2 too high'],
+    ['Letter spacing', 'The smaller the text, the wider: +0.02em at 9–10, +0.01em at 12, none at 14–16, −0.01em from 28'],
+  ]}
+/>
+
+A correction below 1 px only blurs the edge. It never makes the area to press smaller: at least 24, and 44 on a phone.
+
+</Section>
+
+<Section title="Check the result">
+
+1. Look at 1280 and 390 wide, in the light and the dark theme.
+2. Squint. Is there one main thing, and can you see the groups?
+3. Draw a vertical line at the left edge. How many different lines are there? Remove the extra ones.
+4. Measure the padding of text on every background. Less than 8, or different on the left and right without a reason, is a mistake.
+5. Count outer radius − gap for every nested pair.
+6. Try the longest label, a width of 320, and the `sharp` and `pill` shapes.
+7. Imagine the borders gone. If the groups still read, the borders are not needed.
+
+</Section>
+
+</div>

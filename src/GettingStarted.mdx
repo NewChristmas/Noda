@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, DocTable, Hero, Section } from '../.storybook/blocks';
+import { DocTable, Hero, Section } from '../.storybook/blocks';
 import { Mapping } from './foundations/FoundationsDemo';
 import * as Content from './patterns/2-Content.stories';
 
@@ -24,43 +24,7 @@ export const Out = ({ href, children }) => <a data-doc-link href={href} target="
 npm install noda-ui lucevias
 ```
 
-`lucevias` is the Noda icon set. Load the Inter, Google Sans Flex and Google Sans Code fonts in the app.
-
-</Section>
-
-<Section title="Set up the app" description="Three lines, once, at the root.">
-
-```tsx
-// main.tsx
-import 'noda-ui/styles.css';
-import { TooltipProvider } from 'noda-ui';
-
-root.render(
-  <TooltipProvider>
-    <App />
-  </TooltipProvider>,
-);
-```
-
-```html
-<html data-theme="light" data-shape="default">
-```
-
-<Callout tone="tip">Import `noda-ui/styles.css` before your own styles, so your overrides win.</Callout>
-
-</Section>
-
-<Section title="With Tailwind" description="For apps that use Tailwind CSS v4. Import this file instead of noda-ui/styles.css.">
-
-```css
-/* app.css */
-@import "tailwindcss";
-@import "noda-ui/tailwind.css";
-```
-
-Every class in the examples then works in your code too, with any value and variant: `flex gap-12 md:p-24 bg-secondary`. One unit is one pixel, and Tailwind's default colors, radii and text sizes are replaced by Noda tokens.
-
-<Callout tone="warning">`noda-ui/styles.css` has only the classes the components use. Without Tailwind, write your layout in your own CSS with the tokens. Don't combine this file with Tailwind's default theme: the components become four times larger.</Callout>
+Everything about setting up an app is on one page, <Out href="https://nodaui.com/docs/installation">Installation</Out>: styles with and without Tailwind, the provider, themes, language, Next.js, charts and the map.
 
 </Section>
 
@@ -80,24 +44,6 @@ export function SendForm() {
     </form>
   );
 }
-```
-
-</Section>
-
-<Section title="Charts, map and editor" description="They sit on large libraries, so they have their own import paths. Install the library only for the parts you use.">
-<DocTable
-  head={['Import from', 'Components', 'Also install']}
-  rows={[
-    ['noda-ui/charts', 'Charts and chart cards', 'recharts'],
-    ['noda-ui/map', 'Map', 'maplibre-gl'],
-    ['noda-ui/editor', 'Rich Text Editor', '@tiptap/react, @tiptap/pm, @tiptap/starter-kit, @tiptap/extension-placeholder, @tiptap/suggestion'],
-  ]}
-/>
-
-```tsx
-import { LineChart } from 'noda-ui/charts';
-import { Map } from 'noda-ui/map';
-import { RichTextEditor } from 'noda-ui/editor';
 ```
 
 </Section>
@@ -123,7 +69,8 @@ import { RichTextEditor } from 'noda-ui/editor';
   head={['Section', 'What you find']}
   kinds={['text', 'muted']}
   rows={[
-    [<Doc to="foundations-colors--docs">Foundations</Doc>, 'Colors, typography, spacing and radius, elevation, shape, motion'],
+    [<Doc to="choosing-a-component--docs">Choosing a component</Doc>, 'Which one to take when several look alike'],
+    [<Doc to="foundations-colors--docs">Foundations</Doc>, 'Colors, typography, spacing and radius, layout, elevation, shape, motion'],
     [<Doc to="patterns-principles--docs">Patterns</Doc>, 'How components make a screen: headers, content, actions, sheets, states, forms, desktop'],
     ['Components', 'Grouped by purpose, from Buttons to AI. Each has Specs, Guidelines and Accessibility'],
   ]}

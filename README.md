@@ -8,13 +8,13 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 
 ## What's included
 
-- **150 components** — buttons, forms, selection, date & time, color, navigation, overlays, data display, layout, charts and AI chat, with **930+ stories**.
+- **Components** — buttons, forms, selection, date & time, color, navigation, overlays, data display, finance, layout, charts, animated backgrounds and AI chat, each with live examples. [See them all](https://nodaui.com/docs/components).
 - **Design tokens from Figma** — colors, spacing, radius, typography, elevation and motion, exported from the Figma variables. Light and dark themes, plus four shape modes (default, sharp, rounded, pill).
 - **AI components** — chat messages, prompt input, chain of thought, tools, sources, terminal, test results and more.
 - **Charts** — line, area, bar, composed, pie, radar and radial charts, themed by tokens, with keyboard navigation.
 - **Accessibility built in** — keyboard and screen-reader support, focus management, automated accessibility checks on every story in both themes, WCAG and APCA contrast on every docs page.
-- **Documentation** — a docs page per component on the Figma documentation template: Specs, Guidelines and Accessibility.
-- **Quality gates** — story tests with automated accessibility checks, visual regression in light and dark, type checks and CI on every push.
+- **Documentation** — a docs page per component on the Figma documentation template: Specs, Guidelines and Accessibility. [Foundations](https://nodaui.com/docs/foundations/colors) explain colors, type, spacing, layout and motion, and [Choosing a component](https://nodaui.com/docs/choosing) helps to pick between similar ones.
+- **Quality gates** — every story is a test in Chromium, Safari and Firefox engines with automated accessibility checks, and every pull request compares its screenshots, light and dark, with the main branch.
 
 ## Next steps
 
@@ -26,6 +26,8 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 ---
 
 ## Installation
+
+<!-- nodaui.com/docs/installation is made from this file: Installation, Use a component, Theming and Troubleshooting. -->
 
 ### Requirements
 
@@ -70,7 +72,15 @@ import 'noda-ui/styles.css';
 > [!WARNING]
 > Import `noda-ui/styles.css` before your own styles, so your overrides win.
 
-This file styles the components and holds all tokens as CSS variables. It is not a set of utility classes for your own layout: it has only the classes the components use, so `gap-12` may work and `gap-13` does nothing. Write your layout in your own CSS with the tokens: `padding: 16px; background: var(--background-color-secondary)`.
+This file styles the components and holds all tokens as CSS variables. It is not a set of utility classes for your own layout: it has only the classes the components use, so `gap-12` may work and `gap-13` does nothing. Write your layout in your own CSS with the tokens:
+
+```css
+.panel {
+  padding: 16px;
+  border-radius: var(--radius-12);
+  background: var(--background-color-secondary);
+}
+```
 
 #### With Tailwind
 
@@ -82,7 +92,7 @@ Import Noda in your main CSS file, after Tailwind:
 @import "noda-ui/tailwind.css";
 ```
 
-Tailwind now makes the classes for the components and for your own code, so every class in the examples works, with any value and variant: `flex gap-12 md:p-24 bg-secondary rounded-12`. Classes follow the Noda tokens: one unit is one pixel (`p-16` is 16 px), and the default colors, radii and text sizes of Tailwind are replaced by Noda's. `dark:` follows `data-theme`.
+Tailwind now makes the classes for the components and for your own code, so every class in the examples works, with any value and variant: `flex gap-12 md:p-24 bg-secondary rounded-12`. Classes follow the Noda tokens: one unit is one pixel (`p-16` is 16 px), and the default colors, radii and text sizes of Tailwind are replaced by Noda's. `dark:` follows `data-theme`. Your own `@theme` goes after these two lines and adds to the Noda one.
 
 > [!WARNING]
 > Don't use `noda-ui/styles.css` next to Tailwind with its default theme. Both define the size of one unit, so the components become four times larger.
@@ -193,7 +203,7 @@ component you use. Don't use components, props or icons
 that are not listed there.
 ```
 
-Tools can read the same data from `noda-ui/components.json`.
+For an assistant without access to your files, give it the link [nodaui.com/llms.txt](https://nodaui.com/llms.txt). Tools can read the same data from `noda-ui/components.json`.
 
 ### Charts, map and editor
 
@@ -227,6 +237,8 @@ import { RichTextEditor } from 'noda-ui/editor';
 | `data-theme` | `light` (default), `dark` |
 | `data-shape` | `default`, `sharp`, `rounded`, `pill` |
 
+`data-theme="dark"` and any `data-shape` also work on a single element and everything inside it. Overlays render in a portal at the end of `<body>`, so for the whole app set them on `<html>`.
+
 Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), generated from the Figma variables by [`scripts/export-tokens.figma.js`](scripts/export-tokens.figma.js). In utility classes they read like their Figma names:
 
 | Figma | Code |
@@ -242,7 +254,21 @@ Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), generated from 
 | `easing/standard`, `duration/fast` | `ease-standard`, `duration-(--duration-fast)` |
 | shape `button/container` | `rounded-(--shape-button-container)` |
 
-Primitives (`--noda-blue-500` …) are internal, as in Figma — use semantic tokens. The default palette, radii and type scale are switched off, so only Noda tokens exist.
+Primitives (`--noda-blue-500` …) are internal, as in Figma — use semantic tokens.
+
+## Troubleshooting
+
+**Components look unstyled.** Import `noda-ui/styles.css` (or `noda-ui/tailwind.css` with Tailwind) once at the app root, and load the fonts.
+
+**Some classes do nothing.** `noda-ui/styles.css` has only the classes the components use. For your own layout, follow [With Tailwind](#with-tailwind) or write your own CSS.
+
+**Components are huge.** The app loads `noda-ui/styles.css` together with Tailwind's default theme. See [With Tailwind](#with-tailwind).
+
+**Colors or radii don't change.** `data-theme` and `data-shape` must be on `<html>` or an ancestor of the components — overlays render in a portal at the end of `<body>`.
+
+**Tooltips throw "Tooltip needs a TooltipProvider".** Wrap the app in `TooltipProvider`.
+
+**The map is blank.** Call `setWorkerUrl()` and import the map engine's stylesheet in your app (see the Map docs).
 
 ## Development
 
@@ -251,7 +277,7 @@ npm install
 npm run storybook
 ```
 
-This runs the documentation locally at <http://localhost:6006> while you work on components; the toolbar switches **Theme** and **Shape**. The documentation of the latest release is at [nodaui.com](https://nodaui.com). The Storybook of `main`, with the Foundations pages, is at [newchristmas.github.io/Noda](https://newchristmas.github.io/Noda/).
+This runs the documentation locally at <http://localhost:6006> while you work on components; the toolbar switches **Theme** and **Shape**. The documentation of the latest release is at [nodaui.com](https://nodaui.com). The Storybook of `main` is at [newchristmas.github.io/Noda](https://newchristmas.github.io/Noda/).
 
 | Command | What it does |
 |---|---|
@@ -275,25 +301,11 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 
 Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.mdx`, and is exported from [`src/index.ts`](src/index.ts). How the code is organised and the rules every change follows are in [CONTRIBUTING.md](CONTRIBUTING.md). Animations are designed in the Figma timeline first; code follows its timing and easing.
 
-### Troubleshooting
-
-**Components look unstyled.** Import `noda-ui/styles.css` (or `noda-ui/tailwind.css` with Tailwind) once at the app root, and load the fonts.
-
-**Some classes do nothing.** `noda-ui/styles.css` has only the classes the components use. For your own layout, follow [With Tailwind](#with-tailwind) or write your own CSS.
-
-**Components are huge.** The app loads `noda-ui/styles.css` together with Tailwind's default theme. See [With Tailwind](#with-tailwind).
-
-**Colors or radii don't change.** `data-theme` and `data-shape` must be on `<html>` or an ancestor of the components — overlays render in a portal at the end of `<body>`.
-
-**Tooltips throw "Tooltip needs a TooltipProvider".** Wrap the app in `TooltipProvider`.
-
-**The map is blank.** Call `setWorkerUrl()` and import the map engine's stylesheet in your app (see the Map docs).
-
 ## What's next
 
 - [Documentation](https://nodaui.com) — every component with live examples, Specs, Guidelines and Accessibility.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how the code is organised and how to make a change.
-- [Release notes](.changeset) — what changed in each release.
+- [Release notes](CHANGELOG.md) — what changed in each release.
 
 ## License
 

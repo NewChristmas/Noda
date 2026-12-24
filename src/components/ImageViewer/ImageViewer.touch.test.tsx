@@ -1,7 +1,7 @@
 import { composeStories } from '@storybook/react-vite';
 import { screen } from 'storybook/test';
 import { expect, test } from 'vitest';
-import { press, swipe, tap } from '../../../.storybook/finger';
+import { doubleTap, press, swipe } from '../../../.storybook/finger';
 import * as stories from './ImageViewer.stories';
 
 const { Playground } = composeStories(stories);
@@ -26,11 +26,9 @@ test('swipes move between photos, a short one does not', async () => {
 
 test('a double tap zooms in and out', async () => {
   await open();
-  await tap(photo());
-  await tap(photo());
+  await doubleTap(photo());
   await expect.poll(scale).toBe(2.5);
-  await tap(photo());
-  await tap(photo());
+  await doubleTap(photo());
   await expect.poll(scale).toBe(1);
 });
 

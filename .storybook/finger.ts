@@ -12,7 +12,7 @@ type Target = Element | Point;
 interface Session {
   send(
     method: 'Input.dispatchTouchEvent',
-    params: { type: string; touchPoints: (Point & { id: number })[] },
+    params: { type: string; touchPoints: (Point & { id: number })[]; timestamp?: number },
   ): Promise<unknown>;
 }
 
@@ -33,10 +33,12 @@ const toWindow = ({ x, y }: Point): Point => {
   return { x: box.left + (x * box.width) / innerWidth, y: box.top + (y * box.height) / innerHeight };
 };
 
-const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', points: Point[]) =>
+/** `time` is when the touch happened, in seconds like `Date.now() / 1000`. Without it, the moment the browser gets it. */
+const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', points: Point[], time?: number) =>
   (cdp() as unknown as Session).send('Input.dispatchTouchEvent', {
     type,
     touchPoints: points.map((point, id) => ({ ...toWindow(point), id })),
+    ...(time !== undefined && { timestamp: time }),
   });
 
 /** Puts one finger or several on the screen. End with `lift` or `cancel`, or the next test starts with a finger down. */
@@ -62,6 +64,19 @@ export async function press(...targets: Target[]) {
 export async function tap(target: Target) {
   const finger = await press(target);
   await finger.lift();
+}
+
+/**
+ * Two taps 100 ms apart by the time written in the events. Two `tap` calls are as far apart as the machine is slow, and on
+ * a busy one that is longer than a double tap may take.
+ */
+export async function doubleTap(target: Target) {
+  const point = pointOf(target);
+  const start = Date.now() / 1000;
+  for (const time of [start, start + 0.1]) {
+    await touch('touchStart', [point], time);
+    await touch('touchEnd', [], time + 0.03);
+  }
 }
 
 /** Holds still for `ms`, then lifts. */

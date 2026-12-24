@@ -98,6 +98,7 @@ export function readDocs(source, linkTo) {
       case 'Hero':
         Object.assign(hero, { title: value('title'), description: value('description'), status: value('status') });
         return [];
+      case 'div':
       case 'DocTabs':
         return convertAll(node.children, context);
       case 'DocTab': {
