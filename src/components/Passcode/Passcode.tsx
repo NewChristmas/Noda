@@ -53,12 +53,14 @@ export function Passcode({
   const [code, setCode] = useState('');
   const locked = state === 'locked';
 
-  // Error: let the shake play, then clear for the next try.
+  const full = code.length === length;
+
+  // Error: let the shake play, then clear for the next try. Only a full code is cleared: digits of the next try stay.
   useEffect(() => {
-    if (state !== 'error') return;
+    if (state !== 'error' || !full) return;
     const t = setTimeout(() => setCode(''), 500);
     return () => clearTimeout(t);
-  }, [state]);
+  }, [state, full]);
 
   const press = (d: string) => {
     if (locked || code.length >= length) return;
@@ -78,7 +80,6 @@ export function Passcode({
     return () => document.removeEventListener('keydown', onKey);
   });
 
-  const full = code.length === length;
   // Error and success colour the dots only while the code is full; after the error clears, new dots are plain again.
   const tone = (state === 'error' || state === 'success') && full ? dotTone[state] : dotTone.default;
   const filled = state === 'success' ? length : code.length;
