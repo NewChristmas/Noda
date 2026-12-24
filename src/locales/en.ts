@@ -455,11 +455,17 @@ export const en = {
   'slider.maximum': 'Maximum',
   'slider.minimum': 'Minimum',
 
+  'socialButton.continue': 'Continue with {name}',
+  'socialButton.signIn': 'Sign in with {name}',
+  'socialButton.signUp': 'Sign up with {name}',
+
   'stackTrace.failed': 'Failed: {error}',
   'stackTrace.frames': 'Framework frames',
   'stackTrace.frameworkCount': { one: '{count} framework frame', other: '{count} framework frames' },
   'stackTrace.in': '{function} in {file}',
   'stackTrace.label': 'Stack trace',
+
+  'stepper.stepOf': 'Step {index} of {total}',
 
   'tabBar.label': 'Sections',
 

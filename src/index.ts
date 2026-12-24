@@ -4,6 +4,13 @@ export type { Message, MessageKey, Messages, PluralMessage } from './locales/typ
 export * from './components/Button/Button';
 export * from './components/Spinner/Spinner';
 export * from './components/IconButton/IconButton';
+export {
+  SocialButton,
+  type SocialButtonAction,
+  type SocialButtonProps,
+  type SocialButtonVariant,
+} from './components/SocialButton/SocialButton';
+export type { SocialProvider } from './components/SocialButton/providers';
 export * from './components/CloseButton/CloseButton';
 export * from './components/Badge/Badge';
 export * from './components/Tooltip/Tooltip';
