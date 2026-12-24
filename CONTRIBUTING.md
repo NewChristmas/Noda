@@ -159,6 +159,7 @@ The **Visual** workflow takes a screenshot of every story, light and dark, and o
 
 - The run's summary lists what changed and what is new. The `visual-report` artifact shows before, after and the difference; new stories have their screenshot attached.
 - Look at every changed and new story. If all of it is intended, add the label `visual-approved`; the next push removes it.
+- If a part of the comparison ran out of time, the check fails even with the label. Re-run the failed jobs.
 
 ## Code style
 
