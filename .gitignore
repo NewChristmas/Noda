@@ -7,6 +7,7 @@ playwright-report
 test-results
 blob-report
 visual-results*
+visual/*-snapshots/
 .ai-docs
 .claude
 promo

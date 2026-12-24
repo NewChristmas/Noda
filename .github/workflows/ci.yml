@@ -23,8 +23,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook
-      # Screenshot baselines are recorded on macOS (*-darwin.png) and compared locally with `npm run test:visual`;
-      # on Linux CI only check that every docs page renders without errors.
+      # Only the docs pages: each has to render without errors. The Visual workflow compares the screenshots.
       - run: npx playwright test -g "docs "
       - uses: actions/upload-artifact@v4
         with:
