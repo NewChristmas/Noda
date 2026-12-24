@@ -31,10 +31,14 @@ export default mergeConfig(
           },
         },
         // Gestures with a real finger on a phone screen. Only Chromium takes touches from a test.
+        // They run after the stories, one file at a time: next to busy story files a long press,
+        // a double tap or a pinch misses its timing on a 10-core Mac.
         {
           extends: true,
           test: {
             name: 'touch',
+            sequence: { groupOrder: 1 },
+            maxWorkers: 1,
             include: ['src/**/*.touch.test.tsx'],
             setupFiles: ['.storybook/touch.setup.ts'],
             browser: {
