@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { Dialog, type ModalOverlayProps } from 'react-aria-components';
 import { useBottomBar } from '../../utils/bottomBar';
 import { useMessages } from '../LocaleProvider/useMessages';
@@ -28,6 +28,9 @@ const variants: Record<SheetVariant, { layout: string; shape: string }> = {
   },
 };
 
+const SWIPE = 60; // a drag this long closes the sheet or changes its height
+const TAP_SLOP = 15; // a finger that moves less than this still taps, as in the browser
+
 export interface SheetProps extends Omit<ModalOverlayProps, 'children' | 'className'> {
   /** Figma "Variant": attached (edge to edge) or inset (floating, 8 from the edges). */
   variant?: SheetVariant;
@@ -52,9 +55,30 @@ export function Sheet({
   const t = useMessages();
   const [step, setStep] = useState(0);
   const [drag, setDrag] = useState<{ from: number; dy: number } | null>(null);
+  const dragged = useRef(false);
   const v = variants[variant];
   const last = detents.length - 1;
   const dragging = drag && drag.dy > 0;
+  const grip = (close: () => void) => ({
+    onPointerDown: (e: PointerEvent) => {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDrag({ from: e.clientY, dy: 0 });
+    },
+    onPointerMove: (e: PointerEvent) => drag && setDrag({ ...drag, dy: e.clientY - drag.from }),
+    onPointerUp: () => {
+      if (!drag) return;
+      if (drag.dy > SWIPE) step > 0 ? setStep(step - 1) : close();
+      else if (drag.dy < -SWIPE && step < last) setStep(step + 1);
+      setDrag(null);
+      // After a drag with a mouse the browser also clicks the handle.
+      dragged.current = Math.abs(drag.dy) > TAP_SLOP;
+      setTimeout(() => {
+        dragged.current = false;
+      });
+    },
+    // The system took the gesture over, for example for a call.
+    onPointerCancel: () => setDrag(null),
+  });
   return (
     <ModalOverlay isDismissable {...props} layout={v.layout}>
       <ModalContainer
@@ -72,35 +96,14 @@ export function Sheet({
                   <button
                     type="button"
                     aria-label={t(step < last ? 'common.expand' : 'common.collapse')}
-                    onClick={() => setStep(step < last ? step + 1 : step - 1)}
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      setDrag({ from: e.clientY, dy: 0 });
-                    }}
-                    onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
-                    onPointerUp={() => {
-                      if (drag && drag.dy > 60) step > 0 ? setStep(step - 1) : close();
-                      else if (drag && drag.dy < -60 && step < last) setStep(step + 1);
-                      setDrag(null);
-                    }}
+                    onClick={() => !dragged.current && setStep(step < last ? step + 1 : step - 1)}
+                    {...grip(close)}
                     className="focus-visible:focus-ring touch-none mx-auto rounded-full flex shrink-0 items-center py-8 outline-none"
                   >
                     <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
                   </button>
                 ) : (
-                  <span
-                    aria-hidden
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      setDrag({ from: e.clientY, dy: 0 });
-                    }}
-                    onPointerMove={(e) => drag && setDrag({ ...drag, dy: e.clientY - drag.from })}
-                    onPointerUp={() => {
-                      if (drag && drag.dy > 60) close();
-                      setDrag(null);
-                    }}
-                    className="touch-none mx-auto flex shrink-0 py-8"
-                  >
+                  <span aria-hidden {...grip(close)} className="touch-none mx-auto flex shrink-0 py-8">
                     <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
                   </span>
                 ))}

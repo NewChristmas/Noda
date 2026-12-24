@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DocTable, Hero, Section } from '../../.storybook/blocks';
+import * as Pull from '../components/PullToSearch/PullToSearch.stories';
+
+<Meta title="Foundations/Gestures" />
+
+export const Doc = ({ to, children }) => <a data-doc-link href={`?path=/docs/${to}--docs`} target="_top">{children}</a>;
+
+<Hero
+  title="Gestures"
+  description="A swipe, a pull, a hold or a drag is a shortcut. This page lists the other way for each one: from the keyboard, and with a screen reader."
+  updated="December 2026"
+  of={Pull.WithButton}
+  previewHeight={520}
+/>
+
+<div className="flex flex-col gap-64">
+
+<Section title="Swipe and pull" description="A screen reader on a phone takes the swipes for itself, so there it needs something on the screen to press.">
+
+<DocTable
+  head={['Component', 'Gesture', 'Keyboard', 'Screen reader']}
+  kinds={['text', 'muted', 'keys', 'muted']}
+  rows={[
+    [<Doc to="overlays-sheet">Sheet</Doc>, 'Swipe the handle down to close', 'Esc', 'Close button in the header, and a hidden “Dismiss” button'],
+    [<Doc to="overlays-sheet">Sheet</Doc>, 'Swipe the handle up or down to change the height', 'Enter / Space', 'The handle is a button, “Expand” or “Collapse”'],
+    [<Doc to="forms-pull-to-search">Pull to Search</Doc>, 'Pull the list down to open the search', '/', '“Search” button before the list'],
+    [<Doc to="feedback-pull-to-refresh">Pull to Refresh</Doc>, 'Pull the list down to refresh it', <span className="text-secondary">Up to the app</span>, 'Up to the app: add a Refresh button'],
+    [<Doc to="data-display-image-viewer">Image Viewer</Doc>, 'Swipe to the next or previous photo', '← / →', '“Next photo” and “Previous photo” buttons'],
+    [<Doc to="data-display-carousel">Carousel</Doc>, 'Swipe the slides', '← / →', 'Arrow buttons and dots'],
+    [<Doc to="finance-payment-card">Payment Card</Doc>, 'Swipe the front card of a stack', '← / →', 'Dots, one button per card'],
+    [<Doc to="navigation-page-dots">Page Dots</Doc>, 'Slide a finger along the dots', '← / → / Home / End', 'Every dot is a button'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Press and hold" description="Half a second for a row or a menu, longer to confirm. A finger that trembles still counts, a finger that moves is scrolling.">
+
+<DocTable
+  head={['Component', 'Gesture', 'Keyboard', 'Screen reader']}
+  kinds={['text', 'muted', 'keys', 'muted']}
+  rows={[
+    [<Doc to="data-display-list-view">List View</Doc>, 'Hold a row to pin it', 'Enter / Space', 'Pin button in the row'],
+    [<Doc to="overlays-context-menu">Context Menu</Doc>, 'Hold the area to open the menu', 'Shift + F10', 'Up to the app: put the same actions in a visible menu'],
+    [<Doc to="animation-pressable-feedback">Pressable Feedback</Doc>, 'Hold the button to confirm', 'Enter / Space', 'Up to the app: offer a Confirmation next to it. The keys have to be held too'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Drag" description="A control that moves things or changes a value.">
+
+<DocTable
+  head={['Component', 'Gesture', 'Keyboard', 'Screen reader']}
+  kinds={['text', 'muted', 'keys', 'muted']}
+  rows={[
+    [<Doc to="data-display-list-view">List View</Doc>, 'Drag a row by its grip', 'Alt + ↑ / Alt + ↓', 'The new position is announced. On a phone up to the app: “Move up” and “Move down” in the row menu'],
+    [<Doc to="ai-prompt-input">Prompt Input</Doc>, 'Drag a queued prompt by its handle', 'Alt + ↑ / Alt + ↓', 'On a phone up to the app, as in List View'],
+    [<Doc to="data-display-kanban">Kanban</Doc>, 'Drag a card', 'Enter / ← / ↑ / → / ↓', 'Drag button in the card; every step is announced'],
+    [<Doc to="date-time-agenda">Agenda</Doc>, 'Drag an event to another time, or its bottom edge', 'Alt + ↑ / Alt + ↓ / Alt + Shift + ↓', 'The new time is announced. On a phone up to the app: a form with the time'],
+    [<Doc to="date-time-agenda">Agenda</Doc>, 'Drag over empty time to add an event', 'Enter / Space', '“New event” button in the header'],
+    [<Doc to="layout-resizable">Resizable</Doc>, 'Drag the handle between panels', '← / → / ↑ / ↓', 'The handle is a separator with a value'],
+    [<Doc to="data-display-data-grid">Data Grid</Doc>, 'Drag the edge of a column', '← / →', 'The edge is a slider with a value'],
+    [<Doc to="forms-slider">Slider</Doc>, 'Drag the thumb. The same in Slider Field, Color Area, Color Slider and the players', '← / → / ↑ / ↓', 'A slider with a value'],
+    [<Doc to="forms-upload">Upload</Doc>, 'Drop files on the area', 'Enter / Space', '“Browse” button inside'],
+  ]}
+/>
+
+</Section>
+
+<Section title="Zoom">
+
+<DocTable
+  head={['Component', 'Gesture', 'Keyboard', 'Screen reader']}
+  kinds={['text', 'muted', 'keys', 'muted']}
+  rows={[
+    [<Doc to="data-display-image-viewer">Image Viewer</Doc>, 'Pinch or double tap', '+ / − / 0', 'Not needed: the photo is read by its description'],
+    [<Doc to="data-display-map">Map</Doc>, 'Pinch, and drag to move', '+ / − / ← / → / ↑ / ↓', 'Zoom buttons and markers; the app repeats the places in a list'],
+  ]}
+/>
+
+</Section>
+
+<Section title="A new gesture" description="What to check before adding one.">
+
+<DocTable
+  head={['Rule', 'Why']}
+  kinds={['text', 'muted']}
+  rows={[
+    ['Give it a button and a key first, then the gesture', 'Not everyone can swipe, and nobody sees that they could'],
+    ['Say what happened in a `role="status"` line', 'Someone who does not see the row move hears its new place'],
+    ['Put things back when the gesture is cancelled', 'A call or a swipe to the home screen ends it halfway: `pointercancel` comes instead of `pointerup`'],
+    ['Test it with a real finger', 'In `<Name>.touch.test.tsx`, with `press` and `swipe` from `.storybook/finger.ts`. Then add a row to this page'],
+  ]}
+/>
+
+<Callout tone="note" title="Up to the app">
+Where the table says so, the component can’t know what to offer: the app has to add the button or the menu item.
+</Callout>
+
+</Section>
+
+</div>

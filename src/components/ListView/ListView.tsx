@@ -26,7 +26,8 @@ import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { RadioIndicator } from '../Radio/Radio';
 import { cx } from '../../utils/cx';
-import { PinButton, PinnedSections, usePins, usePressAndHold, type PinOptions } from './ListViewPins';
+import { usePressAndHold } from '../../utils/usePressAndHold';
+import { PinButton, PinnedSections, usePins, type PinOptions } from './ListViewPins';
 
 export type ListViewVariant = 'default' | 'secondary';
 
@@ -145,7 +146,7 @@ export function ListView<T extends object>({
         for (let i = from - 1; i >= 0; i--) if (centre < rows[i].top + rows[i].height / 2) to = i;
         update({ ...d, offset, to });
       };
-      const end = () => {
+      const end = (ev: PointerEvent) => {
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', end);
         window.removeEventListener('pointercancel', end);
@@ -153,7 +154,8 @@ export function ListView<T extends object>({
         if (!d) return;
         snapshot(d.key);
         update(null);
-        commit(d.key, d.from, d.to, d.rows);
+        // Cancelled: the system took the gesture over, for example for a call. The row goes back.
+        if (ev.type !== 'pointercancel') commit(d.key, d.from, d.to, d.rows);
       };
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', end);
@@ -283,7 +285,10 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
   const canPin = !!rows?.togglePin && key !== undefined;
   const isPinned = canPin && rows.pinned.has(key);
   const textValue = props.textValue ?? (typeof children === 'string' ? children : undefined);
-  const hold = usePressAndHold(canPin && !props.isDisabled ? () => rows.togglePin?.(key, 'hold') : undefined);
+  const hold = usePressAndHold(
+    canPin && !props.isDisabled ? () => rows.togglePin?.(key, 'hold') : undefined,
+    'button, a, input, label',
+  );
   let style: CSSProperties | undefined;
   let lifted = false;
   const i = drag ? drag.rows.findIndex((r) => r.key === key) : -1;

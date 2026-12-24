@@ -108,7 +108,7 @@ const preview: Preview = {
         order: [
           'Getting started',
           'Foundations',
-          ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion'],
+          ['Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Shape', 'Motion', 'Gestures'],
           'Patterns',
           '*',
         ],
