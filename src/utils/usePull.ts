@@ -21,11 +21,17 @@ export function usePull({ threshold, desktop, isDisabled, onPull }: UsePullOptio
   const start = useRef<number | null>(null);
   const travel = useRef(0);
   const wheelIdle = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [pull, setPull] = useState(0);
+  const [pull, setPullState] = useState(0);
+  // The finger can lift before React draws its last move, so the release reads the distance from here.
+  const lastPull = useRef(0);
   const [isDragging, setDragging] = useState(false);
   const max = threshold * 1.6;
   useEffect(() => () => clearTimeout(wheelIdle.current), []);
 
+  const setPull = (px: number) => {
+    lastPull.current = px;
+    setPullState(px);
+  };
   const begin = (y: number, el: HTMLElement) => {
     if (isDisabled || el.scrollTop > 0) return;
     start.current = y;
@@ -36,12 +42,13 @@ export function usePull({ threshold, desktop, isDisabled, onPull }: UsePullOptio
     const dy = y - start.current;
     setPull(dy > 0 ? band(dy, max) : 0);
   };
-  const release = (current = pull) => {
+  const release = () => {
+    const pulled = lastPull.current;
     start.current = null;
     travel.current = 0;
     setDragging(false);
     setPull(0);
-    if (current >= threshold) onPull();
+    if (pulled >= threshold) onPull();
   };
   const onTouchEnd = () => {
     if (start.current !== null) release();
@@ -73,11 +80,10 @@ export function usePull({ threshold, desktop, isDisabled, onPull }: UsePullOptio
       if (!desktop || isDisabled || e.ctrlKey || e.currentTarget.scrollTop > 0) return;
       if (e.deltaY >= 0 && travel.current === 0) return;
       travel.current = Math.max(0, travel.current - e.deltaY);
-      const next = band(travel.current, max);
       setDragging(true);
-      setPull(next);
+      setPull(band(travel.current, max));
       clearTimeout(wheelIdle.current);
-      wheelIdle.current = setTimeout(() => release(next), 140);
+      wheelIdle.current = setTimeout(release, 140);
     },
   };
 
