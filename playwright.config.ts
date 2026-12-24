@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // Visual regression: every story, light and dark.
-// Locally the baselines are the committed ones (one set per OS: fonts render differently).
+// Locally the baselines are your own: the first run records them, git ignores them (fonts render differently on every machine).
 // On a pull request (.github/workflows/visual.yml) VISUAL_BASE points at the Storybook of the base branch: every test takes
 // its own reference from it, so baselines never go stale and nothing has to be committed.
 const base = process.env.VISUAL_BASE;

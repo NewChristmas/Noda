@@ -2,7 +2,7 @@
 
 > An accessible React design system, built 1:1 from the Noda UI Figma file.
 
-**[Documentation →](https://newchristmas.github.io/Noda/)** — every component with Specs, Guidelines and Accessibility.
+**[Documentation →](https://nodaui.com)** — every component with Specs, Guidelines and Accessibility.
 
 Noda UI is the Noda design system in code: **React + TypeScript**, with built-in keyboard and screen-reader behaviour. Every component mirrors its Figma page — the same property names, tokens, states and documentation — so design and code stay one system.
 
@@ -251,7 +251,7 @@ npm install
 npm run storybook
 ```
 
-This runs the documentation locally at <http://localhost:6006> while you work on components; the toolbar switches **Theme** and **Shape**. The published version is at [newchristmas.github.io/Noda](https://newchristmas.github.io/Noda/).
+This runs the documentation locally at <http://localhost:6006> while you work on components; the toolbar switches **Theme** and **Shape**. The documentation of the latest release is at [nodaui.com](https://nodaui.com). The Storybook of `main`, with the Foundations pages, is at [newchristmas.github.io/Noda](https://newchristmas.github.io/Noda/).
 
 | Command | What it does |
 |---|---|
@@ -260,7 +260,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm run check` | Lint and formatting check (Biome), as in CI |
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run test:dark` | The same story tests in the dark theme |
-| `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
+| `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, compared with the ones recorded on your machine. The first run records them; add `-- -u` to record again |
 | `npm run build` | Library, types, `styles.css`, `tailwind.css` and the documentation for AI assistants in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
@@ -291,7 +291,7 @@ Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stor
 
 ## What's next
 
-- [Documentation](https://newchristmas.github.io/Noda/) — every component with live examples, Specs, Guidelines and Accessibility.
+- [Documentation](https://nodaui.com) — every component with live examples, Specs, Guidelines and Accessibility.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how the code is organised and how to make a change.
 - [Release notes](.changeset) — what changed in each release.
 
