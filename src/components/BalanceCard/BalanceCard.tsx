@@ -169,6 +169,7 @@ export function BalanceCard({
   const formatOptions: Intl.NumberFormatOptions | undefined = currency ? { style: 'currency', currency } : undefined;
   return (
     <section
+      data-surface={variant === 'card' ? 'secondary' : undefined}
       {...props}
       aria-labelledby={`${id}-title`}
       // Quick Actions inside the card take the page colour, so the tiles stand off the card.

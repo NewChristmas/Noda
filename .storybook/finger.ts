@@ -18,6 +18,15 @@ interface Session {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(r));
+/**
+ * The browser finds what is under a finger by the last frame it drew. An element that has only just rendered is not in it
+ * on a slow machine, and the touch lands on what was there before. A person can't touch what is not on the screen yet.
+ */
+const drawn = async () => {
+  await frame();
+  await frame();
+  await frame();
+};
 
 /** The middle of an element, or the point itself. */
 const pointOf = (target: Target): Point => {
@@ -43,6 +52,7 @@ const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', po
 
 /** Puts one finger or several on the screen. End with `lift` or `cancel`, or the next test starts with a finger down. */
 export async function press(...targets: Target[]) {
+  await drawn();
   let points = targets.map(pointOf);
   await touch('touchStart', points);
   return {
@@ -71,6 +81,7 @@ export async function tap(target: Target) {
  * a busy one that is longer than a double tap may take.
  */
 export async function doubleTap(target: Target) {
+  await drawn();
   const point = pointOf(target);
   const start = Date.now() / 1000;
   for (const time of [start, start + 0.1]) {

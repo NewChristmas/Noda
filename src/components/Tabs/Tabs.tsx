@@ -39,8 +39,8 @@ const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>(
 
 const list: Record<TabsVariant, string> = {
   underline: 'gap-8 border-b border-secondary',
-  pill: 'gap-4 p-4 bg-secondary rounded-(--shape-tabs-container-pill)',
-  segmented: 'gap-4 p-4 bg-secondary rounded-(--shape-tabs-container-segmented)',
+  pill: 'gap-4 p-4 bg-(--fill-track,var(--background-color-secondary)) rounded-(--shape-tabs-container-pill)',
+  segmented: 'gap-4 p-4 bg-(--fill-track,var(--background-color-secondary)) rounded-(--shape-tabs-container-segmented)',
 };
 
 const tab: Record<TabsVariant, string> = {

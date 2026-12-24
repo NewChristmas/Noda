@@ -15,6 +15,7 @@ export function Screen({
 }) {
   return (
     <div
+      data-surface="secondary"
       className={`relative flex h-667 w-375 flex-col overflow-hidden border border-secondary bg-secondary text-primary ${className}`}
     >
       {header && <div className="shrink-0 bg-secondary">{header}</div>}
@@ -39,7 +40,10 @@ export function Island({
   className?: string;
 }) {
   return (
-    <section className={`overflow-hidden rounded-(--shape-card-container) bg-primary ${className}`}>
+    <section
+      data-surface="primary"
+      className={`overflow-hidden rounded-(--shape-card-container) bg-primary ${className}`}
+    >
       {title && (
         <div className="flex items-center justify-between gap-12 px-16 pt-16 pb-4">
           <h2 className="font-heading text-h5">{title}</h2>
