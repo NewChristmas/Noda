@@ -14,6 +14,8 @@ test('a tap picks a page, a finger along the row goes through them', async () =>
   await Playground.run();
   await tap(dot(2));
   await expect.poll(current).toBe('Page 2');
+  // The dots stand still again: while the last pill closes, the dots after it are further right.
+  await expect.poll(() => dot(1).style.width).toBe(dot(3).style.width);
   await swipe(dot(2), { x: middle(dot(4)) - middle(dot(2)) });
   await expect.poll(current).toBe('Page 4');
 });
