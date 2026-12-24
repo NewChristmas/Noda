@@ -75,7 +75,7 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome ci .",
-    "test": "vitest run",
+    "test": "vitest run --project unit --project storybook && vitest run --project touch",
     "test:dark": "STORYBOOK_THEME=dark vitest run --project storybook",
     "test:webkit": "STORYBOOK_BROWSER=webkit vitest run --project storybook",
     "test:firefox": "STORYBOOK_BROWSER=firefox vitest run --project storybook",
