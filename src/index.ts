@@ -719,6 +719,7 @@ export { SectionNav, type SectionNavProps, type SectionNavItem } from './compone
 export { CursorFollow, type CursorFollowProps, type CursorFollowVariant } from './components/CursorFollow/CursorFollow';
 export { TextLoop, type TextLoopProps } from './components/TextLoop/TextLoop';
 export { useLoop } from './components/TextLoop/useLoop';
+export { NumberTicker, type NumberTickerProps } from './components/NumberTicker/NumberTicker';
 export { GlowFrame, type GlowFrameProps, type GlowFrameIntensity } from './components/GlowFrame/GlowFrame';
 // Page structure.
 export { PageHeader, type PageHeaderProps, type PageHeaderSize } from './components/PageHeader/PageHeader';
