@@ -6,5 +6,7 @@
 @import "./noda.css";
 
 @source "../components";
+@source "../utils";
 @source not "../components/**/*.stories.tsx";
 @source not "../components/**/*.mdx";
+@source not "../**/*.test.ts";

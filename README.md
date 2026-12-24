@@ -30,7 +30,7 @@ Noda UI is the Noda design system in code: **React + TypeScript**, with built-in
 ### Requirements
 
 - [React](https://react.dev) 18 or later
-- No CSS tooling is required in your app: Noda ships its compiled CSS.
+- No CSS tooling is required in your app: Noda ships its compiled CSS. If you use Tailwind CSS, it has to be version 4.
 - The [Inter](https://fonts.google.com/specimen/Inter), [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) and [Google Sans Code](https://fonts.google.com/specimen/Google+Sans+Code) fonts, loaded by your app.
 
 ### Install
@@ -51,6 +51,15 @@ bun add noda-ui lucevias
 
 ### Import styles
 
+There are two stylesheets. Take one of them, not both:
+
+| Your app | Import |
+|---|---|
+| Has its own CSS, without Tailwind | `noda-ui/styles.css` |
+| Uses Tailwind CSS v4 | `noda-ui/tailwind.css` |
+
+#### Without Tailwind
+
 Import the stylesheet once, at the root of your app:
 
 ```tsx
@@ -60,6 +69,32 @@ import 'noda-ui/styles.css';
 
 > [!WARNING]
 > Import `noda-ui/styles.css` before your own styles, so your overrides win.
+
+This file styles the components and holds all tokens as CSS variables. It is not a set of utility classes for your own layout: it has only the classes the components use, so `gap-12` may work and `gap-13` does nothing. Write your layout in your own CSS with the tokens: `padding: 16px; background: var(--background-color-secondary)`.
+
+#### With Tailwind
+
+Import Noda in your main CSS file, after Tailwind:
+
+```css
+/* app.css */
+@import "tailwindcss";
+@import "noda-ui/tailwind.css";
+```
+
+Tailwind now makes the classes for the components and for your own code, so every class in the examples works, with any value and variant: `flex gap-12 md:p-24 bg-secondary rounded-12`. Classes follow the Noda tokens: one unit is one pixel (`p-16` is 16 px), and the default colors, radii and text sizes of Tailwind are replaced by Noda's. `dark:` follows `data-theme`.
+
+> [!WARNING]
+> Don't use `noda-ui/styles.css` next to Tailwind with its default theme. Both define the size of one unit, so the components become four times larger.
+
+Does your app already have pages on the default Tailwind scale, where `p-4` is 16 px? Keep `noda-ui/styles.css` and give your own classes a prefix, so the two don't meet:
+
+```css
+/* app.css, imported after noda-ui/styles.css */
+@import "tailwindcss" prefix(tw);
+```
+
+Your classes are then written `tw:p-4`, and the components keep their size.
 
 ### Add the provider and modes
 
@@ -143,6 +178,8 @@ export function SendForm() {
 }
 ```
 
+The layout classes in the examples (`flex items-end gap-12`) need the [Tailwind setup](#with-tailwind). Without it, write the same layout in your own CSS.
+
 Props use the names from the Figma "Figma property → Code" tables (`Variant=primary, Size=md` → `variant="primary" size="md"`). Code may offer more than Figma, never less.
 
 ### AI assistants
@@ -224,7 +261,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run test:dark` | The same story tests in the dark theme |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, against the baselines |
-| `npm run build` | Library, types, `styles.css` and the documentation for AI assistants in `dist/` |
+| `npm run build` | Library, types, `styles.css`, `tailwind.css` and the documentation for AI assistants in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
 
@@ -232,7 +269,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 
 1. `npm run typecheck` finishes with no errors.
 2. `npm test` reports every test file passing.
-3. `npm run build` writes `dist/index.js`, `dist/index.d.ts` and `dist/styles.css`.
+3. `npm run build` writes `dist/index.js`, `dist/index.d.ts`, `dist/styles.css` and `dist/tailwind.css`.
 
 ### Contributing
 
@@ -240,7 +277,11 @@ Each component lives in `src/components/<Name>/` with `<Name>.tsx`, `<Name>.stor
 
 ### Troubleshooting
 
-**Components look unstyled.** Import `noda-ui/styles.css` once at the app root, and load the fonts.
+**Components look unstyled.** Import `noda-ui/styles.css` (or `noda-ui/tailwind.css` with Tailwind) once at the app root, and load the fonts.
+
+**Some classes do nothing.** `noda-ui/styles.css` has only the classes the components use. For your own layout, follow [With Tailwind](#with-tailwind) or write your own CSS.
+
+**Components are huge.** The app loads `noda-ui/styles.css` together with Tailwind's default theme. See [With Tailwind](#with-tailwind).
 
 **Colors or radii don't change.** `data-theme` and `data-shape` must be on `<html>` or an ancestor of the components — overlays render in a portal at the end of `<body>`.
 
