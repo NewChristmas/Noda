@@ -143,7 +143,8 @@ export function Navbar({
             </>
           ) : (
             <>
-              <div className="flex min-w-0 items-center gap-16">
+              {/* Never narrower than the brand, or the links would run into it. */}
+              <div className="flex shrink-0 items-center gap-16">
                 {start}
                 {summary && (
                   <div
@@ -352,7 +353,7 @@ export function NavbarBrand({ mark, children, href }: { mark: ReactNode; childre
       >
         {mark}
       </span>
-      {children && <span className="text-h5 font-medium text-primary">{children}</span>}
+      {children && <span className="text-h5 font-medium whitespace-nowrap text-primary">{children}</span>}
     </>
   );
   const cls =

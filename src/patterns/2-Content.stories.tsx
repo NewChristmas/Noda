@@ -20,7 +20,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const note = (story: string) => ({ docs: { description: { story } } });
-const header = <Navbar variant="mobile" start="Account" menu={<NavbarBackButton aria-label="Back" />} />;
+const header = (
+  <Navbar variant="mobile" surface="secondary" start="Account" menu={<NavbarBackButton aria-label="Back" />} />
+);
 
 export const CardWithRows: Story = {
   name: '2.1 · Card with a title and rows',

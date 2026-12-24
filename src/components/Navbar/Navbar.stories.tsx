@@ -389,3 +389,25 @@ export const Buttons: Story = {
     </div>
   ),
 };
+
+/** Test-only: in a narrow window the brand and the links stand apart, whatever the alignment. */
+export const NarrowInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="w-320 overflow-x-auto" tabIndex={0} role="group" aria-label="Narrow">
+      {(['start', 'center'] as const).map((align) => (
+        <article key={align}>
+          <Navbar align={align} aria-label={align} start={<NavbarBrand mark="P">Perfect Bank</NavbarBrand>}>
+            {links}
+          </Navbar>
+        </article>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const nav of within(canvasElement).getAllByRole('navigation')) {
+      const brand = within(nav.closest('header')!).getByText('Perfect Bank');
+      await expect(brand.getBoundingClientRect().right).toBeLessThanOrEqual(nav.getBoundingClientRect().left);
+    }
+  },
+};

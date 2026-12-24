@@ -27,7 +27,9 @@ export const StickyMainButton: Story = {
   },
   render: () => (
     <Screen
-      header={<Navbar variant="mobile" start="Transfer" menu={<NavbarBackButton aria-label="Back" />} />}
+      header={
+        <Navbar variant="mobile" surface="secondary" start="Transfer" menu={<NavbarBackButton aria-label="Back" />} />
+      }
       footer={
         <Button size="lg" fullWidth>
           Send $120.00
