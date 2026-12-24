@@ -149,7 +149,29 @@ npm run test:webkit -- src/components/Sheet
 npm run test:firefox -- src/components/Sheet
 ```
 
-The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. Simulate a finger with `touchDrag` from `.storybook/touch.ts`: only Chromium can construct `TouchEvent`.
+The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. A story that needs a finger in every browser takes `touchDrag` from `.storybook/touch.ts`: it sends made-up events, because only Chromium can construct `TouchEvent`. It does not replace the tests below.
+
+**Gestures** are tested with a real finger in `<Name>.touch.test.tsx`, on a phone-sized screen in Chromium. `npm test` runs them; alone: `npx vitest run --project touch`. The helpers in `.storybook/finger.ts` send touches through the browser, which then scrolls, cancels the pointer or clicks by itself:
+
+```tsx
+import { composeStories } from '@storybook/react-vite';
+import { press, swipe } from '../../../.storybook/finger';
+import * as stories from './Sheet.stories';
+
+const { AttachedMedium } = composeStories(stories);
+
+test('an interrupted swipe puts the sheet back', async () => {
+  await AttachedMedium.run();
+  const finger = await press(handle());
+  await finger.move([[0, 150]]);
+  await finger.cancel(); // a call came in
+  // …
+});
+```
+
+- Test the gesture, one that is too short, one that is cancelled, and a swipe that only wants to scroll. A swipe in one step (`steps: 1`) is a fast one.
+- Wait for an entrance animation to end before you press: the finger goes to where the element is now.
+- Every gesture has another way for the keyboard and screen readers. Add it to the table in `src/foundations/Gestures.mdx`.
 
 **Clicks, keyboard and states** are checked in an interaction story with a `play` function. Hide it from the sidebar and the docs with the two tags:
 
