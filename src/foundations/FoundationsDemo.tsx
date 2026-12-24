@@ -63,6 +63,7 @@ export function SemanticColors({ group }: { group: keyof typeof groups }) {
 /** The primitive palette, one row per hue. Internal: components never use these directly. */
 export function Palette() {
   const prims = vars(block(':root'), 'noda-').filter(([n]) => /-\d+$/.test(n));
+  const step = (n: string) => Number(n.match(/\d+$/)?.[0]);
   const hues = [...new Set(prims.map(([n]) => n.replace(/^noda-|-\d+$/g, '')))];
   return (
     <div className="sb-unstyled flex flex-col gap-12">
@@ -72,6 +73,7 @@ export function Palette() {
           <div className="flex flex-1 gap-4">
             {prims
               .filter(([n]) => n.replace(/^noda-|-\d+$/g, '') === hue)
+              .sort(([a], [b]) => step(a) - step(b))
               .map(([n, v]) => (
                 <span
                   key={n}
