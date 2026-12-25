@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   ArrowsLeftRight,
   Bell,
-  CaretLeft,
   CreditCard,
   DotsThree,
   House,
@@ -13,7 +12,7 @@ import {
 } from 'lucevias';
 import { Button } from '../components/Button/Button';
 import { IconButton } from '../components/IconButton/IconButton';
-import { Navbar } from '../components/Navbar/Navbar';
+import { Navbar, NavbarBackButton, NavbarButton } from '../components/Navbar/Navbar';
 import { SearchField } from '../components/SearchField/SearchField';
 import { TabBar, TabBarItem } from '../components/TabBar/TabBar';
 import { Tab, TabList, TabPanel, Tabs } from '../components/Tabs/Tabs';
@@ -48,9 +47,10 @@ export const SecondLevel: Story = {
       header={
         <Navbar
           variant="mobile"
+          surface="secondary"
           start="Travel card"
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-          endContent={<IconButton variant="ghost" icon={<PencilSimple />} aria-label="Edit card" />}
+          menu={<NavbarBackButton aria-label="Back" />}
+          endContent={<NavbarButton icon={<PencilSimple />} aria-label="Edit card" />}
         />
       }
     >
@@ -189,15 +189,7 @@ export const SectionTabs: Story = {
     'Tabs run the full width, right under the header row, with quiet grey counts. Use tabs only when the sections really are different screens; everything about one object is one feed of cards.',
   ),
   render: () => (
-    <Screen
-      header={
-        <Navbar
-          variant="mobile"
-          start="Travel card"
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-        />
-      }
-    >
+    <Screen header={<Navbar variant="mobile" start="Travel card" menu={<NavbarBackButton aria-label="Back" />} />}>
       <Tabs variant="underline" defaultSelectedKey="payments" className="-mx-8 -mt-8">
         <TabList aria-label="Card sections" className="bg-primary px-8">
           <Tab id="payments" title="Payments" count={12} />

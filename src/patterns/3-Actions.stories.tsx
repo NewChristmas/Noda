@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretLeft } from 'lucevias';
 import { Button } from '../components/Button/Button';
-import { IconButton } from '../components/IconButton/IconButton';
-import { Navbar } from '../components/Navbar/Navbar';
+import { Navbar, NavbarBackButton } from '../components/Navbar/Navbar';
 import { Island, Screen } from './Screen';
 
 const meta = {
@@ -30,11 +28,7 @@ export const StickyMainButton: Story = {
   render: () => (
     <Screen
       header={
-        <Navbar
-          variant="mobile"
-          start="Transfer"
-          menu={<IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" />}
-        />
+        <Navbar variant="mobile" surface="secondary" start="Transfer" menu={<NavbarBackButton aria-label="Back" />} />
       }
       footer={
         <Button size="lg" fullWidth>
