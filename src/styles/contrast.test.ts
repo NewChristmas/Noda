@@ -65,13 +65,7 @@ const notShown = [
  * Below the norm today, waiting for a decision on the colors. A line goes away together with its problem: the test fails when
  * a pair here gets better or worse. Don't add a line for a new pair: choose another color.
  */
-const known = [
-  'light: tertiary on secondary + state-pressed = 4.19',
-  'light: status-danger on accent-subtle = 4.47',
-  'light: status-danger on accent-muted = 4.47',
-  'light: status-danger on status-danger-subtle + state-hover = 4.15 (Button, IconButton)',
-  'light: status-danger on status-danger-subtle + state-pressed = 3.84 (Button, IconButton)',
-];
+const known = ['light: tertiary on secondary + state-pressed = 4.19'];
 
 type Rgba = [number, number, number, number];
 type Tokens = Record<string, string>;
