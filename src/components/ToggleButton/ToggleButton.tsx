@@ -55,7 +55,7 @@ export function ToggleButton({ variant, size, isIconOnly, className, children, .
           'inline-flex max-w-full shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-toggle-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring',
-          'data-selected:bg-accent-subtle data-selected:text-accent',
+          'data-selected:bg-fill-selected data-selected:text-accent',
           'data-disabled:border-disabled data-disabled:data-selected:bg-state-disabled data-disabled:text-disabled',
           variants[v],
           isIconOnly ? sizes[s].icon : cx(sizes[s].label, iconInset[s]),

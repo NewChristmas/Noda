@@ -38,7 +38,7 @@ const bars: Record<StepperSize, string> = { sm: 'h-4', md: 'h-4', lg: 'h-6' };
 const barTone: Record<StepStatus, string> = {
   complete: 'bg-accent',
   current: 'bg-accent',
-  upcoming: 'bg-tertiary',
+  upcoming: 'bg-fill-tertiary',
   error: 'bg-status-danger',
 };
 

@@ -109,7 +109,7 @@ export function PressableFeedback({
       }}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group relative inline-flex h-40 cursor-default items-center justify-center gap-8 overflow-hidden whitespace-nowrap rounded-(--shape-pressable-feedback-container) bg-secondary px-16 text-p2 font-medium text-primary outline-none',
+          'group relative inline-flex h-40 cursor-default items-center justify-center gap-8 overflow-hidden whitespace-nowrap rounded-(--shape-pressable-feedback-container) bg-fill-secondary px-16 text-p2 font-medium text-primary outline-none',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           cn,
         ),

@@ -32,7 +32,7 @@ const shells: Record<PromptInputLayout, string> = {
 
 const surfaces: Record<PromptInputVariant, string> = {
   primary: 'bg-primary border border-secondary shadow-2',
-  secondary: 'bg-secondary border border-transparent',
+  secondary: 'bg-fill-secondary border border-transparent',
 };
 
 export interface PromptInputProps extends Omit<TextFieldProps, 'children' | 'className' | 'onSubmit'> {
@@ -300,7 +300,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
 export type PromptInputTokenType = 'mention' | 'command' | 'file';
 
 const tokenColors: Record<PromptInputTokenType, string> = {
-  mention: 'bg-accent-subtle text-accent',
+  mention: 'bg-fill-selected text-accent',
   command: 'bg-accent-green-100 text-accent-green-700',
   file: 'bg-accent-yellow-100 text-accent-yellow-800',
 };

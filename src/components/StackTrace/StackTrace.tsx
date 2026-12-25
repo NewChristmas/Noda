@@ -82,7 +82,7 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
             <ol
               tabIndex={0}
               aria-label={t('stackTrace.frames')}
-              className={`m-0 list-none overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring font-code text-[12px]/20px text-secondary`}
+              className={`m-0 list-none overflow-x-auto rounded-(--shape-stack-trace-frames) bg-fill-secondary p-12 outline-none focus-visible:focus-ring font-code text-[12px]/20px text-secondary`}
             >
               {framework.map((f, i) => (
                 <li key={i} className="w-max min-w-full whitespace-pre">
@@ -126,7 +126,7 @@ export function StackTrace({
               tabIndex={0}
               aria-label={t('stackTrace.label')}
               role="group"
-              className={`flex flex-col gap-8 overflow-x-auto rounded-(--shape-stack-trace-frames) bg-secondary p-12 outline-none focus-visible:focus-ring ${code}`}
+              className={`flex flex-col gap-8 overflow-x-auto rounded-(--shape-stack-trace-frames) bg-fill-secondary p-12 outline-none focus-visible:focus-ring ${code}`}
             >
               <p className="m-0 w-max min-w-full whitespace-pre text-status-danger">{error}</p>
               <ol className="m-0 w-max min-w-full list-none p-0">

@@ -27,9 +27,9 @@ export function Bubble({ variant = 'default', align = 'start', className = '', .
 const content = cx(
   'w-fit max-w-full min-w-0 overflow-hidden rounded-(--shape-bubble-container) border border-transparent px-12 py-8 text-p2 wrap-break-word group-data-[align=end]/bubble:self-end',
   'group-data-[variant=default]/bubble:bg-accent group-data-[variant=default]/bubble:text-on-color',
-  'group-data-[variant=secondary]/bubble:bg-secondary group-data-[variant=secondary]/bubble:text-primary',
-  'group-data-[variant=muted]/bubble:bg-tertiary group-data-[variant=muted]/bubble:text-primary',
-  'group-data-[variant=tinted]/bubble:bg-accent-subtle group-data-[variant=tinted]/bubble:text-primary',
+  'group-data-[variant=secondary]/bubble:bg-fill-secondary group-data-[variant=secondary]/bubble:text-primary',
+  'group-data-[variant=muted]/bubble:bg-fill-tertiary group-data-[variant=muted]/bubble:text-primary',
+  'group-data-[variant=tinted]/bubble:bg-fill-selected group-data-[variant=tinted]/bubble:text-primary',
   'group-data-[variant=outline]/bubble:border-secondary group-data-[variant=outline]/bubble:bg-primary group-data-[variant=outline]/bubble:text-primary',
   'group-data-[variant=ghost]/bubble:rounded-none group-data-[variant=ghost]/bubble:p-0 group-data-[variant=ghost]/bubble:text-primary',
   'group-data-[variant=destructive]/bubble:bg-status-danger-subtle group-data-[variant=destructive]/bubble:text-status-danger',

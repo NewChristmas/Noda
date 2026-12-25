@@ -198,7 +198,7 @@ export function CurrencyExchange({
         aria-label={
           typeof (isFrom ? fromLabel : toLabel) === 'string' ? ((isFrom ? fromLabel : toLabel) as string) : undefined
         }
-        className={`flex flex-col gap-4 rounded-(--shape-card-container) bg-(--fill-secondary,var(--background-color-secondary)) px-16 pt-12 pb-12 ${isFrom && short ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`}
+        className={`flex flex-col gap-4 rounded-(--shape-card-container) bg-fill-secondary px-16 pt-12 pb-12 ${isFrom && short ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`}
       >
         <div className="flex flex-wrap items-center justify-between gap-x-12 text-p3 text-secondary">
           <span>{isFrom ? fromLabel : toLabel}</span>
@@ -281,7 +281,7 @@ export function CurrencyExchange({
       {(r !== undefined || details.length > 0) && (
         <Disclosure
           defaultExpanded={defaultDetailsExpanded}
-          className="group rounded-(--shape-card-container) bg-(--fill-secondary,var(--background-color-secondary))"
+          className="group rounded-(--shape-card-container) bg-fill-secondary"
         >
           {/* Not a heading: the level the page needs here is unknown. */}
           <div>

@@ -91,7 +91,7 @@ export function NumberField({
         )}
       >
         {!hideStepper && split && (
-          <Button slot="decrement" className={`${stepButton} aspect-square bg-tertiary`}>
+          <Button slot="decrement" className={`${stepButton} aspect-square bg-fill-tertiary`}>
             <Minus aria-hidden />
           </Button>
         )}
@@ -103,7 +103,7 @@ export function NumberField({
           <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>
         )}
         {!hideStepper && split && (
-          <Button slot="increment" className={`${stepButton} aspect-square bg-tertiary`}>
+          <Button slot="increment" className={`${stepButton} aspect-square bg-fill-tertiary`}>
             <Plus aria-hidden />
           </Button>
         )}

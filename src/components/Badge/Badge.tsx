@@ -16,7 +16,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const colors: Record<BadgeVariant, Record<BadgeColor, string>> = {
   soft: {
-    default: 'bg-secondary text-secondary',
+    default: 'bg-fill-secondary text-secondary',
     // A tint, not a fixed grey: a selected row and a dark card have the colour of `accent-subtle`.
     accent: 'bg-accent/10 text-accent',
     info: 'bg-status-info-subtle text-status-info',

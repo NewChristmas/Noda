@@ -70,7 +70,7 @@ const cards: Record<KanbanSize, { root: string; title: string }> = {
   lg: { root: 'gap-12 p-16 rounded-(--shape-kanban-card-container-lg)', title: 'text-p1' },
 };
 const colors: Record<KanbanColor, { dot: string; pill: string; count: string; tint: string }> = {
-  neutral: { dot: 'bg-strong', pill: 'bg-tertiary text-primary', count: 'text-secondary', tint: 'bg-secondary' },
+  neutral: { dot: 'bg-strong', pill: 'bg-fill-tertiary text-primary', count: 'text-secondary', tint: 'bg-secondary' },
   blue: {
     dot: 'bg-accent-blue-500',
     pill: 'bg-accent-blue-100 text-accent-blue-800',
@@ -226,6 +226,7 @@ function Column({
     <div
       role="group"
       aria-labelledby={titleId}
+      data-surface={tinted ? ((column.color ?? 'neutral') === 'neutral' ? 'secondary' : 'primary') : undefined}
       className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 py-8 ${color.tint}` : ''}`}
     >
       <div className="group/header flex h-32 items-center justify-between px-4">
@@ -250,7 +251,10 @@ function Column({
           {renderColumnActions?.(column)}
         </div>
       </div>
-      <div className={`flex flex-col ${tinted ? '' : 'rounded-(--shape-kanban-column-container) bg-secondary p-12'}`}>
+      <div
+        data-surface={tinted ? undefined : 'secondary'}
+        className={`flex flex-col ${tinted ? '' : 'rounded-(--shape-kanban-column-container) bg-secondary p-12'}`}
+      >
         <GridList
           aria-label={column.title}
           items={column.cards}

@@ -93,12 +93,12 @@ const dotColors: Record<TimelineColor, string> = {
   muted: 'bg-icon-tertiary',
 };
 const badgeColors: Record<TimelineColor, string> = {
-  default: 'bg-secondary text-icon-secondary',
-  current: 'bg-accent-subtle text-icon-accent',
+  default: 'bg-fill-secondary text-icon-secondary',
+  current: 'bg-fill-selected text-icon-accent',
   success: 'bg-status-success-subtle text-icon-status-success',
   warning: 'bg-status-warning-subtle text-icon-status-warning',
   danger: 'bg-status-danger-subtle text-icon-status-danger',
-  muted: 'bg-secondary text-icon-tertiary',
+  muted: 'bg-fill-secondary text-icon-tertiary',
 };
 
 export interface TimelineItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'title'> {

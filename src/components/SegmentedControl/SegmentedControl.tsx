@@ -26,14 +26,14 @@ const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedContro
 });
 
 const tracks: Record<SegmentedControlVariant, string> = {
-  default: 'bg-(--fill-track,var(--background-color-secondary))',
+  default: 'bg-fill-track',
   ghost: '',
   glass: 'glass',
 };
 
 const thumbs: Record<SegmentedControlVariant, string> = {
   default: 'bg-primary shadow-1',
-  ghost: 'bg-tertiary',
+  ghost: 'bg-fill-tertiary',
   glass: 'bg-(--noda-neutral-50)/70 shadow-1 dark:bg-(--noda-neutral-50)/20',
 };
 

@@ -102,7 +102,7 @@ export function SliderField({
             ref={trackRef}
             className={({ isDisabled }) =>
               cx(
-                'group/track relative block cursor-ew-resize touch-none select-none overflow-hidden rounded-(--shape-input-container) bg-secondary',
+                'group/track relative block cursor-ew-resize touch-none select-none overflow-hidden rounded-(--shape-input-container) bg-fill-secondary',
                 'transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                 'has-data-focus-visible:focus-ring',
                 isDisabled ? 'cursor-default bg-state-disabled! opacity-50' : '',

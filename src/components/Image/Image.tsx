@@ -47,7 +47,7 @@ export function Image({
   return (
     <div
       aria-busy={current === 'loading'}
-      className={`relative w-full overflow-hidden bg-secondary ${wrapperClassName}`}
+      className={`relative w-full overflow-hidden bg-fill-secondary ${wrapperClassName}`}
       style={{ aspectRatio, borderRadius: radius ?? 'var(--shape-image-container)' }}
     >
       {current !== 'error' && src && (

@@ -39,6 +39,6 @@ export function Flag({ name, size = 20, className = '' }: { name: string; size?:
       className={`${box} shrink-0 rounded-4 object-cover ${className}`}
     />
   ) : (
-    <span aria-hidden className={`${box} shrink-0 rounded-4 bg-tertiary ${className}`} />
+    <span aria-hidden className={`${box} shrink-0 rounded-4 bg-fill-tertiary ${className}`} />
   );
 }

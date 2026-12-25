@@ -130,9 +130,9 @@ function Trigger({ size = 'md', value, className, 'aria-label': labelProp, ...pr
         aria-label={value ? t('emojiPicker.current', { label, emoji: value }) : label}
         className={composeRenderProps(className, (cn) =>
           cx(
-            'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-trigger-container) bg-secondary outline-none',
+            'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-trigger-container) bg-fill-secondary outline-none',
             'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-            'data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring data-disabled:opacity-50 data-disabled:not-data-hovered:bg-secondary',
+            'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:opacity-50',
             dim[size].trigger,
             dim[size].icon,
             cn,

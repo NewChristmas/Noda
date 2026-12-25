@@ -39,8 +39,8 @@ const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>(
 
 const list: Record<TabsVariant, string> = {
   underline: 'gap-8 border-b border-secondary',
-  pill: 'gap-4 p-4 bg-(--fill-track,var(--background-color-secondary)) rounded-(--shape-tabs-container-pill)',
-  segmented: 'gap-4 p-4 bg-(--fill-track,var(--background-color-secondary)) rounded-(--shape-tabs-container-segmented)',
+  pill: 'gap-4 p-4 bg-fill-track rounded-(--shape-tabs-container-pill)',
+  segmented: 'gap-4 p-4 bg-fill-track rounded-(--shape-tabs-container-segmented)',
 };
 
 const tab: Record<TabsVariant, string> = {
@@ -127,7 +127,9 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
           {icon}
           {title ?? children}
           {count != null && (
-            <span className="inline-flex h-16 min-w-16 items-center justify-center rounded-full bg-tertiary px-4 text-c2 text-primary">
+            <span
+              className={`inline-flex h-16 min-w-16 items-center justify-center rounded-full px-4 text-c2 text-primary ${variant === 'underline' ? 'bg-fill-tertiary' : 'bg-state-selected'}`}
+            >
               {count}
             </span>
           )}

@@ -57,6 +57,7 @@ export function Widget({
     <section
       aria-labelledby={id}
       {...props}
+      data-surface={variant === 'secondary' ? 'secondary' : undefined}
       className={`flex w-480 max-w-full flex-col rounded-(--shape-widget-container) p-4 ${variant === 'secondary' ? 'bg-secondary' : 'border border-secondary'} ${className}`}
     >
       <WidgetHeader title={title} description={description} trend={trend} titleId={id} />

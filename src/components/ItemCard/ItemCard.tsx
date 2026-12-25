@@ -13,6 +13,10 @@ const surfaces: Record<ItemCardVariant, string> = {
   transparent: 'border border-transparent',
 };
 
+/** What the content lies on, for `data-surface`. */
+const under = (variant: ItemCardVariant) =>
+  variant === 'default' ? 'primary' : variant === 'secondary' || variant === 'tertiary' ? variant : undefined;
+
 // Inside a group the cards take the group's variant (grid) or go transparent on the group's surface (list).
 const GroupVariant = createContext<ItemCardVariant | undefined>(undefined);
 
@@ -51,7 +55,7 @@ export function ItemCard({
       {icon && (
         <span
           aria-hidden
-          className={`flex size-40 shrink-0 items-center justify-center rounded-(--shape-item-card-icon-box) text-icon-primary [&_svg]:size-20 ${v === 'default' || v === 'transparent' ? 'bg-secondary' : 'bg-primary'}`}
+          className={`flex size-40 shrink-0 items-center justify-center rounded-(--shape-item-card-icon-box) text-icon-primary [&_svg]:size-20 bg-fill-secondary`}
         >
           {icon}
         </span>
@@ -68,6 +72,7 @@ export function ItemCard({
   return (
     <div
       {...props}
+      data-surface={under(v)}
       className={cx(
         'relative flex flex-wrap items-center gap-x-12 gap-y-8 rounded-(--shape-item-card-container) px-16 py-12 transition-[background-color,border-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
         surfaces[v],
@@ -122,6 +127,7 @@ export function ItemCardGroup({
       <div
         role="list"
         {...props}
+        data-surface={list ? under(variant) : undefined}
         className={cx(
           list
             ? `flex flex-col rounded-(--shape-item-card-group-container) [&>*>*]:rounded-none [&>:first-child>*]:rounded-t-(--shape-item-card-group-container) [&>:last-child>*]:rounded-b-(--shape-item-card-group-container) [&>*+*]:border-t [&>*+*]:border-secondary ${surfaces[variant]}`

@@ -50,7 +50,7 @@ function ChatAttachmentRoot({
   if (mediaType === 'image' || mediaType === 'video') {
     return (
       <div role="group" aria-label={label} className={`group/att relative size-64 shrink-0 ${className}`}>
-        <div className="relative flex size-full items-center justify-center overflow-hidden rounded-(--shape-chat-attachment-preview) border border-secondary bg-tertiary text-icon-secondary">
+        <div className="relative flex size-full items-center justify-center overflow-hidden rounded-(--shape-chat-attachment-preview) border border-secondary bg-fill-tertiary text-icon-secondary">
           {src ? (
             <img src={src} alt="" className="absolute inset-0 size-full object-cover" />
           ) : (
@@ -79,7 +79,7 @@ function ChatAttachmentRoot({
     ? 'bg-accent-red-100 text-accent-red-500'
     : mediaType === 'audio'
       ? 'bg-accent-subtle text-icon-accent'
-      : 'bg-secondary text-icon-secondary';
+      : 'bg-fill-secondary text-icon-secondary';
   return (
     <div
       role="group"

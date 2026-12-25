@@ -85,7 +85,7 @@ function Preview({
 }
 
 const chip =
-  'inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-source-container) bg-secondary px-8 py-4 text-c2 text-secondary no-underline outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring';
+  'inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-source-container) bg-fill-secondary px-8 py-4 text-c2 text-secondary no-underline outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring';
 
 /** Inline citation chip for a URL or a document, with a preview card on hover and focus. */
 function ChatSourceRoot({
@@ -165,7 +165,7 @@ export function ChatSources({
       <Heading level={3} className="m-0">
         <AriaButton
           slot="trigger"
-          className="inline-flex cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-secondary py-4 pr-8 pl-8 text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none"
+          className="inline-flex cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-fill-secondary py-4 pr-8 pl-8 text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none"
         >
           {trigger === 'favicons' && (
             <span aria-hidden className="flex">

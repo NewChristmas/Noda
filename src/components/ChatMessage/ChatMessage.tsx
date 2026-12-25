@@ -58,7 +58,7 @@ function Content({ children, className = '' }: { children?: ReactNode; className
   const role = useContext(RoleCtx);
   const cls =
     role === 'user'
-      ? 'max-w-[min(420px,100%)] rounded-(--shape-chat-message-bubble-corner) rounded-br-(--shape-chat-message-bubble-tail) bg-secondary px-16 py-12 text-p2 text-primary'
+      ? 'max-w-[min(420px,100%)] rounded-(--shape-chat-message-bubble-corner) rounded-br-(--shape-chat-message-bubble-tail) bg-fill-secondary px-16 py-12 text-p2 text-primary'
       : role === 'system'
         ? 'text-center text-p3 text-secondary'
         : 'text-p2 text-primary';

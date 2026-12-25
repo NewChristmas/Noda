@@ -120,7 +120,7 @@ export function ModelSelector({
 
   return (
     <form ref={formRef} onSubmit={submit} className={`w-full max-w-512 ${className}`}>
-      <div className="flex flex-col rounded-(--shape-prompt-input-shell-stacked) border border-transparent bg-secondary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus-visible]:border-focus has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--border-color-focus)]">
+      <div className="flex flex-col rounded-(--shape-prompt-input-shell-stacked) border border-transparent bg-fill-secondary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus-visible]:border-focus has-[textarea:focus-visible]:shadow-[0_0_0_1px_var(--border-color-focus)]">
         <TextField
           aria-label={t('common.message')}
           value={message}

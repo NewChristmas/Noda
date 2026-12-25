@@ -104,6 +104,7 @@ export function MostActiveDaysCard({
       role="group"
       aria-labelledby={id}
       {...props}
+      data-surface="secondary"
       className={`flex w-352 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}
     >
       <div className="flex items-start gap-12">

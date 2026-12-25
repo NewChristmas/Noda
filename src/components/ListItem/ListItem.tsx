@@ -125,7 +125,10 @@ export function List({ variant = 'plain', header, children, 'aria-label': label,
   const uid = useId();
   const id = header ? uid : undefined;
   return (
-    <div className={`${variant === 'inset' ? 'bg-secondary p-16' : ''} ${className}`}>
+    <div
+      data-surface={variant === 'inset' ? 'secondary' : undefined}
+      className={`${variant === 'inset' ? 'bg-secondary p-16' : ''} ${className}`}
+    >
       {header && (
         <h3 id={id} className="px-16 pb-8 text-p2 font-medium text-secondary">
           {header}

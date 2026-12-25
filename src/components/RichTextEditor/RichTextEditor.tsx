@@ -74,7 +74,7 @@ export interface RichTextEditorProps {
 
 const shell: Record<RichTextEditorVariant, string> = {
   primary: 'border-secondary bg-primary',
-  secondary: 'border-transparent bg-secondary',
+  secondary: 'border-transparent bg-fill-secondary',
 };
 
 // Content styling from the Figma anatomy: H5 headings, 3 px quote rule, bg/tertiary code on the code-block shape.

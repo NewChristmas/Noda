@@ -98,7 +98,7 @@ const components: Components = {
     const language = /language-(\S+)/.exec(className ?? '')?.[1];
     // Fenced code has a language class or spans lines; everything else is inline code.
     if (!language && !text.includes('\n')) {
-      return <code className="rounded-4 bg-secondary px-4 py-2 font-code text-[13px]">{children}</code>;
+      return <code className="rounded-4 bg-fill-secondary px-4 py-2 font-code text-[13px]">{children}</code>;
     }
     return (
       <CodeBlock
