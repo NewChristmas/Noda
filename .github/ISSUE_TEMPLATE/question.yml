@@ -1,0 +1,11 @@
+name: Question
+description: How do I do this with Noda?
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Add the code you have so far, if there is any.
+    validations:
+      required: true

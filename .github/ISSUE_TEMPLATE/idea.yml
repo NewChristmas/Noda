@@ -1,0 +1,17 @@
+name: Idea
+description: A component, a prop or a page of the docs you miss.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you building?
+      description: The screen or the task. It helps to find the right shape for the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing in Noda?
+    validations:
+      required: true

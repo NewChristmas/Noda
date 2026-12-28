@@ -109,7 +109,7 @@ export function HoloCard({
 }
 
 /** Figma "Shine": a soft white glare that follows the pointer. It only lightens, so the card keeps its colours. Decorative. */
-HoloCard.Shine = function HoloCardShine() {
+function HoloCardShine() {
   return (
     <div
       aria-hidden
@@ -120,10 +120,10 @@ HoloCard.Shine = function HoloCardShine() {
       }}
     />
   );
-};
+}
 
 /** Figma "Pattern": the `patternSrc` tile at 6 % opacity. */
-HoloCard.Pattern = function HoloCardPattern() {
+function HoloCardPattern() {
   return (
     <div
       aria-hidden
@@ -131,17 +131,21 @@ HoloCard.Pattern = function HoloCardPattern() {
       style={{ backgroundImage: 'var(--hc-pattern)', backgroundSize: '48px' }}
     />
   );
-};
+}
 
 /** Figma "Inset": a 1 px hairline 8 px from the edge. Its radius is the card radius minus 8 px, so both corners share one centre. */
-HoloCard.Inset = function HoloCardInset() {
+function HoloCardInset() {
   return (
     <div
       aria-hidden
       className="pointer-events-none absolute inset-8 z-1 rounded-[max(0px,calc(var(--shape-holo-card-container)-8px))] border border-(--noda-neutral-700)"
     />
   );
-};
+}
 
 /** Figma "Shader": a live holographic flow behind the content that bends toward the pointer. Put it first among the children. */
 HoloCard.Shader = HoloCardShader;
+// Functions with names of their own: next to `HoloCard.Shader`, a function written in place is missing from the published types.
+HoloCard.Shine = HoloCardShine;
+HoloCard.Pattern = HoloCardPattern;
+HoloCard.Inset = HoloCardInset;
