@@ -55,7 +55,7 @@ export interface PhoneFieldProps
 
 const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2', md: 'h-40 text-p2', lg: 'h-48 text-p1' };
 const chip =
-  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled';
+  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent';
 
 /**
  * Figma Phone Field: Input Group with `_Country Select` (flag, dial code, caret) in the start slot. The country list opens in a
@@ -186,7 +186,7 @@ export function PhoneField({
         >
           <Flag name={country.flag} size={size === 'sm' ? 16 : 20} />
           <span className="tabular-nums">+{country.dial}</span>
-          <CaretDown aria-hidden className="size-16 text-icon-secondary caret-turn" />
+          {!props.isReadOnly && <CaretDown aria-hidden className="size-16 text-icon-secondary caret-turn" />}
         </AriaButton>
         <Input ref={input} placeholder={placeholder ?? country.mask} className={`${fieldText} px-12 tabular-nums`} />
       </Group>

@@ -142,6 +142,7 @@ function RichTextEditorRoot({
     onUpdate: ({ editor: e }) => onChangeRef.current?.(e.isEmpty ? '' : e.getHTML()),
   });
 
+  const locked = isReadOnly && !isDisabled;
   const editable = !isDisabled && !isReadOnly;
   useEffect(() => {
     editor?.setEditable(editable);
@@ -198,6 +199,7 @@ function RichTextEditorRoot({
           isDisabled={isDisabled}
           isInvalid={isInvalid}
           isRequired={isRequired}
+          isReadOnly={locked}
           className={`group flex flex-col gap-8 ${className}`}
         >
           {label && <Label isRequired={isRequired}>{label}</Label>}
@@ -208,10 +210,10 @@ function RichTextEditorRoot({
               'transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
               'has-[.ProseMirror-focused]:border-focus has-[.ProseMirror-focused]:outline-1 has-[.ProseMirror-focused]:-outline-offset-1 has-[.ProseMirror-focused]:outline-(--border-color-focus)',
               'data-invalid:border-status-danger group-data-disabled:shadow-none',
-              shell[variant],
+              locked ? 'border-secondary bg-transparent forced-colors:border-dashed' : shell[variant],
             )}
           >
-            {toolbar && (
+            {toolbar && !locked && (
               <RteToolbar
                 showHistory={showHistory}
                 showClear={showClear}

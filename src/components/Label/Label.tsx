@@ -21,7 +21,7 @@ const sizes: Record<LabelSize, { root: string; optional: string }> = {
   inside: { root: 'text-p3 text-secondary group-focus-within:text-accent', optional: 'text-p3' },
 };
 
-/** A field label with required, optional and info marks. Text Field and other fields render it themselves. Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField). */
+/** A field label with required, optional and info marks. Text Field and other fields render it themselves. Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField); with data-readonly the required and optional marks go away. */
 export function Label({ size = 'md', isRequired, isOptional, info, className, children, ...props }: LabelProps) {
   const t = useMessages();
   const label = (
@@ -34,12 +34,15 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
     >
       {children}
       {isRequired && (
-        <span aria-hidden className="text-status-danger group-data-disabled:text-disabled">
+        <span aria-hidden className="text-status-danger group-data-disabled:text-disabled group-data-readonly:hidden">
           *
         </span>
       )}
       {isOptional && (
-        <span data-part="mark" className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>
+        <span
+          data-part="mark"
+          className={`text-secondary group-data-disabled:text-disabled group-data-readonly:hidden ${sizes[size].optional}`}
+        >
           {t('label.optional')}
         </span>
       )}

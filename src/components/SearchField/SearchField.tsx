@@ -67,12 +67,16 @@ export function SearchField({
               aria-keyshortcuts={keys}
               className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`}
             />
-            {shortcut && <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>}
-            <CloseButton
-              size={s.close}
-              aria-label={t('searchField.clear')}
-              className="enter-pop group-data-empty:hidden"
-            />
+            {shortcut && !props.isReadOnly && (
+              <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>
+            )}
+            {!props.isReadOnly && (
+              <CloseButton
+                size={s.close}
+                aria-label={t('searchField.clear')}
+                className="enter-pop group-data-empty:hidden"
+              />
+            )}
           </Group>
         )}
       </AriaSearchField>

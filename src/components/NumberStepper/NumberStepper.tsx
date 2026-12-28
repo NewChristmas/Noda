@@ -24,10 +24,10 @@ export interface NumberStepperProps extends Omit<AriaNumberFieldProps, 'children
   className?: string;
 }
 
-const sizes: Record<NumberStepperSize, { btn: string; value: string; icon: string }> = {
-  sm: { btn: 'size-24', value: 'w-24 text-p3', icon: '[&_svg]:size-16' },
-  md: { btn: 'size-32', value: 'w-32 text-p2', icon: '[&_svg]:size-20' },
-  lg: { btn: 'size-40', value: 'w-40 text-p1', icon: '[&_svg]:size-20' },
+const sizes: Record<NumberStepperSize, { btn: string; h: string; value: string; icon: string }> = {
+  sm: { btn: 'size-24', h: 'h-24', value: 'w-24 text-p3', icon: '[&_svg]:size-16' },
+  md: { btn: 'size-32', h: 'h-32', value: 'w-32 text-p2', icon: '[&_svg]:size-20' },
+  lg: { btn: 'size-40', h: 'h-40', value: 'w-40 text-p1', icon: '[&_svg]:size-20' },
 };
 
 /** The value box is 3 characters wide, so anything above 99 reads “99+” (the real value stays in the input and aria). */
@@ -68,18 +68,22 @@ export function NumberStepper({
           'flex items-center',
           isReversed && 'flex-row-reverse',
           variant === 'bordered' &&
-            'w-fit rounded-(--shape-number-stepper-control) border border-strong bg-primary p-4 group-data-disabled:border-disabled',
+            'w-fit rounded-(--shape-number-stepper-control) border border-strong bg-primary p-4 group-data-disabled:border-disabled group-data-readonly:not-group-data-disabled:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent group-data-readonly:forced-colors:border-dashed',
         )}
       >
-        <Button slot="decrement" className={button}>
-          <Minus aria-hidden />
-        </Button>
+        {!props.isReadOnly && (
+          <Button slot="decrement" className={button}>
+            <Minus aria-hidden />
+          </Button>
+        )}
         <StepperInput
-          className={`${s.value} min-w-0 bg-transparent text-center font-medium text-primary tabular-nums outline-none data-focus-visible:focus-ring data-disabled:text-disabled`}
+          className={`${s.value} ${s.h} min-w-0 bg-transparent text-center font-medium text-primary tabular-nums outline-none data-focus-visible:focus-ring data-disabled:text-disabled`}
         />
-        <Button slot="increment" className={button}>
-          <Plus aria-hidden />
-        </Button>
+        {!props.isReadOnly && (
+          <Button slot="increment" className={button}>
+            <Plus aria-hidden />
+          </Button>
+        )}
       </div>
       {description && <HelperText size="sm">{description}</HelperText>}
     </AriaNumberField>

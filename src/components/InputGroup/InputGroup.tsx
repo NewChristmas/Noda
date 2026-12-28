@@ -19,6 +19,7 @@ import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
+import { useReadOnlySelect } from '../../utils/useReadOnlySelect';
 import { isPart } from '../../utils/isPart';
 
 export type AddonType = 'text' | 'icon' | 'select' | 'button';
@@ -32,6 +33,8 @@ export interface AddonProps {
   /** Required for `select` and `button` add-ons without visible text, and for `select` always ("Currency"). */
   'aria-label'?: string;
   isDisabled?: boolean;
+  /** Set by InputGroup. Locks a `select` add-on; a `button` one, such as Copy, keeps working. */
+  isReadOnly?: boolean;
   /** `button` add-on. */
   onPress?: (e: PressEvent) => void;
   /** `select` add-on. */
@@ -50,6 +53,7 @@ export function InputGroupAddon({
   position = 'start',
   size = 'md',
   isDisabled,
+  isReadOnly,
   onPress,
   children,
   value,
@@ -57,8 +61,9 @@ export function InputGroupAddon({
   onChange,
   ...aria
 }: AddonProps) {
+  const locked = useReadOnlySelect(isReadOnly);
   const divider = position === 'start' ? 'border-r' : 'border-l';
-  const base = `flex shrink-0 items-center ${divider} border-primary px-12 ${heights[size]}`;
+  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary px-12 ${heights[size]}`;
   if (type === 'button') {
     return (
       <Button
@@ -71,21 +76,27 @@ export function InputGroupAddon({
       </Button>
     );
   }
-  const tone = 'bg-secondary text-secondary group-data-disabled:bg-state-disabled group-data-disabled:text-disabled';
+  const tone =
+    'bg-secondary text-secondary group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:not-group-data-disabled:bg-transparent';
   if (type === 'select') {
     return (
-      <span className={`relative flex shrink-0 ${divider} border-primary ${tone} ${heights[size]}`}>
+      <span
+        className={`relative flex shrink-0 ${divider} border-primary group-data-readonly:border-secondary ${tone} ${heights[size]}`}
+      >
         <select
           {...aria}
           disabled={isDisabled}
           value={value}
           defaultValue={defaultValue}
           onChange={onChange}
-          className={`h-full appearance-none bg-transparent pr-32 pl-12 text-inherit outline-none ${inset}`}
+          {...locked}
+          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : 'pr-32'} pl-12 text-inherit outline-none ${inset}`}
         >
           {children}
         </select>
-        <CaretDown aria-hidden className="pointer-events-none absolute top-1/2 right-8 size-16 -translate-y-1/2" />
+        {!isReadOnly && (
+          <CaretDown aria-hidden className="pointer-events-none absolute top-1/2 right-8 size-16 -translate-y-1/2" />
+        )}
       </span>
     );
   }
@@ -130,7 +141,7 @@ export function InputGroup({
   ...props
 }: InputGroupProps) {
   const slots = Children.toArray(children).filter(isValidElement) as AddonElement[];
-  const place = (el: AddonElement) => cloneElement(el, { size });
+  const place = (el: AddonElement) => cloneElement(el, { size, isReadOnly: props.isReadOnly });
   return (
     <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
       {label && (
