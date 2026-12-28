@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { PhoneField } from './PhoneField';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
@@ -85,7 +86,7 @@ export const ScrollInsideList: Story = {
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: /Country: Russia/ }));
-    const list = await screen.findByRole('listbox', { name: 'Countries' });
+    const list = await opened('listbox', 'Countries');
     const scroller = screen.getByRole('dialog', { name: 'Country' }).parentElement!;
     const popover = scroller.parentElement!;
     popover.style.maxHeight = '240px';

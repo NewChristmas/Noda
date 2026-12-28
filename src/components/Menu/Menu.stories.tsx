@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import type { Selection } from 'react-aria-components';
 import { Copy, Eye, Trash, Link } from 'lucevias';
 import { Button } from '../Button/Button';
@@ -170,5 +171,15 @@ export const MenuInteraction: Story = {
     await screen.findByRole('menu');
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+  },
+};
+
+/** Test-only: ends with the submenu open, for the axe check. */
+export const SubmenuOpenInteraction: Story = {
+  ...Submenu,
+  tags: ['!dev', '!autodocs'],
+  play: async () => {
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Share' }));
+    await expect(within(await opened('menu', 'Share')).getByRole('menuitem', { name: 'Email' })).toBeVisible();
   },
 };

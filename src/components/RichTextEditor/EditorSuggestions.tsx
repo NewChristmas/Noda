@@ -1,8 +1,13 @@
 /** Slash commands: the suggestion items, their menu and the editor extension that opens it. */
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Extension, type ChainedCommands } from '@tiptap/react';
-import Suggestion, { type SuggestionMount, type SuggestionProps } from '@tiptap/suggestion';
+import Suggestion, {
+  exitSuggestion,
+  SuggestionPluginKey,
+  type SuggestionMount,
+  type SuggestionProps,
+} from '@tiptap/suggestion';
 import { CodeBlock, ListBullets, ListNumbers, TextH, TextHOne, TextHTwo, TextIndent } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import type { Translate } from '../../locales/types';
@@ -104,6 +109,16 @@ export function SuggestionMenu({
 }: SuggestionMenuProps) {
   const t = useMessages();
   const items = itemsProp ?? localizedItems(t);
+  const list = useRef<HTMLDivElement>(null);
+  // The focus stays in the text, so the browser doesn't scroll to the chosen command. Only the list moves, never the page.
+  useEffect(() => {
+    const option = list.current?.children[selectedIndex];
+    if (!list.current || !option) return;
+    const box = list.current.getBoundingClientRect();
+    const { top, bottom } = option.getBoundingClientRect();
+    if (top < box.top) list.current.scrollTop -= box.top - top;
+    else if (bottom > box.bottom) list.current.scrollTop += bottom - box.bottom;
+  }, [selectedIndex]);
   const emptyText = emptyTextProp === undefined ? t('common.noResults') : emptyTextProp;
   return (
     <div
@@ -115,6 +130,7 @@ export function SuggestionMenu({
         </p>
       ) : (
         <div
+          ref={list}
           role="listbox"
           id="rte-suggestions"
           aria-label={t('command.commands')}
@@ -160,7 +176,9 @@ export function SlashMenu({ state }: { state: SlashState }) {
   const { mount } = state;
   useLayoutEffect(() => (ref.current ? mount(ref.current) : undefined), [mount]);
   return createPortal(
-    <div ref={ref} className="fixed top-0 left-0 z-popup">
+    // An open dialog makes the rest of the page inert and closes on a press outside. React Aria leaves elements with this
+    // attribute alone, so the menu also works for an editor in a Modal, Sheet or Drawer.
+    <div ref={ref} data-react-aria-top-layer className="fixed top-0 left-0 z-popup">
       <SuggestionMenu items={state.items} selectedIndex={state.index} onSelect={state.command} />
     </div>,
     document.body,
@@ -171,6 +189,11 @@ export function SlashMenu({ state }: { state: SlashState }) {
 export const Slash = Extension.create<{ items: () => SuggestionItem[]; onChange: (s: SlashState | null) => void }>({
   name: 'slashCommand',
   addOptions: () => ({ items: () => defaultSuggestionItems, onChange: () => {} }),
+  // The focus went to another element, for example to a dialog opened with a shortcut: the menu must not stay over it.
+  // Without `relatedTarget` the whole window lost the focus, and the menu waits for the person to come back.
+  onBlur({ editor, event }) {
+    if (event.relatedTarget && SuggestionPluginKey.getState(editor.state)?.active) exitSuggestion(editor.view);
+  },
   addProseMirrorPlugins() {
     const { items, onChange } = this.options;
     let cur: SlashState | null = null;
@@ -192,6 +215,8 @@ export const Slash = Extension.create<{ items: () => SuggestionItem[]; onChange:
           onStart: show,
           onUpdate: show,
           onKeyDown: ({ event }) => {
+            // The plugin closes the menu itself. The key must not travel on, or the dialog around the editor closes too.
+            if (event.key === 'Escape') event.stopPropagation();
             if (!cur) return false;
             const n = cur.items.length;
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

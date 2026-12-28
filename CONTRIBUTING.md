@@ -128,11 +128,11 @@ Rules:
   |---|---|---|
   | `z-sticky` | Bars that stay while the page scrolls: Navbar, Tab Bar, Bottom Action Bar | 10 |
   | `z-floating` | What hangs over the page and its bars: Floating TOC, the skip link | 20 |
-  | `z-popup` | A menu at the text cursor | 50 |
   | `z-dialog` | Modal, Sheet, Drawer, Image Viewer | 100 |
+  | `z-popup` | A menu at the text cursor, also over a dialog | 200 |
   | `z-toast` | Toasts, seen over a dialog too | 1000 |
 
-  Popovers, menus and tooltips built on React Aria get 100000 from it: don't set a layer on them. A component whose parts go under its content (`-z-1`) also gets `isolate`.
+  Popovers, menus and tooltips built on React Aria get 100000 from it: don't set a layer on them. An overlay that is not built on it also needs `data-react-aria-top-layer`: without it an open dialog makes everything outside itself inert. A component whose parts go under its content (`-z-1`) also gets `isolate`.
 - **Themes and shapes** come from `data-theme` and `data-shape` on an ancestor. Components never read the theme in JavaScript.
 - **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. Selected states use `accent-muted`.
 - **Quiet fills:** what lies on a surface (a control, a chip, a track) uses `bg-fill-secondary`, `bg-fill-tertiary`, `bg-fill-track` or `bg-fill-selected`, so it shows on a grey surface too. A container with a grey background sets `data-surface`.
@@ -220,6 +220,7 @@ export const CheckboxInteraction: Story = {
 
 - Query by role and accessible name (`getByRole('button', { name: 'Close' })`), the way a screen reader sees the page, not by class or test id.
 - Overlays (menus, popovers, dialogs) render in a portal: query them with `screen`, and wait for exit animations with `waitFor`.
+- **Open overlays** need a story that ends with them open, because axe checks what is on the screen after `play`. Finish it with `await opened('dialog')` from `.storybook/opened.ts`: it waits until the overlay is there and its entrance has ended. `npm test` fails when a component has an overlay and no such story.
 - **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. A new component without edge cases fails `npm test`.
 - **A refactor must not change a test.** If you change how a component works inside, the interaction stories should pass untouched.
 - Pure functions (parsers, formatters) get a unit test next to them: `csv.ts` and `csv.test.ts`.

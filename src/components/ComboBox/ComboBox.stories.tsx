@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import type { Key } from 'react-aria-components';
 import { MagnifyingGlass } from 'lucevias';
 import { ListBoxItem, ListBoxSection } from '../ListBox/ListBox';
 import { ComboBox } from './ComboBox';
 import { expect, fn, screen, userEvent, within, type Mock } from 'storybook/test';
+
+// The list opens a moment after mount: wait for it, so axe checks it open.
+const listOpen = async () => {
+  await opened('listbox');
+};
 
 const meta = {
   title: 'Selection/Combo Box',
@@ -52,6 +58,7 @@ export const Playground: Story = { render: (args) => <ComboBox {...args}>{option
 
 export const Open: Story = {
   args: { defaultInputValue: 'Sb', defaultOpen: true, autoFocus: true },
+  play: listOpen,
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const Filled: Story = {
@@ -99,11 +106,13 @@ export const Empty: Story = {
 };
 export const Loading: Story = {
   args: { defaultOpen: true, autoFocus: true, listBoxProps: { isLoading: true } },
+  play: listOpen,
   render: (args) => <ComboBox {...args}>{[]}</ComboBox>,
 };
 
 export const Sections: Story = {
   args: { defaultOpen: true, autoFocus: true },
+  play: listOpen,
   render: (args) => (
     <ComboBox {...args}>
       <ListBoxSection title="Russia">
