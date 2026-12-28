@@ -77,7 +77,7 @@ export function NumberStepper({
           </Button>
         )}
         <StepperInput
-          className={`${s.value} ${s.h} min-w-0 bg-transparent text-center font-medium text-primary tabular-nums outline-none data-focus-visible:focus-ring data-disabled:text-disabled`}
+          className={`${s.value} ${props.isReadOnly ? s.h : ''} min-w-0 bg-transparent text-center font-medium text-primary tabular-nums outline-none data-focus-visible:focus-ring data-disabled:text-disabled`}
         />
         {!props.isReadOnly && (
           <Button slot="increment" className={button}>
