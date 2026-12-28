@@ -9,7 +9,6 @@ export const exceptions: Record<string, string[]> = {
   'data-display-item-card': ['color-contrast'],
   'forms-cell': ['color-contrast'],
   'forms-input-group': ['color-contrast'],
-  'forms-rich-text-editor': ['color-contrast'],
   'forms-slider': ['color-contrast'],
   'forms-text-area': ['color-contrast'],
   'forms-upload': ['color-contrast'],
@@ -32,6 +31,8 @@ export const exceptions: Record<string, string[]> = {
   'selection-emoji-picker': ['aria-valid-attr-value'],
   // Focus stays in the search field above the list, and the arrow keys scroll it from there.
   'forms-phone-field': ['scrollable-region-focusable'],
+  // The same for the command menu: the focus stays in the text. The contrast is about disabled text, as above.
+  'forms-rich-text-editor': ['scrollable-region-focusable', 'color-contrast'],
   // React Aria announces a pending button by pointing a live region at its spinner. The region outlives the spinner by a
   // few seconds, so after a quick answer axe finds one that points at nothing.
   'patterns-10-error-pages': ['role-img-alt'],

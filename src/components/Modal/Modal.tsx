@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger as ModalTrigger,
@@ -83,9 +83,21 @@ export function ModalContainer({
   );
 }
 
+const DescribeContext = createContext<(id: string | undefined) => void>(() => {});
+
+/** React Aria's dialog, described by the `description` of the header inside. React Aria links it only for `alertdialog`. */
+export function DescribedDialog(props: DialogProps) {
+  const [id, setId] = useState<string>();
+  return (
+    <DescribeContext.Provider value={setId}>
+      <AriaDialog aria-describedby={id} {...props} />
+    </DescribeContext.Provider>
+  );
+}
+
 /** Content wrapper: 24 around and 24 between the header, the body and the footer. Pass `role="alertdialog"` for Alert Dialog. */
 export function ModalDialog({ className, ...props }: DialogProps) {
-  return <AriaDialog {...props} className={`flex min-h-0 flex-col gap-24 p-24 outline-none ${className ?? ''}`} />;
+  return <DescribedDialog {...props} className={`flex min-h-0 flex-col gap-24 p-24 outline-none ${className ?? ''}`} />;
 }
 
 export interface ModalHeaderProps {
@@ -101,6 +113,14 @@ export interface ModalHeaderProps {
 
 export function ModalHeader({ children, description, hideCloseButton, closeClassName = '' }: ModalHeaderProps) {
   const t = useMessages();
+  const id = useId();
+  const describe = useContext(DescribeContext);
+  const hasDescription = Boolean(description);
+  useEffect(() => {
+    if (!hasDescription) return;
+    describe(id);
+    return () => describe(undefined);
+  }, [describe, id, hasDescription]);
   return (
     <div className="-mr-8 flex items-start justify-between gap-16">
       <div className="flex min-w-0 flex-col gap-4 break-words">
@@ -108,7 +128,7 @@ export function ModalHeader({ children, description, hideCloseButton, closeClass
           {children}
         </Heading>
         {description && (
-          <Text slot="description" className="text-p2 text-secondary">
+          <Text slot="description" id={id} className="text-p2 text-secondary">
             {description}
           </Text>
         )}

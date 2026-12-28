@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { ArrowsLeftRight, Bell, ChartLine, CreditCard, Gear, House, MagnifyingGlass, Question } from 'lucevias';
-import { expect, screen, waitFor } from 'storybook/test';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Avatar } from '../Avatar/Avatar';
 import { Breadcrumbs } from '../Breadcrumbs/Breadcrumbs';
 import { BottomActionBar } from '../BottomActionBar/BottomActionBar';
@@ -269,5 +270,15 @@ export const WithAsideToolbarFooter: Story = {
       </>
     ),
     footer: 'Last synced 2 minutes ago · v2.4.0',
+  },
+};
+
+/** Test-only: ends with the sidebar of a phone open, for the axe check. */
+export const MenuOpenInteraction: Story = {
+  ...Mobile,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open menu' }));
+    await expect(within(await opened('dialog', 'Main menu')).getByRole('navigation')).toBeVisible();
   },
 };

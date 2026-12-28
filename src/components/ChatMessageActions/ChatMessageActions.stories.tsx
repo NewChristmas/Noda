@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { expect, userEvent, within } from 'storybook/test';
 import { MenuItem } from '../Menu/Menu';
 import { ChatMessageActions } from './ChatMessageActions';
@@ -59,5 +60,15 @@ export const Interaction: Story = {
     await expect(up).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(up);
     await expect(up).toHaveAttribute('aria-pressed', 'false');
+  },
+};
+
+/** Test-only: ends with the "More" menu open, for the axe check. */
+export const MoreOpenInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'More actions' }));
+    const menu = await opened('menu', 'More actions');
+    await expect(within(menu).getByRole('menuitem', { name: 'Report' })).toBeVisible();
   },
 };

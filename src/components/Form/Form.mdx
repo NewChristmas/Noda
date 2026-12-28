@@ -66,12 +66,19 @@ Form accepts every standard `Form` prop, such as `onSubmit`, `validationBehavior
 | When | What happens |
 |---|---|
 | On blur | The field checks its own format |
-| On submit | An error summary appears at the top (“Fix 2 fields to continue”) and receives focus. Each item links to its field |
+| On submit | An error summary appears at the top (“Fix 2 fields to continue”) and receives focus. Each item links to its field and repeats the field’s own message |
 | While fixing | The summary item disappears as soon as the field is valid |
+| Error from the server | Pass `validationErrors` with a message per field name: the field and the summary show it |
 
 Write messages that say how to fix the error: “Enter an email like name@mail.ru”. Submit the form below with empty required fields to see the summary.
 
 <Frame of={Stories.ErrorSummary} />
+
+A group of radios or checkboxes takes one line, under the name of the group. A field without a `label` is listed by its `aria-label`, so give every field one of them.
+
+Submit the next form to see an error from the server.
+
+<Frame of={Stories.ServerErrors} />
 
 </Section>
 
@@ -83,7 +90,7 @@ Write messages that say how to fix the error: “Enter an email like name@mail.r
 
 <KeyTable rows={[
   ['Tab', 'Moves through fields and actions in order'],
-  ['Enter', 'Submits from a text field'],
+  ['Enter', 'Submits from a text field; on a line of the error summary, moves to that field'],
 ]} />
 
 </Section>
@@ -92,7 +99,7 @@ Write messages that say how to fix the error: “Enter an email like name@mail.r
 
 - The form is named by its title (`aria-labelledby`); fieldsets use `<fieldset>` and `<legend>`.
 - Fields set `aria-invalid` and `aria-describedby` for their error. The `*` is `aria-hidden`; required fields are announced as required.
-- The error summary has `role="alert"` and `tabindex="-1"`, and links to the fields.
+- The error summary has `role="alert"` and `tabindex="-1"`, and links to the fields. After a failed submit it has the focus: Tab goes to the first field to fix.
 - The submit button is `type="submit"`.
 
 </Section>

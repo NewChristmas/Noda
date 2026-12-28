@@ -10,8 +10,8 @@
 @theme static {
   --z-index-sticky: 10; /* bars that stay while the page scrolls */
   --z-index-floating: 20; /* what hangs over the page and its bars */
-  --z-index-popup: 50; /* a menu at the text cursor */
   --z-index-dialog: 100; /* modals, sheets, drawers */
+  --z-index-popup: 200; /* a menu at the text cursor, also in a dialog */
   --z-index-toast: 1000; /* seen over a dialog too */
 }
 

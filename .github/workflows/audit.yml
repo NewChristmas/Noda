@@ -1,0 +1,25 @@
+name: Audit
+# Known vulnerabilities in the libraries. New ones appear without any change here, hence every week.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: [package-lock.json, .github/workflows/audit.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # What apps install together with noda-ui. A finding fails the check.
+      - run: npm audit --package-lock-only --omit=dev
+      # The tools of this repository never reach an app: the findings are only listed.
+      - run: npm audit --package-lock-only || true
