@@ -179,7 +179,7 @@ export function PageDots({
             }}
             transition={reduce ? still : on ? open : close}
             // The hit area is larger than the dot.
-            className="relative shrink-0 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none before:absolute before:-inset-y-12 before:-inset-x-4 focus-visible:focus-ring"
+            className="relative shrink-0 cursor-pointer rounded-(--shape-carousel-dot-container) outline-none before:absolute before:-inset-y-12 before:-inset-x-4 pointer-coarse:before:-inset-y-19 focus-visible:focus-ring"
             style={{ height: dot }}
           />
         );

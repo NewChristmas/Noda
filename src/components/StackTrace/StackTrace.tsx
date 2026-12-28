@@ -60,7 +60,7 @@ function Frames({ frames, onFrameClick }: { frames: StackFrame[]; onFrameClick?:
         {line}
       </a>
     ) : (
-      <button key={i} type="button" onClick={() => onFrameClick?.(f)} className="text-left">
+      <button key={i} type="button" onClick={() => onFrameClick?.(f)} className="hit-area text-left">
         {line}
       </button>
     );

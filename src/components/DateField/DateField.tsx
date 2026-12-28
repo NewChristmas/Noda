@@ -47,7 +47,7 @@ const segment =
 /** The segments of one date or time input (`slot` = "start" | "end" inside a range). Place inside `DateFieldBody`. */
 export function DateSegments({ radius, slot }: { radius: Partial<Record<string, string>>; slot?: 'start' | 'end' }) {
   return (
-    <DateInput slot={slot} className="flex items-center">
+    <DateInput slot={slot} className="flex flex-wrap items-center">
       {(s) => {
         const text = plainSpaces(s.text);
         return (
@@ -123,13 +123,16 @@ export function DateFieldBody({
         fieldBase,
         'items-center',
         variant !== 'underlined' && `${px} ${fieldRadius}`,
-        h,
+        // At a large text size the segments take two lines.
+        `min-${h} py-4`,
         s.icon,
         s.text,
         fieldVariants[variant],
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled">{inner}</div>
+      <div className="flex min-w-0 flex-1 flex-wrap items-center text-primary group-data-disabled:text-disabled">
+        {inner}
+      </div>
       {endContent}
     </Group>
   );

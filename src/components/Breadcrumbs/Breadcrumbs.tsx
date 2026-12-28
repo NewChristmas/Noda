@@ -44,7 +44,7 @@ export function Breadcrumbs<T extends object>({
   return (
     <Context.Provider value={{ size, separator }}>
       <nav aria-label={label} className={className}>
-        <AriaBreadcrumbs {...props} className={`flex flex-wrap items-center gap-4 ${text[size]}`} />
+        <AriaBreadcrumbs {...props} className={`flex flex-wrap items-center gap-4 [--hit-reach-y:2px] ${text[size]}`} />
       </nav>
     </Context.Provider>
   );
@@ -61,7 +61,7 @@ function Divider() {
 }
 
 const item =
-  'inline-flex items-center gap-4 rounded-(--shape-breadcrumb-item-container) py-2 outline-none data-focus-visible:focus-ring';
+  'hit-area inline-flex items-center gap-4 rounded-(--shape-breadcrumb-item-container) py-2 outline-none data-focus-visible:focus-ring';
 
 export interface BreadcrumbsItemProps extends Omit<LinkProps, 'size' | 'children'> {
   /** The label. */

@@ -40,7 +40,7 @@ export function Button({ variant = 'primary', size = 'md', fullWidth, className,
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex max-w-full shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) outline-none',
+          'hit-area inline-flex max-w-full shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],

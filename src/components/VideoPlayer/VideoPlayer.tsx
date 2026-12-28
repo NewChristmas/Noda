@@ -108,7 +108,7 @@ export function VideoPlayer({
             <AriaButton
               aria-label={t('mediaPlayer.fullscreen')}
               onPress={fullscreen}
-              className="inline-flex size-24 shrink-0 cursor-default items-center justify-center rounded-full outline-none data-hovered:opacity-80 data-pressed:opacity-64 data-focus-visible:focus-ring [&_svg]:size-16"
+              className="hit-area inline-flex size-24 shrink-0 cursor-default items-center justify-center rounded-full outline-none data-hovered:opacity-80 data-pressed:opacity-64 data-focus-visible:focus-ring [&_svg]:size-16"
             >
               <CornersOut />
             </AriaButton>

@@ -222,7 +222,7 @@ export function AgendaMonthCell({
           variant="ghost"
           size="sm"
           onPress={onMore}
-          className="h-16 self-start px-4 text-c2 font-normal text-secondary"
+          className="h-16 self-start px-4 [--hit-y:24px] text-c2 font-normal text-secondary"
         >
           {t('common.moreCount', { count: hidden })}
         </Button>

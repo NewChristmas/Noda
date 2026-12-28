@@ -78,7 +78,11 @@ export function ConfirmationIcon({ className = '', ...props }: ComponentPropsWit
 /** Title and description, stacked. */
 export function ConfirmationContent({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
   return (
-    <div data-slot="confirmation-content" className={`flex min-w-0 flex-1 flex-col gap-4 ${className}`} {...props} />
+    <div
+      data-slot="confirmation-content"
+      className={`flex min-w-0 flex-[1_1_160px] flex-col gap-4 ${className}`}
+      {...props}
+    />
   );
 }
 
@@ -104,7 +108,11 @@ export function ConfirmationDescription({ className = '', ...props }: ComponentP
 
 export function ConfirmationActions({ className = '', ...props }: ComponentPropsWithoutRef<'div'>) {
   return (
-    <div data-slot="confirmation-actions" className={`flex shrink-0 items-center gap-8 ${className}`} {...props} />
+    <div
+      data-slot="confirmation-actions"
+      className={`flex max-w-full flex-wrap items-center gap-8 ${className}`}
+      {...props}
+    />
   );
 }
 

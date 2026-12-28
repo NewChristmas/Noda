@@ -134,7 +134,7 @@ function RecordPanel() {
       cell: (p) => (
         <button
           type="button"
-          className="text-start text-p2 font-medium text-primary underline-offset-2 hover:underline focus-visible:focus-ring rounded-4"
+          className="hit-area text-start text-p2 font-medium text-primary underline-offset-2 hover:underline focus-visible:focus-ring rounded-4"
           onClick={() => setOpen(p)}
         >
           {p.merchant}

@@ -241,7 +241,7 @@ export function CurrencyExchange({
           {isFrom && !short && bal !== undefined && bal > 0 && (
             <AriaButton
               onPress={() => setPay(trim(bal, decimalsOf(currencies, code)))}
-              className="shrink-0 cursor-default rounded-4 font-medium text-accent outline-none press-scale transition-[scale,opacity] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:opacity-80"
+              className="hit-area shrink-0 cursor-default rounded-4 font-medium text-accent outline-none press-scale transition-[scale,opacity] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:opacity-80"
             >
               {t('currencyExchange.max')}
             </AriaButton>
@@ -259,11 +259,11 @@ export function CurrencyExchange({
       <LayoutGroup>
         <div className="relative flex flex-col gap-4">
           {card(order[0])}
-          <div className="relative z-1 -my-[22px] flex justify-center">
+          <div className="relative z-1 mx-auto -my-[22px] w-fit">
             <AriaButton
               aria-label={t('currencyExchange.swap')}
               onPress={swap}
-              className="flex size-40 cursor-default items-center justify-center rounded-full border-4 border-(--surface,var(--background-color-primary)) bg-accent text-on-color outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-state-accent-hover"
+              className="hit-area flex size-40 cursor-default items-center justify-center rounded-full border-4 border-(--surface,var(--background-color-primary)) bg-accent text-on-color outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-state-accent-hover"
             >
               <motion.span
                 className="flex"

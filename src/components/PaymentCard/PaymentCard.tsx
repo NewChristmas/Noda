@@ -115,7 +115,7 @@ function CardButton({ label, onPress, children }: { label: string; onPress: () =
     <AriaButton
       aria-label={label}
       onPress={onPress}
-      className="flex size-32 cursor-default items-center justify-center rounded-full bg-current/12 outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-current/20 [&_svg]:size-16"
+      className="hit-area flex size-32 cursor-default items-center justify-center rounded-full bg-current/12 outline-none press-scale transition-[scale,background-color] duration-(--duration-fast) data-focus-visible:focus-ring data-hovered:bg-current/20 [&_svg]:size-16"
     >
       {children}
     </AriaButton>

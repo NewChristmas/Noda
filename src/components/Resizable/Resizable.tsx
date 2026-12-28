@@ -324,7 +324,10 @@ export function ResizableHandle({
       className={`group relative shrink-0 touch-none outline-none ${thick} ${off ? 'cursor-default' : row ? 'cursor-col-resize' : 'cursor-row-resize'} focus-visible:focus-ring`}
     >
       {/* 8 px hit area around the 1 px line */}
-      <span aria-hidden className={`absolute ${row ? 'inset-y-0 -inset-x-4' : 'inset-x-0 -inset-y-4'}`} />
+      <span
+        aria-hidden
+        className={`absolute ${row ? 'inset-y-0 -inset-x-4 pointer-coarse:-inset-x-12' : 'inset-x-0 -inset-y-4 pointer-coarse:-inset-y-12'}`}
+      />
       {type !== 'handle' && (
         <span
           aria-hidden

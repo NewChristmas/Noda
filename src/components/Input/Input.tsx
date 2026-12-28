@@ -60,13 +60,13 @@ export const fieldBase =
   'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
 
 export const fieldText =
-  'w-full min-w-0 bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled';
+  'w-full min-w-0 self-stretch bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled';
 
 /** Field heights and paddings, shared by Select, Native Select and the other pickers. */
 export const fieldSizes: Record<InputSize, { box: string; inside: string; text: string; icon: string }> = {
-  sm: { box: 'h-32 px-12', inside: 'h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-16' },
-  md: { box: 'h-40 px-12', inside: 'h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-20' },
-  lg: { box: 'h-48 px-16', inside: 'h-64 px-16', text: 'text-p1', icon: '[&_svg]:size-20' },
+  sm: { box: 'h-32 px-12', inside: 'min-h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-16' },
+  md: { box: 'h-40 px-12', inside: 'min-h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-20' },
+  lg: { box: 'h-48 px-16', inside: 'min-h-64 px-16', text: 'text-p1', icon: '[&_svg]:size-20' },
 };
 
 /** The bare input, for building your own field. For a labelled field with help and error text use Text Field. */
@@ -94,9 +94,9 @@ export function Input({
       )}
     >
       {startContent}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col justify-center self-stretch">
         {insideLabel}
-        <AriaInput {...props} className={`${fieldText} ${insideLabel ? 'h-24 text-p1' : s.text}`} />
+        <AriaInput {...props} className={`${fieldText} ${insideLabel ? 'min-h-24 text-p1' : `flex-1 ${s.text}`}`} />
       </div>
       {endContent}
     </Group>

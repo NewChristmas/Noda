@@ -278,7 +278,7 @@ export function ToastRegion({
                   action.onPress?.();
                   queue.close(t.key);
                 }}
-                className={`inline-flex h-32 shrink-0 cursor-default items-center rounded-(--shape-toast-action) px-12 text-p2 font-medium outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring ${inverse ? 'text-link-inverse' : 'text-link-default'}`}
+                className={`hit-area inline-flex h-32 shrink-0 cursor-default items-center rounded-(--shape-toast-action) px-12 text-p2 font-medium outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring ${inverse ? 'text-link-inverse' : 'text-link-default'}`}
               >
                 {action.label}
               </AriaButton>

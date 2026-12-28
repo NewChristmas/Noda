@@ -116,7 +116,7 @@ export function ColorPicker({
             <AriaButton
               isDisabled={isDisabled}
               aria-label={t('colorPicker.pick')}
-              className="rounded-(--shape-color-swatch-container-sm) outline-none data-focus-visible:focus-ring"
+              className="hit-area rounded-(--shape-color-swatch-container-sm) outline-none data-focus-visible:focus-ring"
             >
               <ColorFieldSwatch size={size} />
             </AriaButton>

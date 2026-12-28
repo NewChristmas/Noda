@@ -77,7 +77,7 @@ function OpenSync({ isOpen }: { isOpen?: boolean }) {
 
 /** Ghost icon button shared by Clear and the toggle: same icon size as the field icons, hover chip nested in the field radius. */
 const iconBtn =
-  'flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
+  'hit-area flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
 
 function Clear() {
   const t = useMessages();

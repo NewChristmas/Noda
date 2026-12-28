@@ -101,7 +101,7 @@ export function Checklist({
         key={item.id}
         layout={reduce ? false : 'position'}
         transition={{ layout: { ...move, delay: delayOf(item.id, index) } }}
-        className="flex min-h-40 items-center"
+        className="flex min-h-40 items-center [--hit-y:0px]"
       >
         <Checkbox
           size={size}

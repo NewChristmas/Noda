@@ -73,6 +73,7 @@ export function ModalContainer({
       className={composeRenderProps(className, (cn) =>
         cx(
           'flex max-h-full w-full flex-col overflow-hidden bg-overlay text-primary shadow-4 outline-none',
+          'short-screen:overflow-y-auto short-screen:[&>*]:flex-none',
           shape,
           motion,
           size === 'none' ? '' : sizes[size],
@@ -121,7 +122,13 @@ export function ModalHeader({ children, description, hideCloseButton, closeClass
 }
 
 export function ModalBody({ children, className }: { children?: ReactNode; className?: string }) {
-  return <div className={`min-h-0 overflow-y-auto text-p2 text-secondary ${className ?? ''}`}>{children}</div>;
+  return (
+    <div
+      className={`min-h-0 overflow-y-auto text-p2 text-secondary short-screen:shrink-0 short-screen:overflow-visible ${className ?? ''}`}
+    >
+      {children}
+    </div>
+  );
 }
 
 export interface ModalFooterProps {

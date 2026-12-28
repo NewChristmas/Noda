@@ -44,7 +44,7 @@ export function EmojiReactionButton({
       data-readonly={isReadOnly || undefined}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-emoji-reaction-button-container) border border-secondary bg-fill-secondary outline-none',
+          'hit-area inline-flex shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-emoji-reaction-button-container) border border-secondary bg-fill-secondary outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard not-data-readonly:press-scale',
           'not-data-readonly:not-data-selected:data-hovered:state-hover not-data-readonly:not-data-selected:data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:opacity-50',
           'data-selected:border-accent data-selected:bg-accent-subtle data-selected:not-data-readonly:data-hovered:bg-accent-muted data-selected:not-data-readonly:data-pressed:bg-accent-muted',

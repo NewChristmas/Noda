@@ -102,7 +102,7 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
     <AriaCheckbox
       {...props}
       className={composeRenderProps(className, (cn) =>
-        cx('group/cb inline-flex max-w-full cursor-default items-start gap-8 outline-none', cn),
+        cx('group/cb hit-area inline-flex max-w-full cursor-default items-start gap-8 outline-none', cn),
       )}
     >
       {composeRenderProps(
@@ -155,7 +155,11 @@ export function CheckboxGroup({
       {composeRenderProps(children, (kids) => (
         <>
           {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
-          <div className={`flex ${orientation === 'vertical' ? 'flex-col gap-12' : 'flex-wrap gap-24'}`}>{kids}</div>
+          <div
+            className={`flex ${orientation === 'vertical' ? 'flex-col gap-12 [--hit-reach-y:6px]' : 'flex-wrap gap-24'}`}
+          >
+            {kids}
+          </div>
           {description && <HelperText size="sm">{description}</HelperText>}
           <HelperText type="error" size="sm">
             {errorMessage}

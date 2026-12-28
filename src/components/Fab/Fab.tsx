@@ -38,7 +38,7 @@ export function Fab({ variant = 'primary', size = 'md', icon, children, badge, c
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'relative inline-flex max-w-full shrink-0 cursor-default items-center justify-center gap-8 whitespace-nowrap outline-none shadow-3',
+          'hit-area inline-flex max-w-full shrink-0 cursor-default items-center justify-center gap-8 whitespace-nowrap outline-none shadow-3',
           'transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-hovered:shadow-4 data-focus-visible:focus-ring data-disabled:opacity-50 data-disabled:shadow-none',
           variants[variant],

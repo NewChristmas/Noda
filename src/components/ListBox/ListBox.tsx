@@ -84,8 +84,8 @@ export interface ListBoxItemProps extends Omit<AriaListBoxItemProps, 'children'>
 }
 
 const row = {
-  sm: 'min-h-32 py-4 rounded-(--shape-list-box-item-container-sm)',
-  md: 'min-h-40 py-8 rounded-(--shape-list-box-item-container-md)',
+  sm: 'min-h-32 shrink-0 py-4 rounded-(--shape-list-box-item-container-sm)',
+  md: 'min-h-40 shrink-0 py-8 rounded-(--shape-list-box-item-container-md)',
 };
 
 export function ListBoxItem({ children, description, startContent, className, ...props }: ListBoxItemProps) {

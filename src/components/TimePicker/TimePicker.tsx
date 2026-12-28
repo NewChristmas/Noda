@@ -165,7 +165,7 @@ export function TimePicker({
             endContent={
               <AriaButton
                 aria-label={t('timePicker.choose')}
-                className="flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
+                className="hit-area flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
               >
                 <Clock aria-hidden />
               </AriaButton>

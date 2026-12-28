@@ -24,7 +24,7 @@ export function CloseButton({ size = 'md', className, children, ...props }: Clos
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-close-button-container) text-icon-secondary outline-none',
+          'hit-area inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-close-button-container) text-icon-secondary outline-none',
           'transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring data-disabled:opacity-50',
           sizes[size],

@@ -162,7 +162,7 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
   const { orientation, size, type } = useContext(Context);
   const vertical = orientation === 'vertical';
   const state = statusText[status];
-  const titleCn = `rounded-4 text-left text-p2 font-medium outline-none data-focus-visible:focus-ring ${titleTone[status]}`;
+  const titleCn = `${href || onPress ? 'hit-area' : ''} rounded-4 text-left text-p2 font-medium outline-none data-focus-visible:focus-ring ${titleTone[status]}`;
   const label = (
     <>
       {title}

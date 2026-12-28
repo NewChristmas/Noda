@@ -148,7 +148,7 @@ export function Passcode({
       {onForgot && (
         <AriaButton
           onPress={onForgot}
-          className="cursor-default rounded-8 text-p2 font-medium text-primary underline-offset-4 outline-none data-hovered:underline data-focus-visible:focus-ring"
+          className="hit-area cursor-default rounded-8 text-p2 font-medium text-primary underline-offset-4 outline-none data-hovered:underline data-focus-visible:focus-ring"
         >
           {t('passcode.forgot')}
         </AriaButton>

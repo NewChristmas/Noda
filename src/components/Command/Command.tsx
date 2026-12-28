@@ -72,16 +72,16 @@ export function Command({
             {!hideFooter && (
               <div
                 aria-hidden
-                className="flex items-center gap-16 border-t border-secondary bg-secondary px-16 py-12 text-p3 text-secondary"
+                className="flex flex-wrap items-center gap-x-16 gap-y-8 border-t border-secondary bg-secondary px-16 py-12 text-p3 text-secondary"
               >
-                <span className="flex items-center gap-4">
+                <span className="flex items-center gap-4 whitespace-nowrap">
                   <Kbd variant="light">↑</Kbd>
                   <Kbd variant="light">↓</Kbd> {t('command.keyNavigate')}
                 </span>
-                <span className="flex items-center gap-4">
+                <span className="flex items-center gap-4 whitespace-nowrap">
                   <Kbd variant="light">↵</Kbd> {t('command.keySelect')}
                 </span>
-                <span className="ml-auto flex items-center gap-4">
+                <span className="ml-auto flex items-center gap-4 whitespace-nowrap">
                   <Kbd variant="light">esc</Kbd> {t('command.keyClose')}
                 </span>
               </div>

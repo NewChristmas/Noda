@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PageDots } from './PageDots';
+import { Button } from '../Button/Button';
 
 const meta = {
   title: 'Navigation/Page Dots',
@@ -44,12 +45,12 @@ export const Controlled: Story = {
         </p>
         <PageDots count={8} page={page} onPageChange={setPage} size="md" />
         <div className="flex gap-8">
-          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.max(p - 1, 0))}>
+          <Button size="sm" variant="ghost" onPress={() => setPage((p) => Math.max(p - 1, 0))}>
             Previous
-          </button>
-          <button type="button" className="text-p2 text-accent" onClick={() => setPage((p) => Math.min(p + 1, 7))}>
+          </Button>
+          <Button size="sm" variant="ghost" onPress={() => setPage((p) => Math.min(p + 1, 7))}>
             Next
-          </button>
+          </Button>
         </div>
       </div>
     );

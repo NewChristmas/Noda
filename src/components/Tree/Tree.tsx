@@ -279,7 +279,7 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
             {hasChildItems ? (
               <Button
                 slot="chevron"
-                className={`flex size-16 shrink-0 items-center justify-center outline-none ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`}
+                className={`hit-area flex size-16 shrink-0 items-center justify-center outline-none ${isDisabled ? 'text-icon-disabled' : 'text-icon-secondary'}`}
               >
                 <CaretRight
                   aria-hidden

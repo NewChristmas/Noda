@@ -87,7 +87,7 @@ export const chipClasses = (variant: ChipVariant, color: ChipColor, size: ChipSi
   );
 
 export const chipRemoveClasses =
-  'flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
+  'hit-area flex shrink-0 cursor-default items-center justify-center rounded-full outline-none transition-[background-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
   variant?: ChipVariant;
@@ -134,7 +134,9 @@ export function Chip({
         startContent ? { sm: 'ps-4', md: 'ps-8', lg: 'ps-12' }[size] : '',
         // With a remove button the end padding shrinks, so the label sits in the optical centre of the chip.
         onRemove ? { sm: 'pe-4', md: 'pe-6', lg: 'pe-10' }[size] : '',
-        onPress ? 'has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring' : '',
+        onPress
+          ? 'relative has-data-hovered:state-hover has-data-pressed:state-pressed has-data-focus-visible:focus-ring'
+          : '',
         className,
       )}
     >
@@ -142,7 +144,7 @@ export function Chip({
         <AriaButton
           onPress={onPress}
           isDisabled={isDisabled}
-          className={`flex min-w-0 cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg} [&>svg]:shrink-0`}
+          className={`flex min-w-0 cursor-default items-center whitespace-nowrap outline-none before:absolute before:inset-0 ${gap} ${svg} [&>svg]:shrink-0`}
         >
           {content}
         </AriaButton>

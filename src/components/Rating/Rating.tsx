@@ -127,13 +127,14 @@ export function Rating({
     >
       {label && <Label className="text-p2 font-medium text-primary">{label}</Label>}
       <div className={row}>
-        <div className={`flex ${s.gap}`}>
+        {/* Small stars stand further apart here than in the read-only rating: a finger or a mouse needs 24 px for each. */}
+        <div className={`flex ${size === 'sm' ? 'gap-8' : `${s.gap} [--hit-reach-x:2px]`}`}>
           {[1, 2, 3, 4, 5].map((n) => (
             <Radio
               key={n}
               value={String(n)}
               aria-label={t('rating.star', { count: n })}
-              className="flex cursor-default rounded-4 outline-none transition-[scale,opacity] duration-(--duration-fast) ease-standard data-disabled:opacity-50 data-focus-visible:focus-ring data-pressed:scale-90 motion-reduce:transition-none"
+              className="hit-area flex cursor-default rounded-4 outline-none transition-[scale,opacity] duration-(--duration-fast) ease-standard data-disabled:opacity-50 data-focus-visible:focus-ring data-pressed:scale-90 motion-reduce:transition-none"
             >
               <Icon icon={icon} px={s.px} fill={fillOf(n - 1)} />
             </Radio>

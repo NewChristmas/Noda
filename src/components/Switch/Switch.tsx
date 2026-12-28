@@ -62,7 +62,7 @@ export function Switch({
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group/sw inline-flex max-w-full cursor-default items-start gap-8 rounded-(--shape-switch-container) outline-none',
+          'group/sw hit-area inline-flex max-w-full cursor-default items-start gap-8 rounded-(--shape-switch-container) outline-none',
           labelPlacement === 'start' ? 'flex-row-reverse justify-end' : '',
           cn,
         ),

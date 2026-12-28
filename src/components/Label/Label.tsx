@@ -52,7 +52,7 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
         <button
           type="button"
           aria-label={t('label.info')}
-          className="inline-flex size-16 shrink-0 items-center justify-center rounded-full text-icon-secondary outline-none focus-visible:focus-ring group-data-disabled:text-icon-disabled"
+          className="hit-area inline-flex size-16 shrink-0 items-center justify-center rounded-full text-icon-secondary outline-none focus-visible:focus-ring group-data-disabled:text-icon-disabled"
         >
           <Info aria-hidden className="size-16" />
         </button>
