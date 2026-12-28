@@ -12,7 +12,7 @@ import {
   xAxisProps,
   yAxisProps,
 } from '../Chart/Chart';
-import { ChartCard, ChartCardTile, type ChartCardProps } from '../ChartCard/ChartCard';
+import { ChartCard, ChartCardTiles, type ChartCardProps } from '../ChartCard/ChartCard';
 
 export interface ScatterPoint {
   x: number;
@@ -204,26 +204,19 @@ export function ScatterChartCard({
     >
       <ActiveCtx.Provider value={{ cur, set }}>{plotEl}</ActiveCtx.Provider>
       {(xLabel || yLabel) && (
-        <div className="flex justify-between text-c2 text-secondary">
+        <div className="flex justify-between gap-12 text-c2 text-secondary">
           <span>{yLabel}</span>
           <span>{xLabel}</span>
         </div>
       )}
-      <div
-        role="group"
-        className="grid gap-8"
-        style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}
-      >
-        {series.map((s, i) => (
-          <ChartCardTile
-            key={s.name}
-            color={color(i)}
-            label={tiles?.[i]?.label ?? t('scatterChart.average', { name: s.name })}
-            value={tiles?.[i]?.value ?? format(avg(s))}
-            className={`transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${cur && cur.series !== i ? 'opacity-40' : ''}`}
-          />
-        ))}
-      </div>
+      <ChartCardTiles
+        tiles={series.map((s, i) => ({
+          color: color(i),
+          label: tiles?.[i]?.label ?? t('scatterChart.average', { name: s.name }),
+          value: tiles?.[i]?.value ?? format(avg(s)),
+          className: `transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${cur && cur.series !== i ? 'opacity-40' : ''}`,
+        }))}
+      />
     </ChartCard>
   );
 }

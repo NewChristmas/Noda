@@ -58,7 +58,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-480">
+      <div className="w-480 max-w-full">
         <Story />
       </div>
     ),
@@ -114,7 +114,7 @@ const trends: [SparklineTrend, number[]][] = [
 export const Sparklines: Story = {
   decorators: [],
   render: () => (
-    <div className="grid grid-cols-3 gap-x-24 gap-y-16">
+    <div className="flex max-w-440 flex-wrap justify-center gap-x-24 gap-y-16">
       {types.flatMap((type) =>
         trends.map(([trend, d]) => <Sparkline key={type + trend} data={d} type={type} trend={trend} />),
       )}
