@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AreaChart } from './AreaChart';
 
@@ -24,6 +25,10 @@ const data = months.map((m, i) => ({
   income: Math.round(income[i] * 1000),
   savings: Math.round(savings[i] * 1000),
 }));
+const uneven = [52, 47, 58, 44, 38, 49, 63, 74, 91, 68, 57, 79].map((v, i) => ({
+  x: months[i].slice(0, 3),
+  spending: v * 1000,
+}));
 const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
 const monthTitle = (l: unknown) => `${months.find((m) => m.startsWith(String(l)))} 2026`;
 
@@ -44,11 +49,14 @@ const meta = {
     labelFormatter: monthTitle,
     legend: true,
     grid: true,
+    minMax: false,
     height: 248,
   },
   argTypes: {
     data: { control: 'object' },
     series: { control: 'object' },
+    minMax: { control: 'boolean' },
+    referenceLine: { control: 'object' },
     activeIndex: { control: { type: 'number', min: 0, max: 11 } },
     valueFormatter: { control: false },
     labelFormatter: { control: false },
@@ -77,6 +85,35 @@ export const ThreeSeries: Story = {
 
 export const Hover: Story = {
   args: { series: all.slice(0, 2), activeIndex: 8, label: 'Spending and income both rose through the year.' },
+};
+
+/** The lowest and the highest point with their values. Screen readers get them with the name of the chart. */
+export const MinMax: Story = {
+  args: {
+    data: uneven,
+    series: all.slice(0, 1),
+    minMax: true,
+    label: 'Spending went up and down through the year.',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(
+      /^Spending: lowest 38\s000 ₽ \(May 2026\), highest 91\s000 ₽ \(September 2026\)\.$/,
+    );
+  },
+};
+
+/** A budget, a goal or an average to compare with. */
+export const ReferenceLine: Story = {
+  args: {
+    data: uneven,
+    series: all.slice(0, 1),
+    minMax: true,
+    referenceLine: { value: 70000, label: 'Budget' },
+    label: 'Spending was over the budget in August, September and December.',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(/Budget: 70\s000 ₽\.$/);
+  },
 };
 
 export const NoLegendNoGrid: Story = { args: { legend: false, grid: false } };
