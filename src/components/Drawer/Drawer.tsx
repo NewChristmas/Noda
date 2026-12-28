@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Dialog, type ModalOverlayProps } from 'react-aria-components';
+import type { ModalOverlayProps } from 'react-aria-components';
 import {
+  DescribedDialog,
   ModalBody,
   ModalContainer,
   ModalHeader,
@@ -62,9 +63,9 @@ export function Drawer({
         motion={`${slide} ${p.from}`}
         className={`${width[size]} h-full ${className ?? ''}`}
       >
-        <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
+        <DescribedDialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
           {children}
-        </Dialog>
+        </DescribedDialog>
       </ModalContainer>
     </ModalOverlay>
   );

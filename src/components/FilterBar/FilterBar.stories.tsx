@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { DownloadSimple } from 'lucevias';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button/Button';
@@ -215,5 +216,26 @@ export const SheetInteraction: Story = {
     await expect(args.onChange).toHaveBeenLastCalledWith({});
     await userEvent.click(sheet.getByRole('button', { name: 'Show 1 result' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};
+
+/** Test-only: ends with the list of a filter open, for the axe check. */
+export const ListOpenInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isCompact: false },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /^Status/ }));
+    const list = await opened('listbox');
+    await expect(within(list).getByRole('option', { name: 'Pending' })).toHaveAttribute('aria-selected', 'true');
+  },
+};
+
+/** Test-only: ends with the sheet of a phone open, for the axe check. */
+export const SheetOpenInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { isCompact: true, resultCount: 12 },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /^Filters/ }));
+    await expect(await opened('dialog', 'Filters')).toBeVisible();
   },
 };

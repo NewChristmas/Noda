@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { ArrowUpRight, Bell, Clock, FileText, Gear, List, Plus, Question, Repeat, Snowflake } from 'lucevias';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Avatar } from '../Avatar/Avatar';
@@ -409,5 +410,27 @@ export const NarrowInteraction: Story = {
       const brand = within(nav.closest('header')!).getByText('Perfect Bank');
       await expect(brand.getBoundingClientRect().right).toBeLessThanOrEqual(nav.getBoundingClientRect().left);
     }
+  },
+};
+
+/** Test-only: ends with the panel of the desktop bar open, for the axe check. */
+export const SectionOpenInteraction: Story = {
+  ...Centered,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Payments' }));
+    const panel = await opened('dialog', 'Payments');
+    await expect(within(panel).getByRole('link', { name: /Transfers/ })).toBeVisible();
+  },
+};
+
+/** Test-only: ends with the panel of the phone bar open, for the axe check. */
+export const TitleMenuOpenInteraction: Story = {
+  ...TitleMenu,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Card •• 4821' }));
+    const panel = await opened('dialog', 'Card •• 4821');
+    await expect(within(panel).getByRole('link', { name: 'Card settings' })).toBeVisible();
   },
 };

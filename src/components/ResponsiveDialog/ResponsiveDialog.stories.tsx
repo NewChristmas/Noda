@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { ResponsiveDialog } from './ResponsiveDialog';
 import { Button } from '../Button/Button';
 import { ModalTrigger } from '../Modal/Modal';
@@ -43,5 +44,15 @@ export const ResponsiveDialogInteraction: Story = {
     await expect(dialog).toHaveTextContent('Rename list');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+};
+
+/** Test-only: ends with the dialog open, for the axe check. */
+export const OpenInteraction: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Rename' }));
+    await expect(await opened('dialog', 'Rename list')).toHaveAccessibleDescription('Only you see this name.');
   },
 };
