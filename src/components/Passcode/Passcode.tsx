@@ -1,7 +1,8 @@
 import { useMessages } from '../LocaleProvider/useMessages';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
-import { Backspace, Fingerprint } from 'lucevias';
+import { Fingerprint } from 'lucevias';
+import { Keypad } from '../NumberPad/Keypad';
 import './Passcode.css';
 
 export type PasscodeState = 'default' | 'error' | 'success' | 'locked';
@@ -70,16 +71,6 @@ export function Passcode({
   };
   const erase = () => !locked && setCode((c) => c.slice(0, -1));
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
-      if (/^[0-9]$/.test(e.key)) press(e.key);
-      else if (e.key === 'Backspace') erase();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  });
-
   // Error and success colour the dots only while the code is full; after the error clears, new dots are plain again.
   const tone = (state === 'error' || state === 'success') && full ? dotTone[state] : dotTone.default;
   const filled = state === 'success' ? length : code.length;
@@ -106,45 +97,29 @@ export function Passcode({
           {message}
         </p>
       </div>
-      <div className="grid grid-cols-3 gap-x-24 gap-y-16">
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-          <AriaButton
-            key={d}
-            isDisabled={locked}
-            onPress={() => press(d)}
-            className={`${key} bg-fill-secondary font-heading text-h2 data-pressed:state-pressed`}
-          >
-            {d}
-          </AriaButton>
-        ))}
-        {onBiometric ? (
-          <AriaButton
-            aria-label={t('passcode.biometrics')}
-            isDisabled={locked}
-            onPress={onBiometric}
-            className={`${key} text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-32`}
-          >
-            <Fingerprint />
-          </AriaButton>
-        ) : (
-          <span className="size-72" />
-        )}
-        <AriaButton
-          isDisabled={locked}
-          onPress={() => press('0')}
-          className={`${key} bg-fill-secondary font-heading text-h2 data-pressed:state-pressed`}
-        >
-          0
-        </AriaButton>
-        <AriaButton
-          aria-label={t('passcode.delete')}
-          isDisabled={locked || !code.length}
-          onPress={erase}
-          className={`${key} text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-28`}
-        >
-          <Backspace />
-        </AriaButton>
-      </div>
+      <Keypad
+        onDigit={press}
+        onDelete={erase}
+        deleteLabel={t('passcode.delete')}
+        isDisabled={locked}
+        isDeleteDisabled={!code.length}
+        startKey={
+          onBiometric && (
+            <AriaButton
+              aria-label={t('passcode.biometrics')}
+              isDisabled={locked}
+              onPress={onBiometric}
+              className={`${key} text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-32`}
+            >
+              <Fingerprint />
+            </AriaButton>
+          )
+        }
+        keyClassName={key}
+        digitClassName="bg-fill-secondary font-heading text-h2 data-pressed:state-pressed"
+        deleteClassName="text-icon-primary data-pressed:bg-state-pressed [&_svg]:size-28"
+        className="gap-x-24 gap-y-16"
+      />
       {onForgot && (
         <AriaButton
           onPress={onForgot}
