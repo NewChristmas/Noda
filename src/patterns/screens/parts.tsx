@@ -1,12 +1,27 @@
 import { useState, type ReactNode } from 'react';
-import { CaretLeft, CaretRight, Eye, EyeSlash } from 'lucevias';
+import {
+  ArrowsLeftRight,
+  CaretLeft,
+  CaretRight,
+  CreditCard,
+  Eye,
+  EyeSlash,
+  GearSix,
+  House,
+  Question,
+  User,
+  UsersThree,
+} from 'lucevias';
+import { AppLayout } from '../../components/AppLayout/AppLayout';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { ListItem } from '../../components/ListItem/ListItem';
 import { Separator } from '../../components/Separator/Separator';
+import { NavItem, Sidebar, SidebarProfile } from '../../components/Sidebar/Sidebar';
 import { SocialButton } from '../../components/SocialButton/SocialButton';
 import { Stepper } from '../../components/Stepper/Stepper';
 import { Switch, type SwitchProps } from '../../components/Switch/Switch';
+import { TabBar, TabBarItem } from '../../components/TabBar/TabBar';
 import { TextField, type TextFieldProps } from '../../components/TextField/TextField';
 
 /** A whole screen: full height, one column of a comfortable width, 16 px from the edges. Not part of the library. */
@@ -39,14 +54,70 @@ export function AppScreen({
   );
 }
 
+/** “Back” at the top of a screen. The arrow, not the invisible edge of the button, lines up with the text below. */
+export function BackButton({ onPress }: { onPress?: () => void }) {
+  return <IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" onPress={onPress} className="-ms-12" />;
+}
+
+/** The first level of the app on a phone. */
+export function AppTabs({ selected }: { selected?: 'home' | 'cards' | 'payments' | 'profile' }) {
+  return (
+    <TabBar>
+      <TabBarItem href="#home" icon={<House />} isSelected={selected === 'home'}>
+        Home
+      </TabBarItem>
+      <TabBarItem href="#cards" icon={<CreditCard />} isSelected={selected === 'cards'}>
+        Cards
+      </TabBarItem>
+      <TabBarItem href="#payments" icon={<ArrowsLeftRight />} isSelected={selected === 'payments'}>
+        Payments
+      </TabBarItem>
+      <TabBarItem href="#profile" icon={<User />} isSelected={selected === 'profile'}>
+        Profile
+      </TabBarItem>
+    </TabBar>
+  );
+}
+
+/** A screen inside the app: the sidebar on a computer, the tabs on a phone. The content fills the height that is left. */
+export function AppFrame({ children }: { children?: ReactNode }) {
+  return (
+    <div className="h-dvh">
+      <AppLayout
+        sidebar={
+          <Sidebar
+            logo="N"
+            brand="Northwind"
+            footer={
+              <>
+                <NavItem label="Settings" icon={<GearSix />} href="#settings" />
+                <NavItem label="Help" icon={<Question />} href="#help" />
+              </>
+            }
+            profile={<SidebarProfile name="Mark Orlov" email="mark@northwind.com" />}
+          >
+            <NavItem label="Home" icon={<House />} href="#home" />
+            <NavItem label="Cards" icon={<CreditCard />} href="#cards" />
+            <NavItem label="Payments" icon={<ArrowsLeftRight />} href="#payments" />
+            <NavItem label="Team" icon={<UsersThree />} href="#team" />
+          </Sidebar>
+        }
+        bottomNav={<AppTabs />}
+      >
+        {/* The end side crosses the 10 px that App Layout keeps for its scroll bar, so the content is in the middle. */}
+        <div className="-me-10 flex min-h-[calc(100dvh-48px-var(--bottom-nav-height,0px))] flex-col">{children}</div>
+      </AppLayout>
+    </div>
+  );
+}
+
 const signUpSteps = ['Account', 'Phone number', 'Passcode', 'Face ID'];
 
 /** The top of a sign-up step: “Back” and where the person is. */
 export function SignUpProgress({ step, onBack }: { step: number; onBack?: () => void }) {
   return (
     <div className="flex items-center gap-8">
-      {/* The arrow, not the invisible edge of the button, lines up with the text below. */}
-      <IconButton variant="ghost" icon={<CaretLeft />} aria-label="Back" onPress={onBack} className="-ms-12" />
+      <BackButton onPress={onBack} />
       <Stepper variant="compact" size="sm" aria-label="Sign-up steps">
         {signUpSteps.map((title, i) => (
           <Stepper.Step

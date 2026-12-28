@@ -166,7 +166,7 @@ export function SliderField({
                 {({ isDragging, isFocusVisible }) => (
                   <span
                     className={cx(
-                      'w-2 rounded-full transition-[background-color,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+                      'w-2 rounded-full forced-colors:bg-[Highlight] transition-[background-color,transform] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                       s.line,
                       isDragging || isFocusVisible
                         ? 'scale-y-125 bg-icon-primary'

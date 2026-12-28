@@ -129,7 +129,7 @@ export function SuggestionMenu({
               // Keep the caret in the editor while choosing.
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => onSelect?.(item)}
-              className="flex cursor-default items-center gap-8 rounded-(--shape-menu-item-container) px-12 py-8 text-primary transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-state-hover aria-selected:bg-state-hover"
+              className="flex cursor-default items-center gap-8 rounded-(--shape-menu-item-container) px-12 py-8 text-primary transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-state-hover aria-selected:bg-state-hover aria-selected:forced-highlight"
             >
               <span aria-hidden className="flex shrink-0 text-icon-secondary [&_svg]:size-20">
                 {item.icon}

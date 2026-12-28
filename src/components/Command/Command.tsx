@@ -162,7 +162,7 @@ Command.Item = function CommandItem({ icon, shortcut, children, onAction, ...pro
         onAction?.();
         state?.close();
       }}
-      className="flex h-40 cursor-default items-center gap-12 rounded-(--shape-menu-item-container) px-12 text-p2 text-primary outline-none data-disabled:opacity-50 data-focused:bg-secondary [&_svg]:size-20 [&_svg]:text-icon-secondary"
+      className="flex h-40 cursor-default items-center gap-12 rounded-(--shape-menu-item-container) px-12 text-p2 text-primary outline-none data-disabled:opacity-50 data-focused:bg-secondary data-focused:forced-highlight [&_svg]:size-20 [&_svg]:text-icon-secondary"
     >
       {icon}
       <Text slot="label" className="flex-1 truncate">

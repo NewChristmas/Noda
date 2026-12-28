@@ -238,7 +238,7 @@ export function Cascader({
                     onHoverStart={() => {
                       if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o);
                     }}
-                    className="flex h-36 cursor-default items-center gap-8 nested-radius px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:font-medium motion-reduce:transition-none"
+                    className="flex h-36 cursor-default items-center gap-8 nested-radius px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:focus-ring-inset data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:forced-highlight data-selected:font-medium motion-reduce:transition-none"
                   >
                     {({ isSelected }) => (
                       <>

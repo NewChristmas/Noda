@@ -44,7 +44,7 @@ export function Card({
         isPressable
           ? 'hover:state-hover active:state-pressed active:scale-[0.99] motion-reduce:active:scale-100 has-focus-visible:focus-ring'
           : '',
-        isSelected ? 'border-accent bg-accent-subtle' : '',
+        isSelected ? 'border-accent bg-accent-subtle forced-mark' : '',
         className,
       )}
     />

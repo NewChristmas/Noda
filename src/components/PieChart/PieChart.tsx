@@ -23,7 +23,11 @@ export function ShareLegend({ items }: { items: ShareLegendItem[] }) {
     <ul className="flex w-160 max-w-full shrink-0 flex-col gap-8 text-p3">
       {items.map(({ name, color, share }) => (
         <li key={name} className="flex items-center gap-8">
-          <span aria-hidden className="size-8 shrink-0 rounded-2" style={{ background: color }} />
+          <span
+            aria-hidden
+            className="size-8 shrink-0 forced-color-adjust-none rounded-2"
+            style={{ background: color }}
+          />
           <span className="min-w-0 flex-1 break-words text-secondary">{name}</span>
           <span className="font-medium text-primary tabular-nums">{share}</span>
         </li>

@@ -44,7 +44,7 @@ export function AgendaEvent({
       style={style}
       data-short={short || undefined}
       className={cx(
-        'group/ev absolute flex overflow-hidden rounded-(--shape-agenda-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
+        'group/ev absolute flex forced-edge overflow-hidden rounded-(--shape-agenda-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
         short ? 'items-center gap-4 py-2' : 'flex-col gap-2 py-4',
         status === 'confirmed'
           ? `border-l-3 ${h.fill}`
@@ -98,7 +98,7 @@ export function AgendaAllDayEvent({
       onChange={onChange}
       style={style}
       className={cx(
-        'group/ev flex h-24 min-w-0 items-center rounded-(--shape-agenda-all-day-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
+        'group/ev flex h-24 forced-edge min-w-0 items-center rounded-(--shape-agenda-all-day-event-container) px-8 text-left outline-none data-focus-visible:focus-ring',
         status === 'confirmed'
           ? h.allDay
           : status === 'unconfirmed'

@@ -45,7 +45,7 @@ const list: Record<TabsVariant, string> = {
 
 const tab: Record<TabsVariant, string> = {
   underline:
-    'rounded-(--shape-tab-container-underline) data-hovered:not-data-disabled:text-primary data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+    'rounded-(--shape-tab-container-underline) data-hovered:not-data-disabled:text-primary data-focus-visible:focus-ring-inset',
   pill: 'rounded-(--shape-tab-container-pill) data-hovered:not-data-disabled:not-data-selected:bg-state-hover data-focus-visible:focus-ring',
   segmented:
     'rounded-(--shape-tab-container-segmented) data-hovered:not-data-disabled:not-data-selected:bg-state-hover data-focus-visible:focus-ring',
@@ -53,8 +53,8 @@ const tab: Record<TabsVariant, string> = {
 
 const indicator: Record<TabsVariant, string> = {
   underline: 'inset-x-0 bottom-0 h-2 rounded-2 bg-accent',
-  pill: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1',
-  segmented: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1',
+  pill: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1 forced-mark',
+  segmented: 'inset-0 -z-1 rounded-[inherit] bg-primary shadow-1 forced-mark',
 };
 
 const sizes: Record<TabsSize, string> = {

@@ -119,7 +119,7 @@ export function HeatmapChartCard({
                       set({ row: ri, column: ci });
                     }}
                     onKeyDown={(e) => onKeyDown(e, ri, ci)}
-                    className={`h-20 rounded-(--shape-heatmap-chart-card-cell) ${on ? 'outline-2 outline-(--text-color-primary)' : 'outline-none'}`}
+                    className={`h-20 forced-color-adjust-none rounded-(--shape-heatmap-chart-card-cell) ${on ? 'outline-2 outline-(--text-color-primary)' : 'outline-none'}`}
                     style={{ background: tint(on ? 1 : v / max) }}
                   />
                 );
@@ -152,7 +152,7 @@ export function HeatmapChartCard({
         <div aria-hidden className="flex items-center justify-end gap-4 text-p3 text-secondary">
           {legendLabels[0]}
           {steps.map((s) => (
-            <span key={s} className="size-10 rounded-2" style={{ background: tint(s) }} />
+            <span key={s} className="size-10 forced-color-adjust-none rounded-2" style={{ background: tint(s) }} />
           ))}
           {legendLabels[1]}
         </div>

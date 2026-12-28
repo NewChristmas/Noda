@@ -68,8 +68,8 @@ export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, 'title'>
 
 const variants: Record<SectionVariant, string> = {
   outline: 'border border-secondary bg-primary',
-  filled: 'bg-secondary',
-  island: 'bg-primary',
+  filled: 'bg-secondary forced-edge',
+  island: 'bg-primary forced-edge',
 };
 
 /** A part of the page on its own surface, with a Section Header on top. A region named by its title. */

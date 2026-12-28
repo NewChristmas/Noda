@@ -71,7 +71,7 @@ export function CellSelect({ variant = 'default', label, options, className, ...
               key={o.id}
               id={o.id}
               textValue={o.label}
-              className="cursor-default rounded-8 px-12 py-8 text-p2 text-primary outline-none data-focused:bg-state-hover data-selected:font-medium"
+              className="cursor-default rounded-8 px-12 py-8 text-p2 text-primary outline-none data-focused:bg-state-hover data-focused:forced-highlight data-selected:font-medium"
             >
               {o.label}
             </ListBoxItem>
@@ -125,7 +125,7 @@ export function CellColor({
       <span className={`${labelClass(isDisabled)} text-left`}>{label}</span>
       <span className={isDisabled ? 'text-disabled' : 'text-secondary'}>{color}</span>
       <span
-        className={`size-20 shrink-0 rounded-full border border-secondary ${isDisabled ? 'opacity-50' : ''}`}
+        className={`size-20 shrink-0 forced-color-adjust-none rounded-full border border-secondary ${isDisabled ? 'opacity-50' : ''}`}
         style={{ background: color }}
       />
     </Button>
