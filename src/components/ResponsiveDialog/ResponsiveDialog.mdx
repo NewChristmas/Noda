@@ -6,7 +6,7 @@ import * as Stories from './ResponsiveDialog.stories';
 
 <Hero
   title="Responsive Dialog"
-  description="One content, two containers: Modal on desktop, Sheet on a phone."
+  description="One content, two containers: a Modal or a Drawer on a desktop, a Sheet on a phone."
   status="stable"
   updated="December 2026"
   of={Stories.Playground}
@@ -18,19 +18,26 @@ import * as Stories from './ResponsiveDialog.stories';
 
 <Section title="Properties" description="Figma has this as a pattern page, not a component set.">
 
-`title`, `description`, `children` (the body) and `footer` (buttons, primary last). Open with `ModalTrigger` or `isOpen`. `useIsDesktop()` is exported for your own switches.
+`title`, `description`, `children` (the body) and `footer` (buttons, primary last). `desktop` picks the container on a desktop: `modal` (default) or `drawer`. Open with `ModalTrigger` or `isOpen`. `useIsDesktop()` is exported for your own switches.
 
 <Controls of={Stories.Playground} />
 
-<Frame of={Stories.Playground} caption="Resize the viewport across 768 px to see both containers." />
+<Frame of={Stories.Playground} caption="Open it on a phone to see the Sheet. A narrow window with a mouse keeps the desktop container." />
+
+</Section>
+
+<Section title="Details" description="`desktop=&quot;drawer&quot;`: on the right on a desktop, at the bottom on a phone.">
+
+<Frame of={Stories.Details} />
 
 </Section>
 
 <Section title="Containers">
 
-<TokenTable head={['Width', 'Container', 'Details']} rows={[
-  ['768 px and up', 'Modal md', '560 wide (`size="sm"` 400 for one field or a code), buttons in a row on the right, primary last'],
-  ['Below 768 px', 'Sheet attached', 'Detent fit: as tall as the content, up to 760; buttons full width, primary on top'],
+<TokenTable head={['Screen', 'Container', 'Details']} rows={[
+  ['Desktop: 768 px and up, or a mouse', 'Modal md', '560 wide (`size="sm"` 400 for one field or a code), buttons in a row on the right, primary last'],
+  ['The same, `desktop="drawer"`', 'Drawer md, on the right', '400 wide (`sm` 320, `lg` 560), as tall as the window less 16 on each side; two buttons share the width'],
+  ['Phone: below 768 px and touch', 'Sheet attached', 'Detent fit: as tall as the content, up to 760; buttons full width, primary on top'],
 ]} />
 
 </Section>
@@ -39,7 +46,12 @@ import * as Stories from './ResponsiveDialog.stories';
 
 <DocTab id="guidelines" title="Guidelines">
 
-<Section title="Usage" description="Short tasks that must work on both: confirm, rename, pick one option.">
+<Section title="Usage" description="Tasks and details that must work on both.">
+
+| What people do | `desktop` |
+|---|---|
+| Confirm, rename, pick one option | `modal` |
+| Look at the details of a row, set filters, edit with the page in view | `drawer` |
 
 - Write the content once; let the pattern choose the container.
 - Keep it short. A long form belongs on its own screen.
@@ -51,7 +63,7 @@ import * as Stories from './ResponsiveDialog.stories';
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Semantics" description="Same as Modal and Sheet.">
+<Section title="Semantics" description="Same as Modal, Drawer and Sheet.">
 
 - A modal dialog named by its title; focus is trapped and returns to the trigger on close.
 - Esc closes; on a phone the sheet can also be dragged down.
