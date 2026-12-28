@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { Key } from 'react-aria-components';
-import { ArrowLeft, ArrowRight } from 'lucevias';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucevias';
+import { useTight } from '../../utils/useTight';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton } from '../IconButton/IconButton';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
@@ -60,7 +61,7 @@ export function TransferList({
   return (
     <section
       aria-label={title}
-      className="flex h-360 w-280 flex-col overflow-hidden rounded-(--shape-transfer-list-container) border border-secondary bg-primary"
+      className="flex h-360 w-280 max-w-full flex-col overflow-hidden rounded-(--shape-transfer-list-container) border border-secondary bg-primary"
     >
       <header className="flex items-center gap-8 px-16 py-8">
         <Checkbox
@@ -129,7 +130,7 @@ export interface TransferProps {
   className?: string;
 }
 
-/** Figma Transfer: a source and a target list with two move buttons between them. */
+/** Figma Transfer: a source and a target list with two move buttons between them. With less than 176 px per list they go one under the other. */
 export function Transfer({
   items,
   value,
@@ -144,6 +145,8 @@ export function Transfer({
   const t = useMessages();
   const titles = titlesProp ?? [t('transfer.available'), t('transfer.selected')];
   const emptyLabels = emptyLabelsProp ?? [t('transfer.empty'), t('transfer.emptySelected')];
+  const [row, room] = useTight<HTMLDivElement>();
+  const stacked = room !== undefined;
   const [inner, setInner] = useState(defaultValue);
   const target = value ?? inner;
   const [sel, setSel] = useState<[Set<Key>, Set<Key>]>([new Set(), new Set()]);
@@ -162,9 +165,12 @@ export function Transfer({
   const setSide = (i: 0 | 1) => (k: Set<Key>) => setSel(i === 0 ? [k, sel[1]] : [sel[0], k]);
 
   return (
-    <div className={`flex items-center gap-16 ${className ?? ''}`}>
+    <div
+      ref={row}
+      className={`flex max-w-full items-center gap-16 ${stacked ? 'w-full flex-col [&_section]:h-280 [&_section]:w-full' : '[&_section]:min-w-176'} ${className ?? ''}`}
+    >
       {([0, 1] as const).map((i) => (
-        <div key={i} className="contents">
+        <Fragment key={i}>
           <TransferList
             title={titles[i]}
             items={lists[i]}
@@ -175,11 +181,11 @@ export function Transfer({
             isDisabled={isDisabled}
           />
           {i === 0 && (
-            <div className="flex flex-col gap-8">
+            <div className={`flex gap-8 ${stacked ? '' : 'flex-col'}`}>
               <IconButton
                 size="sm"
                 variant="primary"
-                icon={<ArrowLeft />}
+                icon={stacked ? <ArrowDown /> : <ArrowLeft />}
                 aria-label={t('transfer.moveTo', { list: titles[1].toLowerCase() })}
                 isDisabled={isDisabled || sel[0].size === 0}
                 onPress={() => move(0)}
@@ -187,14 +193,14 @@ export function Transfer({
               <IconButton
                 size="sm"
                 variant="primary"
-                icon={<ArrowRight />}
+                icon={stacked ? <ArrowUp /> : <ArrowRight />}
                 aria-label={t('transfer.moveTo', { list: titles[0].toLowerCase() })}
                 isDisabled={isDisabled || sel[1].size === 0}
                 onPress={() => move(1)}
               />
             </div>
           )}
-        </div>
+        </Fragment>
       ))}
       <span role="status" className="sr-only">
         {note}

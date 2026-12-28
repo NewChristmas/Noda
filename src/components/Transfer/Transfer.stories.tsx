@@ -38,7 +38,7 @@ export const Preview: Story = {
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 240 } } },
   render: (args) => (
     <div className="flex justify-center p-4">
-      <Transfer {...args} className="gap-8! [&_section]:h-224! [&_section]:w-112!" />
+      <Transfer {...args} className="gap-8! [&_section]:h-224! [&_section]:w-112! [&_section]:min-w-0!" />
     </div>
   ),
 };
