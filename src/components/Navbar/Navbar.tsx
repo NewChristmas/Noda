@@ -77,6 +77,9 @@ function useScrolled(target?: RefObject<HTMLElement | null>) {
 const swap =
   'transition-[opacity,translate] duration-(--duration-slow) ease-enter motion-reduce:translate-none motion-reduce:transition-none';
 
+/** Long text is cut with an ellipsis, but the 4 px focus ring of a button inside is not. */
+const truncateAroundRing = '-m-4 max-w-[calc(100%+8px)] min-w-0 truncate p-4';
+
 /** Figma Navbar. Sticky and frosted: the page shows through as soft colour while it scrolls. */
 export function Navbar({
   variant = 'desktop',
@@ -126,7 +129,7 @@ export function Navbar({
               <div className="grid min-w-0 items-center justify-items-center text-h5 font-medium text-primary *:[grid-area:1/1]">
                 <div
                   inert={showSummary}
-                  className={cx('max-w-full min-w-0 truncate', swap, showSummary && '-translate-y-8 opacity-0')}
+                  className={cx(truncateAroundRing, swap, showSummary && '-translate-y-8 opacity-0')}
                 >
                   {start}
                 </div>
@@ -134,7 +137,7 @@ export function Navbar({
                   <div
                     aria-hidden={!showSummary}
                     inert={!showSummary}
-                    className={cx('max-w-full min-w-0 truncate', swap, !showSummary && 'translate-y-8 opacity-0')}
+                    className={cx(truncateAroundRing, swap, !showSummary && 'translate-y-8 opacity-0')}
                   >
                     {summary}
                   </div>
@@ -212,10 +215,9 @@ export function NavbarMenu({ title, description, children, className, ...props }
         className={cx(
           'flex max-w-full min-w-0 cursor-default items-center gap-4 rounded-(--shape-navbar-link-container) px-16 outline-none press-scale',
           mobile
-            ? 'h-48 text-h5 font-medium text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed'
-            : 'h-full text-p1 text-secondary data-hovered:text-primary aria-expanded:text-primary',
+            ? 'h-48 text-h5 font-medium text-primary data-focus-visible:focus-ring data-hovered:bg-state-hover data-pressed:bg-state-pressed'
+            : 'h-full text-p1 text-secondary data-focus-visible:focus-ring-inset data-hovered:text-primary aria-expanded:text-primary',
           'transition-[color,background-color,scale,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:focus-ring data-focus-visible:forced-focus-inset',
           className,
         )}
       >
@@ -383,7 +385,8 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
         className={cx(
           'relative flex h-full cursor-pointer items-center rounded-(--shape-navbar-link-container) px-16 text-p1 outline-none',
           'transition-[color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:focus-ring data-hovered:text-primary',
+          // Inset: the link is as tall as the bar, and the bar touches the top of the window.
+          'data-focus-visible:focus-ring-inset data-hovered:text-primary',
           isActive ? 'font-medium text-primary' : 'text-secondary',
         )}
       >

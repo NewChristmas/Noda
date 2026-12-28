@@ -12,6 +12,7 @@ import * as pagination from '../components/Pagination/Pagination.stories';
 import * as radio from '../components/Radio/Radio.stories';
 import * as segmented from '../components/SegmentedControl/SegmentedControl.stories';
 import * as select from '../components/Select/Select.stories';
+import * as separator from '../components/Separator/Separator.stories';
 import * as sidebar from '../components/Sidebar/Sidebar.stories';
 import * as slider from '../components/Slider/Slider.stories';
 import * as switches from '../components/Switch/Switch.stories';
@@ -209,4 +210,16 @@ describe('keyboard focus is a 2 px outline', () => {
     await userEvent.keyboard('{Tab}');
     await expect.poll(() => rings().length).toBeGreaterThan(0);
   });
+});
+
+test('a separator is seen in every variant, with content too', async () => {
+  const { Variants, WithText } = composeStories(separator);
+  await Variants.run();
+  const lines = all('hr, [role="separator"]');
+  expect(lines).toHaveLength(3);
+  for (const line of lines) expect(isSeen(getComputedStyle(line).backgroundColor)).toBe(true);
+  await WithText.run();
+  const sides = all('div[aria-hidden].h-1');
+  expect(sides).toHaveLength(2);
+  for (const side of sides) expect(isSeen(getComputedStyle(side).backgroundColor)).toBe(true);
 });
