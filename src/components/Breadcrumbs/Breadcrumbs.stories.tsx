@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
+import { expect, userEvent, within } from 'storybook/test';
 import { House } from 'lucevias';
 import { MenuItem } from '../Menu/Menu';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -77,4 +78,15 @@ export const Collapsed: Story = {
       <Breadcrumbs.Item>Daily limit</Breadcrumbs.Item>
     </Breadcrumbs>
   ),
+};
+
+/** Test-only: ends with the hidden levels open, for the axe check. */
+export const CollapsedOpenInteraction: Story = {
+  ...Collapsed,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Show more levels' }));
+    const menu = await opened('menu');
+    await expect(within(menu).getByRole('menuitem', { name: 'Cards' })).toBeVisible();
+  },
 };

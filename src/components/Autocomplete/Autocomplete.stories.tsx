@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { CreditCard } from 'lucevias';
 import { ListBoxItem } from '../ListBox/ListBox';
 import { Autocomplete } from './Autocomplete';
+
+// The list opens a moment after mount: wait for it, so axe checks it open.
+const listOpen = async () => {
+  await opened('listbox');
+};
 
 const meta = {
   title: 'Selection/Autocomplete',
@@ -43,18 +49,22 @@ export const Playground: Story = { render: (args) => <Autocomplete {...args}>{op
 
 export const Open: Story = {
   args: { defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  play: listOpen,
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };
 export const Empty: Story = {
   args: { defaultInputValue: 'Vxz', defaultOpen: true, autoFocus: true, emptyContent: 'No cards match “Vxz”' },
+  play: listOpen,
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };
 export const Small: Story = {
   args: { size: 'sm', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  play: listOpen,
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };
 export const Large: Story = {
   args: { size: 'lg', defaultInputValue: 'Vi', defaultOpen: true, autoFocus: true },
+  play: listOpen,
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };
 export const StartIcon: Story = {

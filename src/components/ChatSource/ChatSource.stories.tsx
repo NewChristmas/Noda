@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 import { ChatSource, ChatSources, type ChatSourceProps } from './ChatSource';
 
 const sources: ChatSourceProps[] = [
@@ -77,4 +79,14 @@ export const Grouped: Story = {
       <ChatSources sources={sources} trigger="label" defaultExpanded />
     </div>
   ),
+};
+
+/** Test-only: ends with the preview card open, for the axe check. */
+export const PreviewOpenInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.tab();
+    await expect(within(canvasElement).getByRole('link', { name: 'Source: react.dev' })).toHaveFocus();
+    await expect(await opened('dialog')).toHaveTextContent('Build user interfaces');
+  },
 };

@@ -27,6 +27,7 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
   const label = (
     <AriaLabel
       {...props}
+      data-part="label"
       className={['inline-flex items-center gap-4 group-data-disabled:text-disabled', sizes[size].root, className].join(
         ' ',
       )}
@@ -38,7 +39,7 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
         </span>
       )}
       {isOptional && (
-        <span className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>
+        <span data-part="mark" className={`text-secondary group-data-disabled:text-disabled ${sizes[size].optional}`}>
           {t('label.optional')}
         </span>
       )}
@@ -51,6 +52,7 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
       <Tooltip content={info}>
         <button
           type="button"
+          data-part="info"
           aria-label={t('label.info')}
           className="hit-area inline-flex size-16 shrink-0 items-center justify-center rounded-full text-icon-secondary outline-none focus-visible:focus-ring group-data-disabled:text-icon-disabled"
         >

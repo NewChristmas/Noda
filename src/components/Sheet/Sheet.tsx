@@ -1,8 +1,9 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { Dialog, type ModalOverlayProps } from 'react-aria-components';
+import type { ModalOverlayProps } from 'react-aria-components';
 import { useBottomBar } from '../../utils/bottomBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import {
+  DescribedDialog,
   ModalBody,
   ModalContainer,
   ModalHeader,
@@ -88,7 +89,7 @@ export function Sheet({
         className={`max-w-768 ${heights[detents[step]]}`}
         style={dragging ? { translate: `0 ${drag.dy}px`, transition: 'none' } : undefined}
       >
-        <Dialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
+        <DescribedDialog aria-label={ariaLabel} className="flex min-h-0 flex-1 flex-col outline-none">
           {({ close }) => (
             <>
               {isDraggable &&
@@ -110,7 +111,7 @@ export function Sheet({
               {children}
             </>
           )}
-        </Dialog>
+        </DescribedDialog>
       </ModalContainer>
     </ModalOverlay>
   );

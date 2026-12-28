@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
+import { Drawer, DrawerBody, DrawerHeader } from '../Drawer/Drawer';
+import { Modal, ModalBody, ModalHeader } from '../Modal/Modal';
+import { Sheet } from '../Sheet/Sheet';
 import { RichTextEditor, defaultSuggestionItems } from './RichTextEditor';
 
 const sample =
@@ -137,6 +141,105 @@ export const SlashMenuInteraction: Story = {
     await waitFor(() => expect(Math.abs(slash().top - menu().bottom - 8)).toBeLessThanOrEqual(1));
     await userEvent.click(page);
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    // It also closes when the focus leaves the editor.
+    await userEvent.click(editor);
+    await userEvent.keyboard('{Enter}/');
+    await screen.findByRole('listbox');
+    page.tabIndex = -1;
+    page.focus();
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+  },
+};
+
+const dialogs = {
+  Modal: (editor: ReactNode) => (
+    <Modal defaultOpen>
+      <ModalHeader>New note</ModalHeader>
+      <ModalBody>{editor}</ModalBody>
+    </Modal>
+  ),
+  Sheet: (editor: ReactNode) => (
+    <Sheet defaultOpen>
+      <Sheet.Header>New note</Sheet.Header>
+      <Sheet.Body>{editor}</Sheet.Body>
+    </Sheet>
+  ),
+  Drawer: (editor: ReactNode) => (
+    <Drawer defaultOpen>
+      <DrawerHeader>New note</DrawerHeader>
+      <DrawerBody>{editor}</DrawerBody>
+    </Drawer>
+  ),
+};
+
+/** In a dialog the command menu lies over it and answers the pointer; a pick or Escape closes the menu, not the dialog. */
+const slashIn = (dialog: keyof typeof dialogs): Story => ({
+  tags: ['!dev', '!autodocs'],
+  args: { variant: 'secondary', defaultValue: '', label: undefined, 'aria-label': 'Note', toolbar: false },
+  render: (args) => dialogs[dialog](<RichTextEditor {...args} />),
+  play: async () => {
+    const editor = await screen.findByRole('textbox', { name: 'Note' });
+    // A dialog that is closing is still there and visible, so its exit is checked too.
+    const staysOpen = () => {
+      const dialog = screen.getByRole('dialog', { name: 'New note' });
+      expect(dialog.closest('[data-exiting]')).toBeNull();
+    };
+    const type = async (text: string) => {
+      await userEvent.click(editor);
+      await userEvent.keyboard(text);
+    };
+    await type('/');
+    const option = await screen.findByRole('option', { name: /Heading 2/ });
+    // Visible and pressable: the point at its centre belongs to it, not to the dialog above.
+    await waitFor(() => {
+      const box = option.getBoundingClientRect();
+      const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      expect(option.contains(top)).toBe(true);
+    });
+    await userEvent.click(option);
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    expect(editor.querySelector('h2')).not.toBeNull();
+    staysOpen();
+
+    await type('/');
+    await screen.findByRole('listbox');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    staysOpen();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  },
+});
+
+export const SlashMenuInModalInteraction: Story = slashIn('Modal');
+export const SlashMenuInSheetInteraction: Story = slashIn('Sheet');
+export const SlashMenuInDrawerInteraction: Story = slashIn('Drawer');
+
+/** Test-only: ends with the command menu open over a dialog, for the axe check. */
+export const SlashMenuOpenInteraction: Story = {
+  ...SlashMenuInModalInteraction,
+  play: async () => {
+    const editor = await screen.findByRole('textbox', { name: 'Note' });
+    await opened('dialog', 'New note');
+    await userEvent.click(editor);
+    await userEvent.keyboard('/');
+    await expect(await opened('listbox', 'Commands')).toBeVisible();
+    await waitFor(() => expect(editor).toHaveAttribute('aria-activedescendant', 'rte-suggestion-h1'));
+    // The list is taller than the menu: the arrows scroll it to the chosen command.
+    await userEvent.keyboard('{ArrowUp}');
+    const last = screen.getByRole('option', { name: /Code block/ });
+    const bottom = () => screen.getByRole('listbox').getBoundingClientRect().bottom;
+    await waitFor(() => expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(bottom() + 1));
+    await expect(last).toHaveAttribute('aria-selected', 'true');
+  },
+};
+
+/** Test-only: ends with the link popover of the toolbar open, for the axe check. */
+export const LinkOpenInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Link' }));
+    await expect(within(await opened('dialog', 'Link')).getByRole('textbox', { name: 'Link URL' })).toHaveFocus();
   },
 };
 

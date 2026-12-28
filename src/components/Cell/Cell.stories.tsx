@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 import { CellColor, CellSelect, CellSlider, CellSwitch, type CellVariant } from './Cell';
 
 const meta = {
@@ -55,4 +57,19 @@ export const Disabled: StoryObj = {
       <CellColor label="Accent color" color="#0066CC" isDisabled />
     </div>
   ),
+};
+
+/** Test-only: ends with the list open, for the axe check. */
+export const SelectOpenInteraction: StoryObj = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <div className="w-360">
+      <CellSelect label="Language" options={languages} defaultSelectedKey="en" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Language/ }));
+    const list = await opened('listbox');
+    await expect(within(list).getByRole('option', { name: 'English' })).toHaveAttribute('aria-selected', 'true');
+  },
 };

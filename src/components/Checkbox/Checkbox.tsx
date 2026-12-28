@@ -116,9 +116,13 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
               />
               {(kids || description || errorMessage) && (
                 <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>
-                  <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
+                  <span data-part="label" className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>
+                    {kids}
+                  </span>
                   {isInvalid && errorMessage ? (
-                    <span className={`${s.desc} text-status-danger`}>{errorMessage}</span>
+                    <span data-part="error" className={`${s.desc} text-status-danger`}>
+                      {errorMessage}
+                    </span>
                   ) : (
                     description && (
                       <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>

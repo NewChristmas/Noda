@@ -1,5 +1,5 @@
 name: Package
-# The package as an app gets it from npm: does it work outside this repository, and how much does it weigh.
+# The package as an app gets it from npm: does it work outside this repository, does an update break the app, and how much does it weigh.
 on:
   push:
     branches: [main]
@@ -26,6 +26,30 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:package
+
+  # Compares the public API with the last version on npm: what breaks needs a changeset that says so.
+  api:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The first parent is the base itself, see below. What it already breaks is not the fault of this pull request.
+      - name: Build the base branch
+        run: |
+          git worktree add ../base HEAD^1
+          cd ../base
+          npm ci
+          npm run build
+      - run: npm run build
+      - run: npm run api:check -- --base ../base
 
   # Compares the size with the base branch, built in the same run.
   size:

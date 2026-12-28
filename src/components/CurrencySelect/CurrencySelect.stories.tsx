@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { opened } from '../../../.storybook/opened';
 import { expect, screen, userEvent, within } from 'storybook/test';
 import { ru } from '../../locales/ru';
 import { LocaleProvider } from '../LocaleProvider/LocaleProvider';
@@ -74,6 +75,7 @@ export const LocalizedShortListInteraction: Story = {
   ),
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button'));
+    await opened('listbox');
     await expect(await screen.findByRole('option', { name: 'EUR' })).toHaveTextContent('Евро');
     await expect(screen.getByRole('option', { name: 'USD' })).toHaveTextContent('My dollars');
   },

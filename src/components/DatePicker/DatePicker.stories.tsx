@@ -133,6 +133,8 @@ export const PointerOpenKeepsFieldFocus: Story = {
     // Esc in the field closes it.
     await userEvent.click(button);
     await screen.findByRole('dialog');
+    // The picker listens for Esc from the moment it moves the focus into the field, not from the first render.
+    await waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('spinbutton'));
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   },
