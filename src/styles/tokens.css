@@ -659,7 +659,7 @@
   --shape-otp-slot-container: var(--radius-16);
   --shape-number-field-field: var(--radius-16);
   --shape-number-stepper-control: var(--radius-80);
-  --shape-search-field-container: var(--radius-80);
+  --shape-search-field-container: var(--radius-16);
   --shape-slider-track-sm: var(--radius-8);
   --shape-slider-fill-sm: var(--radius-8);
   --shape-slider-track-md: var(--radius-12);
@@ -1185,7 +1185,7 @@
   --shape-otp-slot-container: var(--radius-24);
   --shape-number-field-field: var(--radius-24);
   --shape-number-stepper-control: var(--radius-80);
-  --shape-search-field-container: var(--radius-80);
+  --shape-search-field-container: var(--radius-24);
   --shape-slider-track-sm: var(--radius-12);
   --shape-slider-fill-sm: var(--radius-12);
   --shape-slider-track-md: var(--radius-20);
