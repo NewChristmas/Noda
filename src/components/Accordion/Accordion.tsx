@@ -18,15 +18,11 @@ import {
   type Key,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
-import { spring } from 'motion/react';
+import { SPRING } from '../../utils/spring';
 
 export type AccordionVariant = 'plain' | 'card' | 'bordered';
 export type AccordionSize = 'sm' | 'md';
 
-// Bouncy spring (stiffness 450, damping 30, ~4% overshoot) sampled into a CSS linear() easing. Panel height, gaps and corner radii
-// share it, so they stay in sync and RAC can still wait for the transition before it hides a collapsed panel (a11y).
-const spr = spring({ keyframes: [0, 1], stiffness: 450, damping: 30 });
-export const SPRING = `linear(${Array.from({ length: 21 }, (_, i) => spr.next(i * 20).value.toFixed(3)).join(',')})`;
 const motion =
   'transition-[height,margin,border-radius,transform] duration-[400ms] ease-(--accordion-spring) motion-reduce:transition-none';
 
