@@ -50,11 +50,20 @@ function reach(el: Element, dx: number, dy: number, limit: number) {
     return hit !== null && pressed(hit.closest(any) ?? hit.closest('label') ?? hit) === el;
   };
   if (!owns(0)) return undefined; // Covered by an open overlay or scrolled out of its box.
-  let before = 0;
-  let after = 0;
-  while (before < limit && owns(-before - 1)) before++;
-  while (after < limit && owns(after + 1)) after++;
-  return before + after + 1;
+  const inside = (step: number) => {
+    const [left, top] = [x + dx * step, y + dy * step];
+    return left >= 0 && top >= 0 && left < innerWidth && top < innerHeight;
+  };
+  const go = (way: 1 | -1) => {
+    let n = 0;
+    while (n < limit && inside(way * (n + 1)) && owns(way * (n + 1))) n++;
+    return { n, cut: !inside(way * (n + 1)) };
+  };
+  const [before, after] = [go(-1), go(1)];
+  // The test page has no margins, so the edge of the screen can cut a zone. Both halves are the same size.
+  if (before.cut) return 2 * after.n + 1;
+  if (after.cut) return 2 * before.n + 1;
+  return before.n + after.n + 1;
 }
 
 /** WCAG "Spacing": a 24 px circle on the middle of the element touches no other target. */
@@ -83,13 +92,14 @@ export function smallTargets() {
     // A link inside a sentence is as high as its line.
     if (el.matches('a, [role=link]') && getComputedStyle(el).display === 'inline') continue;
     if (el.matches(spaced) && hasSpace(el, all)) continue;
-    const box = el.getBoundingClientRect();
-    if (box.top < min || box.left < min || box.bottom > innerHeight - min || box.right > innerWidth - min)
-      el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
-    const w = reach(el, 1, 0, min);
-    const h = reach(el, 0, 1, min);
+    const measure = () => [reach(el, 1, 0, min), reach(el, 0, 1, min)] as const;
     // The steps are whole pixels, the element may stand on a fraction of one.
-    if (w === undefined || h === undefined || (w >= min - 1 && h >= min - 1)) continue;
+    const enough = (n?: number) => n === undefined || n >= min - 1;
+    if (measure().every(enough)) continue;
+    // Half of it may be scrolled under a sticky header or out of the screen.
+    el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const [w, h] = measure();
+    if (w === undefined || h === undefined || (enough(w) && enough(h))) continue;
     small.push(describe(el, Math.round(w / zoom), Math.round(h / zoom)));
   }
   return small;
@@ -97,14 +107,11 @@ export function smallTargets() {
 
 /** Controls that pop in are smaller while they do: only a zone that stays small counts. */
 export async function checkTargets() {
-  // The test page has no margins, and a zone cannot be pressed outside the screen.
-  document.body.style.padding = `${MIN}px`;
   let small = smallTargets();
   for (let i = 0; small.length && i < 10; i++) {
     await new Promise((done) => setTimeout(done, 100));
     small = smallTargets();
   }
-  document.body.style.padding = '';
   if (small.length)
     throw new Error(`Pressable zone under ${MIN} px (see "hit-area" in CONTRIBUTING.md):\n${small.join('\n')}`);
 }

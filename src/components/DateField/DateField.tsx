@@ -92,6 +92,9 @@ export interface DateFieldBodyProps extends Omit<DateFieldChromeProps, 'classNam
   children: ReactNode;
 }
 
+// The heights of Input.tsx as a minimum: at a large text size the segments take two lines.
+const minHeights: Record<InputSize, string> = { sm: 'min-h-32', md: 'min-h-40', lg: 'min-h-48' };
+
 /** Label, field chrome (Input.tsx shell), segments, end icon, helper text. */
 export function DateFieldBody({
   label,
@@ -111,7 +114,7 @@ export function DateFieldBody({
   children,
 }: DateFieldBodyProps) {
   const s = fieldSizes[size];
-  const [h, px] = s.box.split(' ');
+  const px = s.box.split(' ')[1];
   const inherited = useContext(GroupContext);
   const inner = isolateChrome ? <GroupContext.Provider value={inherited}>{children}</GroupContext.Provider> : children;
   const chrome = (
@@ -123,8 +126,8 @@ export function DateFieldBody({
         fieldBase,
         'items-center',
         variant !== 'underlined' && `${px} ${fieldRadius}`,
-        // At a large text size the segments take two lines.
-        `min-${h} py-4`,
+        minHeights[size],
+        'py-4',
         s.icon,
         s.text,
         fieldVariants[variant],
