@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { TextArea, TextField } from 'react-aria-components';
 import { ArrowUp, CaretDown, Plus } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
+import { useTight } from '../../utils/useTight';
 import { Button } from '../Button/Button';
 import { Dropdown } from '../Dropdown/Dropdown';
 import { IconButton } from '../IconButton/IconButton';
@@ -96,6 +97,10 @@ export function ModelSelector({
   const message = value ?? text;
   const currentModel = models.find((m) => m.id === modelId) ?? models[0];
   const currentEffort = efforts.find((e) => e.id === effortId) ?? efforts[0];
+  // Without room for the whole row the word "Effort" goes away (it stays in the accessible name). If that is not enough,
+  // the row wraps: a cut model name would say too little.
+  const [row, room] = useTight<HTMLDivElement>(`${currentModel?.name} ${currentEffort?.name}`);
+  const tight = room !== undefined;
   const sendable = canSend ?? message.trim().length > 0;
   const openMenu = open === undefined ? innerOpen : open;
   const setOpenMenu = (menu: ModelSelectorMenu) => {
@@ -136,98 +141,101 @@ export function ModelSelector({
             className="block min-h-64 w-full resize-none bg-transparent p-12 text-p2 text-primary outline-none placeholder:text-placeholder"
           />
         </TextField>
-        <div className="flex items-center gap-8 px-8 pb-8">
-          <IconButton
-            variant="outline"
-            size="sm"
-            icon={<Plus />}
-            aria-label={t('common.attachFiles')}
-            className={`rounded-16! ${trigger}`}
-            onPress={onAttach}
-          />
-          <div className="ml-auto flex items-center gap-8">
-            <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
-              <Dropdown.Trigger>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  aria-label={t('modelSelector.modelValue', { name: currentModel?.name ?? '' })}
-                  className={trigger}
-                >
-                  {currentModel?.name}
-                  <CaretDown aria-hidden className="caret-turn" />
-                </Button>
-              </Dropdown.Trigger>
-              <Dropdown.Menu
-                size="sm"
-                aria-label={t('modelSelector.model')}
-                selectionMode="single"
-                disallowEmptySelection
-                selectedKeys={[modelId]}
-                onSelectionChange={(keys) => {
-                  const id = [...keys][0] as string;
-                  setInnerModel(id);
-                  onModelChange?.(id);
-                }}
-                className="w-192 min-w-0! [&_header]:font-normal"
-              >
-                {providers.map((p, i) => (
-                  <Fragment key={p.name}>
-                    {i > 0 && <MenuSeparator />}
-                    <MenuSection title={p.name}>
-                      {p.models.map((m) => (
-                        <MenuItem key={m.id} id={m.id} className={radio}>
-                          {m.name}
-                        </MenuItem>
-                      ))}
-                    </MenuSection>
-                  </Fragment>
-                ))}
-              </Dropdown.Menu>
-            </Dropdown>
-            <Dropdown isOpen={openMenu === 'effort'} onOpenChange={toggle('effort')}>
-              <Dropdown.Trigger>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  aria-label={t('modelSelector.effortValue', { name: currentEffort?.name ?? '' })}
-                  className={trigger}
-                >
-                  <span className="text-secondary">{t('modelSelector.effort')}</span> {currentEffort?.name}
-                  <CaretDown aria-hidden className="caret-turn" />
-                </Button>
-              </Dropdown.Trigger>
-              <Dropdown.Menu
-                size="sm"
-                aria-label={t('modelSelector.effort')}
-                selectionMode="single"
-                disallowEmptySelection
-                selectedKeys={[effortId]}
-                onSelectionChange={(keys) => {
-                  const id = [...keys][0] as string;
-                  setInnerEffort(id);
-                  onEffortChange?.(id);
-                }}
-                className="w-144 min-w-0! [&_header]:font-normal"
-              >
-                <MenuSection title={t('modelSelector.effort')}>
-                  {efforts.map((m) => (
-                    <MenuItem key={m.id} id={m.id} className={radio}>
-                      {m.name}
-                    </MenuItem>
-                  ))}
-                </MenuSection>
-              </Dropdown.Menu>
-            </Dropdown>
+        <div className="px-8 pb-8">
+          <div ref={row} className={`flex items-center ${tight ? 'flex-wrap gap-x-4 gap-y-8' : 'gap-8'}`}>
             <IconButton
-              type="submit"
-              variant="primary"
+              variant="outline"
               size="sm"
-              icon={<ArrowUp aria-hidden />}
-              aria-label={t('common.send')}
-              className="rounded-16!"
-              isDisabled={!sendable}
+              icon={<Plus />}
+              aria-label={t('common.attachFiles')}
+              className={`rounded-16! ${trigger}`}
+              onPress={onAttach}
             />
+            <div className={tight ? 'contents' : 'ml-auto flex shrink-0 items-center gap-8'}>
+              <Dropdown isOpen={openMenu === 'model'} onOpenChange={toggle('model')}>
+                <Dropdown.Trigger>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label={t('modelSelector.modelValue', { name: currentModel?.name ?? '' })}
+                    className={trigger}
+                  >
+                    {currentModel?.name}
+                    <CaretDown aria-hidden className="caret-turn" />
+                  </Button>
+                </Dropdown.Trigger>
+                <Dropdown.Menu
+                  size="sm"
+                  aria-label={t('modelSelector.model')}
+                  selectionMode="single"
+                  disallowEmptySelection
+                  selectedKeys={[modelId]}
+                  onSelectionChange={(keys) => {
+                    const id = [...keys][0] as string;
+                    setInnerModel(id);
+                    onModelChange?.(id);
+                  }}
+                  className="w-192 min-w-0! [&_header]:font-normal"
+                >
+                  {providers.map((p, i) => (
+                    <Fragment key={p.name}>
+                      {i > 0 && <MenuSeparator />}
+                      <MenuSection title={p.name}>
+                        {p.models.map((m) => (
+                          <MenuItem key={m.id} id={m.id} className={radio}>
+                            {m.name}
+                          </MenuItem>
+                        ))}
+                      </MenuSection>
+                    </Fragment>
+                  ))}
+                </Dropdown.Menu>
+              </Dropdown>
+              <Dropdown isOpen={openMenu === 'effort'} onOpenChange={toggle('effort')}>
+                <Dropdown.Trigger>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label={t('modelSelector.effortValue', { name: currentEffort?.name ?? '' })}
+                    className={trigger}
+                  >
+                    {!tight && <span className="text-secondary">{t('modelSelector.effort')}</span>}{' '}
+                    {currentEffort?.name}
+                    <CaretDown aria-hidden className="caret-turn" />
+                  </Button>
+                </Dropdown.Trigger>
+                <Dropdown.Menu
+                  size="sm"
+                  aria-label={t('modelSelector.effort')}
+                  selectionMode="single"
+                  disallowEmptySelection
+                  selectedKeys={[effortId]}
+                  onSelectionChange={(keys) => {
+                    const id = [...keys][0] as string;
+                    setInnerEffort(id);
+                    onEffortChange?.(id);
+                  }}
+                  className="w-144 min-w-0! [&_header]:font-normal"
+                >
+                  <MenuSection title={t('modelSelector.effort')}>
+                    {efforts.map((m) => (
+                      <MenuItem key={m.id} id={m.id} className={radio}>
+                        {m.name}
+                      </MenuItem>
+                    ))}
+                  </MenuSection>
+                </Dropdown.Menu>
+              </Dropdown>
+              <IconButton
+                type="submit"
+                variant="primary"
+                size="sm"
+                icon={<ArrowUp aria-hidden />}
+                aria-label={t('common.send')}
+                className={`rounded-16! ${tight ? 'ml-auto' : ''}`}
+                isDisabled={!sendable}
+              />
+            </div>
           </div>
         </div>
       </div>
