@@ -1,5 +1,65 @@
 # noda-ui
 
+## 0.8.0
+
+### Minor Changes
+
+- 7350592: Charts and chart cards fit a phone screen.
+  
+  - Chart Card: with little room the period goes under the headline, and a long headline wraps instead of being cut. Tiles go two in a row, and their labels wrap.
+  - Bar Chart and Composed Chart: bars get thinner when the chart is narrow, so neighbouring categories no longer merge.
+  - Line, Area, Bar and Composed Chart leave out axis labels evenly (every second, every third) when they do not fit.
+  - Radar Chart gets smaller when its labels need the room at the sides.
+  - Sankey Chart Card: the labels keep their width and the flows between them shrink.
+  - Contributions Card: a year that is wider than the card scrolls and opens on the latest weeks.
+  - Heatmap Chart Card hides every other column label when they would touch.
+  - Most Active Days Card: the rings shrink with the card, and the month switcher goes under the headline.
+  - KPI Group turns vertical when its KPIs have less than 144 px each.
+  - `Chart` has `onResize`, called with the width of the plot.
+- a603824: Quiet controls no longer merge with a grey background, and nested corners run in parallel.
+  
+  - Search Field and other filled fields, Button and Icon Button (`secondary`, `tertiary`), Segmented Control, Tabs, Quick Actions and Currency Exchange take another fill on a grey surface. Inside Surface, Card, Section, Balance Card, dialogs and popovers it happens by itself.
+  - Kanban: the corners of a column (24) are larger than those of the cards in it.
+  - Emoji Picker: the search field has a radius of 16 inside the panel of 24. The inline panel has the same corners as the popover.
+  
+  **What to do in your projects**
+  - On your own container with `bg-secondary`, add `data-surface="secondary"`, so the controls in it stand out. On a white block inside it add `data-surface="primary"`.
+- e0e9f54: Navbar is larger and keeps the context of the page: a summary on scroll, a menu in the title, steps of a flow, and buttons with or without a surface.
+  
+  - The bar is translucent, and its border shows only while the page is scrolled under it.
+  - `summary` and `summaryOf`: the short version of the main thing on the page, such as the balance, takes the place of the title once the full one has left the screen.
+  - `NavbarMenu`: the title of a mobile bar, or a link of a desktop one, opens a panel with quick actions and links.
+  - `NavbarProgress` and `NavbarBackButton`: the steps of a flow, and a cross that turns into an arrow after the first one.
+  - `NavbarButton`, `buttons` and `surface`: icon buttons with a surface that fits the page, or without one.
+  - `align="center"` keeps the links in the middle of the desktop bar.
+  - The mobile bar leaves room for the safe area at the top of the screen.
+  
+  **What to do in your projects**
+  - The desktop bar is now 72 px high (was 64), the mobile one 64 (was 56). If something is placed under the bar by a number, change the number.
+  - Links are 16 px (were 14), the title of the mobile bar 18 (was 16), and the mark of `NavbarBrand` 40 (was 32).
+  - Replace `IconButton variant="ghost"` in the bar with `NavbarButton` or `NavbarBackButton`. The old buttons still work, but are smaller.
+  - On a page with `bg-secondary`, pass `surface="secondary"`.
+- 8b61283: Search Field has the corners of the other fields (16 px in the default shape mode) instead of a pill. The `rounded` shape mode changes too: 24 px. To keep the pill, set `--shape-search-field-container` to `var(--radius-80)`.
+- a995912: Small parts no longer merge with a grey background either.
+  
+  - Chip, Slider Field, Badge, Avatar, Kbd, Progress, Meter, Skeleton, Number Stepper, Trend Chip, Hold Button, Passcode, Currency Select and other quiet parts take another fill on a grey surface. Selected items (Toggle Button, Tree, Sidebar) stay visible on it in the dark theme.
+  - Chart Card, Widget, Table, Toolbar, Item Card, Empty State, App Layout, Kanban and Bottom Action Bar tell the parts inside that they are grey.
+  - A white block with the class `bg-primary` on a grey surface gives the parts inside it their usual fills; `data-surface="primary"` is not needed there any more.
+  - Emoji Picker trigger, Emoji Reaction Button and Passcode: hover and press are visible in the light theme.
+  - Tabs: the count is visible on the grey track.
+  - New utilities `bg-fill-secondary`, `bg-fill-tertiary`, `bg-fill-track` and `bg-fill-selected` for your own components.
+
+### Patch Changes
+
+- c4e166e: Red text (`text/status/danger`) is one step darker in the light theme: errors, soft danger buttons and red text in selected rows are easier to read, at least 5.4:1 in every state.
+- da07f3e: Pull to Refresh and Pull to Search: a quick pull counts on a slow phone too. The release used to miss the last movement of the finger.
+- c0a6c96: Layers have names: `z-sticky`, `z-floating`, `z-popup`, `z-dialog` and `z-toast`, also as CSS variables `--z-index-*`, so an app can place its own bars and windows between them. Small parts inside components, such as the reactions of a Bubble or the thumb of a Slider, no longer show over a sticky bar when the page scrolls under it. App Layout: the “skip to content” link is above a sticky Navbar.
+- c0a6c96: Toast: with reduced motion the cards behind the front one no longer change height with an animation.
+- cf4d72a: Transfer and Model Selector fit a phone screen.
+  
+  - Transfer: with less than 176 px per list the lists go one under the other, with the move buttons between them pointing down and up. To keep two lists narrower than that side by side, add `[&_section]:min-w-0!`.
+  - Model Selector: in a narrow box the word "Effort" goes away, and with a long model name the row wraps, so Send stays inside the box.
+
 ## 0.7.0
 
 ### Minor Changes
