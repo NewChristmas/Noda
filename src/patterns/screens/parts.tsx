@@ -95,11 +95,7 @@ export function PasswordField(props: TextFieldProps) {
 export function SocialSignIn({ action }: { action: 'signIn' | 'signUp' }) {
   return (
     <div className="flex flex-col gap-16">
-      <div className="flex items-center gap-12 text-p2 text-secondary">
-        <Separator isDecorative className="flex-1" />
-        {action === 'signIn' ? 'Or sign in with' : 'Or sign up with'}
-        <Separator isDecorative className="flex-1" />
-      </div>
+      <Separator>{action === 'signIn' ? 'Or sign in with' : 'Or sign up with'}</Separator>
       <div className="flex justify-center gap-12">
         <SocialButton provider="apple" action={action} isIconOnly />
         <SocialButton provider="google" action={action} isIconOnly />

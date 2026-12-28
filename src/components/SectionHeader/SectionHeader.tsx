@@ -62,6 +62,8 @@ export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, 'title'>
   titleLevel?: 2 | 3 | 4;
   /** Content from edge to edge, for a List or a Table that has its own padding. */
   isFlush?: boolean;
+  /** Under a line at the bottom, end-aligned: "Cancel" and "Save", or one full-width ghost Button that opens the whole list. */
+  footer?: ReactNode;
 }
 
 const variants: Record<SectionVariant, string> = {
@@ -78,6 +80,7 @@ export function Section({
   actions,
   titleLevel,
   isFlush,
+  footer,
   children,
   className,
   ...props
@@ -106,7 +109,14 @@ export function Section({
           className="px-16 pt-12"
         />
       )}
-      <div className={isFlush ? 'pt-4 pb-8' : cx('px-16 pb-16', title ? 'pt-8' : 'pt-16')}>{children}</div>
+      <div className={isFlush ? cx('pt-4', !footer && 'pb-8') : cx('px-16 pb-16', title ? 'pt-8' : 'pt-16')}>
+        {children}
+      </div>
+      {footer && (
+        <div className="flex flex-wrap items-center justify-end gap-8 border-t border-secondary px-16 py-12 text-p2">
+          {footer}
+        </div>
+      )}
     </section>
   );
 }

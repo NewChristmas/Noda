@@ -16,7 +16,7 @@ GlowFrame HoloCard HoverCard IconButton Image ImageViewer InlineCitation
 InlineSelect InputGroup Kbd Lacquer Link ListBox Lumen Map Markdown Marker
 NativeSelect Notification Passcode PhotoGrid Plan Popconfirm Popover PressableFeedback
 PromptInput PullToRefresh Queue Resizable ResponsiveDialog RichTextEditor
-Scroll ScrollProgress ScrollShadow Separator Sheet Skeleton Spinner StackTrace Strand Subagent
+Scroll ScrollProgress ScrollShadow Sheet Skeleton Spinner StackTrace Strand Subagent
 Surface Table Task Terminal TestResults TextLoop TextShimmer ThemeToggle TimeField TimePicker Toast Toolbar
 Trace Tree Velour VideoPlayer
 `
