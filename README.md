@@ -2,9 +2,9 @@
 
 # Noda UI
 
-An accessible React design system. Every component is built 1:1 from the Noda UI Figma file, with the same names, tokens and states, so design and code stay one system.
+An accessible React design system. Every component is built 1:1 from the [Noda UI Figma file](https://www.figma.com/community/file/1292109151617581485/noda-ui), free on Figma Community, with the same names, tokens and states, so design and code stay one system.
 
-**[Documentation](https://nodaui.com)** · **[Components](https://nodaui.com/docs/components)** · **[Installation](#installation)** · **[Release notes](CHANGELOG.md)** · **[Icons](https://luceviasicons.com)**
+**[Documentation](https://nodaui.com)** · **[Components](https://nodaui.com/docs/components)** · **[Installation](#installation)** · **[Figma](https://www.figma.com/community/file/1292109151617581485/noda-ui)** · **[Release notes](CHANGELOG.md)** · **[Icons](https://luceviasicons.com)**
 
 ```bash
 npm install noda-ui lucevias

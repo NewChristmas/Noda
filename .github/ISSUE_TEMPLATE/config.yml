@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://nodaui.com/docs
+    about: Every component with live examples, props, guidelines and accessibility notes.
