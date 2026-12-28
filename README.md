@@ -1,34 +1,73 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/noda-readme-dark.png">
-  <img alt="Noda UI" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/noda-readme-light.png" width="1280">
-</picture>
+<a href="https://nodaui.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/cover-dark.webp"><img alt="Noda UI: 200 components for React and Figma" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/cover-light.webp" width="1280"></picture></a>
 
 # Noda UI
 
-> An accessible React design system, built 1:1 from the Noda UI Figma file.
+An accessible React design system. Every component is built 1:1 from the Noda UI Figma file, with the same names, tokens and states, so design and code stay one system.
 
-**[Documentation →](https://nodaui.com)** — every component with Specs, Guidelines and Accessibility.
+**[Documentation](https://nodaui.com)** · **[Components](https://nodaui.com/docs/components)** · **[Installation](#installation)** · **[Release notes](CHANGELOG.md)** · **[Icons](https://luceviasicons.com)**
 
-Noda UI is the Noda design system in code: **React + TypeScript**, with built-in keyboard and screen-reader behaviour. Every component mirrors its Figma page — the same property names, tokens, states and documentation — so design and code stay one system.
+```bash
+npm install noda-ui lucevias
+```
+
+```tsx
+import 'noda-ui/styles.css';
+import { Button } from 'noda-ui';
+
+<Button variant="primary">Save changes</Button>;
+```
+
+The full setup, with themes, Tailwind CSS and Next.js, is in [Installation](#installation).
+
+## Components
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/balance-card"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/finance-dark.webp"><img alt="Balance card and a payment card" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/finance-light.webp" width="100%"></picture></a>
+<br><b>Finance</b><br><a href="https://nodaui.com/docs/components/balance-card">Balance Card</a> · <a href="https://nodaui.com/docs/components/payment-card">Payment Card</a> · <a href="https://nodaui.com/docs/components/currency-exchange">Currency Exchange</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/area-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/charts-dark.webp"><img alt="Area chart with a tooltip" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/charts-light.webp" width="100%"></picture></a>
+<br><b>Charts</b><br><a href="https://nodaui.com/docs/components/area-chart">Area Chart</a> · <a href="https://nodaui.com/docs/components/bar-chart">Bar Chart</a> · <a href="https://nodaui.com/docs/components/heatmap-chart-card">Heatmap Chart Card</a>
+</td>
+</tr>
+<tr></tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/chat-message"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/ai-dark.webp"><img alt="Chat with a prompt input" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/ai-light.webp" width="100%"></picture></a>
+<br><b>AI chat</b><br><a href="https://nodaui.com/docs/components/chat-message">Chat Message</a> · <a href="https://nodaui.com/docs/components/prompt-input">Prompt Input</a> · <a href="https://nodaui.com/docs/components/chain-of-thought">Chain of Thought</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/text-field"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/forms-dark.webp"><img alt="Form with a field, a slider, a stepper and a switch" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/forms-light.webp" width="100%"></picture></a>
+<br><b>Forms</b><br><a href="https://nodaui.com/docs/components/text-field">Text Field</a> · <a href="https://nodaui.com/docs/components/slider-field">Slider Field</a> · <a href="https://nodaui.com/docs/components/upload">Upload</a>
+</td>
+</tr>
+<tr></tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/calendar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/dates-dark.webp"><img alt="Calendar with a selected range" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/dates-light.webp" width="100%"></picture></a>
+<br><b>Date and time</b><br><a href="https://nodaui.com/docs/components/calendar">Calendar</a> · <a href="https://nodaui.com/docs/components/date-picker">Date Picker</a> · <a href="https://nodaui.com/docs/components/agenda">Agenda</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://nodaui.com/docs/components/velour"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/backgrounds-dark.webp"><img alt="Four animated backgrounds" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/backgrounds-light.webp" width="100%"></picture></a>
+<br><b>Animated backgrounds</b><br><a href="https://nodaui.com/docs/components/velour">Velour</a> · <a href="https://nodaui.com/docs/components/lumen">Lumen</a> · <a href="https://nodaui.com/docs/components/strand">Strand</a> · <a href="https://nodaui.com/docs/components/boreal">Boreal</a>
+</td>
+</tr>
+</table>
+
+[See all components →](https://nodaui.com/docs/components)
 
 ## What's included
 
-- **Components** — buttons, forms, selection, date & time, color, navigation, overlays, data display, finance, layout, charts, animated backgrounds and AI chat, each with live examples. [See them all](https://nodaui.com/docs/components).
-- **Design tokens from Figma** — colors, spacing, radius, typography, elevation and motion, exported from the Figma variables. Light and dark themes, plus four shape modes (default, sharp, rounded, pill).
-- **AI components** — chat messages, prompt input, chain of thought, tools, sources, terminal, test results and more.
-- **Charts** — line, area, bar, composed, pie, radar and radial charts, themed by tokens, with keyboard navigation.
-- **Accessibility built in** — keyboard and screen-reader support, focus management, automated accessibility checks on every story in both themes, WCAG and APCA contrast on every docs page.
-- **Documentation** — a docs page per component on the Figma documentation template: Specs, Guidelines and Accessibility. [Foundations](https://nodaui.com/docs/foundations/colors) explain colors, type, spacing, layout and motion, and [Choosing a component](https://nodaui.com/docs/choosing) helps to pick between similar ones.
-- **Quality gates** — every story is a test in Chromium, Safari and Firefox engines with automated accessibility checks, and every pull request compares its screenshots, light and dark, with the main branch.
+- **Light and dark themes, four shapes.** Two attributes on `<html>` switch the colors and the corners of the whole app. [Theming](#theming)
+- **Tokens from Figma.** Colors, spacing, radius, type, elevation and motion are exported from the Figma variables. [Foundations](https://nodaui.com/docs/foundations/colors)
+- **Accessibility.** Keyboard and screen-reader support, focus management, and WCAG and APCA contrast on every docs page.
+- **Tested in three engines.** Every story is a test in Chromium, Safari and Firefox engines with accessibility checks, and every pull request compares its screenshots with the main branch.
+- **Ready for Next.js.** Components work in Server Components. [Next.js setup](#nextjs)
+- **Ready for AI assistants.** The package carries docs that an assistant can read. [AI assistants](#ai-assistants)
 
-## Next steps
-
-- [Installation](#installation) — add Noda UI to a React app.
-- [Use a component](#use-a-component) — your first component in a few lines.
-- [Theming](#theming) — themes, shape modes and tokens.
-- [Development](#development) — run the documentation, tests and builds locally.
-
----
+Not sure which component to take? [Choosing a component](https://nodaui.com/docs/choosing) compares the similar ones.
 
 ## Installation
 
