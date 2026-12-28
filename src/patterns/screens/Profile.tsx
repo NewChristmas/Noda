@@ -1,47 +1,15 @@
-import {
-  ArrowsLeftRight,
-  Bell,
-  CreditCard,
-  FileText,
-  GearSix,
-  Gift,
-  House,
-  PencilSimple,
-  Question,
-  SealCheck,
-  ShareNetwork,
-  User,
-} from 'lucevias';
+import { Bell, CreditCard, FileText, GearSix, Gift, PencilSimple, Question, SealCheck, ShareNetwork } from 'lucevias';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { List } from '../../components/ListItem/ListItem';
 import { Section } from '../../components/SectionHeader/SectionHeader';
-import { TabBar, TabBarItem } from '../../components/TabBar/TabBar';
-import { AppScreen, LinkRow } from './parts';
+import { AppScreen, AppTabs, LinkRow } from './parts';
 
 /** The first level of the app: who I am, what is mine, and the way to the settings. */
 export function Profile({ onEdit, onSettings }: { onEdit?: () => void; onSettings?: () => void }) {
   return (
-    <AppScreen
-      tone="tinted"
-      footer={
-        <TabBar>
-          <TabBarItem href="#home" icon={<House />}>
-            Home
-          </TabBarItem>
-          <TabBarItem href="#cards" icon={<CreditCard />}>
-            Cards
-          </TabBarItem>
-          <TabBarItem href="#payments" icon={<ArrowsLeftRight />}>
-            Payments
-          </TabBarItem>
-          <TabBarItem href="#profile" icon={<User />} isSelected>
-            Profile
-          </TabBarItem>
-        </TabBar>
-      }
-    >
+    <AppScreen tone="tinted" footer={<AppTabs selected="profile" />}>
       <header className="flex flex-col items-center gap-16 py-16 text-center">
         <Avatar name="Anna Kuznetsova" size={96} color="blue" />
         <div className="flex flex-col items-center gap-8">
