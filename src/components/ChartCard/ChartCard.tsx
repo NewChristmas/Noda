@@ -33,7 +33,7 @@ export function ChartCardTile({
       {color !== false && (
         <span
           aria-hidden
-          className="mt-[calc((1lh-10px)/2)] size-10 shrink-0 rounded-2"
+          className="mt-[calc((1lh-10px)/2)] size-10 shrink-0 forced-color-adjust-none rounded-2"
           style={{ background: color }}
         />
       )}
@@ -200,7 +200,7 @@ export function ChartCard({
       aria-labelledby={id}
       {...props}
       data-surface="secondary"
-      className={`flex w-480 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}
+      className={`flex w-480 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 forced-edge ${className}`}
     >
       <ChartCardHeader
         {...{ title, headline, unit, delta, deltaTrend, range, defaultRange, ranges, onRangeChange, rangeLabel }}

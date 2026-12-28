@@ -87,7 +87,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                       'group/cell relative flex size-40 cursor-default items-center justify-center outline-none',
                       multi ? 'data-outside-month:invisible' : '',
                       range && isSelected
-                        ? "before:absolute before:inset-y-2 before:bg-accent-muted before:content-[''] " +
+                        ? "before:absolute before:inset-y-2 before:bg-accent-muted before:forced-colors:border-y before:content-[''] " +
                             (isSelectionStart && isSelectionEnd
                               ? 'before:hidden'
                               : isSelectionStart

@@ -24,7 +24,8 @@ const variants: Record<ButtonVariant, string> = {
     'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
-  'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
+  'danger-soft':
+    'bg-status-danger-subtle forced-edge text-status-danger data-hovered:state-hover data-pressed:state-pressed',
 };
 
 const sizes: Record<ButtonSize, { root: string; icon: number }> = {

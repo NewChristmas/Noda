@@ -91,7 +91,7 @@ export function Slider({ size = 'md', label, className, children, ...props }: Sl
               className={`hit-area relative z-0 col-span-2 col-start-1 row-start-2 mx-(--inset) cursor-default group-data-[orientation=vertical]/slider:col-span-1 group-data-[orientation=vertical]/slider:col-start-1 group-data-[orientation=vertical]/slider:row-start-3 group-data-[orientation=vertical]/slider:mx-0 group-data-[orientation=vertical]/slider:my-(--inset) group-data-disabled/slider:opacity-50 ${s.track}`}
             >
               <div
-                className={`absolute inset-x-[calc(var(--inset)*-1)] inset-y-0 bg-strong group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:inset-y-[calc(var(--inset)*-1)] ${s.trackRadius}`}
+                className={`absolute inset-x-[calc(var(--inset)*-1)] inset-y-0 bg-strong forced-colors:bg-[Canvas] forced-edge group-data-[orientation=vertical]/slider:inset-x-0 group-data-[orientation=vertical]/slider:inset-y-[calc(var(--inset)*-1)] ${s.trackRadius}`}
               />
               <div
                 className={`absolute bg-accent ${s.fillRadius} ${vertical ? 'inset-x-0' : 'inset-y-0'}`}

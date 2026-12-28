@@ -102,7 +102,7 @@ export function PullToRefresh({
       {...props}
       {...handlers}
       data-state={offset > 0 ? state : undefined}
-      className={`relative overflow-y-auto overscroll-y-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] ${dragging ? 'select-none' : ''} ${className}`}
+      className={`relative overflow-y-auto overscroll-y-contain outline-none focus-visible:focus-ring-inset ${dragging ? 'select-none' : ''} ${className}`}
     >
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 z-sticky flex justify-center ${settling ? 'transition-[translate,opacity,scale] duration-(--duration-medium) ease-(--ease-enter) motion-reduce:transition-opacity' : ''}`}

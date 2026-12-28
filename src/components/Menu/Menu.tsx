@@ -94,8 +94,8 @@ export function MenuItem({
           isDisabled
             ? ''
             : danger
-              ? 'data-focused:bg-status-danger-subtle data-pressed:bg-status-danger-subtle'
-              : 'data-focused:bg-state-hover data-pressed:bg-state-pressed',
+              ? 'data-focused:bg-status-danger-subtle data-focused:forced-highlight data-pressed:bg-status-danger-subtle'
+              : 'data-focused:bg-state-hover data-focused:forced-highlight data-pressed:bg-state-pressed',
           cn,
         ),
       )}

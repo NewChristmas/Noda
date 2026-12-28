@@ -145,7 +145,7 @@ export function Avatar({
     >
       <span
         aria-hidden
-        className={`flex size-full select-none items-center justify-center overflow-hidden ${radius} ${showImage ? 'border border-secondary' : `${colors[color]} ${s.text} ${s.icon} ${(initials && letterNudge[size]) || ''}`}`}
+        className={`flex size-full select-none items-center justify-center overflow-hidden forced-edge forced-colors:bg-primary! forced-colors:text-inherit! ${radius} ${showImage ? 'border border-secondary' : `${colors[color]} ${s.text} ${s.icon} ${(initials && letterNudge[size]) || ''}`}`}
       >
         {showImage ? (
           <img src={src} alt="" onError={() => setFailed(true)} className="size-full object-cover" />

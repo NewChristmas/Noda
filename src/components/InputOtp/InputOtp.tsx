@@ -91,9 +91,9 @@ export function InputOtp({
               const border = isDisabled
                 ? 'border border-disabled bg-state-disabled text-disabled'
                 : isInvalid
-                  ? `border border-status-danger ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)]' : ''}`
+                  ? `border border-status-danger ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] forced-focus-inset' : ''}`
                   : isActive
-                    ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)]'
+                    ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)] forced-focus-inset'
                     : 'border border-strong';
               return (
                 <span key={i} className="contents">

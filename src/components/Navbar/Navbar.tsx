@@ -215,7 +215,7 @@ export function NavbarMenu({ title, description, children, className, ...props }
             ? 'h-48 text-h5 font-medium text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed'
             : 'h-full text-p1 text-secondary data-hovered:text-primary aria-expanded:text-primary',
           'transition-[color,background-color,scale,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:focus-ring',
+          'data-focus-visible:focus-ring data-focus-visible:forced-focus-inset',
           className,
         )}
       >
@@ -282,7 +282,7 @@ export function NavbarProgress({ value, max, 'aria-label': label }: NavbarProgre
   return (
     <div role="img" aria-label={label} className="flex gap-4">
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className="h-6 w-32 overflow-hidden rounded-full bg-tertiary">
+        <span key={i} className="h-6 w-32 overflow-hidden rounded-full bg-tertiary forced-edge">
           <span
             className={cx(
               'block h-full origin-left rounded-full bg-accent transition-[scale] duration-(--duration-slow) ease-standard motion-reduce:transition-none',

@@ -256,10 +256,10 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
         cx(
           'group relative flex cursor-default items-center rounded-(--shape-tree-item-container) pe-8 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'data-focus-visible:focus-ring-inset',
           s.row,
           isDisabled ? 'text-disabled' : 'data-hovered:bg-state-hover',
-          isSelected && !isDisabled ? 'bg-fill-selected' : '',
+          isSelected && !isDisabled ? 'bg-fill-selected forced-highlight' : '',
           cn,
         ),
       )}

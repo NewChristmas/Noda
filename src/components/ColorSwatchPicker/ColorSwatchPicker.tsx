@@ -71,7 +71,7 @@ function Item({ colorName, ...props }: ColorSwatchPickerItemProps) {
           isFocusVisible
             ? 'focus-ring'
             : isSelected
-              ? 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-selected)]'
+              ? 'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-selected)] forced-focus'
               : ''
         }`
       }

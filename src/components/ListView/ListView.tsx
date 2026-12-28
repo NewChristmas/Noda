@@ -320,9 +320,9 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
           'data-lifted:bg-overlay data-lifted:shadow-[0_8px_18px_rgb(0_0_0/0.16)] data-lifted:after:hidden',
           'after:pointer-events-none after:absolute after:inset-x-12 after:bottom-0 after:h-px after:bg-(--border-color-secondary) last:after:hidden data-selected:after:hidden has-[+[data-selected]]:after:hidden',
           !canPin && 'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'data-focus-visible:focus-ring-inset',
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
-          isSelected && !isDisabled ? 'bg-state-selected' : '',
+          isSelected && !isDisabled ? 'bg-state-selected forced-highlight' : '',
           cn,
         ),
       )}

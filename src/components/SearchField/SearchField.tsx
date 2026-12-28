@@ -31,7 +31,7 @@ const sizes: Record<InputSize, { box: string; text: string; icon: string; close:
 };
 
 const glass =
-  'glass border border-transparent not-focus-within:data-hovered:state-hover focus-within:border-(--border-color-focus) data-disabled:opacity-50';
+  'glass border border-transparent not-focus-within:data-hovered:state-hover focus-within:border-(--border-color-focus) focus-within:forced-focus-inset data-disabled:opacity-50';
 
 export function SearchField({
   variant = 'filled',

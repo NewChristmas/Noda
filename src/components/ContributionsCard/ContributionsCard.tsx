@@ -113,7 +113,10 @@ export function ContributionsCard({
             {weeks.map((w, i) => (
               <div key={i} className="grid gap-2">
                 {w.map((l, d) => (
-                  <span key={d} className="size-10 rounded-(--shape-contributions-card-cell) bg-primary">
+                  <span
+                    key={d}
+                    className="size-10 forced-color-adjust-none rounded-(--shape-contributions-card-cell) bg-primary"
+                  >
                     {l > 0 && (
                       <span
                         className="block size-full rounded-[inherit]"

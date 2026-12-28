@@ -5,7 +5,10 @@ import { Button } from '../components/Button/Button';
 import { EmptyState } from '../components/EmptyState/EmptyState';
 import { CreatePasscode } from './screens/CreatePasscode';
 import { FaceId } from './screens/FaceId';
+import { ForgotPassword } from './screens/ForgotPassword';
+import { NewPassword } from './screens/NewPassword';
 import { AppScreen } from './screens/parts';
+import { PasswordChanged } from './screens/PasswordChanged';
 import { SignIn } from './screens/SignIn';
 import { SignUp } from './screens/SignUp';
 import { VerifyPhone } from './screens/VerifyPhone';
@@ -31,6 +34,7 @@ const note = (story: string) => ({ docs: { description: { story } } });
 
 function Flow() {
   const [step, setStep] = useState(0);
+  const [signedOutElsewhere, setSignedOutElsewhere] = useState(true);
   const go = (to: number) => () => setStep(to);
   return [
     <Welcome key="welcome" onSignUp={go(1)} onSignIn={go(5)} />,
@@ -38,7 +42,7 @@ function Flow() {
     <VerifyPhone key="phone" onBack={go(1)} onNext={go(3)} />,
     <CreatePasscode key="passcode" onBack={go(2)} onNext={go(4)} />,
     <FaceId key="face" onBack={go(3)} onNext={go(6)} />,
-    <SignIn key="sign-in" onBack={go(0)} onNext={go(6)} onSignUp={go(1)} />,
+    <SignIn key="sign-in" onBack={go(0)} onNext={go(6)} onSignUp={go(1)} onForgot={go(7)} />,
     <AppScreen key="done">
       <EmptyState
         variant="success"
@@ -53,6 +57,17 @@ function Flow() {
         }
       />
     </AppScreen>,
+    <ForgotPassword key="forgot" onBack={go(5)} onNext={go(8)} />,
+    <VerifyPhone key="reset-code" purpose="reset" onBack={go(7)} onNext={go(9)} />,
+    <NewPassword
+      key="new-password"
+      onBack={go(7)}
+      onNext={(isSignedOut) => {
+        setSignedOutElsewhere(isSignedOut);
+        setStep(10);
+      }}
+    />,
+    <PasswordChanged key="changed" isSignedOutElsewhere={signedOutElsewhere} onNext={go(6)} />,
   ][step];
 }
 
@@ -108,6 +123,38 @@ export const Returning: Story = {
     'The number is remembered. A failed try does not say whether the number or the password was wrong, and keeps what was typed. The right password is noda2026.',
   ),
   render: () => <SignIn />,
+};
+
+export const Forgot: Story = {
+  name: '8.7 · Forgot the password',
+  parameters: note(
+    'Opens from “Forgot the password?” with the number already filled in. Losing the number itself is a different problem, so support has its own way out at the bottom.',
+  ),
+  render: () => <ForgotPassword />,
+};
+
+export const ResetCode: Story = {
+  name: '8.8 · Confirm it’s you',
+  parameters: note(
+    'The same code screen as in 8.3. The text does not say whether the number has an account, so nobody can use it to look for customers. The right code is 123456.',
+  ),
+  render: () => <VerifyPhone purpose="reset" />,
+};
+
+export const Replacement: Story = {
+  name: '8.9 · Choose a new password',
+  parameters: note(
+    'One field with a button that shows what was typed, not the same password twice. Signing out on other devices is on from the start: people often reset a password because someone else knows it. The old password, noda2026, is refused.',
+  ),
+  render: () => <NewPassword />,
+};
+
+export const Changed: Story = {
+  name: '8.10 · Password changed',
+  parameters: note(
+    'Says what happened to the other devices and lets the person straight in, without asking for the password they have just typed.',
+  ),
+  render: () => <PasswordChanged />,
 };
 
 const next = fn();
@@ -181,5 +228,36 @@ export const ReturningInteraction: Story = {
     await userEvent.clear(password);
     await userEvent.type(password, 'noda2026{Enter}');
     await expect(next).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const ResetInteraction: Story = {
+  ...interaction,
+  render: () => <Flow />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'I have an account' }));
+    await userEvent.click(canvas.getByText('Forgot the password?'));
+    const phone = canvas.getByRole('textbox', { name: 'Phone number' });
+    await userEvent.clear(phone);
+    await userEvent.click(canvas.getByRole('button', { name: 'Send the code' }));
+    await expect(canvas.getByText('Enter the whole number, 10 digits.')).toBeVisible();
+    await userEvent.type(phone, '4155550142');
+    await userEvent.click(canvas.getByRole('button', { name: 'Send the code' }));
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Code from the message' }), '123456');
+
+    const password = canvas.getByLabelText('New password');
+    const save = canvas.getByRole('button', { name: 'Save the password' });
+    await userEvent.type(password, 'noda202');
+    await userEvent.click(save);
+    await expect(canvas.getByText('Add 1 more character.')).toBeVisible();
+    await userEvent.type(password, '6');
+    await expect(canvas.getByText('This is the old password. Choose another one.')).toBeVisible();
+    await userEvent.type(password, '!');
+    await userEvent.click(canvas.getByRole('checkbox', { name: /Sign out on other devices/ }));
+    await userEvent.click(save);
+    await expect(canvas.getByRole('heading', { name: 'Password changed' })).toBeVisible();
+    await expect(canvas.getByText('Your other devices are still signed in.')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Continue' }));
+    await expect(canvas.getByRole('heading', { name: 'You’re in' })).toBeVisible();
   },
 };

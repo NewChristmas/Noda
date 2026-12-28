@@ -186,7 +186,7 @@ function Step({ status = 'upcoming', title, description, href, onPress }: StepPr
           ) : status === 'error' ? (
             <ExclamationMark key="e" className="enter-pop" />
           ) : type === 'bullet' ? (
-            <span className={`rounded-full bg-current ${dot[size]}`} />
+            <span className={`rounded-full bg-current forced-color-adjust-none ${dot[size]}`} />
           ) : (
             <span className="after:content-[counter(step)]" />
           )}

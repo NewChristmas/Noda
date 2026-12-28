@@ -165,7 +165,10 @@ export function Table({
   );
   return (
     <TableContext.Provider value={{ size, header, pinSelection }}>
-      <div data-surface="secondary" className={`rounded-(--shape-table-container) bg-secondary p-4 ${className}`}>
+      <div
+        data-surface="secondary"
+        className={`rounded-(--shape-table-container) bg-secondary p-4 forced-edge ${className}`}
+      >
         {/* The box around the bars has the max height, so they count towards it like native ones. */}
         <div
           className={ownBars ? 'relative flex flex-col [--scrollbar-thumb:var(--border-color-strong)]' : 'contents'}
@@ -249,7 +252,7 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
       className={composeRenderProps(className, (cn) =>
         cx(
           'group/col sticky top-0 z-1 relative bg-secondary px-16 text-p3 font-medium text-secondary outline-none',
-          'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'data-focus-visible:focus-ring-inset',
           headHeight[header],
           alignClass[align],
           cn,
@@ -349,9 +352,9 @@ function Cell({ align = 'start', className = '', ...props }: TableCellProps) {
         cx(
           'border-b border-secondary bg-primary px-16 text-p2 text-primary outline-none',
           // Selected rows: accent-subtle in light; in dark it equals the card colour, so the row steps up to accent-muted to stay visible.
-          'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle dark:group-data-selected/row:bg-accent-muted group-data-disabled/row:opacity-50',
+          'group-data-hovered/row:state-hover group-data-selected/row:bg-accent-subtle group-data-selected/row:forced-highlight dark:group-data-selected/row:bg-accent-muted group-data-disabled/row:opacity-50',
           'transition-[background-color] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none',
-          'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'data-focus-visible:focus-ring-inset',
           rowHeight[size],
           alignClass[align],
           cn,

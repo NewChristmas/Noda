@@ -132,8 +132,8 @@ export function Dropzone({
         isDisabled
           ? 'border-disabled bg-state-disabled'
           : isInvalid
-            ? 'border-status-danger bg-primary data-drop-target:bg-accent-subtle data-drop-target:border-accent data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
-            : 'border-strong bg-primary data-drop-target:border-accent data-drop-target:bg-accent-subtle data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
+            ? 'border-status-danger bg-primary data-drop-target:bg-accent-subtle data-drop-target:border-accent data-drop-target:forced-mark data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
+            : 'border-strong bg-primary data-drop-target:border-accent data-drop-target:forced-mark data-drop-target:bg-accent-subtle data-drop-target:shadow-[inset_0_0_0_1px_var(--border-color-accent)]'
       } ${className}`}
     >
       {({ isDropTarget }) => (

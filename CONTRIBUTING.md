@@ -29,7 +29,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/components/<Name>/` | One folder per component: code, stories, docs page. |
 | `src/index.ts` | The public API (`noda-ui`). Anything not exported here or in the entries below is internal. |
 | `src/charts.ts`, `src/map.ts`, `src/editor.ts` | Separate entries `noda-ui/charts`, `noda-ui/map`, `noda-ui/editor` for parts built on large libraries. A new chart goes in `charts.ts`, not `index.ts`. |
-| `src/styles/noda.css` | Tokens import, base styles and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`). |
+| `src/styles/noda.css` | Tokens import, base styles and shared utilities (`focus-ring`, `state-hover`, `press-scale`, `enter-rise`, `enter-pop`, `forced-edge`). |
 | `src/styles/index.css`, `library.css` | Tailwind entry points: `index.css` for Storybook and the docs site (scans stories too), `library.css` for the npm build (components only). `scripts/tailwind-entry.mjs` makes `dist/tailwind.css`, for apps with their own Tailwind, from `noda.css`, `tokens.css` and the components' CSS, and checks that both files give the components the same classes. |
 | `src/styles/tokens.css` | Design tokens. **Generated** from the Figma variables by `scripts/export-tokens.figma.js`: never edit it by hand. |
 | `src/locales/` | Built-in texts of the components: `en.ts` is the source, one file per other language. |
@@ -142,6 +142,22 @@ Rules:
 - Every story is checked with axe in a real browser, in the light theme (`npm test`) and in the dark one (`npm run test:dark`). A story that fails the check fails the build.
 - `.storybook/a11y-exceptions.ts` lists the findings that are not defects, each with its reason. Fix real violations in the component instead of adding a line.
 - **Text contrast** is at least 4.5:1 in both themes. `src/styles/contrast.test.ts` checks every text token on the backgrounds it is meant for, and every `bg-…` and `text-…` that stand in one class string of a component. A new text token needs a line in its table. When a new pair fails, choose another color: the list of known weak pairs only gets shorter.
+- **Windows high contrast** (`forced-colors`): the system replaces every color with a few of its own and removes shadows and gradients. The tokens get system colors in one block of `src/styles/noda.css`, so most components need nothing. A new color token needs a line there, or a reason in the `kept` list of `src/styles/forced-colors.test.ts`. What only a fill or a shadow shows needs one of these classes. They do nothing in the usual colors:
+
+  | Class | For |
+  |---|---|
+  | `forced-edge` | The outline of a control or a surface without a border. `bg-fill-…`, `glass` and `shadow-1` to `shadow-4` have it already |
+  | `forced-highlight` | A selected or focused row: a fill in the highlight color, with readable text and icons |
+  | `forced-mark` | A selected card, or the sliding pill of a tab: a frame in the highlight color |
+  | `forced-color-adjust-none` | A color that is data: a chart series, a color swatch |
+
+  Focus comes with `focus-ring`, `focus-ring-inset`, `focus-ring-danger` and `field-ring`. Don't draw it with a `shadow-[…]` of your own: it would be invisible in this mode. To look at the mode, open DevTools, Rendering, “Emulate CSS media feature forced-colors”.
+- **Pressable zones** are at least 24 × 24 px, and 44 px high on a touch screen where the neighbours allow it. A control that looks smaller gets the class `hit-area`: it adds an invisible zone around the control and changes nothing in the look.
+  - The zone goes at most 4 px over the sides and 8 px over the top and bottom. Change that with `[--hit-reach-x:…]` and `[--hit-reach-y:…]`.
+  - Controls that touch each other must not take each other's presses: their container switches one direction off with `[--hit-x:0px]` in a row or `[--hit-y:0px]` in a column.
+  - The zone is the `::before` of the control. If the control clips its content or already uses `::before`, make the zone larger in another way.
+  - `npm test` measures every control of every story and names the ones under 24 px. The exceptions are in `.storybook/targets.ts`, each with its reason. Zones on a phone are checked in `src/foundations/Targets.touch.test.tsx`.
+- **Large text and zoom.** With the text at 200 % nothing is cut: use `min-h-…` and not `h-…` for a box with text, and let rows wrap. At 400 % zoom the screen is about 320 × 256 px: the variant `short-screen:` is for screens up to 400 px high, where a dialog scrolls as a whole. The main components stand in `src/foundations/LargeText.stories.tsx` inside `<LargeText>` from `.storybook/large-text.tsx`. Add a new component with text there. The dialogs are checked in `src/foundations/Zoom.touch.test.tsx`.
 - Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
 - Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
 - Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.
@@ -188,6 +204,8 @@ test('an interrupted swipe puts the sheet back', async () => {
 - Test the gesture, one that is too short, one that is cancelled, and a swipe that only wants to scroll. A swipe in one step (`steps: 1`) is a fast one.
 - Wait for an entrance animation to end before you press: the finger goes to where the element is now.
 - Every gesture has another way for the keyboard and screen readers. Add it to the table in `src/foundations/Gestures.mdx`.
+
+**High contrast** is checked in `src/styles/forced-colors.contrast.test.tsx`, in Chromium with forced colors on: controls have an edge, the selected one is marked, focus has an outline. `npm test` runs it; alone: `npx vitest run --project contrast`. A new control with a selected state gets a line in its table.
 
 **Clicks, keyboard and states** are checked in an interaction story with a `play` function. Hide it from the sidebar and the docs with the two tags:
 

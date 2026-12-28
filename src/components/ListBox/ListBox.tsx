@@ -98,10 +98,10 @@ export function ListBoxItem({ children, description, startContent, className, ..
         cx(
           'flex w-full cursor-default items-center gap-8 px-12 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'data-focus-visible:focus-ring-inset',
           row[size],
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
-          isSelected && !isDisabled ? 'bg-state-selected' : '',
+          isSelected && !isDisabled ? 'bg-state-selected forced-highlight' : '',
           cn,
         ),
       )}

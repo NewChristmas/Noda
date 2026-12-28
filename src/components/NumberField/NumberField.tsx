@@ -40,7 +40,7 @@ const sizes: Record<InputSize, { h: string; text: string; icon: string }> = {
 };
 
 const stepButton =
-  'nested-radius hit-area flex shrink-0 cursor-default items-center justify-center text-icon-primary outline-none transition-colors duration-(--duration-fast) ease-standard [&_svg]:text-icon-primary! data-hovered:state-hover data-pressed:state-pressed data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:bg-state-disabled data-disabled:[&_svg]:text-icon-disabled!';
+  'nested-radius hit-area flex shrink-0 cursor-default items-center justify-center text-icon-primary outline-none transition-colors duration-(--duration-fast) ease-standard [&_svg]:text-icon-primary! data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring-inset data-disabled:bg-state-disabled data-disabled:[&_svg]:text-icon-disabled!';
 
 // Stacked carets: the whole half is the hit target, but hover/press paint a rounded chip inside it (padding + bg-clip),
 // so the fill never runs into the field's rounded corner. Figma colours: icon/secondary, icon/primary on hover.

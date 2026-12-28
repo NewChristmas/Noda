@@ -132,7 +132,7 @@ export function PromptInput({
         }}
         isInvalid={resolved === 'error' || props.isInvalid}
         aria-busy={resolved === 'submitted' || undefined}
-        className={`group flex outline-none ${shells[layout]} ${surfaces[variant]} transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus]:border-focus has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-focus)] data-invalid:border-status-danger data-invalid:has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-status-danger)]`}
+        className={`group flex outline-none ${shells[layout]} ${surfaces[variant]} transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard has-[textarea:focus]:border-focus has-[textarea:focus]:forced-focus-inset has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-focus)] data-invalid:border-status-danger data-invalid:has-[textarea:focus]:shadow-[0_0_0_1px_var(--border-color-status-danger)]`}
       >
         {layout === 'stacked' ? (
           <>

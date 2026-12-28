@@ -274,7 +274,7 @@ function Column({
             <GridListItem
               id={card.id}
               textValue={card.title}
-              className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:inset-ring-(--border-color-accent) data-selected:bg-accent-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
+              className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:forced-mark data-selected:inset-ring-(--border-color-accent) data-selected:bg-accent-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
             >
               {/* Keyboard / screen-reader drag source; hidden for pointer users, who drag the whole card. */}
               <AriaButton

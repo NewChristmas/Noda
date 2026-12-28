@@ -170,7 +170,7 @@ export function PaymentCard({
     backfaceVisibility: 'hidden',
     WebkitBackfaceVisibility: 'hidden',
   };
-  const faceClass = `absolute inset-0 flex flex-col overflow-hidden rounded-(--shape-card-container) py-20 shadow-3 ${s.text}`;
+  const faceClass = `absolute inset-0 flex flex-col overflow-hidden rounded-(--shape-card-container) py-20 shadow-3 forced-colors:bg-[Canvas]! ${s.text}`;
 
   return (
     <div
