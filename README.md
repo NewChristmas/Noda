@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/noda-readme-dark.png">
+  <img alt="Noda UI" src="https://raw.githubusercontent.com/NewChristmas/Noda/main/.github/assets/noda-readme-light.png" width="1280">
+</picture>
+
 # Noda UI
 
 > An accessible React design system, built 1:1 from the Noda UI Figma file.
