@@ -163,7 +163,7 @@ export function PullToSearch({
         role={label ? 'region' : undefined}
         aria-label={label}
         className={cx(
-          'min-h-0 flex-1 overflow-y-auto overscroll-y-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]',
+          'min-h-0 flex-1 overflow-y-auto overscroll-y-contain outline-none focus-visible:focus-ring-inset',
           isDragging && 'select-none',
         )}
       >

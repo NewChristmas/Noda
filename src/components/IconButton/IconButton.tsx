@@ -25,7 +25,8 @@ const variants: Record<IconButtonVariant, string> = {
     'border border-strong text-primary data-hovered:border-strong-hover data-hovered:bg-state-hover data-pressed:border-strong-hover data-pressed:bg-state-pressed',
   ghost: 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed',
   danger: 'bg-status-danger text-on-color data-hovered:bg-state-danger-hover data-pressed:bg-state-danger-pressed',
-  'danger-soft': 'bg-status-danger-subtle text-status-danger data-hovered:state-hover data-pressed:state-pressed',
+  'danger-soft':
+    'bg-status-danger-subtle forced-edge text-status-danger data-hovered:state-hover data-pressed:state-pressed',
   glass: 'glass text-primary data-hovered:state-hover data-pressed:state-pressed',
 };
 
@@ -64,7 +65,7 @@ export function IconButton({ variant = 'primary', size = 'md', icon, dot, classN
               <span
                 aria-hidden
                 className={cx(
-                  'absolute size-10 rounded-full bg-status-danger enter-pop',
+                  'absolute size-10 rounded-full bg-status-danger forced-edge enter-pop',
                   // Without a visible surface the dot sits on the icon, not on an invisible corner.
                   variant === 'ghost' ? 'end-[calc(50%-14px)] top-[calc(50%-14px)]' : 'end-0 top-0',
                 )}

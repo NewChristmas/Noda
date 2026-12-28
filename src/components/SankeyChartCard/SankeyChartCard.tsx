@@ -146,7 +146,7 @@ export function SankeyChartCard({
               </span>
               <span
                 aria-hidden
-                className={`h-full w-8 shrink-0 rounded-(--shape-sankey-chart-card-node) transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-30' : ''}`}
+                className={`h-full w-8 shrink-0 forced-color-adjust-none rounded-(--shape-sankey-chart-card-node) transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-30' : ''}`}
                 style={{ background: color(n.id) }}
               />
             </button>

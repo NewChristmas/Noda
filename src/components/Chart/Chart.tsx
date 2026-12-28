@@ -178,11 +178,11 @@ export function ChartLegend({ items, className = '' }: { items: LegendItem[]; cl
       {items.map(({ name, color, dashed, marker = 'line' }) => (
         <li key={name} className="flex items-center gap-8">
           {marker === 'square' ? (
-            <span aria-hidden className="size-8 rounded-2" style={{ background: color }} />
+            <span aria-hidden className="size-8 forced-color-adjust-none rounded-2" style={{ background: color }} />
           ) : (
             <span
               aria-hidden
-              className="w-12 border-t-2"
+              className="w-12 forced-color-adjust-none border-t-2"
               style={{ borderColor: color, borderStyle: dashed ? 'dashed' : 'solid' }}
             />
           )}

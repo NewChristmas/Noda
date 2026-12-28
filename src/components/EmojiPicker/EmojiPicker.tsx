@@ -149,7 +149,7 @@ function Trigger({ size = 'md', value, className, 'aria-label': labelProp, ...pr
 
 const itemClass =
   'flex cursor-default items-center justify-center rounded-(--shape-emoji-picker-item-container) leading-none outline-none ' +
-  'transition-colors duration-(--duration-fast) motion-reduce:transition-none data-hovered:bg-secondary data-selected:bg-tertiary data-focus-visible:focus-ring';
+  'transition-colors duration-(--duration-fast) motion-reduce:transition-none data-hovered:bg-secondary data-selected:bg-tertiary data-selected:forced-mark data-focus-visible:focus-ring';
 
 /* ---------------------------------------------------------------- SkinTone */
 
@@ -165,7 +165,7 @@ function SkinToneOption({ tone }: EmojiPickerSkinToneOptionProps) {
     <Radio
       value={tone}
       aria-label={t(toneLabels[tone])}
-      className={`flex size-28 cursor-default items-center justify-center rounded-(--shape-emoji-picker-skin-tone-container) text-[16px] leading-none outline-none data-hovered:bg-secondary data-selected:bg-tertiary data-focus-visible:focus-ring`}
+      className={`flex size-28 cursor-default items-center justify-center rounded-(--shape-emoji-picker-skin-tone-container) text-[16px] leading-none outline-none data-hovered:bg-secondary data-selected:bg-tertiary data-selected:forced-mark data-focus-visible:focus-ring`}
     >
       <span aria-hidden>{applySkinTone('✋', tone)}</span>
     </Radio>
@@ -357,7 +357,7 @@ function PanelBody({
                 key={c.id}
                 id={c.id}
                 aria-label={c.label}
-                className="flex size-24 cursor-default items-center justify-center rounded-(--shape-emoji-picker-panel-category) text-[14px] leading-none outline-none data-hovered:bg-tertiary data-selected:bg-tertiary data-focus-visible:focus-ring"
+                className="flex size-24 cursor-default items-center justify-center rounded-(--shape-emoji-picker-panel-category) text-[14px] leading-none outline-none data-hovered:bg-tertiary data-selected:bg-tertiary data-selected:forced-mark data-focus-visible:focus-ring"
               >
                 <span aria-hidden>{c.icon}</span>
               </Tab>

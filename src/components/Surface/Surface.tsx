@@ -10,8 +10,8 @@ export interface SurfaceProps extends HTMLAttributes<HTMLElement> {
 
 const variants: Record<SurfaceVariant, string> = {
   default: 'border border-secondary bg-primary',
-  secondary: 'bg-secondary',
-  tertiary: 'bg-tertiary',
+  secondary: 'bg-secondary forced-edge',
+  tertiary: 'bg-tertiary forced-edge',
   outline: 'border border-primary',
 };
 

@@ -23,11 +23,11 @@ export const fieldVariants: Record<InputVariant, string> = {
   // Rule 5: the border is always 1px; focus adds an inset 1px shadow in the same colour, so nothing shifts.
   // Rule 4: `--ring` is the focus colour, switched to danger while invalid, so blue and red never mix.
   outline:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
   underlined:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };
 
 /**
@@ -37,22 +37,21 @@ export const fieldVariants: Record<InputVariant, string> = {
  */
 export const buttonFieldVariants: Record<InputVariant, string> = {
   outline:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_0_0_1px_var(--ring)] data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
   underlined:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:shadow-[inset_0_-1px_0_var(--ring)] data-invalid:border-status-danger data-disabled:border-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };
 
 /** Rule 4: the focus ring of an invalid control is red, never blue. */
-export const focusRingDanger =
-  'shadow-[0_0_0_2px_var(--background-color-primary),0_0_0_4px_var(--border-color-status-danger)]';
+export const focusRingDanger = 'focus-ring-danger';
 
 /** Open (popover shown) state for Select, ComboBox, Cascader: same ring, no border-width change. */
 export const fieldOpen: Record<InputVariant, string> = {
-  outline: 'border-(--ring)! shadow-[inset_0_0_0_1px_var(--ring)]',
-  filled: 'border-(--ring)! shadow-[inset_0_0_0_1px_var(--ring)]',
-  underlined: 'border-(--ring)! shadow-[inset_0_-1px_0_var(--ring)]',
+  outline: 'border-(--ring)! field-ring',
+  filled: 'border-(--ring)! field-ring',
+  underlined: 'border-(--ring)! field-ring-underlined',
 };
 
 export const fieldBase =

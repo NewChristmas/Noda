@@ -178,7 +178,7 @@ export function BalanceCard({
           ? ({ '--quick-action-surface': 'var(--background-color-primary)', ...props.style } as CSSProperties)
           : props.style
       }
-      className={`flex flex-col gap-16 ${variant === 'card' ? 'rounded-(--shape-card-container) bg-secondary p-16' : ''} ${className}`}
+      className={`flex flex-col gap-16 ${variant === 'card' ? 'rounded-(--shape-card-container) bg-secondary p-16 forced-edge' : ''} ${className}`}
     >
       <div className="flex flex-col gap-4">
         <div className="flex min-h-32 items-center gap-4">
