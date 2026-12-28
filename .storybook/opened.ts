@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 
 type Role = 'dialog' | 'alertdialog' | 'listbox' | 'menu';
 
@@ -8,7 +8,9 @@ type Role = 'dialog' | 'alertdialog' | 'listbox' | 'menu';
  */
 export async function opened(role: Role, name?: string | RegExp) {
   const overlay = await screen.findByRole(role, { name });
-  // React Aria sets `data-entering` for the first frame, so the transitions start one frame later.
+  // React Aria marks the first frames with `data-entering`, and the transitions start when it goes. A slow browser needs more
+  // than a frame or two for that.
+  await waitFor(() => expect(overlay.closest('[data-entering]')).toBeNull());
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const container = overlay.closest('[data-rac][data-trigger]') ?? overlay;
   const finite = [...container.getAnimations({ subtree: true }), ...ancestorAnimations(container)].filter(
