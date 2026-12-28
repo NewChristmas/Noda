@@ -43,7 +43,7 @@ export function HelperText({ type = 'description', size = 'md', icon, className,
   );
   const lead = icon ?? (type === 'description' ? null : icons[type]);
   return type === 'error' ? (
-    <AriaFieldError className={cn}>
+    <AriaFieldError data-part="error" className={cn}>
       {(v) => {
         // No message (e.g. a single invalid radio in a group): no lone icon. Falls back to native validation messages.
         const message = typeof children === 'function' ? children(v) : (children ?? v.validationErrors.join(' '));
