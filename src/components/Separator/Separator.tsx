@@ -19,7 +19,8 @@ export interface SeparatorProps extends AriaSeparatorProps {
 const variants: Record<SeparatorVariant, string> = {
   default: 'bg-(--border-color-primary)',
   secondary: 'bg-(--border-color-secondary)',
-  tertiary: 'bg-secondary',
+  // In Windows high contrast bg/secondary is the page color, so the line takes the border color.
+  tertiary: 'bg-secondary forced-colors:bg-(--border-color-primary)',
 };
 
 export function Separator({
