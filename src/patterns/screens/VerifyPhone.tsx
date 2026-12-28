@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
 import { InputOtp } from '../../components/InputOtp/InputOtp';
 import { Link } from '../../components/Link/Link';
-import { AppScreen, ScreenTitle, SignUpProgress } from './parts';
+import { AppScreen, BackButton, ScreenTitle, SignUpProgress } from './parts';
 
 /** The last digit sends the code, so there is no button. The right code is 123456. */
-export function VerifyPhone({ onBack, onNext }: { onBack?: () => void; onNext?: () => void }) {
+export function VerifyPhone({
+  purpose = 'signUp',
+  onBack,
+  onNext,
+}: {
+  /** `reset` for a forgotten password: it never says whether the number has an account. */
+  purpose?: 'signUp' | 'reset';
+  onBack?: () => void;
+  onNext?: () => void;
+}) {
   const [code, setCode] = useState('');
   const [wrong, setWrong] = useState(false);
   const [left, setLeft] = useState(30);
@@ -15,9 +24,17 @@ export function VerifyPhone({ onBack, onNext }: { onBack?: () => void; onNext?: 
   }, [left]);
   return (
     <AppScreen>
-      <SignUpProgress step={1} onBack={onBack} />
+      {purpose === 'signUp' ? (
+        <SignUpProgress step={1} onBack={onBack} />
+      ) : (
+        <div className="-mb-8">
+          <BackButton onPress={onBack} />
+        </div>
+      )}
       <ScreenTitle title="Enter the code">
-        We sent it to +1 (415) •••-0142.{' '}
+        {purpose === 'signUp'
+          ? 'We sent it to +1 (415) •••-0142.'
+          : 'If +1 (415) •••-0142 has an account, the code is on its way.'}{' '}
         <Link underline onPress={onBack}>
           Change
         </Link>

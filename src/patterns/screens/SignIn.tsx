@@ -1,21 +1,22 @@
 import { useState, type FormEvent } from 'react';
-import { CaretLeft, UserFocus } from 'lucevias';
+import { UserFocus } from 'lucevias';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
-import { IconButton } from '../../components/IconButton/IconButton';
 import { Link } from '../../components/Link/Link';
 import { PhoneField } from '../../components/PhoneField/PhoneField';
-import { AppScreen, PasswordField, ScreenTitle, SocialSignIn } from './parts';
+import { AppScreen, BackButton, PasswordField, ScreenTitle, SocialSignIn } from './parts';
 
 /** A failed try never says which of the two was wrong, and keeps what was typed. Try the password `noda2026`. */
 export function SignIn({
   onBack,
   onNext,
   onSignUp,
+  onForgot,
 }: {
   onBack?: () => void;
   onNext?: () => void;
   onSignUp?: () => void;
+  onForgot?: () => void;
 }) {
   const [phone, setPhone] = useState('4155550142');
   const [password, setPassword] = useState('');
@@ -27,13 +28,9 @@ export function SignIn({
   };
   return (
     <AppScreen>
-      <IconButton
-        variant="ghost"
-        icon={<CaretLeft />}
-        aria-label="Back"
-        onPress={onBack}
-        className="-ms-12 -mb-8 self-start"
-      />
+      <div className="-mb-8">
+        <BackButton onPress={onBack} />
+      </div>
       <ScreenTitle title="Welcome back" />
       <form noValidate onSubmit={submit} className="flex flex-col gap-16">
         {failed && (
@@ -54,7 +51,7 @@ export function SignIn({
               setFailed(false);
             }}
           />
-          <Link size="md" className="self-start">
+          <Link size="md" className="self-start" onPress={onForgot}>
             Forgot the password?
           </Link>
         </div>

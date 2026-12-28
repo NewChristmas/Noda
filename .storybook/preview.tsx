@@ -122,6 +122,8 @@ const preview: Preview = {
           'Foundations',
           ['Colors', 'Typography', 'Spacing and radius', 'Layout', 'Elevation', 'Shape', 'Motion', 'Gestures'],
           'Patterns',
+          // By name, “10” would come right after “1”.
+          ['Principles', '*', '10 Error pages'],
           '*',
         ],
       },
