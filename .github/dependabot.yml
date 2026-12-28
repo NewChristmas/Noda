@@ -1,0 +1,22 @@
+# Once a week, one pull request with every small update. The checks of a pull request say whether it can be merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+    # Apps get the ranges in package.json: they change only when the new version doesn't fit the old range.
+    versioning-strategy: increase-if-necessary
+    groups:
+      small-updates:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # A major update is a task of its own.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Below 1.0 a "minor" version may rename icons: update it by hand and look at them.
+      - dependency-name: lucevias
+        update-types: ["version-update:semver-minor"]

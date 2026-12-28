@@ -10,6 +10,7 @@ blob-report
 visual-results*
 visual/*-snapshots/
 .ai-docs
+.api-check
 .claude
 promo
 

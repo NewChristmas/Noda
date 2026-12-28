@@ -242,6 +242,24 @@ Package size: the date fields now bring the calendars of all regions
 
 Add the line, then re-run the failed check.
 
+**Breaking changes.** The `api` check compares the types and the styles with the last version on npm. It lists what an app loses when it updates: a component, prop, type, CSS variable, utility or import that is gone or renamed, a value that is no longer taken, a prop that became required. The list stands in the summary of the run. When the pull request adds something to it, the check fails until a changeset in the same pull request says so:
+
+- Before 1.0 the changeset is `minor`, from 1.0 on `major`. An app on `^0.8.0` gets 0.8.1 by itself, but not 0.9.0. A `major` changeset now would release 1.0.0.
+- It has the block **What to do in your projects**, see `.changeset/README.md`.
+
+Often the better way is to keep the old name and mark it `@deprecated`.
+
+```bash
+npm run build && npm run api:check          # against the last version on npm
+npm run api:check -- --from 0.7.0           # against another one
+```
+
+It does not see a changed default or a changed look: describe those yourself.
+
+### Updates of the libraries
+
+Every Monday Dependabot opens one pull request with all the small updates (`.github/dependabot.yml`). Major versions are updated by hand, and so are new minor versions of `lucevias`. The **Audit** workflow looks for known vulnerabilities every Monday and fails when one is in a library that apps install with `noda-ui`.
+
 ## Code style
 
 [Biome](https://biomejs.dev) lints and formats the code. CI fails on lint errors and unformatted files.
@@ -274,6 +292,7 @@ npm run test:dark
 npm run test:motion
 npm run build
 npm run test:package
+npm run api:check
 npm run build-storybook
 npx playwright test -g "docs "
 ```
@@ -286,7 +305,7 @@ Every change to `src/components` comes with a changeset describing it for users:
 npx changeset
 ```
 
-Pick `patch` for fixes, `minor` for new components or props, `major` for breaking changes. Write one or two plain sentences that start with the component name:
+Pick `patch` for fixes, `minor` for new components or props. A breaking change is `minor` before 1.0 and `major` after it; CI checks that ([Breaking changes](#the-package-outside-the-repository)). Write one or two plain sentences that start with the component name:
 
 ```md
 ---

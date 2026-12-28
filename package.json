@@ -86,6 +86,7 @@
     "release": "npm publish && git tag -a v$npm_package_version -m \"noda-ui $npm_package_version\" && git push origin v$npm_package_version",
     "test:visual": "playwright test",
     "test:package": "node scripts/package-test.mjs",
+    "api:check": "node scripts/api-check.mjs",
     "tokens:check": "node scripts/tokens-check.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
