@@ -6,22 +6,13 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { API, NodeBuilderFlags, SignatureKind, SymbolFlags } from 'typescript/unstable/sync';
+import { NodeBuilderFlags, SignatureKind, SymbolFlags } from '../typescript.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const isComponentName = (name) => /^[A-Z]/.test(name) && !/^[A-Z][A-Z_\d]+$/.test(name);
 const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 const short = (text) => (text.length > 120 ? `${text.slice(0, 117)}…` : text);
-
-/** Opens the folder with the packages. It must lie inside the repository, where the types of React are found. */
-export function openPackages(dir) {
-  const api = new API({ cwd: dir });
-  const config = join(dir, 'tsconfig.json');
-  const project = api.updateSnapshot({ openProjects: [config] }).getProject(config);
-  if (!project) throw new Error('api-check: TypeScript could not open the packages');
-  return { project, close: () => api.close() };
-}
 
 /** What no longer works after an update from the package in `before` to the one in `after`. */
 export function findBreaks(project, before, after) {

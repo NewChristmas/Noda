@@ -4,8 +4,7 @@
  */
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { API, NodeBuilderFlags, SignatureKind, SymbolFlags } from 'typescript/unstable/sync';
-import { SyntaxKind } from 'typescript/unstable/ast';
+import { NodeBuilderFlags, SignatureKind, SymbolFlags, SyntaxKind } from '../typescript.mjs';
 
 export const root = resolve(import.meta.dirname, '../..');
 const src = `${resolve(root, 'src')}/`;
@@ -35,14 +34,6 @@ const passThrough =
 // Of the attributes that come from React's own typings, only these say something about using a component.
 const usefulHtml =
   /^(children|src|alt|href|placeholder|value|defaultValue|onChange|disabled|required|name|type|rows|checked|defaultChecked)$/;
-
-export function openProject() {
-  const api = new API({ cwd: root });
-  const configFile = resolve(root, 'tsconfig.json');
-  const project = api.updateSnapshot({ openProjects: [configFile] }).getProject(configFile);
-  if (!project) throw new Error('ai-docs: TypeScript could not open tsconfig.json');
-  return { project, close: () => api.close() };
-}
 
 const oneLine = (text) => text.replace(/\s+/g, ' ').trim();
 

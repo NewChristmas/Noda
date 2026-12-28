@@ -7,8 +7,8 @@ import { defineConfig } from '@playwright/test';
 const base = process.env.VISUAL_BASE;
 const storybook = process.env.STORYBOOK_DIR ?? 'storybook-static';
 
-const serve = (dir: string, port: number) => ({
-  command: `npx vite preview --outDir ${dir} --host 127.0.0.1 --port ${port} --strictPort`,
+const serve = (dir: string, port: number, flags = '') => ({
+  command: `npx vite preview --outDir ${dir} --host 127.0.0.1 --port ${port} --strictPort ${flags}`,
   url: `http://127.0.0.1:${port}/index.json`,
   reuseExistingServer: !process.env.CI,
 });
@@ -35,5 +35,6 @@ export default defineConfig({
   },
   // Reduced motion: JS-driven animations (Recharts draw-in) render their final frame at once.
   use: { baseURL: 'http://127.0.0.1:6007', browserName: 'chromium', contextOptions: { reducedMotion: 'reduce' } },
-  webServer: [serve(storybook, 6007), ...(base ? [serve(base, 6008)] : [])],
+  // Since 8.4 Vite refuses a second preview of one project. This one shows another folder, so they don't get in each other's way.
+  webServer: [serve(storybook, 6007), ...(base ? [serve(base, 6008, '--bypass-lock')] : [])],
 });
