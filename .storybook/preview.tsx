@@ -89,6 +89,7 @@ const preview: Preview = {
             // aria-describedby. axe wants every visible word in the name, so it skips these two roles.
             { id: 'label-content-name-mismatch', selector: ':not([role=option], [role^=menuitem])' },
             ...off.map((id) => ({ id, enabled: false })),
+            ...(a11y?.config?.rules ?? []),
           ],
         },
       },
