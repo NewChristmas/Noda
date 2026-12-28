@@ -7,16 +7,16 @@ const covered = new Set(folders(import.meta.glob('./*/*.edge.stories.tsx')));
 
 // Written before this rule. Add edge cases to a component, then delete it from the list. Never add one.
 const withoutEdgeCases = `
-AmountInput AppLayout AudioPlayer Autocomplete Boreal Calendar Carousel Cascader ChainOfThought ChartCard
+AmountInput AppLayout AudioPlayer Autocomplete Boreal Calendar Carousel Cascader ChainOfThought
 ChartTooltip ChatConversation ChatListView ChatLoader ChatMessageActions ChatSource ChatTool Checkpoint CloseButton
-CodeBlock ColorArea ColorField ColorPicker ColorSlider ColorSwatch ColorSwatchPicker ComboBox Command ComposedChart
-Confirmation Context ContextMenu ContributionsCard CurrencySelect CursorFollow DataGrid DateField DatePicker
+CodeBlock ColorArea ColorField ColorPicker ColorSlider ColorSwatch ColorSwatchPicker ComboBox Command
+Confirmation Context ContextMenu CurrencySelect CursorFollow DataGrid DateField DatePicker
 DateRangeField Disclosure Drape Drawer Dropdown EmojiPicker EmojiReactionButton FileTree FloatingToc Form
-FunnelChartCard GlowFrame HeatmapChartCard HoloCard HoverCard IconButton Image ImageViewer InlineCitation
+GlowFrame HoloCard HoverCard IconButton Image ImageViewer InlineCitation
 InlineSelect InputGroup Kbd Lacquer Link ListBox Lumen Map Markdown Marker ModelSelector
-MostActiveDaysCard NativeSelect Notification Passcode PhotoGrid Plan Popconfirm Popover PressableFeedback
-PromptInput PullToRefresh Queue RadarChart RadialChartCard Resizable ResponsiveDialog RichTextEditor SankeyChartCard
-ScatterChartCard Scroll ScrollProgress ScrollShadow Separator Sheet Skeleton Spinner StackTrace Strand Subagent
+NativeSelect Notification Passcode PhotoGrid Plan Popconfirm Popover PressableFeedback
+PromptInput PullToRefresh Queue Resizable ResponsiveDialog RichTextEditor
+Scroll ScrollProgress ScrollShadow Separator Sheet Skeleton Spinner StackTrace Strand Subagent
 Surface Table Task Terminal TestResults TextLoop TextShimmer ThemeToggle TimeField TimePicker Toast Toolbar
 Trace Transfer Tree Velour VideoPlayer
 `

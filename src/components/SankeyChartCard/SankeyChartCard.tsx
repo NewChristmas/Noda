@@ -112,6 +112,8 @@ export function SankeyChartCard({
   );
 
   const sel = sources.find((s) => s.id === current);
+  // The label columns keep their share of the width and never get narrower than their text;
+  // the flows between them take the rest, down to 64 px. After that the labels on the right are cut.
   const pct = (v: number) => `${(v / W) * 100}%`;
   return (
     <ChartCard
@@ -120,8 +122,42 @@ export function SankeyChartCard({
       headline={sel ? sel.detail : headline}
       className={`w-672 ${className}`}
     >
-      <div className="relative" style={{ height: H }}>
-        <svg aria-hidden viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
+      <div className="flex" style={{ height: H }}>
+        <div
+          className="flex shrink-0 flex-col"
+          style={{ minWidth: pct(X0), maxWidth: `max(${pct(X0)}, 104px)`, gap: SOURCE_GAP }}
+        >
+          {S.map(({ n, h }) => (
+            <button
+              key={n.id}
+              type="button"
+              onPointerEnter={() => set(n.id)}
+              onPointerLeave={() => set(null)}
+              onFocus={() => set(n.id)}
+              onBlur={() => set(null)}
+              className="focus-visible:focus-ring flex shrink-0 items-center rounded-4 text-p3 outline-none"
+              style={{ height: h }}
+            >
+              <span
+                className={`min-w-0 flex-1 pr-8 text-right transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-40' : ''}`}
+              >
+                <span className="block text-primary">{n.label}</span>
+                <span className="block text-secondary">{n.detail}</span>
+              </span>
+              <span
+                aria-hidden
+                className={`h-full w-8 shrink-0 rounded-(--shape-sankey-chart-card-node) transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-30' : ''}`}
+                style={{ background: color(n.id) }}
+              />
+            </button>
+          ))}
+        </div>
+        <svg
+          aria-hidden
+          viewBox={`${X0} 0 ${X1 - X0} ${H}`}
+          preserveAspectRatio="none"
+          className="h-full min-w-64 flex-1 basis-0"
+        >
           {paths.map(({ l, d }) => (
             <path
               key={`${l.source}-${l.target}`}
@@ -132,49 +168,23 @@ export function SankeyChartCard({
             />
           ))}
         </svg>
-        {S.map(({ n, y, h }) => (
-          <button
-            key={n.id}
-            type="button"
-            onPointerEnter={() => set(n.id)}
-            onPointerLeave={() => set(null)}
-            onFocus={() => set(n.id)}
-            onBlur={() => set(null)}
-            className="focus-visible:focus-ring absolute left-0 flex items-center rounded-4 text-p3 outline-none"
-            style={{ top: y, height: h, width: pct(X0) }}
-          >
-            <span
-              className={`flex-1 pr-8 text-right transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-40' : ''}`}
-            >
-              <span className="block text-primary">{n.label}</span>
-              <span className="block text-secondary">{n.detail}</span>
-            </span>
-            <span
-              aria-hidden
-              className={`h-full w-8 shrink-0 rounded-(--shape-sankey-chart-card-node) transition-opacity duration-(--duration-fast) motion-reduce:transition-none ${sel && sel.id !== n.id ? 'opacity-30' : ''}`}
-              style={{ background: color(n.id) }}
-            />
-          </button>
-        ))}
-        {T.map(({ n, y, h }) => (
-          <div
-            key={n.id}
-            className="absolute flex items-center text-p3"
-            style={{ top: y, height: h, left: pct(X1), width: pct(W - X1) }}
-          >
-            <span
-              aria-hidden
-              className="h-full w-8 shrink-0 rounded-(--shape-sankey-chart-card-node) bg-icon-tertiary"
-            />
-            <span className="flex gap-4 whitespace-nowrap pl-8">
-              <span className="text-primary">{n.label}</span>
-              <span className="text-secondary">{n.detail}</span>
-            </span>
-          </div>
-        ))}
+        <div className="flex min-w-0 flex-col" style={{ minWidth: pct(W - X1), gap: TARGET_GAP }}>
+          {T.map(({ n, h }) => (
+            <div key={n.id} className="flex shrink-0 items-center text-p3" style={{ height: h }}>
+              <span
+                aria-hidden
+                className="h-full w-8 shrink-0 rounded-(--shape-sankey-chart-card-node) bg-icon-tertiary"
+              />
+              <span className="flex min-w-0 gap-4 whitespace-nowrap pl-8">
+                <span className="truncate text-primary">{n.label}</span>
+                <span className="text-secondary">{n.detail}</span>
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
       {axisLabels && (
-        <div aria-hidden className="flex justify-between text-p3 text-secondary">
+        <div aria-hidden className="flex justify-between gap-12 text-p3 text-secondary">
           <span>{sourceAxisLabel}</span>
           <span>{targetAxisLabel}</span>
         </div>

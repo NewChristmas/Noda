@@ -1,5 +1,5 @@
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
-import { useMemo, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import { useMemo, useState, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
 import { Rectangle, ResponsiveContainer, useActiveTooltipLabel } from 'recharts';
 
 /*
@@ -90,7 +90,7 @@ const niceMax = (v: number) => {
   return Math.sign(v) * Math.ceil(Math.abs(v) / step) * step;
 };
 // Widths of 12 px glyphs. Close enough for an axis, and unlike measuring it works on the server.
-const labelWidth = (text: string) =>
+export const labelWidth = (text: string) =>
   [...text].reduce((w, c) => w + (/[.,:\s]/.test(c) ? 3.5 : /[-−]/.test(c) ? 5.5 : /[MW%₽]/.test(c) ? 10 : 7), 0);
 
 /** Width of the value axis: 40 px, or more when the longest label ("−350M", "$1,200,000") needs it. */
@@ -110,6 +110,36 @@ export function valueAxisWidth(
   }
   const widest = Math.max(...[min, max].map((v) => labelWidth(String(format(niceMax(v))))));
   return Math.max(yAxisProps.width, Math.ceil(widest) + 10);
+}
+
+/** Width of the chart until it is measured (also on the server). */
+const FIRST_WIDTH = 480;
+
+/** Width of the chart, for parts that Recharts keeps at a fixed size. Pass the setter to `Chart` as `onResize`. */
+export function useChartWidth(): [number, (width: number) => void] {
+  const [width, setWidth] = useState(FIRST_WIDTH);
+  // A hidden chart measures 0: keep the last real width.
+  return [width, (w) => w > 0 && setWidth(w)];
+}
+
+/** Bar width: `max`, or less when a category is too narrow for its bars and the space around them. */
+export function fitBarSize(plotWidth: number, categories: number, bars: number, max: number) {
+  const room = (plotWidth / Math.max(1, categories)) * 0.7 - BAR_GAP * (bars - 1);
+  return Math.max(2, Math.min(max, Math.floor(room / bars)));
+}
+/** Space between the bars of one category. */
+export const BAR_GAP = 2;
+
+/**
+ * `ticks` of the category axis when its labels don't fit side by side: every second, third... value, counted from the
+ * last one. `undefined` while they all fit. Left to itself, Recharts drops them unevenly: "Apr Jun Jul Aug Oct".
+ * `step` is the distance between two categories.
+ */
+export function fitLabels(step: number, values: unknown[]) {
+  const widest = Math.max(0, ...values.map((v) => labelWidth(String(v))));
+  const every = Math.ceil((widest + 8) / Math.max(1, step));
+  if (every <= 1) return undefined;
+  return values.filter((_, i) => (values.length - 1 - i) % every === 0) as (string | number)[];
 }
 
 /** Spread on `<Tooltip>` for cartesian charts: crosshair border/strong, 12 px from the pointer, no animation. */
@@ -227,6 +257,8 @@ export interface ChartProps {
   /** Rendered after the plot: usually a `ChartDataTable`. */
   fallback?: ReactNode;
   className?: string;
+  /** Called with the width of the plot when it is measured and every time it changes. */
+  onResize?: (width: number) => void;
   /** One Recharts chart element (`<LineChart>`, `<BarChart>`, `<PieChart>`...). It must not set its own width or height. */
   children: ReactElement;
 }
@@ -237,9 +269,9 @@ export interface ChartProps {
  * Every chart must leave `accessibilityLayer` on and must not wrap the plot in `role="img"` (axe: nested-interactive).
  * The first paint already has a size (`initialDimension`), so snapshots do not flash an empty plot.
  */
-export function Chart({ label, height = 240, legend, fallback, className = '', children }: ChartProps) {
+export function Chart({ label, height = 240, legend, fallback, className = '', onResize, children }: ChartProps) {
   return (
-    <div className={`flex w-full flex-col gap-12 ${className}`}>
+    <div className={`flex w-full min-w-0 flex-col gap-12 ${className}`}>
       {legend}
       <div
         role="figure"
@@ -247,7 +279,12 @@ export function Chart({ label, height = 240, legend, fallback, className = '', c
         style={{ height }}
         className="w-full rounded-4 [&_.recharts-surface:focus-visible]:focus-ring"
       >
-        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height }}>
+        <ResponsiveContainer
+          width="100%"
+          height="100%"
+          initialDimension={{ width: FIRST_WIDTH, height }}
+          onResize={onResize}
+        >
           {children}
         </ResponsiveContainer>
       </div>

@@ -6,10 +6,13 @@ import {
   DimmedBar,
   activeDot,
   chartMargin,
+  fitBarSize,
+  fitLabels,
   gridProps,
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useChartWidth,
   useCompactFormat,
   xAxisProps,
   valueAxisWidth,
@@ -19,7 +22,7 @@ import {
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 
 export interface ComposedChartProps extends Omit<CartesianChartProps, 'series'> {
-  /** Figma "Bars" (series 1): drawn as bars, 20 px wide. */
+  /** Figma "Bars" (series 1): drawn as bars, 20 px wide, thinner when the chart is narrow. */
   bar: { key: string; name: string; color?: string };
   /** Figma "Line" (series 2): drawn over the bars through their centres. */
   line: { key: string; name: string; color?: string };
@@ -45,6 +48,10 @@ export function ComposedChart({
   const isAnimationActive = useChartAnimation(animate);
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
+  const [width, setWidth] = useChartWidth();
+  const axisWidth = valueAxisWidth(data, [bar.key, line.key], tick);
+  const plotWidth = width - axisWidth - chartMargin.right;
+  const barSize = fitBarSize(plotWidth, data.length, 1, 20);
   const barColor = bar.color ?? seriesColor(0);
   const lineColor = line.color ?? seriesColor(1);
   return (
@@ -52,6 +59,7 @@ export function ComposedChart({
       label={label}
       height={height}
       className={className}
+      onResize={setWidth}
       legend={
         legend && (
           <ChartLegend
@@ -66,10 +74,17 @@ export function ComposedChart({
         <ChartDataTable caption={label} data={data} xKey={xKey} series={[bar, line]} format={valueFormatter as never} />
       }
     >
-      <RComposedChart data={data} margin={chartMargin} barSize={20} barCategoryGap="30%">
+      <RComposedChart data={data} margin={chartMargin} barSize={barSize} barCategoryGap="30%">
         {grid && <CartesianGrid {...gridProps} />}
-        <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis {...yAxisProps} width={valueAxisWidth(data, [bar.key, line.key], tick)} tickFormatter={tick} />
+        <XAxis
+          {...xAxisProps}
+          dataKey={xKey}
+          ticks={fitLabels(
+            plotWidth / data.length,
+            data.map((row) => row[xKey]),
+          )}
+        />
+        <YAxis {...yAxisProps} width={axisWidth} tickFormatter={tick} />
         <Tooltip
           {...tooltipProps}
           cursor={false}

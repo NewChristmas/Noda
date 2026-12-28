@@ -22,7 +22,7 @@ export const Playground: Story = {};
 
 export const Series: Story = {
   render: (args) => (
-    <div className="flex items-start gap-24">
+    <div className="flex flex-wrap items-start gap-24">
       {[1, 2, 3].map((n) => (
         <ChartTooltip key={n} {...args} payload={rows.slice(0, n)} />
       ))}

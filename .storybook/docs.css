@@ -321,3 +321,9 @@
     gap: 24px;
   }
 }
+
+/* A centered story never gets wider than the screen: `max-w-full` in it then works on a phone too. */
+.sb-main-centered #storybook-root {
+  min-width: 0;
+  max-width: 100%;
+}

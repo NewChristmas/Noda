@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
+import { labelWidth } from '../Chart/Chart';
 import { ChartCard, type ChartCardProps } from '../ChartCard/ChartCard';
 
 export interface HeatmapRow {
@@ -61,6 +62,9 @@ export function HeatmapChartCard({
     setInner(c);
     onActiveChange?.(c);
   };
+  // Below this width neighbouring labels would touch: every other one goes away. 100cqw is the width of the grid.
+  const labelRoom = Math.max(0, ...columns.map((c, i) => (i % labelEvery === 0 ? labelWidth(c) : 0)));
+  const fullWidth = 32 + (columns.length / labelEvery) * (labelRoom + 4);
   const max = Math.max(...rows.flatMap((r) => r.values));
   const at = cur ? { r: rows[cur.row], c: columns[cur.column], v: rows[cur.row].values[cur.column] } : null;
 
@@ -83,51 +87,65 @@ export function HeatmapChartCard({
       headline={at ? formatValue(at.v) : headline}
       className={`w-448 ${className}`}
     >
-      <div
-        ref={grid}
-        role="grid"
-        aria-label={typeof title === 'string' ? title : undefined}
-        onPointerLeave={() => set(null)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) set(null);
-        }}
-        className="grid gap-x-4 gap-y-4 text-p3 text-secondary"
-        style={{ gridTemplateColumns: `32px repeat(${columns.length}, minmax(0, 1fr))` }}
-      >
-        {rows.map((r, ri) => (
-          <div key={r.label} role="row" className="col-span-full grid grid-cols-subgrid">
-            <span role="rowheader" className={`leading-[20px] ${cur?.row === ri ? 'text-primary' : ''}`}>
-              {r.label}
-            </span>
-            {r.values.map((v, ci) => {
-              const on = cur?.row === ri && cur.column === ci;
-              return (
-                <div
-                  key={ci}
-                  role="gridcell"
-                  data-cell={`${ri}-${ci}`}
-                  tabIndex={tab.row === ri && tab.column === ci ? 0 : -1}
-                  aria-label={`${cellLabel(r.label, columns[ci], v)}: ${formatValue(v)}`}
-                  onPointerEnter={() => set({ row: ri, column: ci })}
-                  onFocus={() => {
-                    setTab({ row: ri, column: ci });
-                    set({ row: ri, column: ci });
-                  }}
-                  onKeyDown={(e) => onKeyDown(e, ri, ci)}
-                  className={`h-20 rounded-(--shape-heatmap-chart-card-cell) ${on ? 'outline-2 outline-(--text-color-primary)' : 'outline-none'}`}
-                  style={{ background: tint(on ? 1 : v / max) }}
-                />
-              );
-            })}
-          </div>
-        ))}
-        <div role="row" aria-hidden className="col-span-full grid grid-cols-subgrid">
-          <span />
-          {columns.map((c, ci) => (
-            <span key={ci} className={`text-center ${cur?.column === ci ? 'text-primary' : ''}`}>
-              {ci % labelEvery === 0 ? c : ''}
-            </span>
+      <div className="@container">
+        <div
+          ref={grid}
+          role="grid"
+          aria-label={typeof title === 'string' ? title : undefined}
+          onPointerLeave={() => set(null)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) set(null);
+          }}
+          className="grid gap-x-4 gap-y-4 text-p3 text-secondary"
+          style={{ gridTemplateColumns: `32px repeat(${columns.length}, minmax(0, 1fr))` }}
+        >
+          {rows.map((r, ri) => (
+            <div key={r.label} role="row" className="col-span-full grid grid-cols-subgrid">
+              <span role="rowheader" className={`leading-[20px] ${cur?.row === ri ? 'text-primary' : ''}`}>
+                {r.label}
+              </span>
+              {r.values.map((v, ci) => {
+                const on = cur?.row === ri && cur.column === ci;
+                return (
+                  <div
+                    key={ci}
+                    role="gridcell"
+                    data-cell={`${ri}-${ci}`}
+                    tabIndex={tab.row === ri && tab.column === ci ? 0 : -1}
+                    aria-label={`${cellLabel(r.label, columns[ci], v)}: ${formatValue(v)}`}
+                    onPointerEnter={() => set({ row: ri, column: ci })}
+                    onFocus={() => {
+                      setTab({ row: ri, column: ci });
+                      set({ row: ri, column: ci });
+                    }}
+                    onKeyDown={(e) => onKeyDown(e, ri, ci)}
+                    className={`h-20 rounded-(--shape-heatmap-chart-card-cell) ${on ? 'outline-2 outline-(--text-color-primary)' : 'outline-none'}`}
+                    style={{ background: tint(on ? 1 : v / max) }}
+                  />
+                );
+              })}
+            </div>
           ))}
+          <div role="row" aria-hidden className="col-span-full grid grid-cols-subgrid">
+            <span />
+            {columns.map((c, ci) => (
+              <span
+                key={ci}
+                className={`flex justify-center whitespace-nowrap ${cur?.column === ci ? 'text-primary' : ''}`}
+              >
+                {ci % labelEvery === 0 && (
+                  <span
+                    className="shrink-0 overflow-x-clip"
+                    style={
+                      (ci / labelEvery) % 2 ? { maxWidth: `max(0px, (100cqw - ${fullWidth}px) * 999)` } : undefined
+                    }
+                  >
+                    {c}
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       {legend && (

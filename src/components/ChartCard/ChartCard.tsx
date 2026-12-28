@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type HTMLAttributes, type Key, type ReactNode } from 'react';
+import { useId, type HTMLAttributes, type Key, type ReactNode } from 'react';
 import { CalendarBlank } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { ListBoxItem } from '../ListBox/ListBox';
@@ -29,9 +29,15 @@ export function ChartCardTile({
   ...props
 }: ChartCardTileProps) {
   const labelRow = (
-    <span className="flex items-center gap-8 overflow-clip text-p2 text-secondary">
-      {color !== false && <span aria-hidden className="size-10 shrink-0 rounded-2" style={{ background: color }} />}
-      <span className="truncate">{label}</span>
+    <span className="flex max-w-full items-start gap-8 text-p2 text-secondary">
+      {color !== false && (
+        <span
+          aria-hidden
+          className="mt-[calc((1lh-10px)/2)] size-10 shrink-0 rounded-2"
+          style={{ background: color }}
+        />
+      )}
+      <span className="min-w-0 break-words">{label}</span>
     </span>
   );
   const valueEl = <span className="text-p2 font-medium text-primary tabular-nums">{value}</span>;
@@ -57,21 +63,28 @@ export function ChartCardTile({
 
 export interface ChartCardTilesProps extends HTMLAttributes<HTMLDivElement> {
   /** One tile per series, in legend order; `color` defaults to `seriesColor` by position. */
-  tiles: { label: ReactNode; value: ReactNode; color?: string | false }[];
+  tiles: Pick<ChartCardTileProps, 'label' | 'value' | 'color' | 'className' | 'style'>[];
   layout?: ChartCardTileLayout;
 }
 
-/** A row of tiles that shares the width equally. */
+// A tile needs about 112 px. While every tile has that, all of them share one row; in a narrower card they go two in a row,
+// and an odd last tile takes a whole one. The difference is multiplied so that the basis is either 0 or over 40%.
+const TILE = 112;
+const GAP = 8;
+const tileBasis = (count: number) => `clamp(0px, calc((${count * TILE + (count - 1) * GAP}px - 100%) * 999), 40%)`;
+
+/** A row of tiles that shares the width equally; two in a row when the card is narrow. */
 export function ChartCardTiles({ tiles, layout, className = '', ...props }: ChartCardTilesProps) {
   return (
-    <div
-      {...props}
-      role="group"
-      className={`grid gap-8 ${className}`}
-      style={{ gridTemplateColumns: `repeat(${tiles.length}, minmax(0, 1fr))`, ...props.style } as CSSProperties}
-    >
+    <div {...props} role="group" className={`flex flex-wrap gap-8 ${className}`}>
       {tiles.map((t, i) => (
-        <ChartCardTile key={i} layout={layout} {...t} color={t.color ?? `var(--color-chart-series-${(i % 6) + 1})`} />
+        <ChartCardTile
+          key={i}
+          layout={layout}
+          {...t}
+          color={t.color ?? `var(--color-chart-series-${(i % 6) + 1})`}
+          style={{ flex: `1 1 ${tileBasis(tiles.length)}`, ...t.style }}
+        />
       ))}
     </div>
   );
@@ -119,13 +132,14 @@ export function ChartCardHeader({
   const rangeLabel = rangeLabelProp ?? t('common.period');
   const options = (ranges ?? (range ? [range] : [])).map((r) => (typeof r === 'string' ? { id: r, label: r } : r));
   return (
-    <div {...props} className={`flex items-start gap-12 ${className}`}>
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
+    // With less than 128 px left for the title, the period goes to its own line.
+    <div {...props} className={`flex flex-wrap items-start gap-12 ${className}`}>
+      <div className="flex min-w-0 flex-[1_1_128px] flex-col gap-2">
         <div id={titleId} className="truncate text-p2 text-secondary">
           {title}
         </div>
-        <div aria-live="polite" className="flex items-baseline gap-8 overflow-clip">
-          <span className="font-heading text-h3 text-primary tabular-nums">{headline}</span>
+        <div aria-live="polite" className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+          <span className="min-w-0 break-words font-heading text-h3 text-primary tabular-nums">{headline}</span>
           {unit && <span className="text-p3 text-secondary">{unit}</span>}
           {delta && (
             <TrendChip trend={deltaTrend} size="sm">
@@ -138,7 +152,7 @@ export function ChartCardHeader({
         <Select
           aria-label={rangeLabel}
           size="sm"
-          className="min-w-152 shrink-0"
+          className="min-w-152 max-w-full shrink-0"
           startContent={<CalendarBlank aria-hidden className="size-16 shrink-0" />}
           selectedKey={range}
           defaultSelectedKey={defaultRange ?? options[0].id}

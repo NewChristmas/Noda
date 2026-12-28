@@ -1,10 +1,13 @@
 import { Bar, BarChart as RBarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 import {
+  BAR_GAP,
   Chart,
   ChartDataTable,
   ChartLegend,
   DimmedBar,
   axisTick,
+  fitBarSize,
+  fitLabels,
   chartMargin,
   gridProps,
   legendItems,
@@ -14,6 +17,7 @@ import {
   valueAxisWidth,
   yAxisProps,
   useChartAnimation,
+  useChartWidth,
   useCompactFormat,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -57,11 +61,24 @@ export function BarChart({
   const last = series.length - 1;
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
+  const [width, setWidth] = useChartWidth();
+  const axisWidth = valueAxisWidth(
+    data,
+    series.map((s) => s.key),
+    tick,
+    stacked,
+  );
+  const plotWidth = width - axisWidth - chartMargin.right;
+  const perCategory = stacked ? 1 : series.length;
+  const maxBar = perCategory > 1 ? 10 : 20;
+  // Horizontal bars have a row of a fixed height. Vertical ones share the width, so on a phone they get thinner.
+  const barSize = horizontal ? maxBar : fitBarSize(plotWidth, data.length, perCategory, maxBar);
   return (
     <Chart
       label={label}
       height={height ?? (horizontal ? data.length * ROW + 32 : 240)}
       className={className}
+      onResize={setWidth}
       legend={legend && <ChartLegend items={legendItems(series, 'square')} />}
       fallback={
         <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
@@ -72,8 +89,8 @@ export function BarChart({
         layout={horizontal ? 'vertical' : 'horizontal'}
         margin={chartMargin}
         barCategoryGap={horizontal ? 8 : '30%'}
-        barGap={2}
-        barSize={layout === 'grouped' && series.length > 1 ? 10 : 20}
+        barGap={BAR_GAP}
+        barSize={barSize}
       >
         {grid && <CartesianGrid {...gridProps} vertical={horizontal} horizontal={!horizontal} />}
         {horizontal ? (
@@ -91,17 +108,15 @@ export function BarChart({
           </>
         ) : (
           <>
-            <XAxis {...xAxisProps} dataKey={xKey} />
-            <YAxis
-              {...yAxisProps}
-              width={valueAxisWidth(
-                data,
-                series.map((s) => s.key),
-                tick,
-                stacked,
+            <XAxis
+              {...xAxisProps}
+              dataKey={xKey}
+              ticks={fitLabels(
+                plotWidth / data.length,
+                data.map((row) => row[xKey]),
               )}
-              tickFormatter={tick}
             />
+            <YAxis {...yAxisProps} width={axisWidth} tickFormatter={tick} />
           </>
         )}
         <Tooltip

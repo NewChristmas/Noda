@@ -14,6 +14,7 @@ export const exceptions: Record<string, string[]> = {
   'forms-text-area': ['color-contrast'],
   'forms-upload': ['color-contrast'],
   // Hovering a series dims the others on purpose; they return to full strength when the pointer leaves.
+  'charts-sankey-chart-card': ['color-contrast'],
   'charts-scatter-chart-card': ['color-contrast'],
   // Decorative copies of the label in the fill layer: hidden from screen readers, clipped until the fill reaches them.
   'animation-pressable-feedback': ['color-contrast', 'label-content-name-mismatch'],

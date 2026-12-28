@@ -15,11 +15,13 @@ import {
   ChartLegend,
   activeDot,
   chartMargin,
+  fitLabels,
   gridProps,
   legendItems,
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useChartWidth,
   useCompactFormat,
   xAxisProps,
   valueAxisWidth,
@@ -49,11 +51,20 @@ export function LineChart({
   const isAnimationActive = useChartAnimation(animate);
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
+  const [width, setWidth] = useChartWidth();
+  const axisWidth = valueAxisWidth(
+    data,
+    series.map((s) => s.key),
+    tick,
+  );
+  // The first point is on the axis and the last one on the right edge.
+  const step = (width - axisWidth - chartMargin.right) / Math.max(1, data.length - 1);
   return (
     <Chart
       label={label}
       height={height}
       className={className}
+      onResize={setWidth}
       legend={legend && <ChartLegend items={legendItems(series)} />}
       fallback={
         <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
@@ -61,16 +72,15 @@ export function LineChart({
     >
       <RLineChart data={data} margin={chartMargin}>
         {grid && <CartesianGrid {...gridProps} />}
-        <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis
-          {...yAxisProps}
-          width={valueAxisWidth(
-            data,
-            series.map((s) => s.key),
-            tick,
+        <XAxis
+          {...xAxisProps}
+          dataKey={xKey}
+          ticks={fitLabels(
+            step,
+            data.map((row) => row[xKey]),
           )}
-          tickFormatter={tick}
         />
+        <YAxis {...yAxisProps} width={axisWidth} tickFormatter={tick} />
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}

@@ -6,11 +6,13 @@ import {
   ChartLegend,
   activeDot,
   chartMargin,
+  fitLabels,
   gridProps,
   legendItems,
   seriesColor,
   tooltipProps,
   useChartAnimation,
+  useChartWidth,
   useCompactFormat,
   xAxisProps,
   valueAxisWidth,
@@ -40,6 +42,14 @@ export function AreaChart({
   const isAnimationActive = useChartAnimation(animate);
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
+  const [width, setWidth] = useChartWidth();
+  const axisWidth = valueAxisWidth(
+    data,
+    series.map((s) => s.key),
+    tick,
+  );
+  // The first point is on the axis and the last one on the right edge.
+  const step = (width - axisWidth - chartMargin.right) / Math.max(1, data.length - 1);
   const id = useId().replace(/:/g, '');
   // Figma: 24% fill for one series, 16% for several, fading to nothing at the baseline.
   const top = series.length === 1 ? 0.24 : 0.16;
@@ -48,6 +58,7 @@ export function AreaChart({
       label={label}
       height={height}
       className={className}
+      onResize={setWidth}
       legend={legend && <ChartLegend items={legendItems(series)} />}
       fallback={
         <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
@@ -63,16 +74,15 @@ export function AreaChart({
           ))}
         </defs>
         {grid && <CartesianGrid {...gridProps} />}
-        <XAxis {...xAxisProps} dataKey={xKey} />
-        <YAxis
-          {...yAxisProps}
-          width={valueAxisWidth(
-            data,
-            series.map((s) => s.key),
-            tick,
+        <XAxis
+          {...xAxisProps}
+          dataKey={xKey}
+          ticks={fitLabels(
+            step,
+            data.map((row) => row[xKey]),
           )}
-          tickFormatter={tick}
         />
+        <YAxis {...yAxisProps} width={axisWidth} tickFormatter={tick} />
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}

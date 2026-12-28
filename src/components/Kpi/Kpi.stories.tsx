@@ -50,7 +50,7 @@ const statuses: KpiStatus[] = ['neutral', 'success', 'warning', 'danger'];
 export const Charts: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (
-    <div className="grid grid-cols-4 gap-16">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-16">
       {charts.map((chart) => (
         <Kpi key={chart} {...args} chart={chart} />
       ))}
@@ -61,7 +61,7 @@ export const Charts: Story = {
 export const Statuses: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (
-    <div className="grid grid-cols-4 gap-16">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-16">
       {statuses.map((status, i) => (
         <Kpi
           key={status}

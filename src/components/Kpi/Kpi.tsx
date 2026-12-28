@@ -1,4 +1,5 @@
 import { createContext, use, useId, Children, type HTMLAttributes, type ReactNode } from 'react';
+import { useTight } from '../../utils/useTight';
 import { NumberValue, type NumberValueProps } from '../NumberValue/NumberValue';
 
 export type KpiVariant = 'default' | 'plain';
@@ -182,22 +183,24 @@ Kpi.Footer = function KpiFooter({ className = '', ...props }: HTMLAttributes<HTM
 };
 
 export interface KpiGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** Figma "Group Orientation". */
+  /** Figma "Group Orientation". A horizontal group turns vertical when its KPIs have less than 144 px each. */
   orientation?: KpiGroupOrientation;
 }
 
 /** Several KPIs in one surface with dividers. Children: `Kpi`. */
 export function KpiGroup({ orientation = 'horizontal', className = '', children, ...props }: KpiGroupProps) {
-  const h = orientation === 'horizontal';
+  const [row, room] = useTight<HTMLDivElement>(`${orientation} ${Children.count(children)}`);
+  const h = orientation === 'horizontal' && room === undefined;
   return (
     <InGroup value>
       <div
+        ref={row}
         role="list"
         {...props}
-        className={`flex rounded-(--shape-kpi-group-container) border border-secondary bg-primary p-24 gap-24 ${h ? 'flex-row [&>*+*]:border-l [&>*+*]:pl-24' : 'w-280 max-w-full flex-col [&>*+*]:border-t [&>*+*]:pt-24'} [&>*+*]:border-secondary ${className}`}
+        className={`flex rounded-(--shape-kpi-group-container) border border-secondary bg-primary p-24 gap-24 ${h ? 'flex-row [&>*+*]:border-l [&>*+*]:pl-24' : `${orientation === 'vertical' ? 'w-280' : ''} max-w-full flex-col [&>*+*]:border-t [&>*+*]:pt-24`} [&>*+*]:border-secondary ${className}`}
       >
         {Children.map(children, (c) => (
-          <div role="listitem" className={h ? 'min-w-0 flex-1' : ''}>
+          <div role="listitem" className={h ? 'min-w-144 flex-1' : ''}>
             {c}
           </div>
         ))}

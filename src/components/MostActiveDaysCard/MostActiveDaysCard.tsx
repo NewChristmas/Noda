@@ -36,7 +36,7 @@ const radii = [13, 8.5, 4];
 
 function Rings({ value }: { value?: DayRings }) {
   return (
-    <svg aria-hidden viewBox="0 0 32 32" className="size-32 -rotate-90">
+    <svg aria-hidden viewBox="0 0 32 32" className="aspect-square w-full max-w-32 -rotate-90">
       {radii.map((r, i) => (
         <g key={r} fill="none" stroke={ringColors[i]} strokeWidth={4} strokeLinecap="round">
           <circle cx={16} cy={16} r={r} opacity={0.15} />
@@ -107,8 +107,14 @@ export function MostActiveDaysCard({
       data-surface="secondary"
       className={`flex w-352 max-w-full flex-col gap-12 rounded-(--shape-chart-card-container) bg-secondary p-16 ${className}`}
     >
-      <div className="flex items-start gap-12">
-        <ChartCardHeader className="min-w-0 flex-1" title={title} titleId={id} headline={headline} unit={unit} />
+      <div className="flex flex-wrap items-start gap-12">
+        <ChartCardHeader
+          className="min-w-0 flex-[1_1_128px]"
+          title={title}
+          titleId={id}
+          headline={headline}
+          unit={unit}
+        />
         {monthNav && (
           <div className="flex items-center rounded-(--shape-chart-card-tile) bg-primary p-4">
             <IconButton
@@ -151,7 +157,7 @@ export function MostActiveDaysCard({
                 key={d}
                 id={d}
                 aria-label={`${new Date(y, mo - 1, i + 1).toLocaleString(locale, { month: 'long', day: 'numeric' })}${v ? `: ${v.map((x, k) => `${ringNames[k]} ${Math.round(x * 100)}%`).join(', ')}` : `: ${t('mostActiveDaysCard.noData')}`}`}
-                className={`flex cursor-default flex-col items-center gap-2 rounded-(--shape-most-active-days-card-day) border border-transparent px-4 py-4 outline-none transition-colors duration-(--duration-fast) motion-reduce:transition-none data-focus-visible:focus-ring data-hovered:bg-state-hover data-selected:border-(--text-color-primary) ${v ? 'text-primary' : 'text-tertiary'}`}
+                className={`flex cursor-default flex-col items-center gap-2 rounded-(--shape-most-active-days-card-day) border border-transparent px-2 py-4 outline-none transition-colors duration-(--duration-fast) motion-reduce:transition-none data-focus-visible:focus-ring data-hovered:bg-state-hover data-selected:border-(--text-color-primary) ${v ? 'text-primary' : 'text-tertiary'}`}
               >
                 <span aria-hidden className="text-p2 tabular-nums">
                   {i + 1}
