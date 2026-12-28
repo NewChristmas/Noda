@@ -34,6 +34,20 @@ export const EdgeCases: StoryObj<typeof meta> = {
         <p className="m-0 break-words">{long.word}</p>
       </Section>
       <Section aria-label="Without a title">Content only</Section>
+      <Section
+        variant="filled"
+        aria-label="Long footer"
+        footer={
+          <>
+            <Button size="sm" variant="secondary">
+              {long.label}
+            </Button>
+            <Button size="sm">{long.word}</Button>
+          </>
+        }
+      >
+        A footer that wraps
+      </Section>
     </Edge>
   ),
 };

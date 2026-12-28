@@ -9,7 +9,7 @@ import { Progress, ProgressCircle } from './Progress';
   title="Progress"
   description="Shows how much of a task is done. Indeterminate when the length is unknown."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -40,6 +40,7 @@ import { Progress, ProgressCircle } from './Progress';
   ['Circle diameter', '—', 'sm 24 px · md 40 px · lg 64 px'],
   ['Circle ring', '—', 'sm 3 px · md 4 px · lg 6 px'],
   ['Circle value text', ['Caption/C2', 'Paragraph/P1 · Medium'], 'md · lg; hidden in sm'],
+  ['Circle icon', 'icon/primary', 'sm 12 px · md 20 px · lg 28 px'],
 ]} />
 
 </Section>
@@ -117,6 +118,10 @@ The fill segment slides left to right and the value text is hidden. With reduced
 The circle has no visible label: pass `aria-label` (or a string `label`).
 
 <Frame of={Stories.Circle} />
+
+`icon` puts an icon in the center, in place of the value text: a result (done, failed) or what the circle measures. The icon is hidden from screen readers, so the name has to say the same: “Upload failed”, not “Upload”. In `sm` take the bold weight of the icon.
+
+<Frame of={Stories.CircleWithIcon} />
 
 </Section>
 

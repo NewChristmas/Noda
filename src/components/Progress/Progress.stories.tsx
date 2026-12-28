@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Check, CloudArrowUp, ShieldCheck, X } from 'lucevias';
 import { Progress, ProgressCircle, type ProgressColor, type ProgressSize } from './Progress';
 
 const meta = {
@@ -63,6 +64,23 @@ export const Circle: Story = {
         <ProgressCircle key={size} size={size} value={65} showValueLabel aria-label={`Upload ${size}`} />
       ))}
       <ProgressCircle isIndeterminate color="success" aria-label="Connecting" />
+    </div>
+  ),
+};
+
+export const CircleWithIcon: Story = {
+  render: () => (
+    <div className="flex items-center gap-24">
+      <ProgressCircle
+        size="sm"
+        value={100}
+        color="success"
+        icon={<Check weight="bold" />}
+        aria-label="Statement uploaded"
+      />
+      <ProgressCircle size="md" value={40} color="danger" icon={<X />} aria-label="Upload failed" />
+      <ProgressCircle size="lg" value={75} icon={<ShieldCheck />} aria-label="Protection" />
+      <ProgressCircle size="lg" isIndeterminate icon={<CloudArrowUp />} aria-label="Uploading" />
     </div>
   ),
 };

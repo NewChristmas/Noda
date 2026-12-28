@@ -7,9 +7,9 @@ import { Separator } from './Separator';
 
 <Hero
   title="Separator"
-  description="Divides content into groups. Horizontal or vertical, three levels of contrast."
+  description="Divides content into groups. Horizontal or vertical, three levels of contrast. Can carry a word or a button."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -23,6 +23,7 @@ import { Separator } from './Separator';
   ['default', 'border/primary', 'Between major groups and page regions'],
   ['secondary', 'border/secondary', 'Between items in lists, menus and cards'],
   ['tertiary', 'bg/secondary', 'Very light dividers on busy surfaces'],
+  ['Content', 'text/secondary', 'Paragraph/P2'],
 ]} />
 
 </Section>
@@ -33,13 +34,15 @@ import { Separator } from './Separator';
   ['Thickness', '—', '1 px'],
   ['Horizontal length', '—', 'Full width of the container'],
   ['Vertical length', '—', 'Stretches to the height of its flex row'],
+  ['Gap around the content', 'spacing/12', '12 px'],
+  ['Shortest line beside the content', '—', '16 px; longer text wraps'],
 ]} />
 
 </Section>
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Orientation → `orientation`, Variant → `variant`, Length → `className` (`w-*` / `h-*`) or the container, Decorative → `isDecorative`.
+Orientation → `orientation`, Variant → `variant`, Length → `className` (`w-*` / `h-*`) or the container, Decorative → `isDecorative`. Content → `children` and `align`, Text and Button → `children`.
 
 <Controls of={Stories.Playground} />
 
@@ -72,6 +75,23 @@ The space around a separator comes from the parent gap: 0 in lists, 4 in menu gr
 
 </Section>
 
+<Section title="With content" description="Pass a word, a small button or a group of buttons as `children`.">
+
+- “or” between two ways to do the same thing, such as signing in.
+- “Show more” where the visible part of a list ends.
+- `align="start"` names the group below, for example a period in a history. In a chat use [Marker](?path=/docs/ai-chat-marker--docs).
+- Keep the text to a few words. A title with a description is a [Section Header](?path=/docs/layout-section-header--docs).
+
+<Frame of={Stories.WithText} />
+
+<Frame of={Stories.WithButton} />
+
+<Frame of={Stories.StartAligned} />
+
+<Frame of={Stories.VerticalWithText} />
+
+</Section>
+
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont
@@ -94,6 +114,7 @@ The space around a separator comes from the parent gap: 0 in lists, 4 in menu gr
 | Separates groups that matter, such as menu sections | `role="separator"` (default) |
 | Purely visual line | `isDecorative`: hidden from assistive technology |
 | Vertical separator | `aria-orientation="vertical"` is set from `orientation` |
+| Separator with content | The lines are hidden; the text or the button is read as usual, without a `separator` role |
 
 </Section>
 
