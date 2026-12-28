@@ -42,7 +42,11 @@ export function ChartTooltip({
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
       {payload.map((item, i) => (
         <div key={i} className="flex items-center gap-8">
-          <span aria-hidden className="size-8 shrink-0 rounded-2" style={{ background: item.color }} />
+          <span
+            aria-hidden
+            className="size-8 shrink-0 forced-color-adjust-none rounded-2"
+            style={{ background: item.color }}
+          />
           <span className="min-w-0 flex-1 text-secondary">{item.name}</span>
           <span className="font-medium whitespace-nowrap text-primary tabular-nums">
             {formatter ? formatter(item.value as never, item.name) : String(item.value)}

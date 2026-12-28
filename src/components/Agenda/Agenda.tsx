@@ -443,7 +443,7 @@ export function Agenda({
             <div
               ref={gridRef}
               tabIndex={events.some((e) => isTimed(e) && visible.some((d) => covers(e, d))) ? undefined : 0}
-              className="h-400 overflow-y-auto overscroll-contain outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]"
+              className="h-400 overflow-y-auto overscroll-contain outline-none focus-visible:focus-ring-inset"
             >
               <div
                 className={`relative ${onEventChange || onEventCreate ? 'touch-none select-none' : ''}`}

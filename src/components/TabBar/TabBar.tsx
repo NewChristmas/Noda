@@ -74,7 +74,7 @@ export function TabBarItem({ icon, isSelected, notification, children, ...props 
           labels ? 'h-52 gap-2 px-2 text-c3' : 'h-48',
           'transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring',
           isSelected
-            ? 'bg-accent-muted font-medium text-primary'
+            ? 'bg-accent-muted forced-highlight font-medium text-primary'
             : 'font-medium text-secondary data-hovered:bg-state-hover data-hovered:text-primary',
         )}
       >

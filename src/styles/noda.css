@@ -71,6 +71,7 @@
     inset 0 1px 0 color-mix(in srgb, var(--noda-neutral-50) 80%, transparent),
     inset 0 0 0 1px color-mix(in srgb, var(--noda-neutral-900) 8%, transparent);
   backdrop-filter: blur(16px) saturate(1.4);
+  @apply forced-edge;
   @variant dark {
     background-color: color-mix(in srgb, var(--noda-neutral-50) 12%, transparent);
     box-shadow:
@@ -78,12 +79,37 @@
       inset 0 0 0 1px color-mix(in srgb, var(--noda-neutral-50) 8%, transparent);
   }
 }
-/* Focus ring: 2px bg/primary gap + 2px border/focus, as in Figma focus states. */
+/*
+ * Focus rings. `focus-ring`: 2px bg/primary gap + 2px border/focus, as in Figma focus states. `focus-ring-danger`: the same
+ * around an invalid control. `focus-ring-inset`: inside the element, for rows and parts that touch their neighbours.
+ * `field-ring` and `field-ring-underlined` thicken the 1px border of a field; the field sets the color in `--ring`.
+ * High contrast mode drops shadows, so there each of them is an outline. It wins over `outline-none` and `forced-edge`.
+ */
 @utility focus-ring {
   outline: none;
   box-shadow:
     0 0 0 2px var(--background-color-primary),
     0 0 0 4px var(--border-color-focus);
+  @apply forced-focus;
+}
+@utility focus-ring-danger {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background-color-primary),
+    0 0 0 4px var(--border-color-status-danger);
+  @apply forced-focus;
+}
+@utility focus-ring-inset {
+  box-shadow: inset 0 0 0 2px var(--border-color-focus);
+  @apply forced-focus-inset;
+}
+@utility field-ring {
+  box-shadow: inset 0 0 0 1px var(--ring);
+  @apply forced-focus-inset;
+}
+@utility field-ring-underlined {
+  box-shadow: inset 0 -1px 0 var(--ring);
+  @apply forced-focus-inset;
 }
 
 /* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */
@@ -147,15 +173,15 @@
  */
 @utility bg-fill-secondary {
   background-color: var(--fill-secondary, var(--background-color-secondary));
-  @apply fills-reset;
+  @apply fills-reset forced-edge;
 }
 @utility bg-fill-tertiary {
   background-color: var(--fill-tertiary, var(--background-color-tertiary));
-  @apply fills-reset;
+  @apply fills-reset forced-edge;
 }
 @utility bg-fill-track {
   background-color: var(--fill-track, var(--background-color-secondary));
-  @apply fills-reset;
+  @apply fills-reset forced-edge;
 }
 @utility bg-fill-selected {
   background-color: var(--fill-selected, var(--background-color-accent-subtle));
@@ -238,4 +264,209 @@
   @media (prefers-reduced-motion: reduce) {
     animation-name: noda-enter-fade;
   }
+}
+
+/*
+ * High contrast mode (Windows "Contrast themes", `forced-colors: active`). The browser paints every background in the page
+ * color, every text and border in one color, and drops shadows and gradients. The user's own colors have names (`Highlight`,
+ * `CanvasText`…) and the browser keeps those, so the tokens take them here. The rest is done by the utilities below:
+ * a control that shows only by its fill gets an edge, and what is selected or focused gets the highlight color.
+ */
+@media (forced-colors: active) {
+  :root,
+  :host,
+  [data-theme],
+  .dark {
+    --background-color-primary: Canvas;
+    --background-color-secondary: Canvas;
+    --background-color-tertiary: Canvas;
+    --background-color-overlay: Canvas;
+    --background-color-accent-subtle: Canvas;
+    --background-color-accent-muted: Canvas;
+    --background-color-strong: GrayText;
+    --background-color-inverse: CanvasText;
+    /* Solid fills, with text/on-color over them. */
+    --background-color-accent: Highlight;
+    --background-color-state-accent-hover: Highlight;
+    --background-color-state-accent-pressed: Highlight;
+    --background-color-status-info: Highlight;
+    --background-color-status-success: Highlight;
+    --background-color-status-warning: Highlight;
+    --background-color-status-warning-strong: Highlight;
+    --background-color-status-danger: Highlight;
+    --background-color-state-info-hover: Highlight;
+    --background-color-state-info-pressed: Highlight;
+    --background-color-state-success-hover: Highlight;
+    --background-color-state-success-pressed: Highlight;
+    --background-color-state-danger-hover: Highlight;
+    --background-color-state-danger-pressed: Highlight;
+    --color-accent-blue-500: Highlight;
+    --color-accent-teal-500: Highlight;
+    --color-accent-green-500: Highlight;
+    --color-accent-lime-500: Highlight;
+    --color-accent-yellow-500: Highlight;
+    --color-accent-orange-500: Highlight;
+    --color-accent-red-500: Highlight;
+    --color-accent-magenta-500: Highlight;
+    --color-accent-purple-500: Highlight;
+    --color-accent-indigo-500: Highlight;
+
+    --text-color-primary: CanvasText;
+    --text-color-secondary: CanvasText;
+    --text-color-tertiary: CanvasText;
+    --text-color-placeholder: CanvasText;
+    --text-color-accent: CanvasText;
+    --text-color-status-info: CanvasText;
+    --text-color-status-success: CanvasText;
+    --text-color-status-warning: CanvasText;
+    --text-color-status-danger: CanvasText;
+    --text-color-disabled: GrayText;
+    --text-color-link-default: LinkText;
+    --text-color-link-hover: LinkText;
+    --text-color-link-pressed: LinkText;
+    --text-color-link-visited: VisitedText;
+    --text-color-link-muted: LinkText;
+    --text-color-inverse: Canvas;
+    --text-color-link-inverse: Canvas;
+    --text-color-status-inverse-success: Canvas;
+    --text-color-status-inverse-warning: Canvas;
+    --text-color-status-inverse-danger: Canvas;
+    --text-color-on-color: HighlightText;
+    --text-color-on-warning: HighlightText;
+    --text-color-on-warning-strong: HighlightText;
+
+    --color-icon-primary: CanvasText;
+    --color-icon-secondary: CanvasText;
+    --color-icon-tertiary: CanvasText;
+    --color-icon-accent: CanvasText;
+    --color-icon-illustration: CanvasText;
+    --color-icon-status-info: CanvasText;
+    --color-icon-status-success: CanvasText;
+    --color-icon-status-warning: CanvasText;
+    --color-icon-status-danger: CanvasText;
+    --color-icon-rating: Highlight;
+    --color-icon-disabled: GrayText;
+    --color-icon-inverse: Canvas;
+    --color-icon-status-inverse-success: Canvas;
+    --color-icon-status-inverse-warning: Canvas;
+    --color-icon-status-inverse-danger: Canvas;
+    --color-icon-on-color: HighlightText;
+    --color-icon-on-warning: HighlightText;
+
+    --border-color-primary: CanvasText;
+    --border-color-secondary: CanvasText;
+    --border-color-strong: CanvasText;
+    --border-color-strong-hover: Highlight;
+    --border-color-surface: CanvasText;
+    --border-color-on-color: CanvasText;
+    --border-color-overlay: CanvasText;
+    --border-color-status-info: CanvasText;
+    --border-color-status-success: CanvasText;
+    --border-color-status-warning: CanvasText;
+    --border-color-status-danger: CanvasText;
+    --border-color-disabled: GrayText;
+    --border-color-focus: Highlight;
+    --border-color-selected: Highlight;
+    --border-color-accent: Highlight;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: CanvasText;
+  }
+  /* The grid of a chart in the text color would be louder than the data. */
+  .recharts-cartesian-grid,
+  .recharts-polar-grid {
+    opacity: 0.4;
+  }
+}
+
+/* The outline behind the focus rings. Three times the class, so it wins over an edge or a mark on the same element. */
+@utility forced-focus {
+  @media (forced-colors: active) {
+    &&& {
+      outline: 2px solid var(--border-color-focus) !important;
+      outline-offset: 2px !important;
+    }
+  }
+}
+@utility forced-focus-inset {
+  @media (forced-colors: active) {
+    &&& {
+      outline: 2px solid var(--border-color-focus) !important;
+      outline-offset: -2px !important;
+    }
+  }
+}
+/* forced-edge: the outline of a control or a surface that is otherwise visible only by its fill or shadow. */
+@utility forced-edge {
+  @media (forced-colors: active) {
+    outline: 1px solid var(--forced-edge-color, CanvasText) !important;
+    outline-offset: -1px !important;
+  }
+}
+/* forced-mark: the selected one among neighbours, when the fill is a separate element under the text (a sliding pill). */
+@utility forced-mark {
+  @media (forced-colors: active) {
+    && {
+      outline: 2px solid Highlight !important;
+      outline-offset: -2px !important;
+    }
+  }
+}
+/*
+ * forced-highlight: a selected or focused row, filled with the highlight color. The browser puts a page-colored box behind
+ * every line of text; `forced-color-adjust: none` takes it away, and the tokens give the content the color made for this fill.
+ */
+@utility forced-highlight {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    --forced-edge-color: HighlightText;
+    --background-color-primary: Highlight;
+    --background-color-secondary: Highlight;
+    --background-color-tertiary: Highlight;
+    --text-color-primary: HighlightText;
+    --text-color-secondary: HighlightText;
+    --text-color-tertiary: HighlightText;
+    --text-color-accent: HighlightText;
+    --text-color-status-danger: HighlightText;
+    --color-icon-primary: HighlightText;
+    --color-icon-secondary: HighlightText;
+    --color-icon-tertiary: HighlightText;
+    --color-icon-accent: HighlightText;
+    --color-icon-status-danger: HighlightText;
+    --border-color-focus: HighlightText;
+    --border-color-strong: HighlightText;
+  }
+}
+/* Added to the classes that Tailwind makes from the tokens. Text on a solid fill: without the box behind every line. */
+@utility text-on-color {
+  @apply forced-plain;
+}
+@utility text-on-warning {
+  @apply forced-plain;
+}
+@utility text-on-warning-strong {
+  @apply forced-plain;
+}
+@utility text-inverse {
+  @apply forced-plain;
+}
+@utility forced-plain {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
+}
+/* A raised surface has no shadow in this mode. */
+@utility shadow-1 {
+  @apply forced-edge;
+}
+@utility shadow-2 {
+  @apply forced-edge;
+}
+@utility shadow-3 {
+  @apply forced-edge;
+}
+@utility shadow-4 {
+  @apply forced-edge;
 }

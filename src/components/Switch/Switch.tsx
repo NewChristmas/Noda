@@ -74,17 +74,21 @@ export function Switch({
         const fill = isDisabled
           ? isSelected
             ? 'bg-accent-muted'
-            : 'bg-strong/50'
+            : 'bg-strong/50 forced-colors:bg-[Canvas]'
           : isSelected
             ? isHovered || isPressed
               ? 'bg-state-accent-hover'
               : 'bg-accent'
-            : `bg-strong ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
-        const knob = isDisabled ? 'bg-primary' : isSelected ? 'bg-primary' : 'bg-(--color-icon-secondary)';
+            : `bg-strong forced-colors:bg-[Canvas] ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+        const knob = isDisabled
+          ? 'bg-primary forced-colors:bg-[GrayText]'
+          : isSelected
+            ? 'bg-primary'
+            : 'bg-(--color-icon-secondary)';
         return (
           <>
             <span
-              className={`relative shrink-0 rounded-(--shape-switch-track) transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard ${s.track} ${fill} ${isFocusVisible ? 'focus-ring' : ''}`}
+              className={`relative shrink-0 forced-edge rounded-(--shape-switch-track) transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard ${s.track} ${fill} ${isFocusVisible ? 'focus-ring' : ''}`}
             >
               <span
                 className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) ${knob} transition-[width,translate,background-color]  duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled || !isSelected ? '' : s.shadow}`}

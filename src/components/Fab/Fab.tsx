@@ -50,7 +50,9 @@ export function Fab({ variant = 'primary', size = 'md', icon, children, badge, c
     >
       {icon}
       {ellipsis(children)}
-      {badge && <span aria-hidden className="absolute top-4 right-4 size-10 rounded-full bg-status-danger" />}
+      {badge && (
+        <span aria-hidden className="absolute top-4 right-4 size-10 rounded-full bg-status-danger forced-edge" />
+      )}
     </AriaButton>
   );
 }

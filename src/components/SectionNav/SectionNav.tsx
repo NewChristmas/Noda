@@ -92,7 +92,7 @@ export function SectionNav({
                       layoutId="marker"
                       aria-hidden
                       transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
-                      className="absolute top-4 bottom-4 -left-px w-2 rounded-full bg-(--text-color-primary)"
+                      className="absolute top-4 bottom-4 -left-px w-2 rounded-full bg-(--text-color-primary) forced-colors:bg-[Highlight]"
                     />
                   )}
                   <a

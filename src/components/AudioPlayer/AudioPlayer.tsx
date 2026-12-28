@@ -52,7 +52,7 @@ export function MediaSeekBar({
         {() => (
           <>
             <div
-              className={`h-4 w-full overflow-hidden rounded-full ${inv ? 'bg-(--noda-neutral-50)/32' : 'bg-(--border-color-primary)'}`}
+              className={`h-4 w-full overflow-hidden rounded-full ${inv ? 'bg-(--noda-neutral-50)/32' : 'bg-(--border-color-primary) forced-colors:bg-[Canvas] forced-edge'}`}
             >
               <div className={`h-full ${inv ? 'bg-(--noda-neutral-50)' : 'bg-accent'}`} style={{ width: pct }} />
             </div>

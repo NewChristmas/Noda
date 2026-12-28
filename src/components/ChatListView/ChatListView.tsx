@@ -101,7 +101,7 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
           'data-[variant=default]:rounded-(--shape-chat-list-view-item-container-default) data-[variant=default]:px-12 data-[variant=default]:py-8',
           'data-[variant=compact]:gap-x-8 data-[variant=compact]:rounded-(--shape-chat-list-view-item-container-compact) data-[variant=compact]:px-8 data-[variant=compact]:py-8',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-hovered:bg-state-hover data-pressed:bg-state-pressed data-active:bg-state-selected data-focus-visible:focus-ring',
+          'data-hovered:bg-state-hover data-pressed:bg-state-pressed data-active:bg-state-selected data-active:forced-highlight data-focus-visible:focus-ring',
           className,
         )}
       >

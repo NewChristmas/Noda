@@ -44,12 +44,28 @@ export default mergeConfig(
           test: {
             name: 'touch',
             include: ['src/**/*.touch.test.tsx'],
-            setupFiles: ['.storybook/touch.setup.ts'],
+            setupFiles: ['.storybook/stories.setup.ts'],
             browser: {
               enabled: true,
               headless: true,
               provider: playwright({ contextOptions: { hasTouch: true, isMobile: true } }),
               instances: [{ browser: 'chromium', viewport: { width: 390, height: 844 } }],
+            },
+          },
+        },
+        // High contrast mode (Windows "Contrast themes"): what a control loses there, by its computed colors.
+        // Playwright's Firefox and WebKit don't imitate the mode, so Chromium only.
+        {
+          extends: true,
+          test: {
+            name: 'contrast',
+            include: ['src/**/*.contrast.test.tsx'],
+            setupFiles: ['.storybook/stories.setup.ts'],
+            browser: {
+              enabled: true,
+              headless: true,
+              provider: playwright({ contextOptions: { forcedColors: 'active' } }),
+              instances: [{ browser: 'chromium' }],
             },
           },
         },

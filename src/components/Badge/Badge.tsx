@@ -61,13 +61,13 @@ export function Badge({
     <span
       {...props}
       className={cx(
-        'inline-flex max-w-full shrink-0 items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
+        'inline-flex max-w-full shrink-0 forced-edge items-center justify-center gap-4 whitespace-nowrap rounded-(--shape-badge-container) text-c2',
         colors[variant][color],
         sizes[size],
         className,
       )}
     >
-      {dot && <span className="size-6 shrink-0 rounded-full bg-current" aria-hidden />}
+      {dot && <span className="size-6 shrink-0 rounded-full bg-current forced-color-adjust-none" aria-hidden />}
       {startContent}
       {ellipsis(children)}
     </span>

@@ -42,7 +42,7 @@ export interface AddonProps {
 }
 
 const heights: Record<InputSize, string> = { sm: 'text-p2', md: 'text-p2', lg: 'text-p1' };
-const inset = 'focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)]';
+const inset = 'focus-visible:focus-ring-inset';
 
 /** The attached part of an Input Group. Use InputGroup.Prefix or InputGroup.Suffix. */
 export function InputGroupAddon({
@@ -65,7 +65,7 @@ export function InputGroupAddon({
         {...aria}
         isDisabled={isDisabled}
         onPress={onPress}
-        className={`${base} cursor-default bg-accent font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed data-focus-visible:shadow-[inset_0_0_0_2px_var(--border-color-focus)] data-disabled:bg-state-disabled data-disabled:text-disabled`}
+        className={`${base} cursor-default bg-accent font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed data-focus-visible:focus-ring-inset data-disabled:bg-state-disabled data-disabled:text-disabled`}
       >
         {children}
       </Button>
