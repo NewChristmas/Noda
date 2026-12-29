@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import type { SortDescriptor } from 'react-aria-components';
 import { DownloadSimple, ShareNetwork, Trash } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
@@ -556,17 +556,20 @@ export const NarrowList: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const row = within(await canvas.findByRole('row', { name: /coffee/i }));
     const middle = (el: Element) => {
       const { top, height } = el.getBoundingClientRect();
       return top + height / 2;
     };
-    // The checkbox stands next to the title, and every value ends at the same edge.
-    const box = row.getByRole('checkbox').closest('label')!;
-    await expect(Math.abs(middle(box) - middle(row.getByText('CL')))).toBeLessThan(4);
-    const ends = ['Food & drink', '$12.40'].map((text) =>
-      Math.round(row.getByText(text).getBoundingClientRect().right),
-    );
-    await expect(ends[0]).toBe(ends[1]);
+    // The grid starts as a table and becomes a list once its width is measured, which gives it new rows.
+    await waitFor(() => {
+      const row = within(canvas.getByRole('row', { name: /coffee/i }));
+      // The checkbox stands next to the title, and every value ends at the same edge.
+      const box = row.getByRole('checkbox').closest('label')!;
+      expect(Math.abs(middle(box) - middle(row.getByText('CL')))).toBeLessThan(4);
+      const ends = ['Food & drink', '$12.40'].map((text) =>
+        Math.round(row.getByText(text).getBoundingClientRect().right),
+      );
+      expect(ends[0]).toBe(ends[1]);
+    });
   },
 };
