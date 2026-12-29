@@ -22,13 +22,6 @@ const meta = {
     slidesPerView: { control: { type: 'number', step: 0.1 } },
     children: { control: false },
   },
-  decorators: [
-    (Story) => (
-      <div className="w-560 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Carousel>;
 export default meta;
@@ -36,8 +29,10 @@ type Story = StoryObj<typeof meta>;
 
 const cards = offers.map(([title, text]) => (
   <Card key={title} className="h-full">
-    <Image src={placeholder} alt="" aspectRatio="16/9" radius="0" />
-    <Card.Body className="p-12">
+    <Card.Media>
+      <Image src={placeholder} alt="" aspectRatio="16/9" radius="0" />
+    </Card.Media>
+    <Card.Body>
       <Card.Header title={title} description={text} />
     </Card.Body>
   </Card>

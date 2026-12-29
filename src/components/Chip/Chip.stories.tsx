@@ -37,14 +37,16 @@ export const Playground: Story = {};
 
 export const AllColors: Story = {
   render: () => (
-    <div className="grid grid-cols-[repeat(3,auto)] justify-start gap-12">
-      {colors.flatMap((color) =>
-        (['soft', 'outline', 'solid'] as ChipVariant[]).map((variant) => (
-          <Chip key={color + variant} color={color} variant={variant}>
-            {color}
-          </Chip>
-        )),
-      )}
+    <div className="flex max-w-440 flex-col gap-24">
+      {(['soft', 'outline', 'solid'] as ChipVariant[]).map((variant) => (
+        <div key={variant} className="flex flex-wrap gap-8">
+          {colors.map((color) => (
+            <Chip key={color} color={color} variant={variant}>
+              {color}
+            </Chip>
+          ))}
+        </div>
+      ))}
     </div>
   ),
 };
