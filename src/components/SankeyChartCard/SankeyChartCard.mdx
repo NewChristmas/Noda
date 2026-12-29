@@ -20,11 +20,13 @@ import { SankeyChartCard } from './SankeyChartCard';
 
 <Section title="Properties" description="Figma properties and their code names.">
 
-Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`. State → `active` (id of the highlighted source, controlled; `defaultActive` and `onActiveChange` for the rest). Axis labels → `axisLabels` (texts in `sourceAxisLabel` and `targetAxisLabel`). Data: `sources`, `targets` and `links`; bar heights follow the sum of each node's flows.
+Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `delta`, Range → `range` / `ranges`. State → `active` (id of the highlighted source or target, controlled; `defaultActive` and `onActiveChange` for the rest). Axis labels → `axisLabels` (texts in `sourceAxisLabel` and `targetAxisLabel`). Data: `sources`, `targets` and `links`; bar heights follow the sum of each node's flows. `formatValue` writes the sum of a target or a flow in the header, for example `${v}h`.
 
 <Controls of={Stories.Playground} />
 
 <Frame of={Stories.Hover} caption="State hover: the Focus flows stay, the other sources fade, the header shows Focus." />
+
+<Frame of={Stories.HoverTarget} caption="A target: every flow that comes to it, and their sum in the header." />
 
 <Frame of={Stories.NoAxisLabels} caption="Without axis labels." />
 
@@ -34,8 +36,8 @@ Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `del
 
 <Anatomy
   parts={[
-    { part: 'svg', name: 'Flows', text: 'Source colour at 30% opacity; 50% for the active source, 6% for the rest.' },
-    { part: 'button', name: 'Source', text: 'Bar and label; hover or focus highlights it.', side: 'left' },
+    { part: 'svg', name: 'Flows', text: 'Source colour at 30% opacity; 50% for the highlighted ones, 6% for the rest. A flow can be pointed at on its own.' },
+    { part: 'button', name: 'Source', text: 'Bar and label; hover or focus highlights it, a press keeps it. Targets work the same way.', side: 'left' },
   ]}
 >
   <div className="p-24"><SankeyChartCard {...Stories.default.args} axisLabels={false} className="w-480" /></div>
@@ -46,8 +48,8 @@ Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `del
   ['Source bar', ['chart/series-1…6', 'sankey-chart-card/node'], '8 px wide, 12 px between bars'],
   ['Target bar', ['icon/tertiary', 'sankey-chart-card/node'], '8 px wide, 8 px between bars'],
   ['Flow', 'chart/series-1…6', 'Bézier band; opacity 0.3, active 0.5, others 0.06'],
-  ['Source label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and value, right aligned; others 40% when a source is active'],
-  ['Target label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and share'],
+  ['Source label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and value, right aligned; 40% when not related to what is highlighted'],
+  ['Target label', ['text/primary', 'text/tertiary'], 'Paragraph/P3; name and share; dims like the source label'],
   ['Axis labels', 'text/tertiary', 'Paragraph/P3'],
 ]} />
 
@@ -75,7 +77,8 @@ Header: Title → `title`, Value → `headline`, Unit → `unit`, Trend → `del
 
 - The card is a group named by its title; the chart itself is hidden from assistive technology.
 - A hidden list names every flow (`formatLink`), so no value depends on colour or geometry.
-- Each source is a button: Tab moves between sources, focus highlights it, and the headline (a polite live region) announces it.
+- Each source and target is a toggle button: Tab moves between them, focus highlights, Enter or Space keeps the highlight and Escape removes it. The headline (a polite live region) announces the value.
+- Flows react to a mouse and a finger only; the hidden list has the same values.
 - Motion is limited to opacity and respects reduced motion.
 
 </Section>

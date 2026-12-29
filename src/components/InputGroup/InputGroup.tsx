@@ -45,7 +45,7 @@ export interface AddonProps {
   children?: ReactNode;
 }
 
-const heights: Record<InputSize, string> = { sm: 'text-p2', md: 'text-p2', lg: 'text-p1' };
+const heights: Record<InputSize, string> = { sm: 'text-p3', md: 'text-p2', lg: 'text-p1' };
 // An icon is as far from the sides as from the top and the bottom.
 const iconPadding: Record<InputSize, string> = { sm: 'px-7', md: 'px-9', lg: 'px-13' };
 // The 16 px caret of a select, the same way: its place and the room it takes.
@@ -134,7 +134,7 @@ export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | '
 }
 
 const sizes: Record<InputSize, string> = {
-  sm: '[--field-scale:0.75] h-32 text-p2 [&_svg]:size-16',
+  sm: '[--field-scale:0.75] h-32 text-p3 [&_svg]:size-16',
   md: 'h-40 text-p2 [&_svg]:size-20',
   lg: 'h-48 text-p1 [&_svg]:size-20',
 };

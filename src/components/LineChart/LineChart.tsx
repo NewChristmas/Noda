@@ -172,7 +172,7 @@ export function Sparkline({
             <YAxis hide domain={domain} />
             <Area
               dataKey="v"
-              type="linear"
+              type="monotone"
               stroke={color}
               strokeWidth={2}
               strokeLinecap="round"
@@ -187,7 +187,7 @@ export function Sparkline({
             <YAxis hide domain={domain} />
             <Line
               dataKey="v"
-              type="linear"
+              type="monotone"
               stroke={color}
               strokeWidth={2}
               strokeLinecap="round"

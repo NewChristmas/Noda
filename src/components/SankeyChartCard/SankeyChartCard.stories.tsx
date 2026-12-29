@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import { SankeyChartCard } from './SankeyChartCard';
 
 const sources = [
@@ -55,14 +55,16 @@ const meta = {
     axisLabels: true,
     sourceAxisLabel: 'Tracked time',
     targetAxisLabel: 'Share of tracked time',
+    formatValue: (v) => `${v}h`,
   },
   argTypes: {
     sources: { control: 'object' },
     targets: { control: 'object' },
     links: { control: 'object' },
     ranges: { control: 'object' },
-    active: { control: 'select', options: [null, ...sources.map((s) => s.id)] },
+    active: { control: 'select', options: [null, ...[...sources, ...targets].map((n) => n.id)] },
     axisLabels: { control: 'boolean' },
+    formatValue: { control: false },
   },
   parameters: { layout: 'padded', docs: { story: { inline: false, iframeHeight: 520 } } },
 } satisfies Meta<typeof SankeyChartCard>;
@@ -71,6 +73,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Hover: Story = { args: { active: 'focus' } };
+export const HoverTarget: Story = { args: { active: 'browsing' } };
 export const NoAxisLabels: Story = { args: { axisLabels: false } };
 
 /** Compact preview for the docs hero. */
@@ -79,14 +82,63 @@ export const Preview: Story = {
   render: (args) => <SankeyChartCard {...args} className="w-392" />,
 };
 
-/** Test-only: hovering a source follows its flows. */
+const header = (canvasElement: HTMLElement) => canvasElement.querySelector('[aria-live]')!.parentElement!;
+/** Moves the pointer to a place in the plot, in shares of its width and height. */
+const point = (canvasElement: HTMLElement, x: number, y: number) => {
+  const plot = canvasElement.querySelector('svg[preserveAspectRatio]')!;
+  const box = plot.getBoundingClientRect();
+  const at = { clientX: box.left + box.width * x, clientY: box.top + box.height * y };
+  fireEvent.pointerMove(plot, at);
+  return { plot, at };
+};
+
+/** Test-only: a source, a target and a single flow highlight at once, from every side of the chart. */
 export const HoverInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
+    const text = header(canvasElement);
     await userEvent.hover(c.getByRole('button', { name: /Meetings/ }));
-    await expect(c.getByText('18h', { selector: '[aria-live] span' })).toBeInTheDocument();
-    await userEvent.unhover(c.getByRole('button', { name: /Meetings/ }));
-    await expect(c.getByText('86h')).toBeInTheDocument();
+    await expect(text).toHaveTextContent('Meetings18h');
+    await userEvent.hover(c.getByRole('button', { name: /Browsing/ }));
+    await expect(text).toHaveTextContent('Browsing19h');
+    point(canvasElement, 0.5, 0.05);
+    await waitFor(() => expect(text).toHaveTextContent('Focus → Browsing10h'));
+    // The thin flow is under a wide one here: the closest middle wins.
+    point(canvasElement, 0.97, 0.845);
+    await waitFor(() => expect(text).toHaveTextContent('Learning → Video calls3h'));
+    await userEvent.unhover(c.getByRole('button', { name: /Browsing/ }));
+    fireEvent.pointerLeave(canvasElement.querySelector('svg[preserveAspectRatio]')!.parentElement!);
+    await waitFor(() => expect(text).toHaveTextContent('Tracked time86h'));
+  },
+};
+
+/** Test-only: a press keeps the highlight, the second press or Escape removes it. */
+export const PressInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const text = header(canvasElement);
+    const admin = c.getByRole('button', { name: /Admin/ });
+    await userEvent.click(admin);
+    await userEvent.unhover(admin);
+    await expect(admin).toHaveAttribute('aria-pressed', 'true');
+    await expect(text).toHaveTextContent('Admin14h');
+    // Pointing at another one shows it for a while.
+    const email = c.getByRole('button', { name: /Email/ });
+    await userEvent.hover(email);
+    await expect(text).toHaveTextContent('Email7h');
+    await userEvent.unhover(email);
+    await expect(text).toHaveTextContent('Admin14h');
+    await userEvent.click(admin);
+    await userEvent.unhover(admin);
+    await expect(text).toHaveTextContent('Tracked time86h');
+    const { plot, at } = point(canvasElement, 0.5, 0.05);
+    fireEvent.click(plot, at);
+    fireEvent.pointerLeave(plot.parentElement!);
+    await waitFor(() => expect(text).toHaveTextContent('Focus → Browsing10h'));
+    await userEvent.tab();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(text).toHaveTextContent('Tracked time86h'));
   },
 };

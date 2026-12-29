@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PieChart } from './PieChart';
 
-const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
+const usd = (v: number) => `$${new Intl.NumberFormat('en-US').format(v)}`;
 const data = [
   { name: 'Groceries', value: 47300 },
   { name: 'Cafes', value: 29880 },
@@ -22,8 +22,8 @@ const meta = {
   component: PieChart,
   args: {
     data,
-    label: 'Spending by category: groceries are the largest share at 38% of 124 500 ₽.',
-    valueFormatter: rub,
+    label: 'Spending by category: groceries are the largest share at 38% of $124,500.',
+    valueFormatter: usd,
     shareOf: 'spending',
     legend: true,
     innerRadius: 0,
@@ -41,16 +41,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const Donut: Story = { args: { innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent' } };
+export const Donut: Story = { args: { innerRadius: '62%', centerValue: '$124,500', centerLabel: 'Spent' } };
 
-export const NestedDonut: Story = { args: { nested: lastMonth, centerValue: '124.5K', centerLabel: 'Spent' } };
+export const NestedDonut: Story = { args: { nested: lastMonth, centerValue: '$124.5K', centerLabel: 'Spent' } };
 
 export const Hover: Story = { args: { activeIndex: 0 } };
 
 export const DonutHover: Story = {
-  args: { innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent', activeIndex: 0 },
+  args: { innerRadius: '62%', centerValue: '$124,500', centerLabel: 'Spent', activeIndex: 0 },
 };
 
 export const NoLegend: Story = {
-  args: { legend: false, innerRadius: '62%', centerValue: '124 500 ₽', centerLabel: 'Spent' },
+  args: { legend: false, innerRadius: '62%', centerValue: '$124,500', centerLabel: 'Spent' },
 };

@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Eye, EyeSlash } from 'lucevias';
+import { smoothPath } from '../../utils/smoothPath';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { IconButton } from '../IconButton/IconButton';
 import { NumberValue } from '../NumberValue/NumberValue';
@@ -68,7 +69,7 @@ function Sparkline({ data, tone }: { data: number[]; tone: BalanceCardTone }) {
     pad = 6;
   if (data.length < 2) return null;
   const pts = points(data, w, h, pad);
-  const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const d = smoothPath(pts);
   const [ex, ey] = pts[pts.length - 1];
   // Another account or period: the line bends into its new shape. A different number of points cannot bend, so it is drawn anew.
   const bend = { duration: reduce ? 0 : 0.5, ease: [0.2, 0, 0, 1] } as const;

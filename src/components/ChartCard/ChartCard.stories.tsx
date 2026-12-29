@@ -1,11 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChartCard, ChartCardHeader, ChartCardTile, ChartCardTiles } from './ChartCard';
+import { BarChart } from '../BarChart/BarChart';
+import { LineChart } from '../LineChart/LineChart';
+import { Surface } from '../Surface/Surface';
+import { ChartCard, ChartCardTile, ChartCardTiles, type ChartCardTileProps } from './ChartCard';
 
+const weeks = [512, 548, 530, 575, 602, 588, 631, 660, 645, 690, 718, 742].map((revenue, i) => ({
+  x: `W${i + 1}`,
+  revenue,
+}));
 const ranges = ['This quarter', 'This month', 'This year'];
 const tiles = [
-  { label: 'Starter · avg', value: '270' },
-  { label: 'Team · avg', value: '412' },
-  { label: 'Business · avg', value: '655' },
+  { label: 'Starter · avg', value: '$270' },
+  { label: 'Team · avg', value: '$412' },
+  { label: 'Business · avg', value: '$655' },
 ];
 
 const meta = {
@@ -13,7 +20,7 @@ const meta = {
   component: ChartCard,
   args: {
     title: 'Revenue per account',
-    headline: '742',
+    headline: '$742',
     delta: '6.8%',
     deltaTrend: 'up',
     ranges,
@@ -27,12 +34,12 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="min-h-240 w-480 max-w-full">
+      <div className="w-480 max-w-full">
         <Story />
       </div>
     ),
   ],
-  parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
+  parameters: { docs: { story: { inline: false, iframeHeight: 400 } } },
 } satisfies Meta<typeof ChartCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -40,24 +47,70 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <ChartCard {...args}>
-      <div aria-hidden className="grid h-120 place-items-center rounded-12 bg-primary text-p3 text-tertiary">
-        Chart body
-      </div>
+      <BarChart
+        data={weeks}
+        series={[{ key: 'revenue', name: 'Revenue' }]}
+        label="Revenue per account grew from $512 in the first week of the quarter to $742 in the last one."
+        height={160}
+        legend={false}
+        valueFormatter={(v) => `$${v}`}
+      />
       <ChartCardTiles tiles={tiles} />
     </ChartCard>
   ),
 };
 
-/** Compact header for the docs hero. */
-export const Preview: Story = { render: (args) => <ChartCardHeader {...args} title="Revenue per account" /> };
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const steps = [7820, 8460, 7950, 9120, 8740, 9680, 7247].map((value, i) => ({ x: days[i], steps: value }));
 
-export const WithUnit: Story = { args: { headline: '8,431', unit: 'total steps' }, render: Preview.render };
+/** Card with a header and a chart, for the docs hero. */
+export const Preview: Story = {
+  render: (args) => (
+    <ChartCard {...args}>
+      <LineChart
+        data={weeks}
+        series={[{ key: 'revenue', name: 'Revenue' }]}
+        label="Revenue per account grew from $512 in the first week of the quarter to $742 in the last one."
+        height={160}
+        legend={false}
+        valueFormatter={(v) => `$${v}`}
+      />
+    </ChartCard>
+  ),
+};
+
+export const WithUnit: Story = {
+  args: {
+    title: 'Daily steps',
+    headline: '8,431',
+    unit: 'steps a day',
+    ranges: ['This week', 'Last week'],
+    defaultRange: 'This week',
+  },
+  render: (args) => (
+    <ChartCard {...args}>
+      <BarChart
+        data={steps}
+        series={[{ key: 'steps', name: 'Steps' }]}
+        layout="single"
+        label="Steps by day of the week: from 7,247 on Sunday to 9,680 on Saturday."
+        height={160}
+        legend={false}
+        valueFormatter={(v) => v.toLocaleString('en-US')}
+      />
+    </ChartCard>
+  ),
+};
 export const NoTrend: Story = { args: { delta: undefined }, render: Preview.render };
 export const NoRange: Story = { args: { ranges: undefined, defaultRange: undefined }, render: Preview.render };
 export const TrendDown: Story = { args: { deltaTrend: 'down', delta: '2.1%' }, render: Preview.render };
 
-export const TileLabelFirst: Story = { render: () => <ChartCardTile label="Starter · avg" value="270" /> };
-export const TileValueFirst: Story = {
-  render: () => <ChartCardTile layout="value-first" label="Starter · avg" value="270" />,
-};
-export const TileNoSwatch: Story = { render: () => <ChartCardTile color={false} label="Starter · avg" value="270" /> };
+// A tile lies on the grey surface of a card.
+const tile = (props?: Partial<ChartCardTileProps>) => (
+  <Surface variant="secondary" className="w-240 p-16">
+    <ChartCardTile label="Starter · avg" value="$270" {...props} />
+  </Surface>
+);
+export const TileLabelFirst: Story = { render: () => tile() };
+export const TileValueFirst: Story = { render: () => tile({ layout: 'value-first' }) };
+export const TileNoSwatch: Story = { render: () => tile({ color: false }) };

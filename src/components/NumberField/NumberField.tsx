@@ -35,7 +35,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' 
 }
 
 const sizes: Record<InputSize, { h: string; text: string; icon: string }> = {
-  sm: { h: '[--field-scale:0.75] h-32', text: 'text-p2', icon: '[&_svg]:size-16' },
+  sm: { h: '[--field-scale:0.75] h-32', text: 'text-p3', icon: '[&_svg]:size-16' },
   md: { h: 'h-40', text: 'text-p2', icon: '[&_svg]:size-20' },
   lg: { h: 'h-48', text: 'text-p1', icon: '[&_svg]:size-20' },
 };
