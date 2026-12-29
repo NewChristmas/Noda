@@ -230,8 +230,7 @@ export const linkProps = (editor: Editor, active: Active) => ({
 
 // ---------------------------------------------------------------- Toolbar
 
-export const menuSurface =
-  'border border-secondary bg-overlay shadow-3 [&]:rounded-(--shape-rich-text-editor-bubble-menu-container)';
+export const menuSurface = 'bg-overlay shadow-3 [&]:rounded-(--shape-rich-text-editor-bubble-menu-container)';
 
 export const EditorCtx = createContext<Editor | null>(null);
 export const useEd = (editor?: Editor | null) => {

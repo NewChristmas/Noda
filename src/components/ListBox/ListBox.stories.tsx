@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { CreditCard, Bank } from 'lucevias';
 import { ListBox, ListBoxItem, ListBoxSection } from './ListBox';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 const meta = {
   title: 'Selection/List Box',
@@ -51,6 +51,19 @@ export const Playground: Story = {
 export const Multiple: Story = {
   args: { selectionMode: 'multiple', defaultSelectedKeys: ['visa', 'mir'] },
   render: (args) => <ListBox {...args}>{cards}</ListBox>,
+};
+
+/** Selected rows next to each other share one fill. */
+export const SelectedNeighbours: Story = {
+  args: { selectionMode: 'multiple', defaultSelectedKeys: ['visa', 'mir', 'deposit'] },
+  render: (args) => (
+    <ListBox {...args}>
+      <ListBoxItem id="visa">Visa ·· 4821</ListBoxItem>
+      <ListBoxItem id="mir">Mir ·· 0042</ListBoxItem>
+      <ListBoxItem id="savings">Savings account</ListBoxItem>
+      <ListBoxItem id="deposit">Deposit</ListBoxItem>
+    </ListBox>
+  ),
 };
 
 export const Small: Story = {
@@ -118,5 +131,28 @@ export const ListBoxInteraction: Story = {
     await expect(c.getByRole('option', { name: /Credit card/ })).toHaveAttribute('aria-disabled', 'true');
     await userEvent.keyboard('{ArrowUp}');
     await expect(c.getByRole('option', { name: /Mastercard/ })).toHaveFocus();
+  },
+};
+
+export const JoinedFill: Story = {
+  ...SelectedNeighbours,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const options = within(canvasElement).getAllByRole('option');
+    // Of every row: is its fill flat at the top, flat at the bottom, and does it reach the next row.
+    const shape = () =>
+      options.map((row) => {
+        const fill = getComputedStyle(row, '::before');
+        const flat = (radius: string) => (parseFloat(radius) === 0 ? 'flat' : 'round');
+        return `${flat(fill.borderTopLeftRadius)} ${flat(fill.borderBottomLeftRadius)} ${fill.bottom}`;
+      });
+    const alone = 'round round 0px';
+    await waitFor(() => expect(shape()).toEqual(['round flat -2px', 'flat round 0px', alone, alone]));
+    await userEvent.click(options[2]);
+    await waitFor(() =>
+      expect(shape()).toEqual(['round flat -2px', 'flat flat -2px', 'flat flat -2px', 'flat round 0px']),
+    );
+    await userEvent.click(options[1]);
+    await waitFor(() => expect(shape()).toEqual([alone, alone, 'round flat -2px', 'flat round 0px']));
   },
 };

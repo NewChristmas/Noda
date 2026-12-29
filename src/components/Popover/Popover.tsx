@@ -30,8 +30,18 @@ const motion =
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 ' +
   'data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom data-[placement=left]:origin-right data-[placement=right]:origin-left';
 
+// The arrow of a popover below its trigger, 24 x 8: it grows out of the surface in a curve and ends in a round tip.
+// Its last pixel lies under the surface, so no gap shows at the joint.
+const arrowPath = 'M0 7 C4.5 7 6.3 5.6 8.2 3.4 L9.9 1.4 C11 .1 13 .1 14.1 1.4 L15.8 3.4 C17.7 5.6 19.5 7 24 7 V8 H0 Z';
+const arrowTurn = {
+  bottom: undefined,
+  top: 'rotate(180 12 4)',
+  left: 'matrix(0 1 -1 0 8 0)',
+  right: 'matrix(0 1 1 0 0 0)',
+};
+
 /**
- * The popover surface without any dialog semantics: bg/primary (no stroke), shape token, Elevation/Level 3, arrow, motion.
+ * The popover surface without any dialog semantics: bg/overlay (no stroke in either theme), shape token, Elevation/Level 3, arrow, motion.
  * Reuse it for Menu, Dropdown, Hover Card, Popconfirm: `<PopoverSurface><Menu/></PopoverSurface>`.
  */
 export function PopoverSurface({
@@ -46,12 +56,14 @@ export function PopoverSurface({
   return (
     <AriaPopover
       data-surface="overlay"
+      // Keeps the arrow off the rounded corners.
+      arrowBoundaryOffset={arrow ? 20 : undefined}
       {...props}
       placement={placement === 'none' ? 'bottom' : placement}
       offset={offset ?? (arrow ? 12 : 8)}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'box-content max-w-[min(360px,calc(100vw-24px))] rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
+          'box-content max-w-[min(360px,calc(100vw-24px))] rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none',
           motion,
           cn,
         ),
@@ -62,28 +74,18 @@ export function PopoverSurface({
           {arrow && (
             <OverlayArrow className="block">
               {({ placement: side }) => {
-                // The arrow points away from the surface; left/right need a 6 x 12 box (a rotated 12 x 6 one leaves a 12 x 6 layout box and drifts off the edge).
-                const horizontal = side === 'left' || side === 'right';
-                const d = {
-                  top: 'M0 0 L6 6 L12 0',
-                  bottom: 'M0 6 L6 0 L12 6',
-                  left: 'M0 0 L6 6 L0 12',
-                  right: 'M6 0 L0 6 L6 12',
-                }[side === 'center' || !side ? 'bottom' : side];
+                // Left and right need a box turned on its side: a rotated one would keep its old size and drift off the edge.
+                const at = side === 'center' || !side ? 'bottom' : side;
+                const turned = at === 'left' || at === 'right';
                 return (
                   <svg
-                    viewBox={horizontal ? '0 0 6 12' : '0 0 12 6'}
-                    width={horizontal ? 6 : 12}
-                    height={horizontal ? 12 : 6}
-                    // In dark the surface has a hairline: the arrow continues it on its two sides and overlaps the surface by 1 px, so the joint has no line.
-                    className="block overflow-visible fill-(--background-color-overlay) dark:stroke-(--border-color-secondary) dark:[stroke-width:1px]"
-                    style={{
-                      translate: { top: '0 -1px', bottom: '0 1px', left: '-1px 0', right: '1px 0' }[
-                        side === 'center' || !side ? 'bottom' : side
-                      ],
-                    }}
+                    viewBox={turned ? '0 0 8 24' : '0 0 24 8'}
+                    width={turned ? 8 : 24}
+                    height={turned ? 24 : 8}
+                    className="block overflow-visible fill-(--background-color-overlay)"
+                    style={{ translate: { top: '0 -1px', bottom: '0 1px', left: '-1px 0', right: '1px 0' }[at] }}
                   >
-                    <path d={d} />
+                    <path d={arrowPath} transform={arrowTurn[at]} />
                   </svg>
                 );
               }}

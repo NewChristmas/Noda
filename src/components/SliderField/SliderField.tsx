@@ -18,8 +18,8 @@ export interface SliderFieldProps extends Omit<AriaSliderProps<number>, 'childre
   unit?: ReactNode;
   size?: SliderFieldSize;
   /**
-   * Tick marks along the bottom edge. `true` puts one at every step (or every 5% when there are more than 40 steps);
-   * a number sets how many ticks to draw, ends included.
+   * Tick marks across the middle of the field. `true` puts one at every step (or every 5% when there are more than
+   * 40 steps); a number sets how many positions to mark, ends included. The value still moves by `step`.
    */
   ticks?: boolean | number;
   /**
@@ -64,14 +64,15 @@ export function SliderField({
   const s = sizes[size];
   const notches = detents && detents >= 2 ? Math.round(detents) : 0;
   const step = notches ? (maxValue - minValue) / (notches - 1) : stepProp;
-  // Notches stay clear of the label and the value: measure where the text ends and starts.
+  const marks = notches || (ticks ? tickCount(ticks, minValue, maxValue, step) : 0);
+  // Marks stay clear of the label and the value: measure where the text ends and starts.
   const trackRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const valueRef = useRef<HTMLSpanElement>(null);
   const [clear, setClear] = useState({ from: 0, to: Infinity });
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!notches || !track) return;
+    if (!marks || !track) return;
     const measure = () => {
       const box = track.getBoundingClientRect();
       const from = labelRef.current ? labelRef.current.getBoundingClientRect().right - box.left + 8 : 0;
@@ -84,7 +85,7 @@ export function SliderField({
     if (labelRef.current) ro.observe(labelRef.current);
     if (valueRef.current) ro.observe(valueRef.current);
     return () => ro.disconnect();
-  }, [notches]);
+  }, [marks]);
   return (
     <AriaSlider
       {...props}
@@ -96,7 +97,6 @@ export function SliderField({
     >
       {({ state }) => {
         const p = state.getThumbPercent(0);
-        const count = ticks ? tickCount(ticks, minValue, maxValue, step) : 0;
         return (
           <SliderTrack
             ref={trackRef}
@@ -106,7 +106,6 @@ export function SliderField({
                 'transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
                 'has-data-focus-visible:focus-ring',
                 isDisabled ? 'cursor-default bg-state-disabled! opacity-50' : '',
-                count ? 'pb-20' : '',
               )
             }
           >
@@ -116,13 +115,13 @@ export function SliderField({
               className={`pointer-events-none absolute inset-y-0 left-0 bg-state-selected ${notches ? 'transition-[width] duration-(--duration-fast) ease-standard motion-reduce:transition-none' : ''}`}
               style={{ width: `calc(${p} * (100% - var(--inset) * 2) + var(--inset) * 2)` }}
             />
-            {notches > 2 && (
+            {marks > 2 && (
               <div
                 aria-hidden
                 className={`pointer-events-none absolute top-0 inset-x-(--inset) flex items-center ${s.h}`}
               >
-                {Array.from({ length: notches - 2 }, (_, i) => {
-                  const f = (i + 1) / (notches - 1);
+                {Array.from({ length: marks - 2 }, (_, i) => {
+                  const f = (i + 1) / (marks - 1);
                   const x = s.inset + f * ((trackRef.current?.clientWidth ?? 0) - s.inset * 2);
                   return (
                     <span
@@ -132,17 +131,6 @@ export function SliderField({
                     />
                   );
                 })}
-              </div>
-            )}
-            {count > 0 && (
-              <div aria-hidden className="pointer-events-none absolute inset-x-(--inset) bottom-8 h-8">
-                {Array.from({ length: count }, (_, i) => (
-                  <span
-                    key={i}
-                    className="absolute top-0 h-full w-1 -translate-x-1/2 rounded-full bg-icon-secondary/40"
-                    style={{ left: `${(i / (count - 1)) * 100}%` }}
-                  />
-                ))}
               </div>
             )}
             <div

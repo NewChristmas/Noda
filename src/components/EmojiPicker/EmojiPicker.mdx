@@ -17,14 +17,14 @@ import { EmojiPicker } from './EmojiPicker';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="Shape tokens of the trigger, the panel and its parts; the panel has its own border and shadow.">
+<Section title="Tokens & specs" description="Shape tokens of the trigger, the panel and its parts; the panel has its own surface and shadow.">
 
 <TokenTable rows={[
-  ['Panel', ['bg/overlay', 'border/secondary', 'shape/emoji-picker/panel-container'], 'radius/24 in the default shape mode, like the popover; shadow Elevation/Level 3'],
+  ['Panel', ['bg/overlay', 'shape/emoji-picker/panel-container'], 'radius/24 in the default shape mode, like the popover; shadow Elevation/Level 3'],
   ['Search', 'shape/emoji-picker/panel-search', 'radius/16 in the default shape mode: the panel radius minus the 8 px padding'],
   ['Category tab', 'shape/emoji-picker/panel-category', 'radius/8 in the default shape mode'],
   ['Emoji cell', 'shape/emoji-picker/item-container', 'radius/8 in the default shape mode'],
-  ['Trigger', 'shape/emoji-picker/trigger-container', 'radius/8 in the default shape mode'],
+  ['Trigger', 'shape/icon-button/container', 'radius/16 in the default shape mode, the same as Icon Button'],
   ['Skin tone', 'shape/emoji-picker/skin-tone-container', 'radius/8 in the default shape mode'],
 ]} />
 
@@ -94,7 +94,7 @@ Pass `recent` to seed it with your own history.
 
 </Section>
 
-<Section title="Inline panel" description="`EmojiPicker.Panel` is the panel alone, with its own border and shadow, for a composer.">
+<Section title="Inline panel" description="`EmojiPicker.Panel` is the panel alone, with its own surface and shadow, for a composer.">
 
 Choosing an emoji does not close anything.
 
