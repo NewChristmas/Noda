@@ -122,7 +122,7 @@ export function SuggestionMenu({
   const emptyText = emptyTextProp === undefined ? t('common.noResults') : emptyTextProp;
   return (
     <div
-      className={`w-280 max-w-full border border-secondary bg-overlay p-4 shadow-3 [&]:rounded-(--shape-rich-text-editor-suggestion-menu-container) ${className}`}
+      className={`w-280 max-w-full bg-overlay p-4 shadow-3 [&]:rounded-(--shape-rich-text-editor-suggestion-menu-container) ${className}`}
     >
       {items.length === 0 ? (
         <p role="status" className="px-12 py-8 text-p2 text-secondary">

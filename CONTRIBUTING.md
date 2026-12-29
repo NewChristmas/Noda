@@ -134,7 +134,7 @@ Rules:
 
   Popovers, menus and tooltips built on React Aria get 100000 from it: don't set a layer on them. An overlay that is not built on it also needs `data-react-aria-top-layer`: without it an open dialog makes everything outside itself inert. A component whose parts go under its content (`-z-1`) also gets `isolate`.
 - **Themes and shapes** come from `data-theme` and `data-shape` on an ancestor. Components never read the theme in JavaScript.
-- **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. Selected states use `accent-muted`.
+- **Dark theme:** floating surfaces (modal, sheet, popover, toast) use `bg-overlay`, not `bg-primary`. A popup has no border or hairline in either theme: the fill and the shadow set it apart. Selected states use `accent-muted`.
 - **Quiet fills:** what lies on a surface (a control, a chip, a track) uses `bg-fill-secondary`, `bg-fill-tertiary`, `bg-fill-track` or `bg-fill-selected`, so it shows on a grey surface too. A container with a grey background sets `data-surface`.
 
 ## Accessibility

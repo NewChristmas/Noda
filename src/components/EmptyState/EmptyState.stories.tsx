@@ -103,9 +103,9 @@ export const CustomMedia: Story = {
 };
 
 export const Fullscreen: Story = {
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'centered' },
   render: () => (
-    <div className="flex h-667 w-375 flex-col border border-secondary">
+    <div className="flex h-667 w-375 max-w-full flex-col rounded-24 bg-secondary">
       <EmptyState
         variant="success"
         size="fullscreen"
