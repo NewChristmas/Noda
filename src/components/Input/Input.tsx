@@ -25,7 +25,7 @@ export const fieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-invalid:bg-field-danger data-disabled:bg-state-disabled',
   underlined:
     '[--field-button:24px]! [--edge-button:-2px] [--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };
@@ -39,7 +39,7 @@ export const buttonFieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-invalid:bg-field-danger data-disabled:bg-state-disabled',
   underlined:
     '[--field-button:24px]! [--edge-button:-2px] [--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };

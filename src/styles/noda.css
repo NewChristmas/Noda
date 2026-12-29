@@ -103,6 +103,10 @@
   box-shadow: inset 0 0 0 2px var(--border-color-focus);
   @apply forced-focus-inset;
 }
+@utility bg-field-danger {
+  /* A filled field with an error: a weak tint, so the value stays the loudest thing in the field. */
+  background-color: color-mix(in srgb, var(--border-color-status-danger) 10%, var(--background-color-primary));
+}
 @utility field-ring {
   box-shadow: inset 0 0 0 1px var(--ring);
   @apply forced-focus-inset;
