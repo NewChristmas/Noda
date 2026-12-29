@@ -17,7 +17,7 @@ export interface InputProps extends Omit<AriaInputProps, 'className' | 'size'> {
 
 /**
  * Shared by Input and TextArea. The Group carries the field chrome; invalid/disabled come from the parent field.
- * State priority: disabled > invalid > focus > hover. Hover never repaints a focused or invalid field.
+ * State priority: disabled > invalid > focus > read-only > hover. Hover never repaints a focused or invalid field.
  */
 export const fieldVariants: Record<InputVariant, string> = {
   // Rule 5: the border is always 1px; focus adds an inset 1px shadow in the same colour, so nothing shifts.
@@ -54,12 +54,21 @@ export const fieldOpen: Record<InputVariant, string> = {
   underlined: 'border-(--ring)! field-ring-underlined',
 };
 
+/**
+ * Read-only looks the same in every variant: no fill, a quiet border and the value in its usual colour, so it reads as
+ * text and not as a switched-off field. The parts that change the value (carets, steppers, Clear) are left out by the
+ * fields. The root carries `data-readonly`. In high contrast all borders have one colour, so there the border is dashed.
+ */
+const fieldReadOnly =
+  'group-data-readonly:not-data-disabled:bg-transparent! group-data-readonly:not-data-disabled:not-data-invalid:not-focus-within:border-secondary! group-data-readonly:not-data-disabled:forced-colors:border-dashed';
+
 export const fieldBase =
   // Focus and hover ease in; a field that turns invalid gives one short shake (none under reduced motion).
-  'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled';
+  'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled ' +
+  fieldReadOnly;
 
 export const fieldText =
-  'w-full min-w-0 bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled';
+  'w-full min-w-0 bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled group-data-readonly:placeholder:text-transparent';
 
 /** Field heights and paddings, shared by Select, Native Select and the other pickers. */
 export const fieldSizes: Record<InputSize, { box: string; inside: string; text: string; icon: string }> = {

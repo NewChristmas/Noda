@@ -8,9 +8,11 @@ import {
   fieldBase,
   fieldOpen,
   fieldSizes,
+  fieldVariants,
   type InputSize,
   type InputVariant,
 } from '../Input/Input';
+import { ReadOnlyField } from '../Input/ReadOnlyField';
 import { Label } from '../Label/Label';
 import { PopoverSurface } from '../Popover/Popover';
 import { cx } from '../../utils/cx';
@@ -49,6 +51,8 @@ export interface CascaderProps {
   expandTrigger?: 'hover' | 'click';
   isRequired?: boolean;
   isDisabled?: boolean;
+  /** Shows the value without the list. It stays focusable, unlike a disabled one. */
+  isReadOnly?: boolean;
   isInvalid?: boolean;
   className?: string;
 }
@@ -95,13 +99,16 @@ export function Cascader({
   expandTrigger = 'hover',
   isRequired,
   isDisabled,
+  isReadOnly,
   isInvalid,
   className,
 }: CascaderProps) {
   const t = useMessages();
   const placeholder = placeholderProp ?? t('common.select');
   const [path, setPath] = useControlled(value, defaultValue, onChange);
-  const [open, setOpen] = useControlled(isOpen, defaultOpen, onOpenChange);
+  const [isShown, setOpen] = useControlled(isOpen, defaultOpen, onOpenChange);
+  const locked = isReadOnly && !isDisabled;
+  const open = isShown && !locked;
   const [active, setActive] = useState<Key[]>(path);
   const trigger = useRef<HTMLButtonElement>(null);
   const cols = useRef<(HTMLDivElement | null)[]>([]);
@@ -149,45 +156,64 @@ export function Cascader({
 
   const columns = columnsFor(options, active);
 
+  const chrome = cx(
+    fieldBase,
+    'w-full items-center text-left',
+    variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+    h,
+    s.icon,
+    locked ? fieldVariants[variant] : buttonFieldVariants[variant],
+  );
+  const content = (
+    <span
+      className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}
+    >
+      {/* rtl puts the ellipsis at the start of a long path; bdi keeps the text itself left-to-right. */}
+      <bdi id={`${labelId}-value`}>{text || (locked ? '' : placeholder)}</bdi>
+    </span>
+  );
+
   return (
-    <div data-disabled={isDisabled || undefined} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <div
+      data-disabled={isDisabled || undefined}
+      data-readonly={locked || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label id={labelId} size={size === 'sm' ? 'sm' : 'md'} isRequired={isRequired}>
           {label}
         </Label>
       )}
-      <AriaButton
-        ref={trigger}
-        isDisabled={isDisabled}
-        aria-labelledby={label ? `${labelId} ${labelId}-value` : undefined}
-        aria-haspopup="tree"
-        aria-expanded={open}
-        data-invalid={isInvalid || undefined}
-        onPress={() => toggle(!open)}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowDown' && !open) {
-            e.preventDefault();
-            toggle(true);
-          }
-        }}
-        className={cx(
-          fieldBase,
-          'w-full cursor-default items-center text-left',
-          variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
-          h,
-          s.icon,
-          buttonFieldVariants[variant],
-          open && fieldOpen[variant],
-        )}
-      >
-        <span
-          className={`min-w-0 flex-1 truncate [direction:rtl] text-left ${s.text} ${text ? 'text-primary' : 'text-placeholder'} group-data-disabled:text-disabled`}
+      {locked ? (
+        <ReadOnlyField
+          aria-labelledby={label ? labelId : undefined}
+          aria-label={label ? undefined : t('common.options')}
+          isInvalid={isInvalid}
+          className={chrome}
         >
-          {/* rtl puts the ellipsis at the start of a long path; bdi keeps the text itself left-to-right. */}
-          <bdi id={`${labelId}-value`}>{text || placeholder}</bdi>
-        </span>
-        <CaretDown aria-hidden className="text-icon-primary! caret-turn" />
-      </AriaButton>
+          {content}
+        </ReadOnlyField>
+      ) : (
+        <AriaButton
+          ref={trigger}
+          isDisabled={isDisabled}
+          aria-labelledby={label ? `${labelId} ${labelId}-value` : undefined}
+          aria-haspopup="tree"
+          aria-expanded={open}
+          data-invalid={isInvalid || undefined}
+          onPress={() => toggle(!open)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown' && !open) {
+              e.preventDefault();
+              toggle(true);
+            }
+          }}
+          className={cx(chrome, 'cursor-default', open && fieldOpen[variant])}
+        >
+          {content}
+          <CaretDown aria-hidden className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn" />
+        </AriaButton>
+      )}
       {description && <HelperText size="sm">{description}</HelperText>}
       <FieldErrorContext.Provider
         value={{ isInvalid: !!isInvalid, validationErrors: [], validationDetails: {} as ValidityState }}

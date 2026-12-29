@@ -89,6 +89,7 @@ export function TextArea({
   const inside = Boolean(label) && labelPlacement === 'inside';
   const underlined = variant === 'underlined';
   const [length, setLength] = useState((props.value ?? props.defaultValue ?? '').length);
+  const showCount = Boolean(props.maxLength) && !props.isReadOnly;
   const count = props.value !== undefined ? props.value.length : length;
 
   return (
@@ -151,7 +152,7 @@ export function TextArea({
           </span>
         )}
       </Group>
-      {(description || errorMessage || props.maxLength) && (
+      {(description || errorMessage || showCount) && (
         <div className="flex gap-8">
           <div className="flex min-w-0 flex-1 flex-col">
             {description && <HelperText size="sm">{description}</HelperText>}
@@ -159,7 +160,7 @@ export function TextArea({
               {errorMessage}
             </HelperText>
           </div>
-          {props.maxLength && (
+          {showCount && (
             <span className="text-p3 text-secondary tabular-nums group-data-disabled:text-disabled">
               {count}/{props.maxLength}
             </span>

@@ -41,7 +41,7 @@ export const segmentRadius = {
 } as const satisfies Record<string, Record<string, string>>;
 
 const segment =
-  'inline-block px-1 tabular-nums outline-none caret-transparent data-[type=literal]:px-0 data-placeholder:text-placeholder data-disabled:text-disabled ' +
+  'inline-block px-1 tabular-nums outline-none caret-transparent data-[type=literal]:px-0 data-placeholder:text-placeholder data-disabled:text-disabled group-data-readonly:data-placeholder:not-data-focused:text-transparent ' +
   'data-focused:bg-accent data-focused:text-on-color';
 
 /** The segments of one date or time input (`slot` = "start" | "end" inside a range). Place inside `DateFieldBody`. */
@@ -75,7 +75,7 @@ export interface DateFieldChromeProps {
   variant?: InputVariant;
   /** Figma "Size": sm 32, md 40, lg 48. */
   size?: InputSize;
-  /** Figma "End icon". Default is the field's icon; pass `null` to hide it. */
+  /** Figma "End icon". Default is the field's icon, left out in a read-only field; pass `null` to hide it. */
   endContent?: ReactNode;
   className?: string;
 }
@@ -129,7 +129,9 @@ export function DateFieldBody({
         fieldVariants[variant],
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled">{inner}</div>
+      <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled group-data-readonly:has-data-placeholder:text-transparent">
+        {inner}
+      </div>
       {endContent}
     </Group>
   );
@@ -171,7 +173,7 @@ export function DateField<T extends DateValue>({
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
           {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
-          endContent={endContent === undefined ? <CalendarBlank aria-hidden /> : endContent}
+          endContent={endContent === undefined && !props.isReadOnly ? <CalendarBlank aria-hidden /> : endContent}
           fieldRadius="rounded-(--shape-date-field-field)"
           isRequired={props.isRequired}
           isInvalid={isInvalid}

@@ -31,6 +31,7 @@ export interface CheckboxIndicatorProps {
   isIndeterminate?: boolean;
   isHovered?: boolean;
   isDisabled?: boolean;
+  isReadOnly?: boolean;
   isInvalid?: boolean;
   isFocusVisible?: boolean;
 }
@@ -42,6 +43,7 @@ export function CheckboxIndicator({
   isIndeterminate,
   isHovered,
   isDisabled,
+  isReadOnly,
   isInvalid,
   isFocusVisible,
 }: CheckboxIndicatorProps) {
@@ -51,16 +53,22 @@ export function CheckboxIndicator({
     ? on
       ? 'border-transparent'
       : 'bg-state-disabled border-disabled'
-    : on
-      ? 'border-transparent'
-      : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
+    : isReadOnly
+      ? isInvalid
+        ? 'border-status-danger'
+        : 'border-secondary forced-colors:border-dashed'
+      : on
+        ? 'border-transparent'
+        : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
   const fill = isDisabled
     ? 'bg-fill-tertiary'
-    : isInvalid
-      ? 'bg-status-danger'
-      : isHovered
-        ? 'bg-state-accent-hover'
-        : 'bg-accent';
+    : isReadOnly
+      ? 'bg-transparent'
+      : isInvalid
+        ? 'bg-status-danger'
+        : isHovered
+          ? 'bg-state-accent-hover'
+          : 'bg-accent';
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>
       {/* Motion: the fill grows in from 70%, the check draws itself, the box shrinks to 95% while pressed. */}
@@ -78,7 +86,7 @@ export function CheckboxIndicator({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
-          className={`relative shrink-0 ${s.icon} ${isDisabled ? 'text-icon-disabled' : 'text-icon-on-color'}`}
+          className={`relative shrink-0 ${s.icon} ${isDisabled ? 'text-icon-disabled' : isReadOnly ? 'text-icon-primary' : 'text-icon-on-color'}`}
         >
           <path
             d="M5.6 10.4l2.9 2.5 5.9-5.8"
@@ -107,12 +115,12 @@ export function Checkbox({ size = 'md', description, errorMessage, className, ch
     >
       {composeRenderProps(
         children,
-        (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
+        (kids, { isSelected, isIndeterminate, isHovered, isDisabled, isReadOnly, isInvalid, isFocusVisible }) => {
           return (
             <>
               <CheckboxIndicator
                 size={size}
-                {...{ isSelected, isIndeterminate, isHovered, isDisabled, isInvalid, isFocusVisible }}
+                {...{ isSelected, isIndeterminate, isHovered, isDisabled, isReadOnly, isInvalid, isFocusVisible }}
               />
               {(kids || description || errorMessage) && (
                 <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>

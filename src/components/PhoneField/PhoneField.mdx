@@ -18,7 +18,7 @@ import * as Stories from './PhoneField.stories';
 
 <Section title="Properties" description="Figma properties and their code names.">
 
-Size → `size`, nested Input Group → `variant`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`. `_Country Select` Flag and Code → `country` (ISO: `RU`, `US`) with `onCountryChange`. Value → `value`: national digits only; `onChange(digits, e164)` also gives `+79121234567`. The placeholder is the country mask.
+Size → `size`, nested Input Group → `variant`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`. `_Country Select` Flag and Code → `country` (ISO: `RU`, `US`) with `onCountryChange`. Value → `value`: national digits only; `onChange(digits, e164)` also gives `+79121234567`. The placeholder is the country mask. `isReadOnly` shows the value without letting people change it, see [Read-only fields](?path=/docs/forms-form--docs).
 
 <Controls of={Stories.Playground} />
 

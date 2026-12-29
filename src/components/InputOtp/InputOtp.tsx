@@ -78,7 +78,7 @@ export function InputOtp({
       onChange={change}
       className={`group flex w-fit max-w-full flex-col gap-8 ${className ?? ''}`}
     >
-      {({ isInvalid, isDisabled }) => (
+      {({ isInvalid, isDisabled, isReadOnly }) => (
         <>
           {label && (
             <Label size={size === 'sm' ? 'sm' : 'md'} isRequired={props.isRequired}>
@@ -89,18 +89,20 @@ export function InputOtp({
             {Array.from({ length: maxLength }, (_, i) => {
               const isActive = focused && i === active && !isDisabled;
               const border = isDisabled
-                ? 'border border-disabled bg-state-disabled text-disabled'
+                ? 'border border-disabled bg-state-disabled text-disabled!'
                 : isInvalid
                   ? `border border-status-danger ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] forced-focus-inset' : ''}`
                   : isActive
                     ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)] forced-focus-inset'
-                    : 'border border-strong';
+                    : isReadOnly
+                      ? 'border border-secondary bg-transparent! forced-colors:border-dashed'
+                      : 'border border-strong';
               return (
                 <span key={i} className="contents">
                   {maxLength === 6 && i === 3 && (
                     <span
                       aria-hidden
-                      className="w-8 shrink-0 rounded-(--shape-input-otp-separator) border-t-2 border-strong"
+                      className="w-8 shrink-0 rounded-(--shape-input-otp-separator) border-t-2 border-strong group-data-readonly:border-secondary"
                     />
                   )}
                   <span aria-hidden className={`${slotBase} ${sizes[size]} ${border}`}>
@@ -110,7 +112,9 @@ export function InputOtp({
                         {value[i]}
                       </span>
                     )}
-                    {isActive && !value[i] && <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />}
+                    {isActive && !isReadOnly && !value[i] && (
+                      <span className="h-16 w-px bg-accent motion-safe:animate-pulse" />
+                    )}
                   </span>
                 </span>
               );
