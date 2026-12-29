@@ -36,17 +36,25 @@ export const Playground: Story = {};
 
 const copy: Record<AlertColor, string> = {
   default: 'Statement is ready',
-  accent: 'New feature',
+  accent: 'Payments by QR code are here',
   success: 'Transfer sent',
   warning: 'Limit almost reached',
   danger: 'Payment declined',
+};
+
+const details: Record<AlertColor, string> = {
+  default: 'The November statement is in Documents.',
+  accent: 'Scan a code in a shop and pay without a card.',
+  success: 'The money will arrive within a minute.',
+  warning: 'You have spent $2,850 of $3,000 this month.',
+  danger: 'There is not enough money on the card.',
 };
 
 export const Statuses: Story = {
   render: () => (
     <div className="flex flex-col gap-12">
       {(Object.keys(copy) as AlertColor[]).map((color) => (
-        <Alert key={color} color={color} title={copy[color]} description="Short explanation of what happened." />
+        <Alert key={color} color={color} title={copy[color]} description={details[color]} />
       ))}
     </div>
   ),
@@ -60,8 +68,8 @@ export const Variants: Story = {
           key={variant}
           color="accent"
           variant={variant}
-          title={variant}
-          description="Same message, three surfaces."
+          title="Payments by QR code are here"
+          description="Scan a code in a shop and pay without a card."
         />
       ))}
     </div>
@@ -87,7 +95,7 @@ export const WithActions: Story = {
 };
 
 export const Closable: Story = {
-  args: { color: 'success', title: 'Transfer sent', description: '12 500 ₽ was sent to Anna K.', isClosable: true },
+  args: { color: 'success', title: 'Transfer sent', description: '$125.00 was sent to Aleksey K.', isClosable: true },
 };
 
 export const Small: Story = {

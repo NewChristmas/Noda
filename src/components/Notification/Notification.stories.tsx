@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Notification.Anchor notification={<Notification {...args} />}>
-      <Avatar src={placeholder} name="Anna Kim" />
+      <Avatar src={placeholder} name="Aleksey Kolesnikov" />
     </Notification.Anchor>
   ),
 };
@@ -74,7 +74,7 @@ export const Anchored: Story = {
     <div className="flex gap-24 p-12">
       {placements.map((p) => (
         <Notification.Anchor key={p} placement={p} notification={<Notification color="danger">3</Notification>}>
-          <Avatar name="Anna Kim" color="blue" size={40} />
+          <Avatar name="Aleksey Kolesnikov" color="blue" size={40} />
         </Notification.Anchor>
       ))}
     </div>

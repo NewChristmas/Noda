@@ -4,7 +4,7 @@ import { Badge, type BadgeColor, type BadgeSize, type BadgeVariant } from './Bad
 const meta = {
   title: 'Data Display/Badge',
   component: Badge,
-  args: { children: 'Badge', variant: 'soft', color: 'default', size: 'md' },
+  args: { children: 'Paid', variant: 'soft', color: 'default', size: 'md' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['soft', 'solid', 'outline'] },
     color: { control: 'select', options: ['default', 'accent', 'info', 'success', 'warning', 'danger'] },
@@ -16,6 +16,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+const names: Record<BadgeColor, string> = {
+  default: 'Draft',
+  accent: 'New',
+  info: 'In review',
+  success: 'Paid',
+  warning: 'Due today',
+  danger: 'Overdue',
+};
+
 export const AllVariants: Story = {
   render: () => (
     <div className="grid grid-cols-[repeat(5,auto)] items-center justify-start gap-16">
@@ -23,7 +32,7 @@ export const AllVariants: Story = {
         (['sm', 'md'] as BadgeSize[]).flatMap((size) =>
           (['default', 'accent', 'info', 'success', 'warning', 'danger'] as BadgeColor[]).map((color) => (
             <Badge key={variant + size + color} variant={variant} size={size} color={color} dot>
-              Badge
+              {names[color]}
             </Badge>
           )),
         ),

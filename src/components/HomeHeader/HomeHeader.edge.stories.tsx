@@ -16,7 +16,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
     <Edge>
       <HomeHeader
         aria-label="Everything, long"
-        startContent={<Avatar name="Anna Kuznetsova" />}
+        startContent={<Avatar name="Aleksey Kolesnikov" />}
         search={<SearchField variant="glass" aria-label="Search the app" placeholder={long.label} />}
         actions={
           <>

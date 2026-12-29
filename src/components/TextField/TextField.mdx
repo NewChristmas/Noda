@@ -135,16 +135,16 @@ Use it in table cells, inline editing, toolbars and inside composite controls. B
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont
-  doExample={<div className="w-full max-w-240"><TextField label="Phone" placeholder="+7 900 000-00-00" /></div>}
+  doExample={<div className="w-full max-w-240"><TextField label="Phone" placeholder="+1 415 555 0132" /></div>}
   doText="Show a label and an example."
   dontExample={<div className="w-full max-w-240"><TextField aria-label="Phone" placeholder="Phone" /></div>}
   dontText="Don’t rely on the placeholder alone: it disappears when people start typing."
 />
 
 <DoDont
-  doExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="anna@mail" isInvalid errorMessage="Add the domain, for example anna@mail.com" /></div>}
+  doExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="aleksey@example" isInvalid errorMessage="Add the domain, for example aleksey@example.com" /></div>}
   doText="Say how to fix an error."
-  dontExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="anna@mail" isInvalid /></div>}
+  dontExample={<div className="w-full max-w-240"><TextField label="Email" defaultValue="aleksey@example" isInvalid /></div>}
   dontText="Don’t only paint the field red: colour alone does not explain the problem."
 />
 

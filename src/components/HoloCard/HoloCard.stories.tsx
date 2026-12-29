@@ -27,7 +27,7 @@ const grid =
 const meta2 = (
   <div className="absolute inset-0 z-2 flex flex-col p-32 text-center">
     <Diamond aria-hidden className="mx-auto size-24 opacity-70" />
-    <h3 className="mt-auto font-heading text-h5">Marcus Wong</h3>
+    <h3 className="mt-auto font-heading text-h5">Aleksey Kolesnikov</h3>
     <p className="mt-4 mb-auto text-p3 text-(--noda-neutral-300)">Lifetime member since 2026</p>
     <dl className="flex justify-between text-left text-c2">
       <div>
@@ -90,7 +90,7 @@ export const Credit: Story = {
         </div>
         <p className="text-h5 font-heading tabular-nums">4242 •••• •••• 0999</p>
         <div className="flex justify-between text-c2">
-          <span>Marcus Wong</span>
+          <span>Aleksey Kolesnikov</span>
           <span>09/29</span>
         </div>
       </div>

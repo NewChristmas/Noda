@@ -34,6 +34,51 @@ const items: FloatingTocItem[] = [
   { id: 'changelog', label: 'Changelog', isDisabled: true },
 ];
 
+const text: Record<string, string[]> = {
+  principles: [
+    'Every part of the system answers one question: what does the person want to do next?',
+    'We remove before we add. A screen with one clear action works better than a screen with five equal ones.',
+    'Words, colors and movement say the same thing. If they disagree, people stop trusting all three.',
+  ],
+  composability: [
+    'Small parts build big ones. A card knows nothing about the page, and a button knows nothing about the card.',
+    'A part takes the size of the place it stands in, so the same list works in a drawer and on a full page.',
+  ],
+  accessibility: [
+    'Every action works from the keyboard, and the focus is always visible.',
+    'Text keeps enough contrast in the light and the dark theme, and nothing is said with color alone.',
+  ],
+  start: [
+    'Start with one screen of your product, the one people open most often.',
+    'Replace its buttons and fields first, then the lists, and only after that the layout.',
+  ],
+  install: [
+    'Add the package and import its stylesheet once, at the root of the app.',
+    'Wrap the app in a locale provider if it speaks more than one language.',
+  ],
+  core: [
+    'Text, buttons, fields and lists cover most of a typical product.',
+    'Learn these four well: the rest of the library follows the same sizes, corners and states.',
+  ],
+  interactive: [
+    'An interactive part has five states: rest, hover, press, focus and disabled.',
+    'The press answers at once, even when the result takes a second to arrive.',
+  ],
+  buttons: [
+    'One primary button on a screen. It says what will happen: “Send $120”, not “OK”.',
+    'A dangerous action asks once more and names what will be lost.',
+  ],
+  forms: [
+    'Ask only for what you need now. Every extra field loses people on the way.',
+    'Show an error next to its field and say how to fix it.',
+  ],
+  theming: [
+    'Colors, corners and spacing come from tokens, so a new theme is a new set of values.',
+    'Check a theme on real screens: a palette that looks calm in a grid can shout in a list.',
+  ],
+  changelog: ['Every release lists what is new, what has changed and what to do about it.'],
+};
+
 /** A long page: the headings are the targets of the TOC. */
 const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof FloatingToc>> & { compact?: boolean }) => {
   const list = compact ? items.slice(0, 3) : items;
@@ -50,11 +95,8 @@ const Page = ({ compact, ...props }: Partial<React.ComponentProps<typeof Floatin
               {!compact && n % 3 === 0 && (
                 <img src={placeholder} alt="" className="h-160 w-full rounded-12 object-cover" />
               )}
-              {[0, 1, 2].slice(0, compact ? 1 : 3).map((p) => (
-                <p key={p}>
-                  Section {n + 1}, paragraph {p + 1}. The table of contents highlights the section that is in view while
-                  you scroll, and smooth scrolling is skipped when reduced motion is on.
-                </p>
+              {text[i.id].slice(0, compact ? 1 : undefined).map((p) => (
+                <p key={p}>{p}</p>
               ))}
             </section>
           ))}

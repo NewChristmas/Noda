@@ -23,7 +23,7 @@ import { Surface, type SurfaceVariant } from './Surface';
 const meta = {
   title: 'Layout/Surface',
   component: Surface,
-  args: { variant: 'default', children: 'Content goes here' },
+  args: { variant: 'default', children: 'Your next payment is on January 5' },
   argTypes: {
     variant: { control: 'select', options: ['default', 'secondary', 'tertiary', 'outline'] },
     as: { control: 'inline-radio', options: ['div', 'section', 'aside'] },
@@ -51,7 +51,7 @@ export const Nested: Story = {
   render: () => (
     <Surface variant="default">
       <Surface variant="secondary">
-        <Surface variant="tertiary">Three levels is the limit</Surface>
+        <Surface variant="tertiary">Rent, $980</Surface>
       </Surface>
     </Surface>
   ),
@@ -93,7 +93,7 @@ const smallParts = (
         0.4%
       </TrendChip>
       <Kbd>K</Kbd>
-      <Avatar name="Anna Kim" size={32} />
+      <Avatar name="Aleksey Kolesnikov" size={32} />
     </div>
     <SliderField label="Opacity" unit="%" defaultValue={40} />
     <Progress label="Upload" value={60} />

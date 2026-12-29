@@ -83,7 +83,7 @@ export const Playground: Story = {
 const open = (extra: Partial<Story['args']> = {}): Story => ({
   render: (args) => (
     <CommandTrigger defaultOpen>
-      <Button>Open</Button>
+      <Button>Search commands</Button>
       <Command {...args} {...extra}>
         {body}
       </Command>
@@ -97,7 +97,7 @@ export const Default: Story = open();
 export const Preview: Story = {
   render: (args) => (
     <CommandTrigger defaultOpen>
-      <Button>Open</Button>
+      <Button>Search commands</Button>
       <Command {...args} size="sm">
         <Command.Input />
         <Command.List>
@@ -119,7 +119,7 @@ export const Preview: Story = {
   parameters: { docs: { story: { inline: false, iframeHeight: 380 } } },
 };
 export const Searching: Story = open({ defaultInputValue: 'card' });
-export const Empty: Story = open({ defaultInputValue: 'zzz' });
+export const Empty: Story = open({ defaultInputValue: 'mortgage' });
 export const Small = open({ size: 'sm' as CommandSize });
 export const Large = open({ size: 'lg' as CommandSize });
 export const BlurBackdrop = open({ backdrop: 'blur' as CommandBackdrop });

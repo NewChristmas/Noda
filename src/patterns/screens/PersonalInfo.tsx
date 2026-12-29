@@ -11,8 +11,8 @@ import { toast, ToastRegion } from '../../components/Toast/Toast';
 import { AppScreen } from './parts';
 
 const start = {
-  name: 'Anna Kuznetsova',
-  email: 'anna@example.com',
+  name: 'Aleksey Kolesnikov',
+  email: 'aleksey@example.com',
   phone: '4155550142',
   birth: parseDate('1994-03-14') as CalendarDate | null,
   address: '12 Harbor Street, San Francisco',

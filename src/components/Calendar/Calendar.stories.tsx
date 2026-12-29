@@ -92,9 +92,10 @@ export const UnavailableDates: Story = {
 
 export const SundayStart: Story = { args: { firstDayOfWeek: 'sun', defaultValue: parseDate('2026-03-14') } };
 
-export const Russian: Story = {
+/** The locale sets the first day of the week: Monday in the United Kingdom, Sunday in the United States. */
+export const BritishLocale: Story = {
   render: (args) => (
-    <I18nProvider locale="ru-RU">
+    <I18nProvider locale="en-GB">
       <Calendar {...args} firstDayOfWeek={undefined} defaultValue={parseDate('2026-03-14')} />
     </I18nProvider>
   ),

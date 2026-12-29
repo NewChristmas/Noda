@@ -59,7 +59,7 @@ const content = (
 export const Playground: Story = {
   render: (args) => (
     <ModalTrigger>
-      <Button>Open modal</Button>
+      <Button>Close account</Button>
       <Modal {...args}>{content({ extra: true })}</Modal>
     </ModalTrigger>
   ),
@@ -68,7 +68,7 @@ export const Playground: Story = {
 const open = (size: ModalSize, opts?: Parameters<typeof content>[0]): Story => ({
   render: (args) => (
     <ModalTrigger defaultOpen>
-      <Button>Open modal</Button>
+      <Button>Close account</Button>
       <Modal {...args} size={size}>
         {content(opts)}
       </Modal>
@@ -88,7 +88,7 @@ export const ModalInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByRole('button', { name: 'Open modal' });
+    const trigger = within(canvasElement).getByRole('button', { name: 'Close account' });
     await userEvent.click(trigger);
     const dialog = await screen.findByRole('dialog');
     await expect(dialog).toHaveTextContent('Close the account?');
@@ -113,7 +113,7 @@ export const AboveStickyBarsInteraction: Story = {
   render: () => (
     <div>
       <ModalTrigger>
-        <Button>Open modal</Button>
+        <Button>Close account</Button>
         <Modal>
           <ModalHeader>Close the account?</ModalHeader>
         </Modal>
@@ -131,7 +131,7 @@ export const AboveStickyBarsInteraction: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const bar = canvas.getByRole('navigation');
-    await userEvent.click(canvas.getByRole('button', { name: 'Open modal' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Close account' }));
     await screen.findByRole('dialog');
     const { left, top, width, height } = bar.getBoundingClientRect();
     // `inert` hides the bar from hit testing, so compare the layers themselves.

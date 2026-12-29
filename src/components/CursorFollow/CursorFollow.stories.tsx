@@ -16,7 +16,7 @@ export const Playground: Story = {
       {...args}
       className="flex h-240 w-400 items-center justify-center rounded-16 bg-secondary text-p2 text-secondary"
     >
-      Move the pointer here
+      Trip to Iceland, 48 photos
     </CursorFollow>
   ),
 };
@@ -27,7 +27,7 @@ export const CustomFollower: Story = {
       follower={<span className="block rounded-full bg-accent px-12 py-4 text-c1 text-on-color">View</span>}
       className="flex h-240 w-400 items-center justify-center rounded-16 bg-secondary text-p2 text-secondary"
     >
-      A label instead of a dot
+      Kitchen project, 12 photos
     </CursorFollow>
   ),
 };

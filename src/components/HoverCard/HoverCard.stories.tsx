@@ -33,10 +33,10 @@ const linkClass =
 const profile = (
   <div className="flex flex-col gap-12">
     <div className="flex items-start gap-12">
-      <Avatar name="Anna Kuznetsova" size={48} />
+      <Avatar name="Aleksey Kolesnikov" size={48} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-p1 font-medium text-primary">Anna Kuznetsova</span>
-        <span className="text-p3 text-secondary">@anna.k</span>
+        <span className="text-p1 font-medium text-primary">Aleksey Kolesnikov</span>
+        <span className="text-p3 text-secondary">@aleksey.k</span>
       </div>
       <Button size="sm" variant="secondary">
         Follow
@@ -70,8 +70,8 @@ const link = (
 export const Playground: Story = {
   render: (args) => (
     <HoverCard>
-      <AriaLink href="#anna" className={linkClass}>
-        @anna.k
+      <AriaLink href="#aleksey" className={linkClass}>
+        @aleksey.k
       </AriaLink>
       <HoverCard.Content {...args}>{profile}</HoverCard.Content>
     </HoverCard>
@@ -90,18 +90,18 @@ const open = (content: React.ReactNode, label: string): Story => ({
   ),
 });
 
-export const Profile: Story = open(profile, '@anna.k');
+export const Profile: Story = open(profile, '@aleksey.k');
 export const LinkPreview: Story = open(link, 'perfectbank.ru');
-export const Top: Story = { ...open(profile, '@anna.k'), args: { placement: 'top' } };
-export const Left: Story = { ...open(profile, '@anna.k'), args: { placement: 'left' } };
-export const Right: Story = { ...open(profile, '@anna.k'), args: { placement: 'right' } };
-export const NoArrow: Story = { ...open(profile, '@anna.k'), args: { showArrow: false } };
+export const Top: Story = { ...open(profile, '@aleksey.k'), args: { placement: 'top' } };
+export const Left: Story = { ...open(profile, '@aleksey.k'), args: { placement: 'left' } };
+export const Right: Story = { ...open(profile, '@aleksey.k'), args: { placement: 'right' } };
+export const NoArrow: Story = { ...open(profile, '@aleksey.k'), args: { showArrow: false } };
 
 export const HoverCardInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    const link = within(canvasElement).getByRole('link', { name: '@anna.k' });
+    const link = within(canvasElement).getByRole('link', { name: '@aleksey.k' });
     // Keyboard focus opens the card after the delay; moving focus away closes it.
     await userEvent.tab();
     await expect(link).toHaveFocus();

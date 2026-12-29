@@ -37,7 +37,7 @@ export const StickyMainButton: Story = {
       }
     >
       <Island title="To">
-        <p className="px-16 pb-16 text-p1">Anna Kuznetsova · •• 4821</p>
+        <p className="px-16 pb-16 text-p1">Aleksey Kolesnikov · •• 4821</p>
       </Island>
       <Island title="Details">
         <dl className="grid grid-cols-[1fr_auto] gap-y-8 px-16 pb-16 text-p2">

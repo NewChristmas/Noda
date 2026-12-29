@@ -61,7 +61,7 @@ export const Sizes: Story = {
   ),
 };
 
-export const Removable: Story = { args: { children: 'anna@mail.com', onRemove: () => {} } };
+export const Removable: Story = { args: { children: 'aleksey@example.com', onRemove: () => {} } };
 export const Pressable: Story = { args: { children: 'Last 30 days', onPress: () => {} } };
 export const Disabled: Story = {
   args: { children: 'Disabled', onPress: () => {}, onRemove: () => {}, isDisabled: true },

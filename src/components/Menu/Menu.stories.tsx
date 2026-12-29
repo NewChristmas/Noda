@@ -66,7 +66,7 @@ export const Playground: Story = {
 const open = (render: (args: MenuProps<object>) => React.ReactNode, popoverProps = {}): Story => ({
   render: (args) => (
     <MenuTrigger defaultOpen>
-      <Button variant="secondary">Trigger</Button>
+      <Button variant="secondary">Card •• 4821</Button>
       <MenuPopover placement="bottom start" {...popoverProps}>
         {render(args)}
       </MenuPopover>

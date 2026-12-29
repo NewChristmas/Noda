@@ -45,7 +45,7 @@ export const LongFormWithError: Story = {
     >
       <Island title="Payee">
         <div className="flex flex-col gap-16 px-16 pt-8 pb-16">
-          <TextField label="Name" defaultValue="Anna Kuznetsova" />
+          <TextField label="Name" defaultValue="Aleksey Kolesnikov" />
           <TextField
             label="Account number"
             defaultValue="4081 7810"
@@ -136,7 +136,7 @@ function OtpScreen() {
       <div className="flex flex-col gap-24 px-16 pt-8">
         <div className="flex flex-col gap-8">
           <h1 className="m-0 font-heading text-h3">Enter the code</h1>
-          <p className="m-0 text-p1 text-secondary">We sent it by SMS to +7 912 ••• •• 47.</p>
+          <p className="m-0 text-p1 text-secondary">We sent it by SMS to +1 415 ••• •• 47.</p>
         </div>
         <InputOtp
           aria-label="Code from SMS"
@@ -175,7 +175,7 @@ function OtpScreen() {
             }
           >
             <ul className="m-0 flex list-disc flex-col gap-8 pl-20 text-p1">
-              <li>Check the number: +7 912 ••• •• 47. Wrong? Go back and change it.</li>
+              <li>Check the number: +1 415 ••• •• 47. Wrong? Go back and change it.</li>
               <li>SMS can take up to a minute. Check that the phone has signal.</li>
               <li>Still nothing after a resend? Ask for a call: a robot reads the code.</li>
             </ul>

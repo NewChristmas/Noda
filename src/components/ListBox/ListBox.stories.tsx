@@ -34,10 +34,10 @@ const cards = (
     <ListBoxItem id="mc" description="Travel" startContent={<CreditCard />}>
       Mastercard ·· 1190
     </ListBoxItem>
-    <ListBoxItem id="mir" description="Salary" startContent={<CreditCard />}>
-      Mir ·· 0042
+    <ListBoxItem id="amex" description="Salary" startContent={<CreditCard />}>
+      Amex ·· 0042
     </ListBoxItem>
-    <ListBoxItem id="credit" isDisabled description="Limit 150 000 ₽" startContent={<CreditCard />}>
+    <ListBoxItem id="credit" isDisabled description="Limit $1,500" startContent={<CreditCard />}>
       Credit card ·· 7712
     </ListBoxItem>
   </>
@@ -49,7 +49,7 @@ export const Playground: Story = {
 };
 
 export const Multiple: Story = {
-  args: { selectionMode: 'multiple', defaultSelectedKeys: ['visa', 'mir'] },
+  args: { selectionMode: 'multiple', defaultSelectedKeys: ['visa', 'amex'] },
   render: (args) => <ListBox {...args}>{cards}</ListBox>,
 };
 
@@ -69,7 +69,7 @@ export const Sections: Story = {
     <ListBox {...args}>
       <ListBoxSection title="Cards">
         <ListBoxItem id="visa">Visa ·· 4821</ListBoxItem>
-        <ListBoxItem id="mir">Mir ·· 0042</ListBoxItem>
+        <ListBoxItem id="amex">Amex ·· 0042</ListBoxItem>
       </ListBoxSection>
       <ListBoxSection title="Accounts">
         <ListBoxItem id="savings" startContent={<Bank />}>
@@ -111,8 +111,8 @@ export const ListBoxInteraction: Story = {
   play: async ({ canvasElement, args }) => {
     const c = within(canvasElement);
     await expect(c.getByRole('option', { name: /Visa/ })).toHaveAttribute('aria-selected', 'true');
-    await userEvent.click(c.getByRole('option', { name: /Mir/ }));
-    await expect(c.getByRole('option', { name: /Mir/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(c.getByRole('option', { name: /Amex/ }));
+    await expect(c.getByRole('option', { name: /Amex/ })).toHaveAttribute('aria-selected', 'true');
     await expect(c.getByRole('option', { name: /Visa/ })).toHaveAttribute('aria-selected', 'false');
     await expect(args.onSelectionChange).toHaveBeenCalledTimes(1);
     await expect(c.getByRole('option', { name: /Credit card/ })).toHaveAttribute('aria-disabled', 'true');

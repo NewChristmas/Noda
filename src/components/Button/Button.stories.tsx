@@ -6,7 +6,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Buttons/Button',
   component: Button,
-  args: { children: 'Button Title', variant: 'primary', size: 'md' },
+  args: { children: 'Continue', variant: 'primary', size: 'md' },
   argTypes: {
     variant: {
       control: 'select',
@@ -27,7 +27,7 @@ export const IconPaddingInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <div className="flex gap-16">
-      <Button>Label</Button>
+      <Button>Pay</Button>
       <Button>{plus}Start</Button>
       <Button>End{plus}</Button>
       <Button isPending>Pending</Button>
@@ -39,7 +39,7 @@ export const IconPaddingInteraction: Story = {
       const { paddingLeft, paddingRight } = getComputedStyle(canvas.getByRole('button', { name }));
       return [paddingLeft, paddingRight];
     };
-    await expect(pad('Label')).toEqual(['16px', '16px']);
+    await expect(pad('Pay')).toEqual(['16px', '16px']);
     await expect(pad('Start')).toEqual(['12px', '16px']);
     await expect(pad('End')).toEqual(['16px', '12px']);
     await expect(pad(/Pending/)).toEqual(['12px', '16px']);
@@ -55,7 +55,7 @@ export const AllVariants: Story = {
           (['sm', 'md', 'lg'] as ButtonSize[])
             .map((size) => (
               <Button key={variant + size} variant={variant} size={size}>
-                Button Title
+                Continue
               </Button>
             ))
             .concat(
@@ -72,12 +72,12 @@ export const WithIcons: Story = {
   args: {
     children: (
       <>
-        {plus}Button Title{plus}
+        {plus}Continue{plus}
       </>
     ),
   },
 };
-export const PendingWithIcon: Story = { args: { isPending: true, children: <>{plus}Button Title</> } };
+export const PendingWithIcon: Story = { args: { isPending: true, children: <>{plus}Continue</> } };
 export const Disabled: Story = { args: { isDisabled: true } };
 export const Pending: Story = { args: { isPending: true } };
 
@@ -85,7 +85,7 @@ export const ButtonInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onPress: fn() },
   play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole('button', { name: 'Button Title' });
+    const button = within(canvasElement).getByRole('button', { name: 'Continue' });
     await userEvent.click(button);
     await expect(args.onPress).toHaveBeenCalledTimes(1);
     button.focus();
@@ -112,7 +112,7 @@ export const PendingInteraction: Story = {
   play: async ({ canvasElement, args }) => {
     const c = within(canvasElement);
     await expect(c.getByLabelText('Pending')).toBeInTheDocument();
-    await userEvent.click(c.getByRole('button', { name: /Button Title/ }), { pointerEventsCheck: 0 });
+    await userEvent.click(c.getByRole('button', { name: /Continue/ }), { pointerEventsCheck: 0 });
     await expect(args.onPress).not.toHaveBeenCalled();
   },
 };

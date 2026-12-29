@@ -8,10 +8,10 @@ const meta = {
   component: ListItem,
   args: {
     lines: 2,
-    title: 'Anna Kuznetsova',
+    title: 'Aleksey Kolesnikov',
     description: 'Transfer · 14 March',
-    endContent: '−12 500 ₽',
-    startContent: <Avatar name="Anna Kuznetsova" size={40} />,
+    endContent: '−$125.00',
+    startContent: <Avatar name="Aleksey Kolesnikov" size={40} />,
     showDivider: false,
     isSelected: false,
     isDisabled: false,
@@ -44,7 +44,7 @@ export const Lines: Story = {
         lines={1}
         title="One line · 56"
         startContent={<Avatar name="Coffee Lab" size={40} />}
-        endContent="−450 ₽"
+        endContent="−$4.50"
         showDivider
       />
       <ListItem
@@ -52,15 +52,15 @@ export const Lines: Story = {
         title="Two lines · 72"
         description="Cafe · 14 March"
         startContent={<Avatar name="Coffee Lab" size={40} />}
-        endContent="−450 ₽"
+        endContent="−$4.50"
         showDivider
       />
       <ListItem
         lines={3}
         title="Three lines · 88"
         description="Transfer for the trip. We split the hotel and the tickets in half, so the rest is yours."
-        startContent={<Avatar name="Anna Kuznetsova" size={40} />}
-        endContent="−12 500 ₽"
+        startContent={<Avatar name="Aleksey Kolesnikov" size={40} />}
+        endContent="−$125.00"
       />
     </List>
   ),
@@ -69,9 +69,9 @@ export const Lines: Story = {
 export const States: Story = {
   render: () => (
     <List aria-label="States" className="w-[360px]">
-      <ListItem title="Default" description="Interactive row" onPress={() => {}} showDivider />
-      <ListItem title="Selected" description="aria-current" isSelected onPress={() => {}} showDivider />
-      <ListItem title="Disabled" description="Not available" isDisabled onPress={() => {}} />
+      <ListItem title="Savings account" description="$8,240.00" onPress={() => {}} showDivider />
+      <ListItem title="Main account" description="$12,600.78, selected" isSelected onPress={() => {}} showDivider />
+      <ListItem title="Old account" description="Closed in June" isDisabled onPress={() => {}} />
     </List>
   ),
 };
@@ -84,21 +84,21 @@ export const InsetList: Story = {
         title="Coffee Lab"
         description="Cafe · 14 March"
         startContent={<Avatar name="Coffee Lab" size={40} />}
-        endContent="−450 ₽"
+        endContent="−$4.50"
         showDivider
       />
       <ListItem
         title="Salary"
-        description="LLC Romashka · 10 March"
+        description="Northwind · 10 March"
         startContent={<Avatar name="Salary" color="teal" size={40} />}
-        endContent="+120 000 ₽"
+        endContent="+$1,200.00"
         showDivider
       />
       <ListItem
-        title="Yandex Go"
+        title="City Taxi"
         description="Taxi · 9 March"
-        startContent={<Avatar name="Yandex Go" color="orange" size={40} />}
-        endContent="−612 ₽"
+        startContent={<Avatar name="City Taxi" color="orange" size={40} />}
+        endContent="−$6.12"
       />
     </List>
   ),

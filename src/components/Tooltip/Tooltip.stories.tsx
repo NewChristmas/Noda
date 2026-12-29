@@ -13,7 +13,7 @@ const meta = {
     shortcut: '⌘C',
     color: 'default',
     placement: 'top',
-    children: <Button variant="secondary">Hover me</Button>,
+    children: <Button variant="secondary">4417 1234 5678 4821</Button>,
   },
   argTypes: {
     color: {

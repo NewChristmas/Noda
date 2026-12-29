@@ -147,7 +147,7 @@ export const Persisted: Story = {
   render: () => (
     <Resizable autoSaveId="story" className="size-full">
       <Resizable.Panel defaultSize={30} minSize={15} maxSize={70}>
-        <Label title="Sidebar" size="Resize me, then reload" />
+        <Label title="Sidebar" size="The width stays after a reload" />
       </Resizable.Panel>
       <Resizable.Handle type="drag" aria-label="Resize sidebar" />
       <Resizable.Panel defaultSize={70}>

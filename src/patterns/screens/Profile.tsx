@@ -11,9 +11,9 @@ export function Profile({ onEdit, onSettings }: { onEdit?: () => void; onSetting
   return (
     <AppScreen tone="tinted" footer={<AppTabs selected="profile" />}>
       <header className="flex flex-col items-center gap-16 py-16 text-center">
-        <Avatar name="Anna Kuznetsova" size={96} color="blue" />
+        <Avatar name="Aleksey Kolesnikov" size={96} color="blue" />
         <div className="flex flex-col items-center gap-8">
-          <h1 className="m-0 font-heading text-h3">Anna Kuznetsova</h1>
+          <h1 className="m-0 font-heading text-h3">Aleksey Kolesnikov</h1>
           <Badge color="success" startContent={<SealCheck />}>
             Verified
           </Badge>

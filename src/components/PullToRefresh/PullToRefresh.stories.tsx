@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
+import { Phone } from '../../../.storybook/phone';
 import { touchDrag } from '../../../.storybook/touch';
 import { Avatar, type AvatarColor } from '../Avatar/Avatar';
 import { PullToRefresh, PullToRefreshIndicator, type PullToRefreshProps } from './PullToRefresh';
@@ -23,14 +24,14 @@ interface Row {
   fresh: boolean;
 }
 const people: Omit<Row, 'id' | 'fresh'>[] = [
-  { name: 'Anna Kuznetsova', text: 'Sent you 12 500 ₽', color: 'blue' },
-  { name: 'Coffee Lab', text: 'Cashback 45 ₽ credited', color: 'orange' },
-  { name: 'Ivan Petrov', text: 'Requested 3 000 ₽', color: 'teal' },
-  { name: 'Ozon', text: 'Order #4821 is on its way', color: 'purple' },
+  { name: 'Aleksey Kolesnikov', text: 'Sent you $125.00', color: 'blue' },
+  { name: 'Coffee Lab', text: 'Cashback $0.45 credited', color: 'orange' },
+  { name: 'Ivan Petrov', text: 'Requested $30.00', color: 'teal' },
+  { name: 'Book Corner', text: 'Order #4821 is on its way', color: 'purple' },
   { name: 'Netflix', text: 'Subscription renewed', color: 'magenta' },
   { name: 'Maria Sokolova', text: 'Split the bill with you', color: 'default' },
 ];
-const incoming = ['Salary', 'Yandex Go', 'Pavel Orlov', 'Lamoda', 'Masha', 'Gym'];
+const incoming = ['Salary', 'City Taxi', 'Pavel Orlov', 'Shoe Store', 'Maria', 'Gym'];
 
 function Inbox(args: Partial<PullToRefreshProps>) {
   const [rows, setRows] = useState<Row[]>(people.map((p, i) => ({ ...p, id: i, fresh: false })));
@@ -44,14 +45,14 @@ function Inbox(args: Partial<PullToRefreshProps>) {
     setUpdated('Updated just now');
   };
   return (
-    <div className="flex w-375 flex-col overflow-hidden rounded-24 border border-secondary bg-secondary">
+    <Phone tinted scrolls={false}>
       <div className="flex items-baseline justify-between px-16 pt-16 pb-8">
         <h3 className="text-p1 font-medium text-primary">Activity</h3>
         <span className="text-p3 text-secondary" aria-live="polite">
           {updated}
         </span>
       </div>
-      <PullToRefresh {...args} onRefresh={refresh} className="h-480" aria-label="Activity">
+      <PullToRefresh {...args} onRefresh={refresh} className="min-h-0 flex-1" aria-label="Activity">
         <ul className="flex flex-col gap-8 px-16 pb-16">
           {rows.map((r) => (
             <li
@@ -74,7 +75,7 @@ function Inbox(args: Partial<PullToRefreshProps>) {
           ))}
         </ul>
       </PullToRefresh>
-    </div>
+    </Phone>
   );
 }
 

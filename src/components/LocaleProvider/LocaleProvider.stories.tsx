@@ -16,12 +16,13 @@ const cards = ['4821', '1029', '5544', '0081'].map((digits) => ({ id: digits, la
 const meta = {
   title: 'Layout/Locale Provider',
   component: LocaleProvider,
-  args: { locale: 'ru-RU', messages: ru },
+  args: { locale: 'en-GB', messages: en },
   argTypes: { messages: { control: false }, children: { control: false } },
 } satisfies Meta<typeof LocaleProvider>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The locale sets dates and numbers: in the United Kingdom the week starts on Monday. */
 export const Playground: Story = {
   args: { children: <Calendar today={day('2026-03-05')} defaultValue={day('2026-03-14')} /> },
 };
@@ -40,9 +41,11 @@ export const OneMessage: Story = {
   },
 };
 
+const russian = { locale: 'ru-RU', messages: ru };
+
 export const RussianInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { children: <Transfer items={cards} /> },
+  args: { ...russian, children: <Transfer items={cards} /> },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('checkbox', { name: 'Выбрать всё в списке «доступные»' }));
@@ -55,6 +58,7 @@ export const RussianInteraction: Story = {
 export const DatePickerInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: {
+    ...russian,
     children: (
       <DateRangePicker
         label="Отпуск"
@@ -77,6 +81,7 @@ export const DatePickerInteraction: Story = {
 export const NestedInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: {
+    ...russian,
     children: (
       <>
         <LocaleProvider messages={{ 'calendar.nextMonth': 'Вперёд' }}>
@@ -101,7 +106,7 @@ export const NestedInteraction: Story = {
 /** Countries are named and sorted in the language; the English name still finds them. */
 export const CountriesInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { children: <PhoneField label="Телефон" defaultCountry="RU" /> },
+  args: { ...russian, children: <PhoneField label="Телефон" defaultCountry="RU" /> },
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Страна: Россия, +7' }));
     const page = within(document.body);
@@ -122,7 +127,7 @@ export const CountriesInteraction: Story = {
 /** The slash menu of the editor is filtered by the translated names. */
 export const EditorCommandsInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { children: <RichTextEditor aria-label="Заметка" /> },
+  args: { ...russian, children: <RichTextEditor aria-label="Заметка" /> },
   play: async ({ canvasElement }) => {
     const box = await waitFor(() => {
       const el = canvasElement.querySelector<HTMLElement>('.ProseMirror');

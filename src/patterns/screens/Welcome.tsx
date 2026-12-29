@@ -14,9 +14,9 @@ const slides = [
     text: 'Send it to a phone number. No account details, no fees between friends.',
     media: (
       <div className="flex items-center gap-16">
-        <Avatar name="Anna Kuznetsova" size={96} color="blue" />
+        <Avatar name="Aleksey Kolesnikov" size={96} color="blue" />
         <ArrowsLeftRight aria-hidden className="size-24 text-icon-secondary" />
-        <Avatar name="Mark Orlov" size={96} color="orange" />
+        <Avatar name="Maria Sokolova" size={96} color="orange" />
       </div>
     ),
   },
@@ -44,7 +44,7 @@ const slides = [
     text: 'Freeze a card in one tap. Nobody pays without your face or your passcode.',
     media: (
       <div className="flex flex-col items-center gap-16">
-        <PaymentCard label="Everyday" number="4000 0012 3456 4417" holder="Anna Kuznetsova" isFrozen width={280} />
+        <PaymentCard label="Everyday" number="4000 0012 3456 4417" holder="Aleksey Kolesnikov" isFrozen width={280} />
         <div className="flex flex-wrap justify-center gap-8">
           <Badge startContent={<Lock />}>Frozen by you</Badge>
           <Badge color="success" startContent={<ShieldCheck />}>

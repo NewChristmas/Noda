@@ -21,7 +21,7 @@ export function NoAccess({ onHome, onSwitchAccount }: { onHome?: () => void; onS
           titleLevel={1}
           title={isSent ? 'Request sent' : 'You don’t have access to Payroll'}
           description={
-            isSent ? 'We’ll let you know when Anna Kuznetsova answers.' : 'Anna Kuznetsova decides who can open it.'
+            isSent ? 'We’ll let you know when Maria Sokolova answers.' : 'Maria Sokolova decides who can open it.'
           }
           actions={
             // One button for both states, so the keyboard focus stays on it.
@@ -33,7 +33,7 @@ export function NoAccess({ onHome, onSwitchAccount }: { onHome?: () => void; onS
         />
       </div>
       <p className="m-0 text-center text-p2 text-secondary">
-        Signed in as mark@northwind.com.{' '}
+        Signed in as aleksey@example.com.{' '}
         <Link underline onPress={onSwitchAccount}>
           Switch account
         </Link>

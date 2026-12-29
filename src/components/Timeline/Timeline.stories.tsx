@@ -33,7 +33,7 @@ const items = (marker: 'dot' | 'icon') => (
       title="Payment sent"
       time="09:12"
       dateTime="2026-03-14T09:12"
-      description="12 500 ₽ to Anna K. from •• 4821"
+      description="12 500 ₽ to Aleksey K. from •• 4821"
     />
     <TimelineItem
       marker={marker}

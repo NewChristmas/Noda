@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MagnifyingGlass } from 'lucevias';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { Phone } from '../../../.storybook/phone';
 import { touchDrag } from '../../../.storybook/touch';
 import { Avatar } from '../Avatar/Avatar';
 import { EmptyState } from '../EmptyState/EmptyState';
@@ -9,7 +10,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { PullToSearch } from './PullToSearch';
 
 const people = [
-  'Anna Kuznetsova',
+  'Aleksey Kolesnikov',
   'Boris Lebedev',
   'Clara Novak',
   'Daniel Weber',
@@ -19,6 +20,10 @@ const people = [
   'Hugo Martin',
   'Irina Orlova',
   'Jonas Fischer',
+  'Karin Lund',
+  'Leo Rossi',
+  'Maria Sokolova',
+  'Nora Hansen',
 ];
 
 const People = ({ query }: { query: string }) => {
@@ -48,9 +53,9 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-[360px] max-w-full overflow-hidden rounded-24 border border-secondary bg-primary">
+      <Phone scrolls={false}>
         <Story />
-      </div>
+      </Phone>
     ),
   ],
   render: function Render(args) {
@@ -63,7 +68,7 @@ const meta = {
           setQuery(next);
           args.onChange?.(next);
         }}
-        className="h-440"
+        className="min-h-0 flex-1"
       >
         <People query={query} />
       </PullToSearch>
@@ -100,7 +105,7 @@ export const WithButton: Story = {
           onChange={setQuery}
           isOpen={isOpen}
           onOpenChange={setOpen}
-          className="h-384"
+          className="min-h-0 flex-1"
         >
           <People query={query} />
         </PullToSearch>

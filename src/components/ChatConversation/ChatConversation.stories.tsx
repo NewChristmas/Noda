@@ -21,7 +21,7 @@ const sources = [
 ];
 const answer =
   'Use a streaming route on the server and the `useChat` hook on the client. Tokens arrive as they are generated, and the conversation scrolls to keep the latest line in view.';
-const maya = <Avatar size={32} name="Maya Lopez" color="blue" />;
+const maya = <Avatar size={32} name="Aleksey Kolesnikov" color="blue" />;
 
 const composer = (value = '') => (
   <PromptInput defaultValue={value}>

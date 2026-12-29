@@ -13,7 +13,7 @@ const meta = {
   args: {
     label: 'Everyday',
     number: '4000 1234 5678 4821',
-    holder: 'Alex Morgan',
+    holder: 'Aleksey Kolesnikov',
     expiry: '08/29',
     cvv: '417',
     appearance: 'dark',
