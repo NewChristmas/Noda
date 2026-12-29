@@ -56,7 +56,7 @@ src/components/Button/
 
 A component file reads top to bottom in this order:
 
-1. **Imports.** React, React Aria, icons from `lucevias`, then other Noda components.
+1. **Imports.** React, React Aria, icons from `lucevias`, then other Noda components. Give an icon its `weight` as a plain string (`<X weight="light" />`): the build reads it and ships only the weights the components draw.
 2. **Types.** `export type <Name>Variant`, `<Name>Size`, then `export interface <Name>Props`.
 3. **Style maps.** Plain objects from a prop value to classes, such as `const variants: Record<ButtonVariant, string>`.
 4. **The component.** `export function <Name>(…)`, with defaults set in the parameter list.

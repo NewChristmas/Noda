@@ -4,7 +4,7 @@
  * self-contained example is left out, so nothing in the docs refers to
  * code a reader does not have. The layout is left to the formatter that runs afterwards.
  */
-import { SyntaxKind } from 'typescript/unstable/ast';
+import { SyntaxKind } from '../typescript.mjs';
 
 class Skip extends Error {}
 const skip = (reason) => {

@@ -4,6 +4,7 @@ import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
 import { List, ListItem } from '../ListItem/ListItem';
 import { NumberValue } from '../NumberValue/NumberValue';
+import { TextField } from '../TextField/TextField';
 import { Section, SectionHeader } from './SectionHeader';
 
 const meta = {
@@ -69,6 +70,45 @@ const PaymentList = () => (
 export const OnSurface: Story = {
   render: () => (
     <Section title="Recent payments" actions={<Link href="/payments">See all</Link>} isFlush>
+      <PaymentList />
+    </Section>
+  ),
+};
+
+export const FooterActions: Story = {
+  render: () => (
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Section
+        title="Company"
+        description="Shown on your invoices"
+        footer={
+          <>
+            <Button size="sm" variant="secondary">
+              Cancel
+            </Button>
+            <Button size="sm" type="submit">
+              Save
+            </Button>
+          </>
+        }
+      >
+        <TextField label="Legal name" defaultValue="Coffee Lab LLC" />
+      </Section>
+    </form>
+  ),
+};
+
+export const FooterSeeAll: Story = {
+  render: () => (
+    <Section
+      title="Recent payments"
+      isFlush
+      footer={
+        <Button size="sm" variant="ghost" fullWidth>
+          All payments
+        </Button>
+      }
+    >
       <PaymentList />
     </Section>
   ),

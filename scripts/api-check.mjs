@@ -23,7 +23,8 @@ import {
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { findBreaks, openPackages } from './api-check/compare.mjs';
+import { findBreaks } from './api-check/compare.mjs';
+import { openProject } from './typescript.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const work = join(root, '.api-check');
@@ -81,7 +82,8 @@ try {
     join(work, 'tsconfig.json'),
     JSON.stringify({ extends: '../tsconfig.json', include: ['*/dist/**/*.d.ts'] }),
   );
-  const { project, close } = openPackages(work);
+  // The folder lies inside the repository, so the types of React are found.
+  const { project, close } = openProject(work, join(work, 'tsconfig.json'));
   try {
     breaks = findBreaks(project, join(work, 'published'), join(work, 'head'));
     // A release collects every change since the last one, so it answers for all of them.

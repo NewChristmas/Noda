@@ -22,6 +22,7 @@ import * as Stories from './SectionHeader.stories';
   ['Title', 'text/primary', 'Header/H5'],
   ['Description', 'text/secondary', 'Paragraph/P2'],
   ['Divider', 'border/secondary', '`showDivider`'],
+  ['Section: footer line', 'border/secondary', '`footer`'],
   ['Section: outline', ['bg/primary', 'border/secondary'], 'On a bg/primary page'],
   ['Section: filled', 'bg/secondary', 'On a bg/primary page'],
   ['Section: island', 'bg/primary', 'On a bg/secondary page'],
@@ -34,6 +35,7 @@ import * as Stories from './SectionHeader.stories';
 <MeasureTable rows={[
   ['First line of the title', '—', '32 px, the height of a small button, so the actions line up with it'],
   ['Section padding', 'spacing/16', '16 px; with `isFlush` the content has none at the sides'],
+  ['Section footer', ['spacing/16', 'spacing/12'], '16 px at the sides, 12 px above and below, 8 px between the buttons'],
   ['Section corner radius', 'shape/card/container', 'Follows the shape mode'],
 ]} />
 
@@ -74,6 +76,18 @@ import * as Stories from './SectionHeader.stories';
 <Section title="Lists" description="`isFlush` lets a List or a Table reach the edges of the surface, so its rows highlight across the full width.">
 
 <Frame of={Stories.OnSurface} />
+
+</Section>
+
+<Section title="Footer" description="`footer` puts actions under a line at the bottom of the Section.">
+
+- **Cancel and Save** for a part of the page that is saved on its own. They sit at the end, the primary one last. Put the `form` around the Section, so Enter saves too.
+- **One way to the whole list**: a full-width ghost Button. Use it or “See all” in the header, not both.
+- To save the whole page on a phone, use [Bottom Action Bar](?path=/docs/buttons-bottom-action-bar--docs): it stays on the screen.
+
+<Frame of={Stories.FooterActions} />
+
+<Frame of={Stories.FooterSeeAll} />
 
 </Section>
 

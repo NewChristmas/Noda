@@ -1,0 +1,113 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './NumberPad.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Number Pad"
+  description="Keys for typing an amount on a phone, always on the screen instead of the system keyboard."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+  previewHeight={360}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Behaviour">
+
+- `value` is a plain decimal string with a dot, `"1250.5"`, the same as in Amount Input. `onChange` is called only when it changes.
+- A zero in front goes away, a separator typed first gives `0.`, extra digits are not taken: see `maxFractionDigits` and `maxIntegerDigits`.
+- The separator key shows a comma or a dot, by the `locale`. With `maxFractionDigits={0}` the key is gone.
+- Holding the delete key erases one digit after another.
+
+<Frame of={Stories.WholeNumbers} />
+
+</Section>
+
+<Section title="Variants" description="`filled` gives every digit a surface.">
+
+<Frame of={Stories.Filled} />
+
+</Section>
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Digits', ['text/primary', 'Header/H3'], 'No surface in `plain`'],
+  ['Key, filled', 'bg/secondary', 'Digits and the separator'],
+  ['Delete', 'icon/primary', '24 px icon, no surface'],
+  ['Pressed', 'state/pressed', 'With a squeeze to 97 %'],
+]} />
+
+<MeasureTable rows={[
+  ['Key height', '—', '56 px; the width is a third of the container'],
+  ['Gap', 'spacing/8', 'Between the keys'],
+  ['Key radius', 'shape/button/container', 'radius/16 in the default shape mode'],
+]} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="With Amount Input" description="Number Pad shows no number itself.">
+
+Give both the same `value`, and `inputMode="none"` to Amount Input: a tap on the amount then doesn’t open the system keyboard, while the caret and paste still work.
+
+<Frame of={Stories.WithAmount} />
+
+</Section>
+
+<Section title="Usage">
+
+- Use it when the amount is the only thing on a phone screen: a transfer, a top-up, a payment.
+- In a form with other fields use [Amount Input](?path=/docs/forms-amount-input--docs) or [Number Field](?path=/docs/forms-number-field--docs) with the system keyboard.
+- On a desktop leave the pad out: people have a keyboard.
+- For a PIN use [Passcode](?path=/docs/forms-passcode--docs): it hides the digits.
+- One pad per screen: a hardware keyboard types into every pad on the page.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics">
+
+- The pad is a group named “Number pad”; `aria-label` replaces the name.
+- The keys are buttons. The separator is “Decimal separator”, the icon is “Delete”.
+- After every key a screen reader hears the whole number.
+
+<KeyTable rows={[
+  ['0–9', 'Enter a digit'],
+  ['. or ,', 'Enter the decimal separator'],
+  ['Backspace', 'Delete the last digit'],
+]} />
+
+These keys work anywhere on the page except in a text field, and not while a dialog covers the pad.
+
+</Section>
+
+<Section title="Contrast" description="Light theme.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+  { fg: 'text/primary', bg: 'bg/secondary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

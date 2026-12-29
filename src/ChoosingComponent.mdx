@@ -23,6 +23,7 @@ import { Hero, Section } from '../.storybook/blocks';
 | The same short task on a desktop and on a phone | [Responsive Dialog](?path=/docs/overlays-responsive-dialog--docs) |
 | Details, filters or a longer form, with the page still in view, on a desktop | [Drawer](?path=/docs/overlays-drawer--docs) |
 | Details, filters or quick actions on a phone | [Sheet](?path=/docs/overlays-sheet--docs) |
+| The same details on the right on a desktop and at the bottom on a phone | [Responsive Dialog](?path=/docs/overlays-responsive-dialog--docs) with `desktop="drawer"` |
 
 - A tooltip never holds a button or anything people can’t do without: touch screens don’t show it.
 - Don’t open a modal from a modal. A long form gets a page of its own.
@@ -92,6 +93,28 @@ import { Hero, Section } from '../.storybook/blocks';
 | Short, and nobody knows how long | [Spinner](?path=/docs/feedback-spinner--docs) |
 | How much is done is known | [Progress](?path=/docs/feedback-progress--docs) |
 | A button was pressed and works | `isPending` on [Button](?path=/docs/buttons-button--docs) |
+
+</Section>
+
+<Section title="Showing an amount of something">
+
+| What it is | Component |
+|---|---|
+| A task moving toward done | [Progress](?path=/docs/feedback-progress--docs) |
+| One value within a range: storage used, a limit | [Meter](?path=/docs/feedback-meter--docs) |
+| Several parts of one total, in a card or on a phone | [Distribution Bar](?path=/docs/data-display-distribution-bar--docs) |
+| The same with room for a chart | [Pie Chart](?path=/docs/charts-pie-chart--docs) |
+
+</Section>
+
+<Section title="Typing a number">
+
+| The number | Component |
+|---|---|
+| A quantity in a form | [Number Field](?path=/docs/forms-number-field--docs) |
+| A sum of money, the main thing on the screen | [Amount Input](?path=/docs/forms-amount-input--docs) |
+| The same on a phone, with the keys always in view | Amount Input with a [Number Pad](?path=/docs/forms-number-pad--docs) |
+| A PIN | [Passcode](?path=/docs/forms-passcode--docs) |
 
 </Section>
 

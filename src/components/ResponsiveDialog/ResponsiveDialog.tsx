@@ -1,5 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
 import type { ModalOverlayProps } from 'react-aria-components';
+import { Drawer, DrawerBody, DrawerFooter, DrawerHeader } from '../Drawer/Drawer';
 import { Modal, ModalBody, ModalFooter, ModalHeader, type ModalSize } from '../Modal/Modal';
 import { Sheet } from '../Sheet/Sheet';
 
@@ -23,7 +24,9 @@ export interface ResponsiveDialogProps extends Omit<ModalOverlayProps, 'children
   /** Figma "Title". */
   title: ReactNode;
   description?: ReactNode;
-  /** Width of the Modal from 768 px: `sm` 400 for one field or a code, `md` 560, `lg` 720. */
+  /** Container on a desktop: `modal` for a short task, `drawer` on the right for details, filters or a form. On a phone both are a Sheet. */
+  desktop?: 'modal' | 'drawer';
+  /** Width on a desktop. Modal: `sm` 400 for one field or a code, `md` 560, `lg` 720. Drawer: `sm` 320, `md` 400, `lg` 560. */
   size?: ModalSize;
   children?: ReactNode;
   /** Buttons, primary last. On a phone they stack full width at the bottom of the sheet. */
@@ -31,19 +34,29 @@ export interface ResponsiveDialogProps extends Omit<ModalOverlayProps, 'children
 }
 
 /**
- * Figma Responsive Dialog pattern: one content, two containers. From 768 px a Modal (`size`, md by default), below it a Sheet attached with
- * `Detent = fit`. Use it for short tasks that must work on both: confirm, rename, pick one option.
+ * Figma Responsive Dialog pattern: one content, two containers. On a desktop a Modal or, with `desktop="drawer"`, a Drawer on the right; on a phone
+ * a Sheet attached with `Detent = fit`. Use the Modal for short tasks (confirm, rename, pick one option), the Drawer for details of an item.
  */
 export function ResponsiveDialog({
   title,
   description,
+  desktop = 'modal',
   size = 'md',
   children,
   footer,
   ...props
 }: ResponsiveDialogProps) {
-  const desktop = useIsDesktop();
-  if (desktop) {
+  const isDesktop = useIsDesktop();
+  if (isDesktop && desktop === 'drawer') {
+    return (
+      <Drawer size={size} {...props}>
+        <DrawerHeader description={description}>{title}</DrawerHeader>
+        <DrawerBody>{children}</DrawerBody>
+        {footer && <DrawerFooter>{footer}</DrawerFooter>}
+      </Drawer>
+    );
+  }
+  if (isDesktop) {
     return (
       <Modal size={size} {...props}>
         <ModalHeader description={description}>{title}</ModalHeader>

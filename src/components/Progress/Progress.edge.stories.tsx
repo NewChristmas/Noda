@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Check } from 'lucevias';
 import { Edge, fits, long } from '../../../.storybook/edge';
 import { Progress, ProgressCircle } from './Progress';
 
@@ -16,6 +17,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
         <ProgressCircle aria-label="Empty" value={0} />
         <ProgressCircle aria-label="One percent" value={1} />
         <ProgressCircle aria-label="Full" value={100} />
+        <ProgressCircle aria-label="Icon and value text" value={100} icon={<Check />} showValueLabel />
       </div>
     </Edge>
   ),

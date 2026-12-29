@@ -181,6 +181,43 @@ import { ru } from 'noda-ui/locales/ru';
 </LocaleProvider>;
 ```
 
+#### Leave out the languages you don't use
+
+A few hidden texts for screen readers come from React Aria, in more than 30 languages, and an app loads all of them. If yours has two languages, keep those two:
+
+```bash
+npm install -D @react-aria/optimize-locales-plugin
+```
+
+```js
+// vite.config.js
+import optimizeLocales from '@react-aria/optimize-locales-plugin';
+
+export default {
+  plugins: [optimizeLocales.vite({ locales: ['en-US', 'ru-RU'] })],
+};
+```
+
+```js
+// next.config.mjs
+import optimizeLocales from '@react-aria/optimize-locales-plugin';
+
+const locales = ['en-US', 'ru-RU'];
+
+export default {
+  // Turbopack, the default since Next.js 16
+  turbopack: optimizeLocales.turbopack({ locales }),
+  // webpack
+  webpack(config) {
+    config.plugins.push(optimizeLocales.webpack({ locales }));
+    return config;
+  },
+};
+```
+
+> [!WARNING]
+> Always keep `en-US`: a visitor with any other language gets the English text, and without it the component throws an error.
+
 ### Next.js
 
 Noda works in Server Components: import it into any page or layout, no `'use client'` needed.

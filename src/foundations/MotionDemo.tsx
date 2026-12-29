@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { CaretDown } from 'lucevias';
-import { SPRING } from '../components/Accordion/Accordion';
+import { SPRING } from '../utils/spring';
 import { Button } from '../components/Button/Button';
 import { Switch } from '../components/Switch/Switch';
 

@@ -14,10 +14,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { API } from 'typescript/unstable/sync';
-import { openProject, readApi, root, slugOf } from './ai-docs/api.mjs';
+import { readApi, root, slugOf } from './ai-docs/api.mjs';
 import { readStories } from './ai-docs/examples.mjs';
 import { readDocs } from './ai-docs/guidelines.mjs';
+import { openProject } from './typescript.mjs';
 
 const site = 'https://nodaui.com';
 /** Examples in a file: at most this many, and together about this many lines (the first one always stays). */
@@ -32,7 +32,7 @@ const link = (path) => (options['base-url'] ? `${options['base-url'].replace(/\/
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const { version, description } = JSON.parse(read('package.json'));
 
-const { project, close } = openProject();
+const { project, close } = openProject(root, join(root, 'tsconfig.json'));
 const { groups, publicNames } = readApi(project);
 
 // 1. Collect: the API from the types, the examples from the stories, the advice from the docs pages.
@@ -106,13 +106,13 @@ function checkExamples(all) {
         include: ['*.tsx', '../src/vite-env.d.ts'],
       }),
     );
-    const api = new API({ cwd: dir });
-    const { program } = api.updateSnapshot({ openProjects: [configFile] }).getProject(configFile);
+    const { project, close } = openProject(dir, configFile);
+    const { program } = project;
     for (const [file, example] of files) {
       const errors = [...program.getSyntacticDiagnostics(file), ...program.getSemanticDiagnostics(file)];
       example.code = errors.length ? undefined : readFileSync(file, 'utf8').trim();
     }
-    api.close();
+    close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

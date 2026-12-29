@@ -28,6 +28,8 @@ export interface AmountInputProps
   minFontSize?: number;
   /** Text shown while empty. Default "0". */
   placeholder?: string;
+  /** Which keyboard a phone opens. `none`: no keyboard, for a field with a Number Pad under it. Default `decimal`, or `numeric` without a fraction. */
+  inputMode?: 'none' | 'decimal' | 'numeric';
   /** Where the number sits in the field. Default `center`. */
   align?: 'center' | 'start';
   className?: string;
@@ -60,7 +62,8 @@ export function normalizeAmount(
   return frac === null ? int : `${int}.${frac}`;
 }
 
-function separators(locale?: string) {
+/** Group and decimal separators of a locale. */
+export function separators(locale?: string) {
   const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
   return {
     group: parts.find((p) => p.type === 'group')?.value ?? ',',
@@ -85,6 +88,7 @@ export function AmountInput({
   minFontSize = 24,
   placeholder = '0',
   align = 'center',
+  inputMode = maxFractionDigits ? 'decimal' : 'numeric',
   className,
   ...props
 }: AmountInputProps) {
@@ -163,7 +167,7 @@ export function AmountInput({
             <span className="relative inline-grid">
               <RollingText text={display || placeholder} className={empty ? 'text-placeholder' : 'text-primary'} />
               <AriaInput
-                inputMode={maxFractionDigits ? 'decimal' : 'numeric'}
+                inputMode={inputMode}
                 autoComplete="off"
                 className="absolute inset-0 -mr-2 w-[calc(100%+2px)] min-w-0 bg-transparent p-0 text-transparent caret-(--text-color-primary) outline-none [font:inherit] selection:bg-(--background-color-accent-subtle)"
               />

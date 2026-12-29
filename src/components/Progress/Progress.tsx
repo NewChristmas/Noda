@@ -68,11 +68,16 @@ export function Progress({
   );
 }
 
-// Diameter and ring thickness; the value sits in the center from md up.
-const rings: Record<ProgressSize, { box: number; ring: number; text: string }> = {
-  sm: { box: 24, ring: 3, text: '' },
-  md: { box: 40, ring: 4, text: 'text-c2' },
-  lg: { box: 64, ring: 6, text: 'text-p1 font-medium' },
+export interface ProgressCircleProps extends ProgressProps {
+  /** An icon in the center, in place of the value text. Decorative: `aria-label` names the circle. */
+  icon?: ReactNode;
+}
+
+// Diameter and ring thickness; the value sits in the center from md up, an icon in every size.
+const rings: Record<ProgressSize, { box: number; ring: number; text: string; icon: string }> = {
+  sm: { box: 24, ring: 3, text: '', icon: '[&_svg]:size-12' },
+  md: { box: 40, ring: 4, text: 'text-c2', icon: '[&_svg]:size-20' },
+  lg: { box: 64, ring: 6, text: 'text-p1 font-medium', icon: '[&_svg]:size-28' },
 };
 
 export function ProgressCircle({
@@ -81,10 +86,11 @@ export function ProgressCircle({
   label,
   showValueLabel,
   valueLabel,
+  icon,
   className = '',
   ...props
-}: ProgressProps) {
-  const { box, ring, text } = rings[size];
+}: ProgressCircleProps) {
+  const { box, ring, text, icon: iconSize } = rings[size];
   const r = (box - ring) / 2;
   const c = 2 * Math.PI * r;
   return (
@@ -124,7 +130,12 @@ export function ProgressCircle({
               className="transition-[stroke-dashoffset] duration-(--duration-medium) ease-standard motion-reduce:transition-none"
             />
           </svg>
-          {showValueLabel && !isIndeterminate && text && (
+          {icon && (
+            <span aria-hidden className={`absolute flex text-icon-primary ${iconSize}`}>
+              {icon}
+            </span>
+          )}
+          {!icon && showValueLabel && !isIndeterminate && text && (
             <span className={`absolute text-primary ${text}`}>{valueLabel ?? valueText}</span>
           )}
         </>
