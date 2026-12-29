@@ -3,7 +3,7 @@ import { Button as AriaButton, Disclosure, DisclosurePanel } from 'react-aria-co
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { ArrowsDownUp, CaretDown } from 'lucevias';
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
-import { SPRING } from '../Accordion/Accordion';
+import { SPRING } from '../../utils/spring';
 import { AmountInput } from '../AmountInput/AmountInput';
 import { Button } from '../Button/Button';
 import { CurrencySelect } from '../CurrencySelect/CurrencySelect';

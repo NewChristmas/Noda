@@ -9,7 +9,7 @@ import {
   type DisclosureProps as AriaDisclosureProps,
 } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
-import { SPRING } from '../Accordion/Accordion';
+import { SPRING } from '../../utils/spring';
 
 export type DisclosureSize = 'sm' | 'md';
 
