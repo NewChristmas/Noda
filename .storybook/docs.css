@@ -212,6 +212,13 @@
   border-right-width: 1px;
 }
 
+/* Inline code is a tag: it moves to the next line whole, and breaks inside only when it is longer than the line. */
+.sbdocs.sbdocs-wrapper :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 /* Inline code follows the theme too (Storybook gives it a fixed light background). */
 .sbdocs.sbdocs-wrapper :not(pre) > code {
   background: var(--background-color-secondary);
