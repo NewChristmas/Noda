@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { Input, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 
-export interface TextFieldProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
+export interface TextFieldProps extends Omit<AriaTextFieldProps, 'children' | 'className'>, FieldSuccessProps {
   label?: ReactNode;
   /** Tooltip content for the label's info icon (Figma "Info"). */
   labelInfo?: ReactNode;
@@ -25,6 +26,8 @@ export function TextField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder,
   isOptional,
   variant = 'outline',
@@ -47,7 +50,11 @@ export function TextField({
     </Label>
   );
   return (
-    <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaTextField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {!inside && labelEl}
       <Input
         variant={variant}
@@ -57,10 +64,7 @@ export function TextField({
         endContent={endContent}
         insideLabel={inside ? labelEl : undefined}
       />
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaTextField>
   );
 }

@@ -154,6 +154,12 @@ Rules:
   | `forced-color-adjust-none` | A color that is data: a chart series, a color swatch |
 
   Focus comes with `focus-ring`, `focus-ring-inset`, `focus-ring-danger` and `field-ring`. Don't draw it with a `shadow-[…]` of your own: it would be invisible in this mode. To look at the mode, open DevTools, Rendering, “Emulate CSS media feature forced-colors”.
+- **Pressable zones** are at least 24 × 24 px, and 44 px high on a touch screen where the neighbours allow it. A control that looks smaller gets the class `hit-area`: it adds an invisible zone around the control and changes nothing in the look.
+  - The zone goes at most 4 px over the sides and 8 px over the top and bottom. Change that with `[--hit-reach-x:…]` and `[--hit-reach-y:…]`.
+  - Controls that touch each other must not take each other's presses: their container switches one direction off with `[--hit-x:0px]` in a row or `[--hit-y:0px]` in a column.
+  - The zone is the `::before` of the control. If the control clips its content or already uses `::before`, make the zone larger in another way.
+  - `npm test` measures every control of every story and names the ones under 24 px. The exceptions are in `.storybook/targets.ts`, each with its reason. Zones on a phone are checked in `src/foundations/Targets.touch.test.tsx`.
+- **Large text and zoom.** With the text at 200 % nothing is cut: use `min-h-…` and not `h-…` for a box with text, and let rows wrap. At 400 % zoom the screen is about 320 × 256 px: the variant `short-screen:` is for screens up to 400 px high, where a dialog scrolls as a whole. The main components stand in `src/foundations/LargeText.stories.tsx` inside `<LargeText>` from `.storybook/large-text.tsx`. Add a new component with text there. The dialogs are checked in `src/foundations/Zoom.touch.test.tsx`.
 - Every interactive element has an accessible name: visible text, a `<Label>`, or `aria-label`.
 - Icons next to text get `aria-hidden`. Icon-only buttons need `aria-label`.
 - Test with the keyboard: Tab, Enter, Space, arrows and Escape should all do the expected thing.

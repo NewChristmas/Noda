@@ -59,7 +59,7 @@ export function SocialButton({
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex max-w-full shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) font-medium outline-none',
+          'hit-area inline-flex max-w-full shrink-0 cursor-default items-center justify-center whitespace-nowrap rounded-(--shape-button-container) font-medium outline-none',
           'transition-[background-color,border-color,box-shadow,opacity,scale] duration-(--duration-fast) ease-standard press-scale motion-reduce:transition-none',
           'data-focus-visible:focus-ring data-disabled:opacity-50 [&_svg]:size-20 [&_svg]:shrink-0',
           variants[variant],

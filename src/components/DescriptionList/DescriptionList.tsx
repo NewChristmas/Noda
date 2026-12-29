@@ -67,7 +67,7 @@ function CopyValue({ text, label }: { text: string; label: string }) {
         }
         onPress={() => copy(text)}
         // The button is taller than a line of text and must not make the row taller.
-        className="-my-6"
+        className="-my-6 [--hit-y:0px]"
       />
       <span role="status" className="sr-only">
         {isCopied ? t('common.copied') : ''}

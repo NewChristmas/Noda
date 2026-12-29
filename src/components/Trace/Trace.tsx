@@ -94,7 +94,7 @@ export function TraceCollapsibleTrigger({ children }: { children: ReactNode }) {
   return (
     <AriaButton
       slot="trigger"
-      className="group/trigger flex w-fit max-w-full min-w-0 cursor-default items-center gap-4 rounded-(--shape-trace-line) text-left text-secondary outline-none transition-colors data-focus-visible:focus-ring data-hovered:text-primary"
+      className="group/trigger hit-area flex w-fit max-w-full min-w-0 cursor-default items-center gap-4 rounded-(--shape-trace-line) text-left text-secondary outline-none transition-colors data-focus-visible:focus-ring data-hovered:text-primary"
     >
       {children}
       <span

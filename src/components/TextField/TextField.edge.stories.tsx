@@ -16,6 +16,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
         isInvalid
         errorMessage={long.text}
       />
+      <TextField label={long.label} defaultValue={long.word} isSuccess successMessage={long.text} />
       <TextField label={long.label} isRequired placeholder={long.text} />
     </Edge>
   ),

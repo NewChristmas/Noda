@@ -138,9 +138,9 @@ export function PromptInput({
           <>
             {attachments}
             {field}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 [--hit-reach-y:4px]">
               <div className="flex min-w-0 flex-1 items-center gap-4">{startActions}</div>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 [--hit-reach-y:4px]">
                 {endActions}
                 {sendButton}
               </div>
@@ -267,13 +267,13 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
             onMove?.(e.key === 'ArrowUp' ? -1 : 1);
           }
         }}
-        className="flex size-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-4 text-icon-secondary outline-none data-focus-visible:focus-ring [&_svg]:size-16"
+        className="hit-area flex size-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-4 text-icon-secondary outline-none data-focus-visible:focus-ring [&_svg]:size-16"
       >
         <DotsSixVertical aria-hidden />
       </AriaButton>
       {icon && <span className="flex shrink-0 text-icon-secondary [&_svg]:size-16">{icon}</span>}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <span className="flex gap-2">
+      <span className="flex gap-2 [--hit-x:0px]">
         {onEdit && (
           <IconButton
             variant="ghost"

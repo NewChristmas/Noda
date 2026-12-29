@@ -69,7 +69,7 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
               </div>
             )}
             <SliderTrack
-              className="relative mx-16 h-24 data-disabled:opacity-50"
+              className="hit-area relative mx-16 h-24 data-disabled:opacity-50"
               style={({ defaultStyle }) => ({ ...defaultStyle, background: undefined })}
             >
               <div

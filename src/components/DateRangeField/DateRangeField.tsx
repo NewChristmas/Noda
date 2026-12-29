@@ -12,6 +12,8 @@ export function DateRangeField<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -20,12 +22,17 @@ export function DateRangeField<T extends DateValue>({
   ...props
 }: DateRangeFieldProps<T>) {
   return (
-    <DateRangePicker shouldForceLeadingZeros {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <DateRangePicker
+      shouldForceLeadingZeros
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
-          {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+          {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
           endContent={endContent === undefined && !props.isReadOnly ? <CalendarBlank aria-hidden /> : endContent}
-          fieldRadius="rounded-(--shape-date-range-field-field)"
+          fieldRadius="rounded-[calc(var(--shape-date-range-field-field)*var(--field-scale,1))]"
           isRequired={props.isRequired}
           isInvalid={isInvalid}
           isDisabled={isDisabled}

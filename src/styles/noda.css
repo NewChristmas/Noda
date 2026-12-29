@@ -2,6 +2,11 @@
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+/*
+ * A screen with almost no height: a computer at 400 % zoom, a phone on its side with the keyboard open. A dialog there scrolls
+ * as a whole, because its header and buttons alone may be taller than the screen.
+ */
+@custom-variant short-screen (@media (max-height: 400px));
 
 /*
  * Layers: what covers what on a page, from the bottom up. Popovers, menus and tooltips lie over all of them: React Aria gives
@@ -114,6 +119,33 @@
 @utility field-ring-underlined {
   box-shadow: inset 0 -1px 0 var(--ring);
   @apply forced-focus-inset;
+}
+
+/*
+ * hit-area: the pressable zone grows around a small control, the look stays the same. The goal is 24 px with a mouse and 44 px
+ * with a finger, but the zone reaches at most 4 px to the sides and 8 px up and down, so it doesn't cover the neighbours.
+ * A container with tighter controls narrows it for all of them: `[--hit-x:0px]` in a row without gaps, `[--hit-y:0px]` in a
+ * column, or `--hit-reach-x` and `--hit-reach-y`. A control with free space around it can set a longer reach.
+ */
+@layer base {
+  :root {
+    --hit: 24px;
+    @media (pointer: coarse) {
+      --hit: 44px;
+    }
+  }
+}
+@utility hit-area {
+  /* No specificity: a control the app placed with `absolute` stays absolute. */
+  :where(&) {
+    position: relative;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: clamp(-1 * var(--hit-reach-y, 8px), (100% - var(--hit-y, var(--hit))) / 2, 0px)
+      clamp(-1 * var(--hit-reach-x, 4px), (100% - var(--hit-x, var(--hit))) / 2, 0px);
+  }
 }
 
 /* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */

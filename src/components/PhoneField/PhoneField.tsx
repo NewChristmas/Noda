@@ -10,7 +10,8 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
@@ -26,9 +27,10 @@ import { localNames } from '../../utils/localNames';
 
 export interface PhoneFieldProps
   extends Omit<
-    AriaTextFieldProps,
-    'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'
-  > {
+      AriaTextFieldProps,
+      'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'
+    >,
+    FieldSuccessProps {
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
@@ -53,7 +55,11 @@ export interface PhoneFieldProps
   className?: string;
 }
 
-const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2', md: 'h-40 text-p2', lg: 'h-48 text-p1' };
+const sizes: Record<InputSize, string> = {
+  sm: '[--field-scale:0.75] h-32 text-p2',
+  md: 'h-40 text-p2',
+  lg: 'h-48 text-p1',
+};
 // The flag is as far from the start as from the top and the bottom.
 const flagEdge: Record<InputSize, string> = { sm: 'ps-7', md: 'ps-9', lg: 'ps-13' };
 const chip =
@@ -70,6 +76,8 @@ export function PhoneField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant = 'outline',
   size = 'md',
@@ -153,6 +161,7 @@ export function PhoneField({
       onChange={type}
       type="tel"
       autoComplete="tel-national"
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {label && (
@@ -171,7 +180,7 @@ export function PhoneField({
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
-          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          variant !== 'underlined' && 'rounded-[calc(var(--shape-input-group-field)*var(--field-scale,1))]',
           fieldVariants[variant],
         )}
       >
@@ -192,10 +201,7 @@ export function PhoneField({
         </AriaButton>
         <Input ref={input} placeholder={placeholder ?? country.mask} className={`${fieldText} px-12 tabular-nums`} />
       </Group>
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
       {desktop ? (
         <PopoverSurface
           triggerRef={group}

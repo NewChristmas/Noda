@@ -99,7 +99,7 @@ export function Sheet({
                     aria-label={t(step < last ? 'common.expand' : 'common.collapse')}
                     onClick={() => !dragged.current && setStep(step < last ? step + 1 : step - 1)}
                     {...grip(close)}
-                    className="focus-visible:focus-ring touch-none mx-auto rounded-full flex shrink-0 items-center py-8 outline-none"
+                    className="hit-area z-1 focus-visible:focus-ring touch-none mx-auto rounded-full flex shrink-0 items-center pt-8 pb-12 -mb-4 outline-none"
                   >
                     <span className="h-0 w-36 rounded-full border-t-4 border-strong" />
                   </button>

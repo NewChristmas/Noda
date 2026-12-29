@@ -15,7 +15,8 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
@@ -118,7 +119,7 @@ type AddonElement = ReactElement<AddonProps>;
 const Prefix = (props: AddonProps) => <InputGroupAddon {...props} position="start" />;
 const Suffix = (props: AddonProps) => <InputGroupAddon {...props} position="end" />;
 
-export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
+export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | 'className'>, FieldSuccessProps {
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
@@ -133,7 +134,7 @@ export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | '
 }
 
 const sizes: Record<InputSize, string> = {
-  sm: 'h-32 text-p2 [&_svg]:size-16',
+  sm: '[--field-scale:0.75] h-32 text-p2 [&_svg]:size-16',
   md: 'h-40 text-p2 [&_svg]:size-20',
   lg: 'h-48 text-p1 [&_svg]:size-20',
 };
@@ -143,6 +144,8 @@ export function InputGroup({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder,
   isOptional,
   variant = 'outline',
@@ -154,7 +157,11 @@ export function InputGroup({
   const slots = Children.toArray(children).filter(isValidElement) as AddonElement[];
   const place = (el: AddonElement) => cloneElement(el, { size, isReadOnly: props.isReadOnly });
   return (
-    <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaTextField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label
           size={size === 'sm' ? 'sm' : 'md'}
@@ -170,7 +177,7 @@ export function InputGroup({
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
-          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          variant !== 'underlined' && 'rounded-[calc(var(--shape-input-group-field)*var(--field-scale,1))]',
           fieldVariants[variant],
         )}
       >
@@ -178,10 +185,7 @@ export function InputGroup({
         <Input placeholder={placeholder} className={`${fieldText} px-12`} />
         {slots.filter((e) => isPart(e, Suffix)).map(place)}
       </Group>
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaTextField>
   );
 }

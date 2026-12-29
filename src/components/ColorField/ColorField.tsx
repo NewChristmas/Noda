@@ -4,12 +4,15 @@ import {
   ColorFieldStateContext,
   type ColorFieldProps as AriaColorFieldProps,
 } from 'react-aria-components';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { Input, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ColorSwatch } from '../ColorSwatch/ColorSwatch';
 
-export interface ColorFieldProps extends Omit<AriaColorFieldProps, 'children' | 'className' | 'style'> {
+export interface ColorFieldProps
+  extends Omit<AriaColorFieldProps, 'children' | 'className' | 'style'>,
+    FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
@@ -55,6 +58,8 @@ export function ColorField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   placeholder = '#RRGGBB',
   variant = 'outline',
@@ -64,7 +69,11 @@ export function ColorField({
   ...props
 }: ColorFieldProps) {
   return (
-    <AriaColorField {...props} className={`group flex w-200 flex-col gap-8 ${className ?? ''}`}>
+    <AriaColorField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex w-200 flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label
           size={size === 'sm' ? 'sm' : 'md'}
@@ -80,12 +89,11 @@ export function ColorField({
         size={size}
         placeholder={placeholder}
         startContent={startContent === undefined ? <ColorFieldSwatch size={size} /> : startContent}
-        className={variant === 'underlined' ? undefined : 'rounded-(--shape-color-field-field)!'}
+        className={
+          variant === 'underlined' ? undefined : 'rounded-[calc(var(--shape-color-field-field)*var(--field-scale,1))]!'
+        }
       />
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaColorField>
   );
 }

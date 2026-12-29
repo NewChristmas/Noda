@@ -16,6 +16,8 @@ export function TimeField<T extends TimeValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -24,12 +26,16 @@ export function TimeField<T extends TimeValue>({
   ...props
 }: TimeFieldProps<T>) {
   return (
-    <AriaTimeField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaTimeField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
-          {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+          {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
           endContent={endContent === undefined && !props.isReadOnly ? <Clock aria-hidden /> : endContent}
-          fieldRadius="rounded-(--shape-time-field-field)"
+          fieldRadius="rounded-[calc(var(--shape-time-field-field)*var(--field-scale,1))]"
           isRequired={props.isRequired}
           isInvalid={isInvalid}
           isDisabled={isDisabled}

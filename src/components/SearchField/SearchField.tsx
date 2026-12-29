@@ -48,7 +48,7 @@ export function SearchField({
             isInvalid={isInvalid}
             className={cx(
               fieldBase,
-              'items-center rounded-(--shape-search-field-container)',
+              'items-center rounded-[calc(var(--shape-search-field-container)*var(--field-scale,1))]',
               s.box,
               s.edge,
               s.icon,

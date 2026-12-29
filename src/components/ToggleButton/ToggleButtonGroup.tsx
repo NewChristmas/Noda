@@ -18,9 +18,9 @@ export interface ToggleButtonGroupProps extends AriaToggleButtonGroupProps {
 // The container carries the border and radius; inner buttons are square, the first and last follow the container corners.
 const attached = {
   horizontal:
-    'border border-strong [--r:var(--shape-toggle-button-group-container)] rounded-(--r) [&>*]:rounded-none [&>:first-child]:rounded-s-(--r) [&>:last-child]:rounded-e-(--r)',
+    '[--hit-x:0px] border border-strong [--r:var(--shape-toggle-button-group-container)] rounded-(--r) [&>*]:rounded-none [&>:first-child]:rounded-s-(--r) [&>:last-child]:rounded-e-(--r)',
   vertical:
-    'flex-col border border-strong [--r:var(--shape-toggle-button-group-container)] rounded-(--r) [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
+    'flex-col [--hit-y:0px] border border-strong [--r:var(--shape-toggle-button-group-container)] rounded-(--r) [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
 };
 
 export function ToggleButtonGroup({

@@ -35,6 +35,8 @@ export interface ColorPickerProps
     | 'labelInfo'
     | 'description'
     | 'errorMessage'
+    | 'isSuccess'
+    | 'successMessage'
     | 'isOptional'
     | 'isRequired'
     | 'isInvalid'
@@ -116,7 +118,7 @@ export function ColorPicker({
             <AriaButton
               isDisabled={isDisabled}
               aria-label={t('colorPicker.pick')}
-              className="ms-(--edge-swatch) rounded-(--shape-color-swatch-container-sm) outline-none data-focus-visible:focus-ring [&>*]:ms-0!"
+              className="hit-area ms-(--edge-swatch) rounded-(--shape-color-swatch-container-sm) outline-none data-focus-visible:focus-ring [&>*]:ms-0!"
             >
               <ColorFieldSwatch size={size} />
             </AriaButton>

@@ -4,6 +4,7 @@ import { configure } from 'storybook/test';
 import { exceptions } from './a11y-exceptions';
 import { NodaDocsContainer } from './container';
 import { watchMotion } from './reduced-motion';
+import { checkTargets } from './targets';
 import '../src/styles/index.css';
 import './docs.css';
 import { LocaleProvider } from '../src/components/LocaleProvider/LocaleProvider';
@@ -28,6 +29,12 @@ if (typeof document !== 'undefined') {
 
 // `npm run test:motion` runs the stories with reduced motion on: here movement is the only thing checked, axe has its own runs.
 const isMotionRun = import.meta.env.STORYBOOK_MOTION === 'reduce';
+// The size of a zone doesn't depend on the engine, so one is enough. Not in Storybook itself: there the check would scroll the page.
+const isTargetRun =
+  !isMotionRun &&
+  import.meta.env.MODE === 'test' &&
+  typeof navigator !== 'undefined' &&
+  /Chrome/.test(navigator.userAgent);
 let motionWatch: ReturnType<typeof watchMotion> | undefined;
 
 const preview: Preview = {
@@ -82,6 +89,7 @@ const preview: Preview = {
             // aria-describedby. axe wants every visible word in the name, so it skips these two roles.
             { id: 'label-content-name-mismatch', selector: ':not([role=option], [role^=menuitem])' },
             ...off.map((id) => ({ id, enabled: false })),
+            ...(a11y?.config?.rules ?? []),
           ],
         },
       },
@@ -91,6 +99,7 @@ const preview: Preview = {
     const moved = await motionWatch?.stop();
     motionWatch = undefined;
     if (moved?.length) throw new Error(`Moves with reduced motion on:\n${moved.join('\n')}`);
+    if (isTargetRun) await checkTargets();
   },
   decorators: [
     (Story, { globals }) => {

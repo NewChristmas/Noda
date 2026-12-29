@@ -189,6 +189,8 @@ export function DatePicker<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -201,14 +203,15 @@ export function DatePicker<T extends DateValue>({
       shouldForceLeadingZeros
       {...props}
       {...(props.isReadOnly && closed)}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
-            {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+            {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
             endContent={props.isReadOnly ? null : trigger}
-            fieldRadius="rounded-(--shape-date-field-field)"
+            fieldRadius="rounded-[calc(var(--shape-date-field-field)*var(--field-scale,1))]"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
             isDisabled={isDisabled}
@@ -281,6 +284,8 @@ export function DateRangePicker<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -294,14 +299,15 @@ export function DateRangePicker<T extends DateValue>({
       {...props}
       {...(props.isReadOnly && closed)}
       shouldCloseOnSelect={false}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
-            {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+            {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
             endContent={props.isReadOnly ? null : trigger}
-            fieldRadius="rounded-(--shape-date-range-field-field)"
+            fieldRadius="rounded-[calc(var(--shape-date-range-field-field)*var(--field-scale,1))]"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
             isDisabled={isDisabled}

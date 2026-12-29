@@ -23,7 +23,7 @@ export interface ColorSwatchPickerProps extends Omit<AriaPickerProps, 'className
 const Look = createContext<{ shape: ColorSwatchShape; size: ColorSwatchSize }>({ shape: 'circle', size: 'md' });
 
 const layouts = {
-  stack: { sm: 'flex flex-wrap gap-4', md: 'flex flex-wrap gap-8', lg: 'flex flex-wrap gap-8' },
+  stack: { sm: 'flex flex-wrap gap-8', md: 'flex flex-wrap gap-8', lg: 'flex flex-wrap gap-8' },
   grid: { sm: 'grid grid-cols-6 gap-8', md: 'grid grid-cols-6 gap-12', lg: 'grid grid-cols-6 gap-12' },
 };
 const squareRadius = {
@@ -67,7 +67,7 @@ function Item({ colorName, ...props }: ColorSwatchPickerItemProps) {
       {...props}
       aria-label={colorName}
       className={({ isFocusVisible, isSelected }) =>
-        `group/item block cursor-default outline-none transition-[box-shadow,scale] duration-(--duration-fast) ease-standard press-scale motion-reduce:transition-none ${boxes[size]} ${shape === 'circle' ? 'rounded-full' : squareRadius[size]} data-disabled:cursor-not-allowed ${
+        `group/item hit-area block cursor-default outline-none transition-[box-shadow,scale] duration-(--duration-fast) ease-standard press-scale motion-reduce:transition-none ${boxes[size]} ${shape === 'circle' ? 'rounded-full' : squareRadius[size]} data-disabled:cursor-not-allowed ${
           isFocusVisible
             ? 'focus-ring'
             : isSelected

@@ -37,7 +37,7 @@ import { TextField } from './TextField';
   ['Icon', '—', 'Equally far from the three nearest sides: sm 8 px · md 10 px · lg 14 px'],
   ['Icon size', '—', 'sm 16 px · md and lg 20 px'],
   ['Text style', ['Paragraph/P2', 'Paragraph/P1'], 'sm and md · lg'],
-  ['Corner radius', 'shape/text-field/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Corner radius', 'shape/text-field/field', 'radius/16, 12 px in `sm`, in the default shape mode; follows `data-shape`'],
 ]} />
 
 <Frame of={Stories.Sizes} />
@@ -46,7 +46,7 @@ import { TextField } from './TextField';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled` and `isInvalid` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Info → `labelInfo`, Value and Placeholder → `value` and `placeholder`, Start icon and End icon → `startContent` and `endContent`, Description → `description`, FieldError → `errorMessage`. Text Field also accepts every standard `TextField` prop, such as `onChange`, `type`, `name`, `validate` and `maxLength`. `isReadOnly` shows the value without letting people change it, see [Read-only fields](?path=/docs/forms-form--docs).
+Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, State → `isDisabled`, `isInvalid` and `isSuccess` (hover and focus are automatic), Filled → `value` or `defaultValue`, Label and Required → `label`, `isRequired` and `isOptional`, Info → `labelInfo`, Value and Placeholder → `value` and `placeholder`, Start icon and End icon → `startContent` and `endContent`, Description → `description`, FieldError → `errorMessage`, success text → `successMessage`. Text Field also accepts every standard `TextField` prop, such as `onChange`, `type`, `name`, `validate` and `maxLength`. `isReadOnly` shows the value without letting people change it, see [Read-only fields](?path=/docs/forms-form--docs).
 
 <Controls of={Stories.Playground} />
 
@@ -115,11 +115,13 @@ Label placement → `labelPlacement`, Size → `size`, Variant → `variant`, St
 |---|---|---|
 | Description | `description` | Format or limits: “8+ characters, one number” |
 | Error | `errorMessage` with `isInvalid` | What went wrong and how to fix it |
-| Success | `HelperText type="success"` | Confirmation, only when it helps: “Username is available” |
+| Success | `successMessage` with `isSuccess` | Confirmation, only when it helps: “Username is available” |
 
 Error and success always show an icon (warning and check), so the meaning does not depend on colour; a description has no icon.
 
 The error shows only while the field is invalid. Help before the error, not only after, and keep each message to one sentence.
+
+`isSuccess` gives the field a green border and shows `successMessage` in place of the description. Every field has it. Use it after a real check, such as a free username or an accepted promo code, not for each filled field. See [Success](?path=/docs/forms-form--docs).
 
 <Frame of={Stories.LabelAndHelperText} />
 

@@ -24,8 +24,8 @@ function WidgetHeader({
   ...props
 }: Omit<WidgetProps, 'variant' | 'children'> & { titleId?: string }) {
   return (
-    <div {...props} className="flex items-start justify-between gap-12 px-16 py-12">
-      <div className="flex min-w-0 flex-col">
+    <div {...props} className="flex flex-wrap items-start justify-between gap-x-12 gap-y-4 px-16 py-12">
+      <div className="flex min-w-0 flex-[1_1_120px] flex-col break-words">
         <h3 id={titleId} className="text-p2 font-medium text-primary">
           {title}
         </h3>

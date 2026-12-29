@@ -1,13 +1,16 @@
 import { useId, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { Group } from 'react-aria-components';
 import { CaretUpDown, WarningCircle } from 'lucevias';
+import type { FieldSuccessProps } from '../HelperText/FieldMessages';
 import { HelperText } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { useReadOnlySelect } from '../../utils/useReadOnlySelect';
 import { cx } from '../../utils/cx';
 
-export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'className'> {
+export interface NativeSelectProps
+  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'className'>,
+    FieldSuccessProps {
   label?: ReactNode;
   /** Figma "Required": adds the asterisk and `aria-required`. */
   isRequired?: boolean;
@@ -38,6 +41,8 @@ export function NativeSelect({
   isInvalid,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   variant = 'outline',
   size = 'md',
   startContent,
@@ -53,11 +58,13 @@ export function NativeSelect({
   const helpId = `${uid}-help`;
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
-  const message = isInvalid && errorMessage ? errorMessage : description;
+  const success = isSuccess && !isInvalid && successMessage;
+  const message = (isInvalid && errorMessage) || success || description;
   return (
     <div
       data-disabled={isDisabled || undefined}
       data-readonly={isReadOnly || undefined}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {label && (
@@ -71,7 +78,8 @@ export function NativeSelect({
         className={cx(
           fieldBase,
           'relative items-center',
-          variant !== 'underlined' && `${px} ${s.edge} rounded-(--shape-native-select-field)`,
+          variant !== 'underlined' &&
+            `${px} ${s.edge} rounded-[calc(var(--shape-native-select-field)*var(--field-scale,1))]`,
           h,
           s.icon,
           fieldVariants[variant],
@@ -106,7 +114,9 @@ export function NativeSelect({
               {errorMessage}
             </p>
           ) : (
-            <HelperText size="sm">{description}</HelperText>
+            <HelperText type={success ? 'success' : 'description'} size="sm">
+              {success || description}
+            </HelperText>
           )}
         </div>
       )}
