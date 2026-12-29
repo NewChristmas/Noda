@@ -14,7 +14,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const chips = ['Summarize this document', 'Explain this code', 'Globe to Spanish', 'Analyze sales data'];
+const chips = ['Summarize this document', 'Explain this code', 'Translate to Spanish', 'Analyze sales data'];
 
 export const Playground: Story = {
   render: (args) => (
@@ -35,7 +35,7 @@ export const Playground: Story = {
           />
           <PromptSuggestion.Item
             icon={<Globe aria-hidden />}
-            title="Globe to Spanish"
+            title="Translate to Spanish"
             description="Keep the tone and formatting."
           />
         </>
@@ -62,7 +62,7 @@ export const ChipsWithIcons: Story = {
     <PromptSuggestion>
       <PromptSuggestion.Item icon={<FileText aria-hidden />} title="Summarize this document" />
       <PromptSuggestion.Item icon={<ChartBar aria-hidden />} title="Analyze sales data" />
-      <PromptSuggestion.Item isDisabled title="Globe to Spanish" />
+      <PromptSuggestion.Item isDisabled title="Translate to Spanish" />
     </PromptSuggestion>
   ),
 };
