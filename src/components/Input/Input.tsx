@@ -92,7 +92,7 @@ export const fieldSizes: Record<
   sm: {
     box: 'h-32 px-12',
     inside: 'min-h-56 px-12',
-    text: 'text-p2',
+    text: 'text-p3',
     icon: '[--field-scale:0.75] [&_svg]:size-16 [--field-button:24px]',
     edge: '[--edge:-5px] [--edge-swatch:-5px] [--edge-button:-9px]',
     edgeInside: '[--edge:7px]',
