@@ -161,7 +161,6 @@ export function Transfer({
     setSel(from === 0 ? [new Set(), sel[1]] : [sel[0], new Set()]);
     setNote(t('transfer.moved', { count: ids.size, list: titles[1 - from].toLowerCase() }));
   };
-  // lucevias draws ArrowLeft pointing right and ArrowRight pointing left, so the buttons use them swapped.
   const setSide = (i: 0 | 1) => (k: Set<Key>) => setSel(i === 0 ? [k, sel[1]] : [sel[0], k]);
 
   return (
@@ -185,7 +184,7 @@ export function Transfer({
               <IconButton
                 size="sm"
                 variant="primary"
-                icon={stacked ? <ArrowDown /> : <ArrowLeft />}
+                icon={stacked ? <ArrowDown /> : <ArrowRight />}
                 aria-label={t('transfer.moveTo', { list: titles[1].toLowerCase() })}
                 isDisabled={isDisabled || sel[0].size === 0}
                 onPress={() => move(0)}
@@ -193,7 +192,7 @@ export function Transfer({
               <IconButton
                 size="sm"
                 variant="primary"
-                icon={stacked ? <ArrowUp /> : <ArrowRight />}
+                icon={stacked ? <ArrowUp /> : <ArrowLeft />}
                 aria-label={t('transfer.moveTo', { list: titles[0].toLowerCase() })}
                 isDisabled={isDisabled || sel[1].size === 0}
                 onPress={() => move(1)}

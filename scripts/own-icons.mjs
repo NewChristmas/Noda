@@ -9,7 +9,7 @@
  * (`<X weight="light" />`); anything else stops the build, because the plugin can't know what to keep.
  */
 import { globSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const components = resolve(import.meta.dirname, '../src/components');
@@ -39,37 +39,69 @@ export function findWeights(files) {
   return weights;
 }
 
-/** The icons in `weights` as a module of their own, taken from the code of `lucevias`. `ast` is the parsed `code`. */
-export function pickIcons(code, ast, weights) {
-  const source = (node) => code.slice(node.start, node.end);
-  const declared = new Map();
-  const locals = new Map();
-  for (const node of ast.body) {
-    if (node.type === 'VariableDeclaration') for (const { id, init } of node.declarations) declared.set(id.name, init);
-    if (node.type === 'ExportNamedDeclaration')
-      for (const { local, exported } of node.specifiers) locals.set(exported.name, local.name);
-  }
+/**
+ * The icons in `weights` as a module of their own, taken from the code of `lucevias`: its index lists the icons, each with
+ * a drawing per weight, and the drawings are in the file the index imports. Both come as `{ code, ast }`.
+ */
+export function pickIcons(index, drawings, weights) {
+  const source = ({ code }, node) => code.slice(node.start, node.end);
+  const inIndex = readModule(index.ast);
+  const inDrawings = readModule(drawings.ast);
   // Without the mark a bundler keeps every icon in the app, used or not.
   const lines = new Map();
-  const declare = (name, value) => lines.set(name, `const ${name} = /* #__PURE__ */ ${value};`);
+  /** Copies what the index calls `name` from the file with the drawings, and returns its name there. */
+  const copy = (name) => {
+    const local = inDrawings.exported.get(inIndex.imported.get(name));
+    const value = inDrawings.declared.get(local);
+    if (value) lines.set(local, `const ${local} = /* #__PURE__ */ ${source(drawings, value)};`);
+    return value && local;
+  };
+  const icons = [];
   for (const [icon, keep] of weights) {
-    const name = locals.get(icon);
-    if (!name) throw new Error(`own-icons: lucevias has no icon ${icon}`);
-    // Every icon is `forwardRef((props, ref) => jsx(Icon, { ref, viewBox, variants: drawings, ...props }))`.
-    const component = source(declared.get(name));
-    const [, base, drawings] = /\((\w+), \{[^}]*\bvariants: ([\w$]+)/.exec(component) ?? [];
-    const all = declared.get(drawings);
-    if (!declared.has(base) || all?.type !== 'ObjectExpression')
+    const component = inIndex.declared.get(inIndex.exported.get(icon));
+    if (!component) throw new Error(`own-icons: lucevias has no icon ${icon}`);
+    // Every icon is `forwardRef((props, ref) => jsx(Icon, { ref, viewBox, variants, ...props }))`.
+    const [, base, viewBox, variants] =
+      /\(([\w$]+), \{[^}]*\bviewBox: ("[^"]*"),\s*variants: ([\w$]+)/.exec(source(index, component)) ?? [];
+    const all = inIndex.declared.get(variants);
+    const baseName = copy(base);
+    if (!baseName || all?.type !== 'ObjectExpression')
       throw new Error(`own-icons: can't read ${icon}, the code of lucevias has changed`);
     const kept = all.properties.filter(({ key }) => keep.has(key.name));
     if (kept.length !== keep.size) throw new Error(`own-icons: ${icon} has no weight ${[...keep].join(' or ')}`);
-    declare(base, source(declared.get(base)));
-    lines.set(drawings, `const ${drawings} = { ${kept.map(source).join(', ')} };`);
-    declare(name, component);
+    const drawn = kept.map(({ key, value }) => {
+      const drawing = copy(value.name);
+      if (!drawing) throw new Error(`own-icons: can't find the ${key.name} drawing of ${icon}`);
+      return `${key.name}: ${drawing}`;
+    });
+    icons.push(
+      `const own${icon} = /* #__PURE__ */ ownRef((props, ref) => ownJsx(${baseName}, { ref, viewBox: ${viewBox}, variants: own${icon}Drawings, ...props }));`,
+    );
+    lines.set(`own${icon}`, `const own${icon}Drawings = { ${drawn.join(', ')} };`);
   }
-  const imports = ast.body.filter(({ type }) => type === 'ImportDeclaration').map(source);
-  const exports = [...weights.keys()].map((icon) => `${locals.get(icon)} as ${icon}`);
-  return [...imports, ...lines.values(), `export { ${exports.join(', ')} };`].join('\n');
+  return [
+    "import { forwardRef as ownRef } from 'react';",
+    "import { jsx as ownJsx } from 'react/jsx-runtime';",
+    ...drawings.ast.body.filter(({ type }) => type === 'ImportDeclaration').map((node) => source(drawings, node)),
+    ...lines.values(),
+    ...icons,
+    `export { ${[...weights.keys()].map((icon) => `own${icon} as ${icon}`).join(', ')} };`,
+  ].join('\n');
+}
+
+/** What a module declares, imports and exports, by name. */
+function readModule(ast) {
+  const declared = new Map();
+  const imported = new Map();
+  const exported = new Map();
+  for (const node of ast.body) {
+    if (node.type === 'VariableDeclaration') for (const { id, init } of node.declarations) declared.set(id.name, init);
+    if (node.type === 'ImportDeclaration' && node.source.value.startsWith('.'))
+      for (const item of node.specifiers) imported.set(item.local.name, item.imported.name);
+    if (node.type === 'ExportNamedDeclaration')
+      for (const { local, exported: name } of node.specifiers) exported.set(name.name, local.name);
+  }
+  return { declared, imported, exported };
 }
 
 export const ownIcons = () => ({
@@ -83,7 +115,16 @@ export const ownIcons = () => ({
       .map((path) => resolve(components, path))
       .filter(isComponentFile)
       .map((path) => ({ path, code: readFileSync(path, 'utf8') }));
-    const code = readFileSync(fileURLToPath(import.meta.resolve('lucevias')), 'utf8');
-    return { code: pickIcons(code, this.parse(code), findWeights(files)), map: null, moduleSideEffects: false };
+    const read = (path) => {
+      const code = readFileSync(path, 'utf8');
+      return { code, ast: this.parse(code) };
+    };
+    const indexFile = fileURLToPath(import.meta.resolve('lucevias'));
+    const index = read(indexFile);
+    const own = index.ast.body.filter((node) => node.type === 'ImportDeclaration' && node.source.value.startsWith('.'));
+    if (own.length !== 1)
+      throw new Error('own-icons: the drawings of lucevias are not in one file, its code has changed');
+    const drawings = read(resolve(dirname(indexFile), own[0].source.value));
+    return { code: pickIcons(index, drawings, findWeights(files)), map: null, moduleSideEffects: false };
   },
 });
