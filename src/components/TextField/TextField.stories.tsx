@@ -8,7 +8,13 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Text Field',
   component: TextField,
-  args: { label: 'Label', placeholder: 'Placeholder', variant: 'outline', size: 'md', labelPlacement: 'outside' },
+  args: {
+    label: 'Full name',
+    placeholder: 'As in your passport',
+    variant: 'outline',
+    size: 'md',
+    labelPlacement: 'outside',
+  },
   argTypes: {
     variant: { control: 'inline-radio', options: ['outline', 'filled', 'underlined'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
@@ -31,11 +37,11 @@ const search = <MagnifyingGlass aria-hidden />;
 
 const states: TextFieldProps[] = [
   {},
-  { description: 'Helper text explains what to enter.', isRequired: true },
-  { isInvalid: true, errorMessage: 'This field is required.' },
-  { isSuccess: true, successMessage: 'This username is available.', defaultValue: 'aleksey.k' },
-  { isDisabled: true, defaultValue: 'Disabled value', description: 'Helper text explains what to enter.' },
-  { startContent: search, endContent: search, defaultValue: 'With icon' },
+  { description: 'First name, then last name.', isRequired: true },
+  { isInvalid: true, errorMessage: 'Enter your full name.' },
+  { isSuccess: true, successMessage: 'The name matches the card.', defaultValue: 'Aleksey Kolesnikov' },
+  { isDisabled: true, defaultValue: 'Aleksey Kolesnikov', description: 'The bank has confirmed this name.' },
+  { startContent: search, endContent: search, label: 'Bank', defaultValue: 'Perfect Bank' },
 ];
 
 export const AllStates: Story = {
@@ -49,7 +55,7 @@ export const AllStates: Story = {
 };
 
 export const InsideLabel: Story = {
-  args: { labelPlacement: 'inside', defaultValue: 'Value' },
+  args: { labelPlacement: 'inside', defaultValue: 'Aleksey Kolesnikov' },
 };
 
 export const Sizes: Story = {
@@ -66,13 +72,13 @@ export const LabelAndHelperText: Story = {
   render: () => (
     <div className="flex flex-col gap-16">
       <Label size="sm" isRequired>
-        Label sm
+        Card number
       </Label>
-      <Label isOptional>Label md</Label>
-      <TextField label="Label" isRequired isOptional />
-      <TextField label="Description" description="8 characters or more." />
-      <TextField label="Error" isInvalid errorMessage="Add at least 2 more characters." />
-      <TextField label="Success" isSuccess successMessage="This username is available." />
+      <Label isOptional>Promo code</Label>
+      <TextField label="Email" isRequired isOptional />
+      <TextField label="Nickname" description="Letters, digits and dots." />
+      <TextField label="Password" type="password" isInvalid errorMessage="Add at least 2 more characters." />
+      <TextField label="Username" defaultValue="aleksey.k" isSuccess successMessage="This username is available." />
     </div>
   ),
 };
@@ -100,10 +106,10 @@ export const TextFieldInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onChange: fn() },
   play: async ({ canvasElement, args }) => {
-    const input = within(canvasElement).getByRole('textbox', { name: 'Label' });
-    await userEvent.type(input, 'Hello');
-    await expect(input).toHaveValue('Hello');
-    await expect(args.onChange).toHaveBeenLastCalledWith('Hello');
+    const input = within(canvasElement).getByRole('textbox', { name: 'Full name' });
+    await userEvent.type(input, 'Maria');
+    await expect(input).toHaveValue('Maria');
+    await expect(args.onChange).toHaveBeenLastCalledWith('Maria');
     await userEvent.clear(input);
     await expect(input).toHaveValue('');
   },

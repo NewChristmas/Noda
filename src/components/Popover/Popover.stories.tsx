@@ -42,7 +42,7 @@ const content = (hideHeader?: boolean, hideFooter?: boolean) => (
 export const Playground: Story = {
   render: (args) => (
     <PopoverTrigger>
-      <Button variant="secondary">Open popover</Button>
+      <Button variant="secondary">About cashback</Button>
       <Popover {...args}>{content()}</Popover>
     </PopoverTrigger>
   ),
@@ -52,7 +52,7 @@ export const Playground: Story = {
 const open = (placement: PopoverPlacement, hideHeader?: boolean, hideFooter?: boolean): Story => ({
   render: (args) => (
     <PopoverTrigger defaultOpen>
-      <Button variant="secondary">Trigger</Button>
+      <Button variant="secondary">Cashback</Button>
       <Popover {...args} placement={placement} aria-label="Cashback">
         {content(hideHeader, hideFooter)}
       </Popover>
@@ -72,7 +72,7 @@ export const PopoverInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByRole('button', { name: 'Open popover' });
+    const trigger = within(canvasElement).getByRole('button', { name: 'About cashback' });
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     const dialog = await screen.findByRole('dialog');

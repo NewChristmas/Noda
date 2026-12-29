@@ -47,7 +47,7 @@ export function HierarchyExample({ clear }: { clear: boolean }) {
   return (
     <div className="flex w-240 flex-col gap-16 rounded-20 bg-primary p-16">
       <div className="flex flex-col gap-4">
-        <span className={clear ? 'text-p2 text-secondary' : 'text-p1 font-medium text-primary'}>To Anna K.</span>
+        <span className={clear ? 'text-p2 text-secondary' : 'text-p1 font-medium text-primary'}>To Aleksey K.</span>
         <span className={clear ? 'font-heading text-h2 text-primary' : 'text-p1 font-medium text-primary'}>
           $1,250.00
         </span>

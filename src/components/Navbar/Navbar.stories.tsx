@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { opened } from '../../../.storybook/opened';
+import { Payments } from '../../../.storybook/payments';
+import { Phone } from '../../../.storybook/phone';
 import { ArrowUpRight, Bell, Clock, FileText, Gear, List, Plus, Question, Repeat, Snowflake } from 'lucevias';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Avatar } from '../Avatar/Avatar';
@@ -32,9 +34,14 @@ const bell = <NavbarButton icon={<Bell aria-hidden />} dot aria-label="Notificat
 
 const actions = (
   <>
-    <SearchField size="md" placeholder="Search transactions" aria-label="Search transactions" className="w-240" />
+    <SearchField
+      size="md"
+      placeholder="Search transactions"
+      aria-label="Search transactions"
+      className="w-240 max-lg:hidden"
+    />
     {bell}
-    <Avatar name="Anna Kuznetsova" size={40} color="blue" />
+    <Avatar name="Aleksey Kolesnikov" size={40} color="blue" />
   </>
 );
 
@@ -54,11 +61,11 @@ const Page = ({ children, bottom }: { children: React.ReactNode; bottom?: React.
   <div className="flex min-h-480 flex-col">
     {children}
     <main className="flex-1 space-y-16 p-24 text-p2 text-secondary">
-      {Array.from({ length: 4 }, (_, i) => (
-        <p key={i}>
-          Scroll the page: the navigation stays in place. Recent activity and payment details are listed here.
-        </p>
-      ))}
+      <h1 className="m-0 font-heading text-h4 text-primary">Payments</h1>
+      <p>You have spent $1,120.34 this month, $86 less than by this day in November.</p>
+      <p>The next payment is the rent, $980.00 on January 5. There is enough money on the main account.</p>
+      <p>Two subscriptions went up in price in December: Music Family and Cloud Storage.</p>
+      <p>Cashback for December is $18.40. It arrives on January 3.</p>
     </main>
     {bottom}
   </div>
@@ -101,11 +108,13 @@ export const Preview: Story = {
 
 export const Desktop: Story = { ...Playground, args: { variant: 'desktop' } };
 
+const phone = { layout: 'padded', docs: { story: { inline: false, iframeHeight: 780 } } };
+
 export const Mobile: Story = {
   args: { variant: 'mobile' },
-  parameters: { layout: 'padded', viewport: { defaultViewport: 'mobile1' } },
+  parameters: { ...phone, viewport: { defaultViewport: 'mobile1' } },
   render: (args) => (
-    <div className="mx-auto w-390 border border-secondary">
+    <Phone>
       <Navbar
         {...args}
         start="Payments"
@@ -136,40 +145,10 @@ export const Mobile: Story = {
         }
         endContent={bell}
       />
-    </div>
+      <Payments />
+    </Phone>
   ),
 };
-
-const rows = [
-  ['Groceries', 'Today, 14:20', '−$42.80'],
-  ['Taxi', 'Today, 9:05', '−$11.40'],
-  ['Coffee shop', 'Yesterday, 8:47', '−$4.50'],
-  ['From Anna', 'Yesterday, 19:12', '+$120.00'],
-  ['Subscription', 'December 21', '−$9.99'],
-  ['Groceries', 'December 20', '−$63.15'],
-  ['Taxi', 'December 19', '−$8.20'],
-  ['Coffee shop', 'December 19', '−$5.10'],
-];
-
-const Payments = ({ variant }: { variant?: 'plain' | 'inset' }) => (
-  <ItemList header="Payments" variant={variant}>
-    {rows.map(([title, description, amount]) => (
-      <ListItem key={title + description} title={title} description={description} endContent={amount} />
-    ))}
-  </ItemList>
-);
-
-/** A phone screen that scrolls on its own. */
-const Screen = ({ tinted, children }: { tinted?: boolean; children: React.ReactNode }) => (
-  <section
-    aria-label="Screen"
-    tabIndex={0}
-    className={`mx-auto h-560 w-390 max-w-full overflow-y-auto rounded-24 border border-secondary ${tinted ? 'bg-secondary' : 'bg-primary'}`}
-  >
-    {children}
-  </section>
-);
-const phone = { layout: 'padded', docs: { story: { inline: false, iframeHeight: 600 } } };
 
 /** Links in the middle, a section with a panel, and the main button at the end. */
 export const Centered: Story = {
@@ -218,7 +197,7 @@ export const Centered: Story = {
 function AccountScreen(props: React.ComponentProps<typeof Navbar>) {
   const balance = useRef<HTMLDivElement>(null);
   return (
-    <Screen tinted>
+    <Phone tinted>
       <Navbar
         {...props}
         variant="mobile"
@@ -235,11 +214,17 @@ function AccountScreen(props: React.ComponentProps<typeof Navbar>) {
       />
       <div>
         <div ref={balance} className="p-16">
-          <BalanceCard variant="plain" title="Main account" value={12600.78} currency="USD" locale="en-US" />
+          <BalanceCard variant="plain" title="Main account" value={12600.78} currency="USD" locale="en-US">
+            <QuickActions aria-label="Account actions">
+              <QuickAction icon={<Plus />}>Top up</QuickAction>
+              <QuickAction icon={<ArrowUpRight />}>Send</QuickAction>
+              <QuickAction icon={<Repeat />}>Exchange</QuickAction>
+            </QuickActions>
+          </BalanceCard>
         </div>
         <Payments variant="inset" />
       </div>
-    </Screen>
+    </Phone>
   );
 }
 
@@ -269,7 +254,7 @@ export const SummaryInteraction: Story = {
 export const TitleMenu: Story = {
   parameters: phone,
   render: (args) => (
-    <Screen>
+    <Phone>
       <Navbar
         {...args}
         variant="mobile"
@@ -300,7 +285,7 @@ export const TitleMenu: Story = {
         }
       />
       <Payments />
-    </Screen>
+    </Phone>
   ),
 };
 
@@ -328,7 +313,7 @@ export const TitleMenuInteraction: Story = {
 function FlowScreen(props: React.ComponentProps<typeof Navbar>) {
   const [step, setStep] = useState(1);
   return (
-    <Screen>
+    <Phone>
       <Navbar
         {...props}
         variant="mobile"
@@ -348,7 +333,7 @@ function FlowScreen(props: React.ComponentProps<typeof Navbar>) {
           Next
         </Button>
       </div>
-    </Screen>
+    </Phone>
   );
 }
 

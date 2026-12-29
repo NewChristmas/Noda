@@ -6,9 +6,9 @@ const meta = {
   title: 'Forms/Text Area',
   component: TextArea,
   args: {
-    label: 'Label',
+    label: 'Comment',
     labelPlacement: 'outside',
-    placeholder: 'Write a comment',
+    placeholder: 'What is this payment for?',
     variant: 'outline',
     size: 'md',
     isRequired: false,
@@ -36,9 +36,9 @@ export const Playground: Story = {};
 
 const states: TextAreaProps[] = [
   {},
-  { description: 'Helper text explains what to enter.', isRequired: true },
-  { isInvalid: true, errorMessage: 'This field is required.' },
-  { isDisabled: true, defaultValue: 'Disabled value' },
+  { description: 'The recipient sees this comment.', isRequired: true },
+  { isInvalid: true, errorMessage: 'Add a comment for the accountant.' },
+  { isDisabled: true, defaultValue: 'Rent for December' },
 ];
 
 export const AllStates: Story = {
@@ -61,14 +61,18 @@ export const Sizes: Story = {
   ),
 };
 
-const long = Array.from(
-  { length: 8 },
-  (_, i) => `Line ${i + 1}: thanks for the quick transfer, the money arrived in a minute.`,
-).join('\n');
+const long = [
+  'I moved my salary here in March and have used the app every day since.',
+  'Transfers arrive in a minute, even on weekends.',
+  'The spending chart helped me find three subscriptions I had forgotten about.',
+  'I would like to see cashback for the month on the home screen.',
+  'The card design is great, people ask about it in shops.',
+  'Support answered in the chat within five minutes.',
+].join('\n');
 
 /** Long value: minimal scrollbar 4px from the right edge, resize handle in the bottom-right corner. */
 export const WithScrollAndCounter: Story = {
-  args: { defaultValue: long, maxLength: 1000, description: 'Helper text' },
+  args: { defaultValue: long, maxLength: 1000, description: 'The support team reads every review.' },
 };
 
 export const InsideLabel: Story = {
@@ -91,7 +95,7 @@ export const AutoGrow: Story = {
     autoGrow: true,
     maxHeight: 240,
     resize: true,
-    defaultValue: 'Type more lines to see the field grow.',
+    defaultValue: 'Rent for December, the flat on Riverside Avenue.',
     description: 'Grows up to 240 px, then scrolls.',
   },
 };
@@ -102,7 +106,7 @@ export const TextAreaInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onChange: fn() },
   play: async ({ canvasElement, args }) => {
-    const area = within(canvasElement).getByRole('textbox', { name: 'Label' });
+    const area = within(canvasElement).getByRole('textbox', { name: 'Comment' });
     await userEvent.type(area, 'First line{Enter}Second');
     await expect(area).toHaveValue('First line\nSecond');
     await expect(args.onChange).toHaveBeenLastCalledWith('First line\nSecond');

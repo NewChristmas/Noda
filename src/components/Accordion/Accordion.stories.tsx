@@ -67,10 +67,10 @@ export const Multiple: Story = { args: { allowsMultipleExpanded: true, defaultEx
 export const WithDisabledItem: Story = {
   render: (args) => (
     <Accordion {...args}>
-      <AccordionItem id="0" title="Available">
+      <AccordionItem id="0" title="Delivery and pickup">
         {body}
       </AccordionItem>
-      <AccordionItem id="1" title="Disabled" isDisabled>
+      <AccordionItem id="1" title="Payment by instalments" isDisabled>
         {body}
       </AccordionItem>
     </Accordion>

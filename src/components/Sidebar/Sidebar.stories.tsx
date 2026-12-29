@@ -29,7 +29,7 @@ const Demo = ({ isCollapsed: initial = false }: { isCollapsed?: boolean }) => {
             <NavItem label="Help" icon={<Question />} href="#help" />
           </>
         }
-        profile={<SidebarProfile name="Anna Kuznetsova" email="anna@mail.ru" />}
+        profile={<SidebarProfile name="Aleksey Kolesnikov" email="aleksey@example.com" />}
       >
         <NavItem label="Home" icon={<House />} href="#home" />
         <NavItem label="Cards" icon={<CreditCard />} href="#cards" />
@@ -42,7 +42,8 @@ const Demo = ({ isCollapsed: initial = false }: { isCollapsed?: boolean }) => {
         <NavItem label="Notifications" icon={<Bell />} badge={3} href="#notifications" />
       </Sidebar>
       <main className="flex-1 p-24 text-p2 text-secondary">
-        Page content. Use the button in the sidebar header to collapse it to the rail.
+        Three payments are due this week: rent, internet and the gym. Collapse the sidebar with the button in its header
+        to give them more room.
       </main>
     </div>
   );
@@ -56,7 +57,11 @@ export const Preview: Story = {
   parameters: { docs: { story: { inline: false, iframeHeight: 400 } } },
   render: () => (
     <div className="flex h-400">
-      <Sidebar logo="P" brand="Perfect Bank" profile={<SidebarProfile name="Anna Kuznetsova" email="anna@mail.ru" />}>
+      <Sidebar
+        logo="P"
+        brand="Perfect Bank"
+        profile={<SidebarProfile name="Aleksey Kolesnikov" email="aleksey@example.com" />}
+      >
         <NavItem label="Home" icon={<House />} href="#home" />
         <NavItem label="Cards" icon={<CreditCard />} href="#cards" />
         <SidebarGroup label="Payments" icon={<ArrowsLeftRight />} isSelected>

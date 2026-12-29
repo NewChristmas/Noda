@@ -78,8 +78,8 @@ export const AddonTypes: Story = {
         </InputGroup.Prefix>
       </InputGroup>
       <InputGroup label="Amount" placeholder="12 500">
-        <InputGroup.Prefix type="select" aria-label="Currency" defaultValue="RUB">
-          <option>RUB</option>
+        <InputGroup.Prefix type="select" aria-label="Currency" defaultValue="USD">
+          <option>GBP</option>
           <option>USD</option>
         </InputGroup.Prefix>
       </InputGroup>

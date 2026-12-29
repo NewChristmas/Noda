@@ -46,7 +46,6 @@ export const PlaygroundInteraction: Story = {
 };
 
 export const AllVariants: Story = {
-  decorators: [],
   render: () => (
     <div className="flex w-320 flex-col gap-16">
       {(['default', 'ghost'] as SegmentedControlVariant[]).flatMap((variant) =>

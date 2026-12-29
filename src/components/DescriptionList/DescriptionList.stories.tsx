@@ -23,7 +23,7 @@ const meta = {
   ],
   render: (args) => (
     <DescriptionList {...args}>
-      <DescriptionList.Item label="Recipient">Anna Kuznetsova</DescriptionList.Item>
+      <DescriptionList.Item label="Recipient">Aleksey Kolesnikov</DescriptionList.Item>
       <DescriptionList.Item label="Date">December 23, 9:41</DescriptionList.Item>
       <DescriptionList.Item label="Status">
         <Badge size="sm" color="success">
@@ -50,7 +50,7 @@ export const Copyable: Story = {
   render: (args) => (
     <Section title="Account details">
       <DescriptionList {...args}>
-        <DescriptionList.Item label="Account holder">Anna Kuznetsova</DescriptionList.Item>
+        <DescriptionList.Item label="Account holder">Aleksey Kolesnikov</DescriptionList.Item>
         <DescriptionList.Item label="IBAN" copyText="DE89370400440532013000">
           DE89 3704 0044 0532 0130 00
         </DescriptionList.Item>

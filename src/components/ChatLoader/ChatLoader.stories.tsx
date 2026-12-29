@@ -17,7 +17,7 @@ export const Playground: Story = {};
 
 export const AllTypes: Story = {
   render: () => (
-    <div className="grid grid-cols-[auto_auto_auto] items-start gap-x-48 gap-y-24">
+    <div className="grid w-480 max-w-full grid-cols-2 items-center gap-x-48 gap-y-24">
       {(['dots', 'pulse', 'spinner', 'skeleton'] as const).flatMap((type) =>
         (['sm', 'md'] as const).map((size) => (
           <ChatLoader key={type + size} type={type} size={size} aria-label={`${type} ${size}`} />

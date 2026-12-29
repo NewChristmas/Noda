@@ -6,7 +6,7 @@ import { HoldButton } from './HoldButton';
 const meta = {
   title: 'Animation/Pressable Feedback',
   component: PressableFeedback,
-  args: { variant: 'ripple', holdDuration: 1200, children: 'Tap me', isDisabled: false },
+  args: { variant: 'ripple', holdDuration: 1200, children: 'Pay with one tap', isDisabled: false },
   argTypes: {
     variant: { control: 'select', options: ['ripple', 'highlight', 'hold-to-confirm'] },
     holdDuration: { control: { type: 'number', step: 100 } },
@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Ripple: Story = {};
-export const Highlight: Story = { args: { variant: 'highlight', children: 'Press me' } };
+export const Highlight: Story = { args: { variant: 'highlight', children: 'Add to favourites' } };
 
 export const HoldToConfirm: Story = {
   args: { variant: 'hold-to-confirm', hint: 'Press and hold to delete', announcement: 'Deleted' },

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretRight, CloudArrowUp, Globe, ShieldCheck } from 'lucevias';
+import { Bell, CaretRight, CloudArrowUp, Globe, Question, ShieldCheck } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Switch } from '../Switch/Switch';
-import { ItemCard, ItemCardGroup, type ItemCardVariant } from './ItemCard';
+import { ItemCard, ItemCardGroup, type ItemCardProps, type ItemCardVariant } from './ItemCard';
 
 const variants: ItemCardVariant[] = ['default', 'secondary', 'tertiary', 'outline', 'transparent'];
 
@@ -42,11 +42,19 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+const examples: (Pick<ItemCardProps, 'title' | 'description' | 'icon'> & { variant: ItemCardVariant })[] = [
+  { variant: 'default', title: 'Language', description: 'English, as on your phone', icon: <Globe /> },
+  { variant: 'secondary', title: 'Security', description: 'Password and two-step sign-in', icon: <ShieldCheck /> },
+  { variant: 'tertiary', title: 'Cloud sync', description: 'Last synced 5 minutes ago', icon: <CloudArrowUp /> },
+  { variant: 'outline', title: 'Notifications', description: 'Payments and sign-ins', icon: <Bell /> },
+  { variant: 'transparent', title: 'Help', description: 'We answer within a day', icon: <Question /> },
+];
+
 export const AllVariants: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-8 bg-secondary p-16">
-      {variants.map((variant) => (
-        <ItemCard key={variant} {...args} variant={variant} title={variant} />
+    <div className="flex flex-col gap-12">
+      {examples.map(({ variant, ...item }) => (
+        <ItemCard key={variant} {...args} {...item} variant={variant} endContent={variant} />
       ))}
     </div>
   ),

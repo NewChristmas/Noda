@@ -2,6 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BottomActionBar } from './BottomActionBar';
 import { Button } from '../Button/Button';
 
+const details = [
+  ['Recipient', 'Maria Sokolova'],
+  ['Bank', 'Perfect Bank'],
+  ['Account', '•• 1029'],
+  ['Amount', '$120.00'],
+  ['Fee', '$0.00'],
+  ['From', 'Main account •• 4821'],
+  ['Comment', 'Dinner on Friday'],
+  ['Arrives', 'Within a minute'],
+  ['Receipt', 'aleksey@example.com'],
+];
+
 const meta = {
   title: 'Buttons/Bottom Action Bar',
   component: BottomActionBar,
@@ -11,8 +23,11 @@ const meta = {
   render: (args) => (
     <div className="flex h-480 w-375 max-w-full flex-col overflow-auto rounded-24 bg-secondary">
       <div className="flex flex-col gap-8 p-16">
-        {Array.from({ length: 12 }, (_, i) => (
-          <div key={i} className="h-48 rounded-12 bg-primary" />
+        {details.map(([label, value]) => (
+          <div key={label} className="flex items-center justify-between gap-16 rounded-16 bg-primary p-16 text-p2">
+            <span className="text-secondary">{label}</span>
+            <span className="font-medium text-primary">{value}</span>
+          </div>
         ))}
       </div>
       <BottomActionBar {...args}>

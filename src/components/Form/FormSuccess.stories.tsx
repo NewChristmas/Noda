@@ -40,7 +40,7 @@ const cards = [
     Visa ·· 4321
   </ListBoxItem>,
   <ListBoxItem key="mir" id="mir">
-    Mir ·· 8765
+    Amex ·· 8765
   </ListBoxItem>,
 ];
 
@@ -60,7 +60,7 @@ const fields: ((s: Look) => ReactNode)[] = [
     </ComboBox>
   ),
   (s) => (
-    <Autocomplete label="Find a card" defaultInputValue="Mir ·· 8765" {...s} successMessage="The card is active.">
+    <Autocomplete label="Find a card" defaultInputValue="Amex ·· 8765" {...s} successMessage="The card is active.">
       {cards}
     </Autocomplete>
   ),

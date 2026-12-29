@@ -44,10 +44,10 @@ type Story = StoryObj; // loose: ComboBox is generic
 
 const options = (
   <>
-    <ListBoxItem id="sber">Sberbank Online</ListBoxItem>
-    <ListBoxItem id="sbi">SBI Bank</ListBoxItem>
-    <ListBoxItem id="tinkoff">Tinkoff</ListBoxItem>
-    <ListBoxItem id="alfa">Alfa-Bank</ListBoxItem>
+    <ListBoxItem id="sunrise">Sunrise Savings</ListBoxItem>
+    <ListBoxItem id="sunset">Sunset Bank</ListBoxItem>
+    <ListBoxItem id="harbour">Harbour Bank</ListBoxItem>
+    <ListBoxItem id="oak">Oak Street Bank</ListBoxItem>
     <ListBoxItem id="old" isDisabled>
       Closed bank
     </ListBoxItem>
@@ -57,12 +57,12 @@ const options = (
 export const Playground: Story = { render: (args) => <ComboBox {...args}>{options}</ComboBox> };
 
 export const Open: Story = {
-  args: { defaultInputValue: 'Sb', defaultOpen: true, autoFocus: true },
+  args: { defaultInputValue: 'Sun', defaultOpen: true, autoFocus: true },
   play: listOpen,
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const Filled: Story = {
-  args: { variant: 'filled', defaultInputValue: 'Tinkoff' },
+  args: { variant: 'filled', defaultInputValue: 'Harbour Bank' },
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const Underlined: Story = {
@@ -71,7 +71,7 @@ export const Underlined: Story = {
 };
 export const Small: Story = { args: { size: 'sm' }, render: (args) => <ComboBox {...args}>{options}</ComboBox> };
 export const Large: Story = {
-  args: { size: 'lg', defaultInputValue: 'Alfa-Bank' },
+  args: { size: 'lg', defaultInputValue: 'Oak Street Bank' },
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const StartIcon: Story = {
@@ -83,7 +83,7 @@ export const Description: Story = {
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const Disabled: Story = {
-  args: { isDisabled: true, defaultInputValue: 'Tinkoff' },
+  args: { isDisabled: true, defaultInputValue: 'Harbour Bank' },
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
 export const Invalid: Story = {
@@ -97,10 +97,10 @@ export const CustomValue: Story = {
 
 export const Empty: Story = {
   args: {
-    defaultInputValue: 'Vxz',
+    defaultInputValue: 'Northern',
     defaultOpen: true,
     autoFocus: true,
-    listBoxProps: { emptyLabel: 'No banks match “Vxz”' },
+    listBoxProps: { emptyLabel: 'No banks match “Northern”' },
   },
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
 };
@@ -115,12 +115,12 @@ export const Sections: Story = {
   play: listOpen,
   render: (args) => (
     <ComboBox {...args}>
-      <ListBoxSection title="Russia">
-        <ListBoxItem id="sber">Sberbank Online</ListBoxItem>
-        <ListBoxItem id="tinkoff">Tinkoff</ListBoxItem>
+      <ListBoxSection title="Near you">
+        <ListBoxItem id="sunrise">Sunrise Savings</ListBoxItem>
+        <ListBoxItem id="harbour">Harbour Bank</ListBoxItem>
       </ListBoxSection>
-      <ListBoxSection title="India">
-        <ListBoxItem id="sbi">SBI Bank</ListBoxItem>
+      <ListBoxSection title="Online banks">
+        <ListBoxItem id="sunset">Sunset Bank</ListBoxItem>
       </ListBoxSection>
     </ComboBox>
   ),
@@ -128,7 +128,7 @@ export const Sections: Story = {
 
 export const Controlled: Story = {
   render: (args) => {
-    const [key, setKey] = useState<Key | null>('tinkoff');
+    const [key, setKey] = useState<Key | null>('harbour');
     return (
       <ComboBox {...args} selectedKey={key} onSelectionChange={setKey}>
         {options}
@@ -140,7 +140,7 @@ export const Controlled: Story = {
 /** With text in the field, Clear takes the place of the toggle, and a press on the field opens the whole list. */
 export const ClearInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { defaultSelectedKey: 'tinkoff' },
+  args: { defaultSelectedKey: 'harbour' },
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -149,8 +149,8 @@ export const ClearInteraction: Story = {
     await userEvent.click(input);
     const list = within(await screen.findByRole('listbox'));
     await expect(list.getAllByRole('option')).toHaveLength(5);
-    await userEvent.click(list.getByRole('option', { name: 'Alfa-Bank' }));
-    await expect(input).toHaveValue('Alfa-Bank');
+    await userEvent.click(list.getByRole('option', { name: 'Oak Street Bank' }));
+    await expect(input).toHaveValue('Oak Street Bank');
     await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
     await expect(input).toHaveValue('');
     await expect(input).toHaveFocus();
@@ -166,10 +166,10 @@ export const ClearInteraction: Story = {
 export const ToggleStays: Story = {
   render: (args) => (
     <div className="flex flex-col gap-16">
-      <ComboBox {...args} label="Without Clear" showClear={false} defaultSelectedKey="tinkoff">
+      <ComboBox {...args} label="Without Clear" showClear={false} defaultSelectedKey="harbour">
         {options}
       </ComboBox>
-      <ComboBox {...args} label="Disabled" isDisabled defaultSelectedKey="tinkoff">
+      <ComboBox {...args} label="Disabled" isDisabled defaultSelectedKey="harbour">
         {options}
       </ComboBox>
     </div>
@@ -182,11 +182,11 @@ export const ComboBoxInteraction: Story = {
   render: (args) => <ComboBox {...args}>{options}</ComboBox>,
   play: async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('combobox', { name: 'Recipient bank' });
-    await userEvent.type(input, 'Sb');
+    await userEvent.type(input, 'Sun');
     const listbox = await screen.findByRole('listbox');
     await expect(within(listbox).getAllByRole('option')).toHaveLength(2);
-    await userEvent.click(within(listbox).getByRole('option', { name: 'SBI Bank' }));
-    await expect(input).toHaveValue('SBI Bank');
-    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('sbi');
+    await userEvent.click(within(listbox).getByRole('option', { name: 'Sunset Bank' }));
+    await expect(input).toHaveValue('Sunset Bank');
+    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('sunset');
   },
 };

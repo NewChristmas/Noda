@@ -36,7 +36,7 @@ const cards = [
   { id: 'gold', name: 'Visa Gold •• 3310', description: 'Travel' },
   { id: 'platinum', name: 'Visa Platinum •• 5520', description: 'Business' },
   { id: 'classic', name: 'Visa •• 4821', description: 'Main card' },
-  { id: 'mir', name: 'Mir •• 0712', description: 'Savings' },
+  { id: 'amex', name: 'Amex •• 0712', description: 'Savings' },
 ];
 
 const options = cards.map((c) => (
@@ -53,7 +53,7 @@ export const Open: Story = {
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };
 export const Empty: Story = {
-  args: { defaultInputValue: 'Vxz', defaultOpen: true, autoFocus: true, emptyContent: 'No cards match “Vxz”' },
+  args: { defaultInputValue: 'Diners', defaultOpen: true, autoFocus: true, emptyContent: 'No cards match “Diners”' },
   play: listOpen,
   render: (args) => <Autocomplete {...args}>{options}</Autocomplete>,
 };

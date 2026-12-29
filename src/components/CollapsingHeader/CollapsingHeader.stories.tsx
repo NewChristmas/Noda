@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowUpRight, Bell, Heart, Plus, Repeat, ShareNetwork } from 'lucevias';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import placeholder from '../../../.storybook/assets/placeholder.jpg';
+import { Payments } from '../../../.storybook/payments';
+import { Phone } from '../../../.storybook/phone';
 import { Avatar } from '../Avatar/Avatar';
 import { BalanceCard } from '../BalanceCard/BalanceCard';
 import { HomeHeader } from '../HomeHeader/HomeHeader';
@@ -64,14 +66,10 @@ const meta = {
     children: { control: false },
   },
   decorators: [
-    (Story) => (
-      <section
-        aria-label="Screen"
-        tabIndex={0}
-        className="h-[560px] w-[360px] max-w-full overflow-y-auto rounded-24 border border-secondary bg-primary"
-      >
+    (Story, { args }) => (
+      <Phone underStatusBar={!!(args.header || args.media)}>
         <Story />
-      </section>
+      </Phone>
     ),
   ],
 } satisfies Meta<typeof CollapsingHeader>;
@@ -94,7 +92,7 @@ export const HomeScreen: Story = {
     actions: <IconButton variant="ghost" aria-label="Notifications" icon={<Bell aria-hidden />} />,
     header: (
       <HomeHeader
-        startContent={<Avatar name="Anna Kuznetsova" />}
+        startContent={<Avatar name="Aleksey Kolesnikov" />}
         search={<SearchField variant="glass" placeholder="Search" />}
         actions={<IconButton variant="glass" aria-label="Notifications" icon={<Bell aria-hidden />} />}
       >
@@ -107,16 +105,11 @@ export const HomeScreen: Story = {
         </BalanceCard>
       </HomeHeader>
     ),
-    children: rows([
-      ['Coffee Lab', '−$4.50, today'],
-      ['Salary', '+$3,200.00, yesterday'],
-      ['Grocery store', '−$62.18, yesterday'],
-      ['Taxi', '−$14.00, December 20'],
-      ['Pharmacy', '−$9.99, December 20'],
-      ['Cinema', '−$24.00, December 19'],
-      ['Bookshop', '−$31.40, December 18'],
-      ['Gym', '−$45.00, December 17'],
-    ]),
+    children: (
+      <div className="flex flex-col gap-24 pt-24">
+        <Payments />
+      </div>
+    ),
   },
 };
 
@@ -134,7 +127,7 @@ export const CollapseInteraction: Story = {
     await waitFor(() => expect(barTitle).toBeVisible());
     // The bar stays at the top of the screen, and its buttons work there.
     const back = c.getByRole('button', { name: 'Back to trips' });
-    await expect(back.getBoundingClientRect().top - screen.getBoundingClientRect().top).toBeLessThan(12);
+    await expect(back.getBoundingClientRect().top - screen.getBoundingClientRect().top).toBeLessThan(64);
     await userEvent.click(back);
     await expect(args.onBack).toHaveBeenCalledOnce();
     // One heading for screen readers, large or small.

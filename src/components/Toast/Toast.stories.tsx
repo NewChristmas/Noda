@@ -16,7 +16,7 @@ const meta = {
     type: 'success',
     variant: 'surface',
     title: 'Payment sent',
-    description: '12 500 ₽ to Anna K.',
+    description: '$125.00 to Aleksey K.',
     closeButton: true,
     icon: true,
     timeout: 4000,
@@ -37,7 +37,7 @@ type Story = StoryObj<Args>;
 /** Playground: the region is mounted in the story; apps mount it once at the root. */
 export const Playground: Story = {
   render: ({ timeout, ...content }) => (
-    <div className="p-16">
+    <div className="grid min-h-screen place-items-center p-16">
       <Button onPress={() => toast(content.title, { ...content }, { timeout: timeout || undefined })}>
         Show toast
       </Button>
@@ -56,12 +56,14 @@ const open = (toasts: ToastContent[]) => {
 function Static({ toasts, stacked = false }: { toasts: ToastContent[]; stacked?: boolean }) {
   const [queue] = useState(() => open(toasts));
   return (
-    <div className={stacked ? 'relative m-16 h-320' : 'p-16'}>
+    <div className="min-h-screen">
       <ToastRegion
         queue={queue}
         stacked={stacked}
         className={
-          stacked ? 'fixed! bottom-16! left-16! translate-x-0! md:w-360' : 'static! translate-x-0! max-w-full! md:w-360'
+          stacked
+            ? 'right-auto! bottom-48! left-1/2! -translate-x-1/2!'
+            : 'top-1/2! right-auto! bottom-auto! left-1/2! -translate-x-1/2! -translate-y-1/2!'
         }
       />
     </div>
@@ -86,7 +88,7 @@ export const WithAction: Story = {
   render: () => (
     <Static
       toasts={[
-        { type: 'success', title: 'Payment sent', description: '12 500 ₽ to Anna K.', action: { label: 'Undo' } },
+        { type: 'success', title: 'Payment sent', description: '$125.00 to Aleksey K.', action: { label: 'Undo' } },
         { type: 'danger', title: 'Could not send payment', action: { label: 'Retry' } },
       ]}
     />
@@ -103,20 +105,20 @@ export const Minimal: Story = {
 /** Loading, then the same message becomes the result. */
 export const LoadingToResult: Story = {
   render: () => (
-    <>
+    <div className="grid min-h-screen place-items-center p-16">
       <Button
         onPress={() => {
           const key = toast.loading('Sending payment…');
           setTimeout(() => {
             toast.close(key);
-            toast.success('Payment sent', { description: '12 500 ₽ to Anna K.' });
+            toast.success('Payment sent', { description: '$125.00 to Aleksey K.' });
           }, 1500);
         }}
       >
         Send payment
       </Button>
       <ToastRegion />
-    </>
+    </div>
   ),
 };
 

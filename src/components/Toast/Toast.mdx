@@ -80,7 +80,7 @@ Status → `type`, Variant → `variant`, Title and Description → `title` and 
 <Section title="Setup" description="Mount `<ToastRegion />` once at the app root, then call `toast` from anywhere.">
 
 ```tsx
-toast.success('Payment sent', { description: '12 500 ₽ to Anna K.', action: { label: 'Undo', onPress: undo } });
+toast.success('Payment sent', { description: '$125.00 to Aleksey K.', action: { label: 'Undo', onPress: undo } });
 ```
 
 `toast`, `toast.success`, `toast.warning`, `toast.danger` and `toast.loading` return a key; `toast.close(key)` closes it. To use your own queue, create a `ToastQueue` and pass it as `queue`.

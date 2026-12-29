@@ -16,7 +16,7 @@ const meta = {
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
-    locale: { control: 'select', options: ['en-US', 'ru-RU', 'de-DE'] },
+    locale: { control: 'select', options: ['en-US', 'en-GB', 'de-DE'] },
     signDisplay: { control: 'select', options: ['auto', 'always', 'exceptZero', 'never', 'negative'] },
     formatOptions: { control: 'object' },
   },
@@ -36,7 +36,7 @@ export const Sizes: Story = {
   ),
 };
 
-export const Currency: Story = { args: { locale: 'ru-RU', formatOptions: { style: 'currency', currency: 'RUB' } } };
+export const Currency: Story = { args: { locale: 'en-US', formatOptions: { style: 'currency', currency: 'USD' } } };
 export const Percent: Story = {
   args: { value: 0.424, minimumFractionDigits: 1, formatOptions: { style: 'percent' }, signDisplay: 'always' },
 };

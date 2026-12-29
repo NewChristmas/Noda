@@ -134,7 +134,7 @@ export const Success: Story = {
         size="fullscreen"
         titleLevel={1}
         title="Transfer sent"
-        description="$120.00 to Anna Kuznetsova. It usually arrives within a minute."
+        description="$120.00 to Aleksey Kolesnikov. It usually arrives within a minute."
         actions={
           <>
             <Button>Done</Button>
@@ -190,7 +190,7 @@ function ShowMoreList() {
   const left = history.length - count;
   return (
     <Screen header={title}>
-      <Island title="Payments to Anna">
+      <Island title="Payments to Aleksey">
         <ul>
           {history.slice(0, count).map((p) => (
             <ListItem key={p.id} title={p.title} description={p.description} endContent={p.amount} />

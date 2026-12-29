@@ -69,7 +69,7 @@ export const CurrencyWithUnit: Story = {
     label: 'Amount',
     defaultValue: 12500,
     hideStepper: true,
-    unit: '₽',
+    unit: '€',
     formatOptions: { maximumFractionDigits: 0 },
     description: 'Thousands are separated as you type.',
   },

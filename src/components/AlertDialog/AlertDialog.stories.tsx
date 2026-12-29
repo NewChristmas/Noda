@@ -35,7 +35,7 @@ export const Playground: Story = {
 const open = (status: AlertDialogStatus, extra: Partial<Story['args']> = {}): Story => ({
   render: (args) => (
     <ModalTrigger defaultOpen>
-      <Button>Open</Button>
+      <Button>{extra.confirmLabel ?? args.confirmLabel}</Button>
       <AlertDialog {...args} status={status} {...extra} />
     </ModalTrigger>
   ),
@@ -48,7 +48,7 @@ export const Default: Story = open('default', {
 });
 export const Warning: Story = open('warning', {
   title: 'Pay a bill over the limit?',
-  children: 'This payment is above your monthly limit of 100 000 ₽.',
+  children: 'This payment is above your monthly limit of $1,000.',
   confirmLabel: 'Pay anyway',
 });
 export const Danger: Story = open('danger');

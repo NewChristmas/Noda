@@ -47,8 +47,8 @@ const accounts = [
   <ListBoxItem key="visa" id="visa">
     Visa ·· 4321
   </ListBoxItem>,
-  <ListBoxItem key="mir" id="mir">
-    Mir ·· 8765
+  <ListBoxItem key="mir" id="amex">
+    Amex ·· 8765
   </ListBoxItem>,
   <ListBoxItem key="savings" id="savings">
     Savings
@@ -62,10 +62,10 @@ const currency = (isDisabled?: boolean) => (
 );
 
 const fields: ((s: State) => ReactNode)[] = [
-  (s) => <TextField label="Name" isRequired defaultValue="Anna Kuznetsova" {...s} />,
-  (s) => <TextField label="Filled" variant="filled" defaultValue="Anna Kuznetsova" {...s} />,
-  (s) => <TextField label="Underlined" variant="underlined" defaultValue="Anna Kuznetsova" {...s} />,
-  (s) => <TextField label="Inside label" labelPlacement="inside" defaultValue="Anna Kuznetsova" {...s} />,
+  (s) => <TextField label="Name" isRequired defaultValue="Aleksey Kolesnikov" {...s} />,
+  (s) => <TextField label="Filled" variant="filled" defaultValue="Aleksey Kolesnikov" {...s} />,
+  (s) => <TextField label="Underlined" variant="underlined" defaultValue="Aleksey Kolesnikov" {...s} />,
+  (s) => <TextField label="Inside label" labelPlacement="inside" defaultValue="Aleksey Kolesnikov" {...s} />,
   (s) => <TextArea label="Comment" size="sm" defaultValue="Call before the visit." {...s} />,
   (s) => (
     <Select label="Account" defaultSelectedKey="visa" {...s}>
@@ -73,7 +73,7 @@ const fields: ((s: State) => ReactNode)[] = [
     </Select>
   ),
   (s) => (
-    <Select label="Accounts" selectionMode="multiple" defaultValue={['visa', 'mir', 'savings']} {...s}>
+    <Select label="Accounts" selectionMode="multiple" defaultValue={['visa', 'amex', 'savings']} {...s}>
       {accounts}
     </Select>
   ),
@@ -83,7 +83,7 @@ const fields: ((s: State) => ReactNode)[] = [
     </ComboBox>
   ),
   (s) => (
-    <Autocomplete label="Search a card" defaultInputValue="Mir" {...s}>
+    <Autocomplete label="Search a card" defaultInputValue="Amex" {...s}>
       {accounts}
     </Autocomplete>
   ),
@@ -181,7 +181,7 @@ export const OnGrey: Story = {
 export const EmptyAndInvalid: Story = {
   render: () => (
     <div className="flex max-w-320 flex-col gap-20">
-      <TextField label="Text" placeholder="Placeholder" isReadOnly />
+      <TextField label="Middle name" placeholder="Not provided" isReadOnly />
       <Select label="Select" isReadOnly>
         {accounts}
       </Select>

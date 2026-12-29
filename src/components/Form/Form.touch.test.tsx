@@ -28,7 +28,7 @@ test('one click submits, though the error of the last field goes away and the bu
   await userEvent.click(submit);
   const summary = await screen.findByRole('alert');
   // Typed, not filled in: the field reports the change when it loses the focus, that is while the button is pressed.
-  await userEvent.type(screen.getByRole('textbox', { name: /Email/ }), 'anna@mail.ru');
+  await userEvent.type(screen.getByRole('textbox', { name: /Email/ }), 'aleksey@example.com');
   await expect.poll(() => within(summary).getAllByRole('listitem')).toHaveLength(1);
   // The second attempt fails on the checkbox alone and puts the focus back on the summary.
   await userEvent.click(submit);

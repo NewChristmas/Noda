@@ -77,9 +77,9 @@ export const WithBreadcrumbs: Story = {
 
 export const WithAvatar: Story = {
   args: {
-    title: 'Anna Kuznetsova',
+    title: 'Aleksey Kolesnikov',
     description: 'Product designer, joined in March 2024',
-    startContent: <Avatar name="Anna Kuznetsova" size={56} />,
+    startContent: <Avatar name="Aleksey Kolesnikov" size={56} />,
     actions: <Button variant="secondary">Edit profile</Button>,
   },
 };

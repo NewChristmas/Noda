@@ -5,7 +5,13 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Switch',
   component: Switch,
-  args: { children: 'Label', description: 'Description', size: 'md', labelPlacement: 'end', thumbIcon: false },
+  args: {
+    children: 'Push notifications',
+    description: 'Payments, transfers and sign-ins',
+    size: 'md',
+    labelPlacement: 'end',
+    thumbIcon: false,
+  },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     labelPlacement: { control: 'inline-radio', options: ['start', 'end'] },
@@ -23,13 +29,13 @@ export const AllStates: Story = {
         [{}, { defaultSelected: true }].flatMap((sel, i) =>
           [{}, { isDisabled: true }].map((state, j) => (
             <Switch key={`${size}${i}${j}`} size={size} {...sel} {...state}>
-              Label
+              Notifications
             </Switch>
           )),
         ),
       )}
       <Switch labelPlacement="start" defaultSelected>
-        Label first
+        Face ID
       </Switch>
     </div>
   ),
@@ -41,7 +47,7 @@ export const SwitchInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onChange: fn() },
   play: async ({ canvasElement, args }) => {
-    const toggle = within(canvasElement).getByRole('switch', { name: /Label/ });
+    const toggle = within(canvasElement).getByRole('switch', { name: /Push notifications/ });
     await expect(toggle).not.toBeChecked();
     await userEvent.click(toggle);
     await expect(toggle).toBeChecked();

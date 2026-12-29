@@ -38,7 +38,7 @@ const events: AgendaEventData[] = [
   },
   ...[11, 12, 13, 14].map((day) => timed(`standup-${day}`, 'Standup', day, 9, 0, 9, 30)),
   timed('review', 'Design review', 11, 10, 0, 11, 30, { color: 'purple' }),
-  timed('lunch-ana', 'Lunch with Ana', 12, 12, 0, 13, 0, { color: 'green' }),
+  timed('lunch-maria', 'Lunch with Maria', 12, 12, 0, 13, 0, { color: 'green' }),
   timed('sprint', 'Sprint planning', 13, 11, 0, 13, 0),
   timed('one-on-one', '1:1 with Max', 13, 14, 0, 15, 0, { color: 'orange', status: 'unconfirmed' }),
   timed('customer', 'Customer call', 14, 11, 0, 12, 0, { color: 'red' }),
@@ -110,14 +110,9 @@ function Editable(args: ComponentProps<typeof Agenda>) {
 
 export const Playground: Story = { args: { selectedEventId: 'sprint' }, render: (args) => <Editable {...args} /> };
 
-/** Docs preview: the day view, scaled down so the whole agenda fits the frame. */
+/** Docs preview: one day, at its real size. */
 export const Preview: Story = {
   args: { defaultView: 'day', selectedEventId: 'sprint' },
-  render: (args) => (
-    <div style={{ zoom: 0.65, width: 640 }}>
-      <Agenda {...args} />
-    </div>
-  ),
 };
 export const Day: Story = { args: { defaultView: 'day', selectedEventId: 'sprint' } };
 export const Week: Story = { args: { selectedEventId: 'sprint' } };

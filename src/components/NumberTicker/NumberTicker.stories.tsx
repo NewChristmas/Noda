@@ -15,7 +15,7 @@ const meta = {
     delay: 0,
   },
   argTypes: {
-    locale: { control: 'select', options: ['en-US', 'ru-RU', 'de-DE'] },
+    locale: { control: 'select', options: ['en-US', 'en-GB', 'de-DE'] },
     format: { control: 'object' },
   },
 } satisfies Meta<typeof NumberTicker>;
