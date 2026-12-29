@@ -70,7 +70,7 @@ export function Pagination({
       <MotionConfig reducedMotion="user">
         <LayoutGroup id={group}>
           <PaginationContext.Provider value={size}>
-            <ul ref={row} className={`flex items-center gap-4 ${children ? 'flex-wrap' : ''}`}>
+            <ul ref={row} className={`flex items-center gap-4 [--hit-x:0px] ${children ? 'flex-wrap' : ''}`}>
               {children ?? (
                 <>
                   <li>
@@ -141,7 +141,7 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
       className={composeRenderProps(className, (cn) =>
         cx(
           base,
-          'relative isolate cursor-default px-8 outline-none transition-[background-color,color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring',
+          'hit-area isolate cursor-default px-8 outline-none transition-[background-color,color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none press-scale data-focus-visible:focus-ring',
           isSelected
             ? 'text-on-color'
             : 'text-primary data-hovered:bg-state-hover data-pressed:bg-state-pressed data-disabled:bg-transparent data-disabled:text-disabled',

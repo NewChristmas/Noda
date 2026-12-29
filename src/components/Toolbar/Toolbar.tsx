@@ -27,8 +27,8 @@ export function Toolbar({ variant = 'plain', orientation = 'horizontal', classNa
       data-surface={variant === 'plain' ? undefined : variant === 'surface' ? 'secondary' : 'primary'}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex items-center gap-4 p-4 rounded-(--shape-toolbar-container) [--radius-outer:var(--shape-toolbar-container)] [--pad:4px] [&_button]:nested-radius',
-          orientation === 'vertical' ? 'flex-col' : '',
+          'inline-flex items-center gap-4 p-4 [--hit-reach-y:4px] rounded-(--shape-toolbar-container) [--radius-outer:var(--shape-toolbar-container)] [--pad:4px] [&_button]:nested-radius',
+          orientation === 'vertical' ? 'flex-col [--hit-y:0px]' : '[--hit-x:0px]',
           variants[variant],
           cn,
         ),

@@ -141,7 +141,7 @@ export function ModelSelector({
             className="block min-h-64 w-full resize-none bg-transparent p-12 text-p2 text-primary outline-none placeholder:text-placeholder"
           />
         </TextField>
-        <div className="px-8 pb-8">
+        <div className="px-8 pb-8 [--hit-reach-y:4px]">
           <div ref={row} className={`flex items-center ${tight ? 'flex-wrap gap-x-4 gap-y-8' : 'gap-8'}`}>
             <IconButton
               variant="outline"

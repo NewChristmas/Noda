@@ -42,11 +42,11 @@ export function ActionBar({
       aria-live="polite"
       {...props}
       className={cx(
-        'flex items-center gap-4 py-8 pr-8 pl-16 [--pad:8px] [--radius-outer:var(--shape-action-bar-container)] [&_button]:nested-radius',
+        'flex flex-wrap items-center gap-4 py-8 pr-8 pl-16 [--pad:8px] [--radius-outer:var(--shape-action-bar-container)] [&_button]:nested-radius',
         variants[variant],
         isAttached
           ? `w-full rounded-b-(--shape-action-bar-container) ${isDefault ? 'border' : ''}`
-          : `inline-flex rounded-(--shape-action-bar-container) shadow-3 ${isDefault ? 'border' : ''}`,
+          : `inline-flex max-w-full rounded-(--shape-action-bar-container) shadow-3 ${isDefault ? 'border' : ''}`,
         typeof className === 'string' ? className : '',
       )}
     >

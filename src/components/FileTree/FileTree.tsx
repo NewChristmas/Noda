@@ -20,7 +20,7 @@ export interface FileTreeProps extends Ctx {
 export function FileTree({ selectedPath, onSelect, className = '', children, ...props }: FileTreeProps) {
   return (
     <FileTreeContext.Provider value={{ selectedPath, onSelect }}>
-      <div {...props} className={`flex w-full min-w-0 flex-col ${className}`}>
+      <div {...props} className={`flex w-full min-w-0 flex-col [--hit-y:0px] ${className}`}>
         {children}
       </div>
     </FileTreeContext.Provider>

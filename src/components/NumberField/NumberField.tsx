@@ -40,12 +40,12 @@ const sizes: Record<InputSize, { h: string; text: string; icon: string }> = {
 };
 
 const stepButton =
-  'nested-radius flex shrink-0 cursor-default items-center justify-center text-icon-primary outline-none transition-colors duration-(--duration-fast) ease-standard [&_svg]:text-icon-primary! data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring-inset data-disabled:bg-state-disabled data-disabled:[&_svg]:text-icon-disabled!';
+  'nested-radius hit-area flex shrink-0 cursor-default items-center justify-center text-icon-primary outline-none transition-colors duration-(--duration-fast) ease-standard [&_svg]:text-icon-primary! data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring-inset data-disabled:bg-state-disabled data-disabled:[&_svg]:text-icon-disabled!';
 
 // Stacked carets: the whole half is the hit target, but hover/press paint a rounded chip inside it (padding + bg-clip),
 // so the fill never runs into the field's rounded corner. Figma colours: icon/secondary, icon/primary on hover.
 const caret =
-  'min-h-0 flex-1 leading-none [&_svg]:text-icon-secondary! data-hovered:[&_svg]:text-icon-primary! data-pressed:[&_svg]:text-icon-primary! data-focus-visible:shadow-none data-focus-visible:[&_svg]:text-icon-primary! data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-(--border-color-focus)';
+  'min-h-0 flex-1 leading-none [--hit-x:0px] [--hit-y:0px] [&_svg]:text-icon-secondary! data-hovered:[&_svg]:text-icon-primary! data-pressed:[&_svg]:text-icon-primary! data-focus-visible:shadow-none data-focus-visible:[&_svg]:text-icon-primary! data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-(--border-color-focus)';
 
 export function NumberField({
   label,
@@ -98,7 +98,7 @@ export function NumberField({
         )}
         <Input
           placeholder={placeholder}
-          className={`${fieldText} px-8 tabular-nums ${split && stepper ? 'text-center' : ''}`}
+          className={`${fieldText} -my-4 px-8 tabular-nums ${split && stepper ? 'text-center' : ''}`}
         />
         {unit && (
           <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>

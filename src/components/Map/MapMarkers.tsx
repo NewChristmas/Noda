@@ -98,7 +98,7 @@ export function MarkerHost({
 }
 
 const markerButton =
-  'group/marker relative inline-flex cursor-default rounded-full outline-none data-focus-visible:focus-ring';
+  'group/marker hit-area inline-flex [--hit-reach-x:8px] cursor-default rounded-full outline-none data-focus-visible:focus-ring';
 
 export interface MapMarkerProps extends MarkerDotProps {
   /** Position, `[longitude, latitude]`. */
@@ -148,7 +148,7 @@ export function PriceMarker({
         aria-label={ariaLabel}
         onPress={onPress}
         className={cx(
-          'group/marker relative inline-flex h-24 cursor-default items-center px-8 text-c2 font-medium whitespace-nowrap shadow-2 outline-none rounded-(--shape-map-price-marker-container) data-focus-visible:focus-ring',
+          'group/marker hit-area inline-flex h-24 cursor-default items-center px-8 text-c2 font-medium whitespace-nowrap shadow-2 outline-none rounded-(--shape-map-price-marker-container) data-focus-visible:focus-ring',
           isSelected ? 'bg-inverse text-inverse' : 'border border-secondary bg-primary text-primary',
         )}
       >

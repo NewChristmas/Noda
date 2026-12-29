@@ -43,12 +43,11 @@ export function IconButton({ variant = 'primary', size = 'md', icon, dot, classN
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
+          'hit-area inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard press-scale',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],
           sizes[size].root,
-          dot && 'relative',
           cn,
         ),
       )}

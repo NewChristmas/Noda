@@ -48,7 +48,7 @@ export function MediaSeekBar({
       isDisabled={!duration}
       className="group/seek w-full"
     >
-      <SliderTrack className="relative flex h-16 w-full items-center">
+      <SliderTrack className="hit-area flex h-16 w-full items-center">
         {() => (
           <>
             <div

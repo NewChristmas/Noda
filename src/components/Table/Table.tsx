@@ -389,7 +389,7 @@ export interface TableFooterProps {
 /** Figma "Footer": count on the left, Pagination on the right. */
 function Footer({ children, pagination }: TableFooterProps) {
   return (
-    <div className="flex items-center justify-between gap-16 px-16 py-8 text-p3 text-secondary">
+    <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8 px-16 py-8 text-p3 text-secondary">
       <div aria-live="polite">{children}</div>
       {pagination}
     </div>

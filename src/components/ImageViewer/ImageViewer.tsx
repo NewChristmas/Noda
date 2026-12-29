@@ -16,7 +16,7 @@ export function ViewerButton({ size = 'md', icon, className = '', ...props }: Vi
   return (
     <AriaButton
       {...props}
-      className={`inline-flex shrink-0 cursor-default items-center justify-center rounded-full bg-(--noda-neutral-50)/16 text-(--noda-neutral-50) outline-none transition-colors duration-(--duration-fast) data-hovered:bg-(--noda-neutral-50)/24 data-pressed:bg-(--noda-neutral-50)/32 data-focus-visible:focus-ring data-disabled:opacity-50 ${size === 'lg' ? 'size-48 [&_svg]:size-24' : 'size-40 [&_svg]:size-20'} ${className}`}
+      className={`hit-area inline-flex shrink-0 cursor-default items-center justify-center rounded-full bg-(--noda-neutral-50)/16 text-(--noda-neutral-50) outline-none transition-colors duration-(--duration-fast) data-hovered:bg-(--noda-neutral-50)/24 data-pressed:bg-(--noda-neutral-50)/32 data-focus-visible:focus-ring data-disabled:opacity-50 ${size === 'lg' ? 'size-48 [&_svg]:size-24' : 'size-40 [&_svg]:size-20'} ${className}`}
     >
       {icon}
     </AriaButton>

@@ -47,7 +47,7 @@ const segment =
 /** The segments of one date or time input (`slot` = "start" | "end" inside a range). Place inside `DateFieldBody`. */
 export function DateSegments({ radius, slot }: { radius: Partial<Record<string, string>>; slot?: 'start' | 'end' }) {
   return (
-    <DateInput slot={slot} className="flex items-center">
+    <DateInput slot={slot} className="flex flex-wrap items-center">
       {(s) => {
         const text = plainSpaces(s.text);
         return (
@@ -92,6 +92,9 @@ export interface DateFieldBodyProps extends Omit<DateFieldChromeProps, 'classNam
   children: ReactNode;
 }
 
+// The heights of Input.tsx as a minimum: at a large text size the segments take two lines.
+const minHeights: Record<InputSize, string> = { sm: 'min-h-32', md: 'min-h-40', lg: 'min-h-48' };
+
 /** Label, field chrome (Input.tsx shell), segments, end icon, helper text. */
 export function DateFieldBody({
   label,
@@ -111,7 +114,7 @@ export function DateFieldBody({
   children,
 }: DateFieldBodyProps) {
   const s = fieldSizes[size];
-  const [h, px] = s.box.split(' ');
+  const px = s.box.split(' ')[1];
   const inherited = useContext(GroupContext);
   const inner = isolateChrome ? <GroupContext.Provider value={inherited}>{children}</GroupContext.Provider> : children;
   const chrome = (
@@ -123,13 +126,14 @@ export function DateFieldBody({
         fieldBase,
         'items-center',
         variant !== 'underlined' && `${px} ${fieldRadius}`,
-        h,
+        minHeights[size],
+        'py-4',
         s.icon,
         s.text,
         fieldVariants[variant],
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center text-primary group-data-disabled:text-disabled group-data-readonly:has-data-placeholder:text-transparent">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center text-primary group-data-disabled:text-disabled group-data-readonly:has-data-placeholder:text-transparent">
         {inner}
       </div>
       {endContent}

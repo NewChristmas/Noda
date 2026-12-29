@@ -157,7 +157,7 @@ export function Dropzone({
                 >
                   <AriaButton
                     isDisabled={isDisabled}
-                    className="cursor-default rounded-4 font-normal text-link-default outline-none data-focus-visible:focus-ring data-hovered:text-link-hover data-hovered:underline"
+                    className="hit-area cursor-default rounded-4 font-normal text-link-default outline-none data-focus-visible:focus-ring data-hovered:text-link-hover data-hovered:underline"
                   >
                     {buttonLabel}
                   </AriaButton>
@@ -322,7 +322,7 @@ export function PictureCard({
             <AriaButton
               aria-label={t('upload.failedRetry', { name: file.name })}
               onPress={() => onRetry(file)}
-              className="relative rounded-4 text-p3 text-status-danger outline-none data-focus-visible:focus-ring"
+              className="hit-area rounded-4 text-p3 text-status-danger outline-none data-focus-visible:focus-ring"
             >
               {t('common.failed')}
             </AriaButton>

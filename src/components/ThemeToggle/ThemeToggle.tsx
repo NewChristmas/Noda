@@ -60,7 +60,7 @@ export function ThemeToggle({
       aria-label={label}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'relative inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
+          'hit-area inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) outline-none',
           'transition-[background-color,border-color,box-shadow,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-pressed:scale-[0.94] data-focus-visible:focus-ring data-disabled:opacity-50',
           variants[variant],

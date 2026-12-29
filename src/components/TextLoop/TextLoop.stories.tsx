@@ -10,6 +10,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
+  // On a slow machine axe can meet a word halfway through its fade. `Paused` checks the contrast of a word that stands still.
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   render: (args) => (
     <p className="font-heading text-h3 text-primary">
       One app for <TextLoop {...args} className="text-link-default" />
@@ -17,4 +19,4 @@ export const Playground: Story = {
   ),
 };
 
-export const Paused: Story = { args: { paused: true } };
+export const Paused: Story = { ...Playground, args: { paused: true }, parameters: {} };

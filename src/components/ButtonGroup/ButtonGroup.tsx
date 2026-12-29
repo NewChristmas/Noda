@@ -13,9 +13,9 @@ export interface ButtonGroupProps extends Omit<GroupProps, 'children'> {
 const attached = {
   // Too narrow for every label: the buttons share the width and the labels end in an ellipsis.
   horizontal:
-    '[&>*]:min-w-0 [&>*]:shrink [&>*+*]:-ms-1 [&>*]:rounded-none [&>:first-child]:rounded-s-(--r) [&>:last-child]:rounded-e-(--r)',
+    '[--hit-x:0px] [&>*]:min-w-0 [&>*]:shrink [&>*+*]:-ms-1 [&>*]:rounded-none [&>:first-child]:rounded-s-(--r) [&>:last-child]:rounded-e-(--r)',
   vertical:
-    'flex-col [&>*+*]:-mt-1 [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
+    'flex-col [--hit-y:0px] [&>*+*]:-mt-1 [&>*]:rounded-none [&>:first-child]:rounded-t-(--r) [&>:last-child]:rounded-b-(--r)',
 };
 
 export function ButtonGroup({ isAttached = true, orientation = 'horizontal', className, ...props }: ButtonGroupProps) {
