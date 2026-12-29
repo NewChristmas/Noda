@@ -56,7 +56,7 @@ export interface PhoneFieldProps
 }
 
 const sizes: Record<InputSize, string> = {
-  sm: '[--field-scale:0.75] h-32 text-p2',
+  sm: '[--field-scale:0.75] h-32 text-p3',
   md: 'h-40 text-p2',
   lg: 'h-48 text-p1',
 };

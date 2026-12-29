@@ -41,7 +41,7 @@ const sizes: Record<
   InputSize,
   { box: string; py: string; pt: string; pb: number; pl: string; pr: string; text: string }
 > = {
-  sm: { box: 'h-80 min-h-80', py: 'py-8', pt: 'pt-8', pb: 8, pl: 'pl-12', pr: 'pr-1', text: 'text-p2' },
+  sm: { box: 'h-80 min-h-80', py: 'py-8', pt: 'pt-8', pb: 8, pl: 'pl-12', pr: 'pr-1', text: 'text-p3' },
   md: { box: 'h-120 min-h-120', py: 'py-8', pt: 'pt-8', pb: 8, pl: 'pl-12', pr: 'pr-1', text: 'text-p2' },
   lg: { box: 'h-144 min-h-144', py: 'py-12', pt: 'pt-12', pb: 12, pl: 'pl-16', pr: 'pr-5', text: 'text-p1' },
 };
