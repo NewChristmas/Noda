@@ -1,0 +1,128 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './DistributionBar.stories';
+import { DistributionBar } from './DistributionBar';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Distribution Bar"
+  description="One total split into parts, with a legend: what the money went on, what fills the storage."
+  status="beta"
+  updated="December 2026"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="Parts take the chart colors in order.">
+
+<TokenTable rows={[
+  ['Parts', 'chart/series-1', 'To series-6, by the place in `data`'],
+  ['Empty part', 'bg/tertiary', 'What is left of `maxValue`'],
+  ['Label', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Total', 'text/secondary', 'Paragraph/P2'],
+  ['Name and amount', 'text/primary', 'Paragraph/P2; the amount is Medium'],
+  ['Percent', 'text/secondary', 'Paragraph/P2'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Bar height', '—', 'sm 8 px · md 12 px · lg 24 px'],
+  ['Gap between parts', 'spacing/2', 'The smallest part is 4 px wide, so it stays visible'],
+  ['Bar radius', 'shape/meter/track', 'radius/80 in the default shape mode'],
+  ['Legend', 'spacing/12', 'Between the rows; 16 px under the bar'],
+]} />
+
+</Section>
+
+<Section title="Sizes">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Distribution Bar, Meter or Pie Chart?" description="Count the values, then look at the room.">
+
+- [Meter](?path=/docs/feedback-meter--docs) and [Progress](?path=/docs/feedback-progress--docs) show one value. Distribution Bar shows several that make one total.
+- [Pie Chart](?path=/docs/charts-pie-chart--docs) says the same with more room and needs the chart library. Take the bar on a phone and in a card.
+- To compare months, use [Bar Chart](?path=/docs/charts-bar-chart--docs).
+
+</Section>
+
+<Section title="Usage">
+
+- Order the parts by size, largest first. The exception is an order people know, such as the one in their list of categories.
+- Show up to six parts and put the rest into “Other”: after six the colors repeat.
+- When a category appears on several screens, give it its own `color`, so it doesn’t change with its place.
+
+<Frame of={Stories.OwnColors} />
+
+</Section>
+
+<Section title="A budget" description="`maxValue` is the whole, and what is left stays empty.">
+
+The percents count from the budget. When the parts add up to more than `maxValue`, the bar is full and the percents count from the sum: say in text that the budget is exceeded.
+
+<Frame of={Stories.Budget} />
+
+</Section>
+
+<Section title="Legend" description="`list` for a screen, `inline` for a card.">
+
+`hidden` leaves the legend to screen readers. Use it only when the same names and amounts stand right next to the bar.
+
+<Frame of={Stories.InlineLegend} />
+
+</Section>
+
+<Section title="Do and don’t">
+
+<DoDont
+  doExample={<DistributionBar aria-label="Spending" legend="inline" data={[{ name: 'Home', value: 60 }, { name: 'Food', value: 30 }, { name: 'Other', value: 10 }]} />}
+  doText="Group small parts into “Other”."
+  dontExample={<DistributionBar aria-label="Storage used" legend="inline" data={[{ name: 'Used', value: 60 }]} maxValue={100} />}
+  dontText="Don’t use it for one value: that is a Meter."
+/>
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Screen readers">
+
+- The component is a group named by `label`. Without a visible label pass `aria-label`.
+- The bar itself is hidden from screen readers: the legend is a list with every name, amount and percent, also when `legend` is `hidden`.
+- Pointing at a part with a mouse dims the others. It adds no information, so there is nothing to reach with the keyboard.
+
+</Section>
+
+<Section title="Contrast" description="The names in the legend carry the meaning, the colors only connect them to the bar.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary', min: 4.5 },
+  { fg: 'text/secondary', bg: 'bg/primary', min: 4.5 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

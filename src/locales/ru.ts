@@ -356,6 +356,10 @@ export const ru: Messages = {
   'mostActiveDaysCard.stand': 'С разминкой',
   'mostActiveDaysCard.title': 'Самые активные дни',
 
+  'numberPad.decimal': 'Десятичный разделитель',
+  'numberPad.delete': 'Удалить',
+  'numberPad.label': 'Цифровая клавиатура',
+
   'pageDots.label': 'Страницы',
 
   'pageHeader.back': 'Назад',
