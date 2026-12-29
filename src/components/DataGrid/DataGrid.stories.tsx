@@ -500,8 +500,10 @@ export const RowActionListInteraction: Story = {
   args: { listBelow: 2000, onRowAction: fn() },
   tags: ['!dev', '!autodocs'],
   play: async ({ canvas, args }) => {
+    // The grid renders as a table first and turns into the list once it has measured itself: click the list row.
+    await waitFor(() => expect(canvas.queryByRole('columnheader')).toBeNull());
     await userEvent.click(await canvas.findByText('Spotify'));
-    await expect(args.onRowAction).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(args.onRowAction).toHaveBeenCalledTimes(1));
     await expect(args.onRowAction).toHaveBeenLastCalledWith(payments[2]);
   },
 };
