@@ -555,4 +555,18 @@ export const NarrowList: Story = {
       <PaymentGrid {...args} />
     </div>
   ),
+  play: async ({ canvas }) => {
+    const row = within(await canvas.findByRole('row', { name: /coffee/i }));
+    const middle = (el: Element) => {
+      const { top, height } = el.getBoundingClientRect();
+      return top + height / 2;
+    };
+    // The checkbox stands next to the title, and every value ends at the same edge.
+    const box = row.getByRole('checkbox').closest('label')!;
+    await expect(Math.abs(middle(box) - middle(row.getByText('CL')))).toBeLessThan(4);
+    const ends = ['Food & drink', '$12.40'].map((text) =>
+      Math.round(row.getByText(text).getBoundingClientRect().right),
+    );
+    await expect(ends[0]).toBe(ends[1]);
+  },
 };

@@ -289,15 +289,22 @@ function GridList<T extends DataGridRow>({
         <ListView.Item
           id={row.id}
           textValue={String(head.exportValue?.(row) ?? row.id)}
-          className={onRowAction && 'cursor-pointer!'}
+          // The checkbox or radio lines up with the title, not with the middle of the whole row.
+          className={cx('pt-12! [&>[role=gridcell]>span:first-child]:row-span-1', onRowAction && 'cursor-pointer!')}
         >
-          <div className="col-start-3 row-span-2 row-start-1 flex min-w-0 flex-col gap-4 py-4">
-            <div className="text-p2 font-medium text-primary">{head.cell(row)}</div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-12 gap-y-2 text-p3">
+          <div className="col-start-3 row-start-1 min-w-0 text-p2 font-medium text-primary">{head.cell(row)}</div>
+          {/* A phone gets a line per column, the value at the end. A wider row gets the columns side by side. */}
+          <div className="@container col-start-3 row-start-2 min-w-0 pt-8 pb-4">
+            <dl className="flex flex-col gap-4 text-p3 @[480px]:grid @[480px]:grid-cols-[repeat(auto-fit,minmax(100px,1fr))] @[480px]:gap-x-16 @[480px]:gap-y-12">
               {rest.map((c) => (
-                <div key={c.id} className="contents">
-                  <dt className="text-secondary">{c.exportHeader ?? c.header}</dt>
-                  <dd className="min-w-0 text-primary">{c.cell(row)}</dd>
+                <div
+                  key={c.id}
+                  className="flex min-w-0 items-baseline justify-between gap-16 @[480px]:flex-col @[480px]:items-start @[480px]:justify-start @[480px]:gap-4"
+                >
+                  <dt className="shrink-0 text-secondary">{c.exportHeader ?? c.header}</dt>
+                  <dd className="min-w-0 break-words text-end text-primary @[480px]:max-w-full @[480px]:text-start">
+                    {c.cell(row)}
+                  </dd>
                 </div>
               ))}
             </dl>
