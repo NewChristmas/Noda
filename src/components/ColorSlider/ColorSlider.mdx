@@ -34,7 +34,7 @@ import { parseColor } from 'react-aria-components';
   ['Track radius', 'shape/color-slider/track', 'Follows the shape mode'],
   ['Thumb', '—', '32 × 22 px, 1 px inside the 24 px track'],
   ['Thumb radius', 'shape/color-thumb/container', 'Fully round (radius/80) in the default shape mode'],
-  ['Thumb ring', '—', '2 px white ring and a 50 % black outline'],
+  ['Thumb ring', '—', '2 px white ring with a soft shadow, no outline'],
 ]} />
 
 </Section>
@@ -83,7 +83,7 @@ Without a label the slider is named after its channel (“Hue”).
 
 <Section title="Color Thumb" description="The thumb is shared with Color Area (`ColorThumb`).">
 
-It is filled with the current color, with a white 2 px ring and a 50 % black outline, so one of the two reaches 3:1 on any color. Its radius is `--shape-color-thumb-container`.
+It is filled with the current color, with a white 2 px ring. A soft shadow keeps the ring visible on light colors. Its radius is `--shape-color-thumb-container`.
 
 </Section>
 

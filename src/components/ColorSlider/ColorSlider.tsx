@@ -24,11 +24,7 @@ export interface ColorSliderProps
   className?: string;
 }
 
-const outline = 'shadow-[0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_50%,transparent)]';
-const focusRing =
-  'shadow-[0_0_0_1px_color-mix(in_srgb,var(--noda-neutral-900)_50%,transparent),0_0_0_3px_var(--noda-neutral-50),0_0_0_5px_var(--border-color-focus)]';
-
-/** Figma Color Thumb, shared by Color Slider and Color Area: the current colour in a white 2 px ring with a 50 % black outline. */
+/** Figma Color Thumb, shared by Color Slider and Color Area: the current colour in a white 2 px ring. A soft shadow, not an outline, lifts it off light colours. */
 export function ColorThumb({
   className,
   ...props
@@ -36,7 +32,7 @@ export function ColorThumb({
   return (
     <AriaColorThumb
       {...props}
-      className={`box-border rounded-(--shape-color-thumb-container) border-2 border-(--noda-neutral-50) outline-none transition-shadow duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:${focusRing} ${outline} ${className ?? 'size-24'}`}
+      className={`box-border rounded-(--shape-color-thumb-container) border-2 border-(--noda-neutral-50) shadow-[0_1px_6px_color-mix(in_srgb,var(--noda-neutral-900)_24%,transparent)] outline-none transition-shadow duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring ${className ?? 'size-24'}`}
     />
   );
 }

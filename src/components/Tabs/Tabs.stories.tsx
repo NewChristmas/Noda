@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { CalendarBlank, ListBullets, User } from 'lucevias';
 import { Tab, TabList, TabPanel, Tabs, type TabsSize, type TabsVariant } from './Tabs';
 
@@ -104,6 +104,23 @@ export const Scrolling: Story = {
       </Tabs>
     </div>
   ),
+};
+
+/** The edge with more tabs fades, and a half-hidden tab comes into view when it is pressed. */
+export const ScrollingInteraction: Story = {
+  ...Scrolling,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const tabs = within(canvasElement).getByRole('tablist');
+    await waitFor(() => expect(tabs.style.maskImage).toContain('transparent'));
+    const cards = within(tabs).getByRole('tab', { name: 'Cards' });
+    const hidden = () => cards.getBoundingClientRect().right - tabs.getBoundingClientRect().right;
+    await expect(hidden()).toBeGreaterThan(0);
+    await userEvent.click(cards);
+    // Past the fade, so the start of the next tab shows too.
+    await waitFor(() => expect(hidden()).toBeLessThanOrEqual(-39));
+    await expect(tabs.scrollLeft).toBeGreaterThan(0);
+  },
 };
 
 export const Disabled: Story = {
