@@ -64,11 +64,11 @@ const sizes: Record<
   TimelineSize,
   { marker: string; dot: string; icon: string; title: string; time: string; text: string }
 > = {
-  sm: { marker: 'size-16', dot: 'size-8', icon: '[&>svg]:size-10', title: 'text-p3', time: 'text-c2', text: 'text-p3' },
+  sm: { marker: 'size-16', dot: 'size-8', icon: '[&>svg]:size-12', title: 'text-p3', time: 'text-c2', text: 'text-p3' },
   md: {
     marker: 'size-24',
     dot: 'size-10',
-    icon: '[&>svg]:size-14',
+    icon: '[&>svg]:size-16',
     title: 'text-p2',
     time: 'text-p3',
     text: 'text-p2',
@@ -76,14 +76,15 @@ const sizes: Record<
   lg: {
     marker: 'size-32',
     dot: 'size-12',
-    icon: '[&>svg]:size-18',
+    icon: '[&>svg]:size-20',
     title: 'text-p1',
     time: 'text-p2',
     text: 'text-p1',
   },
 };
 
-// Figma: dot is fg/{status}, the icon badge bg/{status}-subtle with an fg/{status} glyph.
+// Figma: dot is fg/{status}, the icon badge bg/{status}-subtle. Its glyph is thin and small,
+// so it takes the text color of the status, one step stronger than the dot.
 const dotColors: Record<TimelineColor, string> = {
   default: 'bg-(--border-color-strong)',
   current: 'bg-(--color-icon-accent)',
@@ -93,11 +94,11 @@ const dotColors: Record<TimelineColor, string> = {
   muted: 'bg-icon-tertiary',
 };
 const badgeColors: Record<TimelineColor, string> = {
-  default: 'bg-fill-secondary text-icon-secondary',
+  default: 'bg-fill-secondary text-icon-primary',
   current: 'bg-fill-selected text-icon-accent',
-  success: 'bg-status-success-subtle text-icon-status-success',
-  warning: 'bg-status-warning-subtle text-icon-status-warning',
-  danger: 'bg-status-danger-subtle text-icon-status-danger',
+  success: 'bg-status-success-subtle text-status-success',
+  warning: 'bg-status-warning-subtle text-status-warning',
+  danger: 'bg-status-danger-subtle text-status-danger',
   muted: 'bg-fill-secondary text-icon-tertiary',
 };
 
@@ -157,7 +158,11 @@ export function TimelineItem({
         <div
           className={`flex shrink-0 items-center justify-center rounded-full ${s.marker} ${marker === 'icon' ? `${badgeColors[color]} ${s.icon}` : ''}`}
         >
-          {marker === 'icon' ? (icon ?? <Check />) : <span className={`rounded-full ${s.dot} ${dotColors[color]}`} />}
+          {marker === 'icon' ? (
+            (icon ?? <Check weight="bold" />)
+          ) : (
+            <span className={`rounded-full ${s.dot} ${dotColors[color]}`} />
+          )}
         </div>
         {!last && (
           <div

@@ -31,10 +31,11 @@ const meta = {
     center: { control: 'object' },
     onMoveEnd: { control: false },
   },
-  parameters: { layout: 'padded' },
+  // The map is the whole example: it fills the preview edge to edge, without its own frame.
+  parameters: { layout: 'fullscreen' },
   decorators: [
     (Story) => (
-      <div className="w-720 max-w-full">
+      <div className="[&_[role=region]]:h-504 [&_[role=region]]:rounded-none [&_[role=region]]:border-0">
         <Story />
       </div>
     ),
@@ -439,31 +440,60 @@ export const NightRoute: Story = {
   ),
 };
 
-/** Figma "Example: zones". A polygon with an outline and an optional label. */
+// Outlines along real streets, corner by corner, so a zone never cuts through a block.
+// Burnside Street and Bridge, 12th Avenue, Hawthorne Boulevard and Bridge, Main Street, 14th Avenue.
+const delivery: [number, number][] = [
+  [-122.68525, 45.5229],
+  [-122.67915, 45.52298],
+  [-122.67164, 45.52309],
+  [-122.67148, 45.52313],
+  [-122.66226, 45.52292],
+  [-122.65361, 45.52291],
+  [-122.65364, 45.51863],
+  [-122.65371, 45.51219],
+  [-122.65408, 45.51225],
+  [-122.66724, 45.5123],
+  [-122.66811, 45.5125],
+  [-122.67368, 45.51394],
+  [-122.67425, 45.51422],
+  [-122.67467, 45.51465],
+  [-122.67509, 45.51503],
+  [-122.67771, 45.51579],
+  [-122.68659, 45.51815],
+  [-122.68767, 45.51843],
+  [-122.68729, 45.51911],
+  [-122.68593, 45.52164],
+];
+// Broadway, 33rd and 32nd Avenue, Burnside Street, 20th Avenue, Everett Street, 21st Avenue.
+const closed: [number, number][] = [
+  [-122.64485, 45.53501],
+  [-122.64232, 45.53501],
+  [-122.64111, 45.53513],
+  [-122.63447, 45.53513],
+  [-122.6343, 45.53516],
+  [-122.63068, 45.53516],
+  [-122.63067, 45.53169],
+  [-122.63068, 45.52862],
+  [-122.63092, 45.528],
+  [-122.63141, 45.5274],
+  [-122.63167, 45.52672],
+  [-122.6317, 45.52286],
+  [-122.6455, 45.52288],
+  [-122.6455, 45.52502],
+  [-122.64456, 45.52502],
+  [-122.64458, 45.52625],
+  [-122.64446, 45.52641],
+  [-122.64444, 45.52927],
+  [-122.64489, 45.52982],
+];
+
+/** Figma "Example: zones". Outlines that follow the streets, each with a label. */
 export const Zones: Story = {
+  args: { zoom: 13, center: [-122.659, 45.5235] },
   render: (args) => (
     <Map {...args}>
-      <Map.Zone
-        color="blue"
-        label="Delivery zone"
-        coordinates={[
-          [-122.71, 45.54],
-          [-122.66, 45.545],
-          [-122.65, 45.5],
-          [-122.7, 45.495],
-        ]}
-      />
-      <Map.Zone
-        color="orange"
-        label="Closed"
-        fillOpacity={0.3}
-        coordinates={[
-          [-122.64, 45.56],
-          [-122.6, 45.55],
-          [-122.61, 45.52],
-          [-122.65, 45.53],
-        ]}
-      />
+      <Map.Zone color="blue" label="Delivery zone" coordinates={delivery} />
+      <Map.Zone color="orange" label="Closed" fillOpacity={0.3} coordinates={closed} />
     </Map>
   ),
 };

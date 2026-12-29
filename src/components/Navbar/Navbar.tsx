@@ -1,5 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { LayoutGroup, MotionConfig, motion } from 'motion/react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import {
   Button as AriaButton,
   Dialog,
@@ -12,6 +11,7 @@ import { CaretDown, CaretLeft, X } from 'lucevias';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
+import { SlidingMark } from '../../utils/SlidingMark';
 
 export type NavbarVariant = 'desktop' | 'mobile';
 
@@ -96,7 +96,6 @@ export function Navbar({
   className,
 }: NavbarProps) {
   const t = useMessages();
-  const group = useId();
   const mobile = variant === 'mobile';
   const [bar, { scrolled, passed }] = useScrolled(summaryOf);
   const showSummary = !!summary && passed;
@@ -165,11 +164,7 @@ export function Navbar({
               </div>
               <nav aria-label={label ?? t('common.main')} className="h-full">
                 {/* The active underline slides from link to link when the page changes. */}
-                <MotionConfig reducedMotion="user">
-                  <LayoutGroup id={group}>
-                    <ul className="flex h-full">{children}</ul>
-                  </LayoutGroup>
-                </MotionConfig>
+                <ul className="flex h-full">{children}</ul>
               </nav>
             </>
           )}
@@ -391,14 +386,7 @@ export function NavbarLink({ isActive, children, ...props }: NavbarLinkProps) {
         )}
       >
         {children}
-        {isActive && (
-          <motion.span
-            layoutId="navbar-active"
-            transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent"
-          />
-        )}
+        {isActive && <SlidingMark within="ul" className="absolute inset-x-0 bottom-0 h-2 rounded-t-2 bg-accent" />}
       </AriaLink>
     </li>
   );
