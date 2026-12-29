@@ -50,7 +50,7 @@ import { Avatar } from '../Avatar/Avatar';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Variant → `variant`, Color → `color`, Size → `size`, Content and Label → `children` (empty = dot), Anchor Placement → `placement`, Anchor Slot → `children`, nested Notification → `notification`.
+Variant → `variant`, Color → `color`, Size → `size`, Content and Label → `children` (empty = dot), Anchor Placement → `placement`, `shape` for round elements other than Avatar, Anchor Slot → `children`, nested Notification → `notification`.
 
 <Controls of={Stories.Playground} />
 
@@ -94,9 +94,20 @@ Variant → `variant`, Color → `color`, Size → `size`, Content and Label →
 
 </Section>
 
-<Section title="Anchor" description="`Notification.Anchor` centers a Notification on a corner of its child.">
+<Section title="Anchor" description="`Notification.Anchor` puts a Notification on the outline of its child.">
 
-A Notification is an indicator anchored to a corner of the element it describes (it is not a floating message; for those use Toast, which stacks in the bottom corner of the viewport). The child is an Avatar, Icon Button, icon or any element. `placement` is `top-right`, `top-left`, `bottom-right` or `bottom-left`; pass the Notification in `notification`.
+A Notification is an indicator anchored to the edge of the element it describes (it is not a floating message; for those use Toast, which stacks in the bottom corner of the viewport). The child is an Avatar, Icon Button, icon or any element. `placement` is `top-right`, `top-left`, `bottom-right` or `bottom-left`; pass the Notification in `notification`.
+
+A dot and a count share one point: the center of the dot, or of a one-digit count, lies on the outline. A longer label such as `99+` grows away from the child and never covers more of it.
+
+<Frame of={Stories.Shapes} />
+
+| Child | Distance from the corner of its box |
+|---|---|
+| Round: Avatar `circle`, any child with `rounded-full` | 14.65 % of the size, where a circle crosses the diagonal |
+| Square: Avatar `square`, Icon Button, icon | 10 % of the size |
+
+The shape is found by itself. Set `shape="circle"` for another round element.
 
 <Frame of={Stories.Anchored} />
 

@@ -65,7 +65,7 @@ export function ListBox<T extends object>({
             ))
         }
         className={cx(
-          `flex max-h-[inherit] flex-col overflow-auto p-4 outline-none ${size === 'sm' ? 'gap-4' : 'gap-2'}`,
+          `isolate flex max-h-[inherit] flex-col gap-(--row-gap) overflow-auto p-4 outline-none ${size === 'sm' ? '[--row-gap:4px]' : '[--row-gap:2px]'}`,
           variant === 'bordered' && 'rounded-(--shape-list-box-container) border border-secondary bg-primary',
           className,
         )}
@@ -98,10 +98,10 @@ export function ListBoxItem({ children, description, startContent, className, ..
         cx(
           'flex w-full cursor-default items-center gap-8 px-12 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:focus-ring-inset',
+          'data-focus-visible:focus-ring-inset selected-fill selected-fill-join',
           row[size],
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
-          isSelected && !isDisabled ? 'bg-state-selected forced-highlight' : '',
+          isSelected && !isDisabled ? 'forced-highlight' : '',
           cn,
         ),
       )}
@@ -149,9 +149,9 @@ export interface ListBoxSectionProps<T> extends AriaListBoxSectionProps<T> {
 }
 
 /** A group of items with a small heading. */
-export function ListBoxSection<T extends object>({ title, children, ...props }: ListBoxSectionProps<T>) {
+export function ListBoxSection<T extends object>({ title, children, className, ...props }: ListBoxSectionProps<T>) {
   return (
-    <AriaListBoxSection {...props}>
+    <AriaListBoxSection {...props} className={cx('[--row-gap:0px]', className)}>
       {title && <Header className="px-12 pt-8 pb-4 text-c2 text-secondary">{title}</Header>}
       {children as ReactNode}
     </AriaListBoxSection>

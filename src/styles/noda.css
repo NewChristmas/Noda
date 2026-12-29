@@ -218,6 +218,51 @@
 @utility bg-fill-selected {
   background-color: var(--fill-selected, var(--background-color-accent-subtle));
 }
+/*
+ * selected-fill: the fill of a selected row (`data-selected`) in a list with multiple selection. It lies behind the row in a
+ * `::before`, so the row keeps its own corners for hover and focus. The list needs `isolate`. `--selected-fill` changes the color.
+ * selected-fill-join: selected rows that are next to each other share one fill. The corners between them flatten and the fill
+ * covers the gap, which the list sets in `--row-gap`. A disabled row, or one that is being dragged, stays apart.
+ */
+@utility selected-fill {
+  :where(&) {
+    position: relative;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      bottom var(--duration-medium) var(--ease-standard),
+      border-radius var(--duration-medium) var(--ease-standard);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  &[data-selected]:not([data-disabled], [data-lifted], [data-holding])::before {
+    background-color: var(--selected-fill, var(--background-color-state-selected));
+    @media (forced-colors: active) {
+      background-color: Highlight;
+    }
+  }
+}
+@utility selected-fill-join {
+  &[data-selected]:not([data-disabled], [data-lifted], [data-holding]) {
+    &:has(+ [data-selected]:not([data-disabled], [data-lifted], [data-holding]))::before {
+      bottom: calc(-1 * var(--row-gap, 0px));
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    [data-selected]:not([data-disabled], [data-lifted], [data-holding]) + &::before {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+}
 @utility fills-reset {
   > :where(:not([data-surface])) {
     --fill-secondary: initial;

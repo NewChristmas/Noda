@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import {
   Tab as AriaTab,
@@ -12,6 +12,7 @@ import {
   type TabsProps as AriaTabsProps,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { useEdgeFade } from '../../utils/useEdgeFade';
 
 export type TabsVariant = 'underline' | 'pill' | 'segmented';
 export type TabsSize = 'sm' | 'md' | 'lg';
@@ -38,7 +39,7 @@ const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>(
 });
 
 const list: Record<TabsVariant, string> = {
-  underline: 'gap-8 border-b border-secondary',
+  underline: 'gap-4 border-b border-secondary',
   pill: 'gap-4 p-4 bg-fill-track rounded-(--shape-tabs-container-pill)',
   segmented: 'gap-4 p-4 bg-fill-track rounded-(--shape-tabs-container-segmented)',
 };
@@ -74,13 +75,42 @@ export function Tabs({ variant = 'underline', size = 'md', ...props }: TabsProps
   );
 }
 
-export function TabList<T extends object>({ className, ...props }: AriaTabListProps<T>) {
+/** A tab pressed while half hidden comes fully into view, together with the start of the next one. */
+function reveal(e: MouseEvent) {
+  const pressed = (e.target as Element).closest('[role=tab]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pressed?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+}
+
+export function TabList<T extends object>({ className, style, onScroll, ...props }: AriaTabListProps<T>) {
   const { variant } = useContext(Ctx);
+  const { ref, mask, measure } = useEdgeFade<HTMLDivElement>();
+  // In the capture phase: React Aria stops the click of a tab from bubbling, and takes no `onClickCapture`.
+  useEffect(() => {
+    const el = ref.current;
+    el?.addEventListener('click', reveal, true);
+    return () => el?.removeEventListener('click', reveal, true);
+  }, [ref]);
+  // The line under underline tabs stays whole: only the tabs fade.
+  const fade =
+    mask && variant === 'underline' ? `linear-gradient(#000 0 0) bottom / 100% 1px no-repeat, ${mask}` : mask;
   return (
     <AriaTabList
       {...props}
-      // Long lists scroll horizontally instead of wrapping.
-      className={composeRenderProps(className, (cn) => cx('flex max-w-full overflow-x-auto', list[variant], cn))}
+      ref={ref}
+      onScroll={(e) => {
+        measure();
+        onScroll?.(e);
+      }}
+      style={composeRenderProps(style, (s) => ({ mask: fade, WebkitMask: fade, ...s }))}
+      // Long lists scroll horizontally instead of wrapping. The edge that has more fades out; there is no scrollbar.
+      className={composeRenderProps(className, (cn) =>
+        cx(
+          'flex max-w-full scroll-px-40 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          list[variant],
+          cn,
+        ),
+      )}
     />
   );
 }
@@ -107,13 +137,14 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
     >
       {({ isSelected, isHovered, isDisabled }) => (
         <>
-          {/* Underline tabs: the hover highlight slides from tab to tab instead of blinking on each one. */}
+          {/* Underline tabs: the hover highlight slides from tab to tab instead of blinking on each one.
+              It is as wide as the line of the selected tab and 4 px away from its neighbours, like the line below it. */}
           {variant === 'underline' && isHovered && !isDisabled && (
             <motion.span
               layoutId={`tab-hover-${id}`}
               aria-hidden
               transition={{ type: 'spring', bounce: 0, duration: 0.25 }}
-              className="absolute inset-x-0 inset-y-4 -z-1 rounded-(--shape-tab-container-pill) bg-state-hover"
+              className="absolute inset-x-0 inset-y-4 -z-1 rounded-[min(var(--shape-tab-container-segmented),8px)] bg-state-hover"
             />
           )}
           {/* Shared layout element: motion animates it with transforms only (no width/left), so tabs of different widths do not jank. */}

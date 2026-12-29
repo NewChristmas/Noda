@@ -222,7 +222,7 @@ function Popup({
       placement={look.placement}
       offset={look.offset}
       containerPadding={8}
-      arrowBoundaryOffset={4}
+      arrowBoundaryOffset={8}
       className={cx('w-max max-w-240', colors[look.color], motion)}
     >
       <div
@@ -242,13 +242,13 @@ function Popup({
           {({ placement }) => (
             <svg
               data-tooltip-arrow={placement}
-              width={12}
-              height={12}
-              viewBox="0 0 12 12"
+              width={16}
+              height={16}
+              viewBox="0 0 16 16"
               aria-hidden
               className={cx('block fill-(--tip)', arrowTurn[placement ?? 'top'])}
             >
-              <path d="M0,0 H12 L7.5,3 Q6,4 4.5,3 Z" />
+              <path d="M0 0 C3 0 4.2 .9 5.6 2.4 L6.5 3.3 C7.3 4.1 8.7 4.1 9.5 3.3 L10.4 2.4 C11.8 .9 13 0 16 0 Z" />
             </svg>
           )}
         </OverlayArrow>

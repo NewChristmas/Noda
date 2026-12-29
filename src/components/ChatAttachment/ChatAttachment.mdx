@@ -35,7 +35,7 @@ import { ChatAttachment } from './ChatAttachment';
 <Section title="Measurements" description="Sizes by media type.">
 
 <MeasureTable rows={[
-  ['Thumbnail', '—', '64 × 64 px, `radius/12`; name bar on hover and focus'],
+  ['Thumbnail', '—', '64 × 64 px, `radius/16`; name bar on hover and focus'],
   ['Card width', '—', '220 px'],
   ['Remove button', '—', '20 px'],
   ['Group gap', 'spacing/8', '`ChatAttachmentGroup` row'],
@@ -81,7 +81,7 @@ Media → `mediaType`, Name and Size → `name`, `size`, Remove → `onRemove` /
 
 | `mediaType` | Layout |
 |---|---|
-| `image`, `video` | Thumbnail, 64 × 64, `radius/12`, name bar on hover and focus; video has a play mark |
+| `image`, `video` | Thumbnail, 64 × 64, `radius/16`, name bar on hover and focus; video has a play mark |
 | `document` | Card, 220 px; `isPdf` gives the PDF icon on a danger-subtle box |
 | `audio` | Card with a music icon on an info-subtle box |
 | `unknown` | Card with a generic file icon |

@@ -49,19 +49,19 @@ const surfaces: Record<EmptyStateSurface, string> = {
 
 const sizes: Record<EmptyStateSize, { root: string; badge: string; title: string; text: string }> = {
   sm: {
-    root: 'max-w-280 gap-12 p-16',
+    root: 'mx-auto max-w-280 gap-12 p-16',
     badge: 'size-40 [&_svg]:size-20',
     title: 'text-p2 font-medium',
     text: 'text-p3',
   },
   md: {
-    root: 'max-w-360 gap-16 p-24',
+    root: 'mx-auto max-w-360 gap-16 p-24',
     badge: 'size-56 [&_svg]:size-28',
     title: 'font-heading text-h5',
     text: 'text-p2',
   },
   lg: {
-    root: 'max-w-440 gap-20 p-32',
+    root: 'mx-auto max-w-440 gap-20 p-32',
     badge: 'size-80 [&_svg]:size-40',
     title: 'font-heading text-h4',
     text: 'text-p1',

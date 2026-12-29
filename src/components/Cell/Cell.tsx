@@ -64,7 +64,7 @@ export function CellSelect({ variant = 'default', label, options, className, ...
         <SelectValue className="min-w-0 truncate text-p2" />
         <CaretDown aria-hidden className="shrink-0 caret-turn" />
       </Button>
-      <Popover className="w-(--trigger-width) min-w-160 rounded-12 border border-secondary bg-primary p-4 shadow-2">
+      <Popover data-surface="overlay" className="w-(--trigger-width) min-w-160 rounded-12 bg-overlay p-4 shadow-3">
         <ListBox className="outline-none">
           {options.map((o) => (
             <ListBoxItem

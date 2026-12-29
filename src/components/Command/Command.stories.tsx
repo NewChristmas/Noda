@@ -119,7 +119,18 @@ export const Preview: Story = {
   parameters: { docs: { story: { inline: false, iframeHeight: 380 } } },
 };
 export const Searching: Story = open({ defaultInputValue: 'card' });
-export const Empty: Story = open({ defaultInputValue: 'mortgage' });
+export const Empty: Story = {
+  ...open({ defaultInputValue: 'mortgage' }),
+  play: async () => {
+    const dialog = await screen.findByRole('dialog');
+    const middle = (el: Element) => {
+      const { left, width } = el.getBoundingClientRect();
+      return left + width / 2;
+    };
+    const title = await within(dialog).findByText('Nothing found');
+    await waitFor(() => expect(Math.abs(middle(title) - middle(dialog))).toBeLessThan(1));
+  },
+};
 export const Small = open({ size: 'sm' as CommandSize });
 export const Large = open({ size: 'lg' as CommandSize });
 export const BlurBackdrop = open({ backdrop: 'blur' as CommandBackdrop });
