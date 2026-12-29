@@ -32,7 +32,7 @@ import { ChatMessage } from './ChatMessage';
 <Section title="Measurements" description="Bubble and body sizes.">
 
 <MeasureTable rows={[
-  ['User bubble radius', '—', '`radius/20` with a `radius/4` tail corner at the bottom right'],
+  ['User bubble radius', '—', '`radius/16`, the same as the attachments above it, with a `radius/8` tail corner at the bottom right'],
   ['User bubble padding', '—', '12 px vertical, 16 px horizontal'],
   ['User bubble width', '—', 'Max 420 px'],
   ['Avatar', '—', '32 px'],
@@ -85,7 +85,7 @@ Role → `role` (`ChatMessage.User` / `.Assistant`), Content → `children`, `at
 
 | Role | Layout |
 |---|---|
-| `user` | Right-aligned bubble: `bg/secondary`, `radius/20` with a `radius/4` tail corner at the bottom right, padding 12 / 16, max 420 px. No avatar by default |
+| `user` | Right-aligned bubble: `bg/secondary`, `radius/16` with a `radius/8` tail corner at the bottom right, padding 12 / 16, max 420 px. No avatar by default |
 | `assistant` | 32 px avatar and a full-width body with a 12 px gap; body gap 8 between content, sources and actions |
 | `system` | Centred, muted line for notices such as a new conversation |
 
