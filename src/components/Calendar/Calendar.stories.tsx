@@ -80,6 +80,22 @@ export const TwoMonths: Story = {
   ),
 };
 
+/** Test-only: a month with fewer weeks keeps its row height next to a longer one; hidden from the sidebar and docs. */
+export const TwoMonthsRows: Story = {
+  ...TwoMonths,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    // From Monday, March 2026 takes six weeks and April five.
+    const heights = canvas
+      .getAllByRole('grid')
+      .map((grid) =>
+        [...grid.querySelectorAll('tbody tr')].map((row) => Math.round(row.getBoundingClientRect().height)),
+      );
+    await expect(heights.map((rows) => rows.length)).toEqual([6, 5]);
+    await expect(new Set(heights.flat()).size).toBe(1);
+  },
+};
+
 export const UnavailableDates: Story = {
   args: { minValue: parseDate('2026-03-03'), maxValue: parseDate('2026-03-27'), defaultValue: parseDate('2026-03-14') },
   render: (args) => (
