@@ -7,9 +7,9 @@ const meta = {
   component: BottomActionBar,
   args: { layout: 'single' },
   argTypes: { layout: { control: 'inline-radio', options: ['single', 'stacked', 'side-by-side'] } },
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'centered' },
   render: (args) => (
-    <div className="flex h-480 w-375 flex-col overflow-auto border border-secondary bg-secondary">
+    <div className="flex h-480 w-375 max-w-full flex-col overflow-auto rounded-24 bg-secondary">
       <div className="flex flex-col gap-8 p-16">
         {Array.from({ length: 12 }, (_, i) => (
           <div key={i} className="h-48 rounded-12 bg-primary" />

@@ -428,7 +428,10 @@ export function AnatomyLegend({ items }: { items: [string, string][] }) {
     <ol className="sb-unstyled m-0 grid list-none grid-cols-1 gap-x-32 gap-y-16 p-0 sm:grid-cols-2">
       {items.map(([name, text], i) => (
         <li key={name} className="flex gap-12">
-          <span className="flex size-24 shrink-0 items-center justify-center rounded-12 bg-inverse text-c2 text-inverse">
+          <span
+            className="flex size-24 shrink-0 items-center justify-center rounded-12 text-c2"
+            style={{ background: markerFill, color: onMarker }}
+          >
             {i + 1}
           </span>
           <span className="flex flex-col gap-2">
@@ -478,6 +481,9 @@ const px = (v: number) => `${Math.round(v * 10) / 10}`;
 const magenta = 'var(--noda-magenta-500)';
 const magentaText = 'var(--noda-magenta-400)';
 const onMagenta = 'var(--noda-neutral-50)';
+// Part markers are blue in both themes: neutral ones get lost on a neutral part (a white dot on a white button).
+const markerFill = 'var(--noda-blue-500)';
+const onMarker = 'var(--noda-neutral-50)';
 
 /** A rounded label centered on (x, y) inside an overlay `<svg>`. */
 function Pill({
@@ -681,25 +687,25 @@ export function Anatomy({
                 const [ex, ey, mx, my] = [ax + dx * 40, ay + dy * 40, ax + dx * 52, ay + dy * 52];
                 return (
                   <g key={i}>
-                    <line x1={ax} y1={ay} x2={ex} y2={ey} style={{ stroke: 'var(--background-color-inverse)' }} />
+                    <line x1={ax} y1={ay} x2={ex} y2={ey} style={{ stroke: markerFill }} />
                     <circle
                       cx={ax}
                       cy={ay}
                       r={4}
                       style={{
-                        fill: 'var(--background-color-inverse)',
+                        fill: markerFill,
                         stroke: 'var(--background-color-secondary)',
                         strokeWidth: 2,
                       }}
                     />
-                    <circle cx={mx} cy={my} r={12} style={{ fill: 'var(--background-color-inverse)' }} />
+                    <circle cx={mx} cy={my} r={12} style={{ fill: markerFill }} />
                     <text
                       x={mx}
                       y={my}
                       textAnchor="middle"
                       dominantBaseline="central"
                       className="text-c2"
-                      style={{ fill: 'var(--text-color-on-color)' }}
+                      style={{ fill: onMarker }}
                     >
                       {i + 1}
                     </text>
