@@ -12,6 +12,7 @@ import { useMessages } from '../LocaleProvider/useMessages';
 import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
 import {
   fieldBase,
+  fieldButton,
   fieldOpen,
   fieldSizes,
   fieldText,
@@ -75,10 +76,6 @@ function OpenSync({ isOpen }: { isOpen?: boolean }) {
   return null;
 }
 
-/** Ghost icon button shared by Clear and the toggle: same icon size as the field icons, hover chip nested in the field radius. */
-const iconBtn =
-  'flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
-
 function Clear() {
   const t = useMessages();
   const state = useContext(ComboBoxStateContext);
@@ -88,7 +85,7 @@ function Clear() {
       slot={null}
       excludeFromTabOrder
       aria-label={t('common.clear')}
-      className={`${iconBtn} group-data-disabled:hidden`}
+      className={`${fieldButton} group-data-disabled:hidden`}
       onPress={() => {
         state.setSelectedKey(null);
         state.setInputValue('');
@@ -147,8 +144,8 @@ export function ComboBox<T extends object>({
           <Group
             className={cx(
               fieldBase,
-              'items-center [--pad:6px] [--radius-outer:var(--shape-combo-box-field)]',
-              variant !== 'underlined' && `${px} rounded-(--shape-combo-box-field)`,
+              'items-center',
+              variant !== 'underlined' && `${px} ${s.edge} rounded-(--shape-combo-box-field)`,
               h,
               s.icon,
               fieldVariants[variant],
@@ -159,7 +156,7 @@ export function ComboBox<T extends object>({
             <AriaInput placeholder={placeholder} className={`${fieldText} flex-1 ${s.text}`} />
             {showClear && !props.isReadOnly && <Clear />}
             {showToggle && !props.isReadOnly && (
-              <AriaButton aria-label={t('comboBox.show')} className={iconBtn}>
+              <AriaButton aria-label={t('comboBox.show')} className={fieldButton}>
                 <CaretDown
                   aria-hidden
                   className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn"

@@ -122,6 +122,8 @@ Rules:
   | `rounded-l-8`, `rounded-r-8` | `rounded-s-8`, `rounded-e-8` |
 
   Left and right stay where the side is physical: a position measured from the pointer or a swipe, a chart axis, `left-1/2 -translate-x-1/2` for centering.
+- **Icons and buttons inside a field** are equally far from the three sides they touch. An icon stands 8, 10 or 14 px from the sides in sm, md and lg, a button 4 px. Take `fieldSizes` with its `edge`, and `fieldButton` for the button, from `src/components/Input/Input.tsx`: they hold these numbers.
+- **Icons and buttons inside a field** are equally far from the three sides they touch. An icon stands 8, 10 or 14 px from the sides in sm, md and lg, a button 4 px. Take `fieldSizes` with its `edge`, and `fieldButton` for the button, from `src/components/Input/Input.tsx`: they hold these numbers.
 - **Layers have names.** What covers what on a page is one scale in `src/styles/noda.css`. A number (`z-1` to `z-9`) is only for the order of the parts inside one component, so nothing inside a component can cover a bar or a dialog. `npm test` fails on `z-10` and above.
 
   | Class | For | Value |

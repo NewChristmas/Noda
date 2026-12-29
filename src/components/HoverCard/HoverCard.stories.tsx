@@ -16,13 +16,16 @@ const meta = {
     children: { control: false },
   },
   decorators: [
-    (Story) => (
-      <div className="flex min-h-320 items-center justify-center p-64">
+    // The trigger stands opposite to the card, so the card has room in a frame of any size.
+    (Story, { args }) => (
+      <div
+        className={`flex min-h-320 justify-center px-64 py-32 ${args.placement === 'top' ? 'items-end' : args.placement === 'bottom' ? 'items-start' : 'items-center'}`}
+      >
         <Story />
       </div>
     ),
   ],
-  parameters: { docs: { story: { inline: false, iframeHeight: 480 } } },
+  parameters: { docs: { story: { inline: false, iframeHeight: 360 } } },
 } satisfies Meta<typeof HoverCard.Content>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -55,9 +58,12 @@ const profile = (
 );
 
 const link = (
-  <div className="-m-16 flex flex-col">
-    <img src={placeholder} alt="" className="h-120 w-full rounded-t-[inherit] object-cover" />
-    <div className="flex flex-col gap-4 p-16">
+  // The picture is 8 px from the edges of the card, and its corners follow the corners of the card.
+  <div className="flex flex-col gap-16">
+    <div className="-mx-8 -mt-8 h-120 overflow-hidden rounded-[max(0px,calc(var(--shape-hover-card-container)-8px))]">
+      <img src={placeholder} alt="" className="size-full object-cover" />
+    </div>
+    <div className="flex flex-col gap-4">
       <span className="text-p3 text-secondary">perfectbank.ru</span>
       <span className="text-p1 font-medium text-primary">Cashback rules for November</span>
       <span className="text-p2 text-secondary">
@@ -96,6 +102,21 @@ export const Top: Story = { ...open(profile, '@anna.k'), args: { placement: 'top
 export const Left: Story = { ...open(profile, '@anna.k'), args: { placement: 'left' } };
 export const Right: Story = { ...open(profile, '@anna.k'), args: { placement: 'right' } };
 export const NoArrow: Story = { ...open(profile, '@anna.k'), args: { showArrow: false } };
+
+export const NoScrollInteraction: Story = {
+  ...LinkPreview,
+  tags: ['!dev', '!autodocs'],
+  play: async () => {
+    // With too little room on both sides React Aria caps the height; the card still shows all of itself.
+    const card = (await screen.findByText('Cashback rules for November')).closest<HTMLElement>('[data-surface]')!;
+    card.style.maxHeight = '100px';
+    const scrolled = [...card.querySelectorAll('div')].filter(
+      (el) => getComputedStyle(el).overflowY === 'auto' && el.scrollHeight > el.clientHeight,
+    );
+    await expect(scrolled).toHaveLength(0);
+    card.style.maxHeight = '';
+  },
+};
 
 export const HoverCardInteraction: Story = {
   ...Playground,

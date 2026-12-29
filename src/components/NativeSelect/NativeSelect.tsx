@@ -71,7 +71,7 @@ export function NativeSelect({
         className={cx(
           fieldBase,
           'relative items-center',
-          variant !== 'underlined' && `${px} rounded-(--shape-native-select-field)`,
+          variant !== 'underlined' && `${px} ${s.edge} rounded-(--shape-native-select-field)`,
           h,
           s.icon,
           fieldVariants[variant],
@@ -92,7 +92,10 @@ export function NativeSelect({
           {children}
         </select>
         {!isReadOnly && (
-          <CaretUpDown aria-hidden className="pointer-events-none absolute right-12 text-icon-secondary" />
+          <CaretUpDown
+            aria-hidden
+            className={`pointer-events-none absolute text-icon-secondary ${variant === 'underlined' ? 'inset-e-0' : size === 'lg' ? 'inset-e-16' : 'inset-e-12'}`}
+          />
         )}
       </Group>
       {message && (

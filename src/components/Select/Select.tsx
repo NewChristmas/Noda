@@ -117,7 +117,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
   const chrome = cx(
     fieldBase,
     'w-full items-center text-left',
-    variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+    variant !== 'underlined' && `${px} ${inside ? s.edgeInside : s.edge} rounded-(--shape-select-field)`,
     showAll ? `${minHeights[size]} py-4` : h,
     s.icon,
     isReadOnly ? fieldVariants[variant] : buttonFieldVariants[variant],

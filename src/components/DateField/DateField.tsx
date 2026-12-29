@@ -122,7 +122,7 @@ export function DateFieldBody({
       className={cx(
         fieldBase,
         'items-center',
-        variant !== 'underlined' && `${px} ${fieldRadius}`,
+        variant !== 'underlined' && `${px} ${s.edge} ${fieldRadius}`,
         h,
         s.icon,
         s.text,

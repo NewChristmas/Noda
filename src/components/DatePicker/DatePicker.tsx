@@ -20,6 +20,7 @@ import { CalendarBlank } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Calendar, RangeCalendar } from '../Calendar/Calendar';
 import { DateFieldBody, DateSegments, segmentRadius, type DateFieldChromeProps } from '../DateField/DateField';
+import { fieldButton } from '../Input/Input';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface } from '../Popover/Popover';
 import { useIsDesktop } from '../ResponsiveDialog/ResponsiveDialog';
@@ -172,7 +173,7 @@ function Trigger() {
       onPress={() => {
         if (wasOpen.current) state?.setOpen(false);
       }}
-      className="flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
+      className={`${fieldButton} data-disabled:cursor-not-allowed`}
     >
       <CalendarBlank aria-hidden />
     </AriaButton>

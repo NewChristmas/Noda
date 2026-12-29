@@ -54,8 +54,10 @@ export interface PhoneFieldProps
 }
 
 const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2', md: 'h-40 text-p2', lg: 'h-48 text-p1' };
+// The flag is as far from the start as from the top and the bottom.
+const flagEdge: Record<InputSize, string> = { sm: 'ps-7', md: 'ps-9', lg: 'ps-13' };
 const chip =
-  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent';
+  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent';
 
 /**
  * Figma Phone Field: Input Group with `_Country Select` (flag, dial code, caret) in the start slot. The country list opens in a
@@ -182,7 +184,7 @@ export function PhoneField({
           aria-expanded={open}
           isDisabled={props.isDisabled || props.isReadOnly}
           onPress={() => setOpen(true)}
-          className={chip}
+          className={`${chip} ${variant === 'underlined' ? 'ps-12' : flagEdge[size]}`}
         >
           <Flag name={country.flag} size={size === 'sm' ? 16 : 20} />
           <span className="tabular-nums">+{country.dial}</span>

@@ -7,7 +7,7 @@ import {
 } from 'react-aria-components';
 import { MagnifyingGlass } from 'lucevias';
 import { CloseButton } from '../CloseButton/CloseButton';
-import { fieldBase, fieldText, fieldVariants, type InputSize } from '../Input/Input';
+import { fieldBase, fieldButtonPlace, fieldSizes, fieldText, fieldVariants, type InputSize } from '../Input/Input';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
@@ -24,12 +24,6 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children' 
   className?: string;
 }
 
-const sizes: Record<InputSize, { box: string; text: string; icon: string; close: 'sm' | 'md' }> = {
-  sm: { box: 'h-32 px-12', text: 'text-p2', icon: '[&_svg]:size-16', close: 'sm' },
-  md: { box: 'h-40 px-12', text: 'text-p2', icon: '[&_svg]:size-20', close: 'sm' },
-  lg: { box: 'h-48 px-16', text: 'text-p1', icon: '[&_svg]:size-20', close: 'md' },
-};
-
 const glass =
   'glass border border-transparent not-focus-within:data-hovered:state-hover focus-within:border-(--border-color-focus) focus-within:forced-focus-inset data-disabled:opacity-50';
 
@@ -43,7 +37,7 @@ export function SearchField({
   ...props
 }: SearchFieldProps) {
   const t = useMessages();
-  const s = sizes[size];
+  const s = fieldSizes[size];
   const label = props['aria-label'] ?? (props['aria-labelledby'] ? undefined : t('common.search'));
   return (
     <div role="search" aria-label={label} className={className}>
@@ -56,6 +50,7 @@ export function SearchField({
               fieldBase,
               'items-center rounded-(--shape-search-field-container)',
               s.box,
+              s.edge,
               s.icon,
               s.text,
               variant === 'glass' ? glass : fieldVariants[variant],
@@ -68,13 +63,15 @@ export function SearchField({
               className={`${fieldText} caret-(--text-color-accent) [&::-webkit-search-cancel-button]:hidden`}
             />
             {shortcut && !props.isReadOnly && (
-              <span className="hidden shrink-0 group-data-empty:inline-flex">{shortcut}</span>
+              <span className={`hidden shrink-0 group-data-empty:inline-flex ${size === 'sm' ? '-me-9' : '-me-5'}`}>
+                {shortcut}
+              </span>
             )}
             {!props.isReadOnly && (
               <CloseButton
-                size={s.close}
+                size={size}
                 aria-label={t('searchField.clear')}
-                className="enter-pop group-data-empty:hidden"
+                className={`enter-pop group-data-empty:hidden ${fieldButtonPlace}`}
               />
             )}
           </Group>

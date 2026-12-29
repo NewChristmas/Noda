@@ -36,11 +36,16 @@ const swatchBox = { sm: '', md: 'size-20!', lg: '' } as const;
 export function ColorFieldSwatch({ size = 'md' }: { size?: InputSize }) {
   const color = useContext(ColorFieldStateContext)?.colorValue;
   return color ? (
-    <ColorSwatch shape="square" size={swatchSizes[size]} color={color} className={swatchBox[size]} />
+    <ColorSwatch
+      shape="square"
+      size={swatchSizes[size]}
+      color={color}
+      className={`ms-(--edge-swatch) ${swatchBox[size]}`}
+    />
   ) : (
     <span
       aria-hidden
-      className={`relative block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-fill-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
+      className={`relative ms-(--edge-swatch) block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-fill-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
     />
   );
 }

@@ -45,6 +45,14 @@ export interface AddonProps {
 }
 
 const heights: Record<InputSize, string> = { sm: 'text-p2', md: 'text-p2', lg: 'text-p1' };
+// An icon is as far from the sides as from the top and the bottom.
+const iconPadding: Record<InputSize, string> = { sm: 'px-7', md: 'px-9', lg: 'px-13' };
+// The 16 px caret of a select, the same way: its place and the room it takes.
+const caretEdge: Record<InputSize, [string, string]> = {
+  sm: ['inset-e-7', 'pr-31'],
+  md: ['inset-e-11', 'pr-35'],
+  lg: ['inset-e-15', 'pr-39'],
+};
 const inset = 'focus-visible:focus-ring-inset';
 
 /** The attached part of an Input Group. Use InputGroup.Prefix or InputGroup.Suffix. */
@@ -63,7 +71,7 @@ export function InputGroupAddon({
 }: AddonProps) {
   const locked = useReadOnlySelect(isReadOnly);
   const divider = position === 'start' ? 'border-r' : 'border-l';
-  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary px-12 ${heights[size]}`;
+  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary ${type === 'icon' ? iconPadding[size] : 'px-12'} ${heights[size]}`;
   if (type === 'button') {
     return (
       <Button
@@ -90,12 +98,15 @@ export function InputGroupAddon({
           defaultValue={defaultValue}
           onChange={onChange}
           {...locked}
-          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : 'pr-32'} pl-12 text-inherit outline-none ${inset}`}
+          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : caretEdge[size][1]} pl-12 text-inherit outline-none ${inset}`}
         >
           {children}
         </select>
         {!isReadOnly && (
-          <CaretDown aria-hidden className="pointer-events-none absolute top-1/2 right-8 size-16 -translate-y-1/2" />
+          <CaretDown
+            aria-hidden
+            className={`pointer-events-none absolute top-1/2 size-16! -translate-y-1/2 ${caretEdge[size][0]}`}
+          />
         )}
       </span>
     );

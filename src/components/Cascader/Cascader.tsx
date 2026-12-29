@@ -159,7 +159,7 @@ export function Cascader({
   const chrome = cx(
     fieldBase,
     'w-full items-center text-left',
-    variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+    variant !== 'underlined' && `${px} ${s.edge} rounded-(--shape-select-field)`,
     h,
     s.icon,
     locked ? fieldVariants[variant] : buttonFieldVariants[variant],
