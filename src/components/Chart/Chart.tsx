@@ -150,11 +150,11 @@ export const tooltipProps = {
   wrapperStyle: { outline: 'none', zIndex: 1 },
 } as const;
 
-/** Hover marker for a line/area series: 10 px dot with a 2 px `bg/primary` ring. */
+/** Hover marker for a line/area series: 10 px dot with a 2 px ring in the color of the surface. */
 export const activeDot = (color: string) => ({
   r: 5,
   fill: color,
-  stroke: 'var(--background-color-primary)',
+  stroke: 'var(--surface, var(--background-color-primary))',
   strokeWidth: 2,
 });
 

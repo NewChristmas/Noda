@@ -33,7 +33,7 @@ const categories = [
   { x: 'Health', spending: 18600, income: 15200 },
   { x: 'Travel', spending: 12400, income: 9800 },
 ];
-const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
+const usd = (v: number) => `$${new Intl.NumberFormat('en-US').format(v)}`;
 const monthTitle = (l: unknown) => `${months.find((m) => m.startsWith(String(l)))} 2026`;
 const all = [
   { key: 'spending', name: 'Spending' },
@@ -48,7 +48,7 @@ const meta = {
     data,
     series: all.slice(0, 2),
     label: 'Spending rose from 42 thousand in January to 88 thousand in December and stayed above income every month.',
-    valueFormatter: rub,
+    valueFormatter: usd,
     labelFormatter: monthTitle,
     layout: 'grouped',
     orientation: 'vertical',

@@ -20,8 +20,8 @@ import { ChartTooltip } from './ChartTooltip';
 <Section title="Tokens & specs" description="Values never use the series color; the marker is the only colored element.">
 
 <TokenTable rows={[
-  ['Surface', 'bg/primary', 'Card background'],
-  ['Shadow', 'shadow-2', 'Elevation of the card'],
+  ['Surface', ['bg/overlay', 'bg/tertiary'], 'Light · dark theme: a step lighter than the page and the chart card'],
+  ['Shadow', 'shadow-3', 'The same elevation as other popups; no border'],
   ['Title', 'text/primary', 'Paragraph/P3'],
   ['Name', 'text/secondary', 'Paragraph/P3'],
   ['Value', 'text/primary', 'Paragraph/P3 · Medium'],
@@ -65,7 +65,7 @@ Figma Series → `payload`, Title → `label` (and `labelFormatter`), Row → `f
 Use it as the `content` of a chart `<Tooltip>`; Line Chart and Area Chart already do.
 
 ```tsx
-<Tooltip content={<ChartTooltip formatter={(v) => `${v} ₽`} />} />
+<Tooltip content={<ChartTooltip formatter={(v) => `$${v}`} />} />
 ```
 
 </Section>
@@ -73,7 +73,7 @@ Use it as the `content` of a chart `<Tooltip>`; Line Chart and Area Chart alread
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont
-  doExample={<ChartTooltip active label="September 2026" payload={[{ name: 'Spending', value: '68 400 ₽', color: 'var(--color-chart-series-1)' }]} />}
+  doExample={<ChartTooltip active label="September 2026" payload={[{ name: 'Spending', value: '$68,400', color: 'var(--color-chart-series-1)' }]} />}
   doText="Keep rows in the same order as the legend and format values like the axis."
   dontExample={<ChartTooltip active label="September 2026" payload={[{ name: 'Spending', value: 68400.123456, color: 'var(--color-chart-series-1)' }]} />}
   dontText="Don’t show raw, unformatted numbers."
@@ -95,8 +95,10 @@ Use it as the `content` of a chart `<Tooltip>`; Line Chart and Area Chart alread
 <Section title="Contrast" description="Text contrast passes AA in both themes. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'text/primary', bg: 'bg/primary' },
-  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/overlay' },
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+  { fg: 'text/primary', bg: 'bg/tertiary' },
+  { fg: 'text/secondary', bg: 'bg/tertiary' },
 ]} />
 
 </Section>

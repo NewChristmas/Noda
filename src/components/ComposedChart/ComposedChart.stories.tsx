@@ -23,7 +23,7 @@ const data = months.map((m, i) => ({
   spending: Math.round(spending[i] * 1000),
   income: Math.round(income[i] * 1000),
 }));
-const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
+const usd = (v: number) => `$${new Intl.NumberFormat('en-US').format(v)}`;
 const monthTitle = (l: unknown) => `${months.find((m) => m.startsWith(String(l)))} 2026`;
 
 const meta = {
@@ -35,7 +35,7 @@ const meta = {
     line: { key: 'income', name: 'Income' },
     label:
       'Spending, shown as bars, rose from 42 to 88 thousand; income, shown as a line, rose from 30 to 62 thousand.',
-    valueFormatter: rub,
+    valueFormatter: usd,
     labelFormatter: monthTitle,
     legend: true,
     grid: true,

@@ -23,7 +23,7 @@ export interface ChartTooltipProps {
 
 /**
  * Hover card for every chart. Use as the Recharts tooltip content:
- * `<Tooltip content={<ChartTooltip formatter={(v) => `${v} ₽`} />} />`.
+ * `<Tooltip content={<ChartTooltip formatter={(v) => `$${v}`} />} />`.
  */
 export function ChartTooltip({
   active = true,
@@ -35,9 +35,10 @@ export function ChartTooltip({
 }: ChartTooltipProps) {
   if (!active || !payload.length) return null;
   return (
+    // In the dark theme a step lighter than a chart card, so the tooltip stands out on the page and on the card.
     <div
       role="tooltip"
-      className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-primary px-12 py-8 text-p3 shadow-2 ${className}`}
+      className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-overlay px-12 py-8 text-p3 shadow-3 dark:bg-tertiary ${className}`}
     >
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
       {payload.map((item, i) => (

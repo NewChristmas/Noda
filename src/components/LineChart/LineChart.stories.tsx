@@ -30,7 +30,7 @@ const uneven = [52, 47, 58, 44, 38, 49, 63, 74, 91, 68, 57, 79].map((v, i) => ({
   x: months[i].slice(0, 3),
   spending: v * 1000,
 }));
-const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
+const usd = (v: number) => `$${new Intl.NumberFormat('en-US').format(v)}`;
 const monthTitle = (l: unknown) => `${months.find((m) => m.startsWith(String(l)))} 2026`;
 
 const all = [
@@ -46,7 +46,7 @@ const meta = {
     data,
     series: all.slice(0, 2),
     label: 'Spending rose from 42 thousand in January to 88 thousand in December; income rose from 30 to 62 thousand.',
-    valueFormatter: rub,
+    valueFormatter: usd,
     labelFormatter: monthTitle,
     legend: true,
     grid: true,
@@ -118,7 +118,7 @@ export const MinMax: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(
-      /^Spending: lowest 38\s000 ₽ \(May 2026\), highest 91\s000 ₽ \(September 2026\)\.$/,
+      /^Spending: lowest \$38,000 \(May 2026\), highest \$91,000 \(September 2026\)\.$/,
     );
   },
 };
@@ -133,7 +133,7 @@ export const ReferenceLine: Story = {
     label: 'Spending was over the budget in August, September and December.',
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(/Budget: 70\s000 ₽\.$/);
+    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(/Budget: \$70,000\.$/);
   },
 };
 
@@ -148,7 +148,6 @@ const trends: [SparklineTrend, number[]][] = [
 
 /** Tiny line or area for KPIs and tables; the color follows the trend. */
 export const Sparklines: Story = {
-  decorators: [],
   render: () => (
     <div className="flex max-w-440 flex-wrap justify-center gap-x-24 gap-y-16">
       {types.flatMap((type) =>
