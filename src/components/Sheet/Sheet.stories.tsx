@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 const rows = [
   ['Merchant', 'Coffee Lab'],
-  ['Amount', '−450 ₽'],
+  ['Amount', '−$4.50'],
   ['Card', '•• 4821'],
   ['Date', '14 March 2026, 09:12'],
   ['Category', 'Cafes and restaurants'],
@@ -51,7 +51,7 @@ export const Playground: Story = {
   render: (args) => (
     <div className="p-24">
       <SheetTrigger>
-        <Button>Open sheet</Button>
+        <Button>Payment details</Button>
         <Sheet {...args}>{content()}</Sheet>
       </SheetTrigger>
     </div>
@@ -67,7 +67,7 @@ const open = (
   render: (args) => (
     <div className="p-24">
       <SheetTrigger defaultOpen>
-        <Button>Open sheet</Button>
+        <Button>Payment details</Button>
         <Sheet {...args} variant={variant} detents={detents} {...extra}>
           {content(footer)}
         </Sheet>
@@ -108,7 +108,7 @@ export const SheetInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open sheet' }));
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Payment details' }));
     await screen.findByRole('dialog');
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

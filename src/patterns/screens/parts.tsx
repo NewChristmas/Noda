@@ -94,7 +94,7 @@ export function AppFrame({ children }: { children?: ReactNode }) {
                 <NavItem label="Help" icon={<Question />} href="#help" />
               </>
             }
-            profile={<SidebarProfile name="Mark Orlov" email="mark@northwind.com" />}
+            profile={<SidebarProfile name="Aleksey Kolesnikov" email="aleksey@example.com" />}
           >
             <NavItem label="Home" icon={<House />} href="#home" />
             <NavItem label="Cards" icon={<CreditCard />} href="#cards" />

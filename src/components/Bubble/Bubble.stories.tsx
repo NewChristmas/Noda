@@ -4,6 +4,16 @@ import { EmojiReactionButton } from '../EmojiReactionButton/EmojiReactionButton'
 
 const variants: BubbleVariant[] = ['default', 'secondary', 'muted', 'tinted', 'outline', 'ghost', 'destructive'];
 
+const texts: Record<BubbleVariant, string> = {
+  default: 'Where is my new card?',
+  secondary: 'It is on the way. The courier comes on Friday, from 10:00 to 14:00.',
+  muted: 'Maria joined the chat.',
+  tinted: 'Can we make it Saturday?',
+  outline: 'Choose a time: Saturday morning or Saturday evening.',
+  ghost: 'Done. The courier will come on Saturday, from 10:00 to 12:00, and will call you an hour before.',
+  destructive: 'The message was not sent. Check the connection.',
+};
+
 const meta = {
   title: 'AI/Bubble',
   component: Bubble,
@@ -21,7 +31,7 @@ const meta = {
   ],
   render: (args) => (
     <Bubble {...args}>
-      <BubbleContent>Message text goes here.</BubbleContent>
+      <BubbleContent>Your card is ready. You can pick it up today.</BubbleContent>
     </Bubble>
   ),
 } satisfies Meta<typeof Bubble>;
@@ -35,7 +45,7 @@ export const Variants: Story = {
     <div className="flex flex-col gap-12">
       {variants.map((v) => (
         <Bubble key={v} variant={v}>
-          <BubbleContent>{v === 'ghost' ? 'ghost: no fill, no padding, full width' : `Bubble ${v}`}</BubbleContent>
+          <BubbleContent>{texts[v]}</BubbleContent>
         </Bubble>
       ))}
     </div>
@@ -59,13 +69,13 @@ export const Group: Story = {
   render: () => (
     <BubbleGroup>
       <Bubble variant="secondary">
-        <BubbleContent>First message.</BubbleContent>
+        <BubbleContent>Hi! The transfer has not arrived yet.</BubbleContent>
       </Bubble>
       <Bubble variant="secondary">
-        <BubbleContent>Second message in the same group.</BubbleContent>
+        <BubbleContent>I sent it yesterday at 18:40.</BubbleContent>
       </Bubble>
       <Bubble variant="secondary">
-        <BubbleContent>Third one.</BubbleContent>
+        <BubbleContent>Can you check, please?</BubbleContent>
       </Bubble>
     </BubbleGroup>
   ),
@@ -75,7 +85,7 @@ export const LinksAndButtons: Story = {
   render: () => (
     <div className="flex flex-col gap-12">
       <Bubble variant="muted">
-        <BubbleContent render={<button type="button" />}>Click here</BubbleContent>
+        <BubbleContent render={<button type="button" />}>Show my last payments</BubbleContent>
       </Bubble>
       <Bubble variant="outline">
         <BubbleContent render={<a href="https://noda.example" onClick={(e) => e.preventDefault()} />}>
@@ -90,7 +100,7 @@ export const Reactions: Story = {
   render: () => (
     <div className="flex flex-col gap-48">
       <Bubble variant="secondary">
-        <BubbleContent>Reactions below, at the end.</BubbleContent>
+        <BubbleContent>We hit the savings goal a month early!</BubbleContent>
         <BubbleReactions role="img" aria-label="Reactions: thumbs up, fire, and 8 more">
           <span>👍</span>
           <span>🔥</span>
@@ -98,13 +108,13 @@ export const Reactions: Story = {
         </BubbleReactions>
       </Bubble>
       <Bubble variant="secondary" align="end">
-        <BubbleContent>Reactions on top, at the start.</BubbleContent>
+        <BubbleContent>Dinner is on me on Friday.</BubbleContent>
         <BubbleReactions side="top" align="start">
           <span>❤️</span>
         </BubbleReactions>
       </Bubble>
       <Bubble variant="muted">
-        <BubbleContent>Interactive reactions.</BubbleContent>
+        <BubbleContent>The new card design is live.</BubbleContent>
         <BubbleReactions>
           <EmojiReactionButton size="sm" emoji="👍" count={3} aria-label="Thumbs up" />
         </BubbleReactions>

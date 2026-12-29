@@ -5,7 +5,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Input OTP',
   component: InputOtp,
-  args: { maxLength: 6, size: 'md', description: 'Code sent to +7 ••• ••• 12 34' },
+  args: { maxLength: 6, size: 'md', description: 'Code sent to +1 ••• ••• 12 34' },
   argTypes: {
     maxLength: { control: 'inline-radio', options: [4, 6] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },

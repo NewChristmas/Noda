@@ -28,10 +28,10 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Stepper {...args}>
-      <Stepper.Step status="complete" title="Personal details" description="Step description" />
-      <Stepper.Step status="current" title="Address" description="Step description" />
-      <Stepper.Step status="upcoming" title="Payment" description="Step description" />
-      <Stepper.Step status="upcoming" title="Review" description="Step description" />
+      <Stepper.Step status="complete" title="Personal details" description="Name and date of birth" />
+      <Stepper.Step status="current" title="Address" description="Where to send the card" />
+      <Stepper.Step status="upcoming" title="Payment" description="First top-up" />
+      <Stepper.Step status="upcoming" title="Review" description="Check and sign" />
     </Stepper>
   ),
 };
@@ -41,9 +41,9 @@ export const Preview: Story = {
   args: { orientation: 'vertical' },
   render: (args) => (
     <Stepper {...args}>
-      <Stepper.Step status="complete" title="Personal details" description="Step description" />
-      <Stepper.Step status="current" title="Address" description="Step description" />
-      <Stepper.Step status="upcoming" title="Payment" description="Step description" />
+      <Stepper.Step status="complete" title="Personal details" description="Name and date of birth" />
+      <Stepper.Step status="current" title="Address" description="Where to send the card" />
+      <Stepper.Step status="upcoming" title="Payment" description="First top-up" />
     </Stepper>
   ),
 };

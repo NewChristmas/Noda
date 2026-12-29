@@ -157,7 +157,7 @@ export const CustomContent: Story = {
     children: (
       <div className="flex flex-col gap-24">
         <div className="flex flex-col gap-4">
-          <h1 className="m-0 font-heading text-h2">Good morning, Anna</h1>
+          <h1 className="m-0 font-heading text-h2">Good morning, Aleksey</h1>
           <p className="m-0 text-p2 text-secondary">Two lessons left to keep your 12-day streak.</p>
         </div>
         <div className="flex flex-col gap-16 rounded-(--shape-card-container) p-16 glass">

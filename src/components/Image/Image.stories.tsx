@@ -13,13 +13,11 @@ const meta = {
     state: { control: 'inline-radio', options: [undefined, 'loaded', 'loading', 'error'] },
     radius: { control: 'text' },
   },
-  decorators: [
-    (Story) => (
-      <div className="w-240">
-        <Story />
-      </div>
-    ),
-  ],
+  render: (args) => (
+    <div className="w-240 max-w-full">
+      <Image {...args} />
+    </div>
+  ),
 } satisfies Meta<typeof Image>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -27,24 +25,23 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Ratios: Story = {
-  decorators: [],
   render: (args) => (
-    <div className="grid w-max grid-cols-3 items-start gap-16">
+    <div className="grid w-512 max-w-full grid-cols-3 items-start gap-16">
       {ratios.map((r) => (
-        <div key={r} className="w-160 shrink-0">
-          <Image {...args} aspectRatio={r} alt={`Ratio ${r}`} />
-        </div>
+        <figure key={r} className="m-0 flex flex-col gap-8">
+          <Image {...args} aspectRatio={r} />
+          <figcaption className="text-center text-p3 text-secondary">{r}</figcaption>
+        </figure>
       ))}
     </div>
   ),
 };
 
 export const States: Story = {
-  decorators: [],
   render: (args) => (
-    <div className="flex gap-16">
+    <div className="grid w-512 max-w-full grid-cols-3 gap-16">
       {(['loaded', 'loading', 'error'] as const).map((state) => (
-        <div key={state} className="w-160 shrink-0">
+        <div key={state}>
           <Image {...args} state={state} aspectRatio="1/1" />
         </div>
       ))}
@@ -59,7 +56,7 @@ export const WithOverlay: Story = {
   args: { overlay: true, aspectRatio: '16/9' },
   decorators: [
     (Story) => (
-      <div className="w-480">
+      <div className="w-480 max-w-full">
         <Story />
       </div>
     ),

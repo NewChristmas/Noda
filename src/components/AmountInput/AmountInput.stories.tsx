@@ -33,15 +33,15 @@ export const Filled: Story = { args: { defaultValue: '1250.5' } };
 
 export const LongNumberShrinks: Story = { args: { defaultValue: '987654321.99' } };
 
-export const Rubles: Story = { args: { prefix: undefined, suffix: '₽', locale: 'ru-RU', defaultValue: '12500' } };
+export const Euros: Story = { args: { prefix: undefined, suffix: '€', locale: 'de-DE', defaultValue: '12500' } };
 
 export const Controlled: Story = {
   render: function Render(args) {
-    const [value, setValue] = useState('42');
+    const [value, setValue] = useState('250');
     return (
       <div className="flex flex-col items-center gap-12">
         <AmountInput {...args} value={value} onChange={setValue} />
-        <span className="text-p3 text-tertiary">value = "{value}"</span>
+        <span className="text-p3 text-tertiary">You send ${value || 0}</span>
       </div>
     );
   },

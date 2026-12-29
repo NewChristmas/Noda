@@ -42,7 +42,7 @@ export const RecentlyUsed: Story = { args: { defaultOpen: true, recent: ['👍',
 
 /** Figma "Panel State" empty: type a query with no match. */
 export const EmptySearch: Story = {
-  render: (args) => <EmojiPicker.Panel {...args} defaultQuery="xyzzy" />,
+  render: (args) => <EmojiPicker.Panel {...args} defaultQuery="pancake tower" />,
   parameters: { docs: { story: { inline: true } } },
 };
 

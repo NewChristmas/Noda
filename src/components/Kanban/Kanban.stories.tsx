@@ -74,15 +74,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Docs preview: two columns at the small size, scaled down, so the board fits the frame. */
-export const Preview: Story = {
-  args: { size: 'sm', defaultColumns: columns.slice(0, 2) },
-  render: (args) => (
-    <div style={{ zoom: 0.8 }}>
-      <Kanban {...args} />
-    </div>
-  ),
-};
+/** Docs preview: two columns at the small size. */
+export const Preview: Story = { args: { size: 'sm', defaultColumns: columns.slice(0, 2) } };
 
 export const Tinted: Story = { args: { variant: 'tinted' } };
 
@@ -190,9 +183,9 @@ export const CardStates: Story = {
         title: 'Card states',
         color: 'blue',
         cards: [
-          { id: 'c3', title: 'Default card', label: 'UX', labelColor: 'red', date: 'Jun 18' },
-          { id: 'c4', title: 'Selected card', label: 'Engineering', labelColor: 'blue', date: 'Jun 20' },
-          { id: 'c9', title: 'Disabled card', label: 'Research', labelColor: 'purple', isDisabled: true },
+          { id: 'c3', title: 'Interview five customers', label: 'UX', labelColor: 'red', date: 'Jun 18' },
+          { id: 'c4', title: 'Fix the sign-in timeout', label: 'Engineering', labelColor: 'blue', date: 'Jun 20' },
+          { id: 'c9', title: 'Compare competitor pricing', label: 'Research', labelColor: 'purple', isDisabled: true },
         ],
       },
     ],

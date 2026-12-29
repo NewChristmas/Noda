@@ -33,8 +33,8 @@ const content = (
     <NumberValue
       size="lg"
       value={48250}
-      locale="ru-RU"
-      formatOptions={{ style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }}
+      locale="en-US"
+      formatOptions={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
     />
     <div
       role="img"

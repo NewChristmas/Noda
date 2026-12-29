@@ -38,7 +38,7 @@ export const AllStates: Story = {
               {...state}
             >
               <Radio value="a" size={size}>
-                Label
+                Monthly
               </Radio>
             </RadioGroup>
           )),

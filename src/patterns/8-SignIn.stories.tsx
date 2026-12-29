@@ -169,7 +169,7 @@ export const AccountInteraction: Story = {
     await userEvent.click(submit);
     await expect(canvas.getByText('Enter your name as in your passport.')).toBeVisible();
     await expect(canvas.getByText('We need your consent to open an account.')).toBeVisible();
-    await userEvent.type(canvas.getByRole('textbox', { name: 'Full name' }), 'Anna Kuznetsova');
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Full name' }), 'Aleksey Kolesnikov');
     await expect(canvas.queryByText('Enter your name as in your passport.')).toBeNull();
     await userEvent.type(canvas.getByRole('textbox', { name: 'Phone number' }), '4155550142');
     await userEvent.type(canvas.getByLabelText('Password'), 'long enough');

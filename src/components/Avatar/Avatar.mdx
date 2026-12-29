@@ -126,9 +126,9 @@ Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses th
 <Section title="Do and don’t" description="Quick rules that prevent the most common mistakes.">
 
 <DoDont
-  doExample={<AvatarGroup size={40} max={3}>{['Anna Kim', 'Mark Smith', 'Jin Lee', 'Olga Petrova', 'Ravi Shah'].map((n) => <Avatar key={n} name={n} color="blue" />)}</AvatarGroup>}
+  doExample={<AvatarGroup size={40} max={3}>{['Aleksey Kolesnikov', 'Mark Smith', 'Jin Lee', 'Olga Petrova', 'Ravi Shah'].map((n) => <Avatar key={n} name={n} color="blue" />)}</AvatarGroup>}
   doText="Show a few avatars and a counter."
-  dontExample={<><Avatar name="Anna Kim" /><Avatar name="Acme Inc" shape="square" /></>}
+  dontExample={<><Avatar name="Aleksey Kolesnikov" /><Avatar name="Acme Inc" shape="square" /></>}
   dontText="Don’t mix shapes for the same kind of entity."
 />
 
@@ -143,8 +143,8 @@ Overlap is −4, −6, −8 px with a 2 px `bg/primary` ring. `max` collapses th
 | Case | Implementation |
 |---|---|
 | Avatar next to the name | Pass no `name`: it renders hidden from assistive technology |
-| Avatar alone | `name="Anna Kim"` or `aria-label` gives it `role="img"` with that name |
-| Status | Appended to the name: “Anna Kim, online” |
+| Avatar alone | `name="Aleksey Kolesnikov"` or `aria-label` gives it `role="img"` with that name |
+| Status | Appended to the name: “Aleksey Kolesnikov, online” |
 | Group | `role="group"` named “15 people” by default, counting the avatars hidden behind the counter; pass `aria-label` for a better name such as “Shared with 15 people”. The counter reads “12 more” |
 | Clickable avatar | Wrap it in a button or link with its own accessible name |
 

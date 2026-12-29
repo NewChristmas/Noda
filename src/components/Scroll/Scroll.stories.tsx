@@ -3,13 +3,13 @@ import { expect, userEvent, within } from 'storybook/test';
 import { Scroll } from './Scroll';
 
 const rows = [
-  ['Coffee Lab', 'Cafe · 14 March', '−450 ₽'],
-  ['Yandex Go', 'Taxi · 13 March', '−612 ₽'],
-  ['Salary', 'LLC Romashka · 10 March', '+120 000 ₽'],
-  ['Ozon', 'Online store · 9 March', '−3 290 ₽'],
-  ['Netflix', 'Subscription · 8 March', '−799 ₽'],
-  ['Pharmacy', 'Health · 7 March', '−1 140 ₽'],
-  ['Metro', 'Transport · 7 March', '−62 ₽'],
+  ['Coffee Lab', 'Cafe · 14 March', '−$4.50'],
+  ['City Taxi', 'Taxi · 13 March', '−$6.12'],
+  ['Salary', 'Northwind · 10 March', '+$1,200.00'],
+  ['Book Corner', 'Online store · 9 March', '−$32.90'],
+  ['Netflix', 'Subscription · 8 March', '−$7.99'],
+  ['Pharmacy', 'Health · 7 March', '−$11.40'],
+  ['Metro', 'Transport · 7 March', '−$2.60'],
 ];
 const chips = ['All', 'Cafes', 'Taxi', 'Groceries', 'Health', 'Transport', 'Travel', 'Shopping', 'Subscriptions'];
 

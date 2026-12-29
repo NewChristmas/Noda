@@ -35,8 +35,8 @@ const meta = {
       onSubmit={(e) => e.preventDefault()}
     >
       <Form.Fieldset title="Personal details" description="As in your passport." columns={2}>
-        <TextField label="First name" name="first" isRequired defaultValue="Anna" />
-        <TextField label="Last name" name="last" isRequired defaultValue="Kuznetsova" />
+        <TextField label="First name" name="first" isRequired defaultValue="Aleksey" />
+        <TextField label="Last name" name="last" isRequired defaultValue="Kolesnikov" />
       </Form.Fieldset>
       <Form.Fieldset title="Contact" description="We send the contract to this email.">
         <TextField
@@ -44,7 +44,7 @@ const meta = {
           name="email"
           type="email"
           isRequired
-          errorMessage={({ validationErrors }) => validationErrors[0] || 'Enter an email like name@mail.ru'}
+          errorMessage={({ validationErrors }) => validationErrors[0] || 'Enter an email like name@example.com'}
         />
         <TextField label="Phone" name="phone" type="tel" isOptional />
         <Checkbox name="terms" isRequired errorMessage="Accept the terms to continue">
@@ -78,7 +78,7 @@ export const ServerErrors: Story = {
           setErrors({ email: 'This email already has an account. Sign in instead.' });
         }}
       >
-        <TextField label="Email" name="email" type="email" isRequired defaultValue="anna@mail.ru" />
+        <TextField label="Email" name="email" type="email" isRequired defaultValue="aleksey@example.com" />
       </Form>
     );
   },
@@ -102,7 +102,7 @@ function Profile() {
       }
     >
       <Form.Fieldset title="Personal details">
-        <TextField label="Name" defaultValue="Anna Kuznetsova" isRequired isReadOnly={isReadOnly} />
+        <TextField label="Name" defaultValue="Aleksey Kolesnikov" isRequired isReadOnly={isReadOnly} />
         <DatePicker label="Date of birth" defaultValue={new CalendarDate(1992, 4, 18)} isReadOnly={isReadOnly} />
         <Select label="Language" defaultSelectedKey="en" isReadOnly={isReadOnly}>
           <ListBoxItem id="en">English</ListBoxItem>
@@ -145,7 +145,7 @@ export const KeyboardInteraction: Story = {
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
     await expect(email).toHaveFocus();
-    await userEvent.keyboard('anna@mail.ru');
+    await userEvent.keyboard('aleksey@example.com');
     await waitFor(() => expect(within(summary).getByText('Fix 1 field to continue')).toBeVisible());
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(summary).toHaveFocus());
@@ -222,9 +222,9 @@ export const ServerErrorsInteraction: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const email = canvas.getByRole('textbox', { name: /Email/ });
-    for (const address of ['anna', 'kate']) {
+    for (const address of ['aleksey', 'maria']) {
       await userEvent.clear(email);
-      await userEvent.type(email, `${address}@noda.dev`);
+      await userEvent.type(email, `${address}@example.com`);
       // A real browser reports the change before Enter submits; a made-up key press would leave it for later.
       await userEvent.click(canvas.getByRole('button', { name: 'Send code' }));
       const summary = await summaryOf(canvasElement);
@@ -254,7 +254,7 @@ export const AriaValidationInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
     const summary = await summaryOf(canvasElement);
     await expect(lines(summary)).toEqual(['Nickname: Use at least 3 letters']);
-    await userEvent.type(canvas.getByRole('textbox', { name: 'Nickname' }), 'anna');
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Nickname' }), 'aleksey');
     await waitFor(() => expect(canvas.queryByRole('alert')).toBeNull());
   },
 };

@@ -25,7 +25,7 @@ export const EdgeCases: StoryObj<typeof meta> = {
           title={long.label}
           description={long.text}
           onBack={() => {}}
-          startContent={<Avatar name="Anna Kuznetsova" size={56} />}
+          startContent={<Avatar name="Aleksey Kolesnikov" size={56} />}
           actions={
             <>
               <Button variant="secondary">Download the statement</Button>

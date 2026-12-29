@@ -24,7 +24,7 @@ test('a swipe that starts on the bar does not select a tab', async () => {
 
 test('the page scrolls under the bar', async () => {
   await Playground.run();
-  const page = screen.getByRole('main');
+  const page = screen.getByRole('region', { name: 'Payments' });
   await swipe(page, { y: -100 });
   await expect.poll(() => page.scrollTop).toBeGreaterThan(50);
   expect(selected()).toEqual([tab('Home')]);

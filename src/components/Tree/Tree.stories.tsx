@@ -88,9 +88,9 @@ export const CascadingCheckboxesInteraction: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="flex gap-24">
+    <div className="flex flex-col gap-24">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <div key={size} className="w-[220px]">
+        <div key={size}>
           <Tree {...args} size={size} aria-label={`Size ${size}`} defaultExpandedKeys={['accounts']}>
             <Tree.Item id="accounts" title="Accounts" meta={2}>
               <Tree.Item id="card1" title="Card •• 4821" />

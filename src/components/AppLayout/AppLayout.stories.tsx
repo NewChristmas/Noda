@@ -23,7 +23,7 @@ const sidebar = (
         <NavItem label="Help" icon={<Question />} href="#help" />
       </>
     }
-    profile={<SidebarProfile name="Anna Kuznetsova" email="anna@mail.ru" />}
+    profile={<SidebarProfile name="Aleksey Kolesnikov" email="aleksey@example.com" />}
   >
     <NavItem label="Home" icon={<House />} href="#home" />
     <NavItem label="Cards" icon={<CreditCard />} href="#cards" />
@@ -43,7 +43,7 @@ const header = (
       <>
         <IconButton variant="ghost" size="sm" icon={<MagnifyingGlass />} aria-label="Search" />
         <IconButton variant="ghost" size="sm" icon={<Bell />} aria-label="Notifications" />
-        <Avatar name="Nikita K" size={32} color="purple" />
+        <Avatar name="Aleksey K" size={32} color="purple" />
       </>
     }
   >
@@ -78,7 +78,7 @@ const page = (
 const details = (
   <dl className="grid grid-cols-2 gap-y-8 text-p3">
     {[
-      ['Assignee', 'John Steele'],
+      ['Assignee', 'Aleksey Kolesnikov'],
       ['Team', 'Developers'],
       ['Priority', 'Normal'],
       ['Status', 'Open'],

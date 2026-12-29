@@ -5,7 +5,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 const meta = {
   title: 'Forms/Checkbox',
   component: Checkbox,
-  args: { children: 'Label', description: 'Description', size: 'md' },
+  args: { children: 'Save this card', description: 'Next time you pay in one tap', size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md'] } },
 } satisfies Meta<typeof Checkbox>;
 export default meta;
@@ -20,7 +20,7 @@ export const AllStates: Story = {
         [{}, { defaultSelected: true }, { isIndeterminate: true }].flatMap((value, i) =>
           [{}, { isInvalid: true }, { isDisabled: true }].map((state, j) => (
             <Checkbox key={`${size}${i}${j}`} size={size} {...value} {...state}>
-              Label
+              Save card
             </Checkbox>
           )),
         ),
@@ -62,7 +62,7 @@ export const CheckboxInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onChange: fn() },
   play: async ({ canvasElement, args }) => {
-    const box = within(canvasElement).getByRole('checkbox', { name: /Label/ });
+    const box = within(canvasElement).getByRole('checkbox', { name: /Save this card/ });
     await expect(box).not.toBeChecked();
     await userEvent.click(box);
     await expect(box).toBeChecked();

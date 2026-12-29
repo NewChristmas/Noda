@@ -6,7 +6,7 @@ import { Checkpoint, CheckpointIcon } from './Checkpoint';
 const meta = {
   title: 'AI/Checkpoint',
   component: Checkpoint,
-  args: { label: 'Checkpoint 3', onRestore: () => {} },
+  args: { label: 'Before the new sign-in form', onRestore: () => {} },
   decorators: [
     (Story) => (
       <div className="w-420 p-24">
@@ -35,15 +35,21 @@ export const WithIcon: Story = {
 
 export const LabelOnly: Story = { args: { onRestore: undefined } };
 
+const turns = [
+  ['I added the sign-in form with email and password.', 'Sign-in form'],
+  ['The form now remembers the email and shows errors under the fields.', 'Error messages'],
+  ['I moved the texts into one file, so they are ready for translation.', 'Texts in one file'],
+];
+
 export const InConversation: Story = {
   render: () => {
     const [count, setCount] = useState(3);
     return (
       <div className="flex flex-col gap-16 text-p2 text-primary">
-        {Array.from({ length: count }, (_, i) => (
-          <div key={i} className="flex flex-col gap-16">
-            <p>Turn {i + 1}: a message from the assistant.</p>
-            <Checkpoint label={`Checkpoint ${i + 1}`} onRestore={() => setCount(i + 1)} />
+        {turns.slice(0, count).map(([text, label], i) => (
+          <div key={label} className="flex flex-col gap-16">
+            <p>{text}</p>
+            <Checkpoint label={label} onRestore={() => setCount(i + 1)} />
           </div>
         ))}
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { ClockCounterClockwise, CreditCard, House, User, Wallet } from 'lucevias';
+import { Phone } from '../../../.storybook/phone';
 import { TabBar, TabBarItem } from './TabBar';
 
 const tabs = [
@@ -20,30 +21,24 @@ interface DemoProps {
 }
 
 const rows = [
-  'bg-accent',
-  'bg-status-success',
-  'bg-status-warning',
-  'bg-status-danger',
-  'bg-status-info',
-  'bg-accent',
-  'bg-status-success',
+  { title: 'Green Market', when: 'Today, 14:20', amount: '−$42.80', bg: 'bg-status-success' },
+  { title: 'City Taxi', when: 'Today, 9:05', amount: '−$11.40', bg: 'bg-status-warning' },
+  { title: 'Corner Coffee', when: 'Yesterday, 8:47', amount: '−$4.50', bg: 'bg-status-danger' },
+  { title: 'Music Family', when: 'December 21', amount: '−$9.99', bg: 'bg-status-info' },
+  { title: 'Rent', when: 'December 20', amount: '−$980.00', bg: 'bg-accent' },
+  { title: 'Pharmacy', when: 'December 20', amount: '−$16.25', bg: 'bg-status-success' },
+  { title: 'Cinema', when: 'December 19', amount: '−$24.00', bg: 'bg-status-danger' },
+  { title: 'Bookshop', when: 'December 18', amount: '−$31.40', bg: 'bg-status-info' },
 ];
 
 /** A phone-sized screen: the content scrolls under the bar and shows through it, blurred. Tap a tab: the fill moves to it. */
 function Demo({ count = 5, showLabels = true, notifications = false }: DemoProps) {
   const [selected, setSelected] = useState('home');
   return (
-    <div className="relative mx-auto h-320 w-390 max-w-full overflow-hidden border border-secondary bg-primary">
-      <main tabIndex={0} aria-label="Payments" className="h-full space-y-8 overflow-y-auto p-16 pb-120 outline-none">
-        {rows.map((bg, i) => (
-          <div key={i} className="flex items-center gap-12 rounded-16 bg-secondary p-12">
-            <span aria-hidden className={`size-40 shrink-0 rounded-full ${bg}`} />
-            <span className="flex-1 text-p2 text-primary">Payment {i + 1}</span>
-            <span className="text-p2 font-medium text-primary">−{(i + 1) * 340} ₽</span>
-          </div>
-        ))}
-      </main>
-      <div className="absolute inset-x-0 bottom-0">
+    <Phone
+      label="Payments"
+      height="h-560"
+      footer={
         <TabBar showLabels={showLabels}>
           {tabs.slice(0, count).map(({ id, label, Icon }) => (
             <TabBarItem
@@ -58,8 +53,21 @@ function Demo({ count = 5, showLabels = true, notifications = false }: DemoProps
             </TabBarItem>
           ))}
         </TabBar>
+      }
+    >
+      <div className="space-y-8 p-16 pb-120">
+        {rows.map(({ title, when, amount, bg }) => (
+          <div key={title} className="flex items-center gap-12 rounded-16 bg-secondary p-12">
+            <span aria-hidden className={`size-40 shrink-0 rounded-full ${bg}`} />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-p2 font-medium text-primary">{title}</span>
+              <span className="text-p3 text-secondary">{when}</span>
+            </span>
+            <span className="text-p2 font-medium text-primary">{amount}</span>
+          </div>
+        ))}
       </div>
-    </div>
+    </Phone>
   );
 }
 
@@ -70,7 +78,7 @@ const meta = {
   argTypes: { count: { control: { type: 'range', min: 3, max: 5, step: 1 } } },
   parameters: {
     layout: 'padded',
-    docs: { story: { inline: false, iframeHeight: 360 } },
+    docs: { story: { inline: false, iframeHeight: 640 } },
   },
 } satisfies Meta<typeof Demo>;
 export default meta;

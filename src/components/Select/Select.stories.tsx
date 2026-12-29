@@ -40,7 +40,7 @@ type Story = StoryObj; // loose: Select is generic over its selection mode
 const options = (
   <>
     <ListBoxItem id="visa">Visa •• 4421</ListBoxItem>
-    <ListBoxItem id="mir">Mir •• 0712</ListBoxItem>
+    <ListBoxItem id="amex">Amex •• 0712</ListBoxItem>
     <ListBoxItem id="savings">Savings •• 9930</ListBoxItem>
     <ListBoxItem id="old" isDisabled>
       Old card •• 0001
@@ -56,11 +56,11 @@ export const Open: Story = {
 };
 
 export const Filled: Story = {
-  args: { variant: 'filled', defaultSelectedKey: 'mir' },
+  args: { variant: 'filled', defaultSelectedKey: 'amex' },
   render: (args) => <Select {...args}>{options}</Select>,
 };
 export const Underlined: Story = {
-  args: { variant: 'underlined', defaultSelectedKey: 'mir' },
+  args: { variant: 'underlined', defaultSelectedKey: 'amex' },
   render: (args) => <Select {...args}>{options}</Select>,
 };
 export const Small: Story = { args: { size: 'sm' }, render: (args) => <Select {...args}>{options}</Select> };
@@ -87,7 +87,7 @@ export const Invalid: Story = {
 };
 
 export const Multiple: Story = {
-  args: { selectionMode: 'multiple', defaultOpen: true, defaultValue: ['visa', 'mir', 'savings'] },
+  args: { selectionMode: 'multiple', defaultOpen: true, defaultValue: ['visa', 'amex', 'savings'] },
   render: (args) => <Select {...args}>{options}</Select>,
 };
 
@@ -97,7 +97,7 @@ export const Sections: Story = {
     <Select {...args}>
       <ListBoxSection title="Cards">
         <ListBoxItem id="visa">Visa •• 4421</ListBoxItem>
-        <ListBoxItem id="mir">Mir •• 0712</ListBoxItem>
+        <ListBoxItem id="amex">Amex •• 0712</ListBoxItem>
       </ListBoxSection>
       <ListBoxSection title="Accounts">
         <ListBoxItem id="savings">Savings •• 9930</ListBoxItem>
@@ -108,7 +108,7 @@ export const Sections: Story = {
 
 export const Controlled: Story = {
   render: (args) => {
-    const [key, setKey] = useState<Key | null>('mir');
+    const [key, setKey] = useState<Key | null>('amex');
     return (
       <Select {...args} selectedKey={key} onSelectionChange={(k) => setKey(k as Key | null)}>
         {options}
@@ -127,9 +127,9 @@ export const SelectInteraction: Story = {
     await userEvent.click(trigger);
     const listbox = await screen.findByRole('listbox');
     await expect(within(listbox).getByRole('option', { name: /Old card/ })).toHaveAttribute('aria-disabled', 'true');
-    await userEvent.click(within(listbox).getByRole('option', { name: /Mir/ }));
-    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('mir');
-    await expect(trigger).toHaveTextContent('Mir •• 0712');
+    await userEvent.click(within(listbox).getByRole('option', { name: /Amex/ }));
+    await expect((args as { onSelectionChange: Mock }).onSelectionChange).toHaveBeenLastCalledWith('amex');
+    await expect(trigger).toHaveTextContent('Amex •• 0712');
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   },
 };

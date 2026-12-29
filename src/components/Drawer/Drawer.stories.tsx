@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 const rows = [
   ['Merchant', 'Coffee Lab'],
-  ['Amount', '−450 ₽'],
+  ['Amount', '−$4.50'],
   ['Card', '•• 4821'],
   ['Date', '14 March 2026, 09:12'],
   ['Category', 'Cafes and restaurants'],
@@ -61,7 +61,7 @@ const content = (footer = true) => (
 export const Playground: Story = {
   render: (args) => (
     <DrawerTrigger>
-      <Button>Open drawer</Button>
+      <Button>Card settings</Button>
       <Drawer {...args}>{content()}</Drawer>
     </DrawerTrigger>
   ),
@@ -70,7 +70,7 @@ export const Playground: Story = {
 const open = (placement: DrawerPlacement, size: DrawerSize = 'md', footer = true): Story => ({
   render: (args) => (
     <DrawerTrigger defaultOpen>
-      <Button>Open drawer</Button>
+      <Button>Card settings</Button>
       <Drawer {...args} placement={placement} size={size}>
         {content(footer)}
       </Drawer>
@@ -88,7 +88,7 @@ export const DrawerInteraction: Story = {
   ...Playground,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByRole('button', { name: 'Open drawer' });
+    const trigger = within(canvasElement).getByRole('button', { name: 'Card settings' });
     await userEvent.click(trigger);
     const dialog = await screen.findByRole('dialog');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Dispute' }));
