@@ -17,7 +17,7 @@ export interface InputProps extends Omit<AriaInputProps, 'className' | 'size'> {
 
 /**
  * Shared by Input and TextArea. The Group carries the field chrome; invalid/disabled come from the parent field.
- * State priority: disabled > invalid > focus > read-only > hover. Hover never repaints a focused or invalid field.
+ * State priority: disabled > invalid > read-only > success > focus > hover. Hover never repaints a focused or invalid field.
  */
 export const fieldVariants: Record<InputVariant, string> = {
   // Rule 5: the border is always 1px; focus adds an inset 1px shadow in the same colour, so nothing shifts.
@@ -25,9 +25,9 @@ export const fieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-focus-within:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) focus-within:border-(--ring) focus-within:field-ring data-invalid:border-status-danger data-invalid:bg-field-danger data-disabled:bg-state-disabled',
   underlined:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
+    '[--field-button:24px]! [--edge-button:-2px] [--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-focus-within:not-data-invalid:data-hovered:border-strong-hover focus-within:border-(--ring) focus-within:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };
 
 /**
@@ -39,9 +39,9 @@ export const buttonFieldVariants: Record<InputVariant, string> = {
   outline:
     '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-strong bg-primary not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-disabled:border-disabled data-disabled:bg-state-disabled',
   filled:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-invalid:bg-status-danger-subtle data-disabled:bg-state-disabled',
+    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] border border-transparent bg-fill-secondary not-data-focus-visible:not-data-invalid:data-hovered:bg-(--fill-secondary,var(--background-color-tertiary)) data-focus-visible:border-(--ring) data-focus-visible:field-ring data-invalid:border-status-danger data-invalid:bg-field-danger data-disabled:bg-state-disabled',
   underlined:
-    '[--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
+    '[--field-button:24px]! [--edge-button:-2px] [--ring:var(--border-color-focus)] data-invalid:[--ring:var(--border-color-status-danger)] rounded-none border-b border-strong not-data-focus-visible:not-data-invalid:data-hovered:border-strong-hover data-focus-visible:border-(--ring) data-focus-visible:field-ring-underlined data-invalid:border-status-danger data-disabled:border-disabled',
 };
 
 /** Rule 4: the focus ring of an invalid control is red, never blue. */
@@ -62,20 +62,65 @@ export const fieldOpen: Record<InputVariant, string> = {
 const fieldReadOnly =
   'group-data-readonly:not-data-disabled:bg-transparent! group-data-readonly:not-data-disabled:not-data-invalid:not-focus-within:border-secondary! group-data-readonly:not-data-disabled:forced-colors:border-dashed';
 
+/** A checked value: the root carries `data-success`. Focus keeps its thicker ring, in green. */
+const fieldSuccess =
+  'group-data-success:not-group-data-readonly:not-data-disabled:not-data-invalid:[--ring:var(--border-color-status-success)]! group-data-success:not-group-data-readonly:not-data-disabled:not-data-invalid:border-status-success!';
+
 export const fieldBase =
   // Focus and hover ease in; a field that turns invalid gives one short shake (none under reduced motion).
   'group flex gap-8 outline-none transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-invalid:animate-[noda-shake_var(--duration-slow)_var(--ease-standard)] motion-reduce:data-invalid:animate-none [&_svg]:shrink-0 [&_svg]:text-icon-secondary group-data-disabled:[&_svg]:text-icon-disabled ' +
-  fieldReadOnly;
+  // An icon at the start or the end is as far from the side as from the top and the bottom, see `fieldSizes.edge`.
+  '[&>svg:first-child]:ms-(--edge) [&>svg:last-child]:me-(--edge) ' +
+  `${fieldReadOnly} ${fieldSuccess}`;
 
 export const fieldText =
   'w-full min-w-0 self-stretch bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled group-data-readonly:placeholder:text-transparent';
 
-/** Field heights and paddings, shared by Select, Native Select and the other pickers. */
-export const fieldSizes: Record<InputSize, { box: string; inside: string; text: string; icon: string }> = {
-  sm: { box: 'h-32 px-12', inside: 'min-h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-16' },
-  md: { box: 'h-40 px-12', inside: 'min-h-56 px-12', text: 'text-p2', icon: '[&_svg]:size-20' },
-  lg: { box: 'h-48 px-16', inside: 'min-h-64 px-16', text: 'text-p1', icon: '[&_svg]:size-20' },
+/**
+ * Field heights and paddings, shared by Select, Native Select and the other pickers.
+ *
+ * `edge` keeps what stands at the side of a field equally far from the three sides it touches. The padding is made for
+ * text, so these are margins on top of it: `--edge` for an icon (8, 10 and 14 px from the sides in sm, md and lg),
+ * `--edge-swatch` for a colour swatch, which is larger in lg, and `--edge-button` for a `fieldButton` (4 px in every size).
+ * `--field-scale` makes the corners of sm smaller: with the full 16 px a field 32 px high would be a pill.
+ * An underlined field has no side padding: leave `edge` out, its icons stand at the very end of the line.
+ */
+export const fieldSizes: Record<
+  InputSize,
+  { box: string; inside: string; text: string; icon: string; edge: string; edgeInside: string }
+> = {
+  sm: {
+    box: 'h-32 px-12',
+    inside: 'min-h-56 px-12',
+    text: 'text-p2',
+    icon: '[--field-scale:0.75] [&_svg]:size-16 [--field-button:24px]',
+    edge: '[--edge:-5px] [--edge-swatch:-5px] [--edge-button:-9px]',
+    edgeInside: '[--edge:7px]',
+  },
+  md: {
+    box: 'h-40 px-12',
+    inside: 'min-h-56 px-12',
+    text: 'text-p2',
+    icon: '[&_svg]:size-20 [--field-button:32px]',
+    edge: '[--edge:-3px] [--edge-swatch:-3px] [--edge-button:-9px]',
+    edgeInside: '[--edge:5px]',
+  },
+  lg: {
+    box: 'h-48 px-16',
+    inside: 'min-h-64 px-16',
+    text: 'text-p1',
+    icon: '[&_svg]:size-20 [--field-button:40px]',
+    edge: '[--edge:-3px] [--edge-swatch:-5px] [--edge-button:-13px]',
+    edgeInside: '[--edge:5px]',
+  },
 };
+
+/** Place and corners of a button at the end of a field: 4 px from the top, the bottom and the side, concentric with the field. */
+export const fieldButtonPlace =
+  'last:me-(--edge-button) rounded-[max(0px,calc(var(--shape-input-container)*var(--field-scale,1)-4px))]!';
+
+/** A quiet icon button at the end of a field: a caret, Clear, the calendar. Several stand side by side without a gap. */
+export const fieldButton = `hit-area flex size-(--field-button) shrink-0 cursor-default items-center justify-center outline-none not-last:-me-8 ${fieldButtonPlace} data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring`;
 
 /** The bare input, for building your own field. For a labelled field with help and error text use Text Field. */
 export function Input({
@@ -94,7 +139,8 @@ export function Input({
       className={cx(
         fieldBase,
         'items-center',
-        variant !== 'underlined' && `${px} rounded-(--shape-input-container)`,
+        variant !== 'underlined' &&
+          `${px} ${insideLabel ? s.edgeInside : s.edge} rounded-[calc(var(--shape-input-container)*var(--field-scale,1))]`,
         h,
         s.icon,
         fieldVariants[variant],

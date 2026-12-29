@@ -10,7 +10,8 @@ import {
 import { CaretDown } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { chipClasses } from '../Chip/Chip';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import {
   buttonFieldVariants,
   fieldBase,
@@ -28,7 +29,8 @@ import { cx } from '../../utils/cx';
 import { ellipsis } from '../../utils/label';
 
 export interface SelectProps<T extends object, M extends 'single' | 'multiple' = 'single'>
-  extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'> {
+  extends Omit<AriaSelectProps<T, M>, 'children' | 'className' | 'items'>,
+    FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
@@ -82,6 +84,8 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   isReadOnly: isReadOnlyProp,
   variant = 'outline',
@@ -117,7 +121,8 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
   const chrome = cx(
     fieldBase,
     'w-full items-center text-left',
-    variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+    variant !== 'underlined' &&
+      `${px} ${inside ? s.edgeInside : s.edge} rounded-[calc(var(--shape-select-field)*var(--field-scale,1))]`,
     showAll ? `${minHeights[size]} py-4` : h,
     s.icon,
     isReadOnly ? fieldVariants[variant] : buttonFieldVariants[variant],
@@ -157,6 +162,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
       {...(props as AriaSelectProps<T, M>)}
       {...(isReadOnly && { isOpen: false, 'data-readonly': true })}
       placeholder={placeholder}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isOpen }) => (
@@ -178,10 +184,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
               />
             </AriaButton>
           )}
-          {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">
-            {errorMessage}
-          </HelperText>
+          <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
           {/* The list follows the field's curve, and each option sits concentric inside it (outer radius minus the 4 px list padding). */}
           <MenuPopover
             placement="bottom start"

@@ -2,7 +2,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'rea
 import { Button as AriaButton, FieldErrorContext, ListBox, ListBoxItem, type Key } from 'react-aria-components';
 import { CaretDown, CaretRight, Check } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
-import { HelperText } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
 import {
   buttonFieldVariants,
   fieldBase,
@@ -27,7 +27,7 @@ export interface CascaderOption {
   isDisabled?: boolean;
 }
 
-export interface CascaderProps {
+export interface CascaderProps extends FieldSuccessProps {
   /** Figma "Menu": the first level; each option's `children` is the next level. */
   options: CascaderOption[];
   /** Figma "Select → value": the selected path of ids, e.g. `['ru', 'msk', 'tverskaya']`. */
@@ -94,6 +94,8 @@ export function Cascader({
   label,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder: placeholderProp,
   separator = ' / ',
   expandTrigger = 'hover',
@@ -159,7 +161,7 @@ export function Cascader({
   const chrome = cx(
     fieldBase,
     'w-full items-center text-left',
-    variant !== 'underlined' && `${px} rounded-(--shape-select-field)`,
+    variant !== 'underlined' && `${px} ${s.edge} rounded-[calc(var(--shape-select-field)*var(--field-scale,1))]`,
     h,
     s.icon,
     locked ? fieldVariants[variant] : buttonFieldVariants[variant],
@@ -177,6 +179,7 @@ export function Cascader({
     <div
       data-disabled={isDisabled || undefined}
       data-readonly={locked || undefined}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {label && (
@@ -214,13 +217,10 @@ export function Cascader({
           <CaretDown aria-hidden className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn" />
         </AriaButton>
       )}
-      {description && <HelperText size="sm">{description}</HelperText>}
       <FieldErrorContext.Provider
         value={{ isInvalid: !!isInvalid, validationErrors: [], validationDetails: {} as ValidityState }}
       >
-        <HelperText type="error" size="sm">
-          {errorMessage}
-        </HelperText>
+        <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
       </FieldErrorContext.Provider>
       <PopoverSurface
         triggerRef={trigger}

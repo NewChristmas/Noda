@@ -5,12 +5,13 @@ import {
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
 
-export interface TextAreaProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
+export interface TextAreaProps extends Omit<AriaTextFieldProps, 'children' | 'className'>, FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon (Figma "Info"). */
@@ -74,6 +75,8 @@ export function TextArea({
   labelPlacement = 'outside',
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder,
   isOptional,
   variant = 'outline',
@@ -95,6 +98,7 @@ export function TextArea({
   return (
     <AriaTextField
       {...props}
+      data-success={isSuccess || undefined}
       onChange={(v) => {
         setLength(v.length);
         props.onChange?.(v);
@@ -118,8 +122,9 @@ export function TextArea({
           // The box itself resizes, so the handle stays in its bottom-right corner; the native grip is hidden under our icon.
           resize ? 'resize-y [&::-webkit-resizer]:bg-transparent' : '',
           minRows ? '' : autoGrow ? s.box.split(' ')[1] : s.box,
-          underlined ? 'pr-2' : `rounded-(--shape-text-area-field) ${s.pl} ${s.pr}`,
+          underlined ? 'pr-2' : `rounded-[calc(var(--shape-text-area-field)*var(--field-scale,1))] ${s.pl} ${s.pr}`,
           inside ? s.pt : '',
+          size === 'sm' && '[--field-scale:0.75]',
           fieldVariants[variant],
         )}
         style={autoGrow ? { maxHeight } : undefined}
@@ -152,13 +157,10 @@ export function TextArea({
           </span>
         )}
       </Group>
-      {(description || errorMessage || showCount) && (
+      {(description || errorMessage || (isSuccess && successMessage) || showCount) && (
         <div className="flex gap-8">
           <div className="flex min-w-0 flex-1 flex-col">
-            {description && <HelperText size="sm">{description}</HelperText>}
-            <HelperText type="error" size="sm">
-              {errorMessage}
-            </HelperText>
+            <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
           </div>
           {showCount && (
             <span className="text-p3 text-secondary tabular-nums group-data-disabled:text-disabled">

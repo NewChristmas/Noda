@@ -15,7 +15,8 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
@@ -45,6 +46,14 @@ export interface AddonProps {
 }
 
 const heights: Record<InputSize, string> = { sm: 'text-p2', md: 'text-p2', lg: 'text-p1' };
+// An icon is as far from the sides as from the top and the bottom.
+const iconPadding: Record<InputSize, string> = { sm: 'px-7', md: 'px-9', lg: 'px-13' };
+// The 16 px caret of a select, the same way: its place and the room it takes.
+const caretEdge: Record<InputSize, [string, string]> = {
+  sm: ['inset-e-7', 'pr-31'],
+  md: ['inset-e-11', 'pr-35'],
+  lg: ['inset-e-15', 'pr-39'],
+};
 const inset = 'focus-visible:focus-ring-inset';
 
 /** The attached part of an Input Group. Use InputGroup.Prefix or InputGroup.Suffix. */
@@ -63,7 +72,7 @@ export function InputGroupAddon({
 }: AddonProps) {
   const locked = useReadOnlySelect(isReadOnly);
   const divider = position === 'start' ? 'border-r' : 'border-l';
-  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary px-12 ${heights[size]}`;
+  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary ${type === 'icon' ? iconPadding[size] : 'px-12'} ${heights[size]}`;
   if (type === 'button') {
     return (
       <Button
@@ -90,12 +99,15 @@ export function InputGroupAddon({
           defaultValue={defaultValue}
           onChange={onChange}
           {...locked}
-          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : 'pr-32'} pl-12 text-inherit outline-none ${inset}`}
+          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : caretEdge[size][1]} pl-12 text-inherit outline-none ${inset}`}
         >
           {children}
         </select>
         {!isReadOnly && (
-          <CaretDown aria-hidden className="pointer-events-none absolute top-1/2 right-8 size-16 -translate-y-1/2" />
+          <CaretDown
+            aria-hidden
+            className={`pointer-events-none absolute top-1/2 size-16! -translate-y-1/2 ${caretEdge[size][0]}`}
+          />
         )}
       </span>
     );
@@ -107,7 +119,7 @@ type AddonElement = ReactElement<AddonProps>;
 const Prefix = (props: AddonProps) => <InputGroupAddon {...props} position="start" />;
 const Suffix = (props: AddonProps) => <InputGroupAddon {...props} position="end" />;
 
-export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | 'className'> {
+export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | 'className'>, FieldSuccessProps {
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
@@ -122,7 +134,7 @@ export interface InputGroupProps extends Omit<AriaTextFieldProps, 'children' | '
 }
 
 const sizes: Record<InputSize, string> = {
-  sm: 'h-32 text-p2 [&_svg]:size-16',
+  sm: '[--field-scale:0.75] h-32 text-p2 [&_svg]:size-16',
   md: 'h-40 text-p2 [&_svg]:size-20',
   lg: 'h-48 text-p1 [&_svg]:size-20',
 };
@@ -132,6 +144,8 @@ export function InputGroup({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder,
   isOptional,
   variant = 'outline',
@@ -143,7 +157,11 @@ export function InputGroup({
   const slots = Children.toArray(children).filter(isValidElement) as AddonElement[];
   const place = (el: AddonElement) => cloneElement(el, { size, isReadOnly: props.isReadOnly });
   return (
-    <AriaTextField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaTextField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label
           size={size === 'sm' ? 'sm' : 'md'}
@@ -159,7 +177,7 @@ export function InputGroup({
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
-          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          variant !== 'underlined' && 'rounded-[calc(var(--shape-input-group-field)*var(--field-scale,1))]',
           fieldVariants[variant],
         )}
       >
@@ -167,10 +185,7 @@ export function InputGroup({
         <Input placeholder={placeholder} className={`${fieldText} px-12`} />
         {slots.filter((e) => isPart(e, Suffix)).map(place)}
       </Group>
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaTextField>
   );
 }

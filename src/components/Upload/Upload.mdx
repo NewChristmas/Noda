@@ -25,12 +25,12 @@ import { Dropzone } from './Upload';
   ['Dropzone, invalid', ['border/status/danger', 'text/status/danger'], '`errorMessage` in danger color'],
   ['Dropzone, disabled', ['border/disabled', 'bg/state/disabled', 'text/disabled'], '`isDisabled`'],
   ['File item', ['bg/primary', 'border/secondary'], 'Preview on `bg/secondary`'],
-  ['File item, error', ['bg/status/danger-subtle', 'border/status/danger'], 'Meta line shows `error` text in `text/status/danger`'],
+  ['File item, error', ['bg/primary', 'border/status/danger'], 'Meta line shows `error` text in `text/status/danger`'],
   ['File name', 'text/primary', 'Paragraph/P2 · Medium'],
   ['File meta', 'text/secondary', 'Paragraph/P3'],
   ['Picture add tile', ['bg/secondary', 'border/strong'], 'Dashed border'],
   ['Picture uploading', 'bg/scrim', 'Scrim with a progress bar'],
-  ['Picture error', ['bg/status/danger-subtle', 'border/status/danger'], '“Failed”'],
+  ['Picture error', ['bg/primary', 'border/status/danger'], '“Failed”'],
 ]} />
 
 </Section>
@@ -152,7 +152,7 @@ The file items get denser too.
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
   { fg: 'text/status/danger', bg: 'bg/primary' },
-  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
 ]} />
 
 </Section>

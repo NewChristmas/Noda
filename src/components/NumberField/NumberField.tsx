@@ -7,14 +7,15 @@ import {
   type NumberFieldProps as AriaNumberFieldProps,
 } from 'react-aria-components';
 import { CaretDown, CaretUp, Minus, Plus } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
 
 export type NumberFieldLayout = 'split' | 'stacked';
 
-export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className'> {
+export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' | 'className'>, FieldSuccessProps {
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
   labelInfo?: ReactNode;
@@ -34,7 +35,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children' 
 }
 
 const sizes: Record<InputSize, { h: string; text: string; icon: string }> = {
-  sm: { h: 'h-32', text: 'text-p2', icon: '[&_svg]:size-16' },
+  sm: { h: '[--field-scale:0.75] h-32', text: 'text-p2', icon: '[&_svg]:size-16' },
   md: { h: 'h-40', text: 'text-p2', icon: '[&_svg]:size-20' },
   lg: { h: 'h-48', text: 'text-p1', icon: '[&_svg]:size-20' },
 };
@@ -52,6 +53,8 @@ export function NumberField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   placeholder,
   isOptional,
   variant = 'outline',
@@ -66,7 +69,11 @@ export function NumberField({
   const split = layout === 'split';
   const stepper = !hideStepper && !props.isReadOnly;
   return (
-    <AriaNumberField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaNumberField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label
           size={size === 'sm' ? 'sm' : 'md'}
@@ -87,7 +94,7 @@ export function NumberField({
           // Rule 2: buttons sit inside the border (1px) and padding (4px), so their radius is the outer radius minus both.
           variant === 'underlined'
             ? '[--radius-outer:0px]'
-            : 'rounded-(--shape-number-field-field) [--radius-outer:var(--shape-number-field-field)]',
+            : 'rounded-(--radius-outer) [--radius-outer:calc(var(--shape-number-field-field)*var(--field-scale,1))]',
           fieldVariants[variant],
         )}
       >
@@ -119,10 +126,7 @@ export function NumberField({
           </div>
         )}
       </Group>
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaNumberField>
   );
 }

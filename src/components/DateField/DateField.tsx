@@ -9,7 +9,8 @@ import {
   type DateValue,
 } from 'react-aria-components';
 import { CalendarBlank } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
@@ -62,7 +63,7 @@ export function DateSegments({ radius, slot }: { radius: Partial<Record<string, 
   );
 }
 
-export interface DateFieldChromeProps {
+export interface DateFieldChromeProps extends FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
@@ -101,6 +102,8 @@ export function DateFieldBody({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant = 'outline',
   size = 'md',
@@ -125,9 +128,9 @@ export function DateFieldBody({
       className={cx(
         fieldBase,
         'items-center',
-        variant !== 'underlined' && `${px} ${fieldRadius}`,
+        variant !== 'underlined' && `${px} ${s.edge} ${fieldRadius}`,
         minHeights[size],
-        'py-4',
+        'py-3',
         s.icon,
         s.text,
         fieldVariants[variant],
@@ -147,10 +150,7 @@ export function DateFieldBody({
         </Label>
       )}
       {isolateChrome ? <GroupContext.Provider value={null}>{chrome}</GroupContext.Provider> : chrome}
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </>
   );
 }
@@ -165,6 +165,8 @@ export function DateField<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -173,12 +175,17 @@ export function DateField<T extends DateValue>({
   ...props
 }: DateFieldProps<T>) {
   return (
-    <AriaDateField shouldForceLeadingZeros {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaDateField
+      shouldForceLeadingZeros
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
-          {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+          {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
           endContent={endContent === undefined && !props.isReadOnly ? <CalendarBlank aria-hidden /> : endContent}
-          fieldRadius="rounded-(--shape-date-field-field)"
+          fieldRadius="rounded-[calc(var(--shape-date-field-field)*var(--field-scale,1))]"
           isRequired={props.isRequired}
           isInvalid={isInvalid}
           isDisabled={isDisabled}

@@ -1,17 +1,20 @@
-import { useContext, useEffect, useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, type ReactNode, type Ref, type RefObject } from 'react';
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
   ComboBoxStateContext,
   Group,
   Input as AriaInput,
+  type InputProps,
   type ComboBoxProps as AriaComboBoxProps,
 } from 'react-aria-components';
 import { CaretDown, X } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import {
   fieldBase,
+  fieldButton,
   fieldOpen,
   fieldSizes,
   fieldText,
@@ -24,7 +27,9 @@ import { ListBox, type ListBoxProps } from '../ListBox/ListBox';
 import { PopoverSurface } from '../Popover/Popover';
 import { cx } from '../../utils/cx';
 
-export interface ComboBoxProps<T extends object> extends Omit<AriaComboBoxProps<T>, 'children' | 'className'> {
+export interface ComboBoxProps<T extends object>
+  extends Omit<AriaComboBoxProps<T>, 'children' | 'className'>,
+    FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
@@ -45,7 +50,7 @@ export interface ComboBoxProps<T extends object> extends Omit<AriaComboBoxProps<
   defaultOpen?: boolean;
   /** Figma "Placeholder". */
   placeholder?: string;
-  /** Shows the list toggle (caret) at the end. Off in Autocomplete. */
+  /** Shows the list toggle (caret) at the end. With `showClear`, Clear takes its place while the field has text. Off in Autocomplete. */
   showToggle?: boolean;
   /** Shows the Clear button while the field has text (Figma "Filled = true"). */
   showClear?: boolean;
@@ -75,36 +80,65 @@ function OpenSync({ isOpen }: { isOpen?: boolean }) {
   return null;
 }
 
-/** Ghost icon button shared by Clear and the toggle: same icon size as the field icons, hover chip nested in the field radius. */
-const iconBtn =
-  'hit-area flex size-24 shrink-0 cursor-default items-center justify-center nested-radius outline-none data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring';
+interface EndButtonProps {
+  showClear: boolean;
+  showToggle: boolean;
+  inputRef: RefObject<HTMLInputElement | null>;
+}
 
-function Clear() {
+/**
+ * The end of the field: the list toggle, and Clear in its place once there is text. Then the list opens by typing, by the
+ * arrow keys or by a press on the field.
+ */
+function EndButton({ showClear, showToggle, inputRef }: EndButtonProps) {
   const t = useMessages();
   const state = useContext(ComboBoxStateContext);
-  if (!state?.inputValue) return null;
+  if (showClear && state?.inputValue)
+    return (
+      <AriaButton
+        slot={null}
+        excludeFromTabOrder
+        aria-label={t('common.clear')}
+        className={fieldButton}
+        onPress={() => {
+          state.setSelectedKey(null);
+          state.setInputValue('');
+          // Clear leaves with the text, so the focus moves on to the field.
+          inputRef.current?.focus();
+        }}
+      >
+        <X aria-hidden className="size-16! text-icon-primary!" />
+      </AriaButton>
+    );
+  if (!showToggle) return null;
   return (
-    <AriaButton
-      slot={null}
-      excludeFromTabOrder
-      aria-label={t('common.clear')}
-      className={`${iconBtn} group-data-disabled:hidden`}
-      onPress={() => {
-        state.setSelectedKey(null);
-        state.setInputValue('');
-      }}
-    >
-      <X aria-hidden className="size-16! text-icon-primary!" />
+    <AriaButton aria-label={t('comboBox.show')} className={fieldButton}>
+      <CaretDown aria-hidden className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn" />
     </AriaButton>
   );
 }
 
-/** Figma Combo Box: the Text Field chrome with a clear button and a list toggle over a ListBox in a popover as wide as the field. */
+/** With Clear in place of the toggle, a press on the field opens the whole list. */
+function FieldInput({ opensOnPress, ...props }: InputProps & { opensOnPress: boolean; ref: Ref<HTMLInputElement> }) {
+  const state = useContext(ComboBoxStateContext);
+  return (
+    <AriaInput
+      {...props}
+      onClick={() => {
+        if (opensOnPress && state?.inputValue && !state.isOpen) state.open(null, 'manual');
+      }}
+    />
+  );
+}
+
+/** Figma Combo Box: the Text Field chrome with a list toggle, or Clear once there is text, over a ListBox in a popover as wide as the field. */
 export function ComboBox<T extends object>({
   label,
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant = 'outline',
   size = 'md',
@@ -124,11 +158,14 @@ export function ComboBox<T extends object>({
   const t = useMessages();
   const s = fieldSizes[size];
   const [h, px] = s.box.split(' ');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const canClear = showClear && !props.isReadOnly && !props.isDisabled;
   return (
     // Figma designs empty and loading popups, so the list opens even when it has no options.
     <AriaComboBox
       allowsEmptyCollection
       {...(props as AriaComboBoxProps<T>)}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isOpen }) => (
@@ -147,8 +184,9 @@ export function ComboBox<T extends object>({
           <Group
             className={cx(
               fieldBase,
-              'items-center [--pad:6px] [--radius-outer:var(--shape-combo-box-field)]',
-              variant !== 'underlined' && `${px} rounded-(--shape-combo-box-field)`,
+              'items-center',
+              variant !== 'underlined' &&
+                `${px} ${s.edge} rounded-[calc(var(--shape-combo-box-field)*var(--field-scale,1))]`,
               h,
               s.icon,
               fieldVariants[variant],
@@ -156,21 +194,15 @@ export function ComboBox<T extends object>({
             )}
           >
             {startContent}
-            <AriaInput placeholder={placeholder} className={`${fieldText} flex-1 ${s.text}`} />
-            {showClear && !props.isReadOnly && <Clear />}
-            {showToggle && !props.isReadOnly && (
-              <AriaButton aria-label={t('comboBox.show')} className={iconBtn}>
-                <CaretDown
-                  aria-hidden
-                  className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn"
-                />
-              </AriaButton>
-            )}
+            <FieldInput
+              ref={inputRef}
+              opensOnPress={canClear && showToggle}
+              placeholder={placeholder}
+              className={`${fieldText} flex-1 ${s.text}`}
+            />
+            {!props.isReadOnly && <EndButton showClear={canClear} showToggle={showToggle} inputRef={inputRef} />}
           </Group>
-          {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">
-            {errorMessage}
-          </HelperText>
+          <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
           <PopoverSurface
             placement="bottom start"
             offset={4}
