@@ -224,7 +224,7 @@ export function Tree<T extends object>({
         onSelectionChange={change}
         expandedKeys={expanded}
         onExpandedChange={changeExpanded}
-        className={`flex flex-col outline-none ${className}`}
+        className={`isolate flex flex-col outline-none ${className}`}
       >
         {children}
       </AriaTree>
@@ -256,10 +256,11 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
         cx(
           'group relative flex cursor-default items-center rounded-(--shape-tree-item-container) pe-8 outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-          'data-focus-visible:focus-ring-inset',
+          'data-focus-visible:focus-ring-inset selected-fill selected-fill-join',
+          '[--selected-fill:var(--fill-selected,var(--background-color-accent-subtle))]',
           s.row,
           isDisabled ? 'text-disabled' : 'data-hovered:bg-state-hover',
-          isSelected && !isDisabled ? 'bg-fill-selected forced-highlight' : '',
+          isSelected && !isDisabled ? 'forced-highlight' : '',
           cn,
         ),
       )}
