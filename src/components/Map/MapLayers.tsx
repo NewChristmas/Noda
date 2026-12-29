@@ -99,6 +99,22 @@ export function Route({ coordinates, color = 'blue', width = 4, isDashed }: MapR
   return null;
 }
 
+/** The center of the area, so a side with many points, such as a riverside, does not pull the label to itself. */
+const centerOf = (ring: LngLat[]): LngLat => {
+  const [x0, y0] = ring[0];
+  let area = 0;
+  let x = 0;
+  let y = 0;
+  ring.forEach(([ax, ay], i) => {
+    const [bx, by] = ring[(i + 1) % ring.length];
+    const cross = (ax - x0) * (by - y0) - (bx - x0) * (ay - y0);
+    area += cross;
+    x += (ax + bx - 2 * x0) * cross;
+    y += (ay + by - 2 * y0) * cross;
+  });
+  return area ? [x0 + x / (3 * area), y0 + y / (3 * area)] : ring[0];
+};
+
 export interface MapZoneProps {
   /** Outline, `[longitude, latitude]` pairs; the ring closes itself. */
   coordinates: LngLat[];
@@ -122,11 +138,7 @@ export function Zone({ coordinates, color = 'blue', fillOpacity = 0.2, label }: 
       { type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': tone(500), 'line-width': 2 } },
     ],
   }));
-  // shortcut: vertex average, not the true centroid; fine for convex zones.
-  const at = coordinates.reduce<LngLat>(
-    (a, c) => [a[0] + c[0] / coordinates.length, a[1] + c[1] / coordinates.length],
-    [0, 0],
-  );
+  const at = centerOf(coordinates);
   const map = useMap();
   return map && label ? (
     <MarkerHost lngLat={at}>

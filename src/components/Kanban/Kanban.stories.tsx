@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import { Kanban, type KanbanColumnData } from './Kanban';
 
 const columns: KanbanColumnData[] = [
@@ -12,7 +13,7 @@ const columns: KanbanColumnData[] = [
         title: 'Research competitor onboarding',
         label: 'Research',
         labelColor: 'purple',
-        assignees: ['Anna K', 'Max S', 'Julia L', 'Ivan P', 'Olga N', 'Pavel D'],
+        assignees: ['Aleksey K', 'Max S', 'Julia L', 'Ivan P', 'Olga N', 'Pavel D'],
         date: 'Jun 12',
       },
       { id: 'c2', title: 'Audit analytics event naming', label: 'Engineering', labelColor: 'blue', date: 'Jun 14' },
@@ -38,7 +39,7 @@ const columns: KanbanColumnData[] = [
         label: 'UX',
         labelColor: 'red',
         progress: { value: 3, max: 7 },
-        assignees: ['Anna K', 'Max S'],
+        assignees: ['Aleksey K', 'Max S'],
         date: 'Jun 15',
       },
       { id: 'c6', title: 'API rate limiting', label: 'Engineering', labelColor: 'blue', date: 'Jun 17' },
@@ -64,6 +65,7 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     variant: { control: 'inline-radio', options: ['plain', 'tinted'] },
+    scrollColumns: { control: 'boolean' },
     selectionMode: { control: 'inline-radio', options: ['none', 'multiple'] },
   },
 } satisfies Meta<typeof Kanban>;
@@ -95,6 +97,87 @@ export const Sizes: Story = {
 };
 
 export const WithAddButton: Story = { args: { onAddCard: () => {} } };
+
+const names = [
+  'Rename the billing tabs',
+  'Add a keyboard shortcut list',
+  'Check colors on a projector',
+  'Shorten the welcome email',
+  'Remove the old export page',
+  'Test sign-in on a slow network',
+  'Describe the refund rules',
+];
+
+/** Long columns scroll inside themselves and fade at the edges. The header and the add button stay in view. */
+export const ScrollingColumns: Story = {
+  args: {
+    scrollColumns: true,
+    className: 'h-480',
+    onAddCard: () => {},
+    defaultColumns: columns.map((column) =>
+      column.id === 'backlog' || column.id === 'progress'
+        ? {
+            ...column,
+            cards: [
+              ...column.cards,
+              ...names.map((title, i) => ({
+                id: `${column.id}-${i}`,
+                title,
+                label: i % 2 ? 'Engineering' : 'UX',
+                labelColor: i % 2 ? ('blue' as const) : ('red' as const),
+              })),
+            ],
+          }
+        : column,
+    ),
+  },
+};
+
+/** The fade shows only where cards are hidden, and the add button never scrolls away. */
+export const ScrollingColumnsInteraction: Story = {
+  ...ScrollingColumns,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('grid', { name: 'Backlog' });
+    const faded = () => getComputedStyle(list).maskImage.split('rgba(0, 0, 0, 0)').length - 1;
+    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+    await expect(getComputedStyle(list).maskImage).toMatch(/rgba\(0, 0, 0, 0\)\)$/);
+    list.scrollTop = 60;
+    await waitFor(() => expect(faded()).toBe(2));
+    list.scrollTop = list.scrollHeight;
+    await waitFor(() => expect(faded()).toBe(1));
+    await expect(getComputedStyle(list).maskImage).toMatch(/^linear-gradient\(rgba\(0, 0, 0, 0\)/);
+    const board = canvas.getByRole('group', { name: 'Product board' }).getBoundingClientRect();
+    for (const add of canvas.getAllByRole('button', { name: 'New task' }))
+      await expect(add.getBoundingClientRect().bottom).toBeLessThan(board.bottom);
+  },
+};
+
+/** An empty column keeps the same space under the dashed block as at its sides. */
+export const EmptyColumnInteraction: Story = {
+  args: {
+    defaultColumns: [
+      { id: 'a', title: 'Plain', cards: [] },
+      { id: 'b', title: 'Second', cards: [] },
+    ],
+  },
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <>
+      <Kanban {...args} />
+      <Kanban {...args} variant="tinted" aria-label="Tinted board" />
+      <Kanban {...args} variant="tinted" scrollColumns className="h-480" aria-label="Scrolling board" />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    for (const text of canvas.getAllByText('No tasks yet')) {
+      const block = text.getBoundingClientRect();
+      const column = text.closest('[role=group]')!.getBoundingClientRect();
+      await expect(Math.round(column.bottom - block.bottom)).toBe(12);
+      await expect(Math.round(block.left - column.left)).toBe(12);
+    }
+  },
+};
 
 /** Card states: default, selected (checkbox-less selection with Space), dragging, focus, disabled. */
 export const CardStates: Story = {

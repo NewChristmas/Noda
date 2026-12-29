@@ -8,6 +8,8 @@ import {
   useDragAndDrop,
   type Selection,
 } from 'react-aria-components';
+import { cx } from '../../utils/cx';
+import { useScrollFade } from '../../utils/useScrollFade';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Avatar, AvatarGroup } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
@@ -50,6 +52,11 @@ export interface KanbanProps {
   onColumnsChange?: (columns: KanbanColumnData[]) => void;
   /** Figma "Add button": shows "New task" under every column and an add action in its header. */
   onAddCard?: (columnId: string) => void;
+  /**
+   * Long columns scroll inside themselves: the header and the add button stay, and the cards fade at the edges.
+   * Give the board a height with `className`, for example `h-480`. Columns shorter than the board keep their own height.
+   */
+  scrollColumns?: boolean;
   addLabel?: string;
   /** Extra header actions, shown on hover and focus (Figma "More"). */
   renderColumnActions?: (column: KanbanColumnData) => ReactNode;
@@ -173,6 +180,7 @@ interface ColumnProps
     Pick<
       KanbanProps,
       | 'onAddCard'
+      | 'scrollColumns'
       | 'addLabel'
       | 'renderColumnActions'
       | 'renderEmptyState'
@@ -189,6 +197,7 @@ function Column({
   size,
   variant,
   onAddCard,
+  scrollColumns,
   addLabel,
   renderColumnActions,
   renderEmptyState,
@@ -201,6 +210,7 @@ function Column({
   const color = colors[column.color ?? 'neutral'];
   const tinted = variant === 'tinted';
   const titleId = useId();
+  const fade = useScrollFade<HTMLDivElement>({ size: 32, isDisabled: !scrollColumns });
   const { dragAndDropHooks } = useDragAndDrop({
     getItems: (keys) => [...keys].map((k) => ({ [DRAG_TYPE]: String(k) })),
     acceptedDragTypes: [DRAG_TYPE],
@@ -227,9 +237,9 @@ function Column({
       role="group"
       aria-labelledby={titleId}
       data-surface={tinted ? ((column.color ?? 'neutral') === 'neutral' ? 'secondary' : 'primary') : undefined}
-      className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 py-8 ${color.tint}` : ''}`}
+      className={`flex shrink-0 flex-col gap-8 rounded-(--shape-kanban-column-container) ${widths[size]} ${tinted ? `px-12 pt-8 pb-12 ${color.tint}` : ''} ${scrollColumns ? 'max-h-full min-h-0' : ''}`}
     >
-      <div className="group/header flex h-32 items-center justify-between px-4">
+      <div className="group/header flex h-32 shrink-0 items-center justify-between px-4">
         <h2
           id={titleId}
           className={`m-0 flex items-center gap-8 py-4 text-p2 font-medium ${tinted ? `rounded-(--shape-kanban-column-header-label) px-8 ${color.pill}` : 'text-primary'}`}
@@ -253,7 +263,7 @@ function Column({
       </div>
       <div
         data-surface={tinted ? undefined : 'secondary'}
-        className={`flex flex-col ${tinted ? '' : 'rounded-(--shape-kanban-column-container) bg-secondary p-12'}`}
+        className={`flex flex-col ${tinted ? '' : 'rounded-(--shape-kanban-column-container) bg-secondary p-12'} ${scrollColumns ? 'min-h-0' : ''}`}
       >
         <GridList
           aria-label={column.title}
@@ -264,17 +274,31 @@ function Column({
           onSelectionChange={onSelectionChange}
           disabledKeys={column.cards.filter((c) => c.isDisabled).map((c) => c.id)}
           renderEmptyState={() => (
-            <div className="flex items-center justify-center rounded-(--shape-kanban-empty-container) border border-dashed border-primary px-16 py-24 text-center text-p3 text-secondary">
+            <div className="mb-8 flex items-center justify-center rounded-(--shape-kanban-empty-container) border border-dashed border-primary px-16 py-24 text-center text-p3 text-secondary">
               {renderEmptyState?.(column) ?? t('kanban.empty')}
             </div>
           )}
-          className={`flex flex-col outline-none data-drop-target:bg-accent-subtle ${onAddCard ? '' : 'mb-[-8px]'}`}
+          ref={fade.ref}
+          onScroll={fade.onScroll}
+          style={fade.style}
+          // Every card has 8 px under it. A scrolling list reaches the edges of the column, so the fade starts there
+          // and shadows and focus rings are not cut at the sides.
+          className={cx(
+            'flex flex-col outline-none data-drop-target:bg-accent-subtle',
+            scrollColumns
+              ? cx(
+                  '-mx-12 min-h-0 overflow-y-auto overscroll-y-contain scroll-py-32 px-12 [scrollbar-width:none]',
+                  tinted ? '-mt-4 pt-4' : '-mt-12 pt-12',
+                  !onAddCard && '-mb-12 pb-4',
+                )
+              : !onAddCard && 'mb-[-8px]',
+          )}
         >
           {(card) => (
             <GridListItem
               id={card.id}
               textValue={card.title}
-              className={`group/card relative mb-8 flex cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:forced-mark data-selected:inset-ring-(--border-color-accent) data-selected:bg-accent-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
+              className={`group/card relative mb-8 flex shrink-0 cursor-default flex-col bg-primary shadow-1 outline-none transition-shadow duration-(--duration-fast) not-data-focus-visible:data-hovered:shadow-2 data-selected:inset-ring data-selected:forced-mark data-selected:inset-ring-(--border-color-accent) data-selected:bg-accent-subtle data-focus-visible:focus-ring data-dragging:opacity-50 data-dragging:shadow-3 data-disabled:opacity-50 motion-reduce:transition-none ${cards[size].root}`}
             >
               {/* Keyboard / screen-reader drag source; hidden for pointer users, who drag the whole card. */}
               <AriaButton
@@ -289,7 +313,12 @@ function Column({
           )}
         </GridList>
         {onAddCard && (
-          <Button variant="ghost" size="sm" className="w-full justify-start" onPress={() => onAddCard(column.id)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full shrink-0 justify-start"
+            onPress={() => onAddCard(column.id)}
+          >
             <PlusCircle />
             {addLabel ?? t('kanban.addCard')}
           </Button>

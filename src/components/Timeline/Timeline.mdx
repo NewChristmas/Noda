@@ -17,14 +17,14 @@ import { Timeline, TimelineItem } from './Timeline';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="The `color` sets the status. The dot uses the status foreground; the badge uses the subtle status fill with a status glyph.">
+<Section title="Tokens & specs" description="The `color` sets the status. The dot uses the status foreground; the badge uses the subtle status fill with a glyph in the status text color, which is stronger.">
 
 <TokenTable rows={[
-  ['default', ['border/strong', 'bg/secondary', 'icon/secondary'], 'Dot · badge fill · badge glyph'],
+  ['default', ['border/strong', 'bg/secondary', 'icon/primary'], 'Dot · badge fill · badge glyph'],
   ['current', ['icon/accent', 'bg/accent-subtle'], 'Dot and glyph · badge fill'],
-  ['success', ['icon/status/success', 'bg/status/success-subtle'], 'Dot and glyph · badge fill'],
-  ['warning', ['icon/status/warning', 'bg/status/warning-subtle'], 'Dot and glyph · badge fill'],
-  ['danger', ['icon/status/danger', 'bg/status/danger-subtle'], 'Dot and glyph · badge fill'],
+  ['success', ['icon/status/success', 'bg/status/success-subtle', 'text/status/success'], 'Dot · badge fill · badge glyph'],
+  ['warning', ['icon/status/warning', 'bg/status/warning-subtle', 'text/status/warning'], 'Dot · badge fill · badge glyph'],
+  ['danger', ['icon/status/danger', 'bg/status/danger-subtle', 'text/status/danger'], 'Dot · badge fill · badge glyph'],
   ['muted', ['icon/tertiary', 'bg/secondary'], 'Dot and glyph · badge fill'],
   ['Connector', 'border/primary', '2 px rail between markers'],
   ['Title', 'text/primary', 'Medium'],
@@ -36,9 +36,9 @@ import { Timeline, TimelineItem } from './Timeline';
 <Section title="Measurements" description="Marker, dot, icon and text styles follow `size`.">
 
 <MeasureTable rows={[
-  ['sm', ['Paragraph/P3 · Medium', 'Caption/C2'], 'Marker 16 px · dot 8 px · icon 10 px · title · time'],
-  ['md', ['Paragraph/P2 · Medium', 'Paragraph/P3'], 'Marker 24 px · dot 10 px · icon 14 px · title · time'],
-  ['lg', ['Paragraph/P1 · Medium', 'Paragraph/P2'], 'Marker 32 px · dot 12 px · icon 18 px · title · time'],
+  ['sm', ['Paragraph/P3 · Medium', 'Caption/C2'], 'Marker 16 px · dot 8 px · icon 12 px · title · time'],
+  ['md', ['Paragraph/P2 · Medium', 'Paragraph/P3'], 'Marker 24 px · dot 10 px · icon 16 px · title · time'],
+  ['lg', ['Paragraph/P1 · Medium', 'Paragraph/P2'], 'Marker 32 px · dot 12 px · icon 20 px · title · time'],
   ['Density', '—', '`comfortable` 24 px between events · `compact` 8 px'],
   ['Column gap', 'spacing/12', 'Between the rail and the text'],
 ]} />
@@ -133,6 +133,9 @@ Use cards, buttons or attachments.
   { fg: 'text/secondary', bg: 'bg/primary' },
   { fg: 'border/strong', bg: 'bg/primary', min: 3 },
   { fg: 'icon/status/danger', bg: 'bg/primary', min: 3 },
+  { fg: 'text/status/success', bg: 'bg/status/success-subtle', min: 3 },
+  { fg: 'text/status/warning', bg: 'bg/status/warning-subtle', min: 3 },
+  { fg: 'text/status/danger', bg: 'bg/status/danger-subtle', min: 3 },
 ]} />
 
 </Section>

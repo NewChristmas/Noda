@@ -1,7 +1,7 @@
-import { createContext, useContext, useId, type Key } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { createContext, useContext, type Key } from 'react';
 import { Radio, RadioGroup, composeRenderProps, type RadioGroupProps, type RadioProps } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { SlidingMark } from '../../utils/SlidingMark';
 import { ellipsis } from '../../utils/label';
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg';
@@ -19,10 +19,9 @@ export interface SegmentedControlProps extends Omit<RadioGroupProps, 'orientatio
 /** One option. Icon-only segments need `aria-label`. */
 export type SegmentedControlItemProps = RadioProps;
 
-const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedControlVariant; id: string }>({
+const Ctx = createContext<{ size: SegmentedControlSize; variant: SegmentedControlVariant }>({
   size: 'md',
   variant: 'default',
-  id: '',
 });
 
 const tracks: Record<SegmentedControlVariant, string> = {
@@ -62,38 +61,35 @@ export function SegmentedControl({
   className,
   ...props
 }: SegmentedControlProps) {
-  const id = useId();
   return (
-    <MotionConfig reducedMotion="user">
-      <Ctx.Provider value={{ size, variant, id }}>
-        <RadioGroup
-          {...props}
-          orientation="horizontal"
-          value={selectedKey}
-          defaultValue={defaultSelectedKey}
-          onChange={(v) => {
-            props.onChange?.(v);
-            onSelectionChange?.(v);
-          }}
-          className={composeRenderProps(className, (cn) =>
-            [
-              // Equal columns. A control that hugs its content is as wide as its longest label needs.
-              'isolate grid w-full auto-cols-fr grid-flow-col items-stretch gap-2 p-2',
-              // A separator is not a column of its own.
-              'has-[>[data-separator]]:flex',
-              tracks[variant],
-              track[size],
-              cn,
-            ].join(' '),
-          )}
-        />
-      </Ctx.Provider>
-    </MotionConfig>
+    <Ctx.Provider value={{ size, variant }}>
+      <RadioGroup
+        {...props}
+        orientation="horizontal"
+        value={selectedKey}
+        defaultValue={defaultSelectedKey}
+        onChange={(v) => {
+          props.onChange?.(v);
+          onSelectionChange?.(v);
+        }}
+        className={composeRenderProps(className, (cn) =>
+          [
+            // Equal columns. A control that hugs its content is as wide as its longest label needs.
+            'isolate grid w-full auto-cols-fr grid-flow-col items-stretch gap-2 p-2',
+            // A separator is not a column of its own.
+            'has-[>[data-separator]]:flex',
+            tracks[variant],
+            track[size],
+            cn,
+          ].join(' '),
+        )}
+      />
+    </Ctx.Provider>
   );
 }
 
 export function SegmentedControlItem({ className, children, ...props }: SegmentedControlItemProps) {
-  const { size, variant, id } = useContext(Ctx);
+  const { size, variant } = useContext(Ctx);
   return (
     <Radio
       {...props}
@@ -112,11 +108,10 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
       {(rp) => (
         <>
           {/* The group isolates, not the item: the thumb slides under every label and never covers one on its way. */}
-          {/* RAC's SelectionIndicator does not support RadioGroup, so the sliding thumb is a shared motion layout. */}
+          {/* RAC's SelectionIndicator does not support RadioGroup, so the sliding thumb is our own. */}
           {rp.isSelected && (
-            <motion.span
-              layoutId={`segment-${id}`}
-              transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
+            <SlidingMark
+              within="[role=radiogroup]"
               className={`absolute inset-0 -z-1 rounded-[inherit] forced-mark ${
                 rp.isDisabled ? 'bg-state-disabled' : thumbs[variant]
               }`}

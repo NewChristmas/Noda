@@ -1,5 +1,4 @@
-import { createContext, useContext, useEffect, useId, type ReactNode } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import {
   Tab as AriaTab,
   TabList as AriaTabList,
@@ -12,6 +11,7 @@ import {
   type TabsProps as AriaTabsProps,
 } from 'react-aria-components';
 import { cx } from '../../utils/cx';
+import { SlidingMark } from '../../utils/SlidingMark';
 import { useEdgeFade } from '../../utils/useEdgeFade';
 
 export type TabsVariant = 'underline' | 'pill' | 'segmented';
@@ -32,10 +32,9 @@ export interface TabProps extends Omit<AriaTabProps, 'children'> {
   children?: ReactNode;
 }
 
-const Ctx = createContext<{ variant: TabsVariant; size: TabsSize; id: string }>({
+const Ctx = createContext<{ variant: TabsVariant; size: TabsSize }>({
   variant: 'underline',
   size: 'md',
-  id: '',
 });
 
 const list: Record<TabsVariant, string> = {
@@ -65,13 +64,10 @@ const sizes: Record<TabsSize, string> = {
 };
 
 export function Tabs({ variant = 'underline', size = 'md', ...props }: TabsProps) {
-  const id = useId();
   return (
-    <MotionConfig reducedMotion="user">
-      <Ctx.Provider value={{ variant, size, id }}>
-        <AriaTabs {...props} />
-      </Ctx.Provider>
-    </MotionConfig>
+    <Ctx.Provider value={{ variant, size }}>
+      <AriaTabs {...props} />
+    </Ctx.Provider>
   );
 }
 
@@ -119,7 +115,7 @@ export function TabList<T extends object>({ className, style, onScroll, ...props
 const iconPadding: Record<TabsSize, string> = { sm: 'ps-4', md: 'ps-8', lg: 'ps-12' };
 
 export function Tab({ title, icon, count, children, className, ...props }: TabProps) {
-  const { variant, size, id } = useContext(Ctx);
+  const { variant, size } = useContext(Ctx);
   return (
     <AriaTab
       {...props}
@@ -140,21 +136,14 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
           {/* Underline tabs: the hover highlight slides from tab to tab instead of blinking on each one.
               It is as wide as the line of the selected tab and 4 px away from its neighbours, like the line below it. */}
           {variant === 'underline' && isHovered && !isDisabled && (
-            <motion.span
-              layoutId={`tab-hover-${id}`}
-              aria-hidden
-              transition={{ type: 'spring', bounce: 0, duration: 0.25 }}
+            <SlidingMark
+              within="[role=tablist]"
+              name="hover"
+              duration={250}
               className="absolute inset-x-0 inset-y-4 -z-1 rounded-[min(var(--shape-tab-container-segmented),8px)] bg-state-hover"
             />
           )}
-          {/* Shared layout element: motion animates it with transforms only (no width/left), so tabs of different widths do not jank. */}
-          {isSelected && (
-            <motion.span
-              layoutId={`tab-${id}`}
-              transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
-              className={`absolute ${indicator[variant]}`}
-            />
-          )}
+          {isSelected && <SlidingMark within="[role=tablist]" className={`absolute ${indicator[variant]}`} />}
           {icon}
           {title ?? children}
           {count != null && (
