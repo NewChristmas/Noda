@@ -82,6 +82,24 @@ Submit the next form to see an error from the server.
 
 </Section>
 
+<Section title="Read-only fields" description="`isReadOnly` works in every field and looks the same everywhere: a quiet border, no fill, the value in its usual colour.">
+
+| State | Use for | Focus and copy | Sent with the form |
+|---|---|---|---|
+| `isReadOnly` | A value people need to read but can’t change here: a contract number, a profile before “Edit” | Yes | Yes |
+| `isDisabled` | A field that doesn’t apply yet, until another choice is made | No | No |
+
+- What changes the value goes away: carets, steppers, Clear, the calendar button, the required mark and the placeholder. Your own `startContent` and `endContent` stay, and so does an `InputGroup.Suffix` with `type="button"`, such as Copy.
+- An error keeps its red border and its message.
+- Checkbox, Radio and Switch lose the accent colour and keep their mark.
+- To show data that is never edited, use a [Description List](?path=/docs/data-display-description-list--docs) instead of fields.
+
+Press Edit to compare the two states.
+
+<Frame of={Stories.ReadOnly} />
+
+</Section>
+
 </DocTab>
 
 <DocTab id="accessibility" title="Accessibility">
@@ -97,6 +115,7 @@ Submit the next form to see an error from the server.
 
 <Section title="Screen readers" description="Names, errors and required fields are announced.">
 
+- A read-only field is announced as read-only and stays in the Tab order. Select and Cascader become a read-only text box, because there is no list to open.
 - The form is named by its title (`aria-labelledby`); fieldsets use `<fieldset>` and `<legend>`.
 - Fields set `aria-invalid` and `aria-describedby` for their error. The `*` is `aria-hidden`; required fields are announced as required.
 - The error summary has `role="alert"` and `tabindex="-1"`, and links to the fields. After a failed submit it has the focus: Tab goes to the first field to fix.

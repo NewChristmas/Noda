@@ -133,7 +133,7 @@ export function ComboBox<T extends object>({
     >
       {({ isOpen }) => (
         <>
-          <OpenSync isOpen={isOpenProp ?? (defaultOpen || undefined)} />
+          <OpenSync isOpen={props.isReadOnly ? undefined : (isOpenProp ?? (defaultOpen || undefined))} />
           {label && (
             <Label
               size={size === 'sm' ? 'sm' : 'md'}
@@ -157,10 +157,13 @@ export function ComboBox<T extends object>({
           >
             {startContent}
             <AriaInput placeholder={placeholder} className={`${fieldText} flex-1 ${s.text}`} />
-            {showClear && <Clear />}
-            {showToggle && (
+            {showClear && !props.isReadOnly && <Clear />}
+            {showToggle && !props.isReadOnly && (
               <AriaButton aria-label={t('comboBox.show')} className={iconBtn}>
-                <CaretDown aria-hidden className="text-icon-primary! caret-turn" />
+                <CaretDown
+                  aria-hidden
+                  className="text-icon-primary! group-data-disabled:text-icon-disabled! caret-turn"
+                />
               </AriaButton>
             )}
           </Group>

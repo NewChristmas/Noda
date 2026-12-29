@@ -40,6 +40,7 @@ export interface RadioIndicatorProps {
   isSelected?: boolean;
   isHovered?: boolean;
   isDisabled?: boolean;
+  isReadOnly?: boolean;
   isInvalid?: boolean;
   isFocusVisible?: boolean;
 }
@@ -50,6 +51,7 @@ export function RadioIndicator({
   isSelected,
   isHovered,
   isDisabled,
+  isReadOnly,
   isInvalid,
   isFocusVisible,
 }: RadioIndicatorProps) {
@@ -58,9 +60,13 @@ export function RadioIndicator({
     ? isSelected
       ? 'bg-fill-tertiary border-transparent'
       : 'bg-state-disabled border-disabled'
-    : isSelected
-      ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent'}`
-      : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
+    : isReadOnly
+      ? isInvalid
+        ? 'border-status-danger'
+        : 'border-secondary forced-colors:border-dashed'
+      : isSelected
+        ? `border-transparent ${isInvalid ? 'bg-status-danger' : isHovered ? 'bg-state-accent-hover' : 'bg-accent'}`
+        : `bg-primary ${isInvalid ? 'border-status-danger' : isHovered ? 'border-strong-hover' : 'border-strong'}`;
   return (
     <span className={`flex shrink-0 items-center ${s.control}`}>
       <span
@@ -69,7 +75,9 @@ export function RadioIndicator({
         {/* Motion: a full-size disc shrinks into Figma's 8 / 10 px dot (inner box 14 / 18 px; grows a third while pressed). */}
         <span
           className={`size-full rounded-full transition-[scale,background-color] duration-200 ease-out motion-reduce:transition-none ${
-            isSelected ? `${isDisabled ? 'bg-icon-disabled' : 'bg-icon-on-color'} ${s.dot}` : 'scale-100 bg-transparent'
+            isSelected
+              ? `${isDisabled ? 'bg-icon-disabled' : isReadOnly ? 'bg-icon-primary' : 'bg-icon-on-color'} ${s.dot}`
+              : 'scale-100 bg-transparent'
           }`}
         />
       </span>
@@ -86,21 +94,27 @@ export function Radio({ size = 'md', description, className, children, ...props 
         cx('group/radio hit-area inline-flex max-w-full cursor-default items-start gap-8 outline-none', cn),
       )}
     >
-      {composeRenderProps(children, (kids, { isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }) => {
-        return (
-          <>
-            <RadioIndicator size={size} {...{ isSelected, isHovered, isDisabled, isInvalid, isFocusVisible }} />
-            {(kids || description) && (
-              <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>
-                <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
-                {description && (
-                  <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
-                )}
-              </span>
-            )}
-          </>
-        );
-      })}
+      {composeRenderProps(
+        children,
+        (kids, { isSelected, isHovered, isDisabled, isReadOnly, isInvalid, isFocusVisible }) => {
+          return (
+            <>
+              <RadioIndicator
+                size={size}
+                {...{ isSelected, isHovered, isDisabled, isReadOnly, isInvalid, isFocusVisible }}
+              />
+              {(kids || description) && (
+                <span className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''}`}>
+                  <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
+                  {description && (
+                    <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
+                  )}
+                </span>
+              )}
+            </>
+          );
+        },
+      )}
     </AriaRadio>
   );
 }

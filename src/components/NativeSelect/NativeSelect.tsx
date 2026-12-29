@@ -4,6 +4,7 @@ import { CaretUpDown, WarningCircle } from 'lucevias';
 import { HelperText } from '../HelperText/HelperText';
 import { fieldBase, fieldSizes, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
+import { useReadOnlySelect } from '../../utils/useReadOnlySelect';
 import { cx } from '../../utils/cx';
 
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'className'> {
@@ -12,6 +13,8 @@ export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectE
   isRequired?: boolean;
   isOptional?: boolean;
   isDisabled?: boolean;
+  /** Shows the value without the list. It stays focusable and is sent with the form, unlike a disabled one. */
+  isReadOnly?: boolean;
   isInvalid?: boolean;
   /** Figma "Helper Text". */
   description?: ReactNode;
@@ -31,6 +34,7 @@ export function NativeSelect({
   isRequired,
   isOptional,
   isDisabled,
+  isReadOnly: isReadOnlyProp,
   isInvalid,
   description,
   errorMessage,
@@ -42,6 +46,8 @@ export function NativeSelect({
   id,
   ...props
 }: NativeSelectProps) {
+  const isReadOnly = isReadOnlyProp && !isDisabled;
+  const locked = useReadOnlySelect(isReadOnly);
   const uid = useId();
   const selectId = id ?? `${uid}-select`;
   const helpId = `${uid}-help`;
@@ -49,7 +55,11 @@ export function NativeSelect({
   const [h, px] = s.box.split(' ');
   const message = isInvalid && errorMessage ? errorMessage : description;
   return (
-    <div data-disabled={isDisabled || undefined} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <div
+      data-disabled={isDisabled || undefined}
+      data-readonly={isReadOnly || undefined}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label htmlFor={selectId} size={size === 'sm' ? 'sm' : 'md'} isRequired={isRequired} isOptional={isOptional}>
           {label}
@@ -70,17 +80,20 @@ export function NativeSelect({
         {startContent}
         <select
           {...props}
+          {...locked}
           id={selectId}
           disabled={isDisabled}
           required={isRequired}
           aria-required={isRequired || undefined}
           aria-invalid={isInvalid || undefined}
           aria-describedby={message ? helpId : undefined}
-          className={`${s.text} h-full w-full min-w-0 cursor-default appearance-none bg-transparent pr-24 text-primary outline-none disabled:text-disabled`}
+          className={`${s.text} h-full w-full min-w-0 cursor-default appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none' : 'pr-24'} text-primary outline-none disabled:text-disabled`}
         >
           {children}
         </select>
-        <CaretUpDown aria-hidden className="pointer-events-none absolute right-12 text-icon-secondary" />
+        {!isReadOnly && (
+          <CaretUpDown aria-hidden className="pointer-events-none absolute right-12 text-icon-secondary" />
+        )}
       </Group>
       {message && (
         <div id={helpId}>

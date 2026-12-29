@@ -95,6 +95,13 @@ export * from './components/Disclosure/Disclosure';
 export * from './components/Link/Link';
 export * from './components/Progress/Progress';
 export * from './components/Meter/Meter';
+export {
+  DistributionBar,
+  type DistributionBarItem,
+  type DistributionBarLegend,
+  type DistributionBarProps,
+  type DistributionBarSize,
+} from './components/DistributionBar/DistributionBar';
 export * from './components/Skeleton/Skeleton';
 export * from './components/Alert/Alert';
 export * from './components/EmptyState/EmptyState';
@@ -718,6 +725,7 @@ export {
 } from './components/ThemeToggle/ThemeToggle';
 export { useThemeTransition, type ThemeTransitionOptions } from './components/ThemeToggle/useThemeTransition';
 export { AmountInput, normalizeAmount, type AmountInputProps } from './components/AmountInput/AmountInput';
+export { NumberPad, type NumberPadProps, type NumberPadVariant } from './components/NumberPad/NumberPad';
 export { Timer, formatClock, type TimerProps, type TimerSize } from './components/Timer/Timer';
 export { ScrollProgress, type ScrollProgressProps } from './components/ScrollProgress/ScrollProgress';
 export { SectionNav, type SectionNavProps, type SectionNavItem } from './components/SectionNav/SectionNav';

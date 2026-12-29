@@ -320,6 +320,10 @@ export const en = {
   'mostActiveDaysCard.stand': 'Stand',
   'mostActiveDaysCard.title': 'Most active days',
 
+  'numberPad.decimal': 'Decimal separator',
+  'numberPad.delete': 'Delete',
+  'numberPad.label': 'Number pad',
+
   'pageDots.label': 'Pages',
 
   'pageHeader.back': 'Back',

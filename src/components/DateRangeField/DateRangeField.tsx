@@ -24,7 +24,7 @@ export function DateRangeField<T extends DateValue>({
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
           {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
-          endContent={endContent === undefined ? <CalendarBlank aria-hidden /> : endContent}
+          endContent={endContent === undefined && !props.isReadOnly ? <CalendarBlank aria-hidden /> : endContent}
           fieldRadius="rounded-(--shape-date-range-field-field)"
           isRequired={props.isRequired}
           isInvalid={isInvalid}

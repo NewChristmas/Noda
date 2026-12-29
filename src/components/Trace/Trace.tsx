@@ -1,7 +1,7 @@
 import { createContext, useContext, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { Button as AriaButton, Disclosure, DisclosurePanel, type DisclosureProps } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
-import { SPRING } from '../Accordion/Accordion';
+import { SPRING } from '../../utils/spring';
 import { TextShimmer } from '../TextShimmer/TextShimmer';
 
 export type TraceStatus = 'complete' | 'running' | 'error' | 'pending';

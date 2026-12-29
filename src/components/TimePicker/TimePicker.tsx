@@ -133,7 +133,7 @@ export function TimePicker({
   const [innerValue, setInnerValue] = useState<Time | null>(defaultValue ?? null);
   const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
   const time = value === undefined ? innerValue : value;
-  const open = isOpen ?? innerOpen;
+  const open = !props.isReadOnly && (isOpen ?? innerOpen);
   const setOpen = (o: boolean) => {
     setInnerOpen(o);
     onOpenChange?.(o);
@@ -163,12 +163,14 @@ export function TimePicker({
             {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
             chromeRef={chromeRef}
             endContent={
-              <AriaButton
-                aria-label={t('timePicker.choose')}
-                className="hit-area flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
-              >
-                <Clock aria-hidden />
-              </AriaButton>
+              props.isReadOnly ? null : (
+                <AriaButton
+                  aria-label={t('timePicker.choose')}
+                  className="hit-area flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
+                >
+                  <Clock aria-hidden />
+                </AriaButton>
+              )
             }
             fieldRadius="rounded-(--shape-time-field-field)"
             isRequired={props.isRequired}

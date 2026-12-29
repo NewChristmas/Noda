@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CalendarDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button/Button';
@@ -88,6 +89,35 @@ const lines = (summary: HTMLElement) =>
   within(summary)
     .getAllByRole('listitem')
     .map((li) => li.textContent);
+
+function Profile() {
+  const [isReadOnly, setReadOnly] = useState(true);
+  return (
+    <Form
+      title="Profile"
+      actions={
+        <Button variant={isReadOnly ? 'outline' : 'primary'} onPress={() => setReadOnly(!isReadOnly)}>
+          {isReadOnly ? 'Edit' : 'Done'}
+        </Button>
+      }
+    >
+      <Form.Fieldset title="Personal details">
+        <TextField label="Name" defaultValue="Anna Kuznetsova" isRequired isReadOnly={isReadOnly} />
+        <DatePicker label="Date of birth" defaultValue={new CalendarDate(1992, 4, 18)} isReadOnly={isReadOnly} />
+        <Select label="Language" defaultSelectedKey="en" isReadOnly={isReadOnly}>
+          <ListBoxItem id="en">English</ListBoxItem>
+          <ListBoxItem id="ru">Russian</ListBoxItem>
+        </Select>
+        <Checkbox defaultSelected isReadOnly={isReadOnly}>
+          Send me news
+        </Checkbox>
+      </Form.Fieldset>
+    </Form>
+  );
+}
+
+/** A profile that opens for reading; Edit turns the same fields on. */
+export const ReadOnly: Story = { render: () => <Profile /> };
 
 /** Test only: the summary lists every field with the words the field itself shows, and has the focus. */
 export const ErrorSummaryTest: Story = {

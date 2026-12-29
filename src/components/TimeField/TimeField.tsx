@@ -28,7 +28,7 @@ export function TimeField<T extends TimeValue>({
       {({ isInvalid, isDisabled }) => (
         <DateFieldBody
           {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
-          endContent={endContent === undefined ? <Clock aria-hidden /> : endContent}
+          endContent={endContent === undefined && !props.isReadOnly ? <Clock aria-hidden /> : endContent}
           fieldRadius="rounded-(--shape-time-field-field)"
           isRequired={props.isRequired}
           isInvalid={isInvalid}

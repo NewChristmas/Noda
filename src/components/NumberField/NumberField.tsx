@@ -64,6 +64,7 @@ export function NumberField({
 }: NumberFieldProps) {
   const s = sizes[size];
   const split = layout === 'split';
+  const stepper = !hideStepper && !props.isReadOnly;
   return (
     <AriaNumberField {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
       {label && (
@@ -90,24 +91,24 @@ export function NumberField({
           fieldVariants[variant],
         )}
       >
-        {!hideStepper && split && (
+        {stepper && split && (
           <Button slot="decrement" className={`${stepButton} aspect-square bg-fill-tertiary`}>
             <Minus aria-hidden />
           </Button>
         )}
         <Input
           placeholder={placeholder}
-          className={`${fieldText} -my-4 px-8 tabular-nums ${split && !hideStepper ? 'text-center' : ''}`}
+          className={`${fieldText} -my-4 px-8 tabular-nums ${split && stepper ? 'text-center' : ''}`}
         />
         {unit && (
           <span className="flex items-center pr-12 text-secondary group-data-disabled:text-disabled">{unit}</span>
         )}
-        {!hideStepper && split && (
+        {stepper && split && (
           <Button slot="increment" className={`${stepButton} aspect-square bg-fill-tertiary`}>
             <Plus aria-hidden />
           </Button>
         )}
-        {!hideStepper && !split && (
+        {stepper && !split && (
           <div className="flex w-28 shrink-0 flex-col border-l border-primary [&_svg]:size-14">
             <Button slot="increment" className={`${stepButton} ${caret}`}>
               <CaretUp aria-hidden />

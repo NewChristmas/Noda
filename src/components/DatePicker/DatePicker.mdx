@@ -39,7 +39,7 @@ import { DatePicker, DateRangePicker } from './DatePicker';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Type → `DatePicker` (single) or `DateRangePicker` (range); Size → `size`; Open → `isOpen` · `defaultOpen`; Field (state, label, value) → `isInvalid` · `isDisabled`, `label`, `value` / `defaultValue`; Calendar → `today`, `minValue`, `maxValue`, `isDateUnavailable`; Footer (range only: Cancel, Apply) is built in; a single date closes on select. Extras: `variant`, `description`, `errorMessage`, `onOpenChange`.
+Figma Type → `DatePicker` (single) or `DateRangePicker` (range); Size → `size`; Open → `isOpen` · `defaultOpen`; Field (state, label, value) → `isInvalid` · `isDisabled`, `label`, `value` / `defaultValue`; Calendar → `today`, `minValue`, `maxValue`, `isDateUnavailable`; Footer (range only: Cancel, Apply) is built in; a single date closes on select. Extras: `variant`, `description`, `errorMessage`, `onOpenChange`. `isReadOnly` shows the value without letting people change it, see [Read-only fields](?path=/docs/forms-form--docs).
 
 <Controls of={Stories.Playground} />
 

@@ -68,52 +68,64 @@ export function Switch({
         ),
       )}
     >
-      {composeRenderProps(children, (kids, { isSelected, isHovered, isPressed, isDisabled, isFocusVisible }) => {
-        // The two states swap colours, not just brightness: off is a grey track with a secondary knob (bg/strong, so it shows on bg/secondary too),
-        // on is the filled accent track with a knob in the page colour. Hover and press stack bg/state/* layers.
-        const fill = isDisabled
-          ? isSelected
-            ? 'bg-accent-muted'
-            : 'bg-strong/50 forced-colors:bg-[Canvas]'
-          : isSelected
-            ? isHovered || isPressed
-              ? 'bg-state-accent-hover'
-              : 'bg-accent'
-            : `bg-strong forced-colors:bg-[Canvas] ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
-        const knob = isDisabled
-          ? 'bg-primary forced-colors:bg-[GrayText]'
-          : isSelected
-            ? 'bg-primary'
-            : 'bg-(--color-icon-secondary)';
-        return (
-          <>
-            <span
-              className={`relative shrink-0 forced-edge rounded-(--shape-switch-track) transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard ${s.track} ${fill} ${isFocusVisible ? 'focus-ring' : ''}`}
-            >
+      {composeRenderProps(
+        children,
+        (kids, { isSelected, isHovered, isPressed, isDisabled, isReadOnly, isFocusVisible }) => {
+          // The two states swap colours, not just brightness: off is a grey track with a secondary knob (bg/strong, so it shows on bg/secondary too),
+          // on is the filled accent track with a knob in the page colour. Hover and press stack bg/state/* layers.
+          const fill = isDisabled
+            ? isSelected
+              ? 'bg-accent-muted'
+              : 'bg-strong/50 forced-colors:bg-[Canvas]'
+            : isReadOnly
+              ? `bg-transparent ${isFocusVisible ? '' : 'shadow-[inset_0_0_0_1px_var(--border-color-secondary)]'}`
+              : isSelected
+                ? isHovered || isPressed
+                  ? 'bg-state-accent-hover'
+                  : 'bg-accent'
+                : `bg-strong forced-colors:bg-[Canvas] ${isPressed ? 'state-pressed' : isHovered ? 'state-hover' : ''}`;
+          const knob = isDisabled
+            ? 'bg-primary forced-colors:bg-[GrayText]'
+            : isReadOnly
+              ? isSelected
+                ? 'bg-icon-primary'
+                : 'bg-(--color-icon-secondary)'
+              : isSelected
+                ? 'bg-primary'
+                : 'bg-(--color-icon-secondary)';
+          return (
+            <>
               <span
-                className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) ${knob} transition-[width,translate,background-color]  duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled || !isSelected ? '' : s.shadow}`}
+                className={`relative shrink-0 forced-edge rounded-(--shape-switch-track) transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard ${s.track} ${fill} ${isFocusVisible ? 'focus-ring' : ''}`}
               >
-                {thumbIcon &&
-                  (isSelected ? (
-                    <Check aria-hidden className={`${s.icon} text-icon-accent`} />
-                  ) : (
-                    <X aria-hidden className={`${s.icon} text-(--background-color-primary)`} />
-                  ))}
+                <span
+                  className={`absolute top-1/2 left-2 flex -translate-y-1/2 items-center justify-center rounded-(--shape-switch-thumb) ${knob} transition-[width,translate,background-color]  duration-(--duration-medium) ease-standard motion-reduce:transition-none ${s.thumb} ${isDisabled || isReadOnly || !isSelected ? '' : s.shadow}`}
+                >
+                  {thumbIcon &&
+                    (isSelected ? (
+                      <Check
+                        aria-hidden
+                        className={`${s.icon} ${isReadOnly && !isDisabled ? 'text-(--background-color-primary)' : 'text-icon-accent'}`}
+                      />
+                    ) : (
+                      <X aria-hidden className={`${s.icon} text-(--background-color-primary)`} />
+                    ))}
+                </span>
               </span>
-            </span>
-            {(kids || description) && (
-              <span
-                className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''} ${size === 'lg' ? 'pt-2' : ''}`}
-              >
-                <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
-                {description && (
-                  <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
-                )}
-              </span>
-            )}
-          </>
-        );
-      })}
+              {(kids || description) && (
+                <span
+                  className={`flex min-w-0 flex-col break-words ${isDisabled ? 'text-disabled' : ''} ${size === 'lg' ? 'pt-2' : ''}`}
+                >
+                  <span className={`${s.label} ${isDisabled ? '' : 'text-primary'}`}>{kids}</span>
+                  {description && (
+                    <span className={`${s.desc} ${isDisabled ? '' : 'text-secondary'}`}>{description}</span>
+                  )}
+                </span>
+              )}
+            </>
+          );
+        },
+      )}
     </AriaSwitch>
   );
 }

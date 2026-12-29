@@ -179,6 +179,8 @@ function Trigger() {
   );
 }
 const trigger = <Trigger />;
+// A read-only picker has no trigger; this also stops Alt+ArrowDown from opening the calendar.
+const closed = { isOpen: false };
 
 /** Figma Date Picker "Type = single": Date Field with a calendar in a popover. Picking a day fills the field and closes. */
 export function DatePicker<T extends DateValue>({
@@ -194,12 +196,17 @@ export function DatePicker<T extends DateValue>({
   ...props
 }: DatePickerProps<T>) {
   return (
-    <AriaDatePicker shouldForceLeadingZeros {...props} className={`group flex flex-col gap-8 ${className ?? ''}`}>
+    <AriaDatePicker
+      shouldForceLeadingZeros
+      {...props}
+      {...(props.isReadOnly && closed)}
+      className={`group flex flex-col gap-8 ${className ?? ''}`}
+    >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
             {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
-            endContent={trigger}
+            endContent={props.isReadOnly ? null : trigger}
             fieldRadius="rounded-(--shape-date-field-field)"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
@@ -284,6 +291,7 @@ export function DateRangePicker<T extends DateValue>({
     <AriaDateRangePicker
       shouldForceLeadingZeros
       {...props}
+      {...(props.isReadOnly && closed)}
       shouldCloseOnSelect={false}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
@@ -291,7 +299,7 @@ export function DateRangePicker<T extends DateValue>({
         <>
           <DateFieldBody
             {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
-            endContent={trigger}
+            endContent={props.isReadOnly ? null : trigger}
             fieldRadius="rounded-(--shape-date-range-field-field)"
             isRequired={props.isRequired}
             isInvalid={isInvalid}

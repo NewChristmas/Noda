@@ -2,7 +2,7 @@ import { Children, useEffect, useRef, type CSSProperties, type ReactNode } from 
 import { Button as AriaButton, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from 'react-aria-components';
 import { CaretRight, Terminal } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
-import { SPRING } from '../Accordion/Accordion';
+import { SPRING } from '../../utils/spring';
 import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
