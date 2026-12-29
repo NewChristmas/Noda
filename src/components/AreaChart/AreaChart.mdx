@@ -8,7 +8,7 @@ import * as Stories from './AreaChart.stories';
   title="Area Chart"
   description="A line with a soft fill: volume over time on one axis."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -23,6 +23,9 @@ import * as Stories from './AreaChart.stories';
   ['Series 2', 'chart/series-2', 'Line and fill of the second series'],
   ['Crosshair', 'border/strong', 'Hover state'],
   ['Marker ring', 'bg/primary', '2 px ring around the 10 px hover marker'],
+  ['Min and max marker', 'bg/primary', '8 px dot in the series color with a 2 px ring'],
+  ['Min and max label', 'text/primary', 'Paragraph P3 Medium, over a `bg/primary` outline that keeps it readable on the line'],
+  ['Reference line', 'text/secondary', '1 px dashed line and its label'],
 ]} />
 
 </Section>
@@ -46,7 +49,7 @@ import * as Stories from './AreaChart.stories';
 
 <Section title="Props" description="Shared with Line Chart through `CartesianChartProps`.">
 
-Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`.
+Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`, Min and max → `minMax`, Reference line → `referenceLine`.
 
 <Controls of={Stories.Playground} />
 
@@ -70,6 +73,26 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 
 </Section>
 
+<Section title="Minimum and maximum" description="`minMax` marks the lowest and the highest point with their values.">
+
+- Use it when the extremes are the story: the most expensive month, the lowest balance. On a line that only rises they repeat the first and the last point.
+- With several series it marks the first one. Pass the `key` of another series to mark that one: `minMax="income"`.
+- The labels use `valueFormatter` and stay inside the chart on a phone. A formatter that returns an element works in the tooltip, but the labels show the plain number.
+
+<Frame of={Stories.MinMax} />
+
+</Section>
+
+<Section title="Reference line" description="`referenceLine` draws a dashed line at a value: a budget, a goal, an average.">
+
+- Name it in one or two words: `referenceLine={{ value: 70000, label: 'Budget' }}`. The value is added to the label.
+- The axis grows when the value is above the data. The label takes the corner where it covers the least of the lines.
+- For a target that changes from month to month use a second series with `strokeDasharray`.
+
+<Frame of={Stories.ReferenceLine} />
+
+</Section>
+
 <Section title="Legend and grid" description="Both are on by default.">
 
 <Frame of={Stories.NoLegendNoGrid} />
@@ -82,10 +105,11 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 
 <Section title="Screen readers" description="Same as Line Chart.">
 
-- The chart is a labelled `role="img"` with an `aria-label` that states the trend.
+- The chart is a `role="figure"` with an `aria-label` that states the trend.
+- `minMax` and `referenceLine` are read after the name of the chart: “Spending: lowest 38 000 ₽ (May 2026), highest 91 000 ₽ (September 2026). Budget: 70 000 ₽.”
 - A hidden data table has the same values, and the legend is real text.
 - Animation is off under reduced motion.
-- Arrow-key navigation along points is not implemented (see Line Chart).
+- Tab focuses the plot, ← and → move along the points and show the tooltip.
 
 </Section>
 

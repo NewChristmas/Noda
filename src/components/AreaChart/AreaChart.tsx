@@ -19,9 +19,10 @@ import {
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
+import { useChartMarks, type ChartMarksProps } from '../Chart/ChartMarks';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 
-export type AreaChartProps = CartesianChartProps;
+export interface AreaChartProps extends CartesianChartProps, ChartMarksProps {}
 
 /** A line with a soft fill: volume over time on one y-axis (y starts at zero). Use one or two series; the first is drawn at the back. */
 export function AreaChart({
@@ -36,6 +37,8 @@ export function AreaChart({
   valueFormatter,
   labelFormatter,
   tickFormatter,
+  minMax,
+  referenceLine,
   animate,
   className,
 }: AreaChartProps) {
@@ -43,8 +46,18 @@ export function AreaChart({
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
   const [width, setWidth] = useChartWidth();
-  const axisWidth = valueAxisWidth(
+  const { marks, description, margin, axisData } = useChartMarks({
     data,
+    series,
+    xKey,
+    minMax,
+    referenceLine,
+    valueFormatter,
+    labelFormatter,
+    isAnimationActive,
+  });
+  const axisWidth = valueAxisWidth(
+    axisData,
     series.map((s) => s.key),
     tick,
   );
@@ -56,6 +69,7 @@ export function AreaChart({
   return (
     <Chart
       label={label}
+      description={description}
       height={height}
       className={className}
       onResize={setWidth}
@@ -64,7 +78,7 @@ export function AreaChart({
         <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
       }
     >
-      <RAreaChart data={data} margin={chartMargin}>
+      <RAreaChart data={data} margin={margin}>
         <defs>
           {series.map((s, i) => (
             <linearGradient key={s.key} id={`${id}-${i}`} x1="0" y1="0" x2="0" y2="1">
@@ -107,6 +121,7 @@ export function AreaChart({
             />
           );
         })}
+        {marks}
       </RAreaChart>
     </Chart>
   );

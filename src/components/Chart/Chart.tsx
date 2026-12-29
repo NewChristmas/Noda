@@ -1,5 +1,5 @@
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
-import { useMemo, useState, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
+import { useId, useMemo, useState, useSyncExternalStore, type ReactElement, type ReactNode } from 'react';
 import { Rectangle, ResponsiveContainer, useActiveTooltipLabel } from 'recharts';
 
 /*
@@ -250,6 +250,8 @@ export function ChartDataTable({
 export interface ChartProps {
   /** Accessible name of the chart; state the trend ("Spending rose from 42K in January to 88K in November"). */
   label: string;
+  /** More for screen readers, read after the name: the lowest and the highest value, a target. Not shown. */
+  description?: string;
   /** Plot height in px. The width follows the parent. Default 240. */
   height?: number;
   /** Rendered above the plot, outside the labelled figure: usually a `ChartLegend`. */
@@ -269,13 +271,24 @@ export interface ChartProps {
  * Every chart must leave `accessibilityLayer` on and must not wrap the plot in `role="img"` (axe: nested-interactive).
  * The first paint already has a size (`initialDimension`), so snapshots do not flash an empty plot.
  */
-export function Chart({ label, height = 240, legend, fallback, className = '', onResize, children }: ChartProps) {
+export function Chart({
+  label,
+  description,
+  height = 240,
+  legend,
+  fallback,
+  className = '',
+  onResize,
+  children,
+}: ChartProps) {
+  const descriptionId = useId();
   return (
     <div className={`flex w-full min-w-0 flex-col gap-12 ${className}`}>
       {legend}
       <div
         role="figure"
         aria-label={label}
+        aria-describedby={description ? descriptionId : undefined}
         style={{ height }}
         className="w-full rounded-4 [&_.recharts-surface:focus-visible]:focus-ring"
       >
@@ -288,6 +301,11 @@ export function Chart({ label, height = 240, legend, fallback, className = '', o
           {children}
         </ResponsiveContainer>
       </div>
+      {description && (
+        <p id={descriptionId} className="sr-only">
+          {description}
+        </p>
+      )}
       {fallback}
     </div>
   );

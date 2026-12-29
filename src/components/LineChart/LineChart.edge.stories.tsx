@@ -36,6 +36,37 @@ export const EdgeCases: StoryObj<typeof meta> = {
         height={160}
         legend
       />
+      <LineChart
+        data={[
+          { x: 'January', a: 1987654321 },
+          { x: 'February', a: 0 },
+          { x: 'March', a: 2087654321 },
+        ]}
+        series={[{ key: 'a', name: 'Marks at the edges' }]}
+        label="Marks at the edges"
+        minMax
+        referenceLine={{ value: 2500000000, label: long.label }}
+        height={160}
+      />
+      <LineChart
+        data={[
+          { x: 'Jan', a: 0 },
+          { x: 'Feb', a: 0 },
+        ]}
+        series={[{ key: 'a', name: 'Marks on a flat line' }]}
+        label="Marks on a flat line"
+        minMax
+        referenceLine={{ value: 0, label: 'Goal' }}
+        height={160}
+      />
+      <LineChart
+        data={[]}
+        series={[{ key: 'a', name: 'Marks without data' }]}
+        label="Marks without data"
+        minMax
+        referenceLine={{ value: 10, label: 'Goal' }}
+        height={160}
+      />
     </Edge>
   ),
 };

@@ -28,9 +28,10 @@ import {
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
+import { useChartMarks, type ChartMarksProps } from '../Chart/ChartMarks';
 import { ChartTooltip } from '../ChartTooltip/ChartTooltip';
 
-export type LineChartProps = CartesianChartProps;
+export interface LineChartProps extends CartesianChartProps, ChartMarksProps {}
 
 /** Change over time for one to three series on one y-axis (y starts at zero). */
 export function LineChart({
@@ -45,6 +46,8 @@ export function LineChart({
   valueFormatter,
   labelFormatter,
   tickFormatter,
+  minMax,
+  referenceLine,
   animate,
   className,
 }: LineChartProps) {
@@ -52,8 +55,18 @@ export function LineChart({
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
   const [width, setWidth] = useChartWidth();
-  const axisWidth = valueAxisWidth(
+  const { marks, description, margin, axisData } = useChartMarks({
     data,
+    series,
+    xKey,
+    minMax,
+    referenceLine,
+    valueFormatter,
+    labelFormatter,
+    isAnimationActive,
+  });
+  const axisWidth = valueAxisWidth(
+    axisData,
     series.map((s) => s.key),
     tick,
   );
@@ -62,6 +75,7 @@ export function LineChart({
   return (
     <Chart
       label={label}
+      description={description}
       height={height}
       className={className}
       onResize={setWidth}
@@ -70,7 +84,7 @@ export function LineChart({
         <ChartDataTable caption={label} data={data} xKey={xKey} series={series} format={valueFormatter as never} />
       }
     >
-      <RLineChart data={data} margin={chartMargin}>
+      <RLineChart data={data} margin={margin}>
         {grid && <CartesianGrid {...gridProps} />}
         <XAxis
           {...xAxisProps}
@@ -105,6 +119,7 @@ export function LineChart({
             />
           );
         })}
+        {marks}
       </RLineChart>
     </Chart>
   );
