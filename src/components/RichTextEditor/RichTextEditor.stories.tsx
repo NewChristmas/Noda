@@ -249,7 +249,7 @@ function StaticMenus() {
     <div className="flex flex-col items-start gap-24">
       <RichTextEditor.BubbleMenu editor={editor} isStatic />
       <RichTextEditor.FloatingMenu editor={editor} isStatic />
-      <div className="border border-secondary bg-overlay shadow-3 rounded-(--shape-rich-text-editor-link-popover-container)">
+      <div className="bg-overlay shadow-3 rounded-(--shape-rich-text-editor-link-popover-container)">
         <RichTextEditor.LinkPopover defaultUrl="https://tiptap.dev" onApply={() => {}} onRemove={() => {}} />
       </div>
     </div>

@@ -24,7 +24,7 @@ import { Tab, TabList, Tabs } from './Tabs';
   ['pill', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Track with 4 px padding and a raised selected tab'],
   ['segmented', ['bg/secondary', 'bg/primary', 'effect/shadow-key', 'effect/shadow-ambient'], 'Same track; shapes `shape/tabs/container/segmented`, `shape/tab/container/segmented`'],
   ['Tab text', ['text/secondary', 'text/primary'], 'Default · selected'],
-  ['Hover', 'bg/state/hover', 'State layer'],
+  ['Hover', 'bg/state/hover', 'State layer; in `underline` as wide as the indicator, 8 px corners'],
   ['Focus', 'border/focus', 'Keyboard focus only'],
   ['Count', 'bg/tertiary', 'Caption/C2 in a pill'],
   ['Disabled', ['text/disabled', 'border/disabled'], 'Tab label · underline indicator'],
@@ -99,7 +99,7 @@ If the count matters, include it in the accessible name: “Cards, 3 new”.
 
 </Section>
 
-<Section title="Scrolling" description="Tabs never wrap. When the list is wider than its container it scrolls horizontally.">
+<Section title="Scrolling" description="Tabs never wrap. When the list is wider than its container it scrolls horizontally and fades at the edge that has more tabs. There is no scrollbar.">
 
 <Frame of={Stories.Scrolling} />
 
