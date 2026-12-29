@@ -19,6 +19,7 @@ export {
   type CartesianSeries,
   type CartesianChartProps,
 } from './components/Chart/Chart';
+export type { ChartMarksProps, ChartReferenceLine } from './components/Chart/ChartMarks';
 export { ChartTooltip, type ChartTooltipProps, type ChartTooltipItem } from './components/ChartTooltip/ChartTooltip';
 export {
   LineChart,

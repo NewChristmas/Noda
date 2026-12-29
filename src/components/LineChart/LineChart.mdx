@@ -9,7 +9,7 @@ import { Sparkline } from './LineChart';
   title="Line Chart"
   description="Change over time for one to three series on one axis."
   status="stable"
-  updated="November 2026"
+  updated="December 2026"
   of={Stories.Playground}
 />
 
@@ -23,6 +23,9 @@ import { Sparkline } from './LineChart';
   ['Series 1 to 6', 'chart/series-1', 'Line and legend marker, by position'],
   ['Crosshair', 'border/strong', 'Hover state'],
   ['Marker ring', 'bg/primary', '2 px ring around the 10 px hover marker'],
+  ['Min and max marker', 'bg/primary', '8 px dot in the series color with a 2 px ring'],
+  ['Min and max label', 'text/primary', 'Paragraph P3 Medium, over a `bg/primary` outline that keeps it readable on the line'],
+  ['Reference line', 'text/secondary', '1 px dashed line and its label'],
   ['Comparison line', '—', 'Dashed neutral line from `strokeDasharray` (`comparisonDash`) and `comparisonColor`'],
   ['Sparkline up', '—', '`trend="up"`: success'],
   ['Sparkline down', '—', '`trend="down"`: danger'],
@@ -47,7 +50,7 @@ import { Sparkline } from './LineChart';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`, comparison → `series[].strokeDasharray`, Sparkline → `Sparkline`.
+Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legend`, Grid → `grid`, Min and max → `minMax`, Reference line → `referenceLine`, comparison → `series[].strokeDasharray`, Sparkline → `Sparkline`.
 
 <Controls of={Stories.Playground} />
 
@@ -75,6 +78,26 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 <Section title="Comparison" description="Give a series `strokeDasharray` (`comparisonDash`) and `comparisonColor` for a dashed neutral line, such as last month.">
 
 <Frame of={Stories.Comparison} />
+
+</Section>
+
+<Section title="Minimum and maximum" description="`minMax` marks the lowest and the highest point with their values.">
+
+- Use it when the extremes are the story: the most expensive month, the lowest balance. On a line that only rises they repeat the first and the last point.
+- With several series it marks the first one. Pass the `key` of another series to mark that one: `minMax="income"`.
+- The labels use `valueFormatter` and stay inside the chart on a phone. A formatter that returns an element works in the tooltip, but the labels show the plain number.
+
+<Frame of={Stories.MinMax} />
+
+</Section>
+
+<Section title="Reference line" description="`referenceLine` draws a dashed line at a value: a budget, a goal, an average.">
+
+- Name it in one or two words: `referenceLine={{ value: 70000, label: 'Budget' }}`. The value is added to the label.
+- The axis grows when the value is above the data. The label takes the corner where it covers the least of the lines.
+- For a target that changes from month to month use a second series with `strokeDasharray`.
+
+<Frame of={Stories.ReferenceLine} />
 
 </Section>
 
@@ -131,6 +154,7 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 
 - The chart is a `role="figure"` with an `aria-label` that states the trend; write it as a sentence, not “Line chart”.
 - A visually hidden table lists the same values, so screen reader users get the data.
+- `minMax` and `referenceLine` are read after the name of the chart: “Spending: lowest 38 000 ₽ (May 2026), highest 91 000 ₽ (September 2026). Budget: 70 000 ₽.”
 - The legend names every color; color is never the only carrier.
 - Draw-in animation is off under reduced motion.
 
