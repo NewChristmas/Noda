@@ -12,16 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Canvas, Source, Story } from '@storybook/addon-docs/blocks';
-import {
-  ArrowLeft as ArrowRight,
-  ArrowRight as ArrowLeft,
-  CheckCircle,
-  Info,
-  Lightbulb,
-  Warning,
-  WarningOctagon,
-  XCircle,
-} from 'lucevias';
+import { ArrowLeft, ArrowRight, CheckCircle, Info, Lightbulb, Warning, WarningOctagon, XCircle } from 'lucevias';
 import { pageHref, pageName, usePageNav } from './container';
 import { Kbd } from '../src/components/Kbd/Kbd';
 import { Tab, TabList, TabPanel, Tabs } from '../src/components/Tabs/Tabs';

@@ -126,7 +126,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "lucevias": "^0.6.5",
+    "lucevias": "^0.8.1",
     "motion": "^14.14.0",
     "react-aria-components": "^1.22.1",
     "react-markdown": "^10.1.0",

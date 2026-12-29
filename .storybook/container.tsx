@@ -1,7 +1,6 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
-// lucevias draws ArrowLeft pointing right and ArrowRight pointing left (see Transfer), so the names are swapped here.
-import { ArrowLeft as ArrowRight, ArrowRight as ArrowLeft } from 'lucevias';
+import { ArrowLeft, ArrowRight } from 'lucevias';
 import { dark, light } from './theme';
 
 type Entry = { id: string; title: string; type: string };
