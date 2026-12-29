@@ -231,7 +231,7 @@ export function NavbarMenu({ title, description, children, className, ...props }
         containerPadding={8}
         style={{ width }}
         className={cx(
-          'overflow-hidden rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none dark:shadow-[0_0_0_1px_var(--border-color-secondary),var(--shadow-3)]',
+          'overflow-hidden rounded-(--shape-popover-body) bg-overlay text-primary shadow-3 outline-none',
           '[clip-path:inset(-80px_-80px_-80px_-80px)] origin-top transition-[clip-path,opacity] duration-(--duration-slow) ease-enter motion-reduce:transition-opacity',
           'data-entering:opacity-0 data-exiting:opacity-0 data-exiting:duration-(--duration-medium) data-exiting:ease-exit',
           mobile

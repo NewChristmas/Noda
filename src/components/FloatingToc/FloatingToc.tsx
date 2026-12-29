@@ -221,7 +221,7 @@ export function FloatingToc({
       <nav
         id={panelId}
         aria-label={label}
-        className={`absolute ${{ top: 'top-0', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-0' }[align]} flex w-232 flex-col gap-4 rounded-(--shape-floating-toc-content-container) border border-secondary bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`absolute ${{ top: 'top-0', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-0' }[align]} flex w-232 flex-col gap-4 rounded-(--shape-floating-toc-content-container) bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       >
         {heading && <div className="px-8 text-c3 uppercase text-tertiary">{heading}</div>}
         <ul className="flex flex-col">

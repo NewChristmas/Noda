@@ -130,7 +130,7 @@ function Trigger({ size = 'md', value, className, 'aria-label': labelProp, ...pr
         aria-label={value ? t('emojiPicker.current', { label, emoji: value }) : label}
         className={composeRenderProps(className, (cn) =>
           cx(
-            'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-trigger-container) bg-fill-secondary outline-none',
+            'inline-flex shrink-0 cursor-default items-center justify-center rounded-(--shape-icon-button-container) bg-fill-secondary outline-none',
             'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
             'data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring data-disabled:opacity-50',
             dim[size].trigger,
@@ -369,12 +369,12 @@ function PanelBody({
   );
 }
 
-/** Figma Emoji Picker Panel on its own: the inline picker (own surface, border, shadow). */
+/** Figma Emoji Picker Panel on its own: the inline picker (own surface and shadow). */
 function Panel(props: EmojiPickerPanelProps) {
   return (
     <div
       data-surface="overlay"
-      className="inline-block overflow-hidden rounded-(--shape-emoji-picker-panel-container) border border-secondary bg-overlay shadow-3"
+      className="inline-block overflow-hidden rounded-(--shape-emoji-picker-panel-container) bg-overlay shadow-3"
     >
       <PanelBody {...props} />
     </div>
