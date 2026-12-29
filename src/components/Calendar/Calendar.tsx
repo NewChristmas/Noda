@@ -68,7 +68,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
           icon={<CaretRight aria-hidden />}
         />
       </div>
-      <div className="flex gap-16">
+      <div className="flex items-start gap-16">
         {Array.from({ length: numberOfMonths }, (_, i) => (
           <CalendarGrid key={i} offset={{ months: i }} weekdayStyle="short" className="border-collapse">
             <CalendarGridHeader>
