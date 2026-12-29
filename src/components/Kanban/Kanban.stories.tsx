@@ -141,12 +141,18 @@ export const ScrollingColumnsInteraction: Story = {
     const list = canvas.getByRole('grid', { name: 'Backlog' });
     const faded = () => getComputedStyle(list).maskImage.split('rgba(0, 0, 0, 0)').length - 1;
     await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
-    await expect(getComputedStyle(list).maskImage).toMatch(/rgba\(0, 0, 0, 0\)\)$/);
+    // The edges are measured once the cards are laid out, which is a frame later in Safari.
+    await waitFor(() => expect(getComputedStyle(list).maskImage).toMatch(/rgba\(0, 0, 0, 0\)\)$/));
     list.scrollTop = 60;
     await waitFor(() => expect(faded()).toBe(2));
     list.scrollTop = list.scrollHeight;
     await waitFor(() => expect(faded()).toBe(1));
     await expect(getComputedStyle(list).maskImage).toMatch(/^linear-gradient\(rgba\(0, 0, 0, 0\)/);
+    // A card that grows hides more below, although the size of the list stays the same.
+    const card = list.lastElementChild as HTMLElement;
+    card.style.paddingBottom = '200px';
+    await waitFor(() => expect(faded()).toBe(2));
+    card.style.paddingBottom = '';
     const board = canvas.getByRole('group', { name: 'Product board' }).getBoundingClientRect();
     for (const add of canvas.getAllByRole('button', { name: 'New task' }))
       await expect(add.getBoundingClientRect().bottom).toBeLessThan(board.bottom);
