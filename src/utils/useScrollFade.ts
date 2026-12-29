@@ -11,7 +11,8 @@ export interface ScrollFadeOptions {
 
 /**
  * Fades the edges of a scroller that have more content behind them. The fade is a CSS mask, so it matches any background
- * in any theme. The edges are measured on scroll, on resize and after every render of the component that calls it.
+ * in any theme. The edges are measured on scroll, when the scroller or its content changes size
+ * and after every render of the component that calls it.
  */
 export function useScrollFade<T extends HTMLElement>({
   orientation = 'vertical',
@@ -38,9 +39,22 @@ export function useScrollFade<T extends HTMLElement>({
   useLayoutEffect(measure);
   useLayoutEffect(() => {
     if (!ref.current || isDisabled) return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(ref.current);
-    return () => observer.disconnect();
+    const el = ref.current;
+    // The children too: content that grows inside a scroller of a fixed height leaves the size of the scroller as it was.
+    const sizes = new ResizeObserver(measure);
+    const watch = () => {
+      sizes.disconnect();
+      sizes.observe(el);
+      for (const child of el.children) sizes.observe(child, { box: 'border-box' });
+    };
+    // A list can fill itself after the component that calls this hook has rendered.
+    const list = new MutationObserver(watch);
+    list.observe(el, { childList: true });
+    watch();
+    return () => {
+      sizes.disconnect();
+      list.disconnect();
+    };
   }, [measure, isDisabled]);
 
   if (isDisabled) return { ref, onScroll: measure };
