@@ -20,6 +20,7 @@ import { CalendarBlank } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Calendar, RangeCalendar } from '../Calendar/Calendar';
 import { DateFieldBody, DateSegments, segmentRadius, type DateFieldChromeProps } from '../DateField/DateField';
+import { fieldButton } from '../Input/Input';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { PopoverSurface } from '../Popover/Popover';
 import { useIsDesktop } from '../ResponsiveDialog/ResponsiveDialog';
@@ -172,7 +173,7 @@ function Trigger() {
       onPress={() => {
         if (wasOpen.current) state?.setOpen(false);
       }}
-      className="hit-area flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
+      className={`${fieldButton} data-disabled:cursor-not-allowed`}
     >
       <CalendarBlank aria-hidden />
     </AriaButton>
@@ -188,6 +189,8 @@ export function DatePicker<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -200,14 +203,15 @@ export function DatePicker<T extends DateValue>({
       shouldForceLeadingZeros
       {...props}
       {...(props.isReadOnly && closed)}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
-            {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+            {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
             endContent={props.isReadOnly ? null : trigger}
-            fieldRadius="rounded-(--shape-date-field-field)"
+            fieldRadius="rounded-[calc(var(--shape-date-field-field)*var(--field-scale,1))]"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
             isDisabled={isDisabled}
@@ -280,6 +284,8 @@ export function DateRangePicker<T extends DateValue>({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -293,14 +299,15 @@ export function DateRangePicker<T extends DateValue>({
       {...props}
       {...(props.isReadOnly && closed)}
       shouldCloseOnSelect={false}
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled, state }) => (
         <>
           <DateFieldBody
-            {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+            {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
             endContent={props.isReadOnly ? null : trigger}
-            fieldRadius="rounded-(--shape-date-range-field-field)"
+            fieldRadius="rounded-[calc(var(--shape-date-range-field-field)*var(--field-scale,1))]"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
             isDisabled={isDisabled}

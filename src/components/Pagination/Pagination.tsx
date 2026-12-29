@@ -1,9 +1,9 @@
-import { createContext, useContext, useId, useState, type ReactNode } from 'react';
-import { LayoutGroup, MotionConfig, motion } from 'motion/react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Button, composeRenderProps, type ButtonProps } from 'react-aria-components';
 import { CaretLeft, CaretRight, DotsThree } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
+import { SlidingMark } from '../../utils/SlidingMark';
 import { useTight } from '../../utils/useTight';
 
 export type PaginationVariant = 'pages' | 'compact';
@@ -56,7 +56,6 @@ export function Pagination({
   const t = useMessages();
   const label = labelProp ?? t('pagination.label');
   const [inner, setInner] = useState(defaultPage);
-  const group = useId();
   const current = page ?? inner;
   const [row, room] = useTight<HTMLUListElement>(`${pageCount} ${size}`);
   const compact = variant === 'compact' || room !== undefined;
@@ -67,39 +66,35 @@ export function Pagination({
   return (
     <nav aria-label={label} className={className}>
       {/* The current-page fill slides to the new page. */}
-      <MotionConfig reducedMotion="user">
-        <LayoutGroup id={group}>
-          <PaginationContext.Provider value={size}>
-            <ul ref={row} className={`flex items-center gap-4 [--hit-x:0px] ${children ? 'flex-wrap' : ''}`}>
-              {children ?? (
-                <>
-                  <li>
-                    <PaginationItem type="previous" isDisabled={current <= 1} onPress={() => go(current - 1)} />
+      <PaginationContext.Provider value={size}>
+        <ul ref={row} className={`flex items-center gap-4 [--hit-x:0px] ${children ? 'flex-wrap' : ''}`}>
+          {children ?? (
+            <>
+              <li>
+                <PaginationItem type="previous" isDisabled={current <= 1} onPress={() => go(current - 1)} />
+              </li>
+              {compact ? (
+                <li className="px-8 text-p2 whitespace-nowrap text-secondary" aria-live="polite">
+                  {t('common.itemOf', { index: current, total: pageCount })}
+                </li>
+              ) : (
+                range(current, pageCount).map((p, i) => (
+                  <li key={p ?? `gap${i}`}>
+                    {p === null ? (
+                      <PaginationItem type="ellipsis" />
+                    ) : (
+                      <PaginationItem page={p} isSelected={p === current} onPress={() => go(p)} />
+                    )}
                   </li>
-                  {compact ? (
-                    <li className="px-8 text-p2 whitespace-nowrap text-secondary" aria-live="polite">
-                      {t('common.itemOf', { index: current, total: pageCount })}
-                    </li>
-                  ) : (
-                    range(current, pageCount).map((p, i) => (
-                      <li key={p ?? `gap${i}`}>
-                        {p === null ? (
-                          <PaginationItem type="ellipsis" />
-                        ) : (
-                          <PaginationItem page={p} isSelected={p === current} onPress={() => go(p)} />
-                        )}
-                      </li>
-                    ))
-                  )}
-                  <li>
-                    <PaginationItem type="next" isDisabled={current >= pageCount} onPress={() => go(current + 1)} />
-                  </li>
-                </>
+                ))
               )}
-            </ul>
-          </PaginationContext.Provider>
-        </LayoutGroup>
-      </MotionConfig>
+              <li>
+                <PaginationItem type="next" isDisabled={current >= pageCount} onPress={() => go(current + 1)} />
+              </li>
+            </>
+          )}
+        </ul>
+      </PaginationContext.Provider>
     </nav>
   );
 }
@@ -149,14 +144,7 @@ function PaginationItem({ type = 'page', page, isSelected, className, ...props }
         ),
       )}
     >
-      {isSelected && (
-        <motion.span
-          layoutId="pagination-current"
-          transition={{ type: 'spring', bounce: 0.1, duration: 0.35 }}
-          aria-hidden
-          className="absolute inset-0 -z-1 rounded-[inherit] bg-accent"
-        />
-      )}
+      {isSelected && <SlidingMark within="ul" className="absolute inset-0 -z-1 rounded-[inherit] bg-accent" />}
       {type === 'previous' ? <CaretLeft aria-hidden /> : type === 'next' ? <CaretRight aria-hidden /> : page}
     </Button>
   );

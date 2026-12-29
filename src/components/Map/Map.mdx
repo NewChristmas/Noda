@@ -141,7 +141,7 @@ Its Figma Code name is `Map.MarkerContent`, also available. The selected one tur
 
 They are colored from `accent/<color>/500` tokens (read at runtime, so light and dark both work) and are added once the style has loaded, kept when the style changes, and removed on unmount. The canvas is invisible to assistive technology: give the same information as text or a list next to the map.
 
-`Map.Route` takes `coordinates` (`[lng, lat]` pairs), `color`, `width` and `isDashed`. `Map.Zone` takes `coordinates` (the ring closes itself), `color`, `fillOpacity` and `label`. `Map.Heatmap` takes `points` (`{ lngLat, weight }`), `color`, `radius` and `intensity`. `Map.Arc` takes `from`, `to`, `curve` (`quadratic` or `great-circle`), `bend`, plus the route's `color`, `width` and `isDashed`.
+`Map.Route` takes `coordinates` (`[lng, lat]` pairs), `color`, `width` and `isDashed`. `Map.Zone` takes `coordinates` (the ring closes itself), `color`, `fillOpacity` and `label`. Draw zones along streets, rivers or district borders: people then know which side of the street they are on. `Map.Heatmap` takes `points` (`{ lngLat, weight }`), `color`, `radius` and `intensity`. `Map.Arc` takes `from`, `to`, `curve` (`quadratic` or `great-circle`), `bend`, plus the route's `color`, `width` and `isDashed`.
 
 <Frame of={Stories.Routes} />
 

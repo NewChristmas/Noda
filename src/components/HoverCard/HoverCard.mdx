@@ -22,6 +22,7 @@ import * as Stories from './HoverCard.stories';
   ['Width', '—', '320 px'],
   ['Padding', 'spacing/16', '16 px on all sides'],
   ['Corner radius', 'shape/hover-card/container', 'radius/20 in the default shape mode'],
+  ['Picture', 'spacing/8', '8 px from the edges, corner radius = the card’s minus 8 px'],
   ['Open delay', '—', '600 ms of hover (`delay`)'],
   ['Close delay', '—', '200 ms after leaving (`closeDelay`)'],
 ]} />
@@ -62,7 +63,7 @@ Figma Content → children of `HoverCard.Content`; Placement → `placement`; Ar
 
 <Section title="Anatomy" description="Put a focusable trigger (Link or Button) and `HoverCard.Content` inside `HoverCard`.">
 
-The content is 320 wide with `spacing/16` padding, on the popover surface with the hover card shape token. It opens after 600 ms of hover and closes 200 ms after leaving (`delay`, `closeDelay`).
+The content is 320 wide with `spacing/16` padding, on the popover surface with the hover card shape token. A picture stands 8 px from the edges. The card shows all of its content and never scrolls inside, so keep it short. It opens after 600 ms of hover and closes 200 ms after leaving (`delay`, `closeDelay`).
 
 <Frame of={Stories.LinkPreview} />
 

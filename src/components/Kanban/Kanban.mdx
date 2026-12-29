@@ -50,6 +50,8 @@ import * as Stories from './Kanban.stories';
   ['Drop indicator radius', 'shape/kanban/drop-indicator-container', 'radius/20'],
   ['Empty radius', 'shape/kanban/empty-container', 'radius/20'],
   ['Column header height', '—', '32 px'],
+  ['Column padding', 'spacing/12', 'Cards, the add button and the empty block'],
+  ['Fade of a scrolling column', '—', '32 px, `scrollColumns`'],
 ]} />
 
 </Section>
@@ -62,7 +64,7 @@ import * as Stories from './Kanban.stories';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Size → `size`, Variant → `variant`, Color → column `color`, Card State → `data-*` (selected, dragging, focus, disabled), Slot → card `label`, Progress and Footer → card `progress`, `assignees`, `date`, Add button → `onAddCard`.
+Figma Size → `size`, Variant → `variant`, Color → column `color`, Card State → `data-*` (selected, dragging, focus, disabled), Slot → card `label`, Progress and Footer → card `progress`, `assignees`, `date`, Add button → `onAddCard`. Extra: `scrollColumns`.
 
 <Controls />
 
@@ -110,6 +112,14 @@ Drag a card anywhere on its surface by pointer, or focus it: Enter picks up, arr
 Pass `onAddCard` to show a “New task” button under each column and an add action in its header. A column without cards shows “No tasks yet” and still accepts drops; customize it with `renderEmptyState`.
 
 <Frame of={Stories.EmptyColumn} />
+
+</Section>
+
+<Section title="Scrolling columns" description="Pass `scrollColumns` when columns get longer than the screen.">
+
+Give the board a height, for example `className="h-480"`. Long columns then scroll inside themselves: the header and the “New task” button stay in view, and the cards fade at an edge that hides more of them. Columns shorter than the board keep their own height.
+
+<Frame of={Stories.ScrollingColumns} />
 
 </Section>
 

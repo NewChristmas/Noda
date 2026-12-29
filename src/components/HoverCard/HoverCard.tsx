@@ -17,7 +17,11 @@ export interface HoverCardContentProps extends Omit<PopoverSurfaceProps, 'childr
   'aria-label'?: string;
 }
 
-/** Figma "Content": 320 wide, padding 16. `placement` is top, bottom, left or right; `showArrow` is Figma "Arrow". */
+/**
+ * Figma "Content": 320 wide, padding 16. A preview shows all of itself: it never scrolls inside, and opens on the other side when
+ * there is no room. Only on a screen up to 400 px high (400 % zoom, a phone on its side) it is capped and scrolls.
+ * `placement` is top, bottom, left or right; `showArrow` is Figma "Arrow".
+ */
 function Content({ children, placement = 'bottom', className, ...props }: HoverCardContentProps) {
   const t = useMessages();
   return (
@@ -26,7 +30,7 @@ function Content({ children, placement = 'bottom', className, ...props }: HoverC
       {...props}
       placement={placement}
       className={(r) =>
-        `rounded-(--shape-hover-card-container)! ${typeof className === 'function' ? className(r) : (className ?? '')}`
+        `rounded-(--shape-hover-card-container)! [@media(min-height:401px)]:max-h-none! ${typeof className === 'function' ? className(r) : (className ?? '')}`
       }
     >
       <div className="w-320 max-w-full p-16">{children}</div>

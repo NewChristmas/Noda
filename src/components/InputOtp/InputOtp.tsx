@@ -1,15 +1,17 @@
 import { useRef, useState, type ClipboardEvent, type ReactNode } from 'react';
 import { Input, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps } from 'react-aria-components';
 import { useMessages } from '../LocaleProvider/useMessages';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import type { InputSize } from '../Input/Input';
 import { Label } from '../Label/Label';
 
 export interface InputOtpProps
   extends Omit<
-    AriaTextFieldProps,
-    'children' | 'className' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'inputMode'
-  > {
+      AriaTextFieldProps,
+      'children' | 'className' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'inputMode'
+    >,
+    FieldSuccessProps {
   /** Figma "Length": number of digits. 6 is split 3 + 3. */
   maxLength?: number;
   size?: InputSize;
@@ -25,12 +27,12 @@ export interface InputOtpProps
 }
 
 const sizes: Record<InputSize, string> = {
-  sm: 'size-32 text-p2',
+  sm: '[--field-scale:0.75] size-32 text-p2',
   md: 'size-40 text-p1',
   lg: 'size-48 font-heading text-h5',
 };
 const slotBase =
-  'relative flex min-w-0 items-center justify-center rounded-(--shape-otp-slot-container) bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
+  'relative flex min-w-0 items-center justify-center rounded-[calc(var(--shape-otp-slot-container)*var(--field-scale,1))] bg-primary font-medium text-primary transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none';
 
 /**
  * One visually hidden input draws the slots, so it behaves as a single field: typing, Backspace, arrows,
@@ -47,6 +49,8 @@ export function InputOtp({
   label,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   className,
   ...props
 }: InputOtpProps) {
@@ -76,6 +80,7 @@ export function InputOtp({
       aria-label={name}
       value={value}
       onChange={change}
+      data-success={isSuccess || undefined}
       className={`group flex w-fit max-w-full flex-col gap-8 ${className ?? ''}`}
     >
       {({ isInvalid, isDisabled, isReadOnly }) => (
@@ -92,11 +97,13 @@ export function InputOtp({
                 ? 'border border-disabled bg-state-disabled text-disabled!'
                 : isInvalid
                   ? `border border-status-danger ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-danger)] forced-focus-inset' : ''}`
-                  : isActive
-                    ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)] forced-focus-inset'
-                    : isReadOnly
-                      ? 'border border-secondary bg-transparent! forced-colors:border-dashed'
-                      : 'border border-strong';
+                  : isSuccess && !isReadOnly
+                    ? `border border-status-success ${isActive ? 'shadow-[inset_0_0_0_1px_var(--border-color-status-success)] forced-focus-inset' : ''}`
+                    : isActive
+                      ? 'border border-focus shadow-[inset_0_0_0_1px_var(--border-color-focus)] forced-focus-inset'
+                      : isReadOnly
+                        ? 'border border-secondary bg-transparent! forced-colors:border-dashed'
+                        : 'border border-strong';
               return (
                 <span key={i} className="contents">
                   {maxLength === 6 && i === 3 && (
@@ -132,10 +139,7 @@ export function InputOtp({
               className="absolute inset-0 size-full cursor-text bg-transparent text-transparent caret-transparent opacity-0 outline-none selection:bg-transparent"
             />
           </div>
-          {description && <HelperText size="sm">{description}</HelperText>}
-          <HelperText type="error" size="sm">
-            {errorMessage}
-          </HelperText>
+          <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
         </>
       )}
     </AriaTextField>

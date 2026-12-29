@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Calendar } from 'lucevias';
+import { Calendar, Warning, X } from 'lucevias';
 import { Button } from '../Button/Button';
 import { Timeline, TimelineItem } from './Timeline';
 
@@ -31,9 +31,9 @@ const items = (marker: 'dot' | 'icon') => (
       marker={marker}
       color="success"
       title="Payment sent"
-      time="09:12"
+      time="9:12 AM"
       dateTime="2026-03-14T09:12"
-      description="12 500 ₽ to Aleksey K. from •• 4821"
+      description="$125.00 to Aleksey K. from •• 4821"
     />
     <TimelineItem
       marker={marker}
@@ -46,23 +46,25 @@ const items = (marker: 'dot' | 'icon') => (
     <TimelineItem
       marker={marker}
       color="warning"
+      icon={<Warning weight="bold" />}
       title="Limit almost reached"
-      time="12 Mar"
+      time="Mar 12"
       dateTime="2026-03-12"
-      description="90 % of the monthly limit is used"
+      description="90% of the monthly limit is used"
     />
     <TimelineItem
       marker={marker}
       color="danger"
+      icon={<X weight="bold" />}
       title="Payment declined"
-      time="10 Mar"
+      time="Mar 10"
       dateTime="2026-03-10"
       description="Not enough money on •• 7310"
     />
     <TimelineItem
       marker={marker}
       title="Account opened"
-      time="1 Mar"
+      time="Mar 1"
       dateTime="2026-03-01"
       description="Welcome to the bank"
     />
@@ -108,10 +110,10 @@ export const WithContent: Story = {
       <TimelineItem
         marker="icon"
         color="current"
-        icon={<Calendar />}
+        icon={<Calendar weight="bold" />}
         title="Delivery scheduled"
         time="Tomorrow"
-        description="Between 10:00 and 14:00"
+        description="Between 10 AM and 2 PM"
       >
         <Button variant="outline" size="sm">
           Change date
@@ -121,10 +123,10 @@ export const WithContent: Story = {
         marker="icon"
         color="success"
         title="Order shipped"
-        time="12 Mar"
+        time="Mar 12"
         description="Parcel handed to the courier"
       />
-      <TimelineItem marker="icon" color="muted" title="Order placed" time="10 Mar" />
+      <TimelineItem marker="icon" color="muted" title="Order placed" time="Mar 10" />
     </Timeline>
   ),
 };

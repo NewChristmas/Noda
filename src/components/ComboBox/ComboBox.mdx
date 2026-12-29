@@ -18,12 +18,12 @@ import { ListBoxItem } from '../ListBox/ListBox';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="The same field, label, description and error as Text Field, plus a Clear button and a list toggle.">
+<Section title="Tokens & specs" description="The same field, label, description and error as Text Field, plus a list toggle that turns into a Clear button.">
 
 <TokenTable rows={[
-  ['Field', 'shape/combo-box/field', 'radius/16 in the default shape mode; follows `data-shape`'],
+  ['Field', 'shape/combo-box/field', 'radius/16, 12 px in `sm`, in the default shape mode; follows `data-shape`'],
   ['List toggle', 'icon/primary', '`caret-down`, `caret-up` while open'],
-  ['Clear button', '—', 'Shown while the field has text; `aria-label="Clear"`'],
+  ['Clear button', '—', 'Takes the place of the list toggle while the field has text; `aria-label="Clear"`'],
   ['Focus', 'border/focus', '2 px border on keyboard focus; underlined variant uses a 2 px bottom border'],
 ]} />
 
@@ -75,7 +75,7 @@ Figma Size → `size`; State → `isOpen` · `isDisabled` · `isInvalid`; Filled
 
 <Section title="Variants and sizes" description="`variant` is `outline` (default), `filled` or `underlined`; use one per form.">
 
-`size` is `sm` (32), `md` (40) or `lg` (48). It has the same field, label, description and error as Text Field, plus a Clear button while the field has text and a list toggle (`caret-down`, `caret-up` while open).
+`size` is `sm` (32), `md` (40) or `lg` (48). It has the same field, label, description and error as Text Field, plus a list toggle (`caret-down`, `caret-up` while open). While the field has text, a Clear button takes the place of the toggle; the list then opens by typing, by ↓ or by a press on the field. With `showClear={false}` the toggle always stays.
 
 <Frame of={Stories.Filled} />
 

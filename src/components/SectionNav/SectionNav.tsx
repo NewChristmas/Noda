@@ -1,6 +1,6 @@
 import { useMessages } from '../LocaleProvider/useMessages';
-import { useEffect, useId, useState } from 'react';
-import { LayoutGroup, MotionConfig, motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { SlidingMark } from '../../utils/SlidingMark';
 
 export interface SectionNavItem {
   /** `id` of the section element on the page. */
@@ -37,7 +37,6 @@ export function SectionNav({
   const label = labelProp ?? t('sectionNav.label');
   const [seen, setSeen] = useState(items[0]?.id);
   const active = activeId ?? seen;
-  const group = useId();
 
   const ids = items.map((i) => i.id).join();
   // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` stands for `items`.
@@ -79,42 +78,36 @@ export function SectionNav({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <nav aria-label={label} className={className}>
-        <LayoutGroup id={group}>
-          <ul className="flex flex-col border-l border-secondary">
-            {items.map((item) => {
-              const current = item.id === active;
-              return (
-                <li key={item.id} className="relative">
-                  {current && (
-                    <motion.span
-                      layoutId="marker"
-                      aria-hidden
-                      transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
-                      className="absolute top-4 bottom-4 -left-px w-2 rounded-full bg-(--text-color-primary) forced-colors:bg-[Highlight]"
-                    />
-                  )}
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={current ? 'location' : undefined}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                      e.preventDefault();
-                      go(item.id);
-                    }}
-                    className={`block rounded-4 py-6 pr-8 pl-16 text-p3 outline-none transition-[color,translate] duration-(--duration-medium) ease-standard motion-reduce:transition-none focus-visible:focus-ring ${
-                      current ? 'translate-x-2 text-primary' : 'text-tertiary hover:text-secondary'
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </LayoutGroup>
-      </nav>
-    </MotionConfig>
+    <nav aria-label={label} className={className}>
+      <ul className="flex flex-col border-l border-secondary">
+        {items.map((item) => {
+          const current = item.id === active;
+          return (
+            <li key={item.id} className="relative">
+              {current && (
+                <SlidingMark
+                  within="ul"
+                  className="absolute top-4 bottom-4 -left-px w-2 rounded-full bg-(--text-color-primary) forced-colors:bg-[Highlight]"
+                />
+              )}
+              <a
+                href={`#${item.id}`}
+                aria-current={current ? 'location' : undefined}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  go(item.id);
+                }}
+                className={`block rounded-4 py-6 pr-8 pl-16 text-p3 outline-none transition-[color,translate] duration-(--duration-medium) ease-standard motion-reduce:transition-none focus-visible:focus-ring ${
+                  current ? 'translate-x-2 text-primary' : 'text-tertiary hover:text-secondary'
+                }`}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

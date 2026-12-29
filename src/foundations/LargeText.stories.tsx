@@ -86,8 +86,8 @@ export const Actions: Story = {
 export const Fields: Story = {
   render: () => (
     <LargeText>
-      <TextField label="Recipient" defaultValue="Anna" description="Name on the card" />
-      <TextField label="Recipient of the transfer" labelPlacement="inside" defaultValue="Anna" />
+      <TextField label="Recipient" defaultValue="Aleksey" description="Name on the card" />
+      <TextField label="Recipient of the transfer" labelPlacement="inside" defaultValue="Aleksey" />
       <SearchField size="sm" aria-label="Search" defaultValue="Coffee" />
       <TextArea label="Message" defaultValue="For the trip" />
       <Select label="Account" defaultValue="main">
@@ -132,7 +132,7 @@ export const Content: Story = {
           <ListBoxItem id="a" description="Visa">
             Everyday
           </ListBoxItem>
-          <ListBoxItem id="b" description="Mir">
+          <ListBoxItem id="b" description="Amex">
             Savings
           </ListBoxItem>
         </ListBox>

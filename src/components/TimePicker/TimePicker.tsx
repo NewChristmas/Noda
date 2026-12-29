@@ -13,6 +13,7 @@ import { Time } from '@internationalized/date';
 import { Clock } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { DateFieldBody, DateSegments, segmentRadius } from '../DateField/DateField';
+import { fieldButton } from '../Input/Input';
 import { PopoverSurface } from '../Popover/Popover';
 import type { TimeFieldProps } from '../TimeField/TimeField';
 
@@ -114,6 +115,8 @@ export function TimePicker({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant,
   size,
@@ -156,23 +159,24 @@ export function TimePicker({
         value={time}
         onChange={setTime}
         hourCycle={24}
+        data-success={isSuccess || undefined}
         className={`group flex flex-col gap-8 ${className ?? ''}`}
       >
         {({ isInvalid, isDisabled }) => (
           <DateFieldBody
-            {...{ label, labelInfo, description, errorMessage, isOptional, variant, size }}
+            {...{ label, labelInfo, description, errorMessage, isSuccess, successMessage, isOptional, variant, size }}
             chromeRef={chromeRef}
             endContent={
               props.isReadOnly ? null : (
                 <AriaButton
                   aria-label={t('timePicker.choose')}
-                  className="hit-area flex shrink-0 cursor-default items-center rounded-4 outline-none data-focus-visible:focus-ring data-disabled:cursor-not-allowed"
+                  className={`${fieldButton} data-disabled:cursor-not-allowed`}
                 >
                   <Clock aria-hidden />
                 </AriaButton>
               )
             }
-            fieldRadius="rounded-(--shape-time-field-field)"
+            fieldRadius="rounded-[calc(var(--shape-time-field-field)*var(--field-scale,1))]"
             isRequired={props.isRequired}
             isInvalid={isInvalid}
             isDisabled={isDisabled}

@@ -1,8 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Kbd } from '../Kbd/Kbd';
 import { SearchField } from './SearchField';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
-const kbd = <kbd className="rounded-4 bg-tertiary px-4 text-c2 text-secondary">⌘K</kbd>;
+const kbd = (
+  <Kbd>
+    <Kbd.Abbr title="Command">⌘</Kbd.Abbr>
+    <Kbd.Content>K</Kbd.Content>
+  </Kbd>
+);
 
 const meta = {
   title: 'Forms/Search Field',
@@ -51,6 +57,25 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+export const EqualEdgesInteraction: Story = {
+  ...Sizes,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    // The magnifier and Clear are as far from the side of the field as from its top and bottom.
+    for (const input of within(canvasElement).getAllByRole('searchbox')) {
+      const field = input.parentElement!;
+      const box = field.getBoundingClientRect();
+      const icon = field.querySelector('svg')!.getBoundingClientRect();
+      const clear = within(field).getByRole('button');
+      await waitFor(() => expect(clear.getBoundingClientRect().width).toBe(clear.offsetWidth)); // the pop has ended
+      const button = clear.getBoundingClientRect();
+      await expect(icon.left - box.left).toBeCloseTo(icon.top - box.top, 0);
+      await expect(box.right - button.right).toBeCloseTo(button.top - box.top, 0);
+      await expect(box.bottom - button.bottom).toBeCloseTo(button.top - box.top, 0);
+    }
+  },
 };
 
 export const SearchFieldInteraction: Story = {

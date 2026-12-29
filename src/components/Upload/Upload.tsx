@@ -140,7 +140,7 @@ export function Dropzone({
         <>
           <span
             aria-hidden
-            className={`flex shrink-0 items-center justify-center rounded-full ${compact ? 'size-36 [&>svg]:size-18' : 'size-48 [&>svg]:size-24'} ${isDisabled ? 'bg-secondary text-icon-disabled' : `${isDropTarget ? 'bg-primary' : isInvalid ? 'bg-status-danger-subtle' : 'bg-accent-subtle'} ${isInvalid && !isDropTarget ? 'text-icon-status-danger' : 'text-icon-accent'}`}`}
+            className={`flex shrink-0 items-center justify-center rounded-full ${compact ? 'size-36 [&>svg]:size-18' : 'size-48 [&>svg]:size-24'} ${isDisabled ? 'bg-secondary text-icon-disabled' : `${isDropTarget ? 'bg-primary' : isInvalid ? 'bg-field-danger' : 'bg-accent-subtle'} ${isInvalid && !isDropTarget ? 'text-icon-status-danger' : 'text-icon-accent'}`}`}
           >
             <CloudArrowUp />
           </span>
@@ -196,10 +196,10 @@ export function FileItem({ file, size = 'md', onCancel, onRetry, onRemove }: Fil
   const error = file.status === 'error';
   return (
     <div
-      className={`flex items-center rounded-(--shape-file-item-container) border ${sm ? 'gap-8 p-8' : 'gap-12 py-12 pr-8 pl-12'} ${error ? 'border-status-danger bg-status-danger-subtle' : 'border-secondary bg-primary'}`}
+      className={`flex items-center rounded-(--shape-file-item-container) border bg-primary ${sm ? 'gap-8 p-8' : 'gap-12 py-12 pr-8 pl-12'} ${error ? 'border-status-danger' : 'border-secondary'}`}
     >
       <span
-        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-(--shape-file-item-preview) text-icon-secondary ${sm ? 'size-28 [&>svg]:size-16' : 'size-40 [&>svg]:size-20'} ${error ? 'bg-primary' : 'bg-fill-secondary'}`}
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-(--shape-file-item-preview) text-icon-secondary ${sm ? 'size-28 [&>svg]:size-16' : 'size-40 [&>svg]:size-20'} bg-fill-secondary`}
       >
         {file.previewSrc ? (
           <img src={file.previewSrc} alt="" className="size-full object-cover" />
@@ -316,7 +316,7 @@ export function PictureCard({
       )}
       {error && (
         <>
-          <span aria-hidden className="absolute inset-0 bg-status-danger-subtle opacity-90" />
+          <span aria-hidden className="absolute inset-0 bg-primary opacity-90" />
           <Warning aria-hidden className="relative size-20 text-icon-status-danger" />
           {onRetry ? (
             <AriaButton

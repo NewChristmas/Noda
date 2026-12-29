@@ -4,12 +4,15 @@ import {
   ColorFieldStateContext,
   type ColorFieldProps as AriaColorFieldProps,
 } from 'react-aria-components';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { Input, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ColorSwatch } from '../ColorSwatch/ColorSwatch';
 
-export interface ColorFieldProps extends Omit<AriaColorFieldProps, 'children' | 'className' | 'style'> {
+export interface ColorFieldProps
+  extends Omit<AriaColorFieldProps, 'children' | 'className' | 'style'>,
+    FieldSuccessProps {
   /** Figma "Label". */
   label?: ReactNode;
   /** Tooltip content for the label's info icon. */
@@ -36,11 +39,16 @@ const swatchBox = { sm: '', md: 'size-20!', lg: '' } as const;
 export function ColorFieldSwatch({ size = 'md' }: { size?: InputSize }) {
   const color = useContext(ColorFieldStateContext)?.colorValue;
   return color ? (
-    <ColorSwatch shape="square" size={swatchSizes[size]} color={color} className={swatchBox[size]} />
+    <ColorSwatch
+      shape="square"
+      size={swatchSizes[size]}
+      color={color}
+      className={`ms-(--edge-swatch) ${swatchBox[size]}`}
+    />
   ) : (
     <span
       aria-hidden
-      className={`relative block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-fill-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
+      className={`relative ms-(--edge-swatch) block shrink-0 rounded-(--shape-color-swatch-container-sm) bg-fill-tertiary after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-strong/80 ${size === 'sm' ? 'size-16' : size === 'md' ? 'size-20' : 'size-24'}`}
     />
   );
 }
@@ -50,6 +58,8 @@ export function ColorField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   placeholder = '#RRGGBB',
   variant = 'outline',
@@ -59,7 +69,11 @@ export function ColorField({
   ...props
 }: ColorFieldProps) {
   return (
-    <AriaColorField {...props} className={`group flex w-200 flex-col gap-8 ${className ?? ''}`}>
+    <AriaColorField
+      {...props}
+      data-success={isSuccess || undefined}
+      className={`group flex w-200 flex-col gap-8 ${className ?? ''}`}
+    >
       {label && (
         <Label
           size={size === 'sm' ? 'sm' : 'md'}
@@ -75,12 +89,11 @@ export function ColorField({
         size={size}
         placeholder={placeholder}
         startContent={startContent === undefined ? <ColorFieldSwatch size={size} /> : startContent}
-        className={variant === 'underlined' ? undefined : 'rounded-(--shape-color-field-field)!'}
+        className={
+          variant === 'underlined' ? undefined : 'rounded-[calc(var(--shape-color-field-field)*var(--field-scale,1))]!'
+        }
       />
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
     </AriaColorField>
   );
 }

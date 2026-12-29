@@ -75,3 +75,42 @@ export const CustomItems: Story = {
     </Pagination>
   ),
 };
+
+/** The current-page fill stays on its number while the content above grows, and slides only when the page changes. */
+export const MarkStaysOnItemInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function MarkStaysOnItem() {
+    const [rows, setRows] = useState(1);
+    return (
+      <div className="flex flex-col items-start gap-8">
+        <button type="button" className="h-24" onClick={() => setRows(9)}>
+          Load rows
+        </button>
+        {Array.from({ length: rows }, (_, i) => (
+          <p key={i}>Row {i + 1}</p>
+        ))}
+        <Pagination pageCount={5} defaultPage={2} />
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const current = () => canvas.getByRole('button', { current: 'page' });
+    const moving = () =>
+      current()
+        .getAnimations({ subtree: true })
+        .filter((a) => !(a instanceof CSSTransition));
+    const offset = () => {
+      const item = current().getBoundingClientRect();
+      const mark = current().querySelector('[aria-hidden]')!.getBoundingClientRect();
+      return Math.abs(mark.top - item.top);
+    };
+    const before = current().getBoundingClientRect().top;
+    await userEvent.click(canvas.getByRole('button', { name: 'Load rows' }));
+    await expect(current().getBoundingClientRect().top).toBeGreaterThan(before + 50);
+    await expect(moving()).toHaveLength(0);
+    await expect(offset()).toBeLessThan(2);
+    await userEvent.click(canvas.getByRole('button', { name: /4/ }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await expect(moving()).toHaveLength(1);
+    await expect(offset()).toBeLessThan(2);
+  },
+};

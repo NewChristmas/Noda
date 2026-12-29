@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { HelperText } from '../HelperText/HelperText';
 import { Input } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { TextField, type TextFieldProps } from './TextField';
@@ -40,6 +39,7 @@ const states: TextFieldProps[] = [
   {},
   { description: 'First name, then last name.', isRequired: true },
   { isInvalid: true, errorMessage: 'Enter your full name.' },
+  { isSuccess: true, successMessage: 'The name matches the card.', defaultValue: 'Aleksey Kolesnikov' },
   { isDisabled: true, defaultValue: 'Aleksey Kolesnikov', description: 'The bank has confirmed this name.' },
   { startContent: search, endContent: search, label: 'Bank', defaultValue: 'Perfect Bank' },
 ];
@@ -76,12 +76,21 @@ export const LabelAndHelperText: Story = {
       </Label>
       <Label isOptional>Promo code</Label>
       <TextField label="Email" isRequired isOptional />
-      <TextField label="Username" defaultValue="aleksey.k" description="Letters, digits and dots." />
-      <HelperText type="success" size="sm">
-        This username is free.
-      </HelperText>
+      <TextField label="Nickname" description="Letters, digits and dots." />
+      <TextField label="Password" type="password" isInvalid errorMessage="Add at least 2 more characters." />
+      <TextField label="Username" defaultValue="aleksey.k" isSuccess successMessage="This username is available." />
     </div>
   ),
+};
+
+/** A value the app has checked: a green border and a message with a check mark. */
+export const Success: Story = {
+  args: {
+    label: 'Username',
+    defaultValue: 'aleksey.k',
+    isSuccess: true,
+    successMessage: 'This username is available.',
+  },
 };
 
 export const StandaloneInput: Story = {

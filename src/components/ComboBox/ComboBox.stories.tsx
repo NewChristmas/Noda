@@ -137,6 +137,45 @@ export const Controlled: Story = {
   },
 };
 
+/** With text in the field, Clear takes the place of the toggle, and a press on the field opens the whole list. */
+export const ClearInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultSelectedKey: 'harbour' },
+  render: (args) => <ComboBox {...args}>{options}</ComboBox>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('combobox', { name: 'Recipient bank' });
+    await expect(canvas.queryByRole('button', { name: /^Show options/ })).toBeNull();
+    await userEvent.click(input);
+    const list = within(await screen.findByRole('listbox'));
+    await expect(list.getAllByRole('option')).toHaveLength(5);
+    await userEvent.click(list.getByRole('option', { name: 'Oak Street Bank' }));
+    await expect(input).toHaveValue('Oak Street Bank');
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
+    await expect(input).toHaveValue('');
+    await expect(input).toHaveFocus();
+    // The list opens again for another choice.
+    await screen.findByRole('listbox');
+    await userEvent.keyboard('{Escape}');
+    await expect(await canvas.findByRole('button', { name: /^Show options/ })).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Clear' })).toBeNull();
+  },
+};
+
+/** Nothing can be cleared in these, so the toggle stays. */
+export const ToggleStays: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-16">
+      <ComboBox {...args} label="Without Clear" showClear={false} defaultSelectedKey="harbour">
+        {options}
+      </ComboBox>
+      <ComboBox {...args} label="Disabled" isDisabled defaultSelectedKey="harbour">
+        {options}
+      </ComboBox>
+    </div>
+  ),
+};
+
 export const ComboBoxInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onSelectionChange: fn() },

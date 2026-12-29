@@ -10,7 +10,8 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
 import { CaretDown } from 'lucevias';
-import { HelperText, type HelperTextProps } from '../HelperText/HelperText';
+import { FieldMessages, type FieldSuccessProps } from '../HelperText/FieldMessages';
+import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { ListBox, ListBoxItem } from '../ListBox/ListBox';
@@ -26,9 +27,10 @@ import { localNames } from '../../utils/localNames';
 
 export interface PhoneFieldProps
   extends Omit<
-    AriaTextFieldProps,
-    'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'
-  > {
+      AriaTextFieldProps,
+      'children' | 'className' | 'value' | 'defaultValue' | 'onChange' | 'type' | 'inputMode'
+    >,
+    FieldSuccessProps {
   label?: ReactNode;
   labelInfo?: ReactNode;
   description?: ReactNode;
@@ -53,9 +55,15 @@ export interface PhoneFieldProps
   className?: string;
 }
 
-const sizes: Record<InputSize, string> = { sm: 'h-32 text-p2', md: 'h-40 text-p2', lg: 'h-48 text-p1' };
+const sizes: Record<InputSize, string> = {
+  sm: '[--field-scale:0.75] h-32 text-p2',
+  md: 'h-40 text-p2',
+  lg: 'h-48 text-p1',
+};
+// The flag is as far from the start as from the top and the bottom.
+const flagEdge: Record<InputSize, string> = { sm: 'ps-7', md: 'ps-9', lg: 'ps-13' };
 const chip =
-  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 pl-12 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent';
+  'flex shrink-0 cursor-default items-center gap-4 border-r border-primary bg-secondary pr-8 text-primary outline-none transition-colors duration-(--duration-fast) data-hovered:bg-tertiary data-pressed:bg-tertiary data-focus-visible:focus-ring-inset group-data-disabled:bg-state-disabled group-data-disabled:text-disabled group-data-readonly:border-secondary group-data-readonly:not-group-data-disabled:bg-transparent';
 
 /**
  * Figma Phone Field: Input Group with `_Country Select` (flag, dial code, caret) in the start slot. The country list opens in a
@@ -68,6 +76,8 @@ export function PhoneField({
   labelInfo,
   description,
   errorMessage,
+  isSuccess,
+  successMessage,
   isOptional,
   variant = 'outline',
   size = 'md',
@@ -151,6 +161,7 @@ export function PhoneField({
       onChange={type}
       type="tel"
       autoComplete="tel-national"
+      data-success={isSuccess || undefined}
       className={`group flex flex-col gap-8 ${className ?? ''}`}
     >
       {label && (
@@ -169,7 +180,7 @@ export function PhoneField({
           fieldBase,
           'gap-0! items-stretch overflow-hidden',
           sizes[size],
-          variant !== 'underlined' && 'rounded-(--shape-input-group-field)',
+          variant !== 'underlined' && 'rounded-[calc(var(--shape-input-group-field)*var(--field-scale,1))]',
           fieldVariants[variant],
         )}
       >
@@ -182,7 +193,7 @@ export function PhoneField({
           aria-expanded={open}
           isDisabled={props.isDisabled || props.isReadOnly}
           onPress={() => setOpen(true)}
-          className={chip}
+          className={`${chip} ${variant === 'underlined' ? 'ps-12' : flagEdge[size]}`}
         >
           <Flag name={country.flag} size={size === 'sm' ? 16 : 20} />
           <span className="tabular-nums">+{country.dial}</span>
@@ -190,10 +201,7 @@ export function PhoneField({
         </AriaButton>
         <Input ref={input} placeholder={placeholder ?? country.mask} className={`${fieldText} px-12 tabular-nums`} />
       </Group>
-      {description && <HelperText size="sm">{description}</HelperText>}
-      <HelperText type="error" size="sm">
-        {errorMessage}
-      </HelperText>
+      <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />
       {desktop ? (
         <PopoverSurface
           triggerRef={group}
