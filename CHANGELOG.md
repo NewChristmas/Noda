@@ -1,5 +1,77 @@
 # noda-ui
 
+## 0.9.0
+
+### Minor Changes
+
+- a92e5d0: Line Chart and Area Chart: `minMax` marks the lowest and the highest point with their values, and `referenceLine` draws a dashed line with a name, such as a budget. The labels stay inside the chart on a phone. Screen readers hear the same values after the name of the chart; `Chart` takes such a text as `description`.
+- fccebc5: Sankey Chart Card: flows and targets react to the pointer, not only sources, and the header shows the value of what is highlighted. A press keeps the highlight until the next press or Escape. `formatValue` writes these values, and `active` also takes the id of a target.
+  
+  Chart Tooltip stands out from the chart: a lighter surface in the dark theme and a stronger shadow in both.
+  
+  KPI, Balance Card and Sparkline draw smooth lines, and the area of a KPI fades to nothing at the bottom, as in Area Chart. In a row of KPI cards the trends stand on one line.
+  
+  **What to do in your projects**
+  - If you use `onActiveChange` of Sankey Chart Card, expect the id of a target too.
+  - `defaultActive` of Sankey Chart Card now stays highlighted until a press or Escape, not until the first hover.
+- 646dffe: Distribution Bar is new: one total split into parts, with a legend. `maxValue` leaves the rest of a budget empty, and `legend` shows a list with amounts, a short line or nothing.
+- Every field has a success state: `isSuccess` gives it a green border and `successMessage` shows a confirmation with a check mark in place of the description. An error wins over it.
+- 70337b8: Windows high contrast mode: buttons, fields, switches, sliders, menus, cards and charts are now visible in it. The selected item is marked with the system highlight color, and keyboard focus has a 2 px outline. Nothing changes in the usual light and dark themes.
+- Small controls are easier to press: the pressable zone of every button, checkbox, slider and close button is at least 24 px, and up to 44 px high on a phone. The look stays the same, except for slightly wider gaps between the small swatches of Color Swatch Picker and the small stars of Rating. The new class `hit-area` does the same for your own controls.
+- 9bd2362: Selected rows that are next to each other share one fill in lists with multiple selection: List Box, Select, Inline Select, Filter Bar, Transfer, List View and Tree. Select the row between two groups and they join smoothly; clear it and they part again. A selected row under the pointer keeps its fill and adds the hover color on top, instead of getting fainter.
+- 7f41f36: Kanban: with `scrollColumns` long columns scroll inside themselves and fade at the edges, while the header and the add button stay in view. Give the board a height with `className`. An empty column now has the same space under the dashed block as at its sides, and tinted columns have 12 px at the bottom (was 8).
+- Text at 200 % and page zoom at 400 %: fields, dates, lists and confirmations grow with the text instead of cutting it. Action Bar, the footer of Table, Widget and Command wrap when there is not enough room. On very low screens Modal, Alert Dialog, Sheet and Drawer scroll as a whole, so their buttons can always be reached.
+- cd46ffa: `Notification.Anchor` puts a dot or a count on the outline of its child: on the edge of a round avatar instead of the empty corner next to it, and slightly inside the corner of a square one. A long label such as `99+` grows away from the child. The shape is found by itself; `shape` sets it for other round elements.
+- 646dffe: Number Pad is new: digits, a decimal separator and delete for typing an amount on a phone. Amount Input takes `inputMode="none"`, so the system keyboard stays closed above it.
+- 1221ee0: Fields: `isReadOnly` now looks the same everywhere and differs from `isDisabled`: a quiet border, no fill, the value in its usual colour, and no carets, steppers, Clear or calendar button. Select, Cascader and Native Select got the prop. They stay focusable, and Select and Native Select are sent with the form. Checkbox, Radio, Switch and their card versions have the read-only look too.
+  
+  Time Picker: a read-only field could still be changed from its popover, now it can't. Rich Text Editor hides the toolbar while it is read-only. Select and Input OTP: the value of a disabled field is grey, as in the other fields.
+- fa844ca: Responsive Dialog: `desktop="drawer"` shows details on the right on a desktop and in a Sheet at the bottom on a phone, with the same markup. The default stays `modal`.
+- a8a01e7: Separator: pass a word (“or”), a button (“Show more”) or a group of buttons as `children`, and it sits on the line. `align="start"` moves it to the start.
+  
+  Separator: horizontal lines were drawn in the text color whatever the `variant`. Now each variant has its own, lighter color.
+  
+  Section: `footer` adds a row under a line at the bottom, for “Cancel” and “Save” or for a button that opens the whole list.
+  
+  Progress Circle: `icon` shows an icon in the center, in place of the value text.
+
+### Patch Changes
+
+- 8db8581: Accordion, Disclosure, Chat Tool and Trace no longer load a part of the animation library to compute one curve. They open and close exactly as before.
+- ba318a5: `lucevias` is updated to 0.8.1, where `ArrowLeft` points left and `ArrowRight` points right: in older versions the two were drawn the other way round. The components look the same. If your app swapped these two icons to get the right direction, update `lucevias` to 0.8.1 and remove the swap. `CaretCircleUp`, `CaretCircleRight`, `ArrowElbowUpLeft` and `ArrowElbowLeft` are corrected there too.
+- b14de9a: - Popover, Menu, Select, Date Picker, Color Picker and every other popup have no border in the dark theme. The menus of Rich Text Editor, the popup of Map, the panel of Floating TOC, the inline panel of Emoji Picker and the list of a select Cell have none in the light theme either.
+  - Slider Field: `ticks` stand across the middle of the field, clear of the label and the value. The field no longer grows by 20 px with them.
+  - Emoji Picker: the trigger has the corners of Icon Button.
+  - Color Slider and Color Area: the thumb has no dark outline, only a white ring with a soft shadow. Its keyboard focus ring is the usual one.
+  - Tabs: a long list fades at the edge that has more tabs and shows no scrollbar. A tab pressed while half hidden comes into view.
+  - Popover, Hover Card and Tooltip: the arrow grows out of the surface in a smooth curve and has a round tip.
+  - Tabs: in the underline variant the hover highlight has smaller corners (8 px), and the tabs stand 4 px apart (was 8), so the highlight lies next to its neighbour and is as wide as the line of the selected tab.
+- cd46ffa: Empty State stands in the middle of a wider container, so "Nothing found" in Command and List Box is centered. Chip keeps the width of its content in a grid or a column, with the label in the middle. The narrow list of Data Grid uses the whole row: values at the end of the line on a phone, columns side by side from 480 px, and the checkbox next to the title.
+- 96d3be3: Chat Message and Chat Attachment: the user bubble, the thumbnail and the file card now share one corner radius (16 px in the default shape), and the bubble's tail corner is softer (8 px, was 4 px). The other shape modes match in the same way.
+- cb3638f: Modal, Sheet, Drawer and Responsive Dialog: screen readers now read the `description` of the header together with the title when the dialog opens.
+- cb3638f: Rich Text Editor: the command menu on `/` now works inside a Modal, Sheet or Drawer. Before, it opened under the dialog and could not be pressed, and Escape closed the dialog together with the menu. It also scrolls to the command chosen with the arrow keys and closes when the focus moves out of the editor.
+- 21e653b: Form: the error summary now lists every field. With a real click or Enter it showed only the last one. A line repeats the message of the field itself, a group of radios or checkboxes takes one line, and the link lands on Select, Date Picker and other composite fields too. Errors from the server (`validationErrors`) and `validationBehavior="aria"` get the summary as well, and resetting the form clears it. The submit button no longer needs a second click when a fixed error goes away and moves it from under the pointer.
+- 1efd6fc: Holo Card: TypeScript now knows `HoloCard.Shine`, `HoloCard.Pattern` and `HoloCard.Inset`. They worked, but were missing from the types of the package.
+- 19cb471: Hover Card no longer scrolls inside: it shows all of its content and opens on the other side when there is no room. Only on a screen up to 400 px high it still scrolls.
+  
+  Fields: an icon or a button at the side is now as far from the side as from the top and the bottom, in every size. This moves the icons of Search Field, Text Field, Select, Combo Box, Autocomplete, Cascader, Native Select, Date Picker, Time Picker, Input Group, Phone Field, Color Field and Color Picker by a few pixels. Clear, the caret and the calendar have a pressable area almost as high as the field.
+  
+  The smallest fields (`size="sm"`) are no longer pills: their corners are 12 px in the default shape mode.
+  
+  Combo Box: while the field has text, Clear takes the place of the list toggle. The list opens by typing, by the arrow keys or by a press on the field. After Clear the focus stays in the field and the list opens for another choice.
+  
+  Upload: a file with an error keeps its red border and text, without the red fill.
+  
+  Fields with an error: the red fill of the `filled` variant is much weaker, above all in the dark theme.
+- 8db8581: Smaller downloads: the icons inside the components now come with the package and only in the weights they are drawn in, not in all six. A form with a few fields is about 20% lighter, and the whole library about 150 KB (gzip). Nothing looks different, and icons you import from `lucevias` yourself work as before.
+- 068e05b: Navbar: the focus ring is no longer cut off. The title with a menu on mobile shows the whole ring, and links and sections of the desktop bar draw it inside, because they are as tall as the bar.
+- 646dffe: Passcode: holding the delete key erases one digit after another. A hardware keyboard no longer types into it from behind an open dialog or with Ctrl, Alt or Cmd held.
+- 7f47964: Scroll Shadow and scrolling Kanban columns: the fade appears when the content grows without a scroll or a resize.
+- 7f41f36: Pagination, Tabs, Segmented Control, Section Nav and Navbar: the mark of the current item slides only from one item to another. It no longer flies across the page while the page scrolls or the content above it loads.
+- c190714: The text in the smallest fields (`size="sm"`) is 12 px instead of 14, so it no longer looks too large for a field 32 px high.
+- 7f41f36: Timeline: icons in the markers are bolder, 2 px larger and have more contrast with their circle in both themes.
+- 7f41f36: Map: the label of a zone stands at the center of its area, also when one side of the outline has many points.
+
 ## 0.8.0
 
 ### Minor Changes
