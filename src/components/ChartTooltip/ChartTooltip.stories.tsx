@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { seriesColor } from '../Chart/Chart';
 import { ChartTooltip } from './ChartTooltip';
 
-const rub = (v: number) => `${new Intl.NumberFormat('ru-RU').format(v)} ₽`;
+const usd = (v: number) => `$${new Intl.NumberFormat('en-US').format(v)}`;
 const rows = [
   { name: 'Spending', value: 68400, color: seriesColor(0) },
   { name: 'Income', value: 52100, color: seriesColor(1) },
@@ -12,7 +12,7 @@ const rows = [
 const meta = {
   title: 'Charts/Chart Tooltip',
   component: ChartTooltip,
-  args: { active: true, label: 'September 2026', payload: rows, formatter: rub as never },
+  args: { active: true, label: 'September 2026', payload: rows, formatter: usd as never },
   argTypes: { payload: { control: 'object' }, formatter: { control: false }, labelFormatter: { control: false } },
 } satisfies Meta<typeof ChartTooltip>;
 export default meta;

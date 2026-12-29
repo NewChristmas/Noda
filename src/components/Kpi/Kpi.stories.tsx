@@ -5,8 +5,15 @@ import { Link } from '../Link/Link';
 import { TrendChip } from '../TrendChip/TrendChip';
 import { Kpi, KpiGroup, type KpiChart, type KpiStatus } from './Kpi';
 
-const series = [20, 26, 22, 30, 28, 36, 32, 40, 38, 46, 42, 50];
-const rub = { style: 'currency', currency: 'RUB' } as const;
+const series = [20, 23, 29, 31, 28, 27, 33, 40, 43, 41, 44, 50];
+// Every status with a line that goes the same way as its trend.
+const byStatus: Record<KpiStatus, number[]> = {
+  neutral: series,
+  success: [18, 19, 24, 30, 33, 32, 35, 41, 46, 47, 46, 50],
+  warning: [38, 36, 34, 35, 38, 41, 43, 44, 43, 41, 40, 39],
+  danger: [50, 48, 42, 40, 43, 44, 38, 31, 28, 29, 25, 20],
+};
+const usd = { style: 'currency', currency: 'USD' } as const;
 
 const meta = {
   title: 'Data Display/KPI',
@@ -17,8 +24,8 @@ const meta = {
     status: 'neutral',
     title: 'Total spending',
     value: 128450.5,
-    locale: 'ru-RU',
-    formatOptions: rub,
+    locale: 'en-US',
+    formatOptions: usd,
     minimumFractionDigits: 2,
     chartData: series,
     progressValue: 60,
@@ -67,6 +74,7 @@ export const Statuses: Story = {
           key={status}
           {...args}
           chart="area"
+          chartData={byStatus[status]}
           status={status}
           trend={
             <TrendChip trend={(['up', 'up', 'neutral', 'down'] as const)[i]} size="sm">
@@ -107,8 +115,8 @@ const group = [
     key="Total spending"
     title="Total spending"
     value={128450.5}
-    locale="ru-RU"
-    formatOptions={rub}
+    locale="en-US"
+    formatOptions={usd}
     minimumFractionDigits={2}
     chart="sparkline"
     chartData={series}
@@ -123,8 +131,8 @@ const group = [
     key="Cashback"
     title="Cashback"
     value={4210}
-    locale="ru-RU"
-    formatOptions={rub}
+    locale="en-US"
+    formatOptions={usd}
     minimumFractionDigits={2}
     chart="sparkline"
     chartData={series}
@@ -139,10 +147,10 @@ const group = [
     key="Saved"
     title="Saved"
     value={15}
-    locale="ru-RU"
+    locale="en-US"
     formatOptions={{ style: 'unit', unit: 'percent' }}
     chart="sparkline"
-    chartData={series}
+    chartData={byStatus.danger}
     trend={
       <TrendChip trend="down" size="sm">
         3.3%

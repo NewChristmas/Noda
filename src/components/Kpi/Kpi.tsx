@@ -1,4 +1,5 @@
 import { createContext, use, useId, Children, type HTMLAttributes, type ReactNode } from 'react';
+import { smoothPath } from '../../utils/smoothPath';
 import { useTight } from '../../utils/useTight';
 import { NumberValue, type NumberValueProps } from '../NumberValue/NumberValue';
 
@@ -48,12 +49,7 @@ export interface KpiProps
 function path(data: number[], w: number, h: number) {
   const min = Math.min(...data),
     span = Math.max(...data) - min || 1;
-  return data
-    .map(
-      (v, i) =>
-        `${i ? 'L' : 'M'}${((i / (data.length - 1)) * w).toFixed(1)} ${(h - 1 - ((v - min) / span) * (h - 2)).toFixed(1)}`,
-    )
-    .join(' ');
+  return smoothPath(data.map((v, i) => [(i / (data.length - 1)) * w, h - 1 - ((v - min) / span) * (h - 2)] as const));
 }
 
 /** The chart is decoration: the numbers and the trend text carry the meaning. */
@@ -69,6 +65,7 @@ function Chart({
   status: KpiStatus;
 }) {
   const tone = tones[status];
+  const fill = useId();
   if (chart === 'progress')
     return (
       <div aria-hidden className="h-4 w-full overflow-hidden rounded-(--shape-kpi-progress) bg-fill-secondary">
@@ -81,16 +78,26 @@ function Chart({
   if (data.length < 2) return null;
   const area = chart === 'area';
   const [w, h] = area ? [240, 44] : [60, 28];
+  const line = path(data, w, h);
   return (
     <svg
       aria-hidden
       viewBox={`0 0 ${w} ${h}`}
       preserveAspectRatio="none"
-      className={`${tone.text} ${area ? 'h-44 w-full' : 'ml-auto h-28 w-60 max-w-full shrink-0'}`}
+      className={`overflow-visible ${tone.text} ${area ? 'h-44 w-full' : 'ml-auto h-28 w-60 max-w-full shrink-0'}`}
     >
-      {area && <path d={`${path(data, w, h)} L${w} ${h} L0 ${h} Z`} fill="currentColor" opacity=".16" />}
+      {area && (
+        <>
+          {/* The same fill as in Area Chart: 24% at the top, nothing at the bottom. */}
+          <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="currentColor" stopOpacity=".24" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          </linearGradient>
+          <path d={`${line}L${w} ${h}L0 ${h}Z`} fill={`url(#${fill})`} />
+        </>
+      )}
       <path
-        d={path(data, w, h)}
+        d={line}
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
@@ -155,7 +162,8 @@ export function Kpi({
         <Chart chart={chart} data={chartData ?? []} progress={progressValue} status={status} />
       )}
       {(trend || period) && (
-        <div className="flex items-center gap-8 text-p3 text-secondary">
+        // At the bottom, so that the trends of a row of cards stand on one line.
+        <div className="mt-auto flex items-center gap-8 text-p3 text-secondary">
           {trend}
           {period}
         </div>
