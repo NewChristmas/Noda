@@ -1,6 +1,6 @@
 /** Building blocks of the Agenda: events, day and month cells, the header and the current-time line. */
 import type { ReactNode } from 'react';
-import { Heading, ToggleButton, useLocale } from 'react-aria-components';
+import { Button as AriaButton, Heading, ToggleButton, useLocale } from 'react-aria-components';
 import { type CalendarDate, DateFormatter } from '@internationalized/date';
 import { CaretLeft, CaretRight, Plus } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
@@ -69,6 +69,33 @@ export function AgendaEvent({
       </span>
       {editable && <span aria-hidden data-agenda-resize className="absolute inset-x-0 bottom-0 h-8 cursor-ns-resize" />}
     </ToggleButton>
+  );
+}
+
+/**
+ * Opens the menu that moves an event without dragging. Only for screen readers: the keyboard has Alt + arrows, so it is not a
+ * tab stop. `style` puts it where the event is, or the grid would scroll to its first hour.
+ */
+export function AgendaMoveButton({
+  event,
+  onPress,
+  style,
+}: {
+  event: AgendaEventData;
+  onPress: () => void;
+  style?: React.CSSProperties;
+}) {
+  const t = useMessages();
+  return (
+    <AriaButton
+      data-agenda-move={event.id}
+      aria-label={t('agenda.move', { title: event.title })}
+      aria-haspopup="menu"
+      excludeFromTabOrder
+      onPress={onPress}
+      style={style}
+      className="sr-only"
+    />
   );
 }
 

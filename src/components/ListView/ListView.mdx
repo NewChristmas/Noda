@@ -56,7 +56,7 @@ import { ListView } from './ListView';
 
 </Section>
 
-<Section title="Reorder" description="`onReorder` adds a grip to every row. Drag the grip: the row lifts (103 %, shadow), the rows it passes make way on a short spring, and on release it settles into place with a small overshoot. From the keyboard, focus a row and press Alt + Up or Alt + Down; a screen reader hears the new position. Move the row in your data inside `onReorder`.">
+<Section title="Reorder" description="`onReorder` adds a grip to every row. Drag the grip: the row lifts (103 %, shadow), the rows it passes make way on a short spring, and on release it settles into place with a small overshoot. A press on the grip without a drag opens a menu: Move up, Move down, Move to top, Move to bottom. From the keyboard, focus a row and press Alt + Up or Alt + Down. A screen reader hears the new position. Move the row in your data inside `onReorder`.">
 
 <Frame of={Stories.Reorderable} />
 
@@ -141,6 +141,7 @@ It needs an `aria-label` that names the row.
   ['Shift + ↓', 'Extends the selection down'],
   ['→', 'Moves focus into the row action'],
   ['Alt + ↑ / ↓', 'Moves the focused row up or down (with `onReorder`)'],
+  ['Enter / Space', 'On the grip: opens the menu that moves the row'],
   ['Enter / Space', 'On the pin button: pins or unpins the row; the focus goes with it'],
 ]} />
 
@@ -152,6 +153,7 @@ It needs an `aria-label` that names the row.
 - The checkbox or radio is part of the row and out of the tab order.
 - The row action needs a label such as “More actions for Documents”.
 - The pin button is named after its row, “Pin Documents”, from `textValue`, and a status line says “Pinned” or “Unpinned”.
+- The grip is a button named after its row, “Move Documents”, from `textValue`. A screen reader on a phone can’t drag, so its menu is the way to move a row there; the status line says “Moved to position 2 of 5”.
 - Give the list an `aria-label`.
 
 </Section>

@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
 import { useMessages } from '../LocaleProvider/useMessages';
+import { MoveMenu } from '../Menu/MoveMenu';
 import { cx } from '../../utils/cx';
 import { I18nProvider, useLocale } from 'react-aria-components';
 import {
@@ -41,7 +42,9 @@ import {
   AgendaCurrentTime,
   AgendaMonthCell,
   AgendaHeader,
+  AgendaMoveButton,
 } from './AgendaParts';
+import { moveActions, resizeEvent, shiftEvent } from './agendaMoves';
 
 export type { AgendaEventData } from './agendaModel';
 export {
@@ -81,7 +84,7 @@ export interface AgendaProps {
   startHour?: number;
   /** Delete or Backspace on a focused event. The consumer removes it from `events`. */
   onEventDelete?: (id: string) => void;
-  /** Alt + arrows on a focused event: moved by `slotMinutes` (Up / Down) or a day (Left / Right); Alt + Shift + Up / Down resizes the end. Receives the changed event; `events` stays the source of truth. */
+  /** Alt + arrows on a focused event: moved by `slotMinutes` (Up / Down) or a day (Left / Right); Alt + Shift + Up / Down resizes the end. A screen reader also finds a "Move" button with the same steps next to each event. Receives the changed event; `events` stays the source of truth. */
   onEventChange?: (event: AgendaEventData) => void;
   /** Step of keyboard and pointer moves and resizes, in minutes. Default 15. Pointer drag (move within and across days, resize by the bottom edge) is on whenever `onEventChange` is set. */
   slotMinutes?: number;
@@ -163,6 +166,43 @@ export function Agenda({
     );
   });
 
+  /** A move by a step, from the keyboard or the menu. */
+  const change = (next: AgendaEventData) => {
+    onEventChange?.(next);
+    setStatus(
+      `${label(next, hm, t)}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
+    );
+  };
+
+  // One menu for all events: it stands next to the one being moved, wherever that is by now.
+  const [movingId, setMovingId] = useState<string | null>(null);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+  const moving = events.find((e) => e.id === movingId);
+  const find = (attribute: string, id: string) =>
+    rootRef.current?.querySelector<HTMLElement>(`[${attribute}="${CSS.escape(id)}"]`) ?? null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `find` only reads a ref.
+  const movingRef = useMemo(
+    () => ({
+      get current() {
+        return movingId === null ? null : find('data-agenda-event', movingId);
+      },
+    }),
+    [movingId],
+  );
+  const steps = moving ? moveActions(moving, slotMinutes, t) : [];
+  const moveButton = (e: AgendaEventData, style?: React.CSSProperties) =>
+    onEventChange && (
+      <AgendaMoveButton
+        event={e}
+        style={style}
+        onPress={() => {
+          setStatus('');
+          setMovingId(e.id);
+          setMenuOpen(true);
+        }}
+      />
+    );
+
   const onKeyDown = (ev: KeyboardEvent<HTMLElement>) => {
     const active = document.activeElement as HTMLElement;
     const id = active?.dataset.agendaEvent;
@@ -177,22 +217,14 @@ export function Agenda({
       ev.preventDefault();
       const vertical = ev.key === 'ArrowUp' || ev.key === 'ArrowDown';
       const sign = ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' ? -1 : 1;
-      let next: AgendaEventData | null = null;
-      if (vertical && isTimed(e)) {
-        const m = { minutes: sign * slotMinutes };
-        const end = (e.end as CalendarDateTime).add(m);
-        if (ev.shiftKey)
-          next = end.compare((e.start as CalendarDateTime).add({ minutes: slotMinutes })) >= 0 ? { ...e, end } : null;
-        else next = { ...e, start: (e.start as CalendarDateTime).add(m), end };
-      } else if (!vertical) {
-        next = { ...e, start: e.start.add({ days: sign }), end: e.end.add({ days: sign }) };
-      }
+      const next = !vertical
+        ? shiftEvent(e, { days: sign })
+        : ev.shiftKey
+          ? resizeEvent(e, sign * slotMinutes, slotMinutes)
+          : shiftEvent(e, { minutes: sign * slotMinutes });
       if (next) {
         refocus.current = e.id;
-        onEventChange(next);
-        setStatus(
-          `${next.title}, ${label(next, hm, t).replace(`${next.title}, `, '')}, ${new DateFormatter(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(toCalendarDate(next.start).toDate('UTC'))}`,
-        );
+        change(next);
       }
       return;
     }
@@ -216,6 +248,7 @@ export function Agenda({
   // Pointer drag: move (within a day and across days) or resize by the bottom edge. Snaps to `slotMinutes`; commits through onEventChange on release, Escape cancels.
   // shortcut: no auto-scroll while dragging past the edge of the visible hours, add if long drags are needed.
   const onGridPointerDown = (ev: React.PointerEvent<HTMLDivElement>) => {
+    if ((ev.target as HTMLElement).closest('[data-agenda-move]')) return;
     const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-agenda-event]');
     const e = events.find((x) => x.id === btn?.dataset.agendaEvent);
     if (!btn && onEventCreate && ev.button === 0 && colsRef.current?.contains(ev.target as Node))
@@ -372,7 +405,8 @@ export function Agenda({
         onKeyDown={onKeyDown}
         className={`flex w-full flex-col overflow-hidden rounded-(--shape-agenda-container) border border-secondary bg-primary text-primary ${className}`}
       >
-        <span role="status" aria-live="polite" className="sr-only">
+        {/* An open menu hides the page from screen readers, all but what has `data-live-announcer`. */}
+        <span role="status" aria-live="polite" data-live-announcer className="sr-only">
           {status}
         </span>
         <AgendaHeader
@@ -433,6 +467,7 @@ export function Agenda({
                           style={{ gridColumn: `${idx[0] + 2} / span ${idx.length}`, gridRow: row + 1 }}
                         >
                           <AgendaAllDayEvent event={e} isSelected={sel(e)} onChange={pick(e.id)} className="w-full" />
+                          {moveButton(e)}
                         </li>
                       );
                     })}
@@ -495,6 +530,7 @@ export function Agenda({
                                   width: `calc(${100 / of}% - 6px)`,
                                 }}
                               />
+                              {moveButton(e, { top, left: `${(lane / of) * 100}%` })}
                             </li>
                           );
                         },
@@ -585,6 +621,7 @@ export function Agenda({
                           ) : (
                             <AgendaAllDayEvent event={e} isSelected={sel(e)} onChange={pick(e.id)} className="w-full" />
                           )}
+                          {moveButton(e)}
                         </li>
                       ))}
                     </AgendaMonthCell>
@@ -593,6 +630,28 @@ export function Agenda({
               </div>
             ))}
           </div>
+        )}
+        {moving && (
+          <MoveMenu
+            label={t('agenda.move', { title: moving.title })}
+            triggerRef={movingRef}
+            isOpen={isMenuOpen}
+            onOpenChange={setMenuOpen}
+            // An event that moved to another day has a new button.
+            returnFocusTo={() => (movingId === null ? null : find('data-agenda-move', movingId))}
+            keepOpen
+            focusFirst
+            items={steps}
+            onAction={(id) => {
+              const next = steps.find((s) => s.id === id)?.next;
+              // Not disabled: an item that turns off under the focus would drop it.
+              if (!next) return setStatus(t('agenda.shortest'));
+              change(next);
+              // Follow an event out of the visible days, or its button would be gone for a screen reader.
+              const shown = view === 'month' ? weeks.flat() : visible;
+              if (!shown.some((d) => covers(next, d))) setDate(toCalendarDate(next.start));
+            }}
+          />
         )}
       </section>
     </I18nProvider>
