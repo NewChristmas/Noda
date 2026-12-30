@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { GridFour, ListBullets } from 'lucevias';
@@ -42,6 +43,25 @@ export const PlaygroundInteraction: Story = {
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight}');
     await expect(c.getByRole('radio', { name: 'Week' })).toBeChecked();
+  },
+};
+
+/** `value` and `onChange`, as in any radio group, work like `selectedKey`. */
+export const ValueInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function Render() {
+    const [value, setValue] = useState('week');
+    return (
+      <SegmentedControl aria-label="Period" value={value} onChange={setValue}>
+        <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+        <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+      </SegmentedControl>
+    );
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('radio', { name: 'Week' })).toBeChecked();
+    await userEvent.click(canvas.getByRole('radio', { name: 'Day' }));
+    await expect(canvas.getByRole('radio', { name: 'Day' })).toBeChecked();
   },
 };
 
