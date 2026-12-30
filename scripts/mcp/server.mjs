@@ -1,27 +1,46 @@
 #!/usr/bin/env node
 /**
- * `npx noda-ui mcp`: gives an AI assistant the components, props, examples, icons and tokens of the installed version.
- * It only reads the files next to it: no network, no writes. `scripts/mcp.mjs` bundles it into `dist/mcp.js`.
+ * The commands of the package: `npx noda-ui add` (`add.mjs`) and `npx noda-ui mcp`.
+ * `mcp` gives an AI assistant the components, props, examples, icons and tokens of the installed version.
+ * It only reads the files next to it: no network, no writes. `scripts/mcp.mjs` bundles both into `dist/mcp.js`.
  */
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
+import { add } from './add.mjs';
 import { loadDocs } from './docs.mjs';
 
-const usage = `Usage: npx noda-ui mcp
+const usage = `Usage: npx noda-ui <command>
 
-Starts the MCP server of Noda UI, for an AI assistant. To connect it to Claude Code:
-  claude mcp add noda -- npx -y noda-ui mcp
+  add <screen…>   Puts the code of ready-made screens into your project. Without a name it lists them.
+  mcp             Starts the MCP server of Noda UI, for an AI assistant. To connect it to Claude Code:
+                  claude mcp add noda -- npx -y noda-ui mcp
+
 More: https://nodaui.com/docs/installation/`;
 
-const [command] = process.argv.slice(2);
-if (command !== 'mcp') {
+const [command, ...args] = process.argv.slice(2);
+if (command !== 'mcp' && command !== 'add') {
   const isHelp = !command || command === 'help' || command === '--help' || command === '-h';
   (isHelp ? console.log : console.error)(isHelp ? usage : `Unknown command: ${command}\n\n${usage}`);
   process.exit(isHelp ? 0 : 1);
 }
 
 const docs = loadDocs(import.meta.dirname);
+
+if (command === 'add') {
+  try {
+    // `scripts/mcp.mjs` writes the names of the screens in when it bundles this file.
+    await add(args, {
+      version: docs.version,
+      screens: __SCREENS__,
+      entryOf: (folder) => docs.findComponent(folder)?.entry ?? 'noda-ui',
+    });
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+  process.exit(0);
+}
 
 const instructions = `Documentation of noda-ui ${docs.version}, a React design system with ${docs.count} components.
 Before writing UI: search_components to find what fits, then get_component for each one you use. It has the exact import, every prop and working examples.

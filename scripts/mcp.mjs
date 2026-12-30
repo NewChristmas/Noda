@@ -1,20 +1,26 @@
 /**
- * Bundles the MCP server into one file, `dist/mcp.js`. Its libraries go inside: apps that install noda-ui for the
+ * Bundles the commands of the package (`add` and the MCP server) into one file, `dist/mcp.js`. Its libraries go inside: apps that install noda-ui for the
  * components should not download them. Runs after `scripts/ai-docs.mjs`, whose files the server reads.
  */
 import { chmodSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { isBuiltin } from 'node:module';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { build } from 'vite';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = resolve(root, 'dist');
+/** Ready-made screens `npx noda-ui add` can fetch; `parts` comes along with them. */
+const screens = globSync('src/patterns/screens/*.tsx', { cwd: root })
+  .map((file) => basename(file, '.tsx'))
+  .filter((name) => name !== 'parts')
+  .sort();
 
 const [{ modules, imports }] = (
   await build({
     configFile: false,
     root,
     logLevel: 'warn',
+    define: { __SCREENS__: JSON.stringify(screens) },
     ssr: { noExternal: true },
     build: {
       ssr: resolve(root, 'scripts/mcp/server.mjs'),

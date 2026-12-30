@@ -273,6 +273,16 @@ The layout classes in the examples (`flex items-end gap-12`) need the [Tailwind 
 
 Props use the names from the Figma "Figma property → Code" tables (`Variant=primary, Size=md` → `variant="primary" size="md"`). Code may offer more than Figma, never less.
 
+### Ready-made screens
+
+Sign-in, settings, budgets and other [screens](https://nodaui.com/docs/components) are made of Noda components. One command puts the code of a screen into your project, and from there it is yours to change:
+
+```bash
+npx noda-ui add appearance
+```
+
+The screens go to `src/screens` (`--dir` picks another folder), together with `parts.tsx`, which they share. Files you already have stay as they are; `--overwrite` replaces them. Without a name, the command lists the screens. The layout needs the [Tailwind setup](#with-tailwind). The code comes from this repository on GitHub, from the version of `noda-ui` you use.
+
 ### MCP server
 
 Noda has its own [MCP](https://modelcontextprotocol.io) server. With it, an AI assistant such as Claude Code, Cursor or GitHub Copilot looks things up in Noda while it writes your UI, so it takes components, props and icons that exist instead of guessing.
