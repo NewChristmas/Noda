@@ -416,6 +416,7 @@ export {
   type DataGridPagination,
 } from './components/DataGrid/DataGrid';
 export { downloadCsv, toCsv } from './components/DataGrid/csv';
+export { orderColumns } from './components/DataGrid/columnOrder';
 export { Tree, type TreeProps, type TreeItemProps, type TreeSize } from './components/Tree/Tree';
 export {
   Timeline,

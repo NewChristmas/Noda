@@ -1,11 +1,13 @@
 import { useState, type ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 import type { SortDescriptor } from 'react-aria-components';
-import { DownloadSimple, ShareNetwork, Trash } from 'lucevias';
+import { DownloadSimple, EyeSlash, ShareNetwork, Trash } from 'lucevias';
 import { Avatar } from '../Avatar/Avatar';
 import { Badge, type BadgeColor } from '../Badge/Badge';
 import { Button } from '../Button/Button';
+import { MenuItem } from '../Menu/Menu';
 import { SearchField } from '../SearchField/SearchField';
 import { DataGrid, type DataGridColumn, type DataGridRow } from './DataGrid';
 import { downloadCsv } from './csv';
@@ -573,5 +575,171 @@ export const NarrowList: Story = {
       );
       expect(ends[0]).toBe(ends[1]);
     });
+  },
+};
+
+const movableColumns: DataGridColumn<Payment>[] = columns.map((c) => ({ ...c, allowsReordering: c.id !== 'merchant' }));
+
+/** `allowsReordering`: drag a header, press Alt + ← / → on it, or use its menu. The first column keeps its place. `onColumnOrderChange` gives the new order. */
+export const Reordering: Story = {
+  args: { columns: movableColumns, selectionMode: 'none' },
+  render: (args) => {
+    const [order, setOrder] = useState(['merchant', 'status', 'category', 'amount', 'date']);
+    const [sort, setSort] = useState<SortDescriptor>({ column: 'amount', direction: 'descending' });
+    const rows = [...payments].sort((a, b) => (a.amount - b.amount) * (sort.direction === 'descending' ? -1 : 1));
+    return (
+      <PaymentGrid
+        {...args}
+        rows={rows}
+        sortDescriptor={sort}
+        onSortChange={(next) => {
+          args.onSortChange?.(next);
+          setSort(next);
+        }}
+        columnOrder={order}
+        onColumnOrderChange={(next) => {
+          args.onColumnOrderChange?.(next);
+          setOrder(next);
+        }}
+      />
+    );
+  },
+};
+
+/** `menu` adds your own items to the menu of a header. */
+export const HeaderMenu: Story = {
+  args: { selectionMode: 'none' },
+  render: (args) => {
+    const [hidden, setHidden] = useState<string[]>([]);
+    const cols = movableColumns.map((c) => ({
+      ...c,
+      menu: c.id !== 'merchant' && (
+        <MenuItem startContent={<EyeSlash />} onAction={() => setHidden((ids) => [...ids, c.id])}>
+          Hide column
+        </MenuItem>
+      ),
+    }));
+    return <PaymentGrid {...args} columns={cols.filter((c) => !hidden.includes(c.id))} />;
+  },
+};
+
+/** Test-only: the open menu of a header, for axe. */
+export const HeaderMenuOpen: Story = {
+  ...HeaderMenu,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Amount: column options' }));
+    await opened('menu');
+  },
+};
+
+const headers = (root: HTMLElement) =>
+  within(root)
+    .getAllByRole('columnheader')
+    .map((el) => el.dataset.column);
+const cells = (root: HTMLElement, row: RegExp) =>
+  within(within(root).getByRole('row', { name: row }))
+    .getAllByRole('gridcell')
+    .map((el) => el.textContent);
+
+/** Test-only: Alt + arrows move the focused column, the focus goes with it, and the cells follow the header. */
+export const ReorderingKeyboardInteraction: Story = {
+  ...Reordering,
+  args: { ...Reordering.args, onColumnOrderChange: fn(), onSortChange: fn() },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, canvasElement, args }) => {
+    // The button in the header is not a part of the column's name.
+    const amount = () => canvas.getByRole('columnheader', { name: 'Amount' });
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowUp}');
+    for (let i = 0; i < 12 && document.activeElement !== amount(); i++) await userEvent.keyboard('{ArrowRight}');
+    await expect(amount()).toHaveFocus();
+
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    await expect(args.onColumnOrderChange).toHaveBeenLastCalledWith([
+      'merchant',
+      'status',
+      'amount',
+      'category',
+      'date',
+    ]);
+    await waitFor(() => expect(headers(canvasElement)).toEqual(['merchant', 'status', 'amount', 'category', 'date']));
+    await expect(cells(canvasElement, /Uber/)).toEqual(['Pending', '$24.10', 'Transport', 'Nov 808:10']);
+    await expect(canvas.getByRole('status')).toHaveTextContent('Amount moved to position 3 of 5');
+    await waitFor(() => expect(amount()).toHaveFocus());
+
+    // The first column keeps its place, so nothing goes past it.
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    await waitFor(() => expect(headers(canvasElement)[1]).toBe('amount'));
+    await waitFor(() => expect(amount()).toHaveFocus());
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    await expect(args.onColumnOrderChange).toHaveBeenCalledTimes(2);
+
+    // Enter on the header still sorts, and the arrow goes on to the button of the menu.
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onSortChange).toHaveBeenLastCalledWith({ column: 'amount', direction: 'ascending' });
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('button', { name: 'Amount: column options' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await opened('menu');
+    await expect(screen.getByRole('menuitemradio', { name: 'Sort ascending' })).toBeChecked();
+    await expect(screen.getByRole('menuitem', { name: 'Move left' })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Move to end' }));
+    await waitFor(() => expect(headers(canvasElement)).toEqual(['merchant', 'status', 'category', 'date', 'amount']));
+    await waitFor(() => expect(amount()).toHaveFocus());
+  },
+};
+
+/** Test-only: dragging a header moves the column and does not sort; Escape and a cancelled pointer put it back. */
+export const ReorderingDragInteraction: Story = {
+  ...Reordering,
+  args: { ...Reordering.args, onColumnOrderChange: fn(), onSortChange: fn() },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, canvasElement, args }) => {
+    // While a column is dragged the table takes no pointer events, so nothing under the pointer lights up.
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    const head = (name: string) => canvas.getByRole('columnheader', { name });
+    const at = (name: string, part: number) => {
+      const { left, top, width, height } = head(name).getBoundingClientRect();
+      return { clientX: left + width * part, clientY: top + height / 2 };
+    };
+    const grab = (name: string) => user.pointer([{ keys: '[MouseLeft>]', target: head(name), coords: at(name, 0.5) }]);
+    const drag = (coords: { clientX: number; clientY: number }) => user.pointer([{ target: head('Date'), coords }]);
+    const drop = () => user.pointer([{ keys: '[/MouseLeft]', target: head('Date') }]);
+    const initial = ['merchant', 'status', 'category', 'amount', 'date'];
+
+    // Not yet past the middle of the neighbour: nothing moves.
+    await grab('Amount');
+    await drag(at('Date', 0.3));
+    await user.pointer([{ keys: '[/MouseLeft]', target: head('Date'), coords: at('Date', 0.3) }]);
+    await expect(args.onColumnOrderChange).not.toHaveBeenCalled();
+
+    await grab('Amount');
+    await drag(at('Date', 0.7));
+    await user.keyboard('{Escape}');
+    await drop();
+    await expect(args.onColumnOrderChange).not.toHaveBeenCalled();
+
+    await grab('Amount');
+    await drag(at('Date', 0.7));
+    head('Date').dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1 }));
+    await drop();
+    await expect(headers(canvasElement)).toEqual(initial);
+
+    // Over the fixed column it lands right after it.
+    await grab('Amount');
+    await drag(at('Merchant', 0.2));
+    await user.pointer([{ keys: '[/MouseLeft]', target: head('Merchant'), coords: at('Merchant', 0.2) }]);
+    await waitFor(() => expect(headers(canvasElement)).toEqual(['merchant', 'amount', 'status', 'category', 'date']));
+    await expect(args.onColumnOrderChange).toHaveBeenCalledTimes(1);
+    await expect(args.onSortChange).not.toHaveBeenCalled();
+
+    // The fixed column can't be dragged, and a plain press still sorts.
+    await grab('Merchant');
+    await drag(at('Date', 0.7));
+    await user.pointer([{ keys: '[/MouseLeft]', target: head('Date'), coords: at('Date', 0.7) }]);
+    await expect(args.onColumnOrderChange).toHaveBeenCalledTimes(1);
+    await user.click(canvas.getByText('Amount'));
+    await expect(args.onSortChange).toHaveBeenCalledTimes(1);
   },
 };

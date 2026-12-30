@@ -246,8 +246,9 @@ export function ListView<T extends object>({
   // biome-ignore lint/correctness/useExhaustiveDependencies: `orderWith` reads refs, the DOM and `pinned`, which is listed.
   const openMenu = useCallback(
     (key: Key, e: PressEvent) => {
-      // Letting go of a dragged row is a press too.
-      if (hasDragged.current && !isWithoutPointer(e)) return;
+      // Letting go of a dragged row is a press too. It can come up to 80 ms after the finger lifts, when the next drag
+      // has already begun.
+      if ((hasDragged.current || dragRef.current) && !isWithoutPointer(e)) return;
       const rows = orderWith(key);
       grip.current = e.target;
       setMessage(''); // The next move may end at the same place, and an unchanged text is not read again.
