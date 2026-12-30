@@ -103,7 +103,7 @@ Variant → `variant`, Layout → `layout`, Status → `status`, Attachments →
 
 <Section title="Queue and tokens" description="Follow-ups and inline chips.">
 
-`PromptInput.Queue` lists follow-ups above the composer. Each `PromptInput.Queue.Item` has a handle (drag it with the pointer, or use Alt + ↑ / ↓), the prompt and edit and remove actions. `PromptInput.Token` is an inline `mention`, `command` or `file` chip.
+`PromptInput.Queue` lists follow-ups above the composer. Each `PromptInput.Queue.Item` has a handle (drag it, press it for a menu with Move up and Move down, or use Alt + ↑ / ↓), the prompt and edit and remove actions. `PromptInput.Token` is an inline `mention`, `command` or `file` chip.
 
 <Frame of={Stories.WithQueue} />
 
@@ -133,6 +133,7 @@ Variant → `variant`, Layout → `layout`, Status → `status`, Attachments →
   ['Shift + Enter', 'New line'],
   ['Tab', 'Moves through the text area, toolbar and send button'],
   ['Alt + ↑ / ↓', 'Reorders a queued prompt (`onMove`)'],
+  ['Enter / Space', 'On the handle: opens the menu that moves the prompt'],
 ]} />
 
 </Section>
@@ -145,7 +146,7 @@ Variant → `variant`, Layout → `layout`, Status → `status`, Attachments →
 | Send | Button `aria-label="Send"`, `"Stop generating"` while streaming, `"Retry"` on error |
 | Busy | `aria-busy` on the shell while `submitted` |
 | Error | Footer text in a polite live region |
-| Queue | List with an item handle; reorder by dragging it or with Alt + ↑ / ↓ (`onMove`) |
+| Queue | List. The handle of an item is a button named after the prompt, “Move …”, with a menu; a status line says the new position |
 
 </Section>
 
