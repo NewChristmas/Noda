@@ -183,6 +183,28 @@ export function SocialSignIn({ action }: { action: 'signIn' | 'signUp' }) {
   );
 }
 
+/** A large icon above the title of a screen that asks for something. */
+export const IconBadge = ({ children }: { children: ReactNode }) => (
+  <span
+    aria-hidden
+    className="flex size-96 items-center justify-center rounded-full bg-accent-subtle text-accent [&_svg]:size-48"
+  >
+    {children}
+  </span>
+);
+
+/** Short facts that answer “why?” and “what happens to it?”, before the person has to ask. */
+export const Reasons = ({ children }: { children: ReactNode }) => (
+  <ul className="m-0 flex list-none flex-col gap-16 p-0">{children}</ul>
+);
+
+export const Reason = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
+  <li className="flex items-start gap-12 text-p1 [&_svg]:size-20 [&_svg]:shrink-0 [&_svg]:translate-y-2 [&_svg]:text-icon-secondary">
+    {icon}
+    <span>{children}</span>
+  </li>
+);
+
 /** The icon at the start of a row. */
 export const RowIcon = ({ children }: { children: ReactNode }) => <Avatar icon={children} size={40} />;
 

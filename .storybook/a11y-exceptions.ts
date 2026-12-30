@@ -38,4 +38,6 @@ export const exceptions: Record<string, string[]> = {
   'patterns-10-error-pages': ['role-img-alt'],
   'patterns-11-budgets-and-bills': ['role-img-alt'],
   'patterns-12-shared-money': ['role-img-alt'],
+  'patterns-13-account-states': ['role-img-alt'],
+  'patterns-14-requests-and-sheets': ['role-img-alt'],
 };
