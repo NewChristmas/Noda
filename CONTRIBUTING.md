@@ -188,7 +188,7 @@ npm run test:firefox -- src/components/Sheet
 
 The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. A story that needs a finger in every browser takes `touchDrag` from `.storybook/touch.ts`: it sends made-up events, because only Chromium can construct `TouchEvent`. It does not replace the tests below.
 
-**Gestures** are tested with a real finger in `<Name>.touch.test.tsx`, on a phone-sized screen in Chromium. `npm test` runs them; alone: `npx vitest run --project touch`. The helpers in `.storybook/finger.ts` send touches through the browser, which then scrolls, cancels the pointer or clicks by itself:
+**Gestures** are tested with a real finger in `<Name>.touch.test.tsx`, on a phone-sized screen in Chromium. `npm test` runs them, one file at a time; alone: `npx vitest run --project touch --no-file-parallelism`. The helpers in `.storybook/finger.ts` send touches through the browser, which then scrolls, cancels the pointer or clicks by itself:
 
 ```tsx
 import { composeStories } from '@storybook/react-vite';
