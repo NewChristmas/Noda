@@ -30,6 +30,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "noda-ui": "./dist/mcp.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -81,7 +84,7 @@
     "test:webkit": "STORYBOOK_BROWSER=webkit vitest run --project storybook",
     "test:firefox": "STORYBOOK_BROWSER=firefox vitest run --project storybook",
     "test:watch": "vitest",
-    "build": "vite build && node scripts/server-entries.mjs && node scripts/tailwind-entry.mjs && tsc -p tsconfig.build.json && node scripts/clean-types.mjs && node scripts/ai-docs.mjs",
+    "build": "vite build && node scripts/server-entries.mjs && node scripts/tailwind-entry.mjs && tsc -p tsconfig.build.json && node scripts/clean-types.mjs && node scripts/ai-docs.mjs && node scripts/mcp.mjs",
     "changeset": "changeset",
     "release": "npm publish && git tag -a v$npm_package_version -m \"noda-ui $npm_package_version\" && git push origin v$npm_package_version",
     "test:visual": "playwright test",
@@ -136,6 +139,8 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@changesets/cli": "^3.0.3",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
@@ -166,6 +171,7 @@
     "typescript": "^7.1.2",
     "unified": "^11.0.5",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }

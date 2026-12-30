@@ -57,6 +57,8 @@ function checkDependencies(installed) {
   const declared = new Set([...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)]);
   const missing = new Set();
   for (const file of globSync('dist/**/*.{js,d.ts}', { cwd: installed })) {
+    // Bundled with its libraries, whose texts look like imports; `scripts/mcp.mjs` checks the real ones.
+    if (file === join('dist', 'mcp.js')) continue;
     const code = readFileSync(join(installed, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [, source] of code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["'`]([^."'`\s][^"'`\s]*)["'`]/g)) {
       const name = source.split('/', source.startsWith('@') ? 2 : 1).join('/');
@@ -100,6 +102,9 @@ async function plain(tarball) {
   step(`plain: ${files.join(', ')}`);
   await run(app, 'node', 'styles.mjs');
   step('plain: builds with styles.css and with tailwind.css');
+  await install(app, versions('@modelcontextprotocol/client'));
+  await run(app, 'node', 'mcp.mjs');
+  step('plain: the MCP server answers an assistant');
 
   await install(app, versions(...optional));
   // The types of MapLibre use the global `GeoJSON`, which TypeScript 6 and later load only when asked.

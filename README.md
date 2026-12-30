@@ -65,7 +65,7 @@ The full setup, with themes, Tailwind CSS and Next.js, is in [Installation](#ins
 - **Accessibility.** Keyboard and screen-reader support, focus management, and WCAG and APCA contrast on every docs page.
 - **Tested in three engines.** Every story is a test in Chromium, Safari and Firefox engines with accessibility checks, and every pull request compares its screenshots with the main branch.
 - **Ready for Next.js.** Components work in Server Components. [Next.js setup](#nextjs)
-- **Ready for AI assistants.** The package carries docs that an assistant can read. [AI assistants](#ai-assistants)
+- **Ready for AI assistants.** The package carries docs that an assistant can read, and an MCP server to search them. [AI assistants](#ai-assistants)
 
 Not sure which component to take? [Choosing a component](https://nodaui.com/docs/choosing) compares the similar ones.
 
@@ -275,7 +275,37 @@ Props use the names from the Figma "Figma property → Code" tables (`Variant=pr
 
 ### AI assistants
 
-The package brings documentation for AI assistants, generated from the code of the installed version: every component with its props, values and examples, plus all icon and token names. Point your assistant to it once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
+The package brings documentation for AI assistants, generated from the code of the installed version: every component with its props, values and examples, plus all icon and token names. There are two ways to give it to an assistant.
+
+**MCP server.** The assistant searches the components, reads the ones it needs and looks up icons and tokens by itself. The server is part of the package, so its answers match the installed version. It runs on your computer, only reads the files of the package and needs Node.js 20 or later.
+
+In Claude Code, run this in the project:
+
+```bash
+claude mcp add noda -- npx -y noda-ui mcp
+```
+
+In Cursor (`.cursor/mcp.json`) and other assistants with an `mcpServers` setting:
+
+```json
+{
+  "mcpServers": {
+    "noda": { "command": "npx", "args": ["-y", "noda-ui", "mcp"] }
+  }
+}
+```
+
+In VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "noda": { "command": "npx", "args": ["-y", "noda-ui", "mcp"] }
+  }
+}
+```
+
+**Files.** Without MCP, point the assistant to the same documentation once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
 
 ```md
 The UI is built with noda-ui. Before writing UI code, read
@@ -368,7 +398,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run test:dark` | The same story tests in the dark theme |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, compared with the ones recorded on your machine. The first run records them; add `-- -u` to record again |
-| `npm run build` | Library, types, `styles.css`, `tailwind.css` and the documentation for AI assistants in `dist/` |
+| `npm run build` | Library, types, `styles.css`, `tailwind.css`, the documentation for AI assistants and the MCP server in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
 
