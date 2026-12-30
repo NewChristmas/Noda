@@ -37,8 +37,8 @@ export default mergeConfig(
           },
         },
         // Gestures with a real finger on a phone screen. Only Chromium takes touches from a test.
-        // `npm test` runs them in a second pass, alone: next to busy story files a long press,
-        // a double tap or a pinch misses its timing on a 10-core Mac.
+        // `npm test` runs them in a second pass, one file at a time: next to other busy files a tap,
+        // a long press or a pinch misses its timing now and then.
         {
           extends: true,
           test: {

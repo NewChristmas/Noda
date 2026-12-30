@@ -6,7 +6,7 @@ import * as Stories from './DataGrid.stories';
 
 <Hero
   title="Data Grid"
-  description="An interactive table for large data: selection, sorting, resizing, pinned columns, expandable rows, inline editing and bulk actions."
+  description="An interactive table for large data: selection, sorting, resizing, moving and pinned columns, expandable rows, inline editing and bulk actions."
   status="stable"
   updated="November 2026"
   of={Stories.Preview}
@@ -78,6 +78,8 @@ Each column has an `id`, a `header` and a `cell` render function (Figma “Table
 | default | `sortDescriptor` and `onSortChange` with `allowsSorting` columns, `pagination`, `toolbar` |
 | pinned | `pinned="start"` on a column (with a `width`) |
 | resizing | `allowsResizing` on a column |
+| moving columns | `allowsReordering` on a column, `columnOrder`, `onColumnOrderChange` |
+| header menu | `menu` on a column; `allowsReordering` brings one by itself |
 | expandable | rows with `children`, `defaultExpandedKeys` |
 | editable | `editable` on a column, `onCellEdit` |
 | row action | `onRowAction` |
@@ -101,6 +103,26 @@ A `border/strong` line marks the edge. Pin only the identifying column; pinning 
 Drag it, or focus it and use the arrow keys.
 
 <Frame of={Stories.Resizing} />
+
+</Section>
+
+<Section title="Moving columns" level={3} description="Set `allowsReordering` on the columns people may move.">
+
+There are three ways: drag the header, focus it and press Alt + ← or Alt + →, or choose “Move left”, “Move right”, “Move to start” or “Move to end” in its menu. A finger on a header scrolls the grid, so on a touch screen the menu moves the column.
+
+A column without `allowsReordering` keeps its place, and nothing goes past it. Leave it off the column that names the row. Pinned columns move among the pinned ones.
+
+The grid keeps the order itself. To save it, take the ids from `onColumnOrderChange` and give them back in `columnOrder`, or in `defaultColumnOrder` at the start. A column you add later appears next to its neighbour, so an old saved order still works. For a file with the columns in the same order, pass `orderColumns(columns, order)` to `downloadCsv`.
+
+<Frame of={Stories.Reordering} />
+
+</Section>
+
+<Section title="Header menu" level={3} description="A column that can be moved has a menu button in its header.">
+
+The button shows on hover and focus, and always on a touch screen. The menu holds sorting (with `allowsSorting`) and moving. Add your own items with `menu`: they come last. A column with `menu` gets the button even when it can’t be moved.
+
+<Frame of={Stories.HeaderMenu} />
 
 </Section>
 
@@ -154,7 +176,7 @@ While loading the grid shows skeleton rows and sets `aria-busy`.
 
 <Section title="Narrow screens" level={3} description="Set `listBelow` to switch to a list in a narrow container.">
 
-Below `listBelow` px (768 is a good start) every row becomes a List View item: the row-header column is the title, the other columns are label · value lines with the value at the end. When a row is 480 px or wider, the columns stand side by side, each label above its value. The checkbox lines up with the title. Selection, loading, the empty state and pagination still work; sorting, resizing, pinning and inline editing are table-only.
+Below `listBelow` px (768 is a good start) every row becomes a List View item: the row-header column is the title, the other columns are label · value lines with the value at the end. When a row is 480 px or wider, the columns stand side by side, each label above its value. The checkbox lines up with the title. Selection, loading, the empty state and pagination still work; the columns keep the order people gave them; sorting, resizing, moving, pinning and inline editing are table-only.
 
 <Frame of={Stories.NarrowList} />
 
@@ -174,6 +196,8 @@ Below `listBelow` px (768 is a good start) every row becomes a List View item: t
   ['Enter', 'Sorts by the focused column header; on a row, opens it (`onRowAction`)'],
   ['F2 / Enter', 'Edits an editable cell'],
   ['Esc', 'Cancels an edit'],
+  ['Alt + ← / →', 'On a header: moves the column (`allowsReordering`)'],
+  ['→', 'On a header with a menu: goes to the menu button, Enter opens it'],
   ['Arrow keys on a resize handle', 'Resize the column'],
 ]} />
 
@@ -183,7 +207,7 @@ Below `listBelow` px (768 is a good start) every row becomes a List View item: t
 
 - Sorted headers expose `aria-sort`; selected rows `aria-selected`; the toggle of an expandable row `aria-expanded`.
 - The grid sets `aria-busy` while loading.
-- The footer count is a polite live region.
+- The footer count is a polite live region. The new place of a moved column is announced: “Amount moved to position 3 of 5”.
 
 </Section>
 
