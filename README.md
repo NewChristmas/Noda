@@ -4,7 +4,7 @@
 
 An accessible React design system. Every component is built 1:1 from the [Noda UI Figma file](https://www.figma.com/community/file/1292109151617581485/noda-ui), free on Figma Community, with the same names, tokens and states, so design and code stay one system.
 
-**[Documentation](https://nodaui.com)** · **[Components](https://nodaui.com/docs/components)** · **[Installation](#installation)** · **[Figma](https://www.figma.com/community/file/1292109151617581485/noda-ui)** · **[Release notes](CHANGELOG.md)** · **[Icons](https://luceviasicons.com)**
+**[Documentation](https://nodaui.com)** · **[Components](https://nodaui.com/docs/components)** · **[Installation](#installation)** · **[MCP server](#mcp-server)** · **[Figma](https://www.figma.com/community/file/1292109151617581485/noda-ui)** · **[Release notes](CHANGELOG.md)** · **[Icons](https://luceviasicons.com)**
 
 ```bash
 npm install noda-ui lucevias
@@ -65,7 +65,7 @@ The full setup, with themes, Tailwind CSS and Next.js, is in [Installation](#ins
 - **Accessibility.** Keyboard and screen-reader support, focus management, and WCAG and APCA contrast on every docs page.
 - **Tested in three engines.** Every story is a test in Chromium, Safari and Firefox engines with accessibility checks, and every pull request compares its screenshots with the main branch.
 - **Ready for Next.js.** Components work in Server Components. [Next.js setup](#nextjs)
-- **Ready for AI assistants.** The package carries docs that an assistant can read. [AI assistants](#ai-assistants)
+- **MCP server for AI assistants.** Claude Code, Cursor and others search the components, props, icons and tokens of your version by themselves. [Connect it](#mcp-server)
 
 Not sure which component to take? [Choosing a component](https://nodaui.com/docs/choosing) compares the similar ones.
 
@@ -273,9 +273,60 @@ The layout classes in the examples (`flex items-end gap-12`) need the [Tailwind 
 
 Props use the names from the Figma "Figma property → Code" tables (`Variant=primary, Size=md` → `variant="primary" size="md"`). Code may offer more than Figma, never less.
 
-### AI assistants
+### MCP server
 
-The package brings documentation for AI assistants, generated from the code of the installed version: every component with its props, values and examples, plus all icon and token names. Point your assistant to it once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
+Noda has its own [MCP](https://modelcontextprotocol.io) server. With it, an AI assistant such as Claude Code, Cursor or GitHub Copilot looks things up in Noda while it writes your UI, so it takes components, props and icons that exist instead of guessing.
+
+**Connect it.** In Claude Code, run this in your project:
+
+```bash
+claude mcp add noda -- npx -y noda-ui mcp
+```
+
+In Cursor (`.cursor/mcp.json`) and other assistants with an `mcpServers` setting:
+
+```json
+{
+  "mcpServers": {
+    "noda": { "command": "npx", "args": ["-y", "noda-ui", "mcp"] }
+  }
+}
+```
+
+In VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "noda": { "command": "npx", "args": ["-y", "noda-ui", "mcp"] }
+  }
+}
+```
+
+**Ask as usual.** The assistant picks the tool by itself:
+
+- “Build a settings page with Noda: profile, notifications, theme.”
+- “Which Noda component should confirm deleting an account?”
+- “Replace this table with the Noda Data Grid and make the rows sortable.”
+
+**What the assistant can do with it**
+
+| Tool | What it gives |
+|---|---|
+| `search_components` | Components by name or by task: “confirm deleting” finds Alert Dialog |
+| `get_component` | One component in full: import, props with values and defaults, examples, when to use it, accessibility |
+| `search_icons` | Icon names, also by everyday words: “search” finds `MagnifyingGlass` |
+| `get_guide` | Setup, choosing between similar components, layout, patterns, and all design tokens |
+
+**Good to know**
+
+- The server comes with `noda-ui` from version 0.10.0 and needs Node.js 20 or later.
+- Its answers are generated from the code of the version in your project. After an update of `noda-ui`, restart the assistant.
+- It runs on your computer and only reads the files of the package: it sends nothing anywhere and doesn't change your project.
+
+### Docs for AI assistants without MCP
+
+The same documentation is in the package as files. Point the assistant to it once, in `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
 
 ```md
 The UI is built with noda-ui. Before writing UI code, read
@@ -368,7 +419,7 @@ This runs the documentation locally at <http://localhost:6006> while you work on
 | `npm test` | Story tests (every story renders and passes the automated accessibility checks) and unit tests |
 | `npm run test:dark` | The same story tests in the dark theme |
 | `npm run build-storybook && npm run test:visual` | Screenshots of every story, light and dark, compared with the ones recorded on your machine. The first run records them; add `-- -u` to record again |
-| `npm run build` | Library, types, `styles.css`, `tailwind.css` and the documentation for AI assistants in `dist/` |
+| `npm run build` | Library, types, `styles.css`, `tailwind.css`, the documentation for AI assistants and the MCP server in `dist/` |
 | `npm run tokens:check` | Prints a Figma snippet that lists tokens that differ from Figma |
 | `npx changeset` | Describe a change for the next release |
 

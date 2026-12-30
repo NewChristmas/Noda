@@ -38,6 +38,7 @@ Edit a component in `src/components/<Name>/`; Storybook reloads as you save.
 | `src/ChoosingComponent.mdx` | Which component to take when several look alike. Add a row when a new component has a close neighbour. |
 | `.storybook/` | Storybook config and the docs blocks (`Hero`, `Anatomy`, `TokenTable`…). |
 | `scripts/ai-docs.mjs` | Writes the documentation for AI assistants (`llms.txt`, a file per component, `components.json`) into `dist/`. |
+| `scripts/mcp/`, `scripts/mcp.mjs` | The MCP server (`npx noda-ui mcp`) that searches this documentation, and its build into `dist/mcp.js`. |
 | `package-tests/` | Two small apps that install the built package: without a framework and on Next.js. |
 | `visual/` | Screenshot tests of every story, light and dark. The screenshots themselves are not committed. |
 | `.changeset/` | One note per change, collected into the release notes. |
@@ -93,6 +94,8 @@ Rules:
 ### Documentation for AI assistants
 
 `npm run build` writes `dist/llms.txt`, `dist/llms/*.md` and `dist/components.json`. Nothing there is edited by hand: props and defaults come from the types, descriptions from the JSDoc, examples from the stories and advice from the docs page. So a good JSDoc line on every prop pays off twice. A story becomes an example when it uses only public exports and type-checks on its own. General rules for assistants are in `scripts/ai-docs/guide.md`.
+
+The MCP server reads the same files, so a new component is in it without any work. After a build, `npx @modelcontextprotocol/inspector node dist/mcp.js mcp` opens a page where you can call its tools. When people call an icon by a word that is not in its name, add the word to `iconNames` in `scripts/mcp/docs.mjs`.
 
 ## Styling
 
@@ -245,7 +248,7 @@ The **Visual** workflow takes a screenshot of every story, light and dark, and o
 
 The **Package** workflow checks what an app gets from npm. The `package` check installs the result of `npm pack` in two apps from `package-tests/`:
 
-- `plain`, without a framework: the types, both stylesheets, a render on the server, every path in `exports` and every library the built files import.
+- `plain`, without a framework: the types, both stylesheets, a render on the server, the MCP server, every path in `exports` and every library the built files import.
 - `next`, on Next.js with Server Components: a production build with Turbopack and with webpack.
 
 ```bash
