@@ -90,7 +90,8 @@ export const BudgetsInteraction: Story = {
     const slider = await screen.findByRole('slider', { name: 'Limit for a month' });
     slider.focus();
     await userEvent.keyboard('{ArrowRight>3/}');
-    await expect(screen.getByText('With this limit: $6 left.')).toBeVisible();
+    // The dialog may still be fading in.
+    await waitFor(() => expect(screen.getByText('With this limit: $6 left.')).toBeVisible());
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
     await gone();
     await expect(canvas.getByText('$224 of $230')).toBeVisible();

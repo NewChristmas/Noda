@@ -1,15 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { DeviceMobile, GearSix, Lock, UserFocus } from 'lucevias';
 import { Button } from '../../components/Button/Button';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
-import { AppScreen, SignUpProgress } from './parts';
-
-const Reason = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
-  <li className="flex items-start gap-12 text-p1 [&_svg]:size-20 [&_svg]:shrink-0 [&_svg]:translate-y-2 [&_svg]:text-icon-secondary">
-    {icon}
-    <span>{children}</span>
-  </li>
-);
+import { AppScreen, IconBadge, Reason, Reasons, SignUpProgress } from './parts';
 
 /** Asks before the system does: a “no” in the system window is hard to undo, a “not now” here is not. */
 export function FaceId({ onBack, onNext }: { onBack?: () => void; onNext?: () => void }) {
@@ -31,17 +24,17 @@ export function FaceId({ onBack, onNext }: { onBack?: () => void; onNext?: () =>
           title="Sign in with a glance"
           description="Face ID replaces the passcode when you sign in and pay."
           media={
-            <span className="flex size-96 items-center justify-center rounded-full bg-accent-subtle text-accent">
-              <UserFocus aria-hidden className="size-48" />
-            </span>
+            <IconBadge>
+              <UserFocus />
+            </IconBadge>
           }
           className="p-0!"
         />
-        <ul className="m-0 flex list-none flex-col gap-16 p-0">
+        <Reasons>
           <Reason icon={<DeviceMobile aria-hidden />}>Your face never leaves this phone</Reason>
           <Reason icon={<Lock aria-hidden />}>The passcode still works</Reason>
           <Reason icon={<GearSix aria-hidden />}>Turn it off any time in Settings</Reason>
-        </ul>
+        </Reasons>
       </div>
       <div className="flex flex-col gap-8">
         <Button size="lg" fullWidth isPending={isPending} onPress={turnOn}>
