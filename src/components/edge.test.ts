@@ -10,7 +10,7 @@ const withoutEdgeCases = `
 AmountInput AppLayout AudioPlayer Autocomplete Boreal Calendar Carousel Cascader ChainOfThought
 ChartTooltip ChatConversation ChatListView ChatLoader ChatMessageActions ChatSource ChatTool Checkpoint CloseButton
 CodeBlock ColorArea ColorField ColorPicker ColorSlider ColorSwatch ColorSwatchPicker ComboBox Command
-Confirmation Context ContextMenu CurrencySelect CursorFollow DataGrid DateField DatePicker
+Confirmation Context ContextMenu CurrencySelect CursorFollow DateField DatePicker
 DateRangeField Disclosure Drape Drawer Dropdown EmojiPicker EmojiReactionButton FileTree FloatingToc
 GlowFrame HoloCard HoverCard IconButton Image ImageViewer InlineCitation
 InlineSelect InputGroup Kbd Lacquer Link ListBox Lumen Map Markdown Marker
