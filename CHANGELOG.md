@@ -1,5 +1,24 @@
 # noda-ui
 
+## 0.11.0
+
+### Minor Changes
+
+- e3d6829: `npx noda-ui add appearance` puts the code of a ready-made screen into your project, with components imported from `noda-ui`. Without a name it lists the screens.
+- 4be6fbf: Data Grid: people can move columns. Set `allowsReordering` on a column, and it moves by dragging its header, with Alt + ← / → or from the new menu in the header. `onColumnOrderChange` gives the new order, `columnOrder` and `defaultColumnOrder` take it back, and `orderColumns` puts the columns of a CSV file in the same order.
+  
+  Data Grid: `menu` on a column adds your own items to the menu of its header, for example “Hide column”.
+  
+  Table: `Table.Column` takes `action`, a small button next to the text of the header.
+- 5944596: List View, Prompt Input and Agenda: things that are dragged can now be moved without dragging, also with a screen reader on a phone. A press on the grip of a List View row or of a queued prompt opens a menu with “Move up” and “Move down”. In Agenda a screen reader finds a “Move” button after each event, with steps of minutes, an hour or a day. The new place is announced, now also for queued prompts. In your tests, a query for an event by a part of its name may find this button too.
+- 48ef47d: The scrollbar of dialogs, sheets, popovers, menus, lists and the Sidebar now runs inside the padding, in its middle. It no longer makes the padding thicker, moves the content or reaches into a rounded corner. Scroll has a new prop `inset` for the same in your own cards: `<Scroll inset={16}>` around content with 16 px of padding.
+
+### Patch Changes
+
+- 62d5874: List View: dragging a row by its grip twice in quick succession no longer opens the menu of the grip.
+- 9cfdb2a: Prompt Input: dragging a queued prompt by its handle twice in quick succession no longer opens the menu of the handle.
+- d857227: Segmented Control: `value` and `defaultValue` select an item, the same as `selectedKey` and `defaultSelectedKey`. Before, they were ignored.
+
 ## 0.10.0
 
 ### Minor Changes
