@@ -163,6 +163,11 @@
       --scrollbar-side: calc((var(--scrollbar-inset) - min(var(--scrollbar-inset) / 2, 6px)) / 2);
       padding-inline-end: 0;
       scrollbar-gutter: stable;
+      /* Safari doesn't take the width below for its gutter, only for a bar. A bar with nothing to scroll shows no thumb. */
+      @supports (font: -apple-system-body) {
+        scrollbar-gutter: auto;
+        overflow-y: scroll;
+      }
       &::-webkit-scrollbar {
         width: var(--scrollbar-inset);
       }
