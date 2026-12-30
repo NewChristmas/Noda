@@ -66,8 +66,8 @@ export function SegmentedControl({
       <RadioGroup
         {...props}
         orientation="horizontal"
-        value={selectedKey}
-        defaultValue={defaultSelectedKey}
+        value={selectedKey === undefined ? props.value : selectedKey}
+        defaultValue={defaultSelectedKey ?? props.defaultValue}
         onChange={(v) => {
           props.onChange?.(v);
           onSelectionChange?.(v);

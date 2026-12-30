@@ -13,7 +13,9 @@ import {
   UsersThree,
 } from 'lucevias';
 import { AppLayout } from '../../components/AppLayout/AppLayout';
-import { Avatar } from '../../components/Avatar/Avatar';
+import { Avatar, type AvatarColor } from '../../components/Avatar/Avatar';
+import { BottomActionBar } from '../../components/BottomActionBar/BottomActionBar';
+import { Checkbox, type CheckboxProps } from '../../components/Checkbox/Checkbox';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { ListItem } from '../../components/ListItem/ListItem';
 import { Separator } from '../../components/Separator/Separator';
@@ -111,6 +113,11 @@ export function AppFrame({ children }: { children?: ReactNode }) {
   );
 }
 
+/** The main button of a tinted screen, under the thumb: it stays at the bottom while the content scrolls. */
+export function MainAction({ children }: { children: ReactNode }) {
+  return <BottomActionBar className="-mx-16 mt-auto -mb-24">{children}</BottomActionBar>;
+}
+
 const signUpSteps = ['Account', 'Phone number', 'Passcode', 'Face ID'];
 
 /** The top of a sign-up step: “Back” and where the person is. */
@@ -176,7 +183,8 @@ export function SocialSignIn({ action }: { action: 'signIn' | 'signUp' }) {
   );
 }
 
-const RowIcon = ({ children }: { children: ReactNode }) => <Avatar icon={children} size={40} />;
+/** The icon at the start of a row. */
+export const RowIcon = ({ children }: { children: ReactNode }) => <Avatar icon={children} size={40} />;
 
 /** A settings row that opens another screen. */
 export function LinkRow({
@@ -229,4 +237,61 @@ export function SwitchRow({
       </Switch>
     </li>
   );
+}
+
+/** A row to tick, with a value at the end. The row is as tall as a finger needs. */
+export function CheckRow({
+  title,
+  endContent,
+  ...props
+}: Omit<CheckboxProps, 'children' | 'className' | 'size'> & { title: string; endContent?: ReactNode }) {
+  return (
+    <li className="flex min-h-56 items-center gap-16 px-16 py-8">
+      <Checkbox {...props} className="min-w-0 flex-1 py-4">
+        {title}
+      </Checkbox>
+      {endContent && <span className="flex shrink-0 items-center gap-8 text-p2 tabular-nums">{endContent}</span>}
+    </li>
+  );
+}
+
+/** Dollars for a sentence or a row. Cents only when there are some, or when `cents` asks for them. */
+export const usd = (value: number, cents = !Number.isInteger(value)) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents ? 2 : 0 }).format(
+    value,
+  );
+
+/** Splits a sum by weights, to the cent. It rounds the running total, so the parts always add up to the sum. */
+export function shareOut(sum: number, weights: number[]) {
+  const cents = Math.round(sum * 100);
+  const all = weights.reduce((a, b) => a + b, 0);
+  let weight = 0;
+  let given = 0;
+  return weights.map((w) => {
+    weight += w;
+    const upTo = all ? Math.round((cents * weight) / all) : 0;
+    const part = upTo - given;
+    given = upTo;
+    return part / 100;
+  });
+}
+
+export type Person = 'me' | 'maria' | 'leo' | 'kim';
+
+/** The people who share the money. */
+export const people: Record<Person, { name: string; short: string; color: AvatarColor }> = {
+  me: { name: 'Aleksey Kolesnikov', short: 'You', color: 'blue' },
+  maria: { name: 'Maria Sokolova', short: 'Maria', color: 'orange' },
+  leo: { name: 'Leo Martin', short: 'Leo', color: 'teal' },
+  kim: { name: 'Kim Tran', short: 'Kim', color: 'purple' },
+};
+export const everyone = Object.keys(people) as Person[];
+
+export interface Expense {
+  id: string;
+  title: string;
+  date: string;
+  paidBy: Person;
+  /** What each person owes for it. */
+  shares: Partial<Record<Person, number>>;
 }
