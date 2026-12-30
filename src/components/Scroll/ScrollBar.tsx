@@ -6,13 +6,18 @@ export interface ScrollBarProps {
   orientation: 'vertical' | 'horizontal';
   /** Where the track starts, in px: a sticky header above a vertical bar. */
   start?: number;
+  /** The same at the other end. */
+  end?: number;
+  /** The padding of the content at this edge, in px: the bar runs down its middle. The thumb is half as wide, 6 px at most. */
+  inset?: number;
+  className?: string;
 }
 
 /**
  * Figma Scrollbar on top of a native scroller whose own bar is hidden: a 10 px track with a 6 px thumb.
- * Place it in a positioned box as large as the scroller. The content is watched through the scroller's first child.
+ * Place it in a positioned box as large as the scroller. The content is watched through the children of the scroller.
  */
-export function ScrollBar({ scroller, orientation, start = 0 }: ScrollBarProps) {
+export function ScrollBar({ scroller, orientation, start = 0, end = 0, inset, className = '' }: ScrollBarProps) {
   const grab = useRef<number | null>(null);
   const [thumb, setThumb] = useState<{ track: number; len: number; pos: number } | null>(null);
   const v = orientation === 'vertical';
@@ -25,20 +30,26 @@ export function ScrollBar({ scroller, orientation, start = 0 }: ScrollBarProps) 
         ? [el.scrollTop, el.clientHeight, el.scrollHeight]
         : [el.scrollLeft, el.clientWidth, el.scrollWidth];
       if (total <= view + 1) return setThumb(null);
-      const track = view - start;
+      const track = view - start - end;
       const len = Math.max(24, (view / total) * track);
       setThumb({ track, len, pos: (pos / (total - view)) * (track - len) });
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    const watch = () => {
+      for (const child of el.children) ro.observe(child);
+    };
+    watch();
+    const mo = new MutationObserver(watch);
+    mo.observe(el, { childList: true });
     el.addEventListener('scroll', measure, { passive: true });
     return () => {
       ro.disconnect();
+      mo.disconnect();
       el.removeEventListener('scroll', measure);
     };
-  }, [scroller, start, v]);
+  }, [scroller, start, end, v]);
 
   if (!thumb) return null;
 
@@ -56,9 +67,12 @@ export function ScrollBar({ scroller, orientation, start = 0 }: ScrollBarProps) 
     else el.scrollLeft = next;
   };
 
+  const side = inset === undefined ? undefined : (inset - Math.min(inset / 2, 6)) / 2;
   return (
     <div
       aria-hidden
+      // The bar lies over the scroller, not in it, so the wheel has to be passed on.
+      onWheel={(e) => scroller()?.scrollBy(v ? { top: e.deltaY } : { left: e.deltaX || e.deltaY })}
       onPointerDown={(e) => {
         const r = (e.target as HTMLElement).getBoundingClientRect();
         // Grab the thumb where it was hit; a click on the bare track centers the thumb on the pointer.
@@ -69,14 +83,14 @@ export function ScrollBar({ scroller, orientation, start = 0 }: ScrollBarProps) 
       onPointerMove={(e) => grab.current !== null && moveTo(e)}
       onPointerUp={() => (grab.current = null)}
       onPointerCancel={() => (grab.current = null)}
-      style={v ? { top: start, height: thumb.track } : { left: start, width: thumb.track }}
-      className={`group/bar absolute touch-none rounded-(--shape-scrollbar-container) transition-colors duration-(--duration-fast) ease-standard hover:bg-secondary motion-reduce:transition-none ${v ? 'inset-e-0 w-10' : 'bottom-0 h-10'}`}
+      style={v ? { top: start, height: thumb.track, width: inset } : { left: start, width: thumb.track, height: inset }}
+      className={`group/bar absolute z-sticky touch-none rounded-(--shape-scrollbar-container) transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none ${inset === undefined ? 'hover:bg-secondary' : 'pointer-coarse:pointer-events-none'} ${v ? 'inset-e-0 w-10' : 'bottom-0 h-10'} ${className}`}
     >
       <div
         style={
           v
-            ? { height: thumb.len, transform: `translateY(${thumb.pos}px)` }
-            : { width: thumb.len, transform: `translateX(${thumb.pos}px)` }
+            ? { height: thumb.len, insetInline: side, transform: `translateY(${thumb.pos}px)` }
+            : { width: thumb.len, insetBlock: side, transform: `translateX(${thumb.pos}px)` }
         }
         className={`absolute rounded-(--shape-scrollbar-thumb) bg-(--scrollbar-thumb,var(--background-color-strong)) transition-colors duration-(--duration-fast) group-hover/bar:bg-icon-tertiary motion-reduce:transition-none ${v ? 'top-0 inset-x-2' : 'left-0 inset-y-2'}`}
       />

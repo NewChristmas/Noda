@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useCallback, useRef, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger as PopoverTrigger,
@@ -10,6 +10,7 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components';
 import { CloseButton } from '../CloseButton/CloseButton';
+import { ScrollBar } from '../Scroll/ScrollBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
@@ -52,6 +53,8 @@ export function PopoverSurface({
   children,
   ...props
 }: PopoverSurfaceProps) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const getScroller = useCallback(() => scroller.current, []);
   const arrow = showArrow ?? placement !== 'none';
   return (
     <AriaPopover
@@ -92,8 +95,15 @@ export function PopoverSurface({
             </OverlayArrow>
           )}
           {/* React Aria caps the popover's height to the free space; the content scrolls inside instead of spilling out.
-              box-content on the surface makes `inherit` exactly the space inside its border. The arrow stays outside the scroller. */}
-          <div className="max-h-[inherit] overflow-auto rounded-[inherit]">{kids}</div>
+              box-content on the surface makes `inherit` exactly the space inside its border. The arrow stays outside the scroller.
+              The bar runs in the padding of the content, so it takes no width from it. */}
+          <div
+            ref={scroller}
+            className="max-h-[inherit] overflow-auto rounded-[inherit] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {kids}
+          </div>
+          <ScrollBar scroller={getScroller} orientation="vertical" inset={16} start={16} end={16} />
         </>
       ))}
     </AriaPopover>

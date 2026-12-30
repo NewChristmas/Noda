@@ -39,7 +39,7 @@ export function Menu<T extends object>({ size = 'md', className, ...props }: Men
         {...props}
         className={composeRenderProps(
           className,
-          (cn) => `max-h-[inherit] min-w-240 overflow-auto p-4 outline-none ${cn}`,
+          (cn) => `max-h-[inherit] min-w-240 overflow-auto p-4 scrollbar-inset-4 outline-none ${cn}`,
         )}
       />
     </SizeContext.Provider>

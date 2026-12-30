@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { ModalOverlayProps } from 'react-aria-components';
 import {
   DescribedDialog,
-  ModalBody,
+  DialogBody,
   ModalContainer,
   ModalHeader,
   ModalOverlay,
@@ -82,7 +82,11 @@ export function DrawerHeader(props: ModalHeaderProps) {
 
 /** Figma "Slot": any content; scrolls. */
 export function DrawerBody({ children, className }: { children?: ReactNode; className?: string }) {
-  return <ModalBody className={`flex-1 px-24 pb-24 ${className ?? ''}`}>{children}</ModalBody>;
+  return (
+    <DialogBody boxClassName="flex-1" className={`flex-1 px-24 pb-24 ${className ?? ''}`}>
+      {children}
+    </DialogBody>
+  );
 }
 
 /** Figma "Footer": border/secondary top line, up to two buttons. */

@@ -33,6 +33,7 @@ import { Scroll } from './Scroll';
 <MeasureTable rows={[
   ['Width', '—', '6 px thumb · 10 px track on hover'],
   ['Thumb inset', '—', '2 px inside the track'],
+  ['With `inset`', '—', 'Track as wide as the padding, thumb half of it (6 px at most), 16 px from the top and the bottom'],
   ['Minimum thumb length', '—', '24 px'],
   ['Thumb radius', 'shape/scrollbar/thumb', 'radius/80 in the default shape mode'],
   ['Track radius', 'shape/scrollbar/container', 'radius/80 in the default shape mode'],
@@ -42,7 +43,7 @@ import { Scroll } from './Scroll';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Orientation → `orientation`, Visibility → `visibility`, Slot → `children`, Length → `className` (`w-*` / `h-*`). Extra: `size` (fade length).
+Orientation → `orientation`, Visibility → `visibility`, Slot → `children`, Length → `className` (`w-*` / `h-*`). Extra: `size` (fade length), `inset` (the padding the bar runs in).
 
 <Controls of={Stories.Playground} />
 
@@ -63,6 +64,14 @@ Orientation → `orientation`, Visibility → `visibility`, Slot → `children`,
 <Section title="Orientation" description="`vertical` (default) or `horizontal`.">
 
 <Frame of={Stories.Horizontal} />
+
+</Section>
+
+<Section title="Inside a padding" description="In a card or a panel the bar stays inside the padding, in its middle, and never makes it thicker.">
+
+Set `inset` to the padding of the content: `inset={16}` for `p-16`.
+
+<Frame of={Stories.InsidePadding} />
 
 </Section>
 

@@ -65,7 +65,7 @@ export function ListBox<T extends object>({
             ))
         }
         className={cx(
-          `isolate flex max-h-[inherit] flex-col gap-(--row-gap) overflow-auto p-4 outline-none ${size === 'sm' ? '[--row-gap:4px]' : '[--row-gap:2px]'}`,
+          `isolate flex max-h-[inherit] flex-col gap-(--row-gap) overflow-auto p-4 scrollbar-inset-4 outline-none ${size === 'sm' ? '[--row-gap:4px]' : '[--row-gap:2px]'}`,
           variant === 'bordered' && 'rounded-(--shape-list-box-container) border border-secondary bg-primary',
           className,
         )}

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger as ModalTrigger,
@@ -10,6 +10,7 @@ import {
   type DialogProps,
   type ModalOverlayProps,
 } from 'react-aria-components';
+import { ScrollBar } from '../Scroll/ScrollBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { cx } from '../../utils/cx';
@@ -141,13 +142,39 @@ export function ModalHeader({ children, description, hideCloseButton, closeClass
   );
 }
 
+/** The scrolling part of a dialog. The scrollbar runs down the middle of the 24 px beside the content and takes no width from it. */
+export function DialogBody({
+  children,
+  className = '',
+  boxClassName = '',
+  barClassName,
+}: {
+  children?: ReactNode;
+  className?: string;
+  /** Classes for the box around the scroller. */
+  boxClassName?: string;
+  barClassName?: string;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const getScroller = useCallback(() => scroller.current, []);
+  return (
+    <div className={`relative flex min-h-0 flex-col short-screen:shrink-0 ${boxClassName}`}>
+      <div
+        ref={scroller}
+        className={`min-h-0 overflow-y-auto text-p2 text-secondary [scrollbar-width:none] short-screen:shrink-0 short-screen:overflow-visible [&::-webkit-scrollbar]:hidden ${className}`}
+      >
+        {children}
+      </div>
+      <ScrollBar scroller={getScroller} orientation="vertical" inset={24} className={barClassName} />
+    </div>
+  );
+}
+
 export function ModalBody({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <div
-      className={`min-h-0 overflow-y-auto text-p2 text-secondary short-screen:shrink-0 short-screen:overflow-visible ${className ?? ''}`}
-    >
+    <DialogBody className={className} barClassName="-me-24">
       {children}
-    </div>
+    </DialogBody>
   );
 }
 

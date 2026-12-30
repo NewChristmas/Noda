@@ -256,7 +256,7 @@ function CountryList({ selected, onPick, fill }: { selected: Country; onPick: (c
             const k = [...keys][0];
             if (k) onPick(countryByIso(String(k))!);
           }}
-          className={`min-h-0 flex-1 overflow-auto ${fill ? '' : 'max-h-320'}`}
+          className={`-me-8 min-h-0 flex-1 overflow-auto scrollbar-inset-12! [--scrollbar-corner:4px] ${fill ? '' : 'max-h-320'}`}
           emptyLabel={t('phoneField.empty')}
         >
           {(c) => (

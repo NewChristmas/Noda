@@ -241,7 +241,7 @@ export function Cascader({
                 cols.current[i] = el;
               }}
               onKeyDown={(e) => onKeyDown(e, i, list)}
-              className={`max-h-[inherit] w-216 shrink-0 overflow-auto ${i > 0 ? 'border-l border-secondary' : ''}`}
+              className={`max-h-[inherit] w-216 shrink-0 overflow-auto scrollbar-inset-4 ${i > 0 ? 'border-l border-secondary' : ''}`}
             >
               <ListBox
                 aria-label={t('cascader.level', { level: i + 1 })}
@@ -254,7 +254,7 @@ export function Cascader({
                   const o = list.find((x) => x.id === k);
                   if (o) activate(i, o, true);
                 }}
-                className="p-4 outline-none"
+                className="py-4 ps-4 outline-none"
               >
                 {list.map((o) => (
                   <ListBoxItem
