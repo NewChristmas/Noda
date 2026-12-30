@@ -1,7 +1,7 @@
 import { composeStories } from '@storybook/react-vite';
 import { screen } from 'storybook/test';
 import { expect, test } from 'vitest';
-import { swipe, tap } from '../../../.storybook/finger';
+import { press, swipe, tap } from '../../../.storybook/finger';
 import { opened } from '../../../.storybook/opened';
 import * as stories from './PromptInput.stories';
 
@@ -20,6 +20,17 @@ test('dragging the handle moves the prompt and does not open the menu', async ()
   await expect.poll(queue).toEqual([SUMMARY, DRAFT]);
   await wait(300);
   expect(screen.queryByRole('menu')).toBeNull();
+});
+
+test('holding the handle again right after a drag does not open the menu', async () => {
+  await WithQueue.run();
+  const finger = await press(handle(DRAFT));
+  await finger.move([[0, 44]]);
+  await finger.again();
+  await wait(150); // The press of the first drag comes up to 80 ms after it.
+  const menu = screen.queryByRole('menu');
+  await finger.cancel();
+  expect(menu).toBeNull();
 });
 
 test('a tap on the handle opens a menu that moves the prompt', async () => {
