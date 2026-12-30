@@ -106,6 +106,15 @@ async function plain(tarball) {
   await run(app, 'node', 'mcp.mjs');
   step('plain: the MCP server answers an assistant');
 
+  // Every ready-made screen, as `npx noda-ui add` writes it: from this repository, not from the last release.
+  const screens = globSync('*.tsx', { cwd: join(root, 'src/patterns/screens') })
+    .map((file) => file.replace('.tsx', ''))
+    .filter((name) => name !== 'parts');
+  process.env.NODA_SCREENS_DIR = join(root, 'src/patterns/screens');
+  await run(app, 'npx', 'noda-ui', 'add', ...screens, '--dir', 'screens');
+  await run(app, 'npx', 'tsc', '-p', '.');
+  step(`plain: noda-ui add writes ${screens.length} screens, their types are right`);
+
   await install(app, versions(...optional));
   // The types of MapLibre use the global `GeoJSON`, which TypeScript 6 and later load only when asked.
   await check(code, '--types', 'geojson');
