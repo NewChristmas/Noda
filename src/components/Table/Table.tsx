@@ -3,9 +3,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
   useSyncExternalStore,
+  type ComponentProps,
   type ReactNode,
 } from 'react';
 import {
@@ -240,14 +242,22 @@ export interface TableColumnProps extends Omit<AriaColumnProps, 'className'> {
   align?: TableAlign;
   /** Figma "Resize handle": shows a drag handle; needs `isResizable` on the table. */
   allowsResizing?: boolean;
+  /** A small button next to the text, for example one that opens a menu of the column. The → key reaches it from the header. */
+  action?: ReactNode;
   className?: string;
 }
 
 /** Figma "Header" cell. `allowsSorting` is Figma "Sort"; `allowsResizing` is "Resize handle" (needs `isResizable` on the table). */
-function Column({ align = 'start', className = '', children, allowsResizing, ...props }: TableColumnProps) {
+function Column({ align = 'start', className = '', children, allowsResizing, action, ...props }: TableColumnProps) {
   const { header } = useContext(TableContext);
+  const labelId = useId();
+  // The button is part of the header cell, so without this its label would be read as part of the column's name.
+  const named: Partial<AriaColumnProps> = action
+    ? { focusMode: 'cell', render: (cell) => <th {...(cell as ComponentProps<'th'>)} aria-labelledby={labelId} /> }
+    : {};
   return (
     <AriaColumn
+      {...named}
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
@@ -262,7 +272,10 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
       {composeRenderProps(children, (kids, { allowsSorting, sortDirection }) => (
         <>
           <span className={`flex items-center gap-4 ${justify[align]}`}>
-            <span className="truncate">{kids}</span>
+            {action && align === 'end' && <span className="-ms-8 flex">{action}</span>}
+            <span id={action ? labelId : undefined} className="truncate">
+              {kids}
+            </span>
             {allowsSorting && (
               <span
                 aria-hidden
@@ -277,6 +290,7 @@ function Column({ align = 'start', className = '', children, allowsResizing, ...
                 )}
               </span>
             )}
+            {action && align !== 'end' && <span className="-me-8 flex">{action}</span>}
           </span>
           {allowsResizing && (
             <ColumnResizer className="absolute top-1/2 right-0 h-16 w-2 -translate-y-1/2 cursor-col-resize rounded-80 bg-(--border-color-strong) opacity-0 transition-opacity duration-(--duration-fast) group-hover/col:opacity-100 data-resizing:opacity-100 data-focus-visible:opacity-100 motion-reduce:transition-none" />
