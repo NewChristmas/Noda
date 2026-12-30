@@ -4,7 +4,7 @@ import { useBottomBar } from '../../utils/bottomBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import {
   DescribedDialog,
-  ModalBody,
+  DialogBody,
   ModalContainer,
   ModalHeader,
   ModalOverlay,
@@ -131,7 +131,11 @@ Sheet.Header = function SheetHeader(props: ModalHeaderProps) {
 
 /** Figma "Slot". */
 Sheet.Body = function SheetBody({ children, className }: { children?: ReactNode; className?: string }) {
-  return <ModalBody className={`flex-1 px-24 pb-24 ${className ?? ''}`}>{children}</ModalBody>;
+  return (
+    <DialogBody boxClassName="flex-1" className={`flex-1 px-24 pb-24 ${className ?? ''}`}>
+      {children}
+    </DialogBody>
+  );
 };
 
 /** Figma "Footer": one full-width primary button; bottom 36 for the home indicator. A second button goes 8 px apart. */

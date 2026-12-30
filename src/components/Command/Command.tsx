@@ -127,7 +127,7 @@ Command.List = function CommandList<T extends object>({
         <EmptyState variant="no-results" size="sm" title={emptyTitle} description={emptyDescription} />
       )}
       {...props}
-      className="max-h-360 overflow-y-auto p-8 outline-none"
+      className="max-h-360 overflow-y-auto p-8 scrollbar-inset-8 outline-none"
     />
   );
 };

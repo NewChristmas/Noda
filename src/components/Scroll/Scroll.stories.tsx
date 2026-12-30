@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { Scroll } from './Scroll';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Scroll, type ScrollProps } from './Scroll';
 
 const rows = [
   ['Coffee Lab', 'Cafe · 14 March', '−$4.50'],
@@ -21,6 +21,7 @@ const meta = {
     orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
     visibility: { control: 'inline-radio', options: ['both', 'start', 'end', 'none'] },
     size: { control: 'number' },
+    inset: { control: 'number' },
   },
   render: (args) =>
     args.orientation === 'horizontal' ? (
@@ -57,6 +58,46 @@ export const Horizontal: Story = { args: { orientation: 'horizontal', 'aria-labe
 export const WithShadow: Story = { args: { visibility: 'both' } };
 export const HorizontalWithShadow: Story = {
   args: { orientation: 'horizontal', visibility: 'both', 'aria-label': 'Categories' },
+};
+
+const card = (args: ScrollProps) => (
+  <Scroll {...args} data-testid="scroller" className="h-240 w-320 max-w-full rounded-24 bg-secondary">
+    <ul className="m-0 flex list-none flex-col gap-8 p-16">
+      {rows.map(([name, , amount]) => (
+        <li key={name} className="flex justify-between rounded-16 bg-primary p-16 text-p2">
+          <span className="text-secondary">{name}</span>
+          <span className="font-medium text-primary">{amount}</span>
+        </li>
+      ))}
+    </ul>
+  </Scroll>
+);
+
+/** A card with 16 px of padding: `inset={16}` puts the bar in the middle of it, and the content keeps its width. */
+export const InsidePadding: Story = { args: { inset: 16 }, render: card };
+
+export const InsidePaddingInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { inset: 16 },
+  render: card,
+  play: async ({ canvasElement }) => {
+    const scroller = within(canvasElement).getByTestId('scroller');
+    const root = scroller.parentElement as HTMLElement;
+    const thumb = await waitFor(() => {
+      const found = root.querySelector<HTMLElement>(':scope > [aria-hidden] > div');
+      if (!found) throw new Error('No scrollbar yet');
+      return found;
+    });
+    const box = root.getBoundingClientRect();
+    const row = within(canvasElement).getAllByRole('listitem')[0].getBoundingClientRect();
+    const bar = thumb.getBoundingClientRect();
+    // The padding is the same on both sides, and the thumb is as far from the content as from the edge.
+    await expect(box.right - row.right).toBe(row.left - box.left);
+    await expect(bar.left - row.right).toBe(box.right - bar.right);
+    await expect(bar.top - box.top).toBe(16);
+    scroller.scrollTop = scroller.scrollHeight;
+    await waitFor(() => expect(box.bottom - thumb.getBoundingClientRect().bottom).toBeCloseTo(16, 0));
+  },
 };
 
 /** A focused field inside draws its own ring; the region draws one only for its own focus. */

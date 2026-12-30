@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BottomActionBar } from './BottomActionBar';
 import { Button } from '../Button/Button';
+import { Scroll } from '../Scroll/Scroll';
 
 const details = [
   ['Recipient', 'Maria Sokolova'],
@@ -21,7 +22,7 @@ const meta = {
   argTypes: { layout: { control: 'inline-radio', options: ['single', 'stacked', 'side-by-side'] } },
   parameters: { layout: 'centered' },
   render: (args) => (
-    <div className="flex h-480 w-375 max-w-full flex-col overflow-auto rounded-24 bg-secondary">
+    <Scroll inset={16} aria-label="Transfer" className="h-480 w-375 max-w-full rounded-24 bg-secondary">
       <div className="flex flex-col gap-8 p-16">
         {details.map(([label, value]) => (
           <div key={label} className="flex items-center justify-between gap-16 rounded-16 bg-primary p-16 text-p2">
@@ -38,7 +39,7 @@ const meta = {
           </Button>
         )}
       </BottomActionBar>
-    </div>
+    </Scroll>
   ),
 } satisfies Meta<typeof BottomActionBar>;
 export default meta;

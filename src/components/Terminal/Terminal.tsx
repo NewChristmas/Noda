@@ -20,7 +20,7 @@ export function TerminalOutput({ code, className = '' }: { code: string; classNa
       code={code}
       header={false}
       copyButton={false}
-      className={`${className} [&_code]:w-full [&_code>span]:whitespace-pre-wrap [&_code>span]:wrap-break-word [&_pre]:max-h-256 [&_pre]:overflow-y-auto [&_pre]:p-12 [&_pre]:text-[12px]/20px`}
+      className={`${className} [&_code]:w-full [&_code>span]:whitespace-pre-wrap [&_code>span]:wrap-break-word [&_pre]:max-h-256 [&_pre]:overflow-y-auto [&_pre]:p-12 [&_pre]:scrollbar-inset-12 [&_pre]:text-[12px]/20px`}
     />
   );
 }

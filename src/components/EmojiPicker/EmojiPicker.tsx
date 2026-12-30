@@ -326,7 +326,7 @@ function PanelBody({
           disallowEmptySelection
           selectedKeys={cells.filter((c) => c.display === value).map((c) => c.key)}
           onAction={choose}
-          className={`relative grid min-h-0 flex-1 content-start gap-2 overflow-auto px-4 outline-none ${d.cols} justify-center`}
+          className={`relative grid min-h-0 flex-1 content-start gap-2 overflow-auto px-4 scrollbar-inset-4 outline-none ${d.cols} justify-center`}
         >
           {cells.map((c) => (
             <ListBoxItem

@@ -71,7 +71,9 @@ export function Sidebar({
             />
           )}
         </div>
-        <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto">{children}</ul>
+        <ul className="-me-16 flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto scrollbar-inset-16 [--scrollbar-corner:0px]">
+          {children}
+        </ul>
         {footer && <ul className="flex flex-col gap-2">{footer}</ul>}
         {profile && <div className="border-t border-secondary pt-8">{profile}</div>}
       </nav>

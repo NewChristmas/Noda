@@ -148,6 +148,39 @@
   }
 }
 
+/*
+ * A scrollbar inside the padding: `overflow-y-auto p-16 scrollbar-inset-16`. The gutter of the bar takes the place of the end
+ * padding, so the padding keeps its width with and without a bar, and the thumb runs down its middle. The thumb is half as
+ * wide as the padding, 6px at most. It starts --scrollbar-corner from the top and the bottom, clear of rounded corners.
+ * Touch screens and Firefox draw the bar their own way, there the padding stays a padding.
+ */
+@utility scrollbar-inset-* {
+  --tw-sort: padding-inline-end;
+  --scrollbar-inset: calc(--value(integer) * 1px);
+  padding-inline-end: var(--scrollbar-inset);
+  @media (hover: hover) and (pointer: fine) {
+    @supports selector(::-webkit-scrollbar) and (scrollbar-gutter: stable) {
+      --scrollbar-side: calc((var(--scrollbar-inset) - min(var(--scrollbar-inset) / 2, 6px)) / 2);
+      padding-inline-end: 0;
+      scrollbar-gutter: stable;
+      &::-webkit-scrollbar {
+        width: var(--scrollbar-inset);
+      }
+      /* The transparent border of the thumb is a part of the distance to the corner. */
+      &::-webkit-scrollbar-track {
+        margin-block: max(0px, var(--scrollbar-corner, 16px) - var(--scrollbar-side));
+      }
+      &::-webkit-scrollbar-track:hover {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        border-width: var(--scrollbar-side);
+        min-height: 40px;
+      }
+    }
+  }
+}
+
 /* Nested radius: inner radius = outer radius - padding. The container sets --radius-outer and --pad. */
 @utility nested-radius {
   border-radius: max(0px, calc(var(--radius-outer) - var(--pad)));

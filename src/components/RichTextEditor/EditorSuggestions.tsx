@@ -134,7 +134,7 @@ export function SuggestionMenu({
           role="listbox"
           id="rte-suggestions"
           aria-label={t('command.commands')}
-          className="flex max-h-280 flex-col overflow-auto"
+          className="-me-4 flex max-h-280 flex-col overflow-auto scrollbar-inset-4 [--scrollbar-corner:12px]"
         >
           {items.map((item, i) => (
             <div
