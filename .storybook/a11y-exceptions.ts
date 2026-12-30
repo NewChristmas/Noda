@@ -36,4 +36,6 @@ export const exceptions: Record<string, string[]> = {
   // React Aria announces a pending button by pointing a live region at its spinner. The region outlives the spinner by a
   // few seconds, so after a quick answer axe finds one that points at nothing.
   'patterns-10-error-pages': ['role-img-alt'],
+  'patterns-11-budgets-and-bills': ['role-img-alt'],
+  'patterns-12-shared-money': ['role-img-alt'],
 };
