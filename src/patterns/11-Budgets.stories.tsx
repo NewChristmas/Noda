@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseDate } from '@internationalized/date';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
+import { opened } from '../../.storybook/opened';
 import { toast } from '../components/Toast/Toast';
 import { Bills } from './screens/Bills';
 import { Budgets } from './screens/Budgets';
@@ -87,6 +88,7 @@ export const BudgetsInteraction: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText('$24 over')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: /Eating out/ }));
+    await opened('dialog');
     const slider = await screen.findByRole('slider', { name: 'Limit for a month' });
     slider.focus();
     await userEvent.keyboard('{ArrowRight>3/}');
