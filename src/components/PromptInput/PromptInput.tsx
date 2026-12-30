@@ -246,6 +246,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
   const text = useRef<HTMLSpanElement>(null);
   const id = useId();
   const hasDragged = useRef(false);
+  const isHeld = useRef(false);
   const [place, setPlace] = useState({ index: 0, total: 0, label: '', focusFirst: false });
   const [isMenuOpen, setMenuOpen] = useState(false);
 
@@ -272,6 +273,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
     e.preventDefault();
     setDragging(true);
     hasDragged.current = false;
+    isHeld.current = true;
     const startY = e.clientY;
     const onPointerMove = (ev: globalThis.PointerEvent) => {
       if (Math.abs(ev.clientY - startY) >= DRAG_SLOP) hasDragged.current = true;
@@ -285,6 +287,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
       if (to >= 0 && to !== from) flushSync(() => moveBy(to > from ? 1 : -1));
     };
     const end = () => {
+      isHeld.current = false;
       setDragging(false);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', end);
@@ -308,8 +311,9 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
         aria-haspopup={onMove ? 'menu' : undefined}
         onPointerDown={startDrag}
         onPress={(e) => {
-          // Letting go after a drag is a press too.
-          if (!onMove || (hasDragged.current && !isWithoutPointer(e))) return;
+          // Letting go after a drag is a press too. It can come up to 80 ms after the finger lifts, when the handle is
+          // already held again.
+          if (!onMove || ((hasDragged.current || isHeld.current) && !isWithoutPointer(e))) return;
           say(''); // The next move may end at the same place, and an unchanged text is not read again.
           setPlace({
             ...findPlace(),

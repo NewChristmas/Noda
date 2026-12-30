@@ -66,6 +66,11 @@ export async function press(...targets: Target[]) {
       }
     },
     lift: () => touch('touchEnd', []),
+    /** Lifts and touches the same place at once, with no frames in between as two `press` calls have. */
+    async again() {
+      await touch('touchEnd', []);
+      await touch('touchStart', points);
+    },
     /** The system takes the gesture over: a call comes in, or the finger slides into the edge that goes to the home screen. */
     cancel: () => touch('touchCancel', []),
   };
