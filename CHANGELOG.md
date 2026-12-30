@@ -1,5 +1,15 @@
 # noda-ui
 
+## 0.10.0
+
+### Minor Changes
+
+- 2adfe0e: MCP server for AI assistants: `npx noda-ui mcp`. Claude Code, Cursor and others search the components, read their props and examples, and look up icons and tokens of the installed version.
+
+### Patch Changes
+
+- c4b1986: Calendar, Range Calendar: with two or more months side by side, the rows line up. A month with five weeks no longer stretches to the height of a month with six.
+
 ## 0.9.0
 
 ### Minor Changes
