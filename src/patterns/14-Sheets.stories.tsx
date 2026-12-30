@@ -83,7 +83,7 @@ export const NotificationsInteraction: Story = {
   play: async () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Turn on notifications' }));
     await gone();
-    await expect(await screen.findByText('Notifications are on')).toBeVisible();
+    await waitFor(() => expect(screen.getByText('Notifications are on')).toBeVisible());
   },
 };
 
@@ -108,7 +108,7 @@ export const ShareInteraction: Story = {
     await expect(screen.getByText('•• 4417')).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Link' }));
     await gone();
-    await expect(await screen.findByText('Link copied')).toBeVisible();
+    await waitFor(() => expect(screen.getByText('Link copied')).toBeVisible());
   },
 };
 
