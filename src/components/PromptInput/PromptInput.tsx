@@ -1,5 +1,9 @@
 import {
   Children,
+  createContext,
+  useContext,
+  useEffect,
+  useId,
   useRef,
   useState,
   type KeyboardEvent,
@@ -14,10 +18,11 @@ import {
   Button as AriaButton,
   type TextFieldProps,
 } from 'react-aria-components';
-import { ArrowClockwise, ArrowUp, CaretDown, DotsSixVertical, PencilSimple, Stop, X } from 'lucevias';
+import { ArrowClockwise, ArrowDown, ArrowUp, CaretDown, DotsSixVertical, PencilSimple, Stop, X } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
+import { DRAG_SLOP, isWithoutPointer, MoveMenu } from '../Menu/MoveMenu';
 import { isPart } from '../../utils/isPart';
 
 export type PromptInputVariant = 'primary' | 'secondary';
@@ -196,16 +201,26 @@ function PromptInputFooter({ children }: { children?: ReactNode }) {
   return <p className="px-12 text-c1 text-tertiary">{children}</p>;
 }
 
+/** Says where a queued prompt has moved to. */
+const QueueContext = createContext<(message: string) => void>(() => {});
+
 /** Queued follow-ups above the composer. */
 function PromptInputQueue({ children, className }: { children?: ReactNode; className?: string }) {
   const t = useMessages();
+  const [message, setMessage] = useState('');
   return (
-    <ul
-      aria-label={t('promptInput.queue')}
-      className={`m-0 flex list-none flex-col gap-2 rounded-(--shape-prompt-input-queue-container) border border-secondary bg-primary p-4 ${className ?? ''}`}
-    >
-      {children}
-    </ul>
+    <QueueContext.Provider value={setMessage}>
+      <ul
+        aria-label={t('promptInput.queue')}
+        className={`m-0 flex list-none flex-col gap-2 rounded-(--shape-prompt-input-queue-container) border border-secondary bg-primary p-4 ${className ?? ''}`}
+      >
+        {children}
+      </ul>
+      {/* An open menu hides the page from screen readers, all but what has this attribute. */}
+      <span role="status" data-live-announcer className="sr-only">
+        {message}
+      </span>
+    </QueueContext.Provider>
   );
 }
 
@@ -216,7 +231,7 @@ export interface QueueItemProps {
   isDragging?: boolean;
   onEdit?: () => void;
   onRemove?: () => void;
-  /** Alt + ArrowUp / ArrowDown on the handle moves the item (-1 up, 1 down). */
+  /** Moves the item (-1 up, 1 down): by dragging the handle, from the menu it opens on a press, or with Alt + ArrowUp / ArrowDown. */
   onMove?: (direction: -1 | 1) => void;
 }
 
@@ -226,13 +241,40 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
   const move = useRef(onMove);
   move.current = onMove;
   const [dragging, setDragging] = useState(false);
+  const say = useContext(QueueContext);
+  const handle = useRef<HTMLButtonElement>(null);
+  const text = useRef<HTMLSpanElement>(null);
+  const id = useId();
+  const hasDragged = useRef(false);
+  const [place, setPlace] = useState({ index: 0, total: 0, label: '', focusFirst: false });
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const findPlace = () => {
+    const siblings = [...(li.current?.parentElement?.children ?? [])];
+    return { index: siblings.indexOf(li.current!), total: siblings.length };
+  };
+  const movedFrom = useRef<number>(undefined);
+  const moveBy = (direction: -1 | 1) => {
+    movedFrom.current = findPlace().index;
+    move.current?.(direction);
+  };
+  // The app moves the item in its data: the new place is known once the list has rendered.
+  useEffect(() => {
+    if (movedFrom.current === undefined) return;
+    const { index, total } = findPlace();
+    if (index !== movedFrom.current) say(t('promptInput.moved', { index: index + 1, total }));
+    movedFrom.current = undefined;
+  });
 
   // Pointer drag: the item swaps with whichever sibling is under the pointer. Window listeners, because the node moves in the DOM while dragging.
   const startDrag = (e: PointerEvent) => {
     if (e.button !== 0 || !onMove) return;
     e.preventDefault();
     setDragging(true);
+    hasDragged.current = false;
+    const startY = e.clientY;
     const onPointerMove = (ev: globalThis.PointerEvent) => {
+      if (Math.abs(ev.clientY - startY) >= DRAG_SLOP) hasDragged.current = true;
       const el = li.current;
       const siblings = el ? [...el.parentElement!.children] : [];
       const from = siblings.indexOf(el!);
@@ -240,7 +282,7 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
         const r = s.getBoundingClientRect();
         return ev.clientY >= r.top && ev.clientY < r.bottom;
       });
-      if (to >= 0 && to !== from) flushSync(() => move.current?.(to > from ? 1 : -1));
+      if (to >= 0 && to !== from) flushSync(() => moveBy(to > from ? 1 : -1));
     };
     const end = () => {
       setDragging(false);
@@ -259,20 +301,54 @@ function PromptInputQueueItem({ children, icon, isDragging, onEdit, onRemove, on
       className={`group flex items-center gap-8 rounded-(--shape-prompt-input-queue-item-container) p-4 text-p3 text-primary transition-colors duration-(--duration-fast) hover:state-hover ${isDragging || dragging ? 'bg-secondary shadow-2' : ''}`}
     >
       <AriaButton
+        ref={handle}
+        id={`${id}handle`}
         aria-label={t('promptInput.reorder')}
+        aria-labelledby={`${id}handle ${id}text`}
+        aria-haspopup={onMove ? 'menu' : undefined}
         onPointerDown={startDrag}
+        onPress={(e) => {
+          // Letting go after a drag is a press too.
+          if (!onMove || (hasDragged.current && !isWithoutPointer(e))) return;
+          say(''); // The next move may end at the same place, and an unchanged text is not read again.
+          setPlace({
+            ...findPlace(),
+            label: `${t('promptInput.reorder')} ${text.current?.textContent ?? ''}`.trim(),
+            focusFirst: isWithoutPointer(e),
+          });
+          setMenuOpen(true);
+        }}
         onKeyDown={(e) => {
           if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
             e.preventDefault();
-            onMove?.(e.key === 'ArrowUp' ? -1 : 1);
+            moveBy(e.key === 'ArrowUp' ? -1 : 1);
           }
         }}
         className="hit-area flex size-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-4 text-icon-secondary outline-none data-focus-visible:focus-ring [&_svg]:size-16"
       >
         <DotsSixVertical aria-hidden />
       </AriaButton>
+      <MoveMenu
+        label={place.label}
+        triggerRef={handle}
+        focusFirst={place.focusFirst}
+        isOpen={isMenuOpen}
+        onOpenChange={setMenuOpen}
+        onAction={(action) => moveBy(action === 'up' ? -1 : 1)}
+        items={[
+          { id: 'up', label: t('common.moveUp'), icon: <ArrowUp />, isDisabled: place.index === 0 },
+          {
+            id: 'down',
+            label: t('common.moveDown'),
+            icon: <ArrowDown />,
+            isDisabled: place.index === place.total - 1,
+          },
+        ]}
+      />
       {icon && <span className="flex shrink-0 text-icon-secondary [&_svg]:size-16">{icon}</span>}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      <span ref={text} id={`${id}text`} className="min-w-0 flex-1 truncate">
+        {children}
+      </span>
       <span className="flex gap-2 [--hit-x:0px]">
         {onEdit && (
           <IconButton

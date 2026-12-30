@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  Button as AriaButton,
   GridList,
   GridListItem,
   Text,
@@ -19,11 +20,13 @@ import {
   type GridListItemProps,
   type GridListProps,
   type Key,
+  type PressEvent,
 } from 'react-aria-components';
-import { DotsSixVertical, DotsThree } from 'lucevias';
+import { ArrowDown, ArrowLineDown, ArrowLineUp, ArrowUp, DotsSixVertical, DotsThree } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
+import { DRAG_SLOP, isWithoutPointer, MoveMenu } from '../Menu/MoveMenu';
 import { RadioIndicator } from '../Radio/Radio';
 import { cx } from '../../utils/cx';
 import { usePressAndHold } from '../../utils/usePressAndHold';
@@ -42,7 +45,8 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
   /** Figma "Variant": `default` is a bordered card, `secondary` sits on a tinted surface. */
   variant?: ListViewVariant;
   /**
-   * Turns on reordering: every row gets a grip at the end. Drag the grip, or press Alt + Up / Down on a focused row.
+   * Turns on reordering: every row gets a grip at the end. Drag the grip, press it for a menu with
+   * "Move up" and "Move down", or press Alt + Up / Down on a focused row.
    * Move the row in your data; the list animates the change.
    */
   onReorder?: (e: ListViewReorderEvent) => void;
@@ -61,6 +65,8 @@ interface RowsContextValue {
   register: (key: Key, el: HTMLElement | null) => void;
   /** Set when rows can be reordered. */
   startDrag?: (key: Key, e: ReactPointerEvent) => void;
+  /** The grip was pressed, not dragged. */
+  openMenu: (key: Key, e: PressEvent) => void;
   drag: DragState | null;
   /** Set when rows can be pinned. */
   togglePin?: (key: Key, pointerType: string) => void;
@@ -101,6 +107,16 @@ export function ListView<T extends object>({
   // Where every row was on screen just before a move; the next layout animates each row from there.
   const flip = useRef<{ tops: Map<Key, number>; lifted?: Key; focus?: { preventScroll: boolean } } | null>(null);
   const [message, setMessage] = useState('');
+  const hasDragged = useRef(false);
+  const grip = useRef<Element | null>(null);
+  const [menu, setMenu] = useState<{
+    key: Key;
+    from: number;
+    total: number;
+    label: string;
+    focusFirst: boolean;
+  } | null>(null);
+  const [isMenuOpen, setMenuOpen] = useState(false);
 
   const order = () =>
     [...els.current.entries()]
@@ -130,6 +146,7 @@ export function ListView<T extends object>({
       const from = rows.findIndex((r) => r.key === key);
       if (from < 0) return;
       const startY = e.clientY;
+      hasDragged.current = false;
       const update = (next: DragState | null) => {
         dragRef.current = next;
         setDrag(next);
@@ -140,6 +157,7 @@ export function ListView<T extends object>({
         const d = dragRef.current;
         if (!d) return;
         const offset = ev.clientY - startY;
+        if (Math.abs(offset) >= DRAG_SLOP) hasDragged.current = true;
         const centre = rows[from].top + rows[from].height / 2 + offset;
         let to = from;
         for (let i = from + 1; i < rows.length; i++) if (centre > rows[i].top + rows[i].height / 2) to = i;
@@ -225,6 +243,36 @@ export function ListView<T extends object>({
     commit(rows[from].key, from, to, rows);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `orderWith` reads refs, the DOM and `pinned`, which is listed.
+  const openMenu = useCallback(
+    (key: Key, e: PressEvent) => {
+      // Letting go of a dragged row is a press too.
+      if (hasDragged.current && !isWithoutPointer(e)) return;
+      const rows = orderWith(key);
+      grip.current = e.target;
+      setMessage(''); // The next move may end at the same place, and an unchanged text is not read again.
+      setMenu({
+        key,
+        from: rows.findIndex((r) => r.key === key),
+        total: rows.length,
+        label: e.target.getAttribute('aria-label') ?? '',
+        focusFirst: isWithoutPointer(e),
+      });
+      setMenuOpen(true);
+    },
+    [pinned],
+  );
+  const moveFromMenu = (action: Key) => {
+    if (!menu) return;
+    const rows = orderWith(menu.key);
+    const from = rows.findIndex((r) => r.key === menu.key);
+    const last = rows.length - 1;
+    const to = { up: from - 1, down: from + 1, top: 0, bottom: last }[action as 'up' | 'down' | 'top' | 'bottom'];
+    if (from < 0 || to < 0 || to > last || to === from) return;
+    snapshot(menu.key);
+    commit(menu.key, from, to, rows);
+  };
+
   const movesRows = !!onReorder || pins.isOn;
   const ctx = useMemo<RowsContextValue>(
     () => ({
@@ -233,11 +281,12 @@ export function ListView<T extends object>({
         else els.current.delete(key);
       },
       startDrag: onReorder ? start : undefined,
+      openMenu,
       drag,
       togglePin: pins.isOn ? togglePin : undefined,
       pinned,
     }),
-    [onReorder, start, drag, pins.isOn, togglePin, pinned],
+    [onReorder, start, openMenu, drag, pins.isOn, togglePin, pinned],
   );
 
   return (
@@ -263,9 +312,31 @@ export function ListView<T extends object>({
         </GridList>
       </div>
       {movesRows && (
-        <span role="status" className="sr-only">
+        // An open menu hides the page from screen readers, all but what has this attribute.
+        <span role="status" data-live-announcer className="sr-only">
           {message}
         </span>
+      )}
+      {onReorder && menu && (
+        <MoveMenu
+          label={menu.label}
+          triggerRef={grip}
+          focusFirst={menu.focusFirst}
+          isOpen={isMenuOpen}
+          onOpenChange={setMenuOpen}
+          onAction={moveFromMenu}
+          items={[
+            { id: 'up', label: t('common.moveUp'), icon: <ArrowUp />, isDisabled: menu.from === 0 },
+            { id: 'down', label: t('common.moveDown'), icon: <ArrowDown />, isDisabled: menu.from === menu.total - 1 },
+            { id: 'top', label: t('common.moveToTop'), icon: <ArrowLineUp />, isDisabled: menu.from === 0 },
+            {
+              id: 'bottom',
+              label: t('common.moveToBottom'),
+              icon: <ArrowLineDown />,
+              isDisabled: menu.from === menu.total - 1,
+            },
+          ]}
+        />
       )}
     </RowsContext.Provider>
   );
@@ -278,6 +349,7 @@ export type ListViewItemProps = Omit<GridListItemProps, 'children' | 'className'
 };
 
 function Item({ className = '', children, ...props }: ListViewItemProps) {
+  const t = useMessages();
   const rows = useContext(RowsContext);
   const key = props.id ?? (typeof children === 'string' ? children : undefined);
   const drag = rows?.drag;
@@ -353,19 +425,18 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
                 />
               )}
               {canReorder && (
-                <span
-                  aria-hidden
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    rows?.startDrag?.(key, e);
-                  }}
+                <AriaButton
+                  aria-label={t('listView.move', { row: textValue ?? '' }).trim()}
+                  aria-haspopup="menu"
+                  onPress={(e) => rows?.openMenu(key, e)}
+                  onPointerDown={(e) => rows?.startDrag?.(key, e)}
                   className={cx(
-                    'flex size-36 cursor-grab touch-none items-center justify-center rounded-full transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
+                    'flex size-36 cursor-grab touch-none items-center justify-center rounded-full outline-none data-focus-visible:focus-ring transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
                     lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary',
                   )}
                 >
-                  <DotsSixVertical />
-                </span>
+                  <DotsSixVertical aria-hidden />
+                </AriaButton>
               )}
             </span>
           )}

@@ -55,10 +55,10 @@ export const Doc = ({ to, children }) => <a data-doc-link href={`?path=/docs/${t
   head={['Component', 'Gesture', 'Keyboard', 'Screen reader']}
   kinds={['text', 'muted', 'keys', 'muted']}
   rows={[
-    [<Doc to="data-display-list-view">List View</Doc>, 'Drag a row by its grip', 'Alt + ↑ / Alt + ↓', 'The new position is announced. On a phone up to the app: “Move up” and “Move down” in the row menu'],
-    [<Doc to="ai-prompt-input">Prompt Input</Doc>, 'Drag a queued prompt by its handle', 'Alt + ↑ / Alt + ↓', 'On a phone up to the app, as in List View'],
+    [<Doc to="data-display-list-view">List View</Doc>, 'Drag a row by its grip', 'Alt + ↑ / Alt + ↓', 'The grip is a button: it opens a menu with “Move up”, “Move down”, “Move to top” and “Move to bottom”. The new position is announced'],
+    [<Doc to="ai-prompt-input">Prompt Input</Doc>, 'Drag a queued prompt by its handle', 'Alt + ↑ / Alt + ↓', 'The handle is a button: it opens a menu with “Move up” and “Move down”. The new position is announced'],
     [<Doc to="data-display-kanban">Kanban</Doc>, 'Drag a card', 'Enter / ← / ↑ / → / ↓', 'Drag button in the card; every step is announced'],
-    [<Doc to="date-time-agenda">Agenda</Doc>, 'Drag an event to another time, or its bottom edge', 'Alt + ↑ / Alt + ↓ / Alt + Shift + ↓', 'The new time is announced. On a phone up to the app: a form with the time'],
+    [<Doc to="date-time-agenda">Agenda</Doc>, 'Drag an event to another time, or its bottom edge', 'Alt + ↑ / Alt + ↓ / Alt + Shift + ↓', '“Move” button after each event: a menu that shifts it by minutes, an hour or a day, or changes its length. The new time is announced'],
     [<Doc to="date-time-agenda">Agenda</Doc>, 'Drag over empty time to add an event', 'Enter / Space', '“New event” button in the header'],
     [<Doc to="layout-resizable">Resizable</Doc>, 'Drag the handle between panels', '← / → / ↑ / ↓', 'The handle is a separator with a value'],
     [<Doc to="data-display-data-grid">Data Grid</Doc>, 'Drag the edge of a column', '← / →', 'The edge is a slider with a value'],

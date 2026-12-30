@@ -134,6 +134,7 @@ Agenda does not edit `events` itself: update your list in `onEventDelete` and `o
 - Day columns are lists named with their date; the month view is a grid with column headers.
 - In week and month view today carries `aria-current="date"`; the heading is a polite live region.
 - Each change is announced in a polite live region (“Sprint planning, 11:15 AM to 1:15 PM, Wednesday, May 13”).
+- With `onEventChange` set, a screen reader finds a “Move Sprint planning” button after each event. It opens a menu that moves the event by `slotMinutes`, an hour or a day, and makes it shorter or longer. The menu stays open for several steps, and the view follows an event that leaves it. The button is not visible and not a tab stop: the keyboard has Alt + arrows.
 - Pass an `aria-label` that says whose calendar it is.
 
 </Section>

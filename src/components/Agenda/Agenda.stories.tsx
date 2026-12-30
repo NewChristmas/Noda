@@ -1,5 +1,6 @@
 import { useState, type ComponentProps } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarDate, CalendarDateTime } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
@@ -193,16 +194,27 @@ export const KeyboardEditingInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    c.getByRole('button', { name: /Sprint planning/ }).focus();
+    c.getByRole('button', { name: /^Sprint planning/ }).focus();
     await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
-    await expect(c.getByRole('button', { name: /Sprint planning, 11:15\sAM to 1:15\sPM/ })).toHaveFocus();
+    await expect(c.getByRole('button', { name: /^Sprint planning, 11:15\sAM to 1:15\sPM/ })).toHaveFocus();
     await userEvent.keyboard('{Alt>}{Shift>}{ArrowDown}{/Shift}{/Alt}');
-    await expect(c.getByRole('button', { name: /Sprint planning, 11:15\sAM to 1:30\sPM/ })).toBeInTheDocument();
+    await expect(c.getByRole('button', { name: /^Sprint planning, 11:15\sAM to 1:30\sPM/ })).toBeInTheDocument();
     await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
     await expect(c.getByRole('status')).toHaveTextContent(/Thursday, May 14/);
-    c.getByRole('button', { name: /1:1 with Max/ }).focus();
+    c.getByRole('button', { name: /^1:1 with Max/ }).focus();
     await userEvent.keyboard('{Delete}');
-    await expect(c.queryByRole('button', { name: /1:1 with Max/ })).toBeNull();
+    await expect(c.queryByRole('button', { name: /^1:1 with Max/ })).toBeNull();
+  },
+};
+
+/** Test-only: the menu that moves an event without dragging; axe looks at it open. */
+export const MoveMenuInteraction: Story = {
+  ...KeyboardEditing,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    within(canvasElement).getByRole('button', { name: 'Move Sprint planning' }).click();
+    await opened('menu', 'Move Sprint planning');
+    await waitFor(() => expect(screen.getByRole('menu').contains(document.activeElement)).toBe(true));
   },
 };
 

@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Selection } from 'react-aria-components';
 import { Archive, FileCode, FileText, Folder, Image } from 'lucevias';
 import { ListView } from './ListView';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 
 const rows = [
   { id: 'documents', title: 'Documents', description: 'Updated 2 days ago', icon: <Folder /> },
@@ -144,6 +145,27 @@ export const ReorderInteraction: Story = {
     const names = c.getAllByRole('row').map((r) => r.textContent ?? '');
     await expect(names[3]).toMatch(/Archive/);
     await expect(c.getByRole('status')).toHaveTextContent('Moved to position 4 of 5');
+  },
+};
+
+/** Test-only: the menu of the grip, from the keyboard. */
+export const MoveMenuInteraction: Story = {
+  ...Reorderable,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    c.getByRole('row', { name: /Photos/ }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(c.getByRole('button', { name: 'Move Photos' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await opened('menu', 'Move Photos');
+    await expect(screen.getByRole('menuitem', { name: 'Move up' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 3 of 5');
+    // The keyboard is back on the row that moved.
+    await waitFor(() => expect(c.getByRole('row', { name: /Photos/ })).toHaveFocus());
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await opened('menu', 'Move Photos'); // axe looks at the open menu
   },
 };
 

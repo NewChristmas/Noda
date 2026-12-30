@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Globe, MagnifyingGlass, Microphone, Paperclip } from 'lucevias';
 import { ChatAttachment } from '../ChatAttachment/ChatAttachment';
 import { PromptInput, type PromptInputLayout, type PromptInputStatus } from './PromptInput';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, screen, userEvent, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 
 const meta = {
   title: 'AI/Prompt Input',
@@ -137,6 +138,24 @@ export const WithQueue: Story = {
         </PromptInput>
       </div>
     );
+  },
+};
+
+/** Test-only: the handle opens a menu, and Alt + arrows still move the prompt. */
+export const QueueInteraction: Story = {
+  ...WithQueue,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const handle = () => c.getByRole('button', { name: 'Move Summarize the open questions' });
+    handle().focus();
+    await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}');
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 1 of 2');
+    await expect(c.getAllByRole('listitem')[0]).toHaveTextContent('Summarize');
+    handle().focus();
+    await userEvent.keyboard('{Enter}');
+    await opened('menu', 'Move Summarize the open questions'); // axe looks at the open menu
+    await expect(screen.getByRole('menuitem', { name: 'Move down' })).toHaveFocus();
   },
 };
 
