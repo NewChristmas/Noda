@@ -271,6 +271,7 @@ export { TimeField, type TimeFieldProps } from './components/TimeField/TimeField
 export { DateRangeField, type DateRangeFieldProps } from './components/DateRangeField/DateRangeField';
 export { TimePicker, type TimePickerProps } from './components/TimePicker/TimePicker';
 export { Calendar, RangeCalendar, type CalendarProps, type RangeCalendarProps } from './components/Calendar/Calendar';
+export { DateStrip, type DateStripProps } from './components/DateStrip/DateStrip';
 export {
   Agenda,
   AgendaHeader,

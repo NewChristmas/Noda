@@ -269,6 +269,9 @@ export const ru: Messages = {
   'datePicker.chooseDate': 'Выбрать дату',
   'datePicker.period': 'Период',
 
+  'dateStrip.next': 'Следующие дни',
+  'dateStrip.previous': 'Предыдущие дни',
+
   'descriptionList.copy': 'Копировать: {name}',
 
   'emojiPicker.activities': 'Активности',
