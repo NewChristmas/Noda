@@ -654,6 +654,14 @@ export {
   type AgentCardStepProps,
   type AgentCardStatus,
 } from './components/AgentCard/AgentCard';
+export {
+  AgentTree,
+  type AgentTreeProps,
+  type AgentTreeItem,
+  type AgentTreeAgent,
+  type AgentTreePerson,
+  type AgentTreeLayout,
+} from './components/AgentTree/AgentTree';
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export {
   TestResults,
