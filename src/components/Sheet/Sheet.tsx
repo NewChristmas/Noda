@@ -55,7 +55,14 @@ export function Sheet({
 }: SheetProps) {
   const t = useMessages();
   const [step, setStep] = useState(0);
-  const [drag, setDrag] = useState<{ from: number; dy: number } | null>(null);
+  const [drag, setDragState] = useState<{ from: number; dy: number } | null>(null);
+  // The handlers read the drag from a ref: on a busy phone several pointer events arrive before React draws again, and the
+  // state they would see is older than the finger.
+  const dragRef = useRef<{ from: number; dy: number } | null>(null);
+  const setDrag = (next: { from: number; dy: number } | null) => {
+    dragRef.current = next;
+    setDragState(next);
+  };
   const dragged = useRef(false);
   const v = variants[variant];
   const last = detents.length - 1;
@@ -65,8 +72,12 @@ export function Sheet({
       e.currentTarget.setPointerCapture(e.pointerId);
       setDrag({ from: e.clientY, dy: 0 });
     },
-    onPointerMove: (e: PointerEvent) => drag && setDrag({ ...drag, dy: e.clientY - drag.from }),
+    onPointerMove: (e: PointerEvent) => {
+      const drag = dragRef.current;
+      if (drag) setDrag({ ...drag, dy: e.clientY - drag.from });
+    },
     onPointerUp: () => {
+      const drag = dragRef.current;
       if (!drag) return;
       if (drag.dy > SWIPE) step > 0 ? setStep(step - 1) : close();
       else if (drag.dy < -SWIPE && step < last) setStep(step + 1);

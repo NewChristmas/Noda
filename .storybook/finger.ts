@@ -51,8 +51,26 @@ const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', po
   });
 
 /** Puts one finger or several on the screen. End with `lift` or `cancel`, or the next test starts with a finger down. */
+/**
+ * A person touches what stands still. An element that is still sliding in or scrolling into view would be touched where
+ * it was a moment ago, and the touch lands on what is there now. Waits until every target keeps its place over two frames.
+ */
+const still = async (targets: Target[]) => {
+  const place = () => JSON.stringify(targets.map(pointOf));
+  const until = performance.now() + 15_000;
+  let last = place();
+  while (performance.now() < until) {
+    await frame();
+    await frame();
+    const now = place();
+    if (now === last) return;
+    last = now;
+  }
+};
+
 export async function press(...targets: Target[]) {
   await drawn();
+  await still(targets);
   let points = targets.map(pointOf);
   await touch('touchStart', points);
   return {
