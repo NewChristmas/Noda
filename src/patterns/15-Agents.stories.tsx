@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
+import { opened } from '../../.storybook/opened';
 import { toast } from '../components/Toast/Toast';
 import { AgentTasks } from './screens/AgentTasks';
 
@@ -41,7 +42,7 @@ export const AnswerInteraction: Story = {
     const title = 'Merge duplicate contacts';
     const open = async (name: string) => {
       await userEvent.click(canvas.getByRole('button', { name: new RegExp(`: ${name}$`) }));
-      return within(await screen.findByRole('dialog', { name }));
+      return within(await opened('dialog', name));
     };
     let dialog = await open(title);
     await userEvent.click(dialog.getByRole('radio', { name: 'Something else' }));
@@ -73,7 +74,7 @@ export const NewTaskInteraction: Story = {
   render: () => <AgentTasks />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'New task' }));
-    const dialog = within(await screen.findByRole('dialog', { name: 'New task' }));
+    const dialog = within(await opened('dialog', 'New task'));
     await userEvent.type(dialog.getByRole('textbox', { name: 'What should be done?' }), 'Find three hotels');
     await userEvent.click(dialog.getByRole('button', { name: 'Start' }));
     await waitFor(() => expect(grid('Working').getByRole('row', { name: /Find three hotels/ })).toBeVisible());
@@ -112,7 +113,7 @@ export const PhoneInteraction: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('group', { name: 'Tasks by state' })).toBeNull();
     await userEvent.click(canvas.getByRole('row', { name: /^Compare competitor pricing/ }));
-    const dialog = within(await screen.findByRole('dialog', { name: 'Compare competitor pricing' }));
+    const dialog = within(await opened('dialog', 'Compare competitor pricing'));
     await userEvent.click(dialog.getByRole('button', { name: 'Pause' }));
     const row = await waitFor(() => grid('Needs you').getByRole('row', { name: /^Compare competitor pricing/ }));
     await expect(within(row).getByText(/^Paused/)).toBeInTheDocument();
