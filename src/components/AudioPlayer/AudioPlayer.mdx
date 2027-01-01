@@ -8,7 +8,7 @@ import * as Stories from './AudioPlayer.stories';
   title="Audio Player"
   description="Plays a voice message or an audio file inside a chat, a card or a document."
   status="stable"
-  updated="December 2026"
+  updated="January 2027"
   of={Stories.Playground}
 />
 
@@ -26,6 +26,28 @@ State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Ti
 
 </Section>
 
+<Section title="Waveform" description="The sound itself in place of the seek bar. It fills as the recording plays.">
+
+`waveform` takes loudness from 0 to 1, evenly spaced over the recording. About 100 numbers are enough for any width: the player draws as many bars as fit. The time moves up to the title, so the wave keeps its room on a phone.
+
+<Frame of={Stories.WithWaveform} caption="Press the wave, drag along it or use the arrow keys." />
+
+Measure the file on your server, or in the browser with `getWaveform`, for example right after recording. Until the numbers come, an empty array keeps the place with a dotted line.
+
+```tsx
+const [waveform, setWaveform] = useState<number[]>([]);
+
+async function onRecorded(recording: Blob) {
+  setWaveform(await getWaveform(recording));
+}
+
+<AudioPlayer src={src} title="Voice message" waveform={waveform} />;
+```
+
+<Frame of={Stories.InChat} caption="Voice messages in a chat: the user's one goes to `attachments`, a spoken answer into the message." />
+
+</Section>
+
 <Section title="States">
 
 <DocTable
@@ -35,7 +57,7 @@ State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Ti
     ['idle', 'Play', 'Empty · duration'],
     ['playing', 'Pause', 'Fills every frame · elapsed / duration'],
     ['paused', 'Play', 'Kept · elapsed / duration'],
-    ['loading', 'Pending', 'Indeterminate · duration'],
+    ['loading', 'Pending', 'Indeterminate, a waveform stays as it is · duration'],
   ]}
 />
 
@@ -44,10 +66,11 @@ State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Ti
 <Section title="Tokens">
 
 <TokenTable rows={[
-  ['Surface', ['bg/secondary', 'radius/16', 'spacing/12'], 'Height 64'],
+  ['Surface', ['bg/secondary', 'radius/16', 'spacing/12'], 'Height 64, with a waveform 72. The corners follow the shape mode'],
   ['Play', 'Icon Button primary md', 'Pending while loading'],
   ['Title', ['Paragraph/P2', 'text/primary'], 'Medium, one line'],
   ['Seek', ['border/primary', 'bg/accent'], '4 px track, thumb on hover and focus'],
+  ['Waveform', ['border/primary', 'bg/accent'], '24 px high, bars of 2 px with 2 px between them'],
   ['Time', ['Paragraph/P3', 'text/secondary'], 'Tabular figures'],
   ['Menu', 'Icon Button ghost sm', 'Speed, download, delete'],
 ]} />
@@ -62,6 +85,8 @@ State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Ti
 
 - Only one player plays at a time: starting another pauses the first.
 - Show the duration before play; keep the position after pause.
+- Use the waveform for speech: a pause or a loud place is easy to find. Keep the bar for music and long recordings, where the wave is one even strip.
+- In a chat give every voice message the same width.
 - Put speed, download and delete in the menu.
 - Never autoplay with sound. Offer a transcript for voice messages when you have one.
 
@@ -74,11 +99,14 @@ State → follows the audio element (`idle`, `playing`, `paused`, `loading`), Ti
 <Section title="Semantics" description="What assistive technology gets.">
 
 - Play is a button named “Play Voice message” / “Pause Voice message”.
-- Seek is a slider with `aria-valuetext` “0:42 of 2:15”.
+- Seek is a slider with `aria-valuetext` “0:42 of 2:15”, also with a waveform. The wave itself is hidden from screen readers.
+- A swipe up or down that starts on the slider scrolls the page and does not seek.
 
 <KeyTable rows={[
   ['Enter / Space', 'Play or pause (on the button)'],
   ['← / →', 'Seek 1 s (on the slider)'],
+  ['Page Up / Page Down', 'Seek a tenth of the recording'],
+  ['Home / End', 'To the start or the end'],
 ]} />
 
 </Section>

@@ -344,6 +344,7 @@ export {
   type AudioPlayerProps,
   type MediaSeekBarProps,
 } from './components/AudioPlayer/AudioPlayer';
+export { getWaveform } from './components/AudioPlayer/peaks';
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { PageDots, type PageDotsProps, type PageDotsSize } from './components/PageDots/PageDots';
