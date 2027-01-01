@@ -400,7 +400,7 @@ function GroupRow({ id, colSpan, children }: { id: string; colSpan: number; chil
     <AriaRow id={id} className="pointer-events-none">
       <AriaCell
         colSpan={colSpan + (selectionBehavior === 'toggle' ? 1 : 0)}
-        className="h-32 bg-primary px-16 text-p3 text-secondary [tr:first-child>&]:rounded-t-(--shape-table-body)"
+        className="h-32 bg-primary px-16 py-8 text-p3 text-secondary [tr:first-child>&]:rounded-t-(--shape-table-body)"
       >
         {children}
       </AriaCell>
@@ -419,8 +419,10 @@ export interface TableFooterProps {
 function Footer({ children, pagination }: TableFooterProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8 px-16 py-8 text-p3 text-secondary">
-      <div aria-live="polite">{children}</div>
-      {pagination}
+      <div aria-live="polite" className="min-w-0 break-words">
+        {children}
+      </div>
+      {pagination && <div className="min-w-0">{pagination}</div>}
     </div>
   );
 }

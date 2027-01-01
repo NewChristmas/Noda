@@ -85,7 +85,9 @@ export function Image({
         />
       )}
       {children && (
-        <div className="absolute inset-0 flex flex-col justify-end p-24 text-(--noda-neutral-50)">{children}</div>
+        <div className="absolute inset-0 flex flex-col justify-end p-24 break-words text-(--noda-neutral-50)">
+          {children}
+        </div>
       )}
     </div>
   );

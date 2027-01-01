@@ -50,6 +50,25 @@ const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', po
     ...(time !== undefined && { timestamp: time }),
   });
 
+/**
+ * Lifts every finger and waits until the page has handled it. Once the browser takes a swipe for a scroll, it reports the
+ * lift before the page gets to it, and on a busy machine the test would look at what was there before.
+ */
+const lift = async () => {
+  const handled = new Promise<void>((resolve) => {
+    const done = () => {
+      window.removeEventListener('touchend', done, true);
+      // After the other listeners of the same event.
+      setTimeout(resolve);
+    };
+    window.addEventListener('touchend', done, true);
+    // An element that left the page under the finger takes the event with it.
+    setTimeout(done, 1000);
+  });
+  await touch('touchEnd', []);
+  await handled;
+};
+
 /** Puts one finger or several on the screen. End with `lift` or `cancel`, or the next test starts with a finger down. */
 /**
  * A person touches what stands still. An element that is still sliding in or scrolling into view would be touched where
@@ -83,7 +102,7 @@ export async function press(...targets: Target[]) {
         await frame();
       }
     },
-    lift: () => touch('touchEnd', []),
+    lift,
     /** Lifts and touches the same place at once, with no frames in between as two `press` calls have. */
     async again() {
       await touch('touchEnd', []);

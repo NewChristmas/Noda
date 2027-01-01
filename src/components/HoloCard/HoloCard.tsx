@@ -15,7 +15,7 @@ export interface HoloCardProps extends HTMLAttributes<HTMLDivElement> {
   hoverScale?: number;
   /** Tilt on touch pointers. Turn off inside scrollers so the tilt does not steal swipes. */
   tiltOnTouch?: boolean;
-  /** Figma "Size": 302 × 453 portrait, 453 × 286 landscape (credit). */
+  /** Figma "Size": 302 × 453 portrait, 453 × 286 landscape (credit). On a narrower screen the card shrinks and keeps its shape. */
   orientation?: HoloCardOrientation;
 }
 
@@ -96,8 +96,8 @@ export function HoloCard({
         ...style,
       }}
       className={cx(
-        'relative isolate shrink-0 overflow-hidden rounded-(--shape-holo-card-container) bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
-        orientation === 'portrait' ? 'h-453 w-302' : 'h-286 w-453',
+        'relative isolate max-w-full shrink-0 self-start overflow-hidden rounded-(--shape-holo-card-container) bg-(--noda-neutral-900) text-(--noda-neutral-50) shadow-3',
+        orientation === 'portrait' ? 'aspect-302/453 w-302' : 'aspect-453/286 w-453',
         // Tilt, lift and glare are decoration: they collapse under reduced motion.
         '[transform:perspective(900px)_rotateX(var(--hc-rx,0deg))_rotateY(var(--hc-ry,0deg))_scale(var(--hc-s,1))] motion-reduce:transform-none',
         className,

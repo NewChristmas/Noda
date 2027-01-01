@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import { useMessages } from '../LocaleProvider/useMessages';
+import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { Image } from '../Image/Image';
 
 export interface PhotoGridItem {
@@ -30,6 +30,7 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
   const t = useMessages();
   const shown = images.slice(0, 5);
   const more = images.length - shown.length;
+  const rest = new Intl.NumberFormat(useAppLocale() ?? 'en').format(more);
   if (!shown.length) return null;
   return (
     <div
@@ -46,7 +47,8 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
             onClick={() => onOpen?.(i)}
             aria-label={
               isMore
-                ? t('photoGrid.more', { count: more })
+                ? // The label says the number the way it is written on the tile.
+                  t('photoGrid.more', { count: more }).replace(String(more), rest)
                 : img.alt
                   ? t('photoGrid.openNamed', { index: i + 1, total: images.length, name: img.alt })
                   : t('photoGrid.open', { index: i + 1, total: images.length })
@@ -58,9 +60,10 @@ export function PhotoGrid({ images, onOpen, className = '', ...props }: PhotoGri
               // Pinned to light primitives like the Figma tile: white on the 60 % scrim reads on any photo.
               <span
                 aria-hidden
-                className="absolute inset-0 flex items-center justify-center bg-(--noda-neutral-800)/60 text-h3 text-(--noda-neutral-50)"
+                className="absolute inset-0 flex items-center justify-center bg-(--noda-neutral-800)/60 text-h3 text-(--noda-neutral-50) [container-type:inline-size]"
               >
-                +{more}
+                {/* A long number in a small tile gets smaller: a digit is about 0.65 em wide. */}
+                <span style={{ fontSize: `min(1em, ${100 / ((rest.length + 1) * 0.65 + 0.6)}cqi)` }}>+{rest}</span>
               </span>
             )}
           </button>

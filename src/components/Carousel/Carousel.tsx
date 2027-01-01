@@ -77,7 +77,7 @@ export function Carousel({
     const onScroll = () => {
       const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
       setAtEnd(end);
-      setActive(end ? slides.length - 1 : Math.round(el.scrollLeft / (step() || 1)));
+      setActive(end ? Math.max(slides.length - 1, 0) : Math.round(el.scrollLeft / (step() || 1)));
     };
     onScroll();
     el.addEventListener('scroll', onScroll, { passive: true });
@@ -85,7 +85,7 @@ export function Carousel({
   }, [slides.length]);
 
   const arrows = (
-    <div className={hero ? 'contents' : 'flex gap-8'}>
+    <div className={hero ? 'contents' : 'flex shrink-0 gap-8'}>
       <IconButton
         variant={hero ? 'secondary' : 'outline'}
         size="sm"
@@ -115,7 +115,7 @@ export function Carousel({
     >
       {!hero && (title || navigation) && (
         <div className="flex items-center justify-between gap-16">
-          {title && <h3 className="text-p1 font-medium text-primary">{title}</h3>}
+          {title && <h3 className="min-w-0 text-p1 font-medium break-words text-primary">{title}</h3>}
           {navigation && arrows}
         </div>
       )}
@@ -143,7 +143,7 @@ export function Carousel({
           ))}
         </div>
         {hero && pagination && (
-          <div className="absolute right-24 bottom-24">
+          <div className="pointer-events-none absolute inset-x-24 bottom-24 flex justify-end *:pointer-events-auto">
             <PageDots
               count={slides.length}
               page={active}

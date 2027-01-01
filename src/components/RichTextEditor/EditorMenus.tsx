@@ -40,7 +40,7 @@ export function BubbleBody({ editor }: { editor: Editor }) {
   return (
     <Toolbar
       aria-label={t('richTextEditor.selection')}
-      className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
+      className="flex-nowrap p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
     >
       {marks.slice(0, 4).map((c) => (
         <Tool key={c.id} editor={editor} cmd={c} active={a} />
@@ -87,7 +87,7 @@ export function FloatingBody({ editor }: { editor: Editor }) {
   return (
     <Toolbar
       aria-label={t('richTextEditor.insert')}
-      className="p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
+      className="flex-nowrap p-4! [--radius-outer:var(--shape-rich-text-editor-bubble-menu-container)]!"
     >
       {[...headings.slice(0, 2), ...lists, ...blocks].map((c) => (
         <Tool key={c.id} editor={editor} cmd={c} active={a} />
