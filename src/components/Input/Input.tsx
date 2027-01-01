@@ -74,7 +74,7 @@ export const fieldBase =
   `${fieldReadOnly} ${fieldSuccess}`;
 
 export const fieldText =
-  'w-full min-w-0 self-stretch bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled group-data-readonly:placeholder:text-transparent';
+  'w-full min-w-0 self-stretch text-ellipsis bg-transparent text-primary outline-none placeholder:text-placeholder data-disabled:text-disabled data-disabled:placeholder:text-disabled group-data-readonly:placeholder:text-transparent';
 
 /**
  * Field heights and paddings, shared by Select, Native Select and the other pickers.

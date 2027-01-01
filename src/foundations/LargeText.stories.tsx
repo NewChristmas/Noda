@@ -6,6 +6,8 @@ import {
   ActionBar,
   ActivityFeed,
   ActivityFeedItem,
+  AgentCard,
+  AgentCardStep,
   Alert,
   Avatar,
   Badge,
@@ -131,6 +133,19 @@ export const Content: Story = {
           isUnread
         />
       </ActivityFeed>
+      <AgentCard
+        name="Researcher"
+        model="Claude Opus 5.5"
+        status="waiting"
+        step="Found 14 prices"
+        duration="1:24"
+        cost="$0.42"
+        request="Publish the comparison?"
+        actions={<Button size="sm">Publish</Button>}
+        defaultOpen
+      >
+        <AgentCardStep duration="9s">Read the brief</AgentCardStep>
+      </AgentCard>
       <Alert title="Payment moved" description="The bank is closed on a public holiday." isClosable />
       <Disclosure defaultExpanded>
         <Disclosure.Trigger>How is cashback paid?</Disclosure.Trigger>

@@ -76,8 +76,8 @@ export function Passcode({
   const filled = state === 'success' ? length : code.length;
   return (
     <div className={`flex flex-col items-center gap-32 text-primary ${className}`}>
-      <div className="flex flex-col items-center gap-16">
-        <h2 className="m-0 text-center font-heading text-h4">{title}</h2>
+      <div className="flex max-w-full flex-col items-center gap-16">
+        <h2 className="m-0 max-w-full text-center break-words font-heading text-h4">{title}</h2>
         <div
           role="img"
           aria-label={t('passcode.entered', { count: code.length, total: length })}
@@ -92,7 +92,7 @@ export function Passcode({
         </div>
         <p
           aria-live="polite"
-          className={`m-0 min-h-20 text-center text-p2 ${state === 'error' ? 'text-status-danger' : 'text-secondary'}`}
+          className={`m-0 min-h-20 max-w-full text-center break-words text-p2 ${state === 'error' ? 'text-status-danger' : 'text-secondary'}`}
         >
           {message}
         </p>

@@ -72,7 +72,7 @@ export function ColorField({
     <AriaColorField
       {...props}
       data-success={isSuccess || undefined}
-      className={`group flex w-200 flex-col gap-8 ${className ?? ''}`}
+      className={`group flex max-w-full flex-col [:where(&)]:w-200 gap-8 ${className ?? ''}`}
     >
       {label && (
         <Label

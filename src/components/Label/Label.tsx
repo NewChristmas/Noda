@@ -24,15 +24,8 @@ const sizes: Record<LabelSize, { root: string; optional: string }> = {
 /** A field label with required, optional and info marks. Text Field and other fields render it themselves. Disabled colour comes from a `group` ancestor with data-disabled (e.g. TextField); with data-readonly the required and optional marks go away. */
 export function Label({ size = 'md', isRequired, isOptional, info, className, children, ...props }: LabelProps) {
   const t = useMessages();
-  const label = (
-    <AriaLabel
-      {...props}
-      data-part="label"
-      className={['inline-flex items-center gap-4 group-data-disabled:text-disabled', sizes[size].root, className].join(
-        ' ',
-      )}
-    >
-      {children}
+  const marks = (
+    <>
       {isRequired && (
         <span aria-hidden className="text-status-danger group-data-disabled:text-disabled group-data-readonly:hidden">
           *
@@ -45,6 +38,31 @@ export function Label({ size = 'md', isRequired, isOptional, info, className, ch
         >
           {t('label.optional')}
         </span>
+      )}
+    </>
+  );
+  // In a label of several lines the mark follows the last word; beside the text it would stand in the middle of its height.
+  const isInline = typeof children === 'string' && (isRequired || isOptional);
+  const label = (
+    <AriaLabel
+      {...props}
+      data-part="label"
+      className={[
+        'inline-flex items-center gap-4 wrap-anywhere group-data-disabled:text-disabled',
+        sizes[size].root,
+        className,
+      ].join(' ')}
+    >
+      {isInline ? (
+        <span className="*:ms-4">
+          {children}
+          {marks}
+        </span>
+      ) : (
+        <>
+          {children}
+          {marks}
+        </>
       )}
     </AriaLabel>
   );

@@ -28,7 +28,7 @@ const useCtx = () => {
   return v;
 };
 
-const useCompact = () => {
+export const useCompact = () => {
   const locale = useAppLocale() ?? 'en-US';
   return useMemo(() => {
     const f = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
