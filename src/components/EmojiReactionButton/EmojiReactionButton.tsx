@@ -3,6 +3,7 @@ import {
   type ToggleButtonProps as AriaToggleButtonProps,
   composeRenderProps,
 } from 'react-aria-components';
+import { useAppLocale } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
 
 export type EmojiReactionButtonSize = 'sm' | 'md' | 'lg';
@@ -33,6 +34,7 @@ export function EmojiReactionButton({
   className,
   ...props
 }: EmojiReactionButtonProps) {
+  const locale = useAppLocale() ?? 'en';
   return (
     <AriaToggleButton
       {...props}
@@ -59,7 +61,9 @@ export function EmojiReactionButton({
             {emoji}
           </span>
           {count !== undefined && (
-            <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>{count}</span>
+            <span className={`text-c2 font-semibold ${isSelected ? 'text-accent' : 'text-secondary'}`}>
+              {new Intl.NumberFormat(locale).format(count)}
+            </span>
           )}
         </>
       )}

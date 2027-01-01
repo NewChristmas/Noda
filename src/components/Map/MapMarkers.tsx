@@ -188,7 +188,7 @@ export function MarkerPopup({ title, subtitle, meta, onClose, className = '' }: 
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-p2 font-medium text-primary">{title}</span>
         {subtitle && <span className="truncate text-c2 text-secondary">{subtitle}</span>}
-        {meta && <span className="mt-4 text-c2 font-medium text-status-success">{meta}</span>}
+        {meta && <span className="mt-4 text-c2 font-medium break-words text-status-success">{meta}</span>}
       </div>
       {onClose && (
         <CloseButton size="sm" aria-label={t('common.close')} onPress={onClose} autoFocus className="-mt-4 -mr-4" />
