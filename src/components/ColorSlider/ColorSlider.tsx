@@ -60,8 +60,8 @@ export function ColorSlider({ label, showValue, className, ...props }: ColorSlid
           <>
             {(label || showValue) && (
               <div className="flex items-center justify-between gap-8">
-                {label && <Label>{label}</Label>}
-                {showValue && <SliderOutput className="ml-auto text-p2 text-secondary" />}
+                {label && <Label className="min-w-0">{label}</Label>}
+                {showValue && <SliderOutput className="ml-auto shrink-0 text-p2 text-secondary" />}
               </div>
             )}
             <SliderTrack

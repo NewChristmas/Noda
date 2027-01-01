@@ -80,6 +80,9 @@ function columnsFor(options: CascaderOption[], path: Key[]) {
   return cols;
 }
 
+// The width of a level, `w-216` below.
+const COLUMN = 216;
+
 /** Figma Cascader: the Select field chrome and one list per level in a popover. */
 export function Cascader({
   options,
@@ -128,7 +131,12 @@ export function Cascader({
   };
   // Focus after React has rendered the new column.
   const focusColumn = (i: number) =>
-    requestAnimationFrame(() => cols.current[i]?.querySelector<HTMLElement>('[data-selected], [role=option]')?.focus());
+    requestAnimationFrame(() => {
+      const column = cols.current[i];
+      column?.querySelector<HTMLElement>('[data-selected], [role=option]')?.focus();
+      // On a narrow screen the column may be out of sight.
+      column?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
 
   const activate = (col: number, o: CascaderOption, fromKeyboard = false) => {
     if (o.children?.length) {
@@ -157,6 +165,9 @@ export function Cascader({
   };
 
   const columns = columnsFor(options, active);
+  // On a narrow screen the levels scroll sideways. Opening one there by hover would move the next one under the pointer and
+  // open it too, so it takes a press.
+  const hasRoom = (count: number) => count * COLUMN <= window.innerWidth - 24;
 
   const chrome = cx(
     fieldBase,
@@ -231,7 +242,7 @@ export function Cascader({
         placement="bottom start"
         offset={4}
         showArrow={false}
-        className="max-w-none! overflow-hidden rounded-(--shape-cascader-popover)! [--pad:4px] [--radius-outer:var(--shape-cascader-popover)]"
+        className="max-w-[calc(100vw-24px)]! overflow-hidden rounded-(--shape-cascader-popover)! [--pad:4px] [--radius-outer:var(--shape-cascader-popover)]"
       >
         <div className="flex max-h-[inherit] overflow-x-auto">
           {columns.map((list, i) => (
@@ -262,7 +273,8 @@ export function Cascader({
                     id={o.id}
                     textValue={o.label}
                     onHoverStart={() => {
-                      if (expandTrigger === 'hover' && !o.isDisabled && o.children?.length) activate(i, o);
+                      if (expandTrigger === 'hover' && hasRoom(i + 2) && !o.isDisabled && o.children?.length)
+                        activate(i, o);
                     }}
                     className="flex h-36 cursor-default items-center gap-8 nested-radius px-12 text-p2 text-primary outline-none transition-colors duration-(--duration-fast) ease-standard data-disabled:text-disabled data-focus-visible:focus-ring-inset data-hovered:bg-state-hover data-selected:bg-accent-subtle data-selected:forced-highlight data-selected:font-medium motion-reduce:transition-none"
                   >

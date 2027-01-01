@@ -223,9 +223,14 @@ function RichTextEditorRoot({
             )}
             <EditorContent editor={editor} className={content} style={{ ['--rte-min' as string]: `${minHeight}px` }} />
             {footer && (
-              <div className="flex items-center justify-between gap-12 px-16 pb-12 text-c2 text-secondary group-data-disabled:text-disabled">
-                <span>{footerText ?? (isReadOnly ? t('richTextEditor.readOnly') : null)}</span>
-                <span aria-live={nearLimit ? 'polite' : undefined} className={over ? 'text-status-danger' : ''}>
+              <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 px-16 pb-12 text-c2 text-secondary group-data-disabled:text-disabled">
+                <span className="min-w-0 wrap-anywhere">
+                  {footerText ?? (isReadOnly ? t('richTextEditor.readOnly') : null)}
+                </span>
+                <span
+                  aria-live={nearLimit ? 'polite' : undefined}
+                  className={`ms-auto ${over ? 'text-status-danger' : ''}`}
+                >
                   {maxLength !== undefined
                     ? t('richTextEditor.charactersOf', { count: fmt.format(stats.chars), max: fmt.format(maxLength) })
                     : `${t('richTextEditor.characters', { count: fmt.format(stats.chars) })}, ${t('richTextEditor.words', { count: stats.words })}`}

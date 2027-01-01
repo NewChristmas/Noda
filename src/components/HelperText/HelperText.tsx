@@ -35,7 +35,7 @@ const icons: Record<'error' | 'success', ReactNode> = {
 export function HelperText({ type = 'description', size = 'md', icon, className, children }: HelperTextProps) {
   // Rule 4: an error replaces the description. The error element carries `helper-error`; a description followed by one hides.
   const cn = cx(
-    'flex items-center gap-4',
+    'flex items-center gap-4 wrap-anywhere',
     types[type],
     sizes[size],
     type === 'error' ? 'helper-error enter-rise' : '[&:has(~.helper-error)]:hidden',
