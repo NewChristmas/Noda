@@ -54,6 +54,20 @@ export const en = {
 
   'activityFeed.unread': 'unread',
 
+  'agentCard.complete': 'Done',
+  'agentCard.cost': 'Cost',
+  'agentCard.duration': 'Time',
+  'agentCard.error': 'Failed',
+  'agentCard.idle': 'Idle',
+  'agentCard.paused': 'Paused',
+  'agentCard.running': 'Working',
+  'agentCard.stepComplete': 'done',
+  'agentCard.stepError': 'failed',
+  'agentCard.stepPending': 'not started',
+  'agentCard.stepRunning': 'in progress',
+  'agentCard.steps': 'Steps',
+  'agentCard.waiting': 'Needs you',
+
   'agenda.allDay': 'all day',
   'agenda.allDayRow': 'all-day',
   'agenda.day': 'Day',
