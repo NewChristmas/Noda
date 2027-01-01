@@ -274,12 +274,12 @@ export const ManyRows: Story = {
   ),
 };
 
-/** Test-only: pins, moving and the keyboard in a long list. */
+/** Test-only: pins, moving and the keyboard in a long list. 1,000 rows: React for development is several times slower. */
 export const ManyRowsInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { defaultSelectedKeys: [], disabledKeys: [], defaultPinnedKeys: ['photo-5000', 'photo-7000'] },
+  args: { defaultSelectedKeys: [], disabledKeys: [], defaultPinnedKeys: ['photo-500', 'photo-700'] },
   render: function Render(args) {
-    const [list, setList] = useState(photos);
+    const [list, setList] = useState(photos.slice(0, 1000));
     return (
       <ListView
         {...args}
@@ -309,9 +309,9 @@ export const ManyRowsInteraction: Story = {
       return a.bottom > view.top && a.top < view.bottom;
     };
     // The rows and the heading of the pinned ones.
-    await expect(grid).toHaveAttribute('aria-rowcount', '10001');
+    await expect(grid).toHaveAttribute('aria-rowcount', '1001');
     await expect(c.getAllByRole('row').length).toBeLessThan(40);
-    await expect(row(5000)).toHaveAttribute('aria-rowindex', '2');
+    await expect(row(500)).toHaveAttribute('aria-rowindex', '2');
     await expect(row(1)).toHaveAttribute('aria-rowindex', '4');
 
     // Two selected neighbours share one fill.
@@ -321,22 +321,22 @@ export const ManyRowsInteraction: Story = {
 
     row(2).focus();
     await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
-    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 3 of 9998');
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 3 of 998');
     await waitFor(() => expect(row(2)).toHaveFocus());
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
     await expect(c.getByRole('button', { name: 'Move Photo 2' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await opened('menu', 'Move Photo 2');
     await userEvent.click(screen.getByRole('menuitem', { name: 'Move to bottom' }));
-    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 9998 of 9998');
-    await waitFor(() => expect(row(2)).toHaveAttribute('aria-rowindex', '10001'));
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 998 of 998');
+    await waitFor(() => expect(row(2)).toHaveAttribute('aria-rowindex', '1001'));
 
     row(1).focus();
     await userEvent.keyboard('{End}');
     await waitFor(() => expect(row(2)).toHaveFocus());
     await waitFor(() => expect(inView(row(2))).toBe(true));
-    await waitFor(() => expect(inView(row(10000))).toBe(true));
-    await userEvent.click(within(row(10000)).getByRole('button', { name: 'Pin Photo 10000' }));
-    await waitFor(() => expect(row(10000)).toHaveAttribute('aria-rowindex', '4'));
+    await waitFor(() => expect(inView(row(1000))).toBe(true));
+    await userEvent.click(within(row(1000)).getByRole('button', { name: 'Pin Photo 1000' }));
+    await waitFor(() => expect(row(1000)).toHaveAttribute('aria-rowindex', '4'));
   },
 };
