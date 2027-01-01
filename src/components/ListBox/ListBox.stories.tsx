@@ -138,7 +138,10 @@ export const JoinedFill: Story = {
   ...SelectedNeighbours,
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
-    const options = within(canvasElement).getAllByRole('option');
+    const canvas = within(canvasElement);
+    // For a moment before the rows, React Aria shows the empty state, which is an option too.
+    await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(4));
+    const options = canvas.getAllByRole('option');
     // Of every row: is its fill flat at the top, flat at the bottom, and does it reach the next row.
     const shape = () =>
       options.map((row) => {
