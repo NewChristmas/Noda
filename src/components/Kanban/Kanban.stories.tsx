@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
-import { Kanban, type KanbanColumnData } from './Kanban';
+import { useState } from 'react';
+import { ArrowClockwise, ChatCircle } from 'lucevias';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { Badge, type BadgeColor } from '../Badge/Badge';
+import { Button } from '../Button/Button';
+import { Kanban, type KanbanCardData, type KanbanColumnData } from './Kanban';
 
 const columns: KanbanColumnData[] = [
   {
@@ -66,6 +70,7 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     variant: { control: 'inline-radio', options: ['plain', 'tinted'] },
     scrollColumns: { control: 'boolean' },
+    collapsible: { control: 'boolean' },
     selectionMode: { control: 'inline-radio', options: ['none', 'multiple'] },
   },
 } satisfies Meta<typeof Kanban>;
@@ -200,4 +205,150 @@ export const CardStates: Story = {
 
 export const EmptyColumn: Story = {
   args: { defaultColumns: [columns[0], { id: 'empty', title: 'To do', color: 'blue', cards: [] }] },
+};
+
+interface AgentTask extends KanbanCardData {
+  status?: { text: string; color: BadgeColor };
+  log: string;
+  action?: 'answer' | 'retry';
+}
+
+const agentTasks: KanbanColumnData<AgentTask>[] = [
+  {
+    id: 'you',
+    title: 'Needs you',
+    color: 'orange',
+    cards: [
+      {
+        id: 'a1',
+        title: 'Merge duplicate contacts',
+        status: { text: 'Question', color: 'warning' },
+        log: 'Found 1,312 duplicates. Keep the newest phone and email?',
+        action: 'answer',
+      },
+      {
+        id: 'a2',
+        title: 'Write the release notes',
+        status: { text: 'Failed', color: 'danger' },
+        log: 'The document is locked by another person',
+        action: 'retry',
+      },
+    ],
+  },
+  {
+    id: 'working',
+    title: 'Working',
+    color: 'blue',
+    cards: [
+      {
+        id: 'a3',
+        title: 'Compare competitor pricing',
+        progress: { value: 3, max: 5 },
+        log: 'Opened 12 pricing pages',
+      },
+    ],
+  },
+  {
+    id: 'done',
+    title: 'Done',
+    color: 'green',
+    cards: [{ id: 'a4', title: 'Summarize June spending', log: 'Spending is down 8% from May' }],
+  },
+];
+
+/** `renderCardContent` adds your own content under the title: here a status, the last line of the log and an answer. */
+export const CustomContent: Story = {
+  render: () => {
+    const [columns, setColumns] = useState(agentTasks);
+    const resume = (task: AgentTask) =>
+      setColumns((all) =>
+        all.map((column) => {
+          if (column.id === 'you') return { ...column, cards: column.cards.filter((c) => c.id !== task.id) };
+          if (column.id !== 'working') return column;
+          const log = task.action === 'answer' ? 'Merging 1,312 contacts' : 'Opening the document again';
+          return { ...column, cards: [{ ...task, status: undefined, action: undefined, log }, ...column.cards] };
+        }),
+      );
+    return (
+      <Kanban
+        aria-label="Agent tasks"
+        columns={columns}
+        onColumnsChange={setColumns}
+        renderCardContent={(task) => (
+          <>
+            {task.status && (
+              <Badge color={task.status.color} className="self-start">
+                {task.status.text}
+              </Badge>
+            )}
+            <span className="text-p3 text-secondary">{task.log}</span>
+            {task.action && (
+              <Button size="sm" variant="secondary" className="self-start" onPress={() => resume(task)}>
+                {task.action === 'answer' ? <ChatCircle /> : <ArrowClockwise />}
+                {task.action === 'answer' ? 'Answer' : 'Try again'}
+              </Button>
+            )}
+          </>
+        )}
+      />
+    );
+  },
+};
+
+/** `collapsible` folds a column into a strip with its title and count. The strip still takes cards. */
+export const CollapsibleColumns: Story = {
+  args: { collapsible: true, defaultCollapsedKeys: ['backlog', 'done'] },
+};
+
+/** A button inside a card works by pointer and keyboard and does not pick the card up. */
+export const CustomContentInteraction: Story = {
+  ...CustomContent,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas }) => {
+    const column = (name: RegExp) => canvas.getByRole('group', { name });
+    await userEvent.click(canvas.getByRole('button', { name: 'Try again' }));
+    const working = column(/^Working/);
+    await expect(await within(working).findByText('Opening the document again')).toBeVisible();
+    // By keyboard: the arrow goes from the card to what is inside it.
+    within(column(/^Needs you/))
+      .getByRole('row')
+      .focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect(canvas.getByRole('button', { name: 'Answer' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(await within(working).findByText('Merging 1,312 contacts')).toBeVisible();
+    await expect(canvas.getByText('No tasks yet')).toBeVisible();
+  },
+};
+
+/** Folding keeps the focus, and a card goes into a folded column by keyboard. */
+export const CollapseInteraction: Story = {
+  args: { collapsible: true, onCollapsedChange: fn(), onColumnsChange: fn() },
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, args }) => {
+    canvas.getByRole('button', { name: 'Collapse Done' }).focus();
+    await userEvent.keyboard('{Enter}');
+    const strip = canvas.getByRole('button', { name: 'Done 0' });
+    await expect(strip).toHaveFocus();
+    await expect(strip).toHaveAttribute('aria-expanded', 'false');
+    await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(new Set(['done']));
+
+    // The arrow goes from the card to its "Move" button, and Enter picks the card up.
+    canvas.getByRole('row', { name: 'Push notification settings' }).focus();
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await waitFor(() => expect(document.activeElement).toHaveAccessibleName(/^Insert/));
+    await userEvent.tab();
+    await waitFor(() => expect(strip).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    const filled = await canvas.findByRole('button', { name: 'Done 1' });
+    await expect(filled).toHaveFocus();
+    await expect(args.onColumnsChange).toHaveBeenCalledOnce();
+
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByRole('button', { name: 'Collapse Done' })).toHaveFocus();
+    const done = within(canvas.getByRole('group', { name: 'Done 1' }));
+    // The column fades in.
+    await waitFor(() => expect(done.getByText('Push notification settings')).toBeVisible());
+    await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(new Set());
+  },
 };
