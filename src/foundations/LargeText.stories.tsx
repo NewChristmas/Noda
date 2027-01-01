@@ -29,6 +29,7 @@ import {
   EmptyState,
   ListBox,
   ListBoxItem,
+  LiveStatus,
   Radio,
   RadioGroup,
   SearchField,
@@ -157,6 +158,15 @@ export const Content: Story = {
           role: 'Asked for a market report',
           team: [{ id: 'prices', name: 'Price finder', status: 'running', step: 'Opening page 9 of 12', cost: 0.06 }],
         }}
+      />
+      <LiveStatus
+        name="Researcher"
+        status="waiting"
+        steps={[{ id: 'prices', label: 'Found 14 prices' }]}
+        duration="1:24"
+        request="Publish the comparison?"
+        actions={<Button size="sm">Publish</Button>}
+        className="mb-160"
       />
       <StatusStrip
         label="Payments"

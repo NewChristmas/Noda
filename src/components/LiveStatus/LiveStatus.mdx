@@ -1,0 +1,163 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './LiveStatus.stories';
+import { LiveStatus } from './LiveStatus';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Live Status"
+  description="A pill that says what happens right now. It takes the shape of every step, and opens to the last steps, pause and stop."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Current step', 'text/primary', 'Paragraph/P2, shimmers while the work goes on'],
+  ['Time', 'text/secondary', 'Paragraph/P3, digits of equal width'],
+  ['Name in the panel', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Earlier steps', 'text/secondary', 'Paragraph/P2'],
+  ['Icon of the step', ['icon/accent', 'text/status/warning', 'text/status/success', 'text/status/danger'], 'Accent while working, then the color of the status'],
+  ['Container', 'bg/overlay', 'Shadow 3, no border'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Height', 'spacing/44', 'Closed. A question makes it taller'],
+  ['Width', '', 'By the step, up to 360 px. The open panel is 360 px, or as wide as the screen'],
+  ['Padding', 'spacing/12', '16 px at the end'],
+  ['Icon', 'spacing/24', '20 px, or 12 px inside the ring of progress. 8 px to the text'],
+  ['Corners', 'shape/popover/body', 'The same closed and open, so they don’t jump on the way'],
+]} />
+
+</Section>
+
+<Section title="Open" description="The last steps, oldest first, and the controls.">
+
+<Frame of={Stories.Open} />
+
+</Section>
+
+<Section title="Statuses">
+
+<Frame of={Stories.Statuses} />
+
+</Section>
+
+<Section title="Motion" description="The pill grows and shrinks to its content with the spring of Accordion, and the new icon pops in. With reduced motion the size changes at once.">
+
+<Frame of={Stories.Steps} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Live Status | One piece of work that goes on while the person does something else on the screen |
+| [Agent Card](?path=/docs/ai-agent-card--docs) | An agent in its own place on the page, with model, cost and context |
+| [Toast](?path=/docs/feedback-toast--docs) | A message about something that has already happened |
+| [Status Line](?path=/docs/feedback-status-line--docs) | The data on the screen may be out of date |
+
+Show one at a time. For several agents use Agent Cards.
+
+</Section>
+
+<Section title="Place" description="The pill covers the page and doesn’t push it: closed, it takes one line, and the panel opens over what is next to it.">
+
+Keep it in one place on every screen with `className="fixed inset-x-0 top-16 z-floating px-16"`. At the bottom set `placement="bottom"`, so it opens upwards.
+
+<Frame of={Stories.OverAScreen} />
+
+</Section>
+
+<Section title="The step" description="The last item of `steps` is what happens now.">
+
+Add an item when a new step starts, and rewrite the one before it in the past tense.
+
+<DoDont
+  doExample={<LiveStatus name="Researcher" steps={[{ id: '1', label: 'Comparing five prices' }]} />}
+  doText="Say what is done, in two to five words."
+  dontExample={<LiveStatus name="Researcher" steps={[{ id: '1', label: 'Processing…' }]} />}
+  dontText="Don’t say only that something is going on."
+/>
+
+- When the end is known, set `progress`: a ring goes around the icon.
+- When it is done, say what came out: “Found 14 prices”. Take the pill away after a few seconds.
+- When it failed, say why, and put a way out in `actions`.
+
+</Section>
+
+<Section title="When it needs you" description="`request` is the question, `actions` are the answers. Both are in view without opening the pill.">
+
+<Frame of={Stories.NeedsYou} />
+
+</Section>
+
+<Section title="Many steps" description="The panel shows the last four. Change that with `maxSteps`.">
+
+<Frame of={Stories.ManySteps} />
+
+</Section>
+
+<Section title="Pause and stop" description="Each button is there only with its callback: `onPauseChange` and `onStop`.">
+
+Leave out what the work can’t do. If stopping loses something, ask first with an [Alert Dialog](?path=/docs/overlays-alert-dialog--docs).
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Moves to the pill, then to the buttons'],
+  ['Enter / Space', 'Opens and closes the panel'],
+  ['Escape', 'Closes the panel from any button in it'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The pill is a button named by who works, the step and the status: “Researcher: Comparing prices, Working”.
+- A new status is announced: “Researcher: Needs you”. A new step is not, so the work doesn’t talk over the person.
+- When a pressed button goes away, as Stop does, the focus moves to the pill.
+- With one step and no controls there is nothing to open, and the pill is not a button.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/overlay' },
+  { fg: 'text/secondary', bg: 'bg/overlay' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
