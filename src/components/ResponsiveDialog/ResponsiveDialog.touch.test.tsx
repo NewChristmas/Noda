@@ -16,13 +16,30 @@ test('details open at the bottom of a phone and close with a swipe down', async 
   // The main button is above the other one, next to the content.
   const y = (name: string) => within(dialog).getByRole('button', { name }).getBoundingClientRect().top;
   expect(y('Repeat')).toBeLessThan(y('Dispute'));
-  await swipe(dialog.querySelector('.touch-none')!, { y: 200 });
+  // What the finger hit and which pointer events came: the swipe is lost now and then, and this says where.
+  const grip = dialog.querySelector('.touch-none')!;
+  const log: string[] = [];
+  const note = (e: PointerEvent) => log.push(`${e.type} ${Math.round(e.clientY)} ${(e.target as Element).tagName}`);
+  const types = ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture'] as const;
+  for (const t of types) document.addEventListener(t, note, true);
+  const box = grip.getBoundingClientRect();
+  const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+  log.push(
+    `grip ${Math.round(box.top)}-${Math.round(box.bottom)}, hit ${grip.contains(hit) ? 'grip' : hit?.outerHTML.slice(0, 80)}`,
+  );
+  let moves = 0;
+  const moved = () => moves++;
+  document.addEventListener('pointermove', moved, true);
+  await swipe(grip, { y: 200 });
+  for (const t of types) document.removeEventListener(t, note, true);
+  document.removeEventListener('pointermove', moved, true);
+  log.push(`${moves} moves`);
   // The swipe starts the exit at once. The sheet then slides out before it unmounts, and a busy browser may draw no frame
   // for seconds, so the wait is as long as the one for stories.
   await expect
     .poll(() => !dialog.isConnected || dialog.closest('[data-exiting]') !== null, {
       timeout: 15000,
-      message: 'the swipe did not start closing the sheet',
+      message: `the swipe did not start closing the sheet: ${log.join('; ')}`,
     })
     .toBe(true);
   await expect
