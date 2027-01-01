@@ -134,7 +134,10 @@ export const en = {
 
   'cascader.level': 'Level {level}',
 
+  'chart.event': '{name}: {at}.',
   'chart.minMax': '{name}: lowest {min} ({minAt}), highest {max} ({maxAt}).',
+  'chart.range': '{name}: from {from} to {to}.',
+  'chart.rangeOpen': '{name}: since {from}.',
   'chatAttachment.browse': 'Browse files',
   'chatAttachment.drop': 'Drop to attach',
   'chatAttachment.hint': 'Images, PDFs and audio up to 20 MB',
@@ -523,6 +526,16 @@ export const en = {
   'stackTrace.frameworkCount': { one: '{count} framework frame', other: '{count} framework frames' },
   'stackTrace.in': '{function} in {file}',
   'stackTrace.label': 'Stack trace',
+
+  'statusStrip.clean': 'No failures',
+  'statusStrip.degraded': 'Problems',
+  'statusStrip.degradedCount': '{count} with problems',
+  'statusStrip.down': 'Down',
+  'statusStrip.downCount': '{count} down',
+  'statusStrip.none': 'No data',
+  'statusStrip.responseTime': 'Response time',
+  'statusStrip.up': 'Working',
+  'statusStrip.uptime': 'Uptime',
 
   'stepper.stepOf': 'Step {index} of {total}',
 

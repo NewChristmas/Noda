@@ -33,6 +33,7 @@ import {
   RadioGroup,
   SearchField,
   Select,
+  StatusStrip,
   Switch,
   TextArea,
   TextField,
@@ -156,6 +157,17 @@ export const Content: Story = {
           role: 'Asked for a market report',
           team: [{ id: 'prices', name: 'Price finder', status: 'running', step: 'Opening page 9 of 12', cost: 0.06 }],
         }}
+      />
+      <StatusStrip
+        label="Payments"
+        data={[
+          { name: 'Yesterday', status: 'down' },
+          { name: 'Today', status: 'up' },
+        ]}
+        uptime={0.9987}
+        responseTime={240}
+        startLabel="Yesterday"
+        endLabel="Today"
       />
       <Alert title="Payment moved" description="The bank is closed on a public holiday." isClosable />
       <Disclosure defaultExpanded>

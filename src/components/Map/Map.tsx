@@ -142,6 +142,9 @@ function MapRoot({
     } catch {
       return;
     }
+    // MapLibre names every canvas "Map" and makes it a region: several maps on a page would be landmarks with one name.
+    // The region is the box around it, and the canvas is the part that takes the arrow keys.
+    m.getCanvas().setAttribute('role', 'application');
     m.on('error', () => {}); // tile or style failures must not crash the page
     m.on('moveend', () => {
       const { lng, lat } = m.getCenter();
@@ -177,7 +180,7 @@ function MapRoot({
       <div
         role="region"
         aria-label={ariaLabel}
-        className={`${shellCls} flex items-center justify-center p-24 text-center`}
+        className={`${shellCls} flex items-center justify-center p-24 text-center [&>*]:min-w-0 [&>*]:break-words`}
       >
         {fallback ?? <p className="max-w-280 text-p2 text-secondary">{t('map.fallback')}</p>}
       </div>
@@ -192,7 +195,9 @@ function MapRoot({
         {children}
         {controls && <Controls position={controlsPosition} {...controlsProps} />}
       </MapCtx.Provider>
-      <p className={`absolute bottom-0 ${attrSide} z-3 max-w-full bg-overlay/80 px-8 py-2 text-c2 text-secondary`}>
+      <p
+        className={`absolute bottom-0 ${attrSide} z-3 ${controls && controlsPosition.startsWith('bottom') ? 'max-w-[calc(100%-56px)]' : 'max-w-full'} bg-overlay/80 px-8 py-2 text-c2 text-secondary`}
+      >
         {credit}
       </p>
       {isLoading && (

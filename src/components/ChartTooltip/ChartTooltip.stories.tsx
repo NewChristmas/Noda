@@ -20,6 +20,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** What happened at this point. Line Chart and Area Chart fill it from `events` and `ranges`. */
+export const Notes: Story = { args: { notes: ['New version'] } };
+
 export const Series: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-start gap-24">

@@ -71,7 +71,7 @@ Disclosure.Trigger = function DisclosureTrigger({ level = 3, className, children
           aria-hidden
           className={`shrink-0 text-icon-secondary group-data-disabled:text-icon-disabled group-data-expanded:rotate-90 ${motion}`}
         />
-        <span className="min-w-0 flex-1">{children}</span>
+        <span className="min-w-0 flex-1 break-words">{children}</span>
       </AriaButton>
     </Heading>
   );
@@ -82,7 +82,9 @@ Disclosure.Panel = function DisclosurePanelSlot({ className, children }: { child
   const s = sizes[useContext(SizeCtx)];
   return (
     <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-      <div className={`pt-4 text-secondary group-data-disabled:text-disabled ${s.panel} ${className ?? ''}`}>
+      <div
+        className={`pt-4 break-words text-secondary group-data-disabled:text-disabled ${s.panel} ${className ?? ''}`}
+      >
         {children}
       </div>
     </DisclosurePanel>

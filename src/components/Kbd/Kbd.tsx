@@ -16,7 +16,7 @@ export function Kbd({ variant = 'default', className, ...props }: KbdProps) {
   return (
     <kbd
       {...props}
-      className={`inline-flex h-24 items-center justify-center gap-2 rounded-(--shape-kbd-container) px-8 py-2 font-body text-p2 font-medium text-secondary ${variants[variant]} ${className ?? ''}`}
+      className={`inline-flex h-24 shrink-0 items-center justify-center gap-2 rounded-(--shape-kbd-container) px-8 py-2 font-body text-p2 font-medium whitespace-nowrap text-secondary ${variants[variant]} ${className ?? ''}`}
     />
   );
 }

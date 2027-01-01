@@ -102,6 +102,13 @@ export {
   type DistributionBarProps,
   type DistributionBarSize,
 } from './components/DistributionBar/DistributionBar';
+export {
+  StatusStrip,
+  type StatusStripItem,
+  type StatusStripProps,
+  type StatusStripSize,
+  type StatusStripStatus,
+} from './components/StatusStrip/StatusStrip';
 export * from './components/Skeleton/Skeleton';
 export * from './components/Alert/Alert';
 export * from './components/EmptyState/EmptyState';

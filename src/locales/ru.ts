@@ -166,7 +166,10 @@ export const ru: Messages = {
 
   'cascader.level': 'Уровень {level}',
 
+  'chart.event': '{name}: {at}.',
   'chart.minMax': '{name}: минимум {min} ({minAt}), максимум {max} ({maxAt}).',
+  'chart.range': '{name}: начало {from}, конец {to}.',
+  'chart.rangeOpen': '{name}: начало {from}, ещё продолжается.',
   'chatAttachment.browse': 'Выбрать файлы',
   'chatAttachment.drop': 'Отпустите, чтобы прикрепить',
   'chatAttachment.hint': 'Изображения, PDF и аудио до 20 МБ',
@@ -599,6 +602,16 @@ export const ru: Messages = {
   },
   'stackTrace.in': '{function} в {file}',
   'stackTrace.label': 'Трассировка стека',
+
+  'statusStrip.clean': 'Сбоев не было',
+  'statusStrip.degraded': 'С перебоями',
+  'statusStrip.degradedCount': 'с перебоями: {count}',
+  'statusStrip.down': 'Сбой',
+  'statusStrip.downCount': 'со сбоем: {count}',
+  'statusStrip.none': 'Нет данных',
+  'statusStrip.responseTime': 'Время ответа',
+  'statusStrip.up': 'Работает',
+  'statusStrip.uptime': 'Доступность',
 
   'stepper.stepOf': 'Шаг {index} из {total}',
 

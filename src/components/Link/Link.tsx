@@ -30,28 +30,37 @@ const animatedUnderline =
   'transition-[color,box-shadow,background-size] duration-(--duration-medium) ' +
   'data-hovered:bg-position-[0%_100%] data-hovered:bg-size-[100%_1px] data-focus-visible:bg-size-[100%_1px] data-disabled:bg-size-[0%_1px]';
 
-/** The label twice, stacked: on hover each letter of the top copy slides up and its twin slides in, 12 ms apart. */
+/** Every word twice, stacked: on hover each letter of the top copy slides up and its twin slides in, 12 ms apart. Lines break between the words. */
 function Roll({ text }: { text: string }) {
-  const letters = (shift: string) =>
-    [...text].map((c, i) => (
+  const letters = (word: string, from: number, shift: string) =>
+    [...word].map((c, i) => (
       <span
         key={i}
         className={`inline-block whitespace-pre transition-[translate] duration-(--duration-slow) ease-(--ease-standard) motion-reduce:transition-none ${shift}`}
-        style={{ transitionDelay: `${i * 12}ms` }}
+        style={{ transitionDelay: `${(from + i) * 12}ms` }}
       >
         {c}
       </span>
     ));
+  const up = 'group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0';
+  let at = 0;
   return (
-    <span className="relative inline-flex overflow-hidden align-bottom">
+    <>
       <span className="sr-only">{text}</span>
-      <span aria-hidden className="inline-flex">
-        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
+      <span aria-hidden>
+        {text.split(/(\s+)/).map((word, i) => {
+          const from = at;
+          at += [...word].length;
+          if (!word.trim()) return word;
+          return (
+            <span key={i} className="relative inline-flex overflow-hidden align-bottom">
+              <span className="inline-flex">{letters(word, from, up)}</span>
+              <span className="absolute inset-x-0 top-full inline-flex">{letters(word, from, up)}</span>
+            </span>
+          );
+        })}
       </span>
-      <span aria-hidden className="absolute inset-x-0 top-full inline-flex">
-        {letters('group-data-hovered/link:-translate-y-full motion-reduce:group-data-hovered/link:translate-y-0')}
-      </span>
-    </span>
+    </>
   );
 }
 
@@ -62,7 +71,7 @@ export function Link({ size, underline, hoverEffect = 'none', className, childre
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group/link cursor-pointer rounded-(--shape-link-container) text-link-default outline-none',
+          'group/link cursor-pointer break-words rounded-(--shape-link-container) text-link-default outline-none',
           underline === 'animated' ? '' : 'transition-[color,box-shadow] duration-(--duration-fast)',
           'ease-standard motion-reduce:transition-none',
           'visited:text-link-visited data-hovered:text-link-hover data-pressed:text-link-pressed data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-link-default data-disabled:opacity-50',

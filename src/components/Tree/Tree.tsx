@@ -245,6 +245,9 @@ export interface TreeItemProps extends Omit<AriaTreeItemProps, 'children' | 'cla
   className?: string;
 }
 
+// Levels deeper than half of the width keep the same indent, or nothing is left for the name.
+const DEEPEST = '50%';
+
 function Item({ title, textValue, icon, meta, children, className = '', ...props }: TreeItemProps) {
   const { size, showGuides, indeterminate } = useContext(TreeContext);
   const s = sizes[size];
@@ -267,16 +270,25 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
     >
       <TreeItemContent>
         {({ level, hasChildItems, isExpanded, isSelected, isDisabled, selectionMode }) => (
-          <div className="flex min-w-0 flex-1 items-center gap-8" style={{ paddingInlineStart: 8 + (level - 1) * 20 }}>
-            {showGuides &&
-              Array.from({ length: level - 1 }, (_, i) => (
-                <span
-                  key={i}
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 w-px bg-(--border-color-secondary)"
-                  style={{ insetInlineStart: 16 + i * 20 }}
-                />
-              ))}
+          <div
+            className="flex min-w-0 flex-1 items-center gap-8"
+            style={{ paddingInlineStart: `min(${8 + (level - 1) * 20}px, ${DEEPEST})` }}
+          >
+            {showGuides && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 start-0 overflow-hidden"
+                style={{ width: DEEPEST }}
+              >
+                {Array.from({ length: level - 1 }, (_, i) => (
+                  <span
+                    key={i}
+                    className="absolute inset-y-0 w-px bg-(--border-color-secondary)"
+                    style={{ insetInlineStart: 16 + i * 20 }}
+                  />
+                ))}
+              </span>
+            )}
             {hasChildItems ? (
               <Button
                 slot="chevron"
@@ -308,7 +320,11 @@ function Item({ title, textValue, icon, meta, children, className = '', ...props
             >
               {title}
             </span>
-            {meta != null && <span className={`shrink-0 ${s.meta} ${isDisabled ? '' : 'text-secondary'}`}>{meta}</span>}
+            {meta != null && (
+              <span className={`max-w-[40%] shrink-0 truncate ${s.meta} ${isDisabled ? '' : 'text-secondary'}`}>
+                {meta}
+              </span>
+            )}
           </div>
         )}
       </TreeItemContent>
