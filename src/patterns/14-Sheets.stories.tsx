@@ -75,7 +75,7 @@ export const Leaving: Story = {
 
 // Toasts outlive a story: the next one starts without them.
 const interaction = { tags: ['!dev', '!autodocs'], beforeEach: () => () => toast.clear() };
-const gone = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), { timeout: 3000 });
+const gone = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 
 export const NotificationsInteraction: Story = {
   ...interaction,

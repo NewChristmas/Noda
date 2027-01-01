@@ -44,7 +44,7 @@ const meta = {
   ],
   // Fenced code highlights asynchronously: snapshots wait for it.
   play: async ({ canvasElement }) => {
-    await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull(), { timeout: 5000 });
+    await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull());
   },
 } satisfies Meta<typeof Markdown>;
 export default meta;

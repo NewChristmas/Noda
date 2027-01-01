@@ -151,7 +151,7 @@ export const PersonalInteraction: Story = {
     await userEvent.type(email, '.org');
     await expect(save).toBeEnabled();
     await userEvent.click(save);
-    await waitFor(() => expect(screen.getByText('Saved')).toBeVisible(), { timeout: 3000 });
+    await waitFor(() => expect(screen.getByText('Saved')).toBeVisible());
     await waitFor(() => expect(save).toBeDisabled());
   },
 };

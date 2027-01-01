@@ -36,13 +36,13 @@ export const TimerInteraction: Story = {
     const startText = timer.textContent;
     await userEvent.click(c.getByRole('button', { name: 'Start' }));
     await expect(reset).toBeEnabled();
-    await waitFor(() => expect(timer.textContent).not.toBe(startText), { timeout: 3000 });
+    await waitFor(() => expect(timer.textContent).not.toBe(startText));
     await userEvent.click(c.getByRole('button', { name: 'Pause' }));
     await expect(reset).toBeEnabled();
     await userEvent.click(reset);
     await expect(c.getByRole('button', { name: 'Start' })).toBeInTheDocument();
     await userEvent.click(c.getByRole('button', { name: 'Start' }));
-    await waitFor(() => expect(args.onComplete).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    await waitFor(() => expect(args.onComplete).toHaveBeenCalledTimes(1));
     await expect(c.getByRole('button', { name: 'Restart' })).toBeInTheDocument();
   },
 };

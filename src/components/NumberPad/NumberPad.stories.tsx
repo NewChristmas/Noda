@@ -73,7 +73,7 @@ export const NumberPadInteraction: Story = {
     await expect(args.onChange).toHaveBeenLastCalledWith('1250.7');
     // Holding the key clears the rest.
     await userEvent.pointer({ keys: '[MouseLeft>]', target: c.getByRole('button', { name: 'Delete' }) });
-    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith(''), { timeout: 3000 });
+    await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith(''));
     await userEvent.pointer({ keys: '[/MouseLeft]' });
   },
 };

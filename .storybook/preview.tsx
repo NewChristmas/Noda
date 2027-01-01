@@ -11,9 +11,10 @@ import { LocaleProvider } from '../src/components/LocaleProvider/LocaleProvider'
 import { TooltipProvider } from '../src/components/Tooltip/Tooltip';
 import { ru } from '../src/locales/ru';
 
-// `waitFor` and `findBy…` give up after a second by default. Safari and Firefox on a CI runner sometimes need longer to
-// deliver a scroll event or end an animation while a heavy story, such as a map, draws next to them.
-configure({ asyncUtilTimeout: 5000 });
+// `waitFor` and `findBy…` give up after a second by default. On a busy CI runner a page sometimes draws nothing for several
+// seconds (5.4 s was seen in Safari), while its timers go on: no scroll event comes and no animation ends until the next frame,
+// so a dialog stays open and `data-scrolled` is late. Don't pass a shorter `timeout` in a story: a wait ends as soon as it can.
+configure({ asyncUtilTimeout: 15000 });
 
 // Rule 1: nothing in a story navigates or reloads. One capture-phase guard instead of per-example handlers.
 if (typeof document !== 'undefined') {

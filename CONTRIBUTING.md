@@ -188,6 +188,8 @@ npm run test:firefox -- src/components/Sheet
 
 The whole set in WebKit needs a lot of memory: run it in parts with `-- --shard=1/3`, `2/3`, `3/3`. A story that needs a finger in every browser takes `touchDrag` from `.storybook/touch.ts`: it sends made-up events, because only Chromium can construct `TouchEvent`. It does not replace the tests below.
 
+On a busy runner a page can go without a single frame for several seconds while its timers run on. Until the next frame no animation ends and no scroll event comes, so a closing dialog stays on the page. `waitFor` and `findBy…` therefore wait up to 15 s (`.storybook/preview.tsx`): leave out a shorter `timeout` of your own.
+
 **Gestures** are tested with a real finger in `<Name>.touch.test.tsx`, on a phone-sized screen in Chromium. `npm test` runs them, one file at a time; alone: `npx vitest run --project touch --no-file-parallelism`. The helpers in `.storybook/finger.ts` send touches through the browser, which then scrolls, cancels the pointer or clicks by itself:
 
 ```tsx

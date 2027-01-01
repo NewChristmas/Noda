@@ -94,7 +94,7 @@ export const GroupInteraction: Story = {
     await expect(canvas.getByText('Owes you $35')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Pay Kim' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Pay $22' }));
-    await waitFor(() => expect(canvas.getByText('All settled')).toBeVisible(), { timeout: 3000 });
+    await waitFor(() => expect(canvas.getByText('All settled')).toBeVisible());
   },
 };
 
