@@ -52,6 +52,8 @@ export const en = {
   'actionBar.clear': 'Clear selection',
   'actionBar.label': 'Bulk actions',
 
+  'activityFeed.unread': 'unread',
+
   'agenda.allDay': 'all day',
   'agenda.allDayRow': 'all-day',
   'agenda.day': 'Day',

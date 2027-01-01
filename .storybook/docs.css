@@ -157,13 +157,13 @@
 .sbdocs.sbdocs-wrapper .doc-section > :where(ul, ol) {
   padding-left: 24px;
 }
-.sbdocs.sbdocs-wrapper .doc-section li {
+.sbdocs.sbdocs-wrapper .doc-section li:not(.sb-unstyled *, .docs-story *, .sb-story *) {
   margin: 0 0 8px;
   font-size: 16px;
   line-height: 24px;
   padding: 0;
 }
-.sbdocs.sbdocs-wrapper .doc-section li:last-child {
+.sbdocs.sbdocs-wrapper .doc-section li:last-child:not(.sb-unstyled *, .docs-story *, .sb-story *) {
   margin-bottom: 0;
 }
 .doc-hero-preview > * {
