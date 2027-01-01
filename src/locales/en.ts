@@ -195,9 +195,12 @@ export const en = {
   'command.search': 'Search commands',
 
   'context.cache': 'Cache',
+  'context.compact': 'Compact',
+  'context.compactAt': 'Compacts at {tokens}',
   'context.input': 'Input',
   'context.label': 'Context',
   'context.model': 'Model',
+  'context.other': 'Other',
   'context.output': 'Output',
   'context.reasoning': 'Reasoning',
   'context.trigger': '{percent}% context',

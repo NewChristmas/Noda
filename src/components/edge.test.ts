@@ -9,7 +9,7 @@ const covered = new Set(folders(import.meta.glob('./*/*.edge.stories.tsx')));
 const withoutEdgeCases = `
 AppLayout AudioPlayer Boreal Carousel ChainOfThought ChartTooltip ChatConversation ChatListView
 ChatLoader ChatMessageActions ChatSource ChatTool Checkpoint CloseButton CodeBlock Command
-Confirmation Context ContextMenu CursorFollow Disclosure Drape Drawer Dropdown EmojiReactionButton
+Confirmation ContextMenu CursorFollow Disclosure Drape Drawer Dropdown EmojiReactionButton
 FileTree FloatingToc GlowFrame HoloCard HoverCard IconButton Image ImageViewer InlineCitation Kbd
 Lacquer Link Lumen Map Markdown Marker Notification PhotoGrid Plan Popconfirm Popover
 PressableFeedback PromptInput PullToRefresh Queue Resizable ResponsiveDialog Scroll ScrollProgress
