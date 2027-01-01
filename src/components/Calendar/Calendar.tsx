@@ -70,66 +70,64 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
       </div>
       <div className="flex flex-wrap items-start gap-16">
         {Array.from({ length: numberOfMonths }, (_, i) => (
-          <CalendarGrid
-            key={i}
-            offset={{ months: i }}
-            weekdayStyle="short"
-            className="w-280 max-w-full table-fixed border-collapse"
-          >
-            <CalendarGridHeader>
-              {(day) => (
-                <CalendarHeaderCell className="h-32 p-0 text-center text-c2 font-normal text-secondary">
-                  {day.slice(0, 2)}
-                </CalendarHeaderCell>
-              )}
-            </CalendarGridHeader>
-            <CalendarGridBody>
-              {(date) => (
-                <CalendarCell
-                  date={date}
-                  className={({ isSelected, isSelectionStart, isSelectionEnd }) =>
-                    cx(
-                      'group/cell relative flex h-40 cursor-default items-center justify-center outline-none',
-                      multi ? 'data-outside-month:invisible' : '',
-                      range && isSelected
-                        ? "before:absolute before:inset-y-2 before:bg-accent-muted before:forced-colors:border-y before:content-[''] " +
-                            (isSelectionStart && isSelectionEnd
-                              ? 'before:hidden'
-                              : isSelectionStart
-                                ? 'before:inset-x-0 before:left-1/2'
-                                : isSelectionEnd
-                                  ? 'before:inset-x-0 before:right-1/2'
-                                  : 'before:inset-x-0')
-                        : '',
-                    )
-                  }
-                >
-                  {({ formattedDate, date: d, isSelected, isSelectionStart, isSelectionEnd }) => {
-                    const filled = isSelected && (!range || isSelectionStart || isSelectionEnd);
-                    const isToday = !!today && d.compare(today) === 0;
-                    return (
-                      <span
-                        className={cx(
-                          'relative flex size-36 items-center justify-center rounded-full text-p2',
-                          'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
-                          'group-data-outside-month/cell:text-tertiary group-data-disabled/cell:not-group-data-outside-month/cell:text-disabled group-data-unavailable/cell:text-disabled',
-                          'group-data-focus-visible/cell:focus-ring',
-                          filled
-                            ? 'bg-accent font-medium text-on-color'
-                            : cx(
-                                'group-data-hovered/cell:not-group-data-disabled/cell:bg-state-hover group-data-focused/cell:bg-primary',
-                                isToday && !isSelected ? 'border border-accent font-medium text-accent' : '',
-                              ),
-                        )}
-                      >
-                        {formattedDate}
-                      </span>
-                    );
-                  }}
-                </CalendarCell>
-              )}
-            </CalendarGridBody>
-          </CalendarGrid>
+          // The width is on a box around the table: Safari ignores `max-width` on a table.
+          <div key={i} className="w-280 max-w-full">
+            <CalendarGrid offset={{ months: i }} weekdayStyle="short" className="w-full table-fixed border-collapse">
+              <CalendarGridHeader>
+                {(day) => (
+                  <CalendarHeaderCell className="h-32 p-0 text-center text-c2 font-normal text-secondary">
+                    {day.slice(0, 2)}
+                  </CalendarHeaderCell>
+                )}
+              </CalendarGridHeader>
+              <CalendarGridBody>
+                {(date) => (
+                  <CalendarCell
+                    date={date}
+                    className={({ isSelected, isSelectionStart, isSelectionEnd }) =>
+                      cx(
+                        'group/cell relative flex h-40 cursor-default items-center justify-center outline-none',
+                        multi ? 'data-outside-month:invisible' : '',
+                        range && isSelected
+                          ? "before:absolute before:inset-y-2 before:bg-accent-muted before:forced-colors:border-y before:content-[''] " +
+                              (isSelectionStart && isSelectionEnd
+                                ? 'before:hidden'
+                                : isSelectionStart
+                                  ? 'before:inset-x-0 before:left-1/2'
+                                  : isSelectionEnd
+                                    ? 'before:inset-x-0 before:right-1/2'
+                                    : 'before:inset-x-0')
+                          : '',
+                      )
+                    }
+                  >
+                    {({ formattedDate, date: d, isSelected, isSelectionStart, isSelectionEnd }) => {
+                      const filled = isSelected && (!range || isSelectionStart || isSelectionEnd);
+                      const isToday = !!today && d.compare(today) === 0;
+                      return (
+                        <span
+                          className={cx(
+                            'relative flex size-36 items-center justify-center rounded-full text-p2',
+                            'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+                            'group-data-outside-month/cell:text-tertiary group-data-disabled/cell:not-group-data-outside-month/cell:text-disabled group-data-unavailable/cell:text-disabled',
+                            'group-data-focus-visible/cell:focus-ring',
+                            filled
+                              ? 'bg-accent font-medium text-on-color'
+                              : cx(
+                                  'group-data-hovered/cell:not-group-data-disabled/cell:bg-state-hover group-data-focused/cell:bg-primary',
+                                  isToday && !isSelected ? 'border border-accent font-medium text-accent' : '',
+                                ),
+                          )}
+                        >
+                          {formattedDate}
+                        </span>
+                      );
+                    }}
+                  </CalendarCell>
+                )}
+              </CalendarGridBody>
+            </CalendarGrid>
+          </div>
         ))}
       </div>
     </>
