@@ -372,6 +372,16 @@ export {
   type GradientBackgroundVariant,
 } from './components/GradientBackground/GradientBackground';
 export { VoiceOrb, type VoiceOrbProps, type VoiceOrbState } from './components/VoiceOrb/VoiceOrb';
+export {
+  Companion,
+  type CompanionActions,
+  type CompanionFace,
+  type CompanionMood,
+  type CompanionProps,
+  type CompanionShape,
+  type CompanionSurface,
+  type CompanionTemper,
+} from './components/Companion/Companion';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export {
   Kpi,
