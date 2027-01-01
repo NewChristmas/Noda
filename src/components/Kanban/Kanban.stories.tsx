@@ -346,9 +346,10 @@ export const CollapseInteraction: Story = {
 
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('button', { name: 'Collapse Done' })).toHaveFocus();
-    const done = within(canvas.getByRole('group', { name: 'Done 1' }));
-    // The column fades in.
-    await waitFor(() => expect(done.getByText('Push notification settings')).toBeVisible());
+    const done = canvas.getByRole('group', { name: 'Done 1' });
+    await expect(within(done).getByText('Push notification settings')).toBeInTheDocument();
+    // The column fades in, and axe must see its final colors.
+    await waitFor(() => expect(done.getAnimations()).toHaveLength(0));
     await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(new Set());
   },
 };
