@@ -430,7 +430,9 @@ export const ManyRowsInteraction: Story = {
     await userEvent.click(within(at(3)!).getByRole('checkbox'));
     await expect(at(3)).toHaveAttribute('aria-selected', 'true');
     at(3)!.focus();
-    await userEvent.keyboard('{ArrowDown}{Control>}{End}{/Control}');
+    // React Aria reads Cmd instead of Ctrl on a Mac.
+    const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Meta' : 'Control';
+    await userEvent.keyboard(`{ArrowDown}{${mod}>}{End}{/${mod}}`);
     await waitFor(() => expect(at(1001)).toHaveFocus());
     await waitFor(() => expect(inView(at(1001)!)).toBe(true));
     await waitFor(() => expect(isFilled()).toBe(true));
@@ -441,7 +443,7 @@ export const ManyRowsInteraction: Story = {
     scroller.scrollTop = 0;
     await waitFor(() => expect(at(3)).toHaveAttribute('aria-selected', 'true'));
     await expect(focused).toHaveFocus();
-    await userEvent.keyboard('{Control>}{Home}{/Control}{Shift>}{ArrowDown}{ArrowDown}{/Shift}');
+    await userEvent.keyboard(`{${mod}>}{Home}{/${mod}}{Shift>}{ArrowDown}{ArrowDown}{/Shift}`);
     await waitFor(() => expect(at(4)).toHaveAttribute('aria-selected', 'true'));
 
     // A moved column is moved in every row, also in those drawn later.
