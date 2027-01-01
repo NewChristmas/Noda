@@ -1,0 +1,140 @@
+import { Controls, Meta } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './StatusStrip.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Status Strip"
+  description="How a service or an agent worked over time: a thin bar per period, where failures stand out."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs" description="A failure is taller as well as red, so it is found without telling the colors apart.">
+
+<TokenTable rows={[
+  ['Working', 'bg/status/success', 'Lowest bar that was measured'],
+  ['Problems', 'bg/status/warning', 'Taller'],
+  ['Down', 'bg/status/danger', 'The whole height of the strip'],
+  ['No data', 'border/primary', 'A dot'],
+  ['Name, uptime', 'text/primary', 'Paragraph/P2 · Medium; the name of a part is Regular'],
+  ['Response time', 'text/secondary', 'Paragraph/P2'],
+  ['Start and end', 'text/secondary', 'Paragraph/P3'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Height', '—', 'sm 24 px · md 32 px'],
+  ['Bar width', '—', 'Up to 7 px; whole pixels, so all bars look the same'],
+  ['Bar radius', 'radius/2', ''],
+  ['Name, bars, dates', 'spacing/8', ''],
+  ['Between parts', 'spacing/16', ''],
+]} />
+
+</Section>
+
+<Section title="Sizes">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Parts" description="Put a Status Strip for every part inside. The name of the whole becomes a button that opens them.">
+
+The parts are as wide as the whole, so a failure lines up with what caused it. Give all of them the same periods, and the dates only to the strip on top.
+
+<Frame of={Stories.Parts} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+A period in `data` has a `name` and a `status`: `up`, `degraded`, `down` or `none`. Its `uptime` and `detail` show in the tooltip.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Status Strip | It matters when something failed and how often |
+| [Badge](?path=/docs/data-display-badge--docs) | Only the state right now |
+| [Line Chart](?path=/docs/charts-line-chart--docs) | The value itself matters: how the response time grew |
+| [Timeline](?path=/docs/data-display-timeline--docs) | The steps of one failure, with texts |
+
+</Section>
+
+<Section title="Periods" description="One bar is one equal period: an hour, a day.">
+
+Show 24 hours, 30 or 90 days. 90 bars still stand apart on a phone, more of them run together.
+
+<Frame of={Stories.NinetyDays} />
+
+</Section>
+
+<Section title="Agents" description="For an agent the uptime can be the share of runs that ended well.">
+
+Use `none` for the time before the agent started. It is not a failure and not a success.
+
+<Frame of={Stories.Agents} />
+
+</Section>
+
+<Section title="Numbers">
+
+- The uptime is rounded down: 99.996% reads as 99.99%. Only a time without failures is 100%.
+- Write in `detail` what people noticed and for how long: “Payments failed for 42 minutes”, not “Error 503”.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The bars are one stop for Tab.">
+
+<KeyTable rows={[
+  ['← / →', 'The period before or after'],
+  ['Home / End', 'The first or the latest period'],
+  ['Escape', 'Hides the tooltip'],
+  ['Enter / Space', 'On the name: opens and closes the parts'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The strip is a slider with the name of what is watched. Its description sums the time up: “1 down, 2 with problems”.
+- Every period is read whole: “December 13, Down, 97.08%, Payments failed for 42 minutes”.
+
+</Section>
+
+<Section title="Touch" description="Press the bars or slide a finger along them. The tooltip stays until you press somewhere else." />
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

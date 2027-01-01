@@ -597,6 +597,16 @@ export const ru: Messages = {
   'stackTrace.in': '{function} в {file}',
   'stackTrace.label': 'Трассировка стека',
 
+  'statusStrip.clean': 'Сбоев не было',
+  'statusStrip.degraded': 'С перебоями',
+  'statusStrip.degradedCount': 'с перебоями: {count}',
+  'statusStrip.down': 'Сбой',
+  'statusStrip.downCount': 'со сбоем: {count}',
+  'statusStrip.none': 'Нет данных',
+  'statusStrip.responseTime': 'Время ответа',
+  'statusStrip.up': 'Работает',
+  'statusStrip.uptime': 'Доступность',
+
   'stepper.stepOf': 'Шаг {index} из {total}',
 
   'tabBar.label': 'Разделы',
