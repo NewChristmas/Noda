@@ -16,6 +16,7 @@ import * as select from '../components/Select/Select.stories';
 import * as separator from '../components/Separator/Separator.stories';
 import * as sidebar from '../components/Sidebar/Sidebar.stories';
 import * as slider from '../components/Slider/Slider.stories';
+import * as statusStrip from '../components/StatusStrip/StatusStrip.stories';
 import * as switches from '../components/Switch/Switch.stories';
 import * as tabs from '../components/Tabs/Tabs.stories';
 import * as textField from '../components/TextField/TextField.stories';
@@ -194,6 +195,7 @@ describe('keyboard focus is a 2 px outline', () => {
     ['page', pagination, 'Playground'],
     ['day', calendar, 'Playground'],
     ['day of a strip', dateStrip, 'Playground'],
+    ['bars over time', statusStrip, 'Playground'],
     ['list row', listView, 'Playground'],
   ];
   /** Elements with a focus outline. */

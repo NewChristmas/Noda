@@ -521,6 +521,16 @@ export const en = {
   'stackTrace.in': '{function} in {file}',
   'stackTrace.label': 'Stack trace',
 
+  'statusStrip.clean': 'No failures',
+  'statusStrip.degraded': 'Problems',
+  'statusStrip.degradedCount': '{count} with problems',
+  'statusStrip.down': 'Down',
+  'statusStrip.downCount': '{count} down',
+  'statusStrip.none': 'No data',
+  'statusStrip.responseTime': 'Response time',
+  'statusStrip.up': 'Working',
+  'statusStrip.uptime': 'Uptime',
+
   'stepper.stepOf': 'Step {index} of {total}',
 
   'tabBar.label': 'Sections',
