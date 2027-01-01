@@ -308,6 +308,7 @@ export const en = {
   'kanban.addCard': 'New task',
   'kanban.addTo': 'Add task to {column}',
   'kanban.assignees': 'Assignees',
+  'kanban.collapse': 'Collapse {column}',
   'kanban.empty': 'No tasks yet',
   'kanban.label': 'Board',
   'kanban.move': 'Move {card}',

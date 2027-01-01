@@ -365,6 +365,7 @@ export const ru: Messages = {
   'kanban.addCard': 'Новая задача',
   'kanban.addTo': 'Добавить задачу в «{column}»',
   'kanban.assignees': 'Исполнители',
+  'kanban.collapse': 'Свернуть «{column}»',
   'kanban.empty': 'Задач пока нет',
   'kanban.label': 'Доска',
   'kanban.move': 'Переместить: {card}',
