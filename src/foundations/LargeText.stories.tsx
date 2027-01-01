@@ -4,7 +4,10 @@ import { FolderOpen, Trash } from 'lucevias';
 import { isReadable, LargeText } from '../../.storybook/large-text';
 import {
   ActionBar,
+  ActivityFeed,
+  ActivityFeedItem,
   Alert,
+  Avatar,
   Badge,
   Button,
   CellSwitch,
@@ -118,6 +121,16 @@ export const Choices: Story = {
 export const Content: Story = {
   render: () => (
     <LargeText>
+      <ActivityFeed aria-label="Notifications">
+        <ActivityFeedItem
+          avatar={<Avatar name="Maria Sokolova" />}
+          actor="Maria Sokolova"
+          action="requested $42.00"
+          time="5 min ago"
+          description="Dinner on Friday"
+          isUnread
+        />
+      </ActivityFeed>
       <Alert title="Payment moved" description="The bank is closed on a public holiday." isClosable />
       <Disclosure defaultExpanded>
         <Disclosure.Trigger>How is cashback paid?</Disclosure.Trigger>

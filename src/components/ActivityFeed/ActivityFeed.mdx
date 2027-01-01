@@ -1,0 +1,161 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './ActivityFeed.stories';
+import { ActivityFeed, ActivityFeedItem } from './ActivityFeed';
+import { Avatar } from '../Avatar/Avatar';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Activity Feed"
+  description="Who did what and when, with a mark on what has not been read. For notifications and for the history of a document, an order or an account."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Who, `<strong>`', 'text/primary', 'Paragraph/P2 · Medium; in `sm` Paragraph/P3 · Medium'],
+  ['What happened', 'text/secondary', 'text/primary when there is no `actor`'],
+  ['Time', 'text/secondary', 'Paragraph/P3; in `sm` Caption/C2 · Regular'],
+  ['Details', 'text/primary', 'Two lines at most'],
+  ['Unread dot', 'bg/accent', '8 px, in the middle of the first line'],
+  ['Badge on the avatar', ['bg/tertiary', 'bg/accent', 'bg/status/success', 'bg/status/warning-strong', 'bg/status/danger'], '`color`; a 2 px edge in border/surface'],
+  ['Icon without an avatar', ['bg/secondary', 'bg/status/success-subtle', 'bg/status/warning-subtle', 'bg/status/danger-subtle'], '`color`; the glyph takes the text color of the status'],
+  ['Line', 'border/primary', '`variant="connected"`, 2 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['md', 'spacing/12', 'Avatar 40 px · badge 20 px · padding and gap 12 px'],
+  ['sm', 'spacing/8', 'Avatar 32 px · badge 18 px · padding and gap 8 px'],
+  ['Row radius', 'shape/list-view/item-container', 'The same as in List View'],
+  ['Between groups', 'spacing/16', 'Above the heading of the next day'],
+]} />
+
+</Section>
+
+<Section title="Small" description="`sm` fits a popover or a side panel. Give it avatars of 32 px.">
+
+<Frame of={Stories.Small} />
+
+</Section>
+
+<Section title="Motion" description="When an event is read, its dot shrinks and fades. With reduced motion it only fades.">
+
+<Frame of={Stories.MarkAsRead} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Activity Feed | What people and services did, with unread marks and rows that open |
+| [Timeline](?path=/docs/data-display-timeline--docs) | The stages of one thing and their status: an order, a payment |
+| [List Item](?path=/docs/data-display-list-item--docs) | Records where the event and its time are not the point |
+| [Toast](?path=/docs/feedback-toast--docs) | News about what the person has just done |
+
+</Section>
+
+<Section title="Writing an event" description="One sentence that reads from the name on.">
+
+- Start with the person: “Maria Sokolova commented on Home screen”. Without a person, say what happened: “Your storage is 90% full”.
+- Put the thing it happened to in `<strong>`, so the eye finds it in a long list.
+- Use relative time for today and a date for older events. The app formats the time.
+
+<DoDont
+  doExample={<div className="w-240"><ActivityFeed aria-label="Do"><ActivityFeedItem avatar={<Avatar name="Maria Sokolova" color="purple" />} actor="Maria Sokolova" action={<>shared <strong>Budget</strong></>} time="5 min ago" /></ActivityFeed></div>}
+  doText="Name the person, the action and the thing."
+  dontExample={<div className="w-240"><ActivityFeed aria-label="Dont"><ActivityFeedItem avatar={<Avatar name="Maria Sokolova" color="purple" />} action="New activity in a document" time="5 min ago" /></ActivityFeed></div>}
+  dontText="Don’t make people open the event to learn what it is about."
+/>
+
+</Section>
+
+<Section title="Notifications" description="Pass `isUnread` to every item, `true` or `false`, so the text keeps its place when the dot goes.">
+
+Mark an event as read when it is opened, and offer one button for all of them. Newest first.
+
+<Frame of={Stories.MarkAsRead} />
+
+</Section>
+
+<Section title="History" description="`connected` joins the events of one thing with a line.">
+
+Leave out `isUnread` and `onPress` when there is nothing to open.
+
+<Frame of={Stories.History} />
+
+</Section>
+
+<Section title="Answers in the feed" description="Children of an item stand under its text.">
+
+Use them for a quick answer, two buttons at most. The row can still be pressable: the buttons keep their own press.
+
+<Frame of={Stories.WithActions} />
+
+</Section>
+
+<Section title="Icon" description="`icon` shows the kind of event: a badge on the avatar, or a round icon when there is no person.">
+
+Take a simple glyph, `bold` or `fill`: the badge is small. Keep status colors for events that need attention.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="Only rows with `href` or `onPress` take the focus.">
+
+<KeyTable rows={[
+  ['Tab', 'Moves to the next row, then to its buttons'],
+  ['Enter', 'Opens the event'],
+  ['Space', 'Opens the event when the row is a button'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The feed is a list. Give it an `aria-label`. A group is a list named by its heading.
+- A row is named by its sentence, and “unread” is added at the end.
+- Avatars and icons are hidden: say the person in `actor` and the status in `action`.
+- In a pressable row, don’t put links into `action`.
+- The feed doesn’t announce new events. If they arrive while the page is open, announce their number in your own live region.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'bg/accent', bg: 'bg/primary', min: 3 },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

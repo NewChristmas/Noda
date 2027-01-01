@@ -432,6 +432,17 @@ export {
   type TimelineSide,
 } from './components/Timeline/Timeline';
 export {
+  ActivityFeed,
+  ActivityFeedGroup,
+  ActivityFeedItem,
+  type ActivityFeedProps,
+  type ActivityFeedGroupProps,
+  type ActivityFeedItemProps,
+  type ActivityFeedVariant,
+  type ActivityFeedSize,
+  type ActivityFeedColor,
+} from './components/ActivityFeed/ActivityFeed';
+export {
   Kanban,
   type KanbanProps,
   type KanbanCardData,
