@@ -241,3 +241,102 @@ export const PinnedReorderInteraction: Story = {
     await expect(c.getByRole('status')).toHaveTextContent('Moved to position 1 of 2');
   },
 };
+
+const photos = Array.from({ length: 10000 }, (_, i) => ({
+  id: `photo-${i + 1}`,
+  title: `Photo ${i + 1}`,
+  description: `Taken on day ${Math.floor(i / 28) + 1} of the trip`,
+}));
+type Photo = (typeof photos)[number];
+const photoRow = (photo: Photo) => (
+  <ListView.Item id={photo.id} textValue={photo.title}>
+    <ListView.Icon>
+      <Image />
+    </ListView.Icon>
+    <ListView.Title>{photo.title}</ListView.Title>
+    <ListView.Description>{photo.description}</ListView.Description>
+  </ListView.Item>
+);
+
+/** 10,000 photos. Only the rows in view are on the page. */
+export const ManyRows: Story = {
+  render: (args) => (
+    <ListView
+      {...args}
+      aria-label="Photos"
+      items={photos}
+      defaultSelectedKeys={['photo-2', 'photo-3']}
+      disabledKeys={[]}
+      className="max-h-400 overflow-y-auto scrollbar-inset-4"
+    >
+      {(row) => photoRow(row as Photo)}
+    </ListView>
+  ),
+};
+
+/** Test-only: pins, moving and the keyboard in a long list. 1,000 rows: React for development is several times slower. */
+export const ManyRowsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultSelectedKeys: [], disabledKeys: [], defaultPinnedKeys: ['photo-500', 'photo-700'] },
+  render: function Render(args) {
+    const [list, setList] = useState(photos.slice(0, 1000));
+    return (
+      <ListView
+        {...args}
+        aria-label="Photos"
+        items={list}
+        className="max-h-400 overflow-y-auto scrollbar-inset-4"
+        onReorder={({ keys, target }) =>
+          setList((items) => {
+            const moving = items.filter((i) => keys.has(i.id));
+            const rest = items.filter((i) => !keys.has(i.id));
+            const at = rest.findIndex((i) => i.id === target.key) + (target.dropPosition === 'after' ? 1 : 0);
+            return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
+          })
+        }
+      >
+        {(row) => photoRow(row as Photo)}
+      </ListView>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const grid = c.getByRole('grid');
+    const row = (n: number) => c.getByRole('row', { name: new RegExp(`^Photo ${n}( |$)`) });
+    const inView = (el: Element) => {
+      const a = el.getBoundingClientRect();
+      const view = grid.getBoundingClientRect();
+      return a.bottom > view.top && a.top < view.bottom;
+    };
+    // The rows and the heading of the pinned ones.
+    await expect(grid).toHaveAttribute('aria-rowcount', '1001');
+    await expect(c.getAllByRole('row').length).toBeLessThan(40);
+    await expect(row(500)).toHaveAttribute('aria-rowindex', '2');
+    await expect(row(1)).toHaveAttribute('aria-rowindex', '4');
+
+    // Two selected neighbours share one fill.
+    await userEvent.click(row(1));
+    await userEvent.click(row(2));
+    await waitFor(() => expect(getComputedStyle(row(2), '::before').borderTopLeftRadius).toBe('0px'));
+
+    row(2).focus();
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 3 of 998');
+    await waitFor(() => expect(row(2)).toHaveFocus());
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+    await expect(c.getByRole('button', { name: 'Move Photo 2' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await opened('menu', 'Move Photo 2');
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Move to bottom' }));
+    await expect(c.getByRole('status')).toHaveTextContent('Moved to position 998 of 998');
+    await waitFor(() => expect(row(2)).toHaveAttribute('aria-rowindex', '1001'));
+
+    row(1).focus();
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(row(2)).toHaveFocus());
+    await waitFor(() => expect(inView(row(2))).toBe(true));
+    await waitFor(() => expect(inView(row(1000))).toBe(true));
+    await userEvent.click(within(row(1000)).getByRole('button', { name: 'Pin Photo 1000' }));
+    await waitFor(() => expect(row(1000)).toHaveAttribute('aria-rowindex', '4'));
+  },
+};

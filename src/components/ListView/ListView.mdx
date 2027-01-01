@@ -9,7 +9,7 @@ import { ListView } from './ListView';
   title="List View"
   description="A selectable list of rich rows: selection control, icon, title with description and a row action."
   status="stable"
-  updated="December 2026"
+  updated="January 2027"
   of={Stories.Playground}
 />
 
@@ -69,6 +69,16 @@ A pinned row flies to a “Pinned” section above the others, and back when it 
 <Frame of={Stories.Pinnable} />
 
 <Frame of={Stories.PinnableAndReorderable} />
+
+</Section>
+
+<Section title="Many rows" description="From 101 rows on, only the rows in view are on the page.">
+
+There is nothing to turn on: a list of 10,000 rows opens and answers a press at once. Selection, pins, moving rows and the keyboard work on all the rows. Pass the rows in `items` with a function as the child. Give the list a height with `overflow-y-auto scrollbar-inset-4`, which keeps the scrollbar inside the padding, or let the list scroll with the page.
+
+The browser’s own search and print see only the rows in view. Offer a search above the list, or set `renderAllRows` to put every row on the page.
+
+<Frame of={Stories.ManyRows} />
 
 </Section>
 
@@ -154,6 +164,7 @@ It needs an `aria-label` that names the row.
 - The row action needs a label such as “More actions for Documents”.
 - The pin button is named after its row, “Pin Documents”, from `textValue`, and a status line says “Pinned” or “Unpinned”.
 - The grip is a button named after its row, “Move Documents”, from `textValue`. A screen reader on a phone can’t drag, so its menu is the way to move a row there; the status line says “Moved to position 2 of 5”.
+- A list of more than 100 rows says how many there are in all (`aria-rowcount`), and each row says its place (`aria-rowindex`).
 - Give the list an `aria-label`.
 
 </Section>

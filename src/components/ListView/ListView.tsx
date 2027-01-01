@@ -1,14 +1,17 @@
 import {
   createContext,
+  forwardRef,
   useCallback,
   useContext,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
+  type ComponentProps,
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactElement,
   type ReactNode,
 } from 'react';
 import {
@@ -29,6 +32,7 @@ import { IconButton, type IconButtonProps } from '../IconButton/IconButton';
 import { DRAG_SLOP, isWithoutPointer, MoveMenu } from '../Menu/MoveMenu';
 import { RadioIndicator } from '../Radio/Radio';
 import { cx } from '../../utils/cx';
+import { isLong, rowsBefore, RowWindow, useWindowedRow, WindowedRows } from '../../utils/windowedRows';
 import { usePressAndHold } from '../../utils/usePressAndHold';
 import { PinButton, PinnedSections, usePins, type PinOptions } from './ListViewPins';
 
@@ -50,6 +54,11 @@ export interface ListViewProps<T> extends Omit<GridListProps<T>, 'className' | '
    * Move the row in your data; the list animates the change.
    */
   onReorder?: (e: ListViewReorderEvent) => void;
+  /**
+   * From 101 rows on, only the rows in view are on the page, so a list of thousands of rows stays fast. The browser's own
+   * search and print see only those. This puts all of them on the page.
+   */
+  renderAllRows?: boolean;
   className?: string;
 }
 
@@ -67,7 +76,6 @@ interface RowsContextValue {
   startDrag?: (key: Key, e: ReactPointerEvent) => void;
   /** The grip was pressed, not dragged. */
   openMenu: (key: Key, e: PressEvent) => void;
-  drag: DragState | null;
   /** Set when rows can be pinned. */
   togglePin?: (key: Key, pointerType: string) => void;
   pinned: ReadonlySet<Key>;
@@ -75,6 +83,8 @@ interface RowsContextValue {
 
 /** Set only when rows move: reordering or pinning is on. */
 const RowsContext = createContext<RowsContextValue | null>(null);
+/** Apart from the rest, and read by the elements of the rows only: a drag changes it on every move of the pointer. */
+const DragContext = createContext<DragState | null>(null);
 
 // Springs as CSS curves: neighbours make way with a small overshoot, the dropped row settles with a larger one.
 const MAKE_WAY = 'transform 320ms cubic-bezier(0.34, 1.3, 0.64, 1)';
@@ -96,12 +106,14 @@ export function ListView<T extends object>({
   defaultPinnedKeys,
   onPinnedChange,
   pinnedLabel,
+  renderAllRows,
   ...props
 }: ListViewProps<T>) {
   const t = useMessages();
   const pins = usePins({ pinnedKeys, defaultPinnedKeys, onPinnedChange });
   const { pinned } = pins;
   const els = useRef(new Map<Key, HTMLElement>());
+  const [rowWindow] = useState(() => new RowWindow());
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
   // Where every row was on screen just before a move; the next layout animates each row from there.
@@ -124,16 +136,22 @@ export function ListView<T extends object>({
       .sort((a, b) => a.rect.top - b.rect.top);
   // A row is reordered among its own: pinned rows among the pinned ones.
   const orderWith = (key: Key) => order().filter((row) => pinned.has(row.key) === pinned.has(key));
+  /** Keys in the same order. A long list has more rows than there are on the page. */
+  const keysWith = (key: Key) => rowWindow.siblings(key) ?? orderWith(key).map((row) => row.key);
 
   const snapshot = (lifted?: Key) => {
     flip.current = { tops: new Map(order().map(({ key, rect }) => [key, rect.top])), lifted };
   };
 
   const commit = useCallback(
-    (key: Key, from: number, to: number, rows: { key: Key }[]) => {
-      if (to === from || !onReorder) return;
-      onReorder({ keys: new Set([key]), target: { key: rows[to].key, dropPosition: to > from ? 'after' : 'before' } });
-      setMessage(t('listView.moved', { index: to + 1, total: rows.length }));
+    (key: Key, target: Key, keys: Key[]) => {
+      if (target === key || !onReorder) return;
+      const to = keys.indexOf(target);
+      onReorder({
+        keys: new Set([key]),
+        target: { key: target, dropPosition: to > keys.indexOf(key) ? 'after' : 'before' },
+      });
+      setMessage(t('listView.moved', { index: to + 1, total: keys.length }));
     },
     [onReorder, t],
   );
@@ -149,6 +167,7 @@ export function ListView<T extends object>({
       hasDragged.current = false;
       const update = (next: DragState | null) => {
         dragRef.current = next;
+        rowWindow.held = next?.key ?? null;
         setDrag(next);
       };
       update({ key, from, to: from, offset: 0, rows });
@@ -173,7 +192,9 @@ export function ListView<T extends object>({
         snapshot(d.key);
         update(null);
         // Cancelled: the system took the gesture over, for example for a call. The row goes back.
-        if (ev.type !== 'pointercancel') commit(d.key, d.from, d.to, d.rows);
+        if (ev.type === 'pointercancel') return;
+        // Not read from the page: the rows still stand where the drag has moved them.
+        commit(d.key, d.rows[d.to].key, rowWindow.siblings(d.key) ?? d.rows.map((r) => r.key));
       };
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', end);
@@ -193,7 +214,8 @@ export function ListView<T extends object>({
     for (const [key, el] of els.current) {
       const before = f.tops.get(key);
       if (before === undefined) continue;
-      const delta = before - el.getBoundingClientRect().top;
+      // In a long list a row can go far away: it still comes from no further than the edge of the screen.
+      const delta = Math.min(Math.max(before - el.getBoundingClientRect().top, -innerHeight), innerHeight);
       const lifted = key === f.lifted;
       if (reduce || (!delta && !lifted)) continue;
       const from = `translateY(${delta}px)`;
@@ -233,28 +255,28 @@ export function ListView<T extends object>({
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-reorder-key]');
     const row = order().find((r) => r.el === el);
     if (!row) return;
-    const rows = orderWith(row.key);
-    const from = rows.findIndex((r) => r.key === row.key);
+    const rows = keysWith(row.key);
+    const from = rows.indexOf(row.key);
     e.preventDefault();
     e.stopPropagation();
     const to = Math.min(Math.max(from + (e.key === 'ArrowUp' ? -1 : 1), 0), rows.length - 1);
     if (to === from) return;
     snapshot();
-    commit(rows[from].key, from, to, rows);
+    commit(row.key, rows[to], rows);
   };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `orderWith` reads refs, the DOM and `pinned`, which is listed.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `keysWith` reads refs, the DOM and `pinned`, which is listed.
   const openMenu = useCallback(
     (key: Key, e: PressEvent) => {
       // Letting go of a dragged row is a press too. It can come up to 80 ms after the finger lifts, when the next drag
       // has already begun.
       if ((hasDragged.current || dragRef.current) && !isWithoutPointer(e)) return;
-      const rows = orderWith(key);
+      const rows = keysWith(key);
       grip.current = e.target;
       setMessage(''); // The next move may end at the same place, and an unchanged text is not read again.
       setMenu({
         key,
-        from: rows.findIndex((r) => r.key === key),
+        from: rows.indexOf(key),
         total: rows.length,
         label: e.target.getAttribute('aria-label') ?? '',
         focusFirst: isWithoutPointer(e),
@@ -265,13 +287,13 @@ export function ListView<T extends object>({
   );
   const moveFromMenu = (action: Key) => {
     if (!menu) return;
-    const rows = orderWith(menu.key);
-    const from = rows.findIndex((r) => r.key === menu.key);
+    const rows = keysWith(menu.key);
+    const from = rows.indexOf(menu.key);
     const last = rows.length - 1;
     const to = { up: from - 1, down: from + 1, top: 0, bottom: last }[action as 'up' | 'down' | 'top' | 'bottom'];
     if (from < 0 || to < 0 || to > last || to === from) return;
     snapshot(menu.key);
-    commit(menu.key, from, to, rows);
+    commit(menu.key, rows[to], rows);
   };
 
   const movesRows = !!onReorder || pins.isOn;
@@ -283,34 +305,48 @@ export function ListView<T extends object>({
       },
       startDrag: onReorder ? start : undefined,
       openMenu,
-      drag,
       togglePin: pins.isOn ? togglePin : undefined,
       pinned,
     }),
-    [onReorder, start, openMenu, drag, pins.isOn, togglePin, pinned],
+    [onReorder, start, openMenu, pins.isOn, togglePin, pinned],
   );
 
   return (
     <RowsContext.Provider value={movesRows ? ctx : null}>
       <div className="contents" onKeyDownCapture={onKeyDownCapture}>
-        <GridList
-          {...props}
-          items={pins.isOn ? undefined : props.items}
-          selectionBehavior="toggle"
-          className={`isolate flex flex-col p-4 outline-none ${
-            variant === 'default'
-              ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary'
-              : 'rounded-(--shape-list-view-container) bg-secondary'
-          } ${className}`}
-        >
-          {pins.isOn ? (
-            <PinnedSections items={props.items} dependencies={props.dependencies} pinned={pinned} label={pinnedLabel}>
-              {props.children}
-            </PinnedSections>
-          ) : (
-            props.children
-          )}
-        </GridList>
+        <WindowedRows rows={rowWindow} isOff={renderAllRows}>
+          <DragContext.Provider value={drag}>
+            <GridList
+              render={(list, { state }) => (
+                <div
+                  {...(list as ComponentProps<'div'>)}
+                  aria-rowcount={!renderAllRows && isLong(state.collection) ? rowsBefore(state.collection) : undefined}
+                />
+              )}
+              {...props}
+              items={pins.isOn ? undefined : props.items}
+              selectionBehavior="toggle"
+              className={`isolate flex flex-col p-4 outline-none ${
+                variant === 'default'
+                  ? 'rounded-(--shape-list-view-container) border border-secondary bg-primary'
+                  : 'rounded-(--shape-list-view-container) bg-secondary'
+              } ${className}`}
+            >
+              {pins.isOn ? (
+                <PinnedSections
+                  items={props.items}
+                  dependencies={props.dependencies}
+                  pinned={pinned}
+                  label={pinnedLabel}
+                >
+                  {props.children}
+                </PinnedSections>
+              ) : (
+                props.children
+              )}
+            </GridList>
+          </DragContext.Provider>
+        </WindowedRows>
       </div>
       {movesRows && (
         // An open menu hides the page from screen readers, all but what has this attribute.
@@ -349,11 +385,44 @@ export type ListViewItemProps = Omit<GridListItemProps, 'children' | 'className'
   className?: string;
 };
 
+type RowElementProps = ComponentProps<'div'> & {
+  rowKey?: Key;
+  /** The caller's own element. */
+  draw?: (props: ComponentProps<'div'>) => ReactElement;
+};
+
+/** The element of a row: where it stands while a row is dragged, and which one it is in a long list. */
+const RowElement = forwardRef<HTMLDivElement, RowElementProps>(function RowElement(
+  { rowKey, draw, className, style, ...props },
+  ref,
+) {
+  const drag = useContext(DragContext);
+  const windowed = useWindowedRow(ref);
+  const i = drag ? drag.rows.findIndex((r) => r.key === rowKey) : -1;
+  const lifted = !!drag && rowKey === drag.key;
+  let move: CSSProperties | undefined;
+  if (lifted) {
+    move = { transform: `translateY(${drag.offset}px) scale(${LIFT})`, zIndex: 1, position: 'relative' };
+  } else if (drag && i >= 0) {
+    const h = drag.rows[drag.from].height;
+    const shift = i > drag.from && i <= drag.to ? -h : i < drag.from && i >= drag.to ? h : 0;
+    move = { transform: shift ? `translateY(${shift}px)` : undefined, transition: MAKE_WAY };
+  }
+  const row = {
+    ...props,
+    ...windowed,
+    'data-lifted': lifted || undefined,
+    style: { ...style, ...move },
+    // Selected rows share one fill, but not while a dragged row moves them apart.
+    className: cx(className, !drag && 'selected-fill-join'),
+  };
+  return draw ? draw(row) : <div {...row} />;
+});
+
 function Item({ className = '', children, ...props }: ListViewItemProps) {
   const t = useMessages();
   const rows = useContext(RowsContext);
   const key = props.id ?? (typeof children === 'string' ? children : undefined);
-  const drag = rows?.drag;
   const canReorder = !!rows?.startDrag;
   const canPin = !!rows?.togglePin && key !== undefined;
   const isPinned = canPin && rows.pinned.has(key);
@@ -362,19 +431,6 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
     canPin && !props.isDisabled ? () => rows.togglePin?.(key, 'hold') : undefined,
     'button, a, input, label',
   );
-  let style: CSSProperties | undefined;
-  let lifted = false;
-  const i = drag ? drag.rows.findIndex((r) => r.key === key) : -1;
-  if (drag && i >= 0) {
-    const h = drag.rows[drag.from].height;
-    if (key === drag.key) {
-      lifted = true;
-      style = { transform: `translateY(${drag.offset}px) scale(${LIFT})`, zIndex: 1, position: 'relative' };
-    } else {
-      const shift = i > drag.from && i <= drag.to ? -h : i < drag.from && i >= drag.to ? h : 0;
-      style = { transform: shift ? `translateY(${shift}px)` : undefined, transition: MAKE_WAY };
-    }
-  }
   return (
     <GridListItem
       {...props}
@@ -382,8 +438,13 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
       ref={rows && key !== undefined ? (el: HTMLDivElement | null) => rows.register(key, el) : undefined}
       data-reorder-key={canReorder ? String(key) : undefined}
       data-holding={hold.isHolding || undefined}
-      data-lifted={lifted || undefined}
-      style={style}
+      render={(row, values) => (
+        <RowElement
+          {...(row as ComponentProps<'div'>)}
+          rowKey={key}
+          draw={props.render && ((own) => props.render!(own as typeof row, values))}
+        />
+      )}
       textValue={textValue}
       className={composeRenderProps(className, (cn, { isDisabled, isSelected }) =>
         cx(
@@ -394,8 +455,6 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
           'after:pointer-events-none after:absolute after:inset-x-12 after:bottom-0 after:h-px after:bg-(--border-color-secondary) last:after:hidden data-selected:after:hidden has-[+[data-selected]]:after:hidden',
           !canPin && 'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-focus-visible:focus-ring-inset selected-fill',
-          // Rows move apart while one is dragged.
-          !drag && 'selected-fill-join',
           isDisabled ? '' : 'data-hovered:bg-state-hover data-pressed:bg-state-pressed',
           isSelected && !isDisabled ? 'forced-highlight' : '',
           cn,
@@ -433,7 +492,7 @@ function Item({ className = '', children, ...props }: ListViewItemProps) {
                   onPointerDown={(e) => rows?.startDrag?.(key, e)}
                   className={cx(
                     'flex size-36 cursor-grab touch-none items-center justify-center rounded-full outline-none data-focus-visible:focus-ring transition-colors duration-(--duration-fast) ease-standard [&_svg]:size-20',
-                    lifted ? 'cursor-grabbing text-accent' : 'text-icon-secondary hover:text-icon-primary',
+                    'text-icon-secondary not-group-data-lifted:hover:text-icon-primary group-data-lifted:cursor-grabbing group-data-lifted:text-accent',
                   )}
                 >
                   <DotsSixVertical aria-hidden />
