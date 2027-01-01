@@ -1,9 +1,11 @@
 import {
   createContext,
+  forwardRef,
   useCallback,
   useContext,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -34,6 +36,7 @@ import { Checkbox } from '../Checkbox/Checkbox';
 import { EmptyState } from '../EmptyState/EmptyState';
 import { ScrollBar } from '../Scroll/ScrollBar';
 import { cx } from '../../utils/cx';
+import { useWindowedRow } from '../../utils/windowedRows';
 
 export type TableVariant = 'plain' | 'striped' | 'grouped';
 export type TableSize = 'sm' | 'md' | 'lg';
@@ -81,7 +84,10 @@ const body = cx(
   '[&_tbody>tr:last-child>td:first-child]:rounded-bl-(--shape-table-body)',
   '[&_tbody>tr:last-child>td:last-child]:rounded-br-(--shape-table-body)',
   '[&_tbody>tr:last-child>td]:border-b-0',
-  // The header row sits on the container card: its outer cells follow the card's inner curve so nothing pokes past the rounded edge.
+);
+// The header row sits on the container card: its outer cells follow the card's inner curve so nothing pokes past the rounded edge.
+// With maxHeight the scroller is round instead, or the rows under the header would show in its corners.
+const headCorners = cx(
   '[&_thead>tr>th:first-child]:rounded-tl-[calc(var(--shape-table-container)-4px)]',
   '[&_thead>tr>th:last-child]:rounded-tr-[calc(var(--shape-table-container)-4px)]',
 );
@@ -137,12 +143,14 @@ export function Table({
     <AriaTable
       {...props}
       style={{ minWidth }}
-      className={`w-full border-separate border-spacing-0 outline-none ${body} ${variant === 'striped' ? '[&_tbody>tr:nth-child(even)>td]:bg-secondary' : ''}`}
+      className={`w-full border-separate border-spacing-0 outline-none ${body} ${maxHeight ? '' : headCorners} ${variant === 'striped' ? '[&_tbody>tr:nth-child(even)>td]:bg-secondary' : ''}`}
     >
       {children}
     </AriaTable>
   );
   const { ref, edge, measure } = useScrollX();
+  // The same object while nothing in it changes: every cell reads it.
+  const context = useMemo(() => ({ size, header, pinSelection }), [size, header, pinSelection]);
   // With maxHeight the vertical scrollbar starts under the sticky header. Chrome and Safari can do it with their native bar, Firefox gets the bars of Scroll.
   const ownBars = useOwnBars() && maxHeight !== undefined;
   const scroller = useCallback(() => ref.current, [ref]);
@@ -161,12 +169,13 @@ export function Table({
     minWidth && (edge.start || edge.end) && 'pb-12',
     maxHeight &&
       cx(
+        'rounded-t-[calc(var(--shape-table-container)-4px)]',
         '[&::-webkit-scrollbar]:w-10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--border-color-strong)',
         header === 'compact' ? '[&::-webkit-scrollbar-track]:mt-32' : '[&::-webkit-scrollbar-track]:mt-44',
       ),
   );
   return (
-    <TableContext.Provider value={{ size, header, pinSelection }}>
+    <TableContext.Provider value={context}>
       <div
         data-surface="secondary"
         className={`rounded-(--shape-table-container) bg-secondary p-4 forced-edge ${className}`}
@@ -324,12 +333,18 @@ export interface TableRowProps<T extends object = object>
   className?: string;
 }
 
+/** A row of a long Data Grid also says which one it is: the rows around it may not be on the page. */
+const RowElement = forwardRef<HTMLTableRowElement, ComponentProps<'tr'>>(function RowElement(props, ref) {
+  return <tr {...props} {...useWindowedRow(ref)} />;
+});
+
 /** Figma "Table Row": `selectedKeys` on the table is "State = selected", `disabledKeys` is "disabled". A selection cell is added when the table is selectable. */
 function Row<T extends object>({ children, className = '', ...props }: TableRowProps<T>) {
   const { selectionBehavior } = useTableOptions();
   const { pinSelection } = useContext(TableContext);
   return (
     <AriaRow
+      render={(row) => <RowElement {...(row as ComponentProps<'tr'>)} />}
       {...props}
       className={composeRenderProps(className, (cn) =>
         cx(

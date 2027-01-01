@@ -369,6 +369,102 @@ export const StickyHeader: Story = {
   args: { rows: [...payments, ...payments.map((p) => ({ ...p, id: `${p.id}2` }))], maxHeight: 260 },
 };
 
+const shops = ['Coffee Lab', 'Uber', 'Spotify', 'Amazon', 'Apple Store', 'Green Market', 'City Gym'];
+const year: Payment[] = Array.from({ length: 10000 }, (_, i) => ({
+  ...payments[i % payments.length],
+  id: `payment-${i + 1}`,
+  merchant: shops[i % shops.length],
+  sub: `Payment ${i + 1}`,
+  amount: ((i * 737) % 20000) / 100,
+}));
+
+/** 10,000 payments. Only the rows in view are on the page. */
+export const ManyRows: Story = {
+  args: { rows: year, maxHeight: 420, defaultSelectedKeys: [], bulkActions: undefined },
+};
+
+/** Test-only: the keyboard, the selection and the columns of a long grid. */
+export const ManyRowsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    ...ManyRows.args,
+    variant: 'striped',
+    columns: columns.map((c) => ({
+      ...c,
+      allowsReordering: !c.isRowHeader,
+      pinned: c.isRowHeader ? 'start' : undefined,
+    })),
+  },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const grid = c.getByRole('grid');
+    const scroller = grid.parentElement!;
+    const at = (index: number) => grid.querySelector<HTMLElement>(`tr[aria-rowindex="${index}"]`);
+    const inView = (el: Element) => {
+      const row = el.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      return row.bottom > view.top + 44 && row.top < view.bottom;
+    };
+    /** No empty place between the header and the lower edge. */
+    const isFilled = () =>
+      [...grid.querySelectorAll('tbody > tr[aria-hidden] > td')].every((td) => !inView(td)) &&
+      [...grid.querySelectorAll('tbody > tr[aria-rowindex]')].some(inView);
+
+    await expect(grid).toHaveAttribute('aria-rowcount', '10001');
+    await expect(grid.querySelectorAll('tbody > tr').length).toBeLessThan(40);
+    await expect(isFilled()).toBe(true);
+    // The height is that of all the rows.
+    await expect(scroller.scrollHeight).toBeGreaterThan(450_000);
+
+    scroller.scrollTop = 200_000;
+    await waitFor(() => expect(isFilled()).toBe(true));
+    // Stripes stay on the even rows.
+    const striped = [...grid.querySelectorAll<HTMLTableRowElement>('tbody > tr[aria-rowindex]')].filter(
+      (tr) => Number(tr.getAttribute('aria-rowindex')) % 2 === 1,
+    );
+    await expect(striped.every((tr) => tr.matches(':nth-child(even)'))).toBe(true);
+
+    scroller.scrollTop = 0;
+    await waitFor(() => expect(at(2)).toBeVisible());
+    await userEvent.click(within(at(3)!).getByRole('checkbox'));
+    await expect(at(3)).toHaveAttribute('aria-selected', 'true');
+    at(3)!.focus();
+    await userEvent.keyboard('{ArrowDown}{Control>}{End}{/Control}');
+    await waitFor(() => expect(at(10001)).toHaveFocus());
+    await waitFor(() => expect(inView(at(10001)!)).toBe(true));
+    await waitFor(() => expect(isFilled()).toBe(true));
+    await userEvent.keyboard('{PageUp}');
+    await waitFor(() => expect(document.activeElement?.getAttribute('aria-rowindex')).toMatch(/^999\d$/));
+    // Away from the focused row and back to it.
+    const focused = document.activeElement;
+    scroller.scrollTop = 0;
+    await waitFor(() => expect(at(3)).toHaveAttribute('aria-selected', 'true'));
+    await expect(focused).toHaveFocus();
+    await userEvent.keyboard('{Control>}{Home}{/Control}{Shift>}{ArrowDown}{ArrowDown}{/Shift}');
+    await waitFor(() => expect(at(4)).toHaveAttribute('aria-selected', 'true'));
+
+    // A moved column is moved in every row, also in those drawn later.
+    const category = () => c.getByRole('columnheader', { name: 'Category' });
+    category().focus();
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    await expect(c.getByText('Category moved to position 3 of 5')).toBeInTheDocument();
+    scroller.scrollTop = 300_000;
+    await waitFor(() => expect(isFilled()).toBe(true));
+    const row = [...grid.querySelectorAll('tbody > tr[aria-rowindex]')].find(inView)!;
+    await expect(row.children[2]).toHaveTextContent(/Completed|Pending|Refunded|Failed/);
+  },
+};
+
+/** Test-only: `renderAllRows` puts every row on the page. */
+export const AllRowsInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { ...ManyRows.args, rows: year.slice(0, 150), renderAllRows: true },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('tbody > tr')).toHaveLength(150);
+    await expect(within(canvasElement).getByRole('grid')).not.toHaveAttribute('aria-rowcount');
+  },
+};
+
 export const Empty: Story = {
   args: {
     rows: [],

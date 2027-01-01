@@ -1,4 +1,16 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react';
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type SyntheticEvent,
+} from 'react';
 import { flushSync } from 'react-dom';
 import type { Key, Selection, SortDescriptor } from 'react-aria-components';
 import { CaretRight } from 'lucevias';
@@ -14,6 +26,7 @@ import { Pagination } from '../Pagination/Pagination';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Table, type TableAlign, type TableProps } from '../Table/Table';
 import { cx } from '../../utils/cx';
+import { RowWindow, WHOLE_UP_TO, WindowedRows } from '../../utils/windowedRows';
 import { ColumnMenu } from './ColumnMenu';
 import { moveColumn, moveRange, orderColumns } from './columnOrder';
 import { useColumnDrag } from './useColumnDrag';
@@ -126,6 +139,11 @@ export interface DataGridProps<T extends DataGridRow>
    * row keep their own press, and editable cells still edit. While rows are selected, a press selects instead.
    */
   onRowAction?: (row: T) => void;
+  /**
+   * From 101 rows on, only the rows in view are on the page, so a grid of thousands of rows stays fast. The browser's own
+   * search and print see only those. This puts all of them on the page.
+   */
+  renderAllRows?: boolean;
   /** Called when an editable cell is committed. */
   onCellEdit?: (rowId: string, columnId: string, value: string) => void;
 }
@@ -151,12 +169,43 @@ function CellContent({ children }: { children: ReactNode }) {
   );
 }
 
-function flatten<T extends DataGridRow>(rows: T[], open: Set<Key>, level = 0): { row: T; level: number }[] {
-  return rows.flatMap((row) => [
-    { row, level },
-    ...(row.children && open.has(row.id) ? flatten(row.children as T[], open, level + 1) : []),
-  ]);
+/** A row as it is shown. */
+interface FlatRow<T extends DataGridRow> {
+  id: string;
+  row: T;
+  level: number;
+  isOpen: boolean;
 }
+
+/** Rows that have not changed come back as the same objects from `known`, so that a long grid draws only the others again. */
+function flatten<T extends DataGridRow>(
+  rows: T[],
+  open: Set<Key>,
+  known: WeakMap<T, FlatRow<T>>,
+  level = 0,
+  into: FlatRow<T>[] = [],
+) {
+  for (const row of rows) {
+    const isOpen = open.has(row.id);
+    let flat = known.get(row);
+    if (flat?.id !== row.id || flat.level !== level || flat.isOpen !== isOpen) {
+      flat = { id: row.id, row, level, isOpen };
+      known.set(row, flat);
+    }
+    into.push(flat);
+    if (row.children && isOpen) flatten(row.children as T[], open, known, level + 1, into);
+  }
+  return into;
+}
+
+/** Id of the column that is being dragged. Read by the cells themselves: the rows of a long grid are not made again for it. */
+const DraggedContext = createContext<string | undefined>(undefined);
+const CellElement = forwardRef<HTMLTableCellElement, ComponentProps<'td'> & { column: string }>(function CellElement(
+  { column, className, ...props },
+  ref,
+) {
+  return <td {...props} ref={ref} className={cx(className, useContext(DraggedContext) === column && 'opacity-50')} />;
+});
 
 function EditCell<T extends DataGridRow>({
   row,
@@ -259,6 +308,7 @@ function GridList<T extends DataGridRow>({
   selected,
   onSelect,
   onRowAction,
+  renderAllRows,
   'aria-label': label,
 }: {
   columns: DataGridColumn<T>[];
@@ -269,6 +319,7 @@ function GridList<T extends DataGridRow>({
   selected: Selection;
   onSelect: (k: Selection) => void;
   onRowAction?: (key: Key) => void;
+  renderAllRows?: boolean;
   'aria-label'?: string;
 }) {
   const t = useMessages();
@@ -289,6 +340,8 @@ function GridList<T extends DataGridRow>({
     <ListView
       aria-label={label}
       items={rows}
+      dependencies={[columns]}
+      renderAllRows={renderAllRows}
       selectionMode={selectionMode}
       selectedKeys={selected}
       onSelectionChange={onSelect}
@@ -359,6 +412,7 @@ export function DataGrid<T extends DataGridRow>({
   totalCount,
   onSelectAllMatching,
   listBelow,
+  renderAllRows,
   className,
   ...props
 }: DataGridProps<T>) {
@@ -369,8 +423,12 @@ export function DataGrid<T extends DataGridRow>({
   const [allMatching, setAllMatching] = useState(false);
   const [ownOrder, setOwnOrder] = useState(defaultColumnOrder);
   const [moved, setMoved] = useState('');
-  const columns = orderColumns(columnsProp, columnOrder ?? ownOrder);
-  const flat = flatten(rows, open);
+  const order = columnOrder ?? ownOrder;
+  const columns = useMemo(() => orderColumns(columnsProp, order), [columnsProp, order]);
+  const [known] = useState(() => new WeakMap<T, FlatRow<T>>());
+  const flat = flatten(rows, open, known);
+  const [rowWindow] = useState(() => new RowWindow());
+  const isLong = flat.length > WHOLE_UP_TO && !renderAllRows && !isLoading;
   const expandable = rows.some((r) => r.children?.length);
   const resizable = columns.some((c) => c.allowsResizing);
   const pinnedCols = columns.filter((c) => c.pinned);
@@ -397,7 +455,8 @@ export function DataGrid<T extends DataGridRow>({
       : '';
   const hasPin = pinnedCols.length > 0;
   // Column widths hold only in a fixed table layout. A resizable table brings its own.
-  const hasWidths = !resizable && columns.some((c) => c.width);
+  // With only a part of the rows on the page, widths by the content would change on the way down.
+  const hasWidths = !resizable && (isLong || columns.some((c) => c.width));
   // One column must take the room that is left, or the browser stretches all of them, checkboxes too.
   const filler = columns.every((c) => c.width) ? (columns.find((c) => c.isRowHeader) ?? columns[0]) : undefined;
   const columnStyle = (c: DataGridColumn<T>) => ({
@@ -405,6 +464,11 @@ export function DataGrid<T extends DataGridRow>({
     ...(hasWidths && c !== filler && { width: c.width }),
   });
   const minWidth = base + columns.reduce((n, c) => n + (c.width ?? c.minWidth ?? MIN_WIDTH), 0);
+
+  const commit = useRef(onCellEdit);
+  useEffect(() => {
+    commit.current = onCellEdit;
+  });
 
   // Where the last press or key press began.
   const pressedOn = useRef<EventTarget>(null);
@@ -490,6 +554,7 @@ export function DataGrid<T extends DataGridRow>({
           selected={selected}
           onSelect={select}
           onRowAction={rowAction}
+          renderAllRows={renderAllRows}
           aria-label={props['aria-label']}
         />
       ) : (
@@ -500,146 +565,155 @@ export function DataGrid<T extends DataGridRow>({
           onPointerDownCapture={movable ? columnDrag.onPointerDown : undefined}
           onKeyDownCapture={movable ? moveByKey : undefined}
         >
-          <Table
-            {...props}
-            selectionMode={selectionMode}
-            selectedKeys={selected}
-            onSelectionChange={select}
-            onRowAction={rowAction}
-            className={cx(hasWidths && '[&_table]:table-fixed', className)}
-            isResizable={resizable}
-            pinSelection={hasPin}
-            minWidth={hasPin || hasWidths ? minWidth : undefined}
-            aria-busy={isLoading || undefined}
-            footer={
-              pagination && (
-                <Table.Footer
-                  pagination={
-                    <Pagination
-                      size="sm"
-                      page={pagination.page}
-                      pageCount={pagination.pageCount}
-                      onPageChange={pagination.onPageChange}
-                      aria-label={t('dataGrid.pagination')}
-                    />
-                  }
-                >
-                  {footerText}
-                </Table.Footer>
-              )
-            }
-          >
-            <Table.Header>
-              {expandable && (
-                <Table.Column id={EXPAND} width={48} minWidth={48} className="w-48">
-                  <span className="sr-only">{t('common.expand')}</span>
-                </Table.Column>
-              )}
-              {columns.map((c, i) => (
-                <Table.Column
-                  key={c.id}
-                  id={c.id}
-                  isRowHeader={c.isRowHeader}
-                  align={c.align}
-                  allowsSorting={c.allowsSorting}
-                  allowsResizing={c.allowsResizing}
-                  defaultWidth={c.width}
-                  minWidth={c.minWidth}
-                  action={columnMenu(c, i)}
-                  data-column={c.id}
-                  className={cx(
-                    pinClass(c, true),
-                    moveRange(columns, c.id) && 'cursor-grab select-none',
-                    c === dragged && 'opacity-50',
-                  )}
-                  style={columnStyle(c)}
-                >
-                  {c.header}
-                </Table.Column>
-              ))}
-            </Table.Header>
-            <Table.Body
-              renderEmptyState={() => (
-                <div className="flex justify-center rounded-(--shape-data-grid-body) bg-primary">
-                  <EmptyState
-                    variant="no-data"
-                    size="sm"
-                    title={emptyState?.title ?? t('common.noData')}
-                    description={emptyState?.description}
-                    actions={emptyState?.actions}
-                  />
-                </div>
-              )}
-            >
-              {isLoading
-                ? [0, 1, 2, 3, 4].map((i) => (
-                    <Table.Row key={i} id={`skeleton-${i}`}>
-                      {columns.map((c) => (
-                        <Table.Cell key={c.id} align={c.align}>
-                          {c.isRowHeader && <span className="sr-only">{t('common.loading')}</span>}
-                          <CellSkeleton type={c.skeleton} row={i} align={c.align} />
-                        </Table.Cell>
-                      ))}
-                    </Table.Row>
-                  ))
-                : flat.map(({ row, level }) => (
-                    <Table.Row
-                      key={row.id}
-                      id={row.id}
-                      aria-level={level + 1}
-                      className={rowAction && 'cursor-pointer!'}
+          <DraggedContext.Provider value={dragged?.id}>
+            <WindowedRows rows={rowWindow} isOff={renderAllRows}>
+              {' '}
+              <Table
+                {...props}
+                selectionMode={selectionMode}
+                selectedKeys={selected}
+                onSelectionChange={select}
+                onRowAction={rowAction}
+                className={cx(hasWidths && '[&_table]:table-fixed', className)}
+                isResizable={resizable}
+                pinSelection={hasPin}
+                minWidth={hasPin || hasWidths ? minWidth : undefined}
+                aria-busy={isLoading || undefined}
+                render={
+                  isLong
+                    ? (table) => <table {...(table as ComponentProps<'table'>)} aria-rowcount={flat.length + 1} />
+                    : undefined
+                }
+                footer={
+                  pagination && (
+                    <Table.Footer
+                      pagination={
+                        <Pagination
+                          size="sm"
+                          page={pagination.page}
+                          pageCount={pagination.pageCount}
+                          onPageChange={pagination.onPageChange}
+                          aria-label={t('dataGrid.pagination')}
+                        />
+                      }
                     >
-                      {expandable && (
-                        <Table.Cell className="pe-0">
-                          {row.children?.length ? (
-                            <IconButton
-                              variant="ghost"
-                              size="sm"
-                              aria-label={t(open.has(row.id) ? 'dataGrid.collapseRow' : 'dataGrid.expandRow')}
-                              aria-expanded={open.has(row.id)}
-                              icon={
-                                <CaretRight
-                                  className={`transition-transform duration-(--duration-fast) motion-reduce:transition-none ${open.has(row.id) ? 'rotate-90' : ''}`}
-                                />
-                              }
-                              onPress={() =>
-                                setOpen((s) => {
-                                  const n = new Set(s);
-                                  n.has(row.id) ? n.delete(row.id) : n.add(row.id);
-                                  return n;
-                                })
-                              }
-                            />
-                          ) : null}
-                        </Table.Cell>
+                      {footerText}
+                    </Table.Footer>
+                  )
+                }
+              >
+                <Table.Header>
+                  {expandable && (
+                    <Table.Column id={EXPAND} width={48} minWidth={48} className="w-48">
+                      <span className="sr-only">{t('common.expand')}</span>
+                    </Table.Column>
+                  )}
+                  {columns.map((c, i) => (
+                    <Table.Column
+                      key={c.id}
+                      id={c.id}
+                      isRowHeader={c.isRowHeader}
+                      align={c.align}
+                      allowsSorting={c.allowsSorting}
+                      allowsResizing={c.allowsResizing}
+                      defaultWidth={c.width}
+                      minWidth={c.minWidth}
+                      action={columnMenu(c, i)}
+                      data-column={c.id}
+                      className={cx(
+                        pinClass(c, true),
+                        moveRange(columns, c.id) && 'cursor-grab select-none',
+                        c === dragged && 'opacity-50',
                       )}
-                      {columns.map((c, i) => (
-                        <Table.Cell
-                          key={c.id}
-                          align={c.align}
-                          data-editable={c.editable ? '' : undefined}
-                          // Fixed columns: content that does not fit is cut, not laid over the next cell.
-                          className={cx(
-                            (hasWidths || resizable) && 'overflow-hidden',
-                            pinClass(c),
-                            c === dragged && 'opacity-50',
-                          )}
-                          style={{
-                            ...pin(c),
-                            ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}),
-                          }}
-                        >
-                          {c.editable ? (
-                            <EditCell row={row} col={c} onCommit={(r, col, v) => onCellEdit?.(r, col, v)} />
-                          ) : (
-                            <CellContent>{c.cell(row)}</CellContent>
-                          )}
-                        </Table.Cell>
-                      ))}
-                    </Table.Row>
+                      style={columnStyle(c)}
+                    >
+                      {c.header}
+                    </Table.Column>
                   ))}
-            </Table.Body>
-          </Table>
+                </Table.Header>
+                <Table.Body
+                  items={isLoading ? undefined : flat}
+                  // A short grid makes its rows again every time. A long one only for a new row object or new columns.
+                  dependencies={isLong ? [columns, base, hasWidths, resizable, !!rowAction, t] : [{}]}
+                  renderEmptyState={() => (
+                    <div className="flex justify-center rounded-(--shape-data-grid-body) bg-primary">
+                      <EmptyState
+                        variant="no-data"
+                        size="sm"
+                        title={emptyState?.title ?? t('common.noData')}
+                        description={emptyState?.description}
+                        actions={emptyState?.actions}
+                      />
+                    </div>
+                  )}
+                >
+                  {isLoading
+                    ? [0, 1, 2, 3, 4].map((i) => (
+                        <Table.Row key={i} id={`skeleton-${i}`}>
+                          {columns.map((c) => (
+                            <Table.Cell key={c.id} align={c.align}>
+                              {c.isRowHeader && <span className="sr-only">{t('common.loading')}</span>}
+                              <CellSkeleton type={c.skeleton} row={i} align={c.align} />
+                            </Table.Cell>
+                          ))}
+                        </Table.Row>
+                      ))
+                    : ({ row, level, isOpen }: FlatRow<T>) => (
+                        <Table.Row id={row.id} aria-level={level + 1} className={rowAction && 'cursor-pointer!'}>
+                          {expandable && (
+                            <Table.Cell className="pe-0">
+                              {row.children?.length ? (
+                                <IconButton
+                                  variant="ghost"
+                                  size="sm"
+                                  aria-label={t(isOpen ? 'dataGrid.collapseRow' : 'dataGrid.expandRow')}
+                                  aria-expanded={isOpen}
+                                  icon={
+                                    <CaretRight
+                                      className={`transition-transform duration-(--duration-fast) motion-reduce:transition-none ${isOpen ? 'rotate-90' : ''}`}
+                                    />
+                                  }
+                                  onPress={() =>
+                                    setOpen((s) => {
+                                      const n = new Set(s);
+                                      n.has(row.id) ? n.delete(row.id) : n.add(row.id);
+                                      return n;
+                                    })
+                                  }
+                                />
+                              ) : null}
+                            </Table.Cell>
+                          )}
+                          {columns.map((c, i) => (
+                            <Table.Cell
+                              key={c.id}
+                              align={c.align}
+                              data-editable={c.editable ? '' : undefined}
+                              render={
+                                movable
+                                  ? (cell) => <CellElement {...(cell as ComponentProps<'td'>)} column={c.id} />
+                                  : undefined
+                              }
+                              // Fixed columns: content that does not fit is cut, not laid over the next cell.
+                              className={cx((hasWidths || resizable) && 'overflow-hidden', pinClass(c))}
+                              style={{
+                                ...pin(c),
+                                ...(i === 0 && level > 0 ? { paddingInlineStart: 16 + level * 40 } : {}),
+                              }}
+                            >
+                              {c.editable ? (
+                                <EditCell row={row} col={c} onCommit={(r, col, v) => commit.current?.(r, col, v)} />
+                              ) : (
+                                <CellContent>{c.cell(row)}</CellContent>
+                              )}
+                            </Table.Cell>
+                          ))}
+                        </Table.Row>
+                      )}
+                </Table.Body>
+              </Table>
+            </WindowedRows>
+          </DraggedContext.Provider>
           {dragged && (
             <>
               <div
