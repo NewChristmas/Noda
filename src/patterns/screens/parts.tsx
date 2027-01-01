@@ -6,9 +6,12 @@ import {
   CreditCard,
   Eye,
   EyeSlash,
+  Folder,
   GearSix,
   House,
+  Kanban,
   Question,
+  Robot,
   User,
   UsersThree,
 } from 'lucevias';
@@ -108,6 +111,52 @@ export function AppFrame({ children }: { children?: ReactNode }) {
       >
         {/* The end side crosses the 10 px that App Layout keeps for its scroll bar, so the content is in the middle. */}
         <div className="-me-10 flex min-h-[calc(100dvh-48px-var(--bottom-nav-height,0px))] flex-col">{children}</div>
+      </AppLayout>
+    </div>
+  );
+}
+
+/** An app where agents do the work. `waiting` tasks need the person, so the number is in sight from every section. */
+export function AgentsFrame({ waiting, children }: { waiting: number; children?: ReactNode }) {
+  return (
+    <div className="h-dvh">
+      <AppLayout
+        sidebar={
+          <Sidebar
+            logo="N"
+            brand="Northwind"
+            footer={
+              <>
+                <NavItem label="Settings" icon={<GearSix />} href="#settings" />
+                <NavItem label="Help" icon={<Question />} href="#help" />
+              </>
+            }
+            profile={<SidebarProfile name="Aleksey Kolesnikov" email="aleksey@example.com" />}
+          >
+            <NavItem label="Tasks" icon={<Kanban />} href="#tasks" badge={waiting || undefined} isSelected />
+            <NavItem label="Agents" icon={<Robot />} href="#agents" />
+            <NavItem label="Files" icon={<Folder />} href="#files" />
+          </Sidebar>
+        }
+        bottomNav={
+          <TabBar>
+            <TabBarItem href="#tasks" icon={<Kanban />} notification={waiting || undefined} isSelected>
+              Tasks
+            </TabBarItem>
+            <TabBarItem href="#agents" icon={<Robot />}>
+              Agents
+            </TabBarItem>
+            <TabBarItem href="#files" icon={<Folder />}>
+              Files
+            </TabBarItem>
+            <TabBarItem href="#settings" icon={<GearSix />}>
+              Settings
+            </TabBarItem>
+          </TabBar>
+        }
+      >
+        {/* The end side crosses the 10 px that App Layout keeps for its scroll bar, so the content is in the middle. */}
+        <div className="-me-10">{children}</div>
       </AppLayout>
     </div>
   );
