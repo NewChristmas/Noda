@@ -246,6 +246,9 @@ export const en = {
   'datePicker.chooseDate': 'Choose date',
   'datePicker.period': 'Period',
 
+  'dateStrip.next': 'Next days',
+  'dateStrip.previous': 'Previous days',
+
   'descriptionList.copy': 'Copy: {name}',
 
   'emojiPicker.activities': 'Activities',

@@ -32,6 +32,9 @@ const hasPaint = (style: CSSStyleDeclaration) =>
 // Descenders of a line that touches the edge.
 const TOLERANCE = 2;
 
+/** React Aria hides its texts for screen readers with a style, not with a class. */
+const isForReaders = (el: Element) => !!el.closest('[style*="clip-path: inset(50%)"]');
+
 /** Texts whose letters go above or below the box they stand in: a button, a field, a row, a container that clips. */
 function cutText(frame: Element) {
   const range = document.createRange();
@@ -40,7 +43,7 @@ function cutText(frame: Element) {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const el = node.parentElement!;
-    if (!node.textContent?.trim() || el.closest('.sr-only, svg, select')) continue;
+    if (!node.textContent?.trim() || el.closest('.sr-only, svg, select') || isForReaders(el)) continue;
     range.selectNodeContents(node);
     const text = range.getBoundingClientRect();
     if (text.width < 2) continue;
