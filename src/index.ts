@@ -461,6 +461,8 @@ export {
   type ActivityFeedSize,
   type ActivityFeedColor,
 } from './components/ActivityFeed/ActivityFeed';
+export { ActivityFeedUndo, type ActivityFeedUndoProps } from './components/ActivityFeed/ActivityFeedUndo';
+export type { ActivityFeedChange } from './components/ActivityFeed/ActivityFeedChanges';
 export {
   Kanban,
   type KanbanProps,

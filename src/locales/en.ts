@@ -52,6 +52,17 @@ export const en = {
   'actionBar.clear': 'Clear selection',
   'actionBar.label': 'Bulk actions',
 
+  'activityFeed.after': 'After:',
+  'activityFeed.alsoUndone': 'Will also be undone',
+  'activityFeed.before': 'Before:',
+  'activityFeed.changes': 'Changes',
+  'activityFeed.empty': 'Empty',
+  'activityFeed.notUndone': 'Can’t be undone',
+  'activityFeed.redo': 'Redo',
+  'activityFeed.undo': 'Undo',
+  'activityFeed.undoCount': { one: 'Undo {count} action', other: 'Undo {count} actions' },
+  'activityFeed.undone': 'Undone',
+  'activityFeed.undoTitle': 'Undo this action?',
   'activityFeed.unread': 'unread',
 
   'agentCard.complete': 'Done',

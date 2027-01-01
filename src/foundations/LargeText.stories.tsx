@@ -6,6 +6,7 @@ import {
   ActionBar,
   ActivityFeed,
   ActivityFeedItem,
+  ActivityFeedUndo,
   AgentCard,
   AgentCardStep,
   AgentTree,
@@ -132,8 +133,11 @@ export const Content: Story = {
           action="requested $42.00"
           time="5 min ago"
           description="Dinner on Friday"
+          changes={[{ label: 'Due date', before: 'March 15', after: 'March 20' }]}
           isUnread
-        />
+        >
+          <ActivityFeedUndo />
+        </ActivityFeedItem>
       </ActivityFeed>
       <AgentCard
         name="Researcher"

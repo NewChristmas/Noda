@@ -25,6 +25,9 @@ import { Avatar } from '../Avatar/Avatar';
   ['What happened', 'text/secondary', 'text/primary when there is no `actor`'],
   ['Time', 'text/secondary', 'Paragraph/P3; in `sm` Caption/C2 · Regular'],
   ['Details', 'text/primary', 'Two lines at most'],
+  ['Value that holds', 'text/primary', 'Medium. `after`, and `before` once the event is undone'],
+  ['Value that no longer holds, “Empty”', 'text/secondary', 'The value is crossed out'],
+  ['Undone event', 'text/secondary', 'The sentence is crossed out, “Undone” stands after the time'],
   ['Unread dot', 'bg/accent', '8 px, in the middle of the first line'],
   ['Badge on the avatar', ['bg/tertiary', 'bg/accent', 'bg/status/success', 'bg/status/warning-strong', 'bg/status/danger'], '`color`; a 2 px edge in border/surface'],
   ['Icon without an avatar', ['bg/secondary', 'bg/status/success-subtle', 'bg/status/warning-subtle', 'bg/status/danger-subtle'], '`color`; the glyph takes the text color of the status'],
@@ -116,6 +119,30 @@ Use them for a quick answer, two buttons at most. The row can still be pressable
 
 </Section>
 
+<Section title="What has changed" description="`changes` shows each value before and after, a line for each.">
+
+- Leave out `label` when the sentence already names the value.
+- Leave out `before` for a value that was added and `after` for one that was removed: the line says “Empty”.
+- Show the values the way people see them in the app: “March 20”, not `2026-03-20`.
+
+</Section>
+
+<Section title="Undo" description="Put `ActivityFeedUndo` inside an item. It tells what goes with the event before anything is undone.">
+
+<Frame of={Stories.Undo} />
+
+- `alsoUndone` lists the later events that depend on this one. The button in the popover counts them all: “Undo 2 actions”.
+- `notUndone` lists what stays, with the reason: “The email to Northwind: it has been delivered”.
+- Without both lists it undoes at once, with no question.
+- When nothing can be undone, pass the reason in `blocked`. It stands in place of the button, so nobody has to press to find out.
+- After `onUndo` set `isUndone` on every event that went. Keep them in the feed: the history stays complete.
+- Pass `onRedo` when the event can be brought back. The button becomes “Redo”.
+- While the server works, set `isPending`.
+
+Right after an action, a [Toast](?path=/docs/feedback-toast--docs) with “Undo” is closer at hand. The feed is for undoing it later.
+
+</Section>
+
 <Section title="Icon" description="`icon` shows the kind of event: a badge on the avatar, or a round icon when there is no person.">
 
 Take a simple glyph, `bold` or `fill`: the badge is small. Keep status colors for events that need attention.
@@ -132,6 +159,7 @@ Take a simple glyph, `bold` or `fill`: the badge is small. Keep status colors fo
   ['Tab', 'Moves to the next row, then to its buttons'],
   ['Enter', 'Opens the event'],
   ['Space', 'Opens the event when the row is a button'],
+  ['Escape', 'Closes the question about undoing and changes nothing'],
 ]} />
 
 </Section>
@@ -141,6 +169,9 @@ Take a simple glyph, `bold` or `fill`: the badge is small. Keep status colors fo
 - The feed is a list. Give it an `aria-label`. A group is a list named by its heading.
 - A row is named by its sentence, and “unread” is added at the end.
 - Avatars and icons are hidden: say the person in `actor` and the status in `action`.
+- Values are read as “Before: March 15, After: March 20”, so the crossed-out line is not the only sign.
+- Every “Undo” is described by the sentence of its event, and “Cancel” has the focus when the question opens.
+- After undoing, the focus stays on the button, now “Redo”. When there is no “Redo”, it moves to “Undone”.
 - In a pressable row, don’t put links into `action`.
 - The feed doesn’t announce new events. If they arrive while the page is open, announce their number in your own live region.
 
