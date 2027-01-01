@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { RollingText } from '../NumberValue/RollingText';
 import { cx } from '../../utils/cx';
+import { useEdgeFade } from '../../utils/useEdgeFade';
 import { useAppLocale } from '../LocaleProvider/useMessages';
 
 export interface AmountInputProps
@@ -23,7 +24,7 @@ export interface AmountInputProps
   locale?: string;
   /** Digits after the decimal separator. 0 forbids a fraction. Default 2. */
   maxFractionDigits?: number;
-  /** Largest and smallest font size in px. The number shrinks between them to fit the width. Default 64 and 24. */
+  /** Largest and smallest font size in px. The number shrinks between them to fit the width, and then scrolls. Default 64 and 24. */
   maxFontSize?: number;
   minFontSize?: number;
   /** Text shown while empty. Default "0". */
@@ -109,15 +110,18 @@ export function AmountInput({
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const [fontSize, setFontSize] = useState(maxFontSize);
+  // Too long even at the smallest size: the row scrolls, and the side with hidden digits fades.
+  const [isCut, setIsCut] = useState(false);
+  const { ref: scroller, mask, measure } = useEdgeFade<HTMLDivElement>();
   // biome-ignore lint/correctness/useExhaustiveDependencies: refit the font size whenever the shown text changes.
   useLayoutEffect(() => {
     const fit = () => {
       if (!box.current || !probe.current) return;
       const available = box.current.clientWidth;
       const needed = probe.current.scrollWidth;
-      setFontSize(
-        Math.max(minFontSize, Math.min(maxFontSize, needed ? (maxFontSize * available) / needed : maxFontSize)),
-      );
+      const fitting = needed ? (maxFontSize * available) / needed : maxFontSize;
+      setFontSize(Math.max(minFontSize, Math.min(maxFontSize, fitting)));
+      setIsCut(fitting < minFontSize);
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -125,8 +129,31 @@ export function AmountInput({
     return () => ro.disconnect();
   }, [display, maxFontSize, minFontSize, prefix, suffix]);
 
+  // While typing the browser keeps the caret in view. A value from outside (a Number Pad) grows at the end, so show the end.
+  const lastDisplay = useRef(display);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (lastDisplay.current !== display && el && !el.contains(document.activeElement)) el.scrollLeft = el.scrollWidth;
+    lastDisplay.current = display;
+  }, [display, scroller]);
+
+  // Separators come and go as you type, and the browser would move the caret to the end. It stays next to the same digit:
+  // as many digits follow it as before the formatting.
+  const field = useRef<HTMLInputElement>(null);
+  const digitsAfterCaret = useRef<number | null>(null);
+  const countDigits = (text: string) => [...text].filter((c) => /\d/.test(c) || c === sep.decimal).length;
+  const placeCaret = () => {
+    const after = digitsAfterCaret.current;
+    digitsAfterCaret.current = null;
+    if (after === null || !field.current) return;
+    let index = 0;
+    while (index < display.length && countDigits(display.slice(index)) > after) index++;
+    field.current.setSelectionRange(index, index);
+  };
+  useLayoutEffect(placeCaret);
+
   const empty = !display;
-  const affix = `transition-colors duration-(--duration-medium) ease-standard motion-reduce:transition-none ${empty ? 'text-placeholder' : 'text-secondary'}`;
+  const affix = `shrink-0 whitespace-nowrap transition-colors duration-(--duration-medium) ease-standard motion-reduce:transition-none ${empty ? 'text-placeholder' : 'text-secondary'}`;
   const row = (content: ReactNode) => (
     <>
       {prefix != null && <span className={affix}>{prefix}</span>}
@@ -141,6 +168,18 @@ export function AmountInput({
       value={display}
       onChange={(raw) => {
         const next = normalizeAmount(raw, maxFractionDigits, sep);
+        const input = field.current;
+        const end = input?.selectionStart;
+        if (input && end != null) {
+          const fraction = raw.split(sep.decimal)[1] ?? '';
+          const dropped = Math.max(0, fraction.length - maxFractionDigits);
+          digitsAfterCaret.current = Math.max(0, countDigits(raw.slice(end)) - dropped);
+          // Only a separator was deleted, or a digit too many was typed: nothing renders, so put the text back here.
+          if (next === value) {
+            input.value = display;
+            placeCaret();
+          }
+        }
         if (valueProp === undefined) setInner(next);
         onChange?.(next);
       }}
@@ -157,22 +196,30 @@ export function AmountInput({
           {row(display || placeholder)}
         </span>
         <div
-          className={cx(
-            'flex items-baseline font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none',
-            align === 'start' ? 'justify-start' : 'justify-center',
-          )}
-          style={{ fontSize }}
+          ref={scroller}
+          onScroll={measure}
+          className="overflow-x-auto overflow-y-hidden [scrollbar-width:none]"
+          style={{ maskImage: isCut ? mask : undefined }}
         >
-          {row(
-            <span className="relative inline-grid">
-              <RollingText text={display || placeholder} className={empty ? 'text-placeholder' : 'text-primary'} />
-              <AriaInput
-                inputMode={inputMode}
-                autoComplete="off"
-                className="absolute inset-0 -mr-2 w-[calc(100%+2px)] min-w-0 bg-transparent p-0 text-transparent caret-(--text-color-primary) outline-none [font:inherit] selection:bg-(--background-color-accent-subtle)"
-              />
-            </span>,
-          )}
+          <div
+            className={cx(
+              'flex w-max min-w-full items-baseline font-heading leading-[1.2] tabular-nums transition-[font-size] duration-(--duration-medium) ease-standard motion-reduce:transition-none',
+              align === 'start' ? 'justify-start' : 'justify-center',
+            )}
+            style={{ fontSize }}
+          >
+            {row(
+              <span className="relative inline-grid shrink-0">
+                <RollingText text={display || placeholder} className={empty ? 'text-placeholder' : 'text-primary'} />
+                <AriaInput
+                  ref={field}
+                  inputMode={inputMode}
+                  autoComplete="off"
+                  className="absolute inset-0 -mr-2 w-[calc(100%+2px)] min-w-0 bg-transparent p-0 text-transparent caret-(--text-color-primary) outline-none [font:inherit] selection:bg-(--background-color-accent-subtle)"
+                />
+              </span>,
+            )}
+          </div>
         </div>
       </div>
     </AriaTextField>

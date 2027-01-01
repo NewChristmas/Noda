@@ -287,7 +287,7 @@ function PanelBody({
   };
 
   return (
-    <div className={`flex flex-col ${d.panel} ${className ?? ''}`}>
+    <div className={`flex max-w-full flex-col ${d.panel} ${className ?? ''}`}>
       <div className="flex shrink-0 items-center gap-4 px-8 pt-8 pb-4">
         <SearchField
           size="sm"
@@ -344,20 +344,27 @@ function PanelBody({
       ) : (
         <div
           role="status"
-          className="flex min-h-0 flex-1 items-center justify-center px-16 text-center text-p2 text-secondary"
+          className="flex min-h-0 flex-1 items-center justify-center px-16 text-center text-p2 wrap-anywhere text-secondary"
         >
-          {renderEmptyState ? renderEmptyState(query) : t('emojiPicker.empty', { query })}
+          {renderEmptyState
+            ? renderEmptyState(query)
+            : query
+              ? t('emojiPicker.empty', { query })
+              : t('common.noResults')}
         </div>
       )}
-      {!query && (
+      {!query && tabs.length > 0 && (
         <Tabs selectedKey={tab} onSelectionChange={goTo} className="shrink-0 border-t border-secondary bg-secondary">
-          <TabList aria-label={t('emojiPicker.categories')} className="flex justify-between px-8 py-4">
+          <TabList
+            aria-label={t('emojiPicker.categories')}
+            className="flex justify-between overflow-x-auto px-8 py-4 [scrollbar-width:none]"
+          >
             {tabs.map((c) => (
               <Tab
                 key={c.id}
                 id={c.id}
                 aria-label={c.label}
-                className="flex size-24 cursor-default items-center justify-center rounded-(--shape-emoji-picker-panel-category) text-[14px] leading-none outline-none data-hovered:bg-tertiary data-selected:bg-tertiary data-selected:forced-mark data-focus-visible:focus-ring"
+                className="flex size-24 shrink-0 cursor-default items-center justify-center rounded-(--shape-emoji-picker-panel-category) text-[14px] leading-none outline-none data-hovered:bg-tertiary data-selected:bg-tertiary data-selected:forced-mark data-focus-visible:focus-ring"
               >
                 <span aria-hidden>{c.icon}</span>
               </Tab>
@@ -374,7 +381,7 @@ function Panel(props: EmojiPickerPanelProps) {
   return (
     <div
       data-surface="overlay"
-      className="inline-block overflow-hidden rounded-(--shape-emoji-picker-panel-container) bg-overlay shadow-3"
+      className="inline-block w-fit max-w-full overflow-hidden rounded-(--shape-emoji-picker-panel-container) bg-overlay shadow-3"
     >
       <PanelBody {...props} />
     </div>
