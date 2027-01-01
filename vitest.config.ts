@@ -46,6 +46,8 @@ export default mergeConfig(
           extends: true,
           test: {
             name: 'touch',
+            // As for stories: a busy browser may draw no frame for seconds, and a test waits for several of them.
+            testTimeout: 60_000,
             include: ['src/**/*.touch.test.tsx'],
             setupFiles: ['.storybook/stories.setup.ts'],
             browser: {
