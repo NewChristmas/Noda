@@ -143,7 +143,10 @@ Sheet.Header = function SheetHeader(props: ModalHeaderProps) {
 /** Figma "Slot". */
 Sheet.Body = function SheetBody({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <DialogBody boxClassName="flex-1" className={`flex-1 px-24 pb-24 ${className ?? ''}`}>
+    <DialogBody
+      boxClassName="flex-1"
+      className={`flex-1 px-24 pb-24 [:where(:first-child>&)]:pt-24 ${className ?? ''}`}
+    >
       {children}
     </DialogBody>
   );

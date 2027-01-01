@@ -1,8 +1,23 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Button as AriaButton, Dialog, type ButtonProps as AriaButtonProps } from 'react-aria-components';
-import { CaretLeft, CaretRight, ShareNetwork, X } from 'lucevias';
+import { CaretLeft, CaretRight, ImageBroken, ShareNetwork, X } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
+import { useScrollStop } from '../../utils/useScrollStop';
 import { ModalContainer, ModalOverlay } from '../Modal/Modal';
+
+/** Text under the photo. A long one scrolls, so the photo keeps most of the screen. */
+function Caption({ children }: { children?: ReactNode }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  return (
+    <p
+      ref={ref}
+      tabIndex={useScrollStop(ref)}
+      className="max-h-[30%] min-h-56 shrink-0 overflow-y-auto p-16 text-center text-p2 break-words outline-none focus-visible:focus-ring-inset"
+    >
+      {children}
+    </p>
+  );
+}
 
 export interface ViewerButtonProps extends Omit<AriaButtonProps, 'children'> {
   /** Figma "Size": md 40, lg 48. */
@@ -65,6 +80,8 @@ export function ImageViewer({
     if (n >= 0 && n < total) onIndexChange(n);
   };
   const zoom = useZoom(index);
+  // The photo that did not load.
+  const [broken, setBroken] = useState<string>();
   // Document, capture phase: focus starts on the dialog itself, and react-aria stops key events from bubbling.
   useEffect(() => {
     if (!isOpen) return;
@@ -115,14 +132,22 @@ export function ImageViewer({
               }}
               onPointerCancel={zoom.up}
             >
-              <img
-                ref={zoom.ref}
-                src={img.src}
-                alt={img.alt}
-                draggable={false}
-                style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
-                className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
-              />
+              {broken === img.src ? (
+                <div className="flex max-h-full max-w-full flex-col items-center gap-12 overflow-y-auto px-24 text-center text-p2 break-words">
+                  <ImageBroken aria-hidden className="size-32 shrink-0" />
+                  {img.alt}
+                </div>
+              ) : (
+                <img
+                  ref={zoom.ref}
+                  src={img.src}
+                  alt={img.alt}
+                  draggable={false}
+                  onError={() => setBroken(img.src)}
+                  style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
+                  className={`max-h-full max-w-full object-contain select-none md:rounded-8 ${zoom.live ? '' : 'transition-transform duration-(--duration-medium) ease-standard motion-reduce:transition-none'}`}
+                />
+              )}
               {/* On a phone the arrows are out of sight, but there for a screen reader, which takes the swipes for itself. */}
               {total > 1 && (
                 <>
@@ -143,7 +168,7 @@ export function ImageViewer({
                 </>
               )}
             </div>
-            <p className="min-h-56 p-16 text-center text-p2">{img.caption}</p>
+            <Caption>{img.caption}</Caption>
           </div>
         </Dialog>
       </ModalContainer>

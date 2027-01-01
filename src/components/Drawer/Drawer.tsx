@@ -83,17 +83,20 @@ export function DrawerHeader(props: ModalHeaderProps) {
 /** Figma "Slot": any content; scrolls. */
 export function DrawerBody({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <DialogBody boxClassName="flex-1" className={`flex-1 px-24 pb-24 ${className ?? ''}`}>
+    <DialogBody
+      boxClassName="flex-1"
+      className={`flex-1 px-24 pb-24 [:where(:first-child>&)]:pt-24 ${className ?? ''}`}
+    >
       {children}
     </DialogBody>
   );
 }
 
-/** Figma "Footer": border/secondary top line, up to two buttons. */
+/** Figma "Footer": border/secondary top line, up to two buttons. Long labels take a row each. */
 export function DrawerFooter({ children }: { children?: ReactNode }) {
   const bar = useBottomBar<HTMLDivElement>();
   return (
-    <div ref={bar} className="flex gap-8 border-t border-secondary px-24 py-16 [&>*]:flex-1">
+    <div ref={bar} className="flex flex-wrap gap-8 border-t border-secondary px-24 py-16 [&>*]:max-w-full [&>*]:flex-1">
       {children}
     </div>
   );

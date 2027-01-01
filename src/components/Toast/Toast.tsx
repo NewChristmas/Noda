@@ -261,34 +261,37 @@ export function ToastRegion({
                 {icon !== true ? icon : Icon ? <Icon /> : <Spinner size={20} />}
               </span>
             )}
-            <AriaToastContent className="flex min-w-0 flex-1 flex-col">
-              <Text slot="title" className={`text-p2 font-medium ${inverse ? '' : 'text-primary'}`}>
-                {title}
-              </Text>
-              {description && (
-                <Text slot="description" className={`text-p2 ${inverse ? 'text-inverse/72' : 'text-secondary'}`}>
-                  {description}
+            {/* The action goes under the text when the label leaves the text less than 80 px. */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-12 gap-y-4">
+              <AriaToastContent className="flex min-w-0 grow basis-80 flex-col wrap-anywhere">
+                <Text slot="title" className={`text-p2 font-medium ${inverse ? '' : 'text-primary'}`}>
+                  {title}
                 </Text>
+                {description && (
+                  <Text slot="description" className={`text-p2 ${inverse ? 'text-inverse/72' : 'text-secondary'}`}>
+                    {description}
+                  </Text>
+                )}
+              </AriaToastContent>
+              {action && (
+                <AriaButton
+                  onPress={() => {
+                    if (isLeaving) return;
+                    action.onPress?.();
+                    queue.close(t.key);
+                  }}
+                  className={`hit-area ml-auto inline-flex h-32 max-w-full min-w-0 cursor-default items-center rounded-(--shape-toast-action) px-12 text-p2 font-medium outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring ${inverse ? 'text-link-inverse' : 'text-link-default'}`}
+                >
+                  <span className="truncate">{action.label}</span>
+                </AriaButton>
               )}
-            </AriaToastContent>
-            {action && (
-              <AriaButton
-                onPress={() => {
-                  if (isLeaving) return;
-                  action.onPress?.();
-                  queue.close(t.key);
-                }}
-                className={`hit-area inline-flex h-32 shrink-0 cursor-default items-center rounded-(--shape-toast-action) px-12 text-p2 font-medium outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:bg-state-hover data-pressed:bg-state-pressed data-focus-visible:focus-ring ${inverse ? 'text-link-inverse' : 'text-link-default'}`}
-              >
-                {action.label}
-              </AriaButton>
-            )}
+            </div>
             {closeButton && (
               <CloseButton
                 slot="close"
                 size="sm"
                 aria-label={translate('common.close')}
-                className={inverse ? 'text-current' : ''}
+                className={inverse ? 'text-icon-inverse!' : ''}
               />
             )}
           </AriaToast>,
