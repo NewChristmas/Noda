@@ -2,6 +2,7 @@ import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { parseDate } from '@internationalized/date';
 import { I18nProvider } from 'react-aria-components';
+import { opened } from '../../../.storybook/opened';
 import { DatePicker, DateRangePicker } from './DatePicker';
 
 const TODAY = parseDate('2026-03-05');
@@ -121,7 +122,7 @@ export const PointerOpenKeepsFieldFocus: Story = {
     const c = within(canvasElement);
     const button = await c.findByRole('button', { name: /choose date/i });
     await userEvent.click(button);
-    await screen.findByRole('dialog');
+    await opened('dialog');
     await waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('spinbutton'));
     // Alt+ArrowDown moves a keyboard user from the field into the calendar.
     await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
@@ -132,7 +133,7 @@ export const PointerOpenKeepsFieldFocus: Story = {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     // Esc in the field closes it.
     await userEvent.click(button);
-    await screen.findByRole('dialog');
+    await opened('dialog');
     // The picker listens for Esc from the moment it moves the focus into the field, not from the first render.
     await waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('spinbutton'));
     await userEvent.keyboard('{Escape}');
