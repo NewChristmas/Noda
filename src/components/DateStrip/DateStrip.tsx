@@ -58,18 +58,24 @@ const pill =
 
 /** What is inside the pill of a day. */
 function Day({ date, number, getDayDetail, isToday, isSelected, isOff, detailId, isCopy }: DayProps) {
-  const { timeZone, value } = useContext(CalendarStateContext)!;
+  const { timeZone, value, visibleRange } = useContext(CalendarStateContext)!;
   // React Aria doesn't count a disabled day as selected, but a disabled strip still has to show its value.
   const isChosen = !!value && isSameDay(date, value as CalendarDate);
   const { locale } = useLocale();
   const detail = getDayDetail?.(date);
+  // Named by the page: the mark slides between the days on the screen. To a day of another page it goes with that page.
   const mark = 'absolute inset-0 -z-1 rounded-[inherit] bg-accent forced-mark';
   const quiet = isOff ? 'text-disabled' : isSelected ? 'text-on-color' : 'text-secondary';
   const fade = 'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none';
   const line = 'max-w-full overflow-clip whitespace-nowrap text-c2 font-normal';
   return (
     <>
-      {isSelected && (isCopy ? <span className={mark} /> : <SlidingMark within="[role=grid]" className={mark} />)}
+      {isSelected &&
+        (isCopy ? (
+          <span className={mark} />
+        ) : (
+          <SlidingMark within="[role=grid]" name={visibleRange.start.toString()} className={mark} />
+        ))}
       {isOff && isChosen && <span className="absolute inset-0 -z-1 rounded-[inherit] bg-state-disabled" />}
       {isToday && !isSelected && !isOff && <span className="absolute inset-0 rounded-[inherit] border border-accent" />}
       <span className={cx(line, fade, quiet)}>

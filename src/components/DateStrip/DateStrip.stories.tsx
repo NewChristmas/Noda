@@ -153,6 +153,9 @@ export const ControlledInteraction: Story = {
     await expect(title(canvasElement)).toBe('Mar – Apr 2026');
     await userEvent.click(canvas.getByRole('button', { name: 'Today' }));
     await waitFor(() => expect(title(canvasElement)).toBe('March 2026'));
-    await expect(canvas.getByRole('gridcell', { selected: true })).toHaveTextContent('12');
+    const picked = canvas.getByRole('gridcell', { selected: true });
+    await expect(picked).toHaveTextContent('12');
+    // The page brings the mark: on its own it would fly over days it has nothing to do with.
+    await expect(picked.querySelector('.bg-accent')!.getAnimations()).toEqual([]);
   },
 };
