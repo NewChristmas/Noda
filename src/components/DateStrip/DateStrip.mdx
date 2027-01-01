@@ -1,0 +1,148 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import { parseDate } from '@internationalized/date';
+import * as Stories from './DateStrip.stories';
+import { DateStrip } from './DateStrip';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Date Strip"
+  description="The month and a few days in a row. For picking a day close to today: a delivery, a visit, yesterday’s spending."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Month', 'text/primary', 'Paragraph/P1 · Medium'],
+  ['Weekday and detail', 'text/secondary', 'Caption/C2 · Regular'],
+  ['Number', 'text/primary', 'Paragraph/P1 · Medium'],
+  ['Selected day', ['bg/accent', 'text/on-color'], 'The mark slides from the last selected day'],
+  ['Today', ['border/accent', 'text/accent'], '1 px ring, when the day is not selected'],
+  ['Hover', 'bg/state/hover', 'Days that can be chosen'],
+  ['Unavailable, disabled', 'text/disabled', 'Plain disabled text'],
+]} />
+
+</Section>
+
+<Section title="Measurements" description="The strip takes the whole width and shares it between the days.">
+
+<MeasureTable rows={[
+  ['Day', '—', 'As wide as its column, 48 px at most · 64 px high, 80 px with a detail'],
+  ['Header', '—', '32 px tall, with two small ghost Icon Buttons'],
+  ['Gap', 'spacing/12', 'Between the header and the days'],
+]} />
+
+</Section>
+
+<Section title="Motion" description="The mark slides to the new day, and a new page of days slides in from its side. With reduced motion both change at once.">
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Props">
+
+The value works as in [Calendar](?path=/docs/date-time-calendar--docs): `value`, `onChange`, `minValue`, `maxValue`, `isDateUnavailable`, `isDisabled` and `isReadOnly` are the same.
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Date Strip | The day is within a week or two, and people compare a few days |
+| [Calendar](?path=/docs/date-time-calendar--docs) | Any day, or a range |
+| [Date Picker](?path=/docs/date-time-date-picker--docs) | One field of a form |
+| [Agenda](?path=/docs/date-time-agenda--docs) | A schedule with events |
+
+</Section>
+
+<Section title="How many days" description="By default the strip shows whole weeks. `days` shows that many days and doesn’t line them up by the week.">
+
+Use `days` with `minValue` when the past can’t be chosen: the row then starts from the first possible day. Four or five days leave room for a detail.
+
+<Frame of={Stories.Prices} />
+
+</Section>
+
+<Section title="A detail under the day" description="`getDayDetail` returns a short text for a day: a price, a sum, “Free”.">
+
+Six characters at most: a longer text is cut. Round the sums, the exact number belongs to the list below.
+
+<DoDont
+  doExample={<div className="w-240"><DateStrip aria-label="Do" today={parseDate('2026-03-12')} days={4} minValue={parseDate('2026-03-12')} defaultValue={parseDate('2026-03-13')} getDayDetail={(d) => (d.day === 14 ? 'Free' : '$5')} /></div>}
+  doText="Keep the detail to one word or a sum."
+  dontExample={<div className="w-240"><DateStrip aria-label="Dont" today={parseDate('2026-03-12')} days={4} minValue={parseDate('2026-03-12')} defaultValue={parseDate('2026-03-13')} getDayDetail={(d) => (d.day === 14 ? 'Free delivery' : 'From $5.00')} /></div>}
+  dontText="Don’t write a sentence: it is cut."
+/>
+
+</Section>
+
+<Section title="Unavailable days" description="`minValue`, `maxValue` and `isDateUnavailable` switch days off.">
+
+If the first days are all taken, select the nearest free one, so people don’t have to look for it.
+
+<Frame of={Stories.UnavailableDays} />
+
+</Section>
+
+<Section title="History" description="With `maxValue` on today the strip goes only into the past.">
+
+Put it above the list it filters. Going to another week doesn’t change the selected day, so the list stays as it was.
+
+<Frame of={Stories.History} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="The days are one stop for Tab, as in Calendar.">
+
+<KeyTable rows={[
+  ['← / →', 'Previous / next day'],
+  ['↑ / ↓', 'The same place in the days before / after'],
+  ['PgUp / PgDn', 'The same place in the days before / after'],
+  ['Home / End', 'First / last day of the row'],
+  ['Enter / Space', 'Select the focused day'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- Always pass an `aria-label` that says what the day is for: “Delivery day”.
+- Each day is a button named with its full date; its detail is read as a description.
+- The days before and after are reached with the “Previous days” and “Next days” buttons, and the new dates are announced.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens. Disabled days are exempt.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/on-color', bg: 'bg/accent' },
+  { fg: 'text/accent', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

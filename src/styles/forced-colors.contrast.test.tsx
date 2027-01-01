@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import * as button from '../components/Button/Button.stories';
 import * as calendar from '../components/Calendar/Calendar.stories';
+import * as dateStrip from '../components/DateStrip/DateStrip.stories';
 import * as checkbox from '../components/Checkbox/Checkbox.stories';
 import * as chip from '../components/Chip/Chip.stories';
 import * as listView from '../components/ListView/ListView.stories';
@@ -136,6 +137,7 @@ describe('the selected one is marked, its neighbours are not', () => {
       'button:not([data-selected])',
     ],
     ['day', calendar, 'Single', '[role=button][data-selected]', '[role=button]:not([data-selected])'],
+    ['day of a strip', dateStrip, 'Playground', '[role=button][data-selected]', '[role=button]:not([data-selected])'],
     ['page', pagination, 'Playground', '[aria-current]', 'li button:not([aria-current])'],
     ['list row', listView, 'Playground', '[role=row][data-selected]', '[role=row]:not([data-selected])'],
     ['sidebar item', sidebar, 'Playground', 'a[aria-current]', 'a:not([aria-current], :has([class*="shape-badge"]))'],
@@ -191,6 +193,7 @@ describe('keyboard focus is a 2 px outline', () => {
     ['toggle button', toggle, 'Playground'],
     ['page', pagination, 'Playground'],
     ['day', calendar, 'Playground'],
+    ['day of a strip', dateStrip, 'Playground'],
     ['list row', listView, 'Playground'],
   ];
   /** Elements with a focus outline. */

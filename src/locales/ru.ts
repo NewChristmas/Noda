@@ -283,6 +283,9 @@ export const ru: Messages = {
   'datePicker.chooseDate': 'Выбрать дату',
   'datePicker.period': 'Период',
 
+  'dateStrip.next': 'Следующие дни',
+  'dateStrip.previous': 'Предыдущие дни',
+
   'descriptionList.copy': 'Копировать: {name}',
 
   'emojiPicker.activities': 'Активности',
@@ -362,6 +365,7 @@ export const ru: Messages = {
   'kanban.addCard': 'Новая задача',
   'kanban.addTo': 'Добавить задачу в «{column}»',
   'kanban.assignees': 'Исполнители',
+  'kanban.collapse': 'Свернуть «{column}»',
   'kanban.empty': 'Задач пока нет',
   'kanban.label': 'Доска',
   'kanban.move': 'Переместить: {card}',

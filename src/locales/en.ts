@@ -246,6 +246,9 @@ export const en = {
   'datePicker.chooseDate': 'Choose date',
   'datePicker.period': 'Period',
 
+  'dateStrip.next': 'Next days',
+  'dateStrip.previous': 'Previous days',
+
   'descriptionList.copy': 'Copy: {name}',
 
   'emojiPicker.activities': 'Activities',
@@ -305,6 +308,7 @@ export const en = {
   'kanban.addCard': 'New task',
   'kanban.addTo': 'Add task to {column}',
   'kanban.assignees': 'Assignees',
+  'kanban.collapse': 'Collapse {column}',
   'kanban.empty': 'No tasks yet',
   'kanban.label': 'Board',
   'kanban.move': 'Move {card}',

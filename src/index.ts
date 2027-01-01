@@ -271,6 +271,7 @@ export { TimeField, type TimeFieldProps } from './components/TimeField/TimeField
 export { DateRangeField, type DateRangeFieldProps } from './components/DateRangeField/DateRangeField';
 export { TimePicker, type TimePickerProps } from './components/TimePicker/TimePicker';
 export { Calendar, RangeCalendar, type CalendarProps, type RangeCalendarProps } from './components/Calendar/Calendar';
+export { DateStrip, type DateStripProps } from './components/DateStrip/DateStrip';
 export {
   Agenda,
   AgendaHeader,
@@ -344,6 +345,7 @@ export {
   type AudioPlayerProps,
   type MediaSeekBarProps,
 } from './components/AudioPlayer/AudioPlayer';
+export { getWaveform } from './components/AudioPlayer/peaks';
 export { VideoPlayer, type VideoPlayerProps } from './components/VideoPlayer/VideoPlayer';
 export { Carousel, type CarouselProps, type CarouselType } from './components/Carousel/Carousel';
 export { PageDots, type PageDotsProps, type PageDotsSize } from './components/PageDots/PageDots';
@@ -371,6 +373,16 @@ export {
   type GradientBackgroundVariant,
 } from './components/GradientBackground/GradientBackground';
 export { VoiceOrb, type VoiceOrbProps, type VoiceOrbState } from './components/VoiceOrb/VoiceOrb';
+export {
+  Companion,
+  type CompanionActions,
+  type CompanionFace,
+  type CompanionMood,
+  type CompanionProps,
+  type CompanionShape,
+  type CompanionSurface,
+  type CompanionTemper,
+} from './components/Companion/Companion';
 export { Widget, type WidgetProps, type WidgetVariant } from './components/Widget/Widget';
 export {
   Kpi,
