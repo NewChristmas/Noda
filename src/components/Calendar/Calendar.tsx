@@ -40,7 +40,7 @@ export type RangeCalendarProps<T extends DateValue = DateValue> = Omit<
 > &
   Extras;
 
-const root = 'flex w-fit flex-col gap-8 p-12 text-primary';
+const root = 'flex w-fit max-w-full flex-col gap-8 p-12 text-primary';
 
 function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean }) {
   const t = useMessages();
@@ -49,7 +49,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
   const multi = numberOfMonths > 1;
   return (
     <>
-      <div className="flex h-32 items-center gap-8">
+      <div className="flex min-h-32 items-center gap-8">
         <IconButton
           slot="previous"
           variant="ghost"
@@ -68,12 +68,17 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
           icon={<CaretRight aria-hidden />}
         />
       </div>
-      <div className="flex items-start gap-16">
+      <div className="flex flex-wrap items-start gap-16">
         {Array.from({ length: numberOfMonths }, (_, i) => (
-          <CalendarGrid key={i} offset={{ months: i }} weekdayStyle="short" className="border-collapse">
+          <CalendarGrid
+            key={i}
+            offset={{ months: i }}
+            weekdayStyle="short"
+            className="w-280 max-w-full table-fixed border-collapse"
+          >
             <CalendarGridHeader>
               {(day) => (
-                <CalendarHeaderCell className="h-32 w-40 p-0 text-center text-c2 font-normal text-secondary">
+                <CalendarHeaderCell className="h-32 p-0 text-center text-c2 font-normal text-secondary">
                   {day.slice(0, 2)}
                 </CalendarHeaderCell>
               )}
@@ -84,7 +89,7 @@ function Body({ range, today, numberOfMonths = 1 }: Extras & { range: boolean })
                   date={date}
                   className={({ isSelected, isSelectionStart, isSelectionEnd }) =>
                     cx(
-                      'group/cell relative flex size-40 cursor-default items-center justify-center outline-none',
+                      'group/cell relative flex h-40 cursor-default items-center justify-center outline-none',
                       multi ? 'data-outside-month:invisible' : '',
                       range && isSelected
                         ? "before:absolute before:inset-y-2 before:bg-accent-muted before:forced-colors:border-y before:content-[''] " +

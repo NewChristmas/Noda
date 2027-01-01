@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { expect, waitFor } from 'storybook/test';
+import { opened } from './opened';
 
 /** Long words and sentences for the edge-case stories. */
 export const long = {
@@ -61,4 +62,26 @@ function describeOverflow(canvasElement: HTMLElement) {
 /** `play` of the edge-case stories: nothing may stick out of the frame. */
 export async function fits({ canvasElement }: { canvasElement: HTMLElement }) {
   await waitFor(() => expect(describeOverflow(canvasElement), 'Sticks out of the frame').toBe(''));
+}
+
+/** Parameters of a story with an open popup: the screen of a small phone, 320 px wide. */
+export const smallPhone = { layout: 'padded', viewport: { defaultViewport: 'mobile1' } };
+
+/** Waits for an open popup: it has to stay on the screen, and nothing may stick out of it sideways. */
+export async function popupFits(...args: Parameters<typeof opened>) {
+  const content = await opened(...args);
+  // The surface around the list or the dialog: what is taller than the screen scrolls inside it.
+  const popup = content.closest('[data-rac][data-trigger]') ?? content;
+  await waitFor(() => {
+    const box = popup.getBoundingClientRect();
+    expect(box.left, 'Goes off the screen on the left').toBeGreaterThanOrEqual(0);
+    expect(box.top, 'Goes off the screen at the top').toBeGreaterThanOrEqual(0);
+    expect(box.right, 'Goes off the screen on the right').toBeLessThanOrEqual(document.documentElement.clientWidth);
+    expect(box.bottom, 'Goes off the screen at the bottom').toBeLessThanOrEqual(window.innerHeight);
+    expect(
+      overflowing(popup).map((el) => el.textContent?.slice(0, 40)),
+      'Sticks out of the popup',
+    ).toEqual([]);
+  });
+  return popup;
 }

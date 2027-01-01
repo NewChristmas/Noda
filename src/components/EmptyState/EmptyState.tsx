@@ -100,7 +100,7 @@ export function EmptyState({
           <Icon aria-hidden />
         </span>
       )}
-      <div className="flex flex-col gap-4">
+      <div className="flex max-w-full flex-col gap-4 break-words">
         <Heading level={titleLevel} className={`text-primary ${s.title}`}>
           {title}
         </Heading>

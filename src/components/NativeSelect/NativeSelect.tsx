@@ -95,7 +95,7 @@ export function NativeSelect({
           aria-required={isRequired || undefined}
           aria-invalid={isInvalid || undefined}
           aria-describedby={message ? helpId : undefined}
-          className={`${s.text} h-full w-full min-w-0 cursor-default appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none' : 'pr-24'} text-primary outline-none disabled:text-disabled`}
+          className={`${s.text} h-full w-full min-w-0 cursor-default text-ellipsis appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none' : 'pr-24'} text-primary outline-none disabled:text-disabled`}
         >
           {children}
         </select>
@@ -109,8 +109,8 @@ export function NativeSelect({
       {message && (
         <div id={helpId}>
           {isInvalid && errorMessage ? (
-            <p className="m-0 flex items-center gap-4 text-p3 text-status-danger">
-              <WarningCircle aria-hidden className="size-16 text-icon-status-danger" />
+            <p className="m-0 flex items-center gap-4 text-p3 wrap-anywhere text-status-danger">
+              <WarningCircle aria-hidden className="size-16 shrink-0 text-icon-status-danger" />
               {errorMessage}
             </p>
           ) : (

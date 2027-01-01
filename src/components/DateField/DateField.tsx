@@ -42,7 +42,7 @@ export const segmentRadius = {
 } as const satisfies Record<string, Record<string, string>>;
 
 const segment =
-  'inline-block px-1 tabular-nums outline-none caret-transparent data-[type=literal]:px-0 data-placeholder:text-placeholder data-disabled:text-disabled group-data-readonly:data-placeholder:not-data-focused:text-transparent ' +
+  'inline-block px-1 tabular-nums outline-none caret-transparent data-[type=literal]:px-0 data-[type=literal]:whitespace-pre data-placeholder:text-placeholder data-disabled:text-disabled group-data-readonly:data-placeholder:not-data-focused:text-transparent ' +
   'data-focused:bg-accent data-focused:text-on-color';
 
 /** The segments of one date or time input (`slot` = "start" | "end" inside a range). Place inside `DateFieldBody`. */

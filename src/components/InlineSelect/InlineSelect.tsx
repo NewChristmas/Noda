@@ -45,10 +45,13 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
 }: InlineSelectProps<T, M>) {
   const t = useMessages();
   return (
-    <AriaSelect {...(props as AriaSelectProps<T, M>)} className={`inline-flex self-start ${className ?? ''}`}>
+    <AriaSelect
+      {...(props as AriaSelectProps<T, M>)}
+      className={`inline-flex max-w-full self-start ${className ?? ''}`}
+    >
       <AriaButton
         className={cx(
-          'group hit-area inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-inline-select-trigger-container) px-4 py-2 text-p2 font-medium text-secondary outline-none',
+          'group hit-area inline-flex min-w-0 max-w-full cursor-default items-center gap-4 rounded-(--shape-inline-select-trigger-container) px-4 py-2 text-p2 font-medium text-secondary outline-none',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-hovered:bg-state-hover data-hovered:text-primary data-pressed:bg-state-pressed data-focus-visible:focus-ring data-focus-visible:text-primary',
           'data-pressed:text-primary data-open:bg-state-hover data-open:text-primary data-disabled:bg-transparent data-disabled:text-disabled',
@@ -59,7 +62,7 @@ export function InlineSelect<T extends object, M extends 'single' | 'multiple' =
             {startContent}
           </span>
         )}
-        <SelectValue className="max-w-192 truncate">
+        <SelectValue className="max-w-192 min-w-0 truncate [&_[slot=description]]:hidden">
           {({ isPlaceholder, state, defaultChildren }) => {
             if (isPlaceholder || props.selectionMode !== 'multiple') return defaultChildren;
             const names = [...state.selectionManager.selectedKeys].map(

@@ -90,7 +90,7 @@ for (const theme of ['light', 'dark']) {
 // The main example and the edge cases of every component on a small phone.
 test.describe('narrow', () => {
   test.use({ viewport: { width: 320, height: 640 } });
-  for (const { id } of stories.filter((s) => /--(playground|edge-cases)$/.test(s.id))) {
+  for (const { id } of stories.filter((s) => /(--playground|-edge-cases)$/.test(s.id))) {
     test(`${id} 320px`, ({ page }, info) => shoot(page, info, id, 'light', `${id}-320px.png`));
   }
 });

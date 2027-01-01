@@ -212,7 +212,7 @@ export function Tool({
 }
 
 export const Divider = () => (
-  <Separator orientation="vertical" variant="secondary" isDecorative className="h-20! self-center" />
+  <Separator orientation="vertical" variant="secondary" isDecorative className="h-20! self-center!" />
 );
 
 // ---------------------------------------------------------------- Link popover
