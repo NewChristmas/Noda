@@ -9,7 +9,7 @@ import { Sparkline } from './LineChart';
   title="Line Chart"
   description="Change over time for one to three series on one axis."
   status="stable"
-  updated="December 2026"
+  updated="January 2027"
   of={Stories.Playground}
 />
 
@@ -26,6 +26,9 @@ import { Sparkline } from './LineChart';
   ['Min and max marker', 'bg/primary', '8 px dot in the series color with a 2 px ring'],
   ['Min and max label', 'text/primary', 'Paragraph P3 Medium, over a `bg/primary` outline that keeps it readable on the line'],
   ['Reference line', 'text/secondary', '1 px dashed line and its label'],
+  ['Event and range, neutral', 'text/secondary', '1 px line at 60%, its label and an 8 px dot on the axis'],
+  ['Event and range, danger', 'text/status/danger', '`tone="danger"`; `success` and `warning` take their status color'],
+  ['Range fill', '—', '12% of the color of its tone'],
   ['Comparison line', '—', 'Dashed neutral line from `strokeDasharray` (`comparisonDash`) and `comparisonColor`'],
   ['Sparkline up', '—', '`trend="up"`: success'],
   ['Sparkline down', '—', '`trend="down"`: danger'],
@@ -101,6 +104,26 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 
 </Section>
 
+<Section title="Events" description="`events` mark the moments when something happened: a new version, a price change, a move.">
+
+- Use them when they explain the line. Two or three are enough; a mark for every day is a timeline, not a chart.
+- `at` is one of the x values in `data`. An event at any other value is left out, so round it to the nearest point first.
+- Name it in one to three words. Labels stand in up to three rows over the plot. One that has no room is not drawn, but the tooltip still names it.
+
+<Frame of={Stories.Events} />
+
+</Section>
+
+<Section title="Range" description="`ranges` highlight a stretch of time: an outage, a sale, a holiday.">
+
+- Leave `to` out while it is still going on: `ranges={[{ from: '13:00', label: 'Outage', tone: 'danger' }]}`.
+- Keep `tone` for what is good or bad. A sale or a holiday is `neutral`.
+- Together with an event it shows what changed just before: the new version, then the outage.
+
+<Frame of={Stories.Range} />
+
+</Section>
+
 <Section title="Legend and grid" description="`legend` and `grid` are on by default. Keep the legend on for two or more series.">
 
 <Frame of={Stories.NoLegendNoGrid} />
@@ -155,6 +178,7 @@ Figma Series → `data` and `series`, State → `activeIndex`, Legend → `legen
 - The chart is a `role="figure"` with an `aria-label` that states the trend; write it as a sentence, not “Line chart”.
 - A visually hidden table lists the same values, so screen reader users get the data.
 - `minMax` and `referenceLine` are read after the name of the chart: “Spending: lowest $38,000 (May 2026), highest $91,000 (September 2026). Budget: $70,000.”
+- `events` and `ranges` are read there too, in the order of time: “New version: 12:00. Outage: from 13:00 to 16:00.”
 - The legend names every color; color is never the only carrier.
 - Draw-in animation is off under reduced motion.
 

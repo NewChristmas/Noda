@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { labelWidth } from './Chart';
-import { findMinMax, fitText, placeLabel, placeReference } from './ChartMarks';
+import { findMinMax, placeLabel, placeReference } from './ChartMarks';
+import { fitText } from './ChartTimeMarks';
 
 const bounds = { left: 44, right: 300, top: 0, bottom: 200 };
 

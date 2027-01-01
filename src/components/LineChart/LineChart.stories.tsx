@@ -58,6 +58,8 @@ const meta = {
     series: { control: 'object' },
     minMax: { control: 'boolean' },
     referenceLine: { control: 'object' },
+    events: { control: 'object' },
+    ranges: { control: 'object' },
     activeIndex: { control: { type: 'number', min: 0, max: 11 } },
     valueFormatter: { control: false },
     labelFormatter: { control: false },
@@ -134,6 +136,49 @@ export const ReferenceLine: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(/Budget: \$70,000\.$/);
+  },
+};
+
+/** What happened and when. The tooltip and screen readers name it too. */
+export const Events: Story = {
+  args: {
+    data: uneven,
+    series: all.slice(0, 1),
+    events: [
+      { at: 'Mar', label: 'New laptop' },
+      { at: 'Sep', label: 'Moved home' },
+    ],
+    label: 'Spending rose after the move in September.',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(
+      'New laptop: March 2026. Moved home: September 2026.',
+    );
+  },
+};
+
+const hours = [210, 205, 214, 220, 218, 226, 240, 690, 940, 880, 410, 238, 224, 219].map((ms, i) => ({
+  x: `${i + 6}:00`,
+  ms,
+}));
+
+/** A stretch of time: what went wrong, what changed just before it, and when it was fixed. */
+export const Range: Story = {
+  args: {
+    data: hours,
+    series: [{ key: 'ms', name: 'Response time' }],
+    events: [{ at: '12:00', label: 'New version' }],
+    ranges: [{ from: '13:00', to: '16:00', label: 'Outage', tone: 'danger' }],
+    valueFormatter: (v: number) => `${v} ms`,
+    labelFormatter: undefined,
+    activeIndex: 8,
+    label: 'Response time went up four times after the new version and came back at 17:00.',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('figure')).toHaveAccessibleDescription(
+      'New version: 12:00. Outage: from 13:00 to 16:00.',
+    );
+    await waitFor(() => expect(canvas.getByRole('tooltip')).toHaveTextContent('14:00Outage'));
   },
 };
 

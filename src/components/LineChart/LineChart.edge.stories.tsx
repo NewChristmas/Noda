@@ -67,6 +67,30 @@ export const EdgeCases: StoryObj<typeof meta> = {
         referenceLine={{ value: 10, label: 'Goal' }}
         height={160}
       />
+      <LineChart
+        data={['1', '2', '3', '4', '5', '6'].map((x, i) => ({ x, a: [3, 9, 4, 6, 2, 9][i] }))}
+        series={[{ key: 'a', name: 'Crowded marks' }]}
+        label="Crowded marks"
+        minMax
+        referenceLine={{ value: 9, label: 'Goal' }}
+        events={[
+          { at: '1', label: 'First point' },
+          { at: '2', label: long.label, tone: 'warning' },
+          { at: '4', label: 'Price change' },
+          { at: '5', label: 'New version', tone: 'success' },
+          { at: '6', label: 'Last point' },
+          { at: '9', label: 'Not in the data' },
+        ]}
+        ranges={[{ from: '4', label: 'Outage', tone: 'danger' }]}
+      />
+      <LineChart
+        data={[{ x: 'Jan', a: 42 }]}
+        series={[{ key: 'a', name: 'Marks on one point' }]}
+        label="Marks on one point"
+        events={[{ at: 'Jan', label: 'New version' }]}
+        ranges={[{ from: 'Jan', to: 'Jan', label: 'Sale' }]}
+        height={160}
+      />
     </Edge>
   ),
 };

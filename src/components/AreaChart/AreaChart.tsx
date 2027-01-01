@@ -5,7 +5,6 @@ import {
   ChartDataTable,
   ChartLegend,
   activeDot,
-  chartMargin,
   fitLabels,
   gridProps,
   legendItems,
@@ -15,7 +14,6 @@ import {
   useChartWidth,
   useCompactFormat,
   xAxisProps,
-  valueAxisWidth,
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -39,6 +37,8 @@ export function AreaChart({
   tickFormatter,
   minMax,
   referenceLine,
+  events,
+  ranges,
   animate,
   className,
 }: AreaChartProps) {
@@ -46,23 +46,20 @@ export function AreaChart({
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
   const [width, setWidth] = useChartWidth();
-  const { marks, description, margin, axisData } = useChartMarks({
+  const { marks, description, margin, axisWidth, step, notes } = useChartMarks({
     data,
     series,
     xKey,
     minMax,
     referenceLine,
+    events,
+    ranges,
+    width,
+    tick,
     valueFormatter,
     labelFormatter,
     isAnimationActive,
   });
-  const axisWidth = valueAxisWidth(
-    axisData,
-    series.map((s) => s.key),
-    tick,
-  );
-  // The first point is on the axis and the last one on the right edge.
-  const step = (width - axisWidth - chartMargin.right) / Math.max(1, data.length - 1);
   const id = useId().replace(/:/g, '');
   // Figma: 24% fill for one series, 16% for several, fading to nothing at the baseline.
   const top = series.length === 1 ? 0.24 : 0.16;
@@ -100,7 +97,7 @@ export function AreaChart({
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}
-          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />}
+          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} notes={notes} />}
         />
         {series.map((s, i) => {
           const color = s.color ?? seriesColor(i);

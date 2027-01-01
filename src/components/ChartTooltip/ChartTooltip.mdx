@@ -9,7 +9,7 @@ import { ChartTooltip } from './ChartTooltip';
   title="Chart Tooltip"
   description="The hover card for every chart: a title and one row per series."
   status="stable"
-  updated="November 2026"
+  updated="January 2027"
   of={Stories.Playground}
 />
 
@@ -23,6 +23,7 @@ import { ChartTooltip } from './ChartTooltip';
   ['Surface', ['bg/overlay', 'bg/tertiary'], 'Light · dark theme: a step lighter than the page and the chart card'],
   ['Shadow', 'shadow-3', 'The same elevation as other popups; no border'],
   ['Title', 'text/primary', 'Paragraph/P3'],
+  ['Note', 'text/secondary', 'Paragraph/P3, a line for each, under the title'],
   ['Name', 'text/secondary', 'Paragraph/P3'],
   ['Value', 'text/primary', 'Paragraph/P3 · Medium'],
   ['Marker', 'chart/series-1', 'Series color by position, `chart/series-1…6`'],
@@ -45,6 +46,12 @@ import { ChartTooltip } from './ChartTooltip';
 <Section title="Series" description="One row per visible series, in legend order: a color marker, the name and the value. The title is the date or category.">
 
 <Frame of={Stories.Series} />
+
+</Section>
+
+<Section title="Notes" description="`notes` say what happened at this point: a new version, an outage. Line Chart and Area Chart add them for their `events` and `ranges`.">
+
+<Frame of={Stories.Notes} />
 
 </Section>
 
