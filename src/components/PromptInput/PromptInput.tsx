@@ -143,8 +143,8 @@ export function PromptInput({
           <>
             {attachments}
             {field}
-            <div className="flex items-center gap-4 [--hit-reach-y:4px]">
-              <div className="flex min-w-0 flex-1 items-center gap-4">{startActions}</div>
+            <div className="flex items-end gap-4 [--hit-reach-y:4px]">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-4">{startActions}</div>
               <div className="flex items-center gap-4 [--hit-reach-y:4px]">
                 {endActions}
                 {sendButton}
@@ -161,7 +161,7 @@ export function PromptInput({
         )}
       </AriaTextField>
       <div aria-live="polite" className="empty:hidden">
-        {resolved === 'error' && <p className="text-c1 text-status-danger">{errorMessage}</p>}
+        {resolved === 'error' && <p className="text-c1 break-words text-status-danger">{errorMessage}</p>}
       </div>
       {footer}
     </div>
@@ -198,7 +198,7 @@ function PromptInputAttachments({ children }: { children?: ReactNode }) {
 
 /** Figma "Footer": disclaimer text under the shell. */
 function PromptInputFooter({ children }: { children?: ReactNode }) {
-  return <p className="px-12 text-c1 text-tertiary">{children}</p>;
+  return <p className="px-12 text-c1 break-words text-tertiary">{children}</p>;
 }
 
 /** Says where a queued prompt has moved to. */
@@ -397,7 +397,7 @@ export interface TokenProps {
 function PromptInputToken({ type = 'mention', isSelected, children }: TokenProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}
+      className={`inline-flex max-w-full items-center wrap-anywhere rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}
     >
       {children}
     </span>

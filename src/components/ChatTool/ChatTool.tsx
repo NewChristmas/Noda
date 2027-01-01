@@ -128,20 +128,22 @@ export function ChatTool({
           {state === 'output-error' && errorText && (
             <p
               role="alert"
-              className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 text-status-danger"
+              className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 break-words text-status-danger"
             >
               {errorText}
             </p>
           )}
           {state === 'approval-requested' && (
             <div ref={approvals} className="flex flex-wrap items-center gap-8">
-              <p className="m-0 min-w-0 flex-1 text-p3 text-secondary">{approvalText}</p>
-              <Button variant="secondary" size="sm" onPress={onReject}>
-                {t('chatTool.reject')}
-              </Button>
-              <Button size="sm" data-approve onPress={onApprove}>
-                {t('chatTool.approve')}
-              </Button>
+              <p className="m-0 min-w-0 flex-[1_1_160px] text-p3 break-words text-secondary">{approvalText}</p>
+              <div className="flex max-w-full flex-wrap gap-8">
+                <Button variant="secondary" size="sm" onPress={onReject}>
+                  {t('chatTool.reject')}
+                </Button>
+                <Button size="sm" data-approve onPress={onApprove}>
+                  {t('chatTool.approve')}
+                </Button>
+              </div>
             </div>
           )}
           {children}
@@ -186,7 +188,9 @@ export function ChatToolGroup({
             aria-hidden
             className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`}
           />
-          <span className="min-w-0 flex-1">{title ?? t('chatTool.used', { count: Children.count(children) })}</span>
+          <span className="min-w-0 flex-1 break-words">
+            {title ?? t('chatTool.used', { count: Children.count(children) })}
+          </span>
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>

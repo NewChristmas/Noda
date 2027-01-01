@@ -68,7 +68,7 @@ export function Subagent({
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-12">
-          {(model || tools?.length) && (
+          {(model || !!tools?.length) && (
             <div className="flex flex-wrap gap-8">
               {model && <Badge size="sm">{model}</Badge>}
               {tools?.map((t) => (

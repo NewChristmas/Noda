@@ -3,7 +3,7 @@ import { useEffect, useState, type RefObject } from 'react';
 const stops = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
 /**
- * `tabIndex` for a scroller: 0 while its content is taller than the box and has nothing to focus, so the keyboard can reach it
+ * `tabIndex` for a scroller: 0 while its content is larger than the box and has nothing to focus, so the keyboard can reach it
  * and scroll. Chrome and Firefox do this by themselves, Safari does not.
  */
 export function useScrollStop(ref: RefObject<HTMLElement | null>, key?: unknown) {
@@ -12,7 +12,10 @@ export function useScrollStop(ref: RefObject<HTMLElement | null>, key?: unknown)
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setIsStop(el.scrollHeight > el.clientHeight + 1 && !el.querySelector(stops));
+    const measure = () => {
+      const scrolls = el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+      setIsStop(scrolls && !el.querySelector(stops));
+    };
     const sizes = new ResizeObserver(measure);
     const watch = () => {
       sizes.observe(el);

@@ -128,13 +128,13 @@ function ChatMessageRoot({
 
   const idle = !isStreaming && !isLoading;
   const footer = idle && (timestamp || actions) && (
-    <div className={`flex items-center gap-8 ${user ? 'justify-end' : ''}`}>
+    <div className={`flex flex-wrap items-center gap-x-8 ${user ? 'justify-end' : ''}`}>
       {timestamp && (
         <time dateTime={dateTime} className="text-c2 text-tertiary">
           {timestamp}
         </time>
       )}
-      {actions && <div className={(actionsOnHover ?? user) ? hoverOnlyCls : ''}>{actions}</div>}
+      {actions && <div className={`max-w-full ${(actionsOnHover ?? user) ? hoverOnlyCls : ''}`}>{actions}</div>}
     </div>
   );
 

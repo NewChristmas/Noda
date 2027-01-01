@@ -89,7 +89,7 @@ export function FileTreeFile({ name, path, icon, actions }: FileTreeFileProps) {
         size="sm"
         aria-current={selected ? 'true' : undefined}
         onPress={() => onSelect?.(path)}
-        className={`${row} ${selected ? 'bg-fill-selected forced-highlight' : ''}`}
+        className={`${row} min-w-0 shrink! ${selected ? 'bg-fill-selected forced-highlight' : ''}`}
       >
         <span aria-hidden className="flex">
           {icon ?? <File />}

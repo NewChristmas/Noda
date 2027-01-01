@@ -88,7 +88,7 @@ export function ChatMessageActions({
   return (
     <Toolbar
       aria-label={t('chatMessageActions.label')}
-      className={`flex items-center gap-2 [--hit-x:0px] ${className}`}
+      className={`flex flex-wrap items-center gap-2 [--hit-x:0px] ${className}`}
     >
       <Tooltip content={t(copied ? 'common.copied' : 'common.copy')}>
         <IconButton
