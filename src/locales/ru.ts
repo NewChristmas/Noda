@@ -51,6 +51,20 @@ export const ru: Messages = {
 
   'activityFeed.unread': 'не прочитано',
 
+  'agentCard.complete': 'Готово',
+  'agentCard.cost': 'Расход',
+  'agentCard.duration': 'Время',
+  'agentCard.error': 'Ошибка',
+  'agentCard.idle': 'Свободен',
+  'agentCard.paused': 'На паузе',
+  'agentCard.running': 'Работает',
+  'agentCard.stepComplete': 'готово',
+  'agentCard.stepError': 'ошибка',
+  'agentCard.stepPending': 'не начато',
+  'agentCard.stepRunning': 'выполняется',
+  'agentCard.steps': 'Шаги',
+  'agentCard.waiting': 'Ждёт вас',
+
   'agenda.allDay': 'весь день',
   'agenda.allDayRow': 'весь день',
   'agenda.day': 'День',
