@@ -136,7 +136,7 @@ Command.List = function CommandList<T extends object>({
 Command.Group = function CommandGroup({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <ListBoxSection className="mb-4 last:mb-0">
-      <Header className="px-12 py-8 text-c2 font-medium text-secondary">{title}</Header>
+      <Header className="px-12 py-8 text-c2 font-medium break-words text-secondary">{title}</Header>
       {children}
     </ListBoxSection>
   );

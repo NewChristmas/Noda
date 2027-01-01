@@ -30,6 +30,7 @@ export const exceptions: Record<string, string[]> = {
   'navigation-tabs': ['aria-valid-attr-value'],
   'selection-emoji-picker': ['aria-valid-attr-value'],
   // Focus stays in the search field above the list, and the arrow keys scroll it from there.
+  'overlays-command': ['scrollable-region-focusable'],
   'forms-phone-field': ['scrollable-region-focusable'],
   // The same for the command menu: the focus stays in the text. The contrast is about disabled text, as above.
   'forms-rich-text-editor': ['scrollable-region-focusable', 'color-contrast'],

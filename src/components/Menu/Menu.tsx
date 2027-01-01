@@ -129,7 +129,7 @@ export function MenuItem({
                 {children}
               </Text>
               {description && (
-                <Text slot="description" className={`text-p3 ${meta}`}>
+                <Text slot="description" className={`text-p3 break-words ${meta}`}>
                   {description}
                 </Text>
               )}
@@ -163,7 +163,7 @@ export interface MenuSectionProps<T> extends AriaMenuSectionProps<T> {
 export function MenuSection<T extends object>({ title, children, ...props }: MenuSectionProps<T>) {
   return (
     <AriaMenuSection {...props}>
-      {title && <Header className="px-12 pt-8 pb-4 text-c2 text-secondary">{title}</Header>}
+      {title && <Header className="px-12 pt-8 pb-4 text-c2 break-words text-secondary">{title}</Header>}
       {children as ReactNode}
     </AriaMenuSection>
   );
