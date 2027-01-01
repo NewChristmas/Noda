@@ -1,10 +1,23 @@
 import { useMemo, type ReactNode } from 'react';
 import { ReferenceLine, ZIndexLayer, usePlotArea, useYAxisScale } from 'recharts';
 import { useMessages } from '../LocaleProvider/useMessages';
-import { axisTick, chartMargin, labelWidth, seriesColor, type CartesianSeries } from './Chart';
+import { axisTick, chartMargin, labelWidth, seriesColor, valueAxisWidth, type CartesianSeries } from './Chart';
+import {
+  TIME_ROW,
+  TimeMarksLayer,
+  countRows,
+  findTimeMarks,
+  fitText,
+  halo,
+  markX,
+  placeTimeLabels,
+  type ChartEvent,
+  type ChartRange,
+} from './ChartTimeMarks';
 
 /*
  * Marks on top of the lines of Line Chart and Area Chart: the lowest and the highest point, and a reference line.
+ * Events and ranges on the x-axis are in ChartTimeMarks.
  */
 
 export interface ChartReferenceLine {
@@ -19,6 +32,10 @@ export interface ChartMarksProps {
   minMax?: boolean | string;
   /** Figma "Reference line": a dashed line across the plot, such as a budget or an average. */
   referenceLine?: ChartReferenceLine;
+  /** Moments on the x-axis when something happened: a new version, a price change. Each gets a line with a label over the plot. */
+  events?: ChartEvent[];
+  /** Highlighted stretches of the x-axis: an outage, a sale. */
+  ranges?: ChartRange[];
 }
 
 type Row = Record<string, unknown>;
@@ -105,21 +122,6 @@ export function placeReference(
   return corners.reduce((best, next) => (cost(next) < cost(best) ? next : best));
 }
 
-/** Cuts a text that is wider than the plot. */
-export function fitText(text: string, width: number) {
-  if (labelWidth(text) <= width) return text;
-  let cut = [...text];
-  while (cut.length > 1 && labelWidth(`${cut.join('')}…`) > width) cut = cut.slice(0, -1);
-  return `${cut.join('').trimEnd()}…`;
-}
-
-const halo = {
-  stroke: 'var(--background-color-primary)',
-  strokeWidth: 4,
-  strokeLinejoin: 'round',
-  paintOrder: 'stroke',
-} as const;
-
 function MarkText({ label, color }: { label: Label; color: string }) {
   const x = { start: label.left, middle: (label.left + label.right) / 2, end: label.right }[label.anchor];
   return (
@@ -134,11 +136,15 @@ interface MarksLayerProps {
   series: CartesianSeries[];
   marked?: { points: { min: Point; max: Point }; color: string };
   referenceLine?: ChartReferenceLine;
+  /** x of the events and ranges: the label of the reference line keeps clear of them. */
+  timeLines: number[];
+  /** Height of the rows of labels over the plot that belong to events and ranges. */
+  top: number;
   text: (value: number) => string;
   isAnimationActive: boolean;
 }
 
-function MarksLayer({ data, series, marked, referenceLine, text, isAnimationActive }: MarksLayerProps) {
+function MarksLayer({ data, series, marked, referenceLine, timeLines, top, text, isAnimationActive }: MarksLayerProps) {
   const plot = usePlotArea();
   const scale = useYAxisScale();
   if (!plot || !scale) return null;
@@ -151,7 +157,7 @@ function MarksLayer({ data, series, marked, referenceLine, text, isAnimationActi
   const bounds: Box = {
     left: plot.x + 4,
     right: plot.x + plot.width + chartMargin.right,
-    top: 0,
+    top,
     bottom: plot.y + plot.height,
   };
 
@@ -184,7 +190,13 @@ function MarksLayer({ data, series, marked, referenceLine, text, isAnimationActi
       `${fitText(referenceLine.label, bounds.right - bounds.left - labelWidth(` ${value}`))} ${value}`,
       y(referenceLine.value),
       bounds,
-      lines,
+      [
+        ...lines,
+        ...timeLines.map((at) => [
+          { x: at, y: bounds.top },
+          { x: at, y: bounds.bottom },
+        ]),
+      ],
       labels,
     );
   }
@@ -226,6 +238,10 @@ export function useChartMarks({
   xKey,
   minMax,
   referenceLine,
+  events,
+  ranges,
+  width,
+  tick,
   valueFormatter,
   labelFormatter,
   isAnimationActive,
@@ -233,6 +249,10 @@ export function useChartMarks({
   data: Row[];
   series: CartesianSeries[];
   xKey: string;
+  /** Width of the chart. */
+  width: number;
+  /** Formats the labels of the value axis. */
+  tick: (value: number) => string;
   valueFormatter?: (value: number) => ReactNode;
   labelFormatter?: (label: ReactNode) => ReactNode;
   isAnimationActive: boolean;
@@ -246,33 +266,74 @@ export function useChartMarks({
   const plain = (node: ReactNode, value: unknown) =>
     typeof node === 'string' || typeof node === 'number' ? String(node) : String(value);
   const text = (value: number) => plain(valueFormatter?.(value), value);
-  const category = (point: Point) => {
-    const value = data[point.index][xKey] as ReactNode;
+  const category = (index: number) => {
+    const value = data[index][xKey] as ReactNode;
     return plain(labelFormatter?.(value), value);
   };
+
+  // The reference value counts for the width of the axis too.
+  const axisWidth = valueAxisWidth(
+    referenceLine && series[0] ? [...data, { [series[0].key]: referenceLine.value }] : data,
+    series.map((s) => s.key),
+    tick,
+  );
+  const plotWidth = width - axisWidth - chartMargin.right;
+  // Placed here and not in the layer: the rows of labels decide how much room the plot leaves at the top.
+  const timeMarks = findTimeMarks(
+    data.map((row) => row[xKey]),
+    events,
+    ranges,
+  );
+  const timeLines = timeMarks.map((mark) => markX(mark, data.length, axisWidth, plotWidth));
+  const timeLabels = placeTimeLabels(
+    timeMarks.map((mark, i) => ({ text: mark.label, x: timeLines[i] })),
+    { left: axisWidth, right: width },
+  );
+  const top = countRows(timeLabels) * TIME_ROW;
+  const room = points || referenceLine ? 24 : chartMargin.top;
 
   const description = [
     points &&
       t('chart.minMax', {
         name: series[index].name,
         min: text(points.min.value),
-        minAt: category(points.min),
+        minAt: category(points.min.index),
         max: text(points.max.value),
-        maxAt: category(points.max),
+        maxAt: category(points.max.index),
       }),
     referenceLine && `${referenceLine.label}: ${text(referenceLine.value)}.`,
+    ...timeMarks.map(({ label: name, from, to, open }) => {
+      if (open) return t('chart.rangeOpen', { name, from: category(from) });
+      if (to != null && to !== from) return t('chart.range', { name, from: category(from), to: category(to) });
+      return t('chart.event', { name, at: category(from) });
+    }),
   ]
     .filter(Boolean)
     .join(' ');
 
   return {
     description: description || undefined,
-    // Room for a label over the highest point.
-    margin: points || referenceLine ? { ...chartMargin, top: 24 } : chartMargin,
-    /** The reference value counts for the width of the axis too. */
-    axisData: referenceLine && series[0] ? [...data, { [series[0].key]: referenceLine.value }] : data,
-    marks: (points || referenceLine) && (
+    // Room for a label over the highest point, and for the labels of events over that.
+    margin: { ...chartMargin, top: top + room },
+    axisWidth,
+    /** Distance between two points: the first is on the axis and the last one on the right edge. */
+    step: plotWidth / Math.max(1, data.length - 1),
+    /** Names of the events and ranges at an x value, for the tooltip. */
+    notes: (value: ReactNode) => {
+      const at = data.findIndex((row) => String(row[xKey]) === String(value));
+      return timeMarks.filter(({ from, to = from }) => at >= from && at <= to).map((mark) => mark.label);
+    },
+    marks: (points || referenceLine || timeMarks.length > 0) && (
       <>
+        {timeMarks.length > 0 && (
+          <TimeMarksLayer
+            marks={timeMarks}
+            labels={timeLabels}
+            count={data.length}
+            labelsBottom={top}
+            isAnimationActive={isAnimationActive}
+          />
+        )}
         {referenceLine && (
           <ReferenceLine
             y={referenceLine.value}
@@ -286,6 +347,8 @@ export function useChartMarks({
           series={series}
           marked={points ? { points, color: series[index].color ?? seriesColor(index) } : undefined}
           referenceLine={referenceLine}
+          timeLines={timeLines}
+          top={top}
           text={text}
           isAnimationActive={isAnimationActive}
         />

@@ -18,6 +18,8 @@ export interface ChartTooltipProps {
   labelFormatter?: (label: ReactNode) => ReactNode;
   /** Figma "Row": formats the value of a row. */
   formatter?: (value: never, name: ReactNode) => ReactNode;
+  /** What happened at this point, such as a new version or an outage: a line for each, under the title. A function gets the x value. */
+  notes?: ReactNode[] | ((label: ReactNode) => ReactNode[]);
   className?: string;
 }
 
@@ -31,6 +33,7 @@ export function ChartTooltip({
   label,
   labelFormatter,
   formatter,
+  notes,
   className = '',
 }: ChartTooltipProps) {
   if (!active || !payload.length) return null;
@@ -41,6 +44,11 @@ export function ChartTooltip({
       className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-overlay px-12 py-8 text-p3 shadow-3 dark:bg-tertiary ${className}`}
     >
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
+      {(typeof notes === 'function' ? notes(label) : notes)?.map((note, i) => (
+        <div key={i} className="text-secondary">
+          {note}
+        </div>
+      ))}
       {payload.map((item, i) => (
         <div key={i} className="flex items-center gap-8">
           <span

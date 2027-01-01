@@ -166,7 +166,10 @@ export const ru: Messages = {
 
   'cascader.level': 'Уровень {level}',
 
+  'chart.event': '{name}: {at}.',
   'chart.minMax': '{name}: минимум {min} ({minAt}), максимум {max} ({maxAt}).',
+  'chart.range': '{name}: начало {from}, конец {to}.',
+  'chart.rangeOpen': '{name}: начало {from}, ещё продолжается.',
   'chatAttachment.browse': 'Выбрать файлы',
   'chatAttachment.drop': 'Отпустите, чтобы прикрепить',
   'chatAttachment.hint': 'Изображения, PDF и аудио до 20 МБ',

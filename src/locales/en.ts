@@ -134,7 +134,10 @@ export const en = {
 
   'cascader.level': 'Level {level}',
 
+  'chart.event': '{name}: {at}.',
   'chart.minMax': '{name}: lowest {min} ({minAt}), highest {max} ({maxAt}).',
+  'chart.range': '{name}: from {from} to {to}.',
+  'chart.rangeOpen': '{name}: since {from}.',
   'chatAttachment.browse': 'Browse files',
   'chatAttachment.drop': 'Drop to attach',
   'chatAttachment.hint': 'Images, PDFs and audio up to 20 MB',

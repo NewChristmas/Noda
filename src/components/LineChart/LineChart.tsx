@@ -14,7 +14,6 @@ import {
   ChartDataTable,
   ChartLegend,
   activeDot,
-  chartMargin,
   fitLabels,
   gridProps,
   legendItems,
@@ -24,7 +23,6 @@ import {
   useChartWidth,
   useCompactFormat,
   xAxisProps,
-  valueAxisWidth,
   yAxisProps,
   type CartesianChartProps,
 } from '../Chart/Chart';
@@ -48,6 +46,8 @@ export function LineChart({
   tickFormatter,
   minMax,
   referenceLine,
+  events,
+  ranges,
   animate,
   className,
 }: LineChartProps) {
@@ -55,23 +55,20 @@ export function LineChart({
   const compact = useCompactFormat();
   const tick = tickFormatter ?? compact;
   const [width, setWidth] = useChartWidth();
-  const { marks, description, margin, axisData } = useChartMarks({
+  const { marks, description, margin, axisWidth, step, notes } = useChartMarks({
     data,
     series,
     xKey,
     minMax,
     referenceLine,
+    events,
+    ranges,
+    width,
+    tick,
     valueFormatter,
     labelFormatter,
     isAnimationActive,
   });
-  const axisWidth = valueAxisWidth(
-    axisData,
-    series.map((s) => s.key),
-    tick,
-  );
-  // The first point is on the axis and the last one on the right edge.
-  const step = (width - axisWidth - chartMargin.right) / Math.max(1, data.length - 1);
   return (
     <Chart
       label={label}
@@ -98,7 +95,7 @@ export function LineChart({
         <Tooltip
           {...tooltipProps}
           defaultIndex={activeIndex}
-          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} />}
+          content={<ChartTooltip formatter={valueFormatter as never} labelFormatter={labelFormatter} notes={notes} />}
         />
         {series.map((s, i) => {
           const color = s.color ?? seriesColor(i);
