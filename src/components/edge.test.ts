@@ -8,7 +8,7 @@ const covered = new Set(folders(import.meta.glob('./*/*.edge.stories.tsx')));
 // Written before this rule. Add edge cases to a component, then delete it from the list. Never add one.
 const withoutEdgeCases = `
 AppLayout Boreal ChainOfThought ChartTooltip ChatConversation ChatListView ChatLoader
-ChatMessageActions ChatSource ChatTool Checkpoint CodeBlock Confirmation Context CursorFollow
+ChatMessageActions ChatSource ChatTool Checkpoint CodeBlock Confirmation CursorFollow
 Drape FileTree FloatingToc GlowFrame InlineCitation Lacquer Lumen Markdown Marker Plan
 PressableFeedback PromptInput PullToRefresh Queue Resizable Scroll ScrollProgress ScrollShadow
 Skeleton Spinner StackTrace Strand Subagent Surface Task Terminal TestResults TextLoop

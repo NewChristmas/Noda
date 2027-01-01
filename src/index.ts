@@ -641,6 +641,7 @@ export {
   type ContextUsage,
   type ContextTriggerProps,
   type ContextContentProps,
+  type ContextPart,
 } from './components/Context/Context';
 export {
   InlineCitation,
