@@ -8,7 +8,7 @@ import * as Stories from './Kanban.stories';
   title="Kanban"
   description="A kanban board is a set of columns with draggable cards for work that moves through stages."
   status="stable"
-  updated="November 2026"
+  updated="January 2027"
   of={Stories.Preview}
 />
 
@@ -31,6 +31,8 @@ import * as Stories from './Kanban.stories';
   ['Label and meta', 'text/secondary', 'Paragraph/C1'],
   ['Card count', ['text/tertiary', 'text/secondary', 'accent 600'], '`plain` · `tinted` neutral · `tinted` with a color'],
   ['Drop indicator', ['bg/accent-subtle', 'border/accent'], 'Dashed outline, 64 px high where the card will land'],
+  ['Folded column', ['bg/secondary', 'accent tint'], 'One button as tall as the board; `plain` · `tinted`'],
+  ['Folded column, card over it', ['bg/accent-subtle', 'border/accent'], 'Dashed outline around the strip'],
   ['Empty column', 'border/primary', 'Dashed outline; “No tasks yet” in `text/secondary`'],
 ]} />
 
@@ -40,6 +42,7 @@ import * as Stories from './Kanban.stories';
 
 <MeasureTable rows={[
   ['Column width', '—', 'sm 240 px · md 280 px · lg 320 px'],
+  ['Folded column width', '—', '48 px at every size'],
   ['Board padding and gap', ['spacing/12', 'spacing/16', 'spacing/20'], 'sm · md · lg'],
   ['Card padding', ['spacing/8', 'spacing/12', 'spacing/16'], 'sm · md · lg'],
   ['Card gap', ['spacing/4', 'spacing/8', 'spacing/12'], 'sm · md · lg'],
@@ -64,7 +67,7 @@ import * as Stories from './Kanban.stories';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Figma Size → `size`, Variant → `variant`, Color → column `color`, Card State → `data-*` (selected, dragging, focus, disabled), Slot → card `label`, Progress and Footer → card `progress`, `assignees`, `date`, Add button → `onAddCard`. Extra: `scrollColumns`.
+Figma Size → `size`, Variant → `variant`, Color → column `color`, Card State → `data-*` (selected, dragging, focus, disabled), Slot → card `label`, Progress and Footer → card `progress`, `assignees`, `date`, Add button → `onAddCard`. Extra: `scrollColumns`, `renderCardContent`, `collapsible`.
 
 <Controls />
 
@@ -85,7 +88,7 @@ Figma Size → `size`, Variant → `variant`, Color → column `color`, Card Sta
 
 <Section title="Data" description="The board is driven by data.">
 
-Each column has `id`, `title`, `color` and `cards`; each card has `id`, `title` and optional `label`, `progress`, `assignees`, `date`. Pass `defaultColumns` and listen to `onColumnsChange`, or control the board with `columns`.
+Each column has `id`, `title`, `color` and `cards`; each card has `id`, `title` and optional `label`, `progress`, `assignees`, `date`. A card can hold any other fields you need: type the columns as `KanbanColumnData<YourCard>`. Pass `defaultColumns` and listen to `onColumnsChange`, or control the board with `columns`.
 
 </Section>
 
@@ -103,7 +106,23 @@ Each column has `id`, `title`, `color` and `cards`; each card has `id`, `title` 
 
 <Section title="Drag and drop" description="Cards move by pointer or keyboard.">
 
-Drag a card anywhere on its surface by pointer, or focus it: Enter picks up, arrow keys move, Enter drops, Escape cancels. Cards move between columns and reorder inside one. A dashed drop indicator shows where the card will land.
+Drag a card anywhere on its surface by pointer, or by keyboard: press → on a focused card to reach its “Move” button, then Enter picks up, arrow keys and Tab move, Enter drops, Escape cancels. Cards move between columns and reorder inside one. A dashed drop indicator shows where the card will land.
+
+</Section>
+
+<Section title="Your own content in a card" description="Pass `renderCardContent` to add a status, the last line of a log or buttons under the title.">
+
+The content goes under the built-in fields, and the title always stays: it names the card for screen readers and in the messages about moving. Buttons inside a card work as usual and don’t start a drag. Keep the actions to one or two; the rest belongs in the details of the task.
+
+<Frame of={Stories.CustomContent} />
+
+</Section>
+
+<Section title="Folding columns" description="Pass `collapsible` to let people fold the columns they don’t need now.">
+
+A folded column is a narrow strip with the title and the card count. Press it to unfold the column. It still takes cards: drop one on the strip and it goes to the end of the column. `defaultCollapsedKeys` folds columns from the start, for example “Done”; `collapsedKeys` with `onCollapsedChange` lets the app remember the choice.
+
+<Frame of={Stories.CollapsibleColumns} />
 
 </Section>
 
@@ -144,16 +163,20 @@ Give the board a height, for example `className="h-480"`. Long columns then scro
   ['Tab', 'Move focus into a column list, then to the next control'],
   ['Arrow keys', 'Move between cards'],
   ['Space', 'Select a card when `selectionMode="multiple"`'],
-  ['Enter', 'On a focused card: pick up or drop it'],
-  ['Arrow keys', 'While dragging: move to another position or column'],
+  ['→ / ←', 'On a card: move to its “Move” button and to the controls inside it'],
+  ['Enter', 'On the “Move” button: pick up the card. While dragging: drop it'],
+  ['Arrow keys', 'While dragging: move to another position'],
+  ['Tab', 'While dragging: move to the next column, folded ones too'],
+  ['Enter / Space', 'On a folded column: unfold it'],
   ['Escape', 'Cancel the move'],
 ]} />
 
 </Section>
 
-<Section title="Screen readers" description="Columns are labelled sections.">
+<Section title="Screen readers" description="Columns are labelled groups.">
 
-- Each column is a `<section>` labelled by its title; its card list is a grid (`role="grid"`) named after the column, and each card is a row whose text value is the title.
+- Each column is a group labelled by its title; its card list is a grid (`role="grid"`) named after the column, and each card is a row whose text value is the title.
+- A folded column is a button with the title and the count, announced as collapsed. Folding and unfolding keep the focus in the same column.
 - Moves are announced in a live region (for example “Dropped … to position 2”).
 
 </Section>

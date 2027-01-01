@@ -14,6 +14,7 @@ import { ScrollBar } from '../Scroll/ScrollBar';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { CloseButton } from '../CloseButton/CloseButton';
 import { cx } from '../../utils/cx';
+import { useScrollStop } from '../../utils/useScrollStop';
 
 export { ModalTrigger };
 
@@ -157,11 +158,13 @@ export function DialogBody({
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const getScroller = useCallback(() => scroller.current, []);
+  const tabIndex = useScrollStop(scroller);
   return (
     <div className={`relative flex min-h-0 flex-col short-screen:shrink-0 ${boxClassName}`}>
       <div
         ref={scroller}
-        className={`min-h-0 overflow-y-auto text-p2 text-secondary [scrollbar-width:none] short-screen:shrink-0 short-screen:overflow-visible [&::-webkit-scrollbar]:hidden ${className}`}
+        tabIndex={tabIndex}
+        className={`min-h-0 overflow-y-auto text-p2 break-words text-secondary outline-none focus-visible:focus-ring-inset [scrollbar-width:none] short-screen:shrink-0 short-screen:overflow-visible [&::-webkit-scrollbar]:hidden ${className}`}
       >
         {children}
       </div>

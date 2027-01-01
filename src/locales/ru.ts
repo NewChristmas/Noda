@@ -65,6 +65,22 @@ export const ru: Messages = {
   'agentCard.steps': 'Шаги',
   'agentCard.waiting': 'Ждёт вас',
 
+  'agentTree.agents': { one: '{count} агент', few: '{count} агента', many: '{count} агентов', other: '{count} агента' },
+  'agentTree.failed': 'с ошибкой: {count}',
+  'agentTree.people': {
+    one: '{count} человек',
+    few: '{count} человека',
+    many: '{count} человек',
+    other: '{count} человека',
+  },
+  'agentTree.total': 'всего {cost}',
+  'agentTree.waiting': {
+    one: '{count} ждёт вас',
+    few: '{count} ждут вас',
+    many: '{count} ждут вас',
+    other: '{count} ждут вас',
+  },
+
   'agenda.allDay': 'весь день',
   'agenda.allDayRow': 'весь день',
   'agenda.day': 'День',
@@ -286,6 +302,9 @@ export const ru: Messages = {
   'datePicker.chooseDate': 'Выбрать дату',
   'datePicker.period': 'Период',
 
+  'dateStrip.next': 'Следующие дни',
+  'dateStrip.previous': 'Предыдущие дни',
+
   'descriptionList.copy': 'Копировать: {name}',
 
   'emojiPicker.activities': 'Активности',
@@ -365,6 +384,7 @@ export const ru: Messages = {
   'kanban.addCard': 'Новая задача',
   'kanban.addTo': 'Добавить задачу в «{column}»',
   'kanban.assignees': 'Исполнители',
+  'kanban.collapse': 'Свернуть «{column}»',
   'kanban.empty': 'Задач пока нет',
   'kanban.label': 'Доска',
   'kanban.move': 'Переместить: {card}',

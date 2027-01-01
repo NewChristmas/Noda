@@ -24,12 +24,15 @@ export const exceptions: Record<string, string[]> = {
   'selection-inline-select': ['label-content-name-mismatch'],
   // The name reads "9:00 AM to 10:00 AM", the tile has a dash.
   'date-time-agenda': ['label-content-name-mismatch'],
+  // The name has the whole date, “Friday, March 13, 2026”, the pill a short “Fri 13”. The detail under it is the description.
+  'date-time-date-strip': ['label-content-name-mismatch'],
   // The label inside the field and the value are both in the name, in React Aria's order: value first.
   'selection-select': ['label-content-name-mismatch'],
   // React Aria points a tab at its panel even when the app shows the content without a `TabPanel`.
   'navigation-tabs': ['aria-valid-attr-value'],
   'selection-emoji-picker': ['aria-valid-attr-value'],
   // Focus stays in the search field above the list, and the arrow keys scroll it from there.
+  'overlays-command': ['scrollable-region-focusable'],
   'forms-phone-field': ['scrollable-region-focusable'],
   // The same for the command menu: the focus stays in the text. The contrast is about disabled text, as above.
   'forms-rich-text-editor': ['scrollable-region-focusable', 'color-contrast'],

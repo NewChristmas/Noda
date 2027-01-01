@@ -128,7 +128,7 @@ function PopoverRoot({
       <AriaDialog
         aria-label={ariaLabel}
         {...dialogProps}
-        className="flex w-280 max-w-full flex-col gap-12 p-16 outline-none"
+        className="flex w-280 max-w-full flex-col gap-12 p-16 break-words outline-none"
       >
         {children}
       </AriaDialog>

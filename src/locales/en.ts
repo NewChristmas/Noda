@@ -68,6 +68,12 @@ export const en = {
   'agentCard.steps': 'Steps',
   'agentCard.waiting': 'Needs you',
 
+  'agentTree.agents': { one: '{count} agent', other: '{count} agents' },
+  'agentTree.failed': '{count} failed',
+  'agentTree.people': { one: '{count} person', other: '{count} people' },
+  'agentTree.total': '{cost} in total',
+  'agentTree.waiting': { one: '{count} needs you', other: '{count} need you' },
+
   'agenda.allDay': 'all day',
   'agenda.allDayRow': 'all-day',
   'agenda.day': 'Day',
@@ -249,6 +255,9 @@ export const en = {
   'datePicker.chooseDate': 'Choose date',
   'datePicker.period': 'Period',
 
+  'dateStrip.next': 'Next days',
+  'dateStrip.previous': 'Previous days',
+
   'descriptionList.copy': 'Copy: {name}',
 
   'emojiPicker.activities': 'Activities',
@@ -308,6 +317,7 @@ export const en = {
   'kanban.addCard': 'New task',
   'kanban.addTo': 'Add task to {column}',
   'kanban.assignees': 'Assignees',
+  'kanban.collapse': 'Collapse {column}',
   'kanban.empty': 'No tasks yet',
   'kanban.label': 'Board',
   'kanban.move': 'Move {card}',

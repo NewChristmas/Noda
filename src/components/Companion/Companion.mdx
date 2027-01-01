@@ -1,0 +1,163 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { DocTab, DocTabs, Frame, Hero, MeasureTable, Section } from '../../../.storybook/blocks';
+import * as Stories from './Companion.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Companion"
+  description="A character made of one simple shape. It blinks, breathes, looks around and shows with its eyes and brows what is going on. You choose its shape, color and temper."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Talk" description="For a conversation: it greets, listens, agrees or not.">
+
+<Frame of={Stories.MoodsTalk} />
+
+</Section>
+
+<Section title="Work" description="While something is going on.">
+
+<Frame of={Stories.MoodsWork} />
+
+</Section>
+
+<Section title="Joy" description="Good news.">
+
+<Frame of={Stories.MoodsJoy} />
+
+</Section>
+
+<Section title="Trouble" description="Something went wrong, or nothing happens at all.">
+
+<Frame of={Stories.MoodsTrouble} />
+
+</Section>
+
+<Section title="Playful" description="Jokes, for places where a joke is welcome.">
+
+<Frame of={Stories.MoodsPlayful} />
+
+</Section>
+
+<Section title="Shape" description="Twelve shapes. Each one flows into any other.">
+
+<Frame of={Stories.Shapes} />
+
+</Section>
+
+<Section title="Color" description="One color from the app; the rest is mixed from it.">
+
+<Frame of={Stories.Colors} />
+
+</Section>
+
+<Section title="Face" description="Eyes, eyes and brows, or a full face.">
+
+<Frame of={Stories.Faces} />
+
+</Section>
+
+<Section title="Surface" description="Soft and flat.">
+
+<Frame of={Stories.Surfaces} />
+
+</Section>
+
+<Section title="Size" description="From 96 px down the face gets simpler.">
+
+<Frame of={Stories.Sizes} />
+
+</Section>
+
+<Section title="Temper" description="Even, lively, shy, grumpy.">
+
+<Frame of={Stories.Tempers} />
+
+</Section>
+
+<Section title="Motion" description="Springs, so every mood can turn into any other at any moment.">
+
+<MeasureTable rows={[
+  ['Eyes', 'stiffness 520', 'They arrive first: people look, then turn'],
+  ['Head', 'stiffness 150', 'Follows the eyes'],
+  ['Body', 'stiffness 240', 'Comes last and swings'],
+  ['Brows', '430 → 190', 'The inner end leads, the tail drags behind; a jump throws them up'],
+  ['Blink', '200 ms', 'Every 2–5 s, more often when worried, slower when tired'],
+  ['New shape', 'stiffness 190', 'The outline flows from the old shape'],
+  ['Reduced motion', '—', 'One still picture per mood'],
+]} />
+
+</Section>
+
+<Section title="Props" description="Every prop is live in the panel.">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="Usage" description="Let it react to what the person does, not perform on its own.">
+
+- Set `mood` from the state of your app: `listening` while a question is typed, `thinking` while the answer is made, `proud` when it is ready.
+- For a short reaction to an event, pass `actionsRef` and call `play('happy')`. It goes back to the mood by itself.
+- One companion on a screen. Several faces compete for attention.
+- It reacts to petting and poking. Next to work that needs focus, switch that off with `isPlayful={false}`.
+- Leave room around it: in a jump it goes up to a fifth of its size over the edge, and some playful moods draw around the body. A parent with `overflow: hidden` cuts them off.
+
+<Frame of={Stories.Assistant} />
+
+</Section>
+
+<Section title="Following a field" description="`lookAt` takes a ref to an element.">
+
+- With a field, or a wrapper around one, the eyes follow the caret.
+- Use `lookingAway` while a password is typed: it shows that nobody is watching. `peeking` is for a password that is shown.
+
+<Frame of={Stories.SignIn} />
+
+</Section>
+
+<Section title="Bad news" description="The mood never makes light of a loss.">
+
+- When a payment fails or work is lost, use `guilty` or `worried`, never a playful mood.
+- Say what happened in words next to it. A face alone explains nothing.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Semantics" description="What a screen reader hears.">
+
+- Without an `aria-label` the companion is a decoration, hidden from screen readers.
+- With an `aria-label` it is a picture with that name. With `onPress` it is a button: give it a name that says what the press does.
+- The mood is not announced. Put the same message in a text with `role="status"`.
+
+</Section>
+
+<Section title="Pointer and keyboard" description="Petting is only a game.">
+
+Petting and poking change nothing but the face, so they have no keyboard version. An action belongs to `onPress`, which works with Enter and Space.
+
+</Section>
+
+<Section title="Reduced motion" description="One still picture per mood.">
+
+Under `prefers-reduced-motion: reduce` nothing moves and nothing follows the pointer. A new mood, also one from `play`, changes the picture at once.
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

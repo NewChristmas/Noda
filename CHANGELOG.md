@@ -1,5 +1,35 @@
 # noda-ui
 
+## 0.12.0
+
+### Minor Changes
+
+- 089f068: Activity Feed: a new component for notifications and history. It shows who did what and when, marks what is not read yet, groups events by day, and its rows can open and hold buttons.
+- 8c9b896: Agent Card: a new component for one AI agent at work. It shows the status, the current step, time and cost, opens to the steps and the context window, and keeps a question for the person and its buttons in view.
+- d1d10ff: Data Grid and List View stay fast with thousands of rows. From 101 rows on, only the rows in view are on the page: a grid of 10,000 rows opens in a third of a second instead of half a minute. There is nothing to turn on, and selection, the keyboard, pins, moving rows and columns work on all the rows.
+  
+  - The browser's own search and print see only the rows in view. `renderAllRows` puts every row on the page.
+  - In a grid of more than 100 rows the columns without a `width` share the room that is left equally.
+  - Dragging a row in a long List View no longer draws all the rows on every move.
+  - Rows that scroll under the sticky header of a Table no longer show in its round corners.
+
+### Patch Changes
+
+- 27a0fa0: Fields hold up with long texts, narrow screens and extreme values.
+  
+  - **Select, Inline Select:** the description of the chosen option no longer spills out of the field. It stays in the list.
+  - **Date Field, Date Range Field, Date Picker, Time Field:** the spaces are back: "12/31/2027, 11:59 PM", not "12/31/2027,11:59PM".
+  - **Amount Input:** an amount that does not fit at the smallest size scrolls and fades at the cut side, so its first digits stay in view. Typing or deleting in the middle keeps the caret next to the same digit, it used to jump to the end.
+  - **Cascader:** on a narrow screen the levels scroll inside the popup, and the next one comes into view by itself.
+  - **Calendar:** fits a 320 px screen, and two months stand one under the other when there is no room side by side.
+  - **Input Group:** a long add-on, list or button ends in an ellipsis and leaves room for the value.
+  - **Time Picker:** at least four rows, so the hours can be scrolled with a `minuteStep` of 30 or 60.
+  - **Color Field, List Box:** your own width or `max-h-…` in `className` now works.
+  - **Currency Select, Emoji Picker, Passcode, Color Slider, Native Select:** long texts are cut with an ellipsis or wrap, and the large emoji panel fits a phone.
+  - **Rich Text Editor:** a long footer text no longer pushes the character count out, and the lines between the tools stand in the middle.
+  - **All fields:** a long value or placeholder ends in an ellipsis, a long word in a label or a message wraps, and the asterisk follows the last word of the label.
+- f4c2c77: Sheet and Responsive Dialog on a phone: a quick swipe down on the handle closes the sheet also on a busy phone. The sheet used to read an older position of the finger and could stay open.
+
 ## 0.11.0
 
 ### Minor Changes

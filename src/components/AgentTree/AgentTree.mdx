@@ -1,0 +1,135 @@
+import { Controls, Meta } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AgentTree.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Agent Tree"
+  description="Who started whom: agents and people joined by lines, with what every branch costs."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Cards', 'bg/primary', 'The same as Agent Card'],
+  ['Line', 'border/primary', '1 px'],
+  ['Branch button', 'text/secondary', 'Paragraph/P3 on bg/primary, border/secondary'],
+  ['Needs you, failed', ['bg/status/warning-subtle', 'bg/status/danger-subtle'], 'Badge soft sm, next to a closed branch'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Column', 'from 240 to 400 px', '24 px wider for every level below'],
+  ['Between columns', 'spacing/16', ''],
+  ['Next level in a list', 'spacing/24', 'The line stands in the middle, under the arrow of the branch button'],
+  ['Between cards', 'spacing/8', ''],
+  ['Turn of the line', '12 px', ''],
+]} />
+
+</Section>
+
+<Section title="Chart and list" description="With room for a column per direct report the tree is a chart. Everyone further down stands in a list under their lead, so the chart stays narrow.">
+
+<Frame of={Stories.AgentOnTop} />
+
+Without the room it is a list. The tree measures its own width, not the screen, and an open card stays open when the layout changes. `layout="list"` keeps the list at any width.
+
+<Frame of={Stories.List} />
+
+</Section>
+
+<Section title="Motion" description="A branch opens with the spring of Accordion. With reduced motion it opens at once.">
+
+<Frame of={Stories.ClosedBranches} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+`root` is an agent or a person, and everyone below is in its `team`. An agent takes the props of [Agent Card](?path=/docs/ai-agent-card--docs), with two differences: `cost` is a number, and the steps go in `steps`. A person has `kind: 'person'`, a `name` and a `role`.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Agent Tree | Agents start other agents, and it matters who answers for whom and what a branch costs |
+| [Agent Card](?path=/docs/ai-agent-card--docs) | One agent, or several that don’t depend on each other |
+| [Tree](?path=/docs/data-display-tree--docs) | Folders, categories and other rows of text |
+| [Subagent](?path=/docs/ai-subagent--docs) | Work handed to an agent inside a chat answer |
+
+</Section>
+
+<Section title="Cost" description="Give every agent only what it spent by itself. The tree adds the branch up, the lead included.">
+
+Leave `cost` out when you don’t know it: no zero appears in its place. Dollars are the default, `formatOptions` sets another currency.
+
+</Section>
+
+<Section title="Closed branches" description="A closed branch keeps its size and cost, and says how many agents wait for a person or failed.">
+
+Branches are open at the start, also those of agents that come later. Close the ones that are done with `collapsedIds`.
+
+<Frame of={Stories.Controlled} />
+
+</Section>
+
+<Section title="Size of the team" description="A chart reads well with two to four direct reports.">
+
+- Put a lead between the person and a large team, or show the list.
+- Keep `step` short: in a chart a card can be 240 px wide.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Moves through the cards, their buttons and the branch buttons, from the top down'],
+  ['Enter / Space', 'Opens and closes a branch or a card'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- Give the tree an `aria-label`: “Market report team”.
+- The levels are lists inside lists in both layouts. The lines are decoration.
+- A branch button says whose branch it is, how many are in it and what it costs: “Data lead: 1 agent · $0.27 in total”.
+- When an agent in a closed branch starts to wait or fails, that is announced with the name of the branch.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>

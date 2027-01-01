@@ -8,6 +8,7 @@ import {
   ActivityFeedItem,
   AgentCard,
   AgentCardStep,
+  AgentTree,
   Alert,
   Avatar,
   Badge,
@@ -146,6 +147,16 @@ export const Content: Story = {
       >
         <AgentCardStep duration="9s">Read the brief</AgentCardStep>
       </AgentCard>
+      <AgentTree
+        aria-label="Research team"
+        root={{
+          kind: 'person',
+          id: 'aleksey',
+          name: 'Aleksey Kolesnikov',
+          role: 'Asked for a market report',
+          team: [{ id: 'prices', name: 'Price finder', status: 'running', step: 'Opening page 9 of 12', cost: 0.06 }],
+        }}
+      />
       <Alert title="Payment moved" description="The bank is closed on a public holiday." isClosable />
       <Disclosure defaultExpanded>
         <Disclosure.Trigger>How is cashback paid?</Disclosure.Trigger>

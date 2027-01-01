@@ -33,7 +33,7 @@ function Content({ children, placement = 'bottom', className, ...props }: HoverC
         `rounded-(--shape-hover-card-container)! [@media(min-height:401px)]:max-h-none! ${typeof className === 'function' ? className(r) : (className ?? '')}`
       }
     >
-      <div className="w-320 max-w-full p-16">{children}</div>
+      <div className="w-320 max-w-full p-16 break-words">{children}</div>
     </PopoverSurface>
   );
 }
