@@ -65,7 +65,7 @@ export function ListBox<T extends object>({
             ))
         }
         className={cx(
-          `isolate flex max-h-[inherit] flex-col gap-(--row-gap) overflow-auto p-4 scrollbar-inset-4 outline-none ${size === 'sm' ? '[--row-gap:4px]' : '[--row-gap:2px]'}`,
+          `isolate flex [:where(&)]:max-h-[inherit] flex-col gap-(--row-gap) overflow-auto p-4 scrollbar-inset-4 outline-none ${size === 'sm' ? '[--row-gap:4px]' : '[--row-gap:2px]'}`,
           variant === 'bordered' && 'rounded-(--shape-list-box-container) border border-secondary bg-primary',
           className,
         )}
@@ -126,7 +126,10 @@ export function ListBoxItem({ children, description, startContent, className, ..
               {children}
             </Text>
             {description && (
-              <Text slot="description" className={`text-p3 ${isDisabled ? 'text-disabled' : 'text-secondary'}`}>
+              <Text
+                slot="description"
+                className={`text-p3 break-words ${isDisabled ? 'text-disabled' : 'text-secondary'}`}
+              >
                 {description}
               </Text>
             )}
@@ -152,7 +155,7 @@ export interface ListBoxSectionProps<T> extends AriaListBoxSectionProps<T> {
 export function ListBoxSection<T extends object>({ title, children, className, ...props }: ListBoxSectionProps<T>) {
   return (
     <AriaListBoxSection {...props} className={cx('[--row-gap:0px]', className)}>
-      {title && <Header className="px-12 pt-8 pb-4 text-c2 text-secondary">{title}</Header>}
+      {title && <Header className="px-12 pt-8 pb-4 text-c2 break-words text-secondary">{title}</Header>}
       {children as ReactNode}
     </AriaListBoxSection>
   );

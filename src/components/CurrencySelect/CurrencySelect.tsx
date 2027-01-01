@@ -87,13 +87,13 @@ export function CurrencySelect({
       defaultSelectedKey={defaultValue ?? (value === undefined ? currencies[0]?.code : undefined)}
       onSelectionChange={(k) => k != null && onChange?.(String(k))}
       isDisabled={isDisabled}
-      className={`inline-flex ${className}`}
+      className={`inline-flex max-w-full ${className}`}
     >
       {({ isOpen }) => (
         <>
           <AriaButton
             className={cx(
-              'inline-flex shrink-0 cursor-default items-center rounded-full font-medium text-primary outline-none press-scale',
+              'inline-flex min-w-0 cursor-default items-center rounded-full font-medium text-primary outline-none press-scale',
               'transition-[background-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
               'data-focus-visible:focus-ring data-disabled:text-disabled',
               s.h,
@@ -110,7 +110,7 @@ export function CurrencySelect({
                 return c ? (
                   <>
                     <CurrencyMark currency={c} size={s.mark} />
-                    <span>{c.code}</span>
+                    <span className="min-w-0 truncate">{c.code}</span>
                   </>
                 ) : (
                   <span className="text-secondary">—</span>
@@ -120,7 +120,7 @@ export function CurrencySelect({
             <CaretDown aria-hidden className="size-16 shrink-0 text-icon-secondary caret-turn" />
           </AriaButton>
           <MenuPopover placement="bottom end" className="min-w-240">
-            <ListBox items={shown} className="max-h-320">
+            <ListBox items={shown}>
               {(c) => (
                 <ListBoxItem
                   id={c.code}

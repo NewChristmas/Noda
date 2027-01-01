@@ -34,7 +34,7 @@ export interface TimePickerProps
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
-// Both columns share one height: 278 px, or the minutes list when it is shorter (32 px rows, 2 px gaps, 8 px padding), so the popover has no empty space.
+// Both columns share one height: 278 px, or the minutes list when it is shorter, but at least four rows, so the hours stay easy to scroll (32 px rows, 2 px gaps, 8 px padding), so the popover has no empty space.
 const listHeight = (n: number) => n * 34 + 6;
 const option =
   'flex h-32 shrink-0 cursor-default items-center justify-center rounded-(--shape-time-option-container) text-p2 text-primary outline-none ' +
@@ -150,7 +150,7 @@ export function TimePicker({
   const minutesRef = useRef<HTMLDivElement>(null);
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const minutes = Array.from({ length: Math.ceil(60 / minuteStep) }, (_, i) => i * minuteStep);
-  const maxH = Math.min(278, listHeight(minutes.length));
+  const maxH = Math.min(278, listHeight(Math.max(minutes.length, 4)));
 
   return (
     <DialogTrigger isOpen={open} onOpenChange={setOpen}>

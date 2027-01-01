@@ -20,6 +20,7 @@ import type { HelperTextProps } from '../HelperText/HelperText';
 import { fieldBase, fieldText, fieldVariants, type InputSize, type InputVariant } from '../Input/Input';
 import { Label } from '../Label/Label';
 import { cx } from '../../utils/cx';
+import { ellipsis } from '../../utils/label';
 import { useReadOnlySelect } from '../../utils/useReadOnlySelect';
 import { isPart } from '../../utils/isPart';
 
@@ -72,7 +73,7 @@ export function InputGroupAddon({
 }: AddonProps) {
   const locked = useReadOnlySelect(isReadOnly);
   const divider = position === 'start' ? 'border-r' : 'border-l';
-  const base = `flex shrink-0 items-center ${divider} border-primary group-data-readonly:border-secondary ${type === 'icon' ? iconPadding[size] : 'px-12'} ${heights[size]}`;
+  const base = `flex items-center ${type === 'icon' ? 'shrink-0' : 'min-w-0'} ${divider} border-primary group-data-readonly:border-secondary ${type === 'icon' ? iconPadding[size] : 'px-12'} ${heights[size]}`;
   if (type === 'button') {
     return (
       <Button
@@ -81,7 +82,7 @@ export function InputGroupAddon({
         onPress={onPress}
         className={`${base} cursor-default bg-accent font-medium text-on-color outline-none transition-colors duration-(--duration-fast) ease-standard data-hovered:bg-state-accent-hover data-pressed:bg-state-accent-pressed data-focus-visible:focus-ring-inset data-disabled:bg-state-disabled data-disabled:text-disabled`}
       >
-        {children}
+        {ellipsis(children)}
       </Button>
     );
   }
@@ -90,7 +91,7 @@ export function InputGroupAddon({
   if (type === 'select') {
     return (
       <span
-        className={`relative flex shrink-0 ${divider} border-primary group-data-readonly:border-secondary ${tone} ${heights[size]}`}
+        className={`relative flex min-w-0 ${divider} border-primary group-data-readonly:border-secondary ${tone} ${heights[size]}`}
       >
         <select
           {...aria}
@@ -99,7 +100,7 @@ export function InputGroupAddon({
           defaultValue={defaultValue}
           onChange={onChange}
           {...locked}
-          className={`h-full appearance-none bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : caretEdge[size][1]} pl-12 text-inherit outline-none ${inset}`}
+          className={`h-full min-w-0 appearance-none text-ellipsis bg-transparent ${isReadOnly ? 'pointer-events-none pr-12' : caretEdge[size][1]} pl-12 text-inherit outline-none ${inset}`}
         >
           {children}
         </select>
@@ -112,7 +113,7 @@ export function InputGroupAddon({
       </span>
     );
   }
-  return <span className={`${base} ${tone}`}>{children}</span>;
+  return <span className={`${base} ${tone}`}>{ellipsis(children)}</span>;
 }
 
 type AddonElement = ReactElement<AddonProps>;
@@ -182,7 +183,7 @@ export function InputGroup({
         )}
       >
         {slots.filter((e) => isPart(e, Prefix)).map(place)}
-        <Input placeholder={placeholder} className={`${fieldText} px-12`} />
+        <Input placeholder={placeholder} className={`${fieldText} min-w-1/3! flex-1 px-12`} />
         {slots.filter((e) => isPart(e, Suffix)).map(place)}
       </Group>
       <FieldMessages {...{ description, isSuccess, successMessage, errorMessage }} />

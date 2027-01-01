@@ -133,7 +133,7 @@ export function Select<T extends object, M extends 'single' | 'multiple' = 'sing
       <span className="flex min-w-0 flex-1 flex-col">
         {inside && labelEl}
         <SelectValue
-          className={`flex min-w-0 items-center gap-4 text-left text-primary ${isReadOnly ? 'data-placeholder:text-transparent' : 'data-placeholder:text-placeholder'} ${showAll ? 'flex-wrap' : ''} group-data-disabled:text-disabled group-data-disabled:**:text-disabled ${inside ? 'h-24 text-p1' : s.text}`}
+          className={`flex min-w-0 items-center gap-4 text-left text-primary ${isReadOnly ? 'data-placeholder:text-transparent' : 'data-placeholder:text-placeholder'} ${showAll ? 'flex-wrap' : ''} group-data-disabled:text-disabled group-data-disabled:**:text-disabled [&_[slot=description]]:hidden ${inside ? 'h-24 text-p1' : s.text}`}
         >
           {({ isPlaceholder, state, defaultChildren }) => {
             if (isPlaceholder || props.selectionMode !== 'multiple') return defaultChildren;

@@ -234,7 +234,7 @@ export const CheckboxInteraction: Story = {
 - Query by role and accessible name (`getByRole('button', { name: 'Close' })`), the way a screen reader sees the page, not by class or test id.
 - Overlays (menus, popovers, dialogs) render in a portal: query them with `screen`, and wait for exit animations with `waitFor`.
 - **Open overlays** need a story that ends with them open, because axe checks what is on the screen after `play`. Finish it with `await opened('dialog')` from `.storybook/opened.ts`: it waits until the overlay is there and its entrance has ended. `npm test` fails when a component has an overlay and no such story.
-- **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. A new component without edge cases fails `npm test`.
+- **Edge cases** live in `<Name>.edge.stories.tsx`: the minimum, the maximum, one step from the edge, empty, a long label, one long word. They render in `<Edge>`, a column as wide as a small phone, and `play: fits` fails when something sticks out of it. A popup gets its own story, `OpenEdgeCases`, with `parameters: smallPhone` and `await popupFits('listbox')`: it has to stay on a 320 px screen. A new component without edge cases fails `npm test`.
 - **A refactor must not change a test.** If you change how a component works inside, the interaction stories should pass untouched.
 - Pure functions (parsers, formatters) get a unit test next to them: `csv.ts` and `csv.test.ts`.
 
