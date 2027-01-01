@@ -17,6 +17,15 @@ test('details open at the bottom of a phone and close with a swipe down', async 
   const y = (name: string) => within(dialog).getByRole('button', { name }).getBoundingClientRect().top;
   expect(y('Repeat')).toBeLessThan(y('Dispute'));
   await swipe(dialog.querySelector('.touch-none')!, { y: 200 });
-  // The sheet slides out before it unmounts; on a busy machine that takes longer than the default second.
-  await expect.poll(() => screen.queryByRole('dialog'), { timeout: 5000 }).toBeNull();
+  // The swipe starts the exit at once. The sheet then slides out before it unmounts, and a busy browser may draw no frame
+  // for seconds, so the wait is as long as the one for stories.
+  await expect
+    .poll(() => !dialog.isConnected || dialog.closest('[data-exiting]') !== null, {
+      timeout: 15000,
+      message: 'the swipe did not start closing the sheet',
+    })
+    .toBe(true);
+  await expect
+    .poll(() => screen.queryByRole('dialog'), { timeout: 15000, message: 'the sheet did not finish sliding out' })
+    .toBeNull();
 });
