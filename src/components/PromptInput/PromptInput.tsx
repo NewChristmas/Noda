@@ -397,9 +397,10 @@ export interface TokenProps {
 function PromptInputToken({ type = 'mention', isSelected, children }: TokenProps) {
   return (
     <span
-      className={`inline-flex max-w-full items-center wrap-anywhere rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}
+      className={`inline-flex max-w-full items-center rounded-(--shape-prompt-input-token-container) px-4 text-p3 font-medium ${tokenColors[type]} ${isSelected ? 'outline-2 outline-(color:--background-color-accent)' : ''}`}
     >
-      {children}
+      {/* Safari keeps a long word in one piece when it is right in a flex box. */}
+      <span className="min-w-0 break-words">{children}</span>
     </span>
   );
 }
