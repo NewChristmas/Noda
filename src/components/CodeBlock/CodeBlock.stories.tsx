@@ -44,7 +44,7 @@ const meta = {
   ],
   // Snapshots and tests wait for the highlighted state.
   play: async ({ canvasElement }) => {
-    await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull(), { timeout: 5000 });
+    await waitFor(() => expect(canvasElement.querySelector('[data-highlighted]')).not.toBeNull());
   },
 } satisfies Meta<typeof CodeBlock>;
 export default meta;

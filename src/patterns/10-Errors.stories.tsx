@@ -61,7 +61,7 @@ export const ForbiddenInteraction: Story = {
   render: () => <NoAccess onHome={home} />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Ask for access' }));
-    const next = await canvas.findByRole('button', { name: 'Go to Home' }, { timeout: 3000 });
+    const next = await canvas.findByRole('button', { name: 'Go to Home' });
     await expect(canvas.getByRole('heading', { name: 'Request sent' })).toBeVisible();
     await expect(next).toHaveFocus();
     await userEvent.click(next);

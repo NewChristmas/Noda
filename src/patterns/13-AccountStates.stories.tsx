@@ -95,7 +95,7 @@ export const NoConnectionInteraction: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByText('Try now'));
     await expect(canvas.getByText('Connecting…')).toBeVisible();
-    await waitFor(() => expect(canvas.getByText('Try now')).toBeVisible(), { timeout: 3000 });
+    await waitFor(() => expect(canvas.getByText('Try now')).toBeVisible());
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel $25 to Leo Martin' }));
     await expect(canvas.queryByText('Leo Martin')).toBeNull();
   },
@@ -125,7 +125,7 @@ export const SuspiciousInteraction: Story = {
   render: () => <WasItYou />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'No, block the card' }));
-    await expect(await canvas.findByRole('heading', { name: 'The card is blocked' }, { timeout: 3000 })).toBeVisible();
+    await expect(await canvas.findByRole('heading', { name: 'The card is blocked' })).toBeVisible();
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Done' })).toHaveFocus());
   },
 };

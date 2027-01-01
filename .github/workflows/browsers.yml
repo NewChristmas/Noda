@@ -15,7 +15,8 @@ concurrency:
 jobs:
   stories:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Installing the browser takes half a minute, but 18 min when the Ubuntu mirror is slow (127 kB/s on 2027-01-01).
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

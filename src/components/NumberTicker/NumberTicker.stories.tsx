@@ -105,15 +105,15 @@ export const RollInteraction: Story = {
   render: LiveValue.render,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await waitFor(() => expect(shown(canvasElement)).toBe('9950'), { timeout: 3000 });
+    await waitFor(() => expect(shown(canvasElement)).toBe('9950'));
     await userEvent.click(c.getByRole('button', { name: 'Add 75' }));
     // Screen readers get the final number at once, the digits arrive later.
     await expect(c.getByText('10,025')).toHaveAttribute('aria-live', 'polite');
-    await waitFor(() => expect(shown(canvasElement)).toBe('10025'), { timeout: 3000 });
+    await waitFor(() => expect(shown(canvasElement)).toBe('10025'));
     // Two quick changes: the second roll takes over from the first one.
     await userEvent.click(c.getByRole('button', { name: 'Take 75' }));
     await userEvent.click(c.getByRole('button', { name: 'Take 75' }));
-    await waitFor(() => expect(shown(canvasElement)).toBe('9875'), { timeout: 3000 });
+    await waitFor(() => expect(shown(canvasElement)).toBe('9875'));
   },
 };
 
@@ -131,6 +131,6 @@ export const OffScreenInteraction: Story = {
     await new Promise((r) => setTimeout(r, 1200));
     await expect(shown(canvasElement)).toBe('00');
     within(canvasElement).getByTestId('scroller').scrollTo(0, 1000);
-    await waitFor(() => expect(shown(canvasElement)).toBe('48'), { timeout: 3000 });
+    await waitFor(() => expect(shown(canvasElement)).toBe('48'));
   },
 };

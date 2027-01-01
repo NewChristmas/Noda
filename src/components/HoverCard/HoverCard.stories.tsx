@@ -126,8 +126,8 @@ export const HoverCardInteraction: Story = {
     // Keyboard focus opens the card after the delay; moving focus away closes it.
     await userEvent.tab();
     await expect(link).toHaveFocus();
-    await screen.findByRole('button', { name: 'Follow' }, { timeout: 3000 });
+    await screen.findByRole('button', { name: 'Follow' });
     link.blur();
-    await waitFor(() => expect(screen.queryByRole('button', { name: 'Follow' })).toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Follow' })).toBeNull());
   },
 };

@@ -18,7 +18,8 @@ export default mergeConfig(
     test: {
       // Story files share one Chromium. With a file per core (10 on a MacBook) focus, keyboard and
       // exit-animation checks miss their timing now and then; 4 at a time is ~15 s slower and steady.
-      maxWorkers: 4,
+      // WebKit draws on the processor: with 4 pages at once some of them got no frame for seconds. Two are not slower.
+      maxWorkers: browser === 'webkit' ? 2 : 4,
       projects: [
         // Pure-function tests for the docs kit (no browser).
         // `css`: without it Vitest hands out empty stylesheets, and the contrast test reads tokens.css.
@@ -28,6 +29,8 @@ export default mergeConfig(
           plugins: [storybookTest()],
           test: {
             name: 'storybook',
+            // Room for several waits of `asyncUtilTimeout` (.storybook/preview.tsx) in one story.
+            testTimeout: 60_000,
             browser: {
               enabled: true,
               headless: true,
