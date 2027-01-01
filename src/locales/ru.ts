@@ -65,6 +65,22 @@ export const ru: Messages = {
   'agentCard.steps': 'Шаги',
   'agentCard.waiting': 'Ждёт вас',
 
+  'agentTree.agents': { one: '{count} агент', few: '{count} агента', many: '{count} агентов', other: '{count} агента' },
+  'agentTree.failed': 'с ошибкой: {count}',
+  'agentTree.people': {
+    one: '{count} человек',
+    few: '{count} человека',
+    many: '{count} человек',
+    other: '{count} человека',
+  },
+  'agentTree.total': 'всего {cost}',
+  'agentTree.waiting': {
+    one: '{count} ждёт вас',
+    few: '{count} ждут вас',
+    many: '{count} ждут вас',
+    other: '{count} ждут вас',
+  },
+
   'agenda.allDay': 'весь день',
   'agenda.allDayRow': 'весь день',
   'agenda.day': 'День',
