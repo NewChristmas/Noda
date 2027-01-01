@@ -12,6 +12,10 @@
   - Dragging a row in a long List View no longer draws all the rows on every move.
   - Rows that scroll under the sticky header of a Table no longer show in its round corners.
 
+### Patch Changes
+
+- Sheet and Responsive Dialog on a phone: a quick swipe down on the handle closes the sheet also on a busy phone. The sheet used to read an older position of the finger and could stay open.
+
 ## 0.11.0
 
 ### Minor Changes
