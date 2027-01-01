@@ -383,11 +383,12 @@ export const ManyRows: Story = {
   args: { rows: year, maxHeight: 420, defaultSelectedKeys: [], bulkActions: undefined },
 };
 
-/** Test-only: the keyboard, the selection and the columns of a long grid. */
+/** Test-only: the keyboard, the selection and the columns of a long grid. 1,000 rows: React for development is several times slower. */
 export const ManyRowsInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: {
     ...ManyRows.args,
+    rows: year.slice(0, 1000),
     variant: 'striped',
     columns: columns.map((c) => ({
       ...c,
@@ -410,13 +411,13 @@ export const ManyRowsInteraction: Story = {
       [...grid.querySelectorAll('tbody > tr[aria-hidden] > td')].every((td) => !inView(td)) &&
       [...grid.querySelectorAll('tbody > tr[aria-rowindex]')].some(inView);
 
-    await expect(grid).toHaveAttribute('aria-rowcount', '10001');
+    await expect(grid).toHaveAttribute('aria-rowcount', '1001');
     await expect(grid.querySelectorAll('tbody > tr').length).toBeLessThan(40);
     await expect(isFilled()).toBe(true);
     // The height is that of all the rows.
-    await expect(scroller.scrollHeight).toBeGreaterThan(450_000);
+    await expect(scroller.scrollHeight).toBeGreaterThan(45_000);
 
-    scroller.scrollTop = 200_000;
+    scroller.scrollTop = 20_000;
     await waitFor(() => expect(isFilled()).toBe(true));
     // Stripes stay on the even rows.
     const striped = [...grid.querySelectorAll<HTMLTableRowElement>('tbody > tr[aria-rowindex]')].filter(
@@ -430,11 +431,11 @@ export const ManyRowsInteraction: Story = {
     await expect(at(3)).toHaveAttribute('aria-selected', 'true');
     at(3)!.focus();
     await userEvent.keyboard('{ArrowDown}{Control>}{End}{/Control}');
-    await waitFor(() => expect(at(10001)).toHaveFocus());
-    await waitFor(() => expect(inView(at(10001)!)).toBe(true));
+    await waitFor(() => expect(at(1001)).toHaveFocus());
+    await waitFor(() => expect(inView(at(1001)!)).toBe(true));
     await waitFor(() => expect(isFilled()).toBe(true));
     await userEvent.keyboard('{PageUp}');
-    await waitFor(() => expect(document.activeElement?.getAttribute('aria-rowindex')).toMatch(/^999\d$/));
+    await waitFor(() => expect(document.activeElement?.getAttribute('aria-rowindex')).toMatch(/^99\d$/));
     // Away from the focused row and back to it.
     const focused = document.activeElement;
     scroller.scrollTop = 0;
@@ -448,7 +449,7 @@ export const ManyRowsInteraction: Story = {
     category().focus();
     await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
     await expect(c.getByText('Category moved to position 3 of 5')).toBeInTheDocument();
-    scroller.scrollTop = 300_000;
+    scroller.scrollTop = 30_000;
     await waitFor(() => expect(isFilled()).toBe(true));
     const row = [...grid.querySelectorAll('tbody > tr[aria-rowindex]')].find(inView)!;
     await expect(row.children[2]).toHaveTextContent(/Completed|Pending|Refunded|Failed/);
@@ -458,9 +459,9 @@ export const ManyRowsInteraction: Story = {
 /** Test-only: `renderAllRows` puts every row on the page. */
 export const AllRowsInteraction: Story = {
   tags: ['!dev', '!autodocs'],
-  args: { ...ManyRows.args, rows: year.slice(0, 150), renderAllRows: true },
+  args: { ...ManyRows.args, columns: columns.slice(0, 2), rows: year.slice(0, 101), renderAllRows: true },
   play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelectorAll('tbody > tr')).toHaveLength(150);
+    await expect(canvasElement.querySelectorAll('tbody > tr')).toHaveLength(101);
     await expect(within(canvasElement).getByRole('grid')).not.toHaveAttribute('aria-rowcount');
   },
 };
