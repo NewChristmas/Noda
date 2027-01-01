@@ -647,6 +647,13 @@ export {
 } from './components/Queue/Queue';
 export { Terminal, type TerminalProps } from './components/Terminal/Terminal';
 export { StackTrace, type StackTraceProps, type StackFrame } from './components/StackTrace/StackTrace';
+export {
+  AgentCard,
+  AgentCardStep,
+  type AgentCardProps,
+  type AgentCardStepProps,
+  type AgentCardStatus,
+} from './components/AgentCard/AgentCard';
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export {
   TestResults,

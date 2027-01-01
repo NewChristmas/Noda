@@ -1,0 +1,161 @@
+import { Meta, Controls } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DoDont, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './AgentCard.stories';
+import { AgentCard } from './AgentCard';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Agent Card"
+  description="One AI agent at work: how it goes, what it does now, what it cost and what it needs from you."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Name', 'text/primary', 'Paragraph/P2 · Medium'],
+  ['Current step', 'text/secondary', 'Paragraph/P2'],
+  ['Model, time and cost', 'text/secondary', 'Paragraph/P3, digits of equal width'],
+  ['Request', 'text/primary', 'Paragraph/P2'],
+  ['Status', ['bg/status/info-subtle', 'bg/status/warning-subtle', 'bg/status/success-subtle', 'bg/status/danger-subtle'], 'Badge soft sm: info while working, warning when it needs you'],
+  ['Finished step', 'text/secondary', 'Paragraph/P2'],
+  ['Current step in the list', 'text/primary', 'The icon takes icon/accent'],
+  ['Step not started', 'text/tertiary', ''],
+  ['Failed step', 'text/status/danger', ''],
+  ['Container', 'bg/primary', 'Card outline, border/secondary'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Padding', 'spacing/16', ''],
+  ['Avatar', 'spacing/40', '12 px to the text. Everything below stands under the name'],
+  ['Between steps', 'spacing/8', 'Icon 16 px, in the middle of the avatar column'],
+  ['Corners', 'shape/card/container', 'The same as in Card'],
+]} />
+
+</Section>
+
+<Section title="Closed" description="Who and how it goes, what happens now, and what it cost so far.">
+
+<Frame of={Stories.Closed} />
+
+</Section>
+
+<Section title="Statuses">
+
+<Frame of={Stories.Statuses} />
+
+</Section>
+
+<Section title="Motion" description="The card opens with the spring of Accordion, the badge pops in when the status changes, the current step shimmers. With reduced motion nothing moves.">
+
+<Frame of={Stories.NeedsYou} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Agent Card | An agent that works by itself, next to other agents or on its own screen |
+| [Subagent](?path=/docs/ai-subagent--docs) | Work handed to an agent inside a chat answer, as one line |
+| [Task](?path=/docs/ai-task--docs) | The steps of one answer in a chat |
+| [Confirmation](?path=/docs/ai-confirmation--docs) | Permission for one action in a chat |
+
+</Section>
+
+<Section title="When the agent needs you" description="`request` is the question, `actions` are the answers. Both stay in view when the card is closed.">
+
+Say what will happen and name the action on the button. Clear `request` and `actions` once the person has answered.
+
+<Frame of={Stories.NeedsYou} />
+
+<DoDont
+  doExample={<div className="w-240"><AgentCard name="Data keeper" status="waiting" request="Merge 1,312 duplicate contacts?" /></div>}
+  doText="Ask about the action, with its size."
+  dontExample={<div className="w-240"><AgentCard name="Data keeper" status="waiting" request="Input required" /></div>}
+  dontText="Don’t make people open the card to learn what is asked."
+/>
+
+</Section>
+
+<Section title="The current step" description="`step` is the line people read first.">
+
+- While the agent works, say what it does: “Comparing prices of five competitors”.
+- When it is done, say what came out: “Spending is down 8% from May”.
+- When it failed, say why, and put a way out in `actions`.
+
+<Frame of={Stories.Done} />
+
+<Frame of={Stories.Failed} />
+
+</Section>
+
+<Section title="Several agents" description="Put the cards in a list, the ones that need an answer first.">
+
+<Frame of={Stories.Team} />
+
+</Section>
+
+<Section title="Time and cost" description="The app counts and formats them.">
+
+Leave out what you don’t know: no zeros and no dashes. `usedTokens` and `maxTokens` show how full the context window is.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard">
+
+<KeyTable rows={[
+  ['Tab', 'Moves to the card, then to its buttons'],
+  ['Enter / Space', 'Opens and closes the card'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- The card is an article named by the agent, and the name is a heading. Set `titleLevel` to fit the page.
+- A new status is announced with the name: “Data keeper: Needs you”. A new step is not, so a team of agents doesn’t talk over the person.
+- Every step says its status in words, so the icon is not the only sign.
+- Without steps and tokens there is nothing to open, and the name is not a button.
+
+</Section>
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/tertiary', bg: 'bg/primary' },
+  { fg: 'text/status/danger', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
