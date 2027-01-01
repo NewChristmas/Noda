@@ -49,6 +49,8 @@ export const ru: Messages = {
   'actionBar.clear': 'Снять выделение',
   'actionBar.label': 'Действия с выбранными',
 
+  'activityFeed.unread': 'не прочитано',
+
   'agenda.allDay': 'весь день',
   'agenda.allDayRow': 'весь день',
   'agenda.day': 'День',
