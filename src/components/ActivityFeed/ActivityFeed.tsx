@@ -1,7 +1,9 @@
-import { createContext, useContext, useId, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, useContext, useId, useMemo, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Button, Link } from 'react-aria-components';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { cx } from '../../utils/cx';
+import { ActivityFeedChanges, type ActivityFeedChange } from './ActivityFeedChanges';
+import { ItemContext } from './context';
 
 export type ActivityFeedVariant = 'plain' | 'connected';
 export type ActivityFeedSize = 'sm' | 'md';
@@ -113,11 +115,15 @@ export interface ActivityFeedItemProps extends Omit<HTMLAttributes<HTMLLIElement
   isUnread?: boolean;
   /** The text of a comment or other details. Two lines at most. */
   description?: ReactNode;
+  /** “Before → after”, a line for each value that has changed. */
+  changes?: readonly ActivityFeedChange[];
+  /** The event was undone: its text is crossed out and “Undone” stands next to the time. */
+  isUndone?: boolean;
   /** Makes the row a link. */
   href?: string;
   /** Called when the row is pressed: open the event and mark it as read. */
   onPress?: () => void;
-  /** Under the text: buttons such as “Accept” and “Decline”, or an attachment. */
+  /** Under the text: buttons such as “Accept” and “Decline”, an `ActivityFeedUndo`, or an attachment. */
   children?: ReactNode;
 }
 
@@ -132,6 +138,8 @@ export function ActivityFeedItem({
   color = 'default',
   isUnread,
   description,
+  changes,
+  isUndone = false,
   href,
   onPress,
   className,
@@ -141,11 +149,16 @@ export function ActivityFeedItem({
   const { variant, size } = useContext(FeedContext);
   const t = useMessages();
   const s = sizes[size];
+  const sentenceId = useId();
+  const undoneRef = useRef<HTMLSpanElement>(null);
+  const item = useMemo(() => ({ isUndone, sentenceId, undoneRef }), [isUndone, sentenceId]);
   const sentence = (
     <>
-      {actor && <span className="font-medium text-primary">{actor}</span>}
-      {actor && ' '}
-      {action}
+      <span id={sentenceId} className={cx(isUndone && 'text-secondary line-through [&_*]:text-secondary!')}>
+        {actor && <span className="font-medium text-primary">{actor}</span>}
+        {actor && ' '}
+        {action}
+      </span>
       {isUnread && <span className="sr-only">, {t('activityFeed.unread')}</span>}
     </>
   );
@@ -214,17 +227,29 @@ export function ActivityFeedItem({
             </span>
           )}
         </div>
-        {time && (
-          <time dateTime={dateTime} className={cx('text-secondary', s.time)}>
-            {time}
-          </time>
+        {(time || isUndone) && (
+          <div className={cx('flex flex-wrap gap-x-8 text-secondary', s.time)}>
+            {time && <time dateTime={dateTime}>{time}</time>}
+            {isUndone && (
+              <span
+                ref={undoneRef}
+                tabIndex={-1}
+                className="rounded-4 font-medium outline-none focus-visible:focus-ring"
+              >
+                {t('activityFeed.undone')}
+              </span>
+            )}
+          </div>
         )}
         {description && (
           <p className={cx('m-0 mt-4 line-clamp-2 wrap-break-word text-primary', s.text)}>{description}</p>
         )}
+        {changes && changes.length > 0 && (
+          <ActivityFeedChanges changes={changes} isUndone={isUndone} className={s.text} />
+        )}
         {children && (
-          <div className="pointer-events-none relative z-1 mt-8 flex flex-wrap gap-8 *:pointer-events-auto">
-            {children}
+          <div className="pointer-events-none relative z-1 mt-8 flex flex-wrap gap-8 *:pointer-events-auto empty:hidden">
+            <ItemContext.Provider value={item}>{children}</ItemContext.Provider>
           </div>
         )}
       </div>

@@ -49,6 +49,22 @@ export const ru: Messages = {
   'actionBar.clear': 'Снять выделение',
   'actionBar.label': 'Действия с выбранными',
 
+  'activityFeed.after': 'Стало:',
+  'activityFeed.alsoUndone': 'Отменится и это',
+  'activityFeed.before': 'Было:',
+  'activityFeed.changes': 'Изменения',
+  'activityFeed.empty': 'Пусто',
+  'activityFeed.notUndone': 'Отменить нельзя',
+  'activityFeed.redo': 'Вернуть',
+  'activityFeed.undo': 'Отменить',
+  'activityFeed.undoCount': {
+    one: 'Отменить {count} действие',
+    few: 'Отменить {count} действия',
+    many: 'Отменить {count} действий',
+    other: 'Отменить {count} действия',
+  },
+  'activityFeed.undone': 'Отменено',
+  'activityFeed.undoTitle': 'Отменить это действие?',
   'activityFeed.unread': 'не прочитано',
 
   'agentCard.complete': 'Готово',

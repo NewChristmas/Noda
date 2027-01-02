@@ -1,16 +1,28 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowsLeftRight, At, ChatCircle, Check, CreditCard, PencilSimple, Plus, Warning } from 'lucevias';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import {
+  ArrowsLeftRight,
+  At,
+  ChatCircle,
+  Check,
+  CreditCard,
+  PaperPlaneTilt,
+  PencilSimple,
+  Plus,
+  Warning,
+} from 'lucevias';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import { opened } from '../../../.storybook/opened';
 import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { Section } from '../SectionHeader/SectionHeader';
 import { ActivityFeed, ActivityFeedGroup, ActivityFeedItem } from './ActivityFeed';
+import { ActivityFeedUndo } from './ActivityFeedUndo';
 
 const meta = {
   title: 'Data Display/Activity Feed',
   component: ActivityFeed,
-  subcomponents: { ActivityFeedGroup, ActivityFeedItem } as never,
+  subcomponents: { ActivityFeedGroup, ActivityFeedItem, ActivityFeedUndo } as never,
   args: { variant: 'plain', size: 'md', 'aria-label': 'Notifications' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['plain', 'connected'] },
@@ -301,5 +313,145 @@ export const NestedPressInteraction: Story = {
     const hit = document.elementFromPoint(left + width / 2, top + height / 2);
     await userEvent.click(hit as Element);
     await expect(open).toHaveBeenCalledOnce();
+  },
+};
+
+/** What an assistant did with an invoice. “Undo” on the oldest change takes the newer ones along; the sent email stays. */
+export const Undo: Story = {
+  args: { variant: 'connected', 'aria-label': 'What the assistant did' },
+  render: function Render(args) {
+    const [undone, setUndone] = useState<string[]>([]);
+    const undo = (...ids: string[]) => setUndone((all) => [...new Set([...all, ...ids])]);
+    const redo = (...ids: string[]) => setUndone((all) => all.filter((id) => !ids.includes(id)));
+    return (
+      <ActivityFeed {...args}>
+        <ActivityFeedItem
+          icon={<PaperPlaneTilt weight="bold" />}
+          actor="Billing assistant"
+          action={
+            <>
+              sent the invoice to <strong>Northwind</strong>
+            </>
+          }
+          time="9:16 AM"
+        >
+          <ActivityFeedUndo blocked="The email has been delivered, it can’t be taken back" />
+        </ActivityFeedItem>
+        <ActivityFeedItem
+          icon={<Plus weight="bold" />}
+          actor="Billing assistant"
+          action="set a payment reminder"
+          time="9:15 AM"
+          changes={[{ label: 'Reminder', after: 'March 18' }]}
+          isUndone={undone.includes('reminder')}
+        >
+          <ActivityFeedUndo
+            onUndo={() => undo('reminder')}
+            onRedo={undone.includes('invoice') ? undefined : () => redo('reminder')}
+          />
+        </ActivityFeedItem>
+        <ActivityFeedItem
+          icon={<PencilSimple weight="bold" />}
+          actor="Billing assistant"
+          action={
+            <>
+              changed invoice <strong>#1042</strong>
+            </>
+          }
+          time="9:12 AM"
+          changes={[
+            { label: 'Due date', before: 'March 15', after: 'March 20' },
+            { label: 'Total', before: '$1,280.00', after: '$1,152.00' },
+          ]}
+          isUndone={undone.includes('invoice')}
+        >
+          <ActivityFeedUndo
+            onUndo={() => undo('invoice', 'reminder')}
+            onRedo={() => redo('invoice', 'reminder')}
+            alsoUndone={undone.includes('reminder') ? [] : ['The payment reminder on March 18']}
+            notUndone={['The email to Northwind: it has been delivered']}
+          />
+        </ActivityFeedItem>
+      </ActivityFeed>
+    );
+  },
+};
+
+export const UndoOpenInteraction: Story = {
+  ...Undo,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Undo', description: /changed invoice #1042/ });
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    const dialog = within(await opened('dialog', 'Undo this action?'));
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    await expect(dialog.getByText('The payment reminder on March 18')).toBeVisible();
+    await expect(dialog.getByText('The email to Northwind: it has been delivered')).toBeVisible();
+  },
+};
+
+export const UndoInteraction: Story = {
+  ...Undo,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const closed = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    // The change with consequences asks first. Cancel changes nothing.
+    const button = c.getByRole('button', { name: 'Undo', description: /changed invoice #1042/ });
+    await userEvent.click(button);
+    await opened('dialog');
+    await userEvent.keyboard('{Escape}');
+    await closed();
+    await expect(c.queryByText('Undone')).toBeNull();
+    await waitFor(() => expect(button).toHaveFocus());
+
+    await userEvent.keyboard('{Enter}');
+    await opened('dialog');
+    await userEvent.click(screen.getByRole('button', { name: 'Undo 2 actions' }));
+    await closed();
+    await expect(c.getAllByText('Undone')).toHaveLength(2);
+    // The same button brings it all back, so the focus stays.
+    await expect(button).toHaveAccessibleName('Redo');
+    await waitFor(() => expect(button).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    await expect(c.queryByText('Undone')).toBeNull();
+
+    // Without consequences it undoes at once.
+    await userEvent.click(c.getByRole('button', { name: 'Undo', description: /payment reminder/ }));
+    await expect(screen.queryByRole('dialog')).toBeNull();
+    await expect(c.getAllByText('Undone')).toHaveLength(1);
+  },
+};
+
+/** Without `onRedo` the button goes, and the focus moves to “Undone”. */
+export const UndoOnceInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: function Render(args) {
+    const [undone, setUndone] = useState<string[]>([]);
+    return (
+      <ActivityFeed {...args}>
+        {['Archived the chat', 'Renamed the chat'].map((action, i) => (
+          <ActivityFeedItem key={action} action={action} isUndone={undone.includes(action)}>
+            <ActivityFeedUndo
+              onUndo={() => setUndone((all) => [...all, action])}
+              notUndone={i ? ['The notice to the members'] : undefined}
+            />
+          </ActivityFeedItem>
+        ))}
+      </ActivityFeed>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole('button', { description: 'Archived the chat' }));
+    await waitFor(() => expect(c.getByText('Undone')).toHaveFocus());
+    await userEvent.click(c.getByRole('button', { description: 'Renamed the chat' }));
+    const dialog = within(await opened('dialog'));
+    await userEvent.click(dialog.getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(c.getAllByText('Undone')[1]).toHaveFocus());
+    // React Aria gives the focus back a frame later: it must not take it away.
+    await new Promise((done) => setTimeout(done, 100));
+    await expect(c.getAllByText('Undone')[1]).toHaveFocus();
   },
 };
