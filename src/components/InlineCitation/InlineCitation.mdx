@@ -7,17 +7,17 @@ import { InlineCitation } from './InlineCitation';
 
 <Hero
   title="Inline Citation"
-  description="A source link placed inside the sentence it supports: a Hover Card whose trigger is a Button, showing the source’s title, description and link."
+  description="A source link placed inside the sentence it supports: a Hover Card whose trigger is a Button, showing the source’s title, description and link. A press opens the quote, and the sentence and its source are highlighted together."
   status="stable"
-  updated="December 2026"
-  of={Stories.Open}
+  updated="January 2027"
+  of={Stories.CitedAnswer}
 />
 
 <DocTabs>
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Anatomy" description="A hostname button and a card.">
+<Section title="Anatomy" description="A hostname button and a card. The sentence before it is optional.">
 
 <Anatomy
   parts={[
@@ -35,7 +35,9 @@ import { InlineCitation } from './InlineCitation';
   ['Card', ['bg/primary', 'shape/inline-citation/content'], 'Elevation/Level 3'],
   ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
   ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Quote', ['text/primary', 'border/strong'], 'Paragraph/P2; a 2 px line at the start'],
   ['Source', 'text/secondary', 'Paragraph/P3; underline on hover'],
+  ['Highlighted sentence', 'bg/accent-muted', 'The source chip takes the same color'],
 ]} />
 
 </Section>
@@ -48,6 +50,7 @@ import { InlineCitation } from './InlineCitation';
   ['Gap', 'spacing/4', 'Between title, description and source'],
   ['Offset', 'spacing/4', 'Trigger to card'],
   ['Delay', '—', 'Opens after 10 ms, closes after 100 ms'],
+  ['Quote before a press', '—', 'Two lines'],
 ]} />
 
 </Section>
@@ -60,9 +63,27 @@ import { InlineCitation } from './InlineCitation';
 
 </Section>
 
+<Section title="Sentence and source" description="Point at either side, and the other one is highlighted.">
+
+Put the sentence inside the citation: it is highlighted while the card is open. A `ChatSource` with the same address as `source.url` is highlighted with it, and pointing at the source highlights every sentence that relies on it. While `ChatSources` is closed, its button shows the highlight.
+
+`ChatMessage` connects the citations in its text with its `sources` by itself. Outside a chat put both in an `InlineCitationGroup`.
+
+<Frame of={Stories.CitedAnswer} />
+
+</Section>
+
+<Section title="Quote" description="`source.quote` is the passage the sentence relies on, word for word.">
+
+The card shows its first two lines. A press keeps the card open with the whole quote until a press outside or Escape.
+
+<Frame of={Stories.QuoteOpen} />
+
+</Section>
+
 <Section title="Props" description="Figma properties map to code props.">
 
-Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, labelled by `label` or the hostname. Title, Description, Source → `source.title`, `source.description`, `source.url` (the link opens in a new tab). Code only → `delay` (10), `closeDelay` (100), `placement`.
+Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, labelled by `label` or the hostname. Title, Description, Source → `source.title`, `source.description`, `source.url` (the link opens in a new tab). Code only → `children` (the sentence), `source.quote`, `delay` (10), `closeDelay` (100), `placement`.
 
 <Controls of={Stories.Playground} />
 
@@ -76,6 +97,8 @@ Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, la
 
 - Use the hostname as the label.
 - Use the page title from the source, not the full URL.
+- Put only the sentence the source supports inside the citation, not the whole paragraph.
+- Copy the quote from the source word for word. Leave it out when you don’t have it: never let a model retell it.
 
 </Section>
 
@@ -94,7 +117,7 @@ Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, la
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Touch target" description="The trigger is a 32 px Button. Hover Card content is not reachable on touch: the card is supplementary.">
+<Section title="Touch target" description="The trigger is a 32 px Button. There is no hover on a touch screen: a tap opens the card with the whole quote.">
 
 <TouchTarget size={24}>
   <InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Docs' }} />
@@ -102,18 +125,20 @@ Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, la
 
 </Section>
 
-<Section title="Keyboard" description="The card opens on focus and closes on blur or Escape.">
+<Section title="Keyboard" description="The card opens on focus and closes on blur or Escape. Enter moves the focus into it.">
 
 <KeyTable rows={[
   ['Tab', 'Focuses the trigger and opens the card'],
-  ['Escape', 'Closes the card'],
+  ['Enter / Space', 'Keeps the card open with the whole quote and moves the focus into it'],
+  ['Escape', 'Closes the card and brings the focus back to the trigger'],
 ]} />
 
 </Section>
 
 <Section title="Screen readers" description="Roles and attributes.">
 
-- The trigger is a button; the card is not a dialog.
+- The trigger is a button. After a press the card is a dialog named by the title of the source.
+- The highlight is only visual: the button comes right after its sentence, so the order of reading says the same.
 - The source link opens in a new tab and has a screen-reader-only “(opens in a new tab)”.
 
 </Section>

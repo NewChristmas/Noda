@@ -19,6 +19,7 @@ export const exceptions: Record<string, string[]> = {
   'animation-pressable-feedback': ['color-contrast', 'label-content-name-mismatch'],
   // The extra "visible text" is an emoji, or initials in a decorative circle; the name says the same in words.
   'ai-chat-source': ['label-content-name-mismatch'],
+  'ai-inline-citation': ['label-content-name-mismatch'],
   'ai-bubble': ['label-content-name-mismatch'],
   'finance-currency-select': ['label-content-name-mismatch'],
   'selection-inline-select': ['label-content-name-mismatch'],

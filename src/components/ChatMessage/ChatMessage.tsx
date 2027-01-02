@@ -5,6 +5,7 @@ import { Avatar, type AvatarProps } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { ChatLoader } from '../ChatLoader/ChatLoader';
 import { ChatMessageActions } from '../ChatMessageActions/ChatMessageActions';
+import { InlineCitationGroup } from '../InlineCitation/citations';
 import { TextShimmer } from '../TextShimmer/TextShimmer';
 
 export type ChatMessageRole = 'user' | 'assistant' | 'system';
@@ -22,7 +23,7 @@ export interface ChatMessageProps {
   children?: ReactNode;
   /** Attachments, shown above a user bubble. */
   attachments?: ReactNode;
-  /** Sources, shown after an assistant answer (`ChatSources`). */
+  /** Sources, shown after an assistant answer (`ChatSources`). An `InlineCitation` in the answer highlights the source with its address. */
   sources?: ReactNode;
   /** Figma "Actions": `ChatMessageActions`. Hidden while the reply is streaming or loading. */
   actions?: ReactNode;
@@ -140,22 +141,24 @@ function ChatMessageRoot({
 
   return (
     <RoleCtx.Provider value={role}>
-      <article
-        aria-label={label ?? t(names[role])}
-        aria-busy={isStreaming || isLoading || undefined}
-        className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}
-      >
-        {!user && avatarEl && <span className="shrink-0">{avatarEl}</span>}
-        <div
-          className={`flex min-w-0 flex-col gap-8 ${user ? 'max-w-full items-end' : role === 'system' ? 'items-center' : 'flex-1'}`}
+      <InlineCitationGroup>
+        <article
+          aria-label={label ?? t(names[role])}
+          aria-busy={isStreaming || isLoading || undefined}
+          className={`group/msg flex w-full gap-12 enter-rise ${user ? 'items-start justify-end' : role === 'system' ? 'justify-center' : 'items-start'} ${className}`}
         >
-          {user && attachments}
-          {body}
-          {!user && !isLoading && sources}
-          {footer}
-        </div>
-        {user && avatarEl && <span className="mt-6 shrink-0">{avatarEl}</span>}
-      </article>
+          {!user && avatarEl && <span className="shrink-0">{avatarEl}</span>}
+          <div
+            className={`flex min-w-0 flex-col gap-8 ${user ? 'max-w-full items-end' : role === 'system' ? 'items-center' : 'flex-1'}`}
+          >
+            {user && attachments}
+            {body}
+            {!user && !isLoading && sources}
+            {footer}
+          </div>
+          {user && avatarEl && <span className="mt-6 shrink-0">{avatarEl}</span>}
+        </article>
+      </InlineCitationGroup>
     </RoleCtx.Provider>
   );
 }
