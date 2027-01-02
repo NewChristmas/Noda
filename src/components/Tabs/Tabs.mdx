@@ -139,6 +139,12 @@ If the count matters, include it in the accessible name: “Cards, 3 new”.
 
 </Section>
 
+<Section title="Touch target" description="Every tab is a target of its own.">
+
+In `pill` and `segmented` the zone takes the padding of the track on a touch screen: 40 px for `sm`, 44 px for `md` and 48 px for `lg`. An `underline` tab is as tall as it looks, because the list scrolls and would cut a larger zone off: use `lg` for touch-first layouts.
+
+</Section>
+
 <Section title="Contrast" description="Tab labels pass WCAG 2.2 AA. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[

@@ -145,7 +145,8 @@ export function Chip({
         <AriaButton
           onPress={onPress}
           isDisabled={isDisabled}
-          className={`flex min-w-0 cursor-default items-center whitespace-nowrap outline-none before:absolute before:inset-0 ${gap} ${svg} [&>svg]:shrink-0`}
+          // The zone is measured from the chip, not from the label in it: `static` leaves the chip as its frame.
+          className={`hit-area static flex min-w-0 cursor-default items-center whitespace-nowrap outline-none ${gap} ${svg} [&>svg]:shrink-0`}
         >
           {content}
         </AriaButton>

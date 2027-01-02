@@ -117,6 +117,8 @@ export function SegmentedControlItem({ className, children, ...props }: Segmente
               }`}
             />
           )}
+          {/* The pressable zone of a finger, 44 px high. The ::before of the item is its spacer, so the zone is a layer of its own, under the label. */}
+          <span aria-hidden className="absolute inset-0 -z-1 hit-area [--hit-x:0px]" />
           {ellipsis(typeof children === 'function' ? children(rp) : children)}
         </>
       )}

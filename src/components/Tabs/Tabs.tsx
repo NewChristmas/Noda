@@ -43,6 +43,9 @@ const list: Record<TabsVariant, string> = {
   segmented: 'gap-4 p-4 bg-fill-track rounded-(--shape-tabs-container-segmented)',
 };
 
+// On a track the pressable zone takes its padding, 4 px. Underline tabs have none: the list scrolls and would cut it off.
+const trackZone = 'hit-area [--hit-x:0px] [--hit-reach-y:4px]';
+
 const tab: Record<TabsVariant, string> = {
   underline:
     'rounded-(--shape-tab-container-underline) data-hovered:not-data-disabled:text-primary data-focus-visible:focus-ring-inset',
@@ -125,6 +128,7 @@ export function Tab({ title, icon, count, children, className, ...props }: TabPr
           'text-secondary transition-[color,background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
           'data-selected:text-primary data-disabled:text-disabled',
           tab[variant],
+          variant === 'underline' ? '' : trackZone,
           sizes[size],
           icon && (title ?? children) ? iconPadding[size] : '',
           cn,
