@@ -122,26 +122,28 @@ export function ChatTool({
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className="flex flex-col gap-12 border-t border-secondary p-12">
+        <div className="flex flex-col gap-12 border-t border-secondary p-12 [--shape-code-block-container:var(--tool-block,var(--shape-chat-tool-code))]">
           {input && section(t('chatTool.parameters'), renderCode(input, t('chatTool.parameters')))}
           {output && section(t('chatTool.result'), renderCode(output, t('chatTool.result')))}
           {state === 'output-error' && errorText && (
             <p
               role="alert"
-              className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 text-status-danger"
+              className="m-0 rounded-[var(--tool-block,var(--shape-chat-tool-error))] bg-status-danger-subtle p-12 text-p3 break-words text-status-danger"
             >
               {errorText}
             </p>
           )}
           {state === 'approval-requested' && (
             <div ref={approvals} className="flex flex-wrap items-center gap-8">
-              <p className="m-0 min-w-0 flex-1 text-p3 text-secondary">{approvalText}</p>
-              <Button variant="secondary" size="sm" onPress={onReject}>
-                {t('chatTool.reject')}
-              </Button>
-              <Button size="sm" data-approve onPress={onApprove}>
-                {t('chatTool.approve')}
-              </Button>
+              <p className="m-0 min-w-0 flex-[1_1_160px] text-p3 break-words text-secondary">{approvalText}</p>
+              <div className="flex max-w-full flex-wrap gap-8">
+                <Button variant="secondary" size="sm" onPress={onReject}>
+                  {t('chatTool.reject')}
+                </Button>
+                <Button size="sm" data-approve onPress={onApprove}>
+                  {t('chatTool.approve')}
+                </Button>
+              </div>
             </div>
           )}
           {children}
@@ -186,11 +188,16 @@ export function ChatToolGroup({
             aria-hidden
             className={`size-16 shrink-0 text-icon-secondary group-data-expanded:rotate-90 ${motion}`}
           />
-          <span className="min-w-0 flex-1">{title ?? t('chatTool.used', { count: Children.count(children) })}</span>
+          <span className="min-w-0 flex-1 break-words">
+            {title ?? t('chatTool.used', { count: Children.count(children) })}
+          </span>
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className="flex flex-col gap-8 border-t border-secondary p-12">{children}</div>
+        {/* Corners get smaller with each level: the group, a tool in it, a block in the tool. */}
+        <div className="flex flex-col gap-8 border-t border-secondary p-12 [--shape-chat-tool-container:var(--shape-chat-tool-code)] [--tool-block:max(0px,calc(var(--shape-chat-tool-code)-4px))]">
+          {children}
+        </div>
       </DisclosurePanel>
     </AriaDisclosure>
   );

@@ -41,7 +41,7 @@ export function MarkerContent({ className = '', ...props }: ComponentPropsWithou
   return (
     <span
       data-slot="marker-content"
-      className={`min-w-0 wrap-break-word *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-primary group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center ${className}`}
+      className={`min-w-0 wrap-anywhere *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-primary group-data-[variant=separator]/marker:text-center ${className}`}
       {...props}
     />
   );

@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from 'react';
-import { CheckCircle, Circle, MapTrifold, Record } from 'lucevias';
+import { CheckCircle, Circle, MapTrifold, Record, WarningCircle } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { Trace, TraceIcon, TraceLine, TraceTitle, type TraceStatus } from '../Trace/Trace';
 import { StatusCollapsible } from '../ChainOfThought/ChainOfThought';
@@ -41,12 +41,12 @@ export function Plan({ description, details, children, ...props }: PlanProps) {
 }
 
 export interface PlanStepProps {
-  /** Figma "Steps": `complete` (check-circle), `running` (record), `pending` (circle, 60%). Default `complete`. */
+  /** Figma "Steps": `complete` (check-circle), `running` (record), `pending` (circle, 60%), `error` (warning-circle). Default `complete`. */
   status?: TraceStatus;
   children: ReactNode;
 }
 
-const icons = { complete: <CheckCircle />, running: <Record />, pending: <Circle />, error: <CheckCircle /> };
+const icons = { complete: <CheckCircle />, running: <Record />, pending: <Circle />, error: <WarningCircle /> };
 
 export function PlanStep({ status = 'complete', children }: PlanStepProps) {
   return (

@@ -60,8 +60,8 @@ export interface CodeBlockHeaderProps {
 
 function Header({ language, children }: CodeBlockHeaderProps) {
   return (
-    <div className="flex items-center justify-between border-b border-secondary py-4 pr-4 pl-16">
-      <span className="text-c2 text-secondary">{language}</span>
+    <div className="flex items-center justify-between gap-8 border-b border-secondary py-4 pr-4 pl-16">
+      <span className="min-w-0 truncate text-c2 text-secondary">{language}</span>
       {children}
     </div>
   );

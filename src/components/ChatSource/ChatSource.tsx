@@ -72,10 +72,10 @@ function Preview({
       showArrow={false}
       className="rounded-(--shape-chat-source-preview-container)!"
     >
-      <div className="flex w-300 max-w-full flex-col gap-4 p-12">
+      <div className="flex w-300 max-w-full flex-col gap-4 p-12 break-words">
         <span className="flex items-center gap-8 text-c2 text-tertiary">
           <Icon sourceType={sourceType} title={title} faviconUrl={faviconUrl} />
-          {title}
+          <span className="min-w-0 break-words">{title}</span>
         </span>
         <span className="text-p2 font-medium text-primary">{pageTitle ?? title}</span>
         {description && <span className="line-clamp-3 text-p3 text-secondary">{description}</span>}
@@ -165,10 +165,10 @@ export function ChatSources({
       <Heading level={3} className="m-0">
         <AriaButton
           slot="trigger"
-          className="hit-area inline-flex cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-fill-secondary py-4 pr-8 pl-8 text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none"
+          className="hit-area inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-fill-secondary py-4 pr-8 pl-8 text-left text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none"
         >
           {trigger === 'favicons' && (
-            <span aria-hidden className="flex">
+            <span aria-hidden className="flex shrink-0">
               {sources.slice(0, 3).map((s, i) => (
                 <ChatSource.Icon
                   key={i}
@@ -180,10 +180,10 @@ export function ChatSources({
               ))}
             </span>
           )}
-          {text}
+          <span className="min-w-0 break-words">{text}</span>
           <CaretDown
             aria-hidden
-            className="size-12 text-icon-secondary transition-transform duration-(--duration-fast) group-data-expanded:rotate-180 motion-reduce:transition-none"
+            className="size-12 shrink-0 text-icon-secondary transition-transform duration-(--duration-fast) group-data-expanded:rotate-180 motion-reduce:transition-none"
           />
         </AriaButton>
       </Heading>

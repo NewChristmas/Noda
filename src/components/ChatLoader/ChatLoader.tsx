@@ -68,13 +68,13 @@ function SpinnerLoader({
   const children = childrenProp === undefined ? t('chatLoader.generating') : childrenProp;
   return (
     <span
-      className={`inline-flex items-center gap-8 text-secondary ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
+      className={`inline-flex max-w-full items-center gap-8 text-secondary ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
     >
       <Spinner
         size={size === 'sm' ? 'sm' : 'md'}
         aria-label={label ?? (typeof children === 'string' ? children : t('common.loading'))}
       />
-      {children}
+      <span className="min-w-0 break-words">{children}</span>
     </span>
   );
 }
@@ -87,12 +87,12 @@ function SkeletonLoader({ size = 'md', className = '', 'aria-label': labelProp }
   return (
     <div role="status" aria-label={label} className={`flex items-start ${sm ? 'gap-8' : 'gap-12'} ${className}`}>
       <Skeleton shape="circle" className={sm ? 'size-24' : 'size-32'} />
-      <div className={`flex flex-col ${sm ? 'gap-6 pt-4' : 'gap-8 pt-6'}`}>
+      <div className={`flex min-w-0 flex-col ${sm ? 'gap-6 pt-4' : 'gap-8 pt-6'}`}>
         {[280, 240, 160].map((w) => (
           <Skeleton
             key={w}
             shape="text"
-            className={sm ? 'h-8' : 'h-12'}
+            className={`max-w-full ${sm ? 'h-8' : 'h-12'}`}
             style={{ width: sm ? w * 0.75 : w } as CSSProperties}
           />
         ))}

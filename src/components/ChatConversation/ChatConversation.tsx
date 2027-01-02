@@ -88,7 +88,7 @@ export function ChatConversation({
         >
           <div
             ref={content}
-            className={`mx-auto flex min-h-full w-full max-w-[760px] flex-col gap-32 px-40 py-24 max-sm:px-16 ${isEmpty ? 'justify-center' : ''}`}
+            className={`mx-auto flex min-h-full w-full max-w-[760px] flex-col gap-32 px-40 py-24 break-words max-sm:px-16 ${isEmpty ? 'justify-center' : ''}`}
           >
             {isEmpty ? (
               empty
