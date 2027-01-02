@@ -9,7 +9,9 @@ import {
   PreviewTrigger,
 } from 'react-aria-components';
 import { useMessages } from '../LocaleProvider/useMessages';
+import { useCitedSource, useHasCited } from '../InlineCitation/citations';
 import { PopoverSurface } from '../Popover/Popover';
+import { cx } from '../../utils/cx';
 
 export type ChatSourceType = 'url' | 'document';
 
@@ -87,6 +89,9 @@ function Preview({
 const chip =
   'hit-area inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-source-container) bg-fill-secondary px-8 py-4 text-c2 text-secondary no-underline outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring';
 
+/** Its `InlineCitation` is pointed at. */
+const cited = 'bg-accent-muted! text-primary! forced-mark';
+
 /** Inline citation chip for a URL or a document, with a preview card on hover and focus. */
 function ChatSourceRoot({
   sourceType = 'url',
@@ -99,13 +104,16 @@ function ChatSourceRoot({
   className = '',
 }: ChatSourceProps) {
   const t = useMessages();
+  const { isCited, sourceProps } = useCitedSource(href);
   const link = (
     <AriaLink
+      {...sourceProps}
+      data-highlighted={isCited || undefined}
       href={href}
       aria-label={t('chatSource.label', { title })}
       target={href ? '_blank' : undefined}
       rel={href ? 'noreferrer' : undefined}
-      className={`${chip} ${className}`}
+      className={cx(chip, isCited && cited, className)}
     >
       <Icon sourceType={sourceType} title={title} faviconUrl={faviconUrl} />
       <span className="truncate">{title}</span>
@@ -154,6 +162,7 @@ export function ChatSources({
   className = '',
 }: ChatSourcesProps) {
   const t = useMessages();
+  const isCited = useHasCited(sources.map((s) => s.href));
   const text = label ?? t(trigger === 'label' ? 'chatSource.used' : 'chatSource.count', { count: sources.length });
   return (
     <Disclosure
@@ -165,7 +174,10 @@ export function ChatSources({
       <Heading level={3} className="m-0">
         <AriaButton
           slot="trigger"
-          className="hit-area inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-fill-secondary py-4 pr-8 pl-8 text-left text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none"
+          className={cx(
+            isCited && 'group-not-data-expanded:bg-accent-muted! group-not-data-expanded:text-primary!',
+            'hit-area inline-flex max-w-full cursor-default items-center gap-4 rounded-(--shape-chat-sources-trigger) bg-fill-secondary py-4 pr-8 pl-8 text-left text-c2 text-secondary outline-none transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard data-hovered:state-hover data-pressed:state-pressed data-focus-visible:focus-ring motion-reduce:transition-none',
+          )}
         >
           {trigger === 'favicons' && (
             <span aria-hidden className="flex shrink-0">

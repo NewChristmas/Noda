@@ -665,6 +665,7 @@ export {
   type InlineCitationProps,
   type InlineCitationSource,
 } from './components/InlineCitation/InlineCitation';
+export { InlineCitationGroup, type InlineCitationGroupProps } from './components/InlineCitation/citations';
 export {
   ModelSelector,
   type ModelSelectorProps,
