@@ -31,6 +31,7 @@ import {
   DateRangeField,
   Disclosure,
   EmptyState,
+  Lanes,
   ListBox,
   ListBoxItem,
   LiveStatus,
@@ -187,6 +188,18 @@ export const Content: Story = {
         request="Publish the comparison?"
         actions={<Button size="sm">Publish</Button>}
         className="mb-160"
+      />
+      <Lanes
+        aria-label="Market report"
+        timeZone="UTC"
+        now={Date.UTC(2027, 0, 4, 10, 40)}
+        lanes={[
+          {
+            id: 'prices',
+            name: 'Price finder',
+            items: [{ id: 'pages', label: 'Opening 12 pricing pages', start: Date.UTC(2027, 0, 4, 10) }],
+          },
+        ]}
       />
       <StatusStrip
         label="Payments"

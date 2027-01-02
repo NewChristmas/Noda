@@ -707,6 +707,15 @@ export {
   type LiveStatusPlacement,
   type LiveStatusAlign,
 } from './components/LiveStatus/LiveStatus';
+export {
+  Lanes,
+  type LanesProps,
+  type Lane,
+  type LanesItem,
+  type LanesHandoff,
+  type LanesStatus,
+  type LanesTime,
+} from './components/Lanes/Lanes';
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export {
   TestResults,

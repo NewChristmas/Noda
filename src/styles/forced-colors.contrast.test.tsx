@@ -7,6 +7,7 @@ import * as calendar from '../components/Calendar/Calendar.stories';
 import * as dateStrip from '../components/DateStrip/DateStrip.stories';
 import * as checkbox from '../components/Checkbox/Checkbox.stories';
 import * as chip from '../components/Chip/Chip.stories';
+import * as lanes from '../components/Lanes/Lanes.stories';
 import * as listView from '../components/ListView/ListView.stories';
 import * as menu from '../components/Menu/Menu.stories';
 import * as pagination from '../components/Pagination/Pagination.stories';
@@ -198,6 +199,7 @@ describe('keyboard focus is a 2 px outline', () => {
     ['day of a strip', dateStrip, 'Playground'],
     ['pill of the current step', liveStatus, 'Playground'],
     ['bars over time', statusStrip, 'Playground'],
+    ['work on a time axis', lanes, 'Playground'],
     ['list row', listView, 'Playground'],
   ];
   /** Elements with a focus outline. */

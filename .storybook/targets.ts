@@ -18,6 +18,8 @@ const exceptions = [
   '[class*="shape-carousel-dot-container"]',
   // The height of an event is its duration, and its neighbours start where it ends.
   '[class*="shape-agenda-event"]',
+  // The same for work on a time axis: its width is its duration, and the arrow keys go through all of it.
+  '[data-lanes-item]',
   // Events in the month grid are 20 px high and 2 px apart: a day opens in the Day view, where they are larger.
   '[class*="shape-agenda-month-event"]',
   // Stacked carets of a number field: the value can be typed into the field itself.
