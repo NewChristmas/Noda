@@ -67,8 +67,11 @@ export function ChatConversation({
     if (stick.current) toBottom();
     const ro = new ResizeObserver(() => stick.current && toBottom());
     if (content.current) ro.observe(content.current);
+    // A composer that grows takes room from the viewport.
+    const viewport = scroller();
+    if (viewport) ro.observe(viewport);
     return () => ro.disconnect();
-  }, [toBottom, isEmpty]);
+  }, [toBottom, scroller, isEmpty]);
 
   const visible = (showScrollButton ?? away) && !isEmpty;
   return (

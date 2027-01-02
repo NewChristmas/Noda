@@ -1,24 +1,20 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import {
   ArrowClockwise,
-  ChartBar,
   ChatCircle,
   Check,
   CheckCircle,
   CircleNotch,
-  EnvelopeSimple,
   Eye,
   Hand,
-  MagnifyingGlass,
   Pause,
-  PencilSimple,
   Play,
   Plus,
   WarningCircle,
 } from 'lucevias';
 import { ActivityFeed, ActivityFeedItem } from '../../components/ActivityFeed/ActivityFeed';
 import { AgentCard, AgentCardStep, type AgentCardStatus } from '../../components/AgentCard/AgentCard';
-import { Avatar, type AvatarColor } from '../../components/Avatar/Avatar';
+import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { CloseButton } from '../../components/CloseButton/CloseButton';
@@ -35,15 +31,7 @@ import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { Select } from '../../components/Select/Select';
 import { TextArea } from '../../components/TextArea/TextArea';
 import { toast, ToastRegion } from '../../components/Toast/Toast';
-import { AgentsFrame, usd } from './parts';
-
-type Agent = 'Researcher' | 'Analyst' | 'Writer' | 'Mail assistant';
-const agents: Record<Agent, { icon: ReactNode; color: AvatarColor }> = {
-  Researcher: { icon: <MagnifyingGlass />, color: 'blue' },
-  Analyst: { icon: <ChartBar />, color: 'teal' },
-  Writer: { icon: <PencilSimple />, color: 'purple' },
-  'Mail assistant': { icon: <EnvelopeSimple />, color: 'orange' },
-};
+import { afterDialog, agents, AgentsFrame, usd, type Agent } from './parts';
 
 type Place = 'you' | 'working' | 'done';
 const places: { id: Place; title: string; color: KanbanColor; empty: string }[] = [
@@ -224,12 +212,7 @@ export function AgentTasks({ tasks: initial = start }: { tasks?: Task[] }) {
     const id = follow.current;
     if (isOpen || !id) return;
     follow.current = undefined;
-    const timer = setInterval(() => {
-      if (document.querySelector('[role=dialog]')) return;
-      clearInterval(timer);
-      list.current?.querySelector<HTMLElement>(`[role=row][data-key="${id}"]`)?.focus();
-    }, 50);
-    return () => clearInterval(timer);
+    return afterDialog(() => list.current?.querySelector<HTMLElement>(`[role=row][data-key="${id}"]`)?.focus());
   }, [isOpen]);
 
   const open = (id: string) => {

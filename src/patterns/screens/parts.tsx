@@ -3,13 +3,17 @@ import {
   ArrowsLeftRight,
   CaretLeft,
   CaretRight,
+  ChartBar,
   CreditCard,
+  EnvelopeSimple,
   Eye,
   EyeSlash,
   Folder,
   GearSix,
   House,
   Kanban,
+  MagnifyingGlass,
+  PencilSimple,
   Question,
   Robot,
   User,
@@ -114,6 +118,24 @@ export function AppFrame({ children }: { children?: ReactNode }) {
       </AppLayout>
     </div>
   );
+}
+
+export type Agent = 'Researcher' | 'Analyst' | 'Writer' | 'Mail assistant';
+export const agents: Record<Agent, { icon: ReactNode; color: AvatarColor }> = {
+  Researcher: { icon: <MagnifyingGlass />, color: 'blue' },
+  Analyst: { icon: <ChartBar />, color: 'teal' },
+  Writer: { icon: <PencilSimple />, color: 'purple' },
+  'Mail assistant': { icon: <EnvelopeSimple />, color: 'orange' },
+};
+
+/** Runs once no dialog is on the page: until then it holds the focus. For a button that is gone when its dialog closes. */
+export function afterDialog(run: () => void) {
+  const timer = setInterval(() => {
+    if (document.querySelector('[role=dialog]')) return;
+    clearInterval(timer);
+    run();
+  }, 50);
+  return () => clearInterval(timer);
 }
 
 /** An app where agents do the work. `waiting` tasks need the person, so the number is in sight from every section. */
