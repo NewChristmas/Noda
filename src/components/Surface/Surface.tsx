@@ -21,7 +21,7 @@ export function Surface({ variant = 'default', as: Tag = 'div', className = '', 
       // Quiet controls inside keep apart from the fill (see `data-surface` in noda.css). `outline` shows what is under it.
       data-surface={variant === 'outline' ? undefined : variant === 'default' ? 'primary' : variant}
       {...props}
-      className={`rounded-(--shape-surface-container) p-16 ${variants[variant]} ${className}`}
+      className={`rounded-(--shape-surface-container) p-16 break-words ${variants[variant]} ${className}`}
     />
   );
 }

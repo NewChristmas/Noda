@@ -6,9 +6,9 @@ export type GlowFrameIntensity = 'sm' | 'md' | 'lg';
 export interface GlowFrameProps extends HTMLAttributes<HTMLDivElement> {
   /** Shows the glow; it fades in and out. Use it for "AI is working" or "listening". */
   active?: boolean;
-  /** How far the light reaches into the box: 12, 24 or 40 px. Default `md`. */
+  /** How far the light reaches into the box: 12, 24 or 40 px, and at most a quarter of its shorter side. Default `md`. */
   intensity?: GlowFrameIntensity;
-  /** Width of the bright edge in px. Default 2. */
+  /** Width of the edge in px: bright outside, it fades inwards. Default 2. */
   width?: number;
   children?: ReactNode;
 }
@@ -16,10 +16,8 @@ export interface GlowFrameProps extends HTMLAttributes<HTMLDivElement> {
 const depth: Record<GlowFrameIntensity, number> = { sm: 12, md: 24, lg: 40 };
 
 /** One soft band of colour along the edge: a masked ring inside a blurred wrapper, so the blur is never cut by the mask. */
-const Band = ({ className }: { className: string }) => (
-  <div className={`noda-glow-band ${className}`}>
-    <span />
-  </div>
+const Band = ({ className, children = <span /> }: { className: string; children?: ReactNode }) => (
+  <div className={`noda-glow-band ${className}`}>{children}</div>
 );
 
 /**
@@ -38,7 +36,7 @@ export function GlowFrame({
   ...props
 }: GlowFrameProps) {
   return (
-    <div {...props} className={`relative ${className ?? ''}`} style={style}>
+    <div {...props} className={`relative break-words ${className ?? ''}`} style={style}>
       {children}
       <div
         aria-hidden
@@ -51,7 +49,11 @@ export function GlowFrame({
           <Band className="noda-glow-wash" />
           <Band className="noda-glow-light" />
         </div>
-        <Band className="noda-glow-edge" />
+        <Band className="noda-glow-edge">
+          {[4, 3, 2, 1].map((ring) => (
+            <span key={ring} style={{ '--ring': ring } as CSSProperties} />
+          ))}
+        </Band>
       </div>
     </div>
   );

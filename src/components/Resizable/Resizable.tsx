@@ -15,6 +15,7 @@ import {
 import { DotsSixVertical } from 'lucevias';
 import { useMessages } from '../LocaleProvider/useMessages';
 import { isPart } from '../../utils/isPart';
+import { useScrollStop } from '../../utils/useScrollStop';
 
 export type ResizableOrientation = 'horizontal' | 'vertical';
 export type ResizableHandleType = 'line' | 'drag' | 'pill' | 'handle';
@@ -210,14 +211,18 @@ export function ResizablePanel({
   const g = useContext(Ctx)!;
   const i = useContext(Idx);
   const isCollapsed = g.collapsed[i];
+  const ref = useRef<HTMLDivElement>(null);
+  const tabIndex = useScrollStop(ref);
   const style: CSSProperties = isCollapsed ? { flex: `0 0 ${collapsedSize}px` } : { flex: `${g.sizes[i]} 1 0%` };
   return (
     <div
+      ref={ref}
+      tabIndex={tabIndex}
       role={label ? 'region' : undefined}
       aria-label={label}
       data-collapsed={isCollapsed || undefined}
       style={style}
-      className={`min-h-0 min-w-0 overflow-auto ${surfaces[surface]} ${className}`}
+      className={`min-h-0 min-w-0 overflow-auto outline-none focus-visible:focus-ring-inset ${surfaces[surface]} ${className}`}
     >
       {typeof children === 'function' ? children({ isCollapsed, size: g.sizes[i] }) : children}
     </div>
