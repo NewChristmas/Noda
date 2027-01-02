@@ -461,6 +461,8 @@ export {
   type ActivityFeedSize,
   type ActivityFeedColor,
 } from './components/ActivityFeed/ActivityFeed';
+export { ActivityFeedUndo, type ActivityFeedUndoProps } from './components/ActivityFeed/ActivityFeedUndo';
+export type { ActivityFeedChange } from './components/ActivityFeed/ActivityFeedChanges';
 export {
   Kanban,
   type KanbanProps,
@@ -656,6 +658,7 @@ export {
   type ContextUsage,
   type ContextTriggerProps,
   type ContextContentProps,
+  type ContextPart,
 } from './components/Context/Context';
 export {
   InlineCitation,
@@ -696,6 +699,14 @@ export {
   type AgentTreePerson,
   type AgentTreeLayout,
 } from './components/AgentTree/AgentTree';
+export {
+  LiveStatus,
+  type LiveStatusProps,
+  type LiveStatusStep,
+  type LiveStatusStatus,
+  type LiveStatusPlacement,
+  type LiveStatusAlign,
+} from './components/LiveStatus/LiveStatus';
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export {
   TestResults,

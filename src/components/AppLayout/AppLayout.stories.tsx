@@ -279,6 +279,8 @@ export const MenuOpenInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open menu' }));
-    await expect(within(await opened('dialog', 'Main menu')).getByRole('navigation')).toBeVisible();
+    const menu = within(await opened('dialog', 'Main menu'));
+    // Safari on a busy machine can still be at the first, transparent frame of the drawer.
+    await waitFor(() => expect(menu.getByRole('navigation')).toBeVisible());
   },
 };

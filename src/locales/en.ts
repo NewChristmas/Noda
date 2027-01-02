@@ -52,6 +52,17 @@ export const en = {
   'actionBar.clear': 'Clear selection',
   'actionBar.label': 'Bulk actions',
 
+  'activityFeed.after': 'After:',
+  'activityFeed.alsoUndone': 'Will also be undone',
+  'activityFeed.before': 'Before:',
+  'activityFeed.changes': 'Changes',
+  'activityFeed.empty': 'Empty',
+  'activityFeed.notUndone': 'Can’t be undone',
+  'activityFeed.redo': 'Redo',
+  'activityFeed.undo': 'Undo',
+  'activityFeed.undoCount': { one: 'Undo {count} action', other: 'Undo {count} actions' },
+  'activityFeed.undone': 'Undone',
+  'activityFeed.undoTitle': 'Undo this action?',
   'activityFeed.unread': 'unread',
 
   'agentCard.complete': 'Done',
@@ -210,9 +221,12 @@ export const en = {
   'confirmation.ownAnswer': 'Something else',
 
   'context.cache': 'Cache',
+  'context.compact': 'Compact',
+  'context.compactAt': 'Compacts at {tokens}',
   'context.input': 'Input',
   'context.label': 'Context',
   'context.model': 'Model',
+  'context.other': 'Other',
   'context.output': 'Output',
   'context.reasoning': 'Reasoning',
   'context.trigger': '{percent}% context',
@@ -341,6 +355,10 @@ export const en = {
   'listView.pinned': 'Pinned',
   'listView.unpin': 'Unpin {row}',
   'listView.unpinned': 'Unpinned',
+
+  'liveStatus.earlier': { one: '{count} earlier step', other: '{count} earlier steps' },
+  'liveStatus.resume': 'Resume',
+  'liveStatus.stop': 'Stop',
 
   'map.bearing': 'Reset bearing to north',
   'map.dataFrom': 'Data from',

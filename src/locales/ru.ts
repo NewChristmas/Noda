@@ -49,6 +49,22 @@ export const ru: Messages = {
   'actionBar.clear': 'Снять выделение',
   'actionBar.label': 'Действия с выбранными',
 
+  'activityFeed.after': 'Стало:',
+  'activityFeed.alsoUndone': 'Отменится и это',
+  'activityFeed.before': 'Было:',
+  'activityFeed.changes': 'Изменения',
+  'activityFeed.empty': 'Пусто',
+  'activityFeed.notUndone': 'Отменить нельзя',
+  'activityFeed.redo': 'Вернуть',
+  'activityFeed.undo': 'Отменить',
+  'activityFeed.undoCount': {
+    one: 'Отменить {count} действие',
+    few: 'Отменить {count} действия',
+    many: 'Отменить {count} действий',
+    other: 'Отменить {count} действия',
+  },
+  'activityFeed.undone': 'Отменено',
+  'activityFeed.undoTitle': 'Отменить это действие?',
   'activityFeed.unread': 'не прочитано',
 
   'agentCard.complete': 'Готово',
@@ -257,9 +273,12 @@ export const ru: Messages = {
   'confirmation.ownAnswer': 'Другой ответ',
 
   'context.cache': 'Кэш',
+  'context.compact': 'Сжать',
+  'context.compactAt': 'Сжатие на {tokens}',
   'context.input': 'Ввод',
   'context.label': 'Контекст',
   'context.model': 'Модель',
+  'context.other': 'Другое',
   'context.output': 'Вывод',
   'context.reasoning': 'Рассуждения',
   'context.trigger': 'Контекст: {percent}%',
@@ -408,6 +427,15 @@ export const ru: Messages = {
   'listView.pinned': 'Закреплено',
   'listView.unpin': 'Открепить {row}',
   'listView.unpinned': 'Откреплено',
+
+  'liveStatus.earlier': {
+    one: 'Раньше: {count} шаг',
+    few: 'Раньше: {count} шага',
+    many: 'Раньше: {count} шагов',
+    other: 'Раньше: {count} шага',
+  },
+  'liveStatus.resume': 'Продолжить',
+  'liveStatus.stop': 'Остановить',
 
   'map.bearing': 'Повернуть карту на север',
   'map.dataFrom': 'Данные:',

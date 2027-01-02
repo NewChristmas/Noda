@@ -1,7 +1,8 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import type { PreviewTriggerProps } from 'react-aria-components';
+import { OverlayTriggerStateContext, type PreviewTriggerProps } from 'react-aria-components';
 import { useAppLocale, useMessages } from '../LocaleProvider/useMessages';
 import { Button, type ButtonProps } from '../Button/Button';
+import { DistributionBar } from '../DistributionBar/DistributionBar';
 import { HoverCard } from '../HoverCard/HoverCard';
 import { PopoverSurface, type PopoverSurfaceProps } from '../Popover/Popover';
 import { Progress } from '../Progress/Progress';
@@ -14,11 +15,15 @@ export interface ContextUsage {
   cachedInputTokens?: number;
 }
 
-interface ContextValue {
-  usedTokens: number;
-  maxTokens: number;
-  usage?: ContextUsage;
-  modelId?: string;
+export interface ContextPart {
+  /** What takes the room: “Instructions”, “Files”. */
+  name: string;
+  tokens: number;
+  /** CSS color. Default: the chart color of its place in `parts`, six in all. */
+  color?: string;
+}
+
+interface ContextValue extends Omit<ContextProps, 'children'> {
   percent: number;
 }
 const Ctx = createContext<ContextValue | null>(null);
@@ -41,7 +46,15 @@ export interface ContextProps extends Omit<PreviewTriggerProps, 'children'> {
   usedTokens: number;
   /** The model's context window. */
   maxTokens: number;
-  /** Breakdown shown by `ContextContentBody`. */
+  /** What the context is made of, largest first: the bar splits into the parts and a list under it gives their sizes. Up to 6. Used tokens that no part explains become “Other”. */
+  parts?: ContextPart[];
+  /** Tokens at which the conversation is compacted by itself: a mark on the bar and a line of text. */
+  compactAt?: number;
+  /** Adds the “Compact” button. */
+  onCompact?: () => void;
+  /** The conversation is being compacted: the button shows a spinner and can't be pressed. */
+  isCompacting?: boolean;
+  /** Token counts of the last answer, shown by `ContextContentBody`. */
   usage?: ContextUsage;
   /** Shown by `ContextContentFooter`. */
   modelId?: string;
@@ -49,10 +62,14 @@ export interface ContextProps extends Omit<PreviewTriggerProps, 'children'> {
   children: ReactNode;
 }
 
-/** How much of the model's context window the conversation has used: a Hover Card with a Progress bar. */
+/** How much of the model's context window the conversation has used and what fills it: a Hover Card with a bar. */
 export function Context({
   usedTokens,
   maxTokens,
+  parts,
+  compactAt,
+  onCompact,
+  isCompacting,
   usage,
   modelId,
   children,
@@ -62,7 +79,7 @@ export function Context({
 }: ContextProps) {
   const percent = maxTokens > 0 ? Math.min(100, Math.round((usedTokens / maxTokens) * 100)) : 0;
   return (
-    <Ctx.Provider value={{ usedTokens, maxTokens, usage, modelId, percent }}>
+    <Ctx.Provider value={{ usedTokens, maxTokens, parts, compactAt, onCompact, isCompacting, usage, modelId, percent }}>
       <HoverCard {...props} delay={delay} closeDelay={closeDelay}>
         {children}
       </HoverCard>
@@ -75,12 +92,21 @@ export interface ContextTriggerProps extends Omit<ButtonProps, 'size'> {
   children?: ReactNode;
 }
 
-/** Figma "Trigger": Button ghost or outline, size sm. */
-export function ContextTrigger({ variant = 'outline', children, ...props }: ContextTriggerProps) {
+/** Figma "Trigger": Button ghost or outline, size sm. A tap opens the card, as there is no hover on a touch screen. */
+export function ContextTrigger({ variant = 'outline', children, onPress, ...props }: ContextTriggerProps) {
   const t = useMessages();
   const { percent } = useCtx();
+  const card = useContext(OverlayTriggerStateContext);
   return (
-    <Button {...props} size="sm" variant={variant}>
+    <Button
+      {...props}
+      size="sm"
+      variant={variant}
+      onPress={(e) => {
+        onPress?.(e);
+        if (e.pointerType === 'touch' || e.pointerType === 'virtual') card?.open();
+      }}
+    >
       {children ?? t('context.trigger', { percent })}
     </Button>
   );
@@ -91,10 +117,49 @@ export interface ContextContentProps extends Omit<PopoverSurfaceProps, 'children
   children?: ReactNode;
 }
 
-/** Figma "Content": 256 wide, padding 16, 4 below the trigger. Starts with the header (title, used / limit, progress). */
+/** The bar with the parts and their list, or one value without `parts`; the mark of `compactAt` is on the bar. */
+function ContextBar() {
+  const t = useMessages();
+  const fmt = useCompact();
+  const { usedTokens, maxTokens, percent, parts, compactAt } = useCtx();
+  const value = t('context.usedValue', { percent });
+  const known = parts?.reduce((sum, { tokens }) => sum + Math.max(0, tokens), 0) ?? 0;
+  const mark = compactAt && maxTokens > 0 ? (compactAt / Math.max(maxTokens, known)) * 100 : 0;
+  return (
+    <div className="relative">
+      {parts ? (
+        <DistributionBar
+          aria-label={value}
+          size="sm"
+          maxValue={maxTokens}
+          valueFormatter={fmt}
+          data={[
+            ...parts.map(({ tokens, ...part }) => ({ ...part, value: tokens })),
+            ...(usedTokens > known
+              ? [{ name: t('context.other'), value: usedTokens - known, color: 'var(--text-color-tertiary)' }]
+              : []),
+          ]}
+        />
+      ) : (
+        <Progress value={percent} aria-label={t('context.used')} valueLabel={value} />
+      )}
+      {mark > 0 && mark < 100 && (
+        <span
+          aria-hidden
+          data-context-mark
+          // The ring cuts the mark out of the bar, so it shows on every color.
+          className="forced-mark absolute -top-4 h-16 w-2 -translate-x-1/2 rounded-full bg-accent ring-2 ring-(--background-color-overlay)"
+          style={{ insetInlineStart: `${mark}%` }}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Figma "Content": 256 wide, padding 16, 4 below the trigger. Starts with the header (title, used / limit, bar), then the parts and compaction. */
 export function ContextContent({ children, placement = 'bottom', className, ...props }: ContextContentProps) {
   const t = useMessages();
-  const { usedTokens, maxTokens, percent } = useCtx();
+  const { usedTokens, maxTokens, compactAt, onCompact, isCompacting } = useCtx();
   const fmt = useCompact();
   return (
     <PopoverSurface
@@ -115,8 +180,25 @@ export function ContextContent({ children, placement = 'bottom', className, ...p
               {fmt(usedTokens)} / {fmt(maxTokens)}
             </span>
           </div>
-          <Progress value={percent} aria-label={t('context.used')} valueLabel={t('context.usedValue', { percent })} />
+          <ContextBar />
         </div>
+        {(compactAt != null || onCompact) && (
+          <div className="flex flex-wrap items-center justify-between gap-8 text-p2 text-secondary">
+            {compactAt != null && <span>{t('context.compactAt', { tokens: fmt(compactAt) })}</span>}
+            {onCompact && (
+              <Button
+                size="sm"
+                variant="secondary"
+                className="ms-auto"
+                isPending={isCompacting}
+                isDisabled={usedTokens <= 0}
+                onPress={onCompact}
+              >
+                {t('context.compact')}
+              </Button>
+            )}
+          </div>
+        )}
         {children}
       </div>
     </PopoverSurface>
@@ -159,7 +241,7 @@ export function ContextContentFooter({ children }: { children?: ReactNode }) {
       {children ?? (
         <>
           <span className="text-secondary">{t('context.model')}</span>
-          <span className="text-primary">{modelId}</span>
+          <span className="min-w-0 text-end wrap-break-word text-primary">{modelId}</span>
         </>
       )}
     </div>
