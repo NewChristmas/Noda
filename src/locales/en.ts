@@ -339,6 +339,10 @@ export const en = {
   'listView.unpin': 'Unpin {row}',
   'listView.unpinned': 'Unpinned',
 
+  'liveStatus.earlier': { one: '{count} earlier step', other: '{count} earlier steps' },
+  'liveStatus.resume': 'Resume',
+  'liveStatus.stop': 'Stop',
+
   'map.bearing': 'Reset bearing to north',
   'map.dataFrom': 'Data from',
   'map.enterFullscreen': 'Enter fullscreen',

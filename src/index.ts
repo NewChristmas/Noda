@@ -682,6 +682,14 @@ export {
   type AgentTreePerson,
   type AgentTreeLayout,
 } from './components/AgentTree/AgentTree';
+export {
+  LiveStatus,
+  type LiveStatusProps,
+  type LiveStatusStep,
+  type LiveStatusStatus,
+  type LiveStatusPlacement,
+  type LiveStatusAlign,
+} from './components/LiveStatus/LiveStatus';
 export { Subagent, type SubagentProps } from './components/Subagent/Subagent';
 export {
   TestResults,

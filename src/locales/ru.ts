@@ -406,6 +406,15 @@ export const ru: Messages = {
   'listView.unpin': 'Открепить {row}',
   'listView.unpinned': 'Откреплено',
 
+  'liveStatus.earlier': {
+    one: 'Раньше: {count} шаг',
+    few: 'Раньше: {count} шага',
+    many: 'Раньше: {count} шагов',
+    other: 'Раньше: {count} шага',
+  },
+  'liveStatus.resume': 'Продолжить',
+  'liveStatus.stop': 'Остановить',
+
   'map.bearing': 'Повернуть карту на север',
   'map.dataFrom': 'Данные:',
   'map.enterFullscreen': 'Развернуть на весь экран',
