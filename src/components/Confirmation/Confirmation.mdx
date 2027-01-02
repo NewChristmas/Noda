@@ -2,6 +2,7 @@ import { Meta, Controls } from '@storybook/addon-docs/blocks';
 import { Anatomy, ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable, TouchTarget } from '../../../.storybook/blocks';
 import * as Stories from './Confirmation.stories';
 import { Terminal } from 'lucevias';
+import { ConfirmationOption, ConfirmationOptions, ConfirmationOwnAnswer } from './ConfirmationOptions';
 import { Confirmation, ConfirmationAction, ConfirmationActions, ConfirmationContent, ConfirmationDescription, ConfirmationIcon, ConfirmationRequest, ConfirmationTitle } from './Confirmation';
 
 export const Demo = () => (
@@ -20,13 +21,28 @@ export const Demo = () => (
   </Confirmation>
 );
 
+export const QuestionDemo = () => (
+  <Confirmation>
+    <ConfirmationRequest>
+      <ConfirmationContent>
+        <ConfirmationTitle>Which database should the app use?</ConfirmationTitle>
+      </ConfirmationContent>
+      <ConfirmationOptions>
+        <ConfirmationOption value="PostgreSQL">PostgreSQL</ConfirmationOption>
+        <ConfirmationOption value="SQLite">SQLite</ConfirmationOption>
+        <ConfirmationOwnAnswer />
+      </ConfirmationOptions>
+    </ConfirmationRequest>
+  </Confirmation>
+);
+
 <Meta of={Stories} />
 
 <Hero
   title="Confirmation"
-  description="Asks the user to approve an action the assistant wants to take; once answered it collapses to a Trace line."
+  description="Asks the user to approve an action the assistant wants to take; once answered it collapses to a Trace line. It can also ask how long the permission lasts, or ask a question with numbered answers."
   status="stable"
-  updated="December 2026"
+  updated="January 2027"
   of={Stories.Playground}
 />
 
@@ -56,6 +72,10 @@ export const Demo = () => (
   ['Icon', 'icon/primary', '16 px'],
   ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
   ['Description', 'text/secondary', 'Paragraph/P2'],
+  ['Duration', 'text/secondary', 'Inline Select'],
+  ['Answer row', 'bg/secondary', 'Radius of a small List Box item'],
+  ['Answer', 'text/primary', 'Paragraph/P2; its description is P3, text/secondary'],
+  ['Answer number', 'text/secondary', 'Paragraph/P3'],
   ['Answered line', ['text/secondary', 'icon/secondary'], 'Trace line with the request icon: “Ran …” (accepted), “Denied …” (rejected)'],
 ]} />
 
@@ -70,6 +90,8 @@ export const Demo = () => (
   ['Title–description gap', 'spacing/4', ''],
   ['Actions gap', 'spacing/8', ''],
   ['Buttons', '—', 'Button size sm, 32 px'],
+  ['Answer row', '—', 'At least 40 px high, the text starts under the title'],
+  ['Gap between answers', 'spacing/4', ''],
 ]} />
 
 </Section>
@@ -82,9 +104,22 @@ export const Demo = () => (
 
 </Section>
 
+<Section title="How long the permission lasts" description="`ConfirmationDuration` stands under the description and only sets the time: Deny and Approve still decide.">
+
+<Frame of={Stories.Duration} caption="Once, for 1 hour, always" />
+<Frame of={Stories.OwnDurations} caption="Your own times" />
+
+</Section>
+
+<Section title="Question with answers" description="`ConfirmationOptions` numbers its `ConfirmationOption`s. One press is the whole answer. `ConfirmationOwnAnswer` at the end takes any other text.">
+
+<Frame of={Stories.Question} caption="Question" />
+
+</Section>
+
 <Section title="Props" description="Figma State → `state`.">
 
-Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `ConfirmationIcon`, `ConfirmationContent`, `ConfirmationTitle`, `ConfirmationDescription`, `ConfirmationActions`, `ConfirmationAction`.
+Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `ConfirmationIcon`, `ConfirmationContent`, `ConfirmationTitle`, `ConfirmationDescription`, `ConfirmationDuration`, `ConfirmationOptions`, `ConfirmationOption`, `ConfirmationOwnAnswer`, `ConfirmationActions`, `ConfirmationAction`.
 
 <Controls of={Stories.Playground} />
 
@@ -102,15 +137,35 @@ Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `C
 
 </Section>
 
+<Section title="How long" description="A permission that outlives this action.">
+
+- Start with the shortest time. Never preselect “Always”.
+- Leave the choice out for payments, deletions and messages to other people, or offer “once” only.
+- Say in the `description` of the answered line how long the permission lasts, and give a place where it can be taken back.
+- The component doesn’t count the hour: the app ends the permission.
+
+</Section>
+
+<Section title="Questions" description="When the assistant can’t go on without a choice.">
+
+- Give two to four answers, the recommended one first. Nine is the most the number keys can reach.
+- Describe what follows from an answer, not what it is called.
+- One press sends the answer. If several can be right, or the answer can’t be changed, use [Checkbox](?path=/docs/forms-checkbox--docs) or [Radio Button](?path=/docs/forms-radio-button--docs) with a button.
+- If the question can wait, add Skip in `ConfirmationActions`.
+
+</Section>
+
 </DocTab>
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Keyboard" description="Actions are buttons.">
+<Section title="Keyboard" description="Actions and answers are buttons.">
 
 <KeyTable rows={[
-  ['Tab', 'Moves between Deny and Approve'],
-  ['Enter / Space', 'Presses the focused action'],
+  ['Tab', 'Moves between the duration, the answers and the actions'],
+  ['Enter / Space', 'Presses the focused action or answer, opens the durations'],
+  ['1 to 9', 'Gives the answer with this number while the focus is in the card; for your own answer moves to the field'],
+  ['Enter in the field', 'Sends your own answer'],
 ]} />
 
 </Section>
@@ -118,13 +173,17 @@ Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `C
 <Section title="Screen readers" description="Changes are announced.">
 
 - The container is a polite live region: the answered line is announced when the state changes.
+- If the focus was in the card, it stays on the answered line, so Tab goes on from the same place.
+- The title names the list of answers. Each answer tells its key with `aria-keyshortcuts`.
 - Name actions by what they do (“Approve npm install”) when several requests are on screen.
 
 </Section>
 
-<Section title="Touch target" description="Buttons are 32 px tall.">
+<Section title="Touch target" description="Buttons are 32 px tall, answers at least 40 px.">
 
 <TouchTarget size={24}><Demo /></TouchTarget>
+
+<TouchTarget size={24}><QuestionDemo /></TouchTarget>
 
 </Section>
 
@@ -133,6 +192,8 @@ Parts: `ConfirmationRequest`, `ConfirmationAccepted`, `ConfirmationRejected`, `C
 <ContrastPairs pairs={[
   { fg: 'text/primary', bg: 'bg/primary' },
   { fg: 'text/secondary', bg: 'bg/primary' },
+  { fg: 'text/primary', bg: 'bg/secondary' },
+  { fg: 'text/secondary', bg: 'bg/secondary' },
 ]} />
 
 </Section>

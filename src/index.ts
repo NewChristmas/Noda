@@ -615,9 +615,24 @@ export {
   ConfirmationDescription,
   ConfirmationActions,
   ConfirmationAction,
+  type ConfirmationAnsweredProps,
   type ConfirmationProps,
   type ConfirmationState,
 } from './components/Confirmation/Confirmation';
+export {
+  ConfirmationDuration,
+  type ConfirmationDurationOption,
+  type ConfirmationDurationProps,
+  type ConfirmationDurationValue,
+} from './components/Confirmation/ConfirmationDuration';
+export {
+  ConfirmationOption,
+  ConfirmationOptions,
+  ConfirmationOwnAnswer,
+  type ConfirmationOptionProps,
+  type ConfirmationOptionsProps,
+  type ConfirmationOwnAnswerProps,
+} from './components/Confirmation/ConfirmationOptions';
 export {
   Trace,
   TraceLine,

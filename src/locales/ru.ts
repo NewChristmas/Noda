@@ -250,6 +250,12 @@ export const ru: Messages = {
   'command.placeholder': 'Найдите или введите команду',
   'command.search': 'Поиск команд',
 
+  'confirmation.always': 'Разрешать всегда',
+  'confirmation.duration': 'На какой срок разрешить',
+  'confirmation.hour': 'Разрешить на час',
+  'confirmation.once': 'Разрешить один раз',
+  'confirmation.ownAnswer': 'Другой ответ',
+
   'context.cache': 'Кэш',
   'context.input': 'Ввод',
   'context.label': 'Контекст',

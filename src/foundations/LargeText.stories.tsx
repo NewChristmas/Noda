@@ -21,6 +21,9 @@ import {
   ConfirmationActions,
   ConfirmationContent,
   ConfirmationDescription,
+  ConfirmationOption,
+  ConfirmationOptions,
+  ConfirmationOwnAnswer,
   ConfirmationRequest,
   ConfirmationTitle,
   DateField,
@@ -84,6 +87,19 @@ export const Actions: Story = {
             <ConfirmationAction variant="outline">Deny</ConfirmationAction>
             <ConfirmationAction>Approve</ConfirmationAction>
           </ConfirmationActions>
+        </ConfirmationRequest>
+      </Confirmation>
+      <Confirmation>
+        <ConfirmationRequest>
+          <ConfirmationContent>
+            <ConfirmationTitle>Which database should the app use?</ConfirmationTitle>
+          </ConfirmationContent>
+          <ConfirmationOptions>
+            <ConfirmationOption value="sqlite" description="One file, no server">
+              SQLite
+            </ConfirmationOption>
+            <ConfirmationOwnAnswer />
+          </ConfirmationOptions>
         </ConfirmationRequest>
       </Confirmation>
     </LargeText>

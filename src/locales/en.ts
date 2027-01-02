@@ -203,6 +203,12 @@ export const en = {
   'command.placeholder': 'Search or type a command',
   'command.search': 'Search commands',
 
+  'confirmation.always': 'Always allow',
+  'confirmation.duration': 'How long to allow',
+  'confirmation.hour': 'Allow for 1 hour',
+  'confirmation.once': 'Allow once',
+  'confirmation.ownAnswer': 'Something else',
+
   'context.cache': 'Cache',
   'context.input': 'Input',
   'context.label': 'Context',
