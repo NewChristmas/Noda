@@ -188,7 +188,10 @@ export function AccordionItem({
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className={`text-p2 break-words text-secondary ${s.panel}`}>{children}</div>
+        {/* The header of a bordered item is inset by 4 px, so its text is too. */}
+        <div className={`text-p2 break-words text-secondary ${s.panel} ${variant === 'bordered' ? 'mx-4' : ''}`}>
+          {children}
+        </div>
       </DisclosurePanel>
     </Disclosure>
   );

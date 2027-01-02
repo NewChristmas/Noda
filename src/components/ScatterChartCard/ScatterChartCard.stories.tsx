@@ -101,3 +101,17 @@ export const HoverInteraction: Story = {
     await waitFor(() => expect(c.getByText('Revenue per account')).toBeInTheDocument());
   },
 };
+
+/** The bubble with the highest value is drawn whole. */
+export const TopBubbleInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultActive: { series: 2, point: 3 } },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await waitFor(() => {
+      const dot = c.getByRole('img', { name: /Northwind, Scale/ }) as unknown as SVGCircleElement;
+      // Half of the 2 px outline goes outside of the dot. Not from getBoundingClientRect(): Firefox counts the outline in, Chromium doesn't.
+      expect(dot.cy.baseVal.value - dot.r.baseVal.value - 1).toBeGreaterThanOrEqual(0);
+    });
+  },
+};

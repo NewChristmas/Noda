@@ -138,6 +138,8 @@ export function ScatterChartCard({
       ),
     [series, format],
   );
+  // Room for half of the largest dot and its outline: a point with the highest value stands on the edge of the plot.
+  const edge = bubble ? 12 : 8;
   const avg = (s: ScatterSeries) => Math.round(s.points.reduce((a, q) => a + q.y, 0) / (s.points.length || 1));
   const rows = series.flatMap((s) =>
     s.points.map((q) => ({ point: q.name ?? s.name, series: s.name, x: q.x, y: format(q.y) })),
@@ -163,7 +165,7 @@ export function ScatterChartCard({
           />
         }
       >
-        <ScatterChart accessibilityLayer={false} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <ScatterChart accessibilityLayer={false} margin={{ top: edge, right: edge, bottom: 0, left: 0 }}>
           <CartesianGrid {...gridProps} strokeDasharray="4 4" />
           <XAxis {...xAxisProps} type="number" dataKey="x" domain={[0, 'auto']} tickCount={5} tick={axisTick} />
           <YAxis

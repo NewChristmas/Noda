@@ -117,3 +117,22 @@ export const AccordionMultipleInteraction: Story = {
     await expect(second).toHaveAttribute('aria-expanded', 'true');
   },
 };
+
+/** The text of an open item starts under its title in every variant. */
+export const TextUnderTitleInteraction: Story = {
+  ...Variants,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const left = (el: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return Math.round(range.getBoundingClientRect().left);
+    };
+    for (const variant of ['plain', 'bordered', 'card']) {
+      const title = c.getByText(`${titles[0]} (${variant})`);
+      const panel = title.closest('.group')!.querySelector('[role=region] > div')!;
+      await expect(left(panel)).toBe(left(title));
+    }
+  },
+};

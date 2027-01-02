@@ -30,13 +30,14 @@ export function RadialChartCard({
 }: RadialChartCardProps) {
   const t = useMessages();
   const centerLabel = centerLabelProp ?? t('radialChart.ofGoal');
+  const drawn = variant === 'rings' ? data : data.slice(0, 1);
   const shown = tiles ?? data.map((r) => ({ label: r.name, value: `${r.value}%` }));
   return (
     <ChartCard {...card} style={{ width: 448, ...style }}>
       {/* The track is bg/primary: the card surface is bg/secondary. */}
       <RadialChart
         className="justify-center [&_.recharts-radial-bar-background-sector]:fill-(--background-color-primary)"
-        data={variant === 'rings' ? data : data.slice(0, 1)}
+        data={drawn}
         size="lg"
         legend={false}
         gauge={variant === 'gauge'}
@@ -44,7 +45,10 @@ export function RadialChartCard({
         centerLabel={centerLabel}
         label={chartLabel}
       />
-      <ChartCardTiles tiles={shown.map((x, i) => ({ ...x, color: data[i]?.color ?? seriesColor(i) }))} />
+      {/* A tile without a ring, such as the goal, has no mark: its color would not be in the chart. */}
+      <ChartCardTiles
+        tiles={shown.map((x, i) => ({ ...x, color: drawn[i] ? (drawn[i].color ?? seriesColor(i)) : false }))}
+      />
     </ChartCard>
   );
 }
