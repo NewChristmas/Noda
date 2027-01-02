@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { RadialChartCard } from './RadialChartCard';
 
 const rings = [
@@ -57,3 +58,15 @@ export const Playground: Story = {};
 export const Rings: Story = {};
 export const Gauge: Story = { args: { variant: 'gauge', ...goal } };
 export const Solid: Story = { args: { variant: 'solid', ...goal } };
+
+/** Only a tile that has a ring has a mark. */
+export const GoalWithoutMarkInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: Solid.args,
+  play: async ({ canvasElement }) => {
+    const tiles = within(canvasElement);
+    const mark = (label: string) => tiles.getByText(label, { selector: '[role=group] span' }).previousElementSibling;
+    await expect(mark('Visitors')).not.toBeNull();
+    await expect(mark('Goal')).toBeNull();
+  },
+};

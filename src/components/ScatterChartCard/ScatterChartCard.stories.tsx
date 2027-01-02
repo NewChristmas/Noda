@@ -101,3 +101,18 @@ export const HoverInteraction: Story = {
     await waitFor(() => expect(c.getByText('Revenue per account')).toBeInTheDocument());
   },
 };
+
+/** The bubble with the highest value is drawn whole. */
+export const TopBubbleInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultActive: { series: 2, point: 3 } },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await waitFor(() => {
+      const dot = c.getByRole('img', { name: /Northwind, Scale/ }) as unknown as SVGCircleElement;
+      const plot = dot.ownerSVGElement!.getBoundingClientRect();
+      // Half of the 2 px outline goes outside of the dot.
+      expect(dot.getBoundingClientRect().top - 1).toBeGreaterThanOrEqual(plot.top);
+    });
+  },
+};
