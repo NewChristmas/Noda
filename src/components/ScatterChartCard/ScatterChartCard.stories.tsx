@@ -110,9 +110,8 @@ export const TopBubbleInteraction: Story = {
     const c = within(canvasElement);
     await waitFor(() => {
       const dot = c.getByRole('img', { name: /Northwind, Scale/ }) as unknown as SVGCircleElement;
-      const plot = dot.ownerSVGElement!.getBoundingClientRect();
-      // Half of the 2 px outline goes outside of the dot.
-      expect(dot.getBoundingClientRect().top - 1).toBeGreaterThanOrEqual(plot.top);
+      // Half of the 2 px outline goes outside of the dot. Not from getBoundingClientRect(): Firefox counts the outline in, Chromium doesn't.
+      expect(dot.cy.baseVal.value - dot.r.baseVal.value - 1).toBeGreaterThanOrEqual(0);
     });
   },
 };
