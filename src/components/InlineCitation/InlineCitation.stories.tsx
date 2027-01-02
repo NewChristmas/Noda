@@ -131,6 +131,30 @@ export const QuoteOpen: Story = {
   },
 };
 
+/** Test-only: a citation is no higher than a line of text and does not push the lines apart. */
+export const LineHeightInteraction: Story = {
+  ...CitedAnswer,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    for (const p of canvasElement.querySelectorAll('p')) {
+      const line = Number.parseFloat(getComputedStyle(p).lineHeight);
+      await expect(p.getBoundingClientRect().height % line).toBeCloseTo(0, 1);
+      for (const button of p.querySelectorAll('button')) {
+        const box = button.getBoundingClientRect();
+        await expect(box.height).toBeLessThanOrEqual(line);
+        // Inside its own line: the lines start at the top of the paragraph, one after another.
+        const top = (box.top - p.getBoundingClientRect().top) % line;
+        await expect(Math.min(top, line - top)).toBeLessThanOrEqual(1);
+        // The pressable zone is 24 px all the same.
+        const middle = box.top + box.height / 2;
+        for (const y of [middle - 11.5, middle + 11.5]) {
+          await expect(document.elementFromPoint(box.left + box.width / 2, y)).toBe(button);
+        }
+      }
+    }
+  },
+};
+
 const lit = (root: HTMLElement) =>
   [...root.querySelectorAll('[data-highlighted]')].map((el) => el.textContent?.slice(0, 10));
 

@@ -56,7 +56,7 @@ function SourceCard({ source, isFull }: { source: InlineCitationSource; isFull?:
 }
 
 /**
- * A source link inside the sentence it supports: a Button secondary sm with the source's title, description and link in a card.
+ * A source link inside the sentence it supports: a Button secondary as high as a line of text, with the source's title, description and link in a card.
  * Hover or focus previews the card, a press keeps it open with the whole quote. Put the sentence inside to highlight it.
  */
 export function InlineCitation({
@@ -114,7 +114,9 @@ export function InlineCitation({
         <Button
           variant="secondary"
           size="sm"
-          className="-my-6 align-middle"
+          // As high as a line of text, so it neither covers the lines around it nor pushes them apart.
+          data-inline-citation
+          className="relative -top-1 -my-4 h-auto min-h-20 px-8! align-middle text-c2! [--hit-reach-y:4px]"
           onPress={({ target }) => {
             if (isDisabled) return;
             trigger.current = target;

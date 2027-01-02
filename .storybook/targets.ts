@@ -20,6 +20,9 @@ const exceptions = [
   '[class*="shape-agenda-event"]',
   // The same for work on a time axis: its width is its duration, and the arrow keys go through all of it.
   '[data-lanes-item]',
+  // As high as the line of text it stands in, which WCAG allows. Its zone is 24 px, but two of them can stand on neighbouring
+  // lines, 20 px apart. A story of Inline Citation checks the zone.
+  '[data-inline-citation]',
   // Events in the month grid are 20 px high and 2 px apart: a day opens in the Day view, where they are larger.
   '[class*="shape-agenda-month-event"]',
   // Stacked carets of a number field: the value can be typed into the field itself.

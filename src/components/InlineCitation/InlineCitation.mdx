@@ -21,7 +21,7 @@ import { InlineCitation } from './InlineCitation';
 
 <Anatomy
   parts={[
-    { part: 'button', name: 'Trigger', text: 'Button secondary, size sm, the hostname.', side: 'top' },
+    { part: 'button', name: 'Trigger', text: 'Button secondary, 20 px high, the hostname.', side: 'top' },
   ]}
 >
   <InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Linking and Navigating', description: 'How the App Router streams a route to the browser.' }} />
@@ -45,6 +45,8 @@ import { InlineCitation } from './InlineCitation';
 <Section title="Measurements" description="Card sizes.">
 
 <MeasureTable rows={[
+  ['Trigger height', '—', '20 px, a line of Paragraph/P2; the lines keep their height'],
+  ['Trigger padding', 'spacing/8', 'Left and right; text Caption/C2'],
   ['Width', '—', '256 px'],
   ['Padding', 'spacing/16', 'Card padding'],
   ['Gap', 'spacing/4', 'Between title, description and source'],
@@ -117,7 +119,7 @@ Open → `defaultOpen` (or `isOpen`, `onOpenChange`). Trigger → the Button, la
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Touch target" description="The trigger is a 32 px Button. There is no hover on a touch screen: a tap opens the card with the whole quote.">
+<Section title="Touch target" description="The trigger is 20 px high, so it fits into a line of text. Its pressable zone is at least 24 px. There is no hover on a touch screen: a tap opens the card with the whole quote.">
 
 <TouchTarget size={24}>
   <InlineCitation source={{ url: 'https://nextjs.org/docs', title: 'Docs' }} />
