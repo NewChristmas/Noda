@@ -305,7 +305,7 @@ export const ScrollInteraction: Story = {
     // The browser scrolled to the item, and a scroll closes a tooltip. This one has to come back, next to the item.
     await new Promise((done) => setTimeout(done, 300));
     const box = bar(canvas, /^Writing the brief/).getBoundingClientRect();
-    const tooltip = screen.getByRole('tooltip').getBoundingClientRect();
+    const tooltip = (await screen.findByRole('tooltip')).getBoundingClientRect();
     await expect(tooltip.left).toBeLessThan(box.right);
     await expect(tooltip.right).toBeGreaterThan(box.left);
   },
