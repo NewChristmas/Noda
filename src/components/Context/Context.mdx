@@ -7,17 +7,17 @@ import { Context, ContextContent, ContextTrigger } from './Context';
 
 <Hero
   title="Context"
-  description="How much of the model’s context window the conversation has used: a button that opens a Hover Card with a Progress bar."
+  description="How much of the model’s context window the conversation has used: and what fills it: a button that opens a card with a bar, the parts and their sizes."
   status="stable"
-  updated="December 2026"
-  of={Stories.Open}
+  updated="January 2027"
+  of={Stories.Parts}
 />
 
 <DocTabs>
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Anatomy" description="A trigger and a card with a header and a progress bar.">
+<Section title="Anatomy" description="A trigger and a card with a header, a bar and, with `parts`, their list.">
 
 <Anatomy
   parts={[
@@ -39,7 +39,10 @@ import { Context, ContextContent, ContextTrigger } from './Context';
   ['Title', 'text/primary', 'Paragraph/P2 · Medium'],
   ['Used / limit', 'text/secondary', 'Paragraph/P2, tabular numbers'],
   ['Progress track', 'bg/tertiary', '8 px (Progress default size)'],
-  ['Progress fill', 'bg/accent', ''],
+  ['Progress fill', 'bg/accent', 'Without `parts`'],
+  ['Parts', 'chart/series-1', 'To series-6, by the place in `parts`; “Other” is text/tertiary'],
+  ['Compaction mark', 'bg/accent', 'With a ring of the card color, 2 px'],
+  ['Compaction text', 'text/secondary', 'Paragraph/P2'],
 ]} />
 
 </Section>
@@ -50,14 +53,17 @@ import { Context, ContextContent, ContextTrigger } from './Context';
   ['Width', '—', '256 px'],
   ['Padding', 'spacing/16', '16 px'],
   ['Header gap', 'spacing/12', 'Title row to progress'],
+  ['Compaction mark', '—', '2 × 16 px, over the 8 px bar'],
   ['Offset', '—', '4 px below the trigger, centered'],
 ]} />
 
 </Section>
 
-<Section title="States" description="Open shows the card; closed shows only the trigger. With `usage` and `modelId` the card adds a breakdown and a footer.">
+<Section title="States" description="Open shows the card; closed shows only the trigger. `parts`, `compactAt` and `onCompact` add the list, the mark and the button. With `usage` and `modelId` the card adds a breakdown and a footer.">
 
 <Frame of={Stories.Open} />
+
+<Frame of={Stories.Parts} />
 
 <Frame of={Stories.WithUsage} />
 
@@ -67,7 +73,7 @@ import { Context, ContextContent, ContextTrigger } from './Context';
 
 <Section title="Props" description="Figma properties map to code props.">
 
-Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTrigger` (`variant` outline or ghost). Used and limit → `usedTokens`, `maxTokens`. Breakdown → `usage` with `ContextContentBody`. Model → `modelId` with `ContextContentFooter`.
+Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTrigger` (`variant` outline or ghost). Used and limit → `usedTokens`, `maxTokens`. What fills the window → `parts`. Compaction → `compactAt`, `onCompact`, `isCompacting`. Last answer → `usage` with `ContextContentBody`. Model → `modelId` with `ContextContentFooter`.
 
 <Controls of={Stories.Playground} />
 
@@ -81,6 +87,9 @@ Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTri
 
 - Put the trigger next to the prompt input or in the chat header.
 - `maxTokens` is the model’s context window; the AI SDK does not send it, so set it from the model you use.
+- Use `parts` to answer “what takes the room”: instructions, tools, files, chat. Put the largest first and keep to six. Use `usage` for the token counts of the last answer.
+- The parts can add up to less than `usedTokens`: the rest is shown as “Other”.
+- Set `compactAt` to the number of tokens at which your app compacts by itself. Show the “Compact” button only when people can do it earlier.
 - Numbers are compact with a lowercase k (16k, 200k, 10.7k / 128k).
 
 </Section>
@@ -100,7 +109,7 @@ Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTri
 
 <DocTab id="accessibility" title="Accessibility">
 
-<Section title="Touch target" description="The trigger is a 32 px Button. Hover Card content is not reachable on touch: show the same numbers elsewhere if they matter.">
+<Section title="Touch target" description="The trigger is a 32 px Button. On a touch screen a tap opens the card.">
 
 <TouchTarget size={24}>
   <Context usedTokens={16000} maxTokens={200000}>
@@ -110,10 +119,10 @@ Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTri
 
 </Section>
 
-<Section title="Keyboard" description="The card opens on focus and closes on blur or Escape.">
+<Section title="Keyboard" description="The card opens on focus. It stays open while the focus is in it.">
 
 <KeyTable rows={[
-  ['Tab', 'Focuses the trigger and opens the card'],
+  ['Tab', 'Focuses the trigger and opens the card; the next Tab goes to the “Compact” button'],
   ['Escape', 'Closes the card'],
 ]} />
 
@@ -122,6 +131,8 @@ Open → `defaultOpen` (or `isOpen` and `onOpenChange`). Trigger → `ContextTri
 <Section title="Screen readers" description="Roles and attributes.">
 
 - The progress bar has the label “Context used” and a value text such as “8% of the context window”.
+- With `parts` the bar is a group named “65% of the context window”, and its list gives every part with the tokens and the percent of the window.
+- The mark on the bar is decorative: “Compacts at 160k” says the same in text.
 - The card is not a dialog and has no focus trap.
 
 </Section>

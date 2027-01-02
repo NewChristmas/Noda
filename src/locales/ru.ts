@@ -251,9 +251,12 @@ export const ru: Messages = {
   'command.search': 'Поиск команд',
 
   'context.cache': 'Кэш',
+  'context.compact': 'Сжать',
+  'context.compactAt': 'Сжатие на {tokens}',
   'context.input': 'Ввод',
   'context.label': 'Контекст',
   'context.model': 'Модель',
+  'context.other': 'Другое',
   'context.output': 'Вывод',
   'context.reasoning': 'Рассуждения',
   'context.trigger': 'Контекст: {percent}%',
