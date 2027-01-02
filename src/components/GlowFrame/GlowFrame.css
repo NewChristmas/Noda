@@ -22,7 +22,7 @@
 
 /*
  * Light along the edge, in four layers:
- * halo (faint, outside), wash (wide and slow, inside, against the spin), light (inside), edge (bright, sharp).
+ * halo (faint, outside), wash (wide and slow, inside, against the spin), light (inside), edge (bright, fading inwards).
  * Each band is a ring cut out with a mask; the blur sits on its wrapper so the mask never clips it.
  */
 .noda-glow-frame {
@@ -75,8 +75,13 @@
   animation: noda-glow-spin 6s linear infinite;
 }
 
+/* Full at the outer side, gone at the inner one: rings 1/4 to 4/4 of the width lie on top of each other, the ring j has 1/j of the colour. */
 .noda-glow-edge {
-  filter: blur(0.5px);
+  filter: blur(max(0.5px, var(--noda-glow-width, 2px) / 8));
+}
+.noda-glow-edge > span {
+  padding: calc(var(--noda-glow-width, 2px) * var(--ring) / 4);
+  opacity: calc(1 / var(--ring));
 }
 
 .noda-glow-light {
