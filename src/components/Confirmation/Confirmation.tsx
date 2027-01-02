@@ -90,7 +90,7 @@ export function ConfirmationTitle({ className = '', ...props }: ComponentPropsWi
   return (
     <div
       data-slot="confirmation-title"
-      className={`line-clamp-1 w-fit text-p2 font-medium text-primary ${className}`}
+      className={`line-clamp-1 w-fit max-w-full text-p2 wrap-anywhere font-medium text-primary ${className}`}
       {...props}
     />
   );
@@ -100,7 +100,7 @@ export function ConfirmationDescription({ className = '', ...props }: ComponentP
   return (
     <div
       data-slot="confirmation-description"
-      className={`line-clamp-2 text-p2 text-secondary ${className}`}
+      className={`line-clamp-2 text-p2 wrap-anywhere text-secondary ${className}`}
       {...props}
     />
   );

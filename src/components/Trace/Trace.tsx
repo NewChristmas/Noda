@@ -51,18 +51,27 @@ export function TraceIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanE
   );
 }
 
+/** One line. It gives way to the description first, down to a few letters: a time next to it stays whole. */
 export function TraceTitle({ children, className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   const status = useContext(StatusContext);
   return (
-    <span {...props} data-slot="trace-title" className={`min-w-0 truncate ${className}`}>
-      {status === 'running' ? <TextShimmer>{children}</TextShimmer> : children}
+    <span
+      {...props}
+      data-slot="trace-title"
+      className={`min-w-0 shrink-9999 truncate has-[~[data-slot=trace-description]]:min-w-40 ${className}`}
+    >
+      {status === 'running' ? <TextShimmer className="inline!">{children}</TextShimmer> : children}
     </span>
   );
 }
 
 export function TraceDescription({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span {...props} data-slot="trace-description" className={`shrink-0 text-tertiary tabular-nums ${className}`} />
+    <span
+      {...props}
+      data-slot="trace-description"
+      className={`min-w-0 truncate text-tertiary tabular-nums ${className}`}
+    />
   );
 }
 

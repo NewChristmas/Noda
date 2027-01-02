@@ -1,4 +1,4 @@
-import { memo, useMemo, type ComponentProps, type ReactNode } from 'react';
+import { Children, isValidElement, memo, useMemo, useRef, type ComponentProps, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowSquareOut } from 'lucevias';
@@ -7,6 +7,7 @@ import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Link } from '../Link/Link';
 import { repairMarkdown } from './repairMarkdown';
 import { cx } from '../../utils/cx';
+import { useScrollStop } from '../../utils/useScrollStop';
 
 export { repairMarkdown };
 
@@ -51,6 +52,19 @@ function ExternalLink({ href, children }: { href?: string; children?: ReactNode 
   );
 }
 
+function Table(props: ComponentProps<'table'>) {
+  const scroller = useRef<HTMLDivElement>(null);
+  return (
+    <div
+      ref={scroller}
+      tabIndex={useScrollStop(scroller)}
+      className="overflow-x-auto rounded-(--shape-table-container) border border-secondary outline-none focus-visible:focus-ring"
+    >
+      <table {...props} className="w-full border-collapse text-left text-p2" />
+    </div>
+  );
+}
+
 const components: Components = {
   // Figma: answers start at H4 at most, so the three top levels share H4 and the rest H5.
   h1: heading('h1', 'text-h4'),
@@ -67,11 +81,22 @@ const components: Components = {
       className={`${className?.includes('contains-task-list') ? 'list-none pl-0' : 'list-disc pl-24'} [&_ul]:mt-4 [&_ol]:mt-4`}
     />
   ),
-  ol: (props) => <ol {...props} className="list-decimal pl-24 [&_ul]:mt-4 [&_ol]:mt-4" />,
+  ol: (props) => {
+    // The numbers hang in the padding: three digits and more need a wider one.
+    const last = (props.start ?? 1) + Children.toArray(props.children).filter(isValidElement).length - 1;
+    const digits = String(last).length;
+    return (
+      <ol
+        {...props}
+        style={digits > 2 ? { paddingInlineStart: `calc(${digits}ch + 12px)` } : undefined}
+        className="list-decimal pl-24 [&_ul]:mt-4 [&_ol]:mt-4"
+      />
+    );
+  },
   li: ({ className, ...props }) => (
     <li
       {...props}
-      className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8' : ''} [&:not(:first-child)]:mt-4`}
+      className={`${className?.includes('task-list-item') ? 'flex items-baseline gap-8 wrap-anywhere' : ''} [&:not(:first-child)]:mt-4`}
     />
   ),
   input: ({ checked }) => <TaskBox checked={checked} />,
@@ -85,11 +110,7 @@ const components: Components = {
         {children}
       </Link>
     ),
-  table: (props) => (
-    <div className="overflow-x-auto rounded-(--shape-table-container) border border-secondary">
-      <table {...props} className="w-full border-collapse text-left text-p2" />
-    </div>
-  ),
+  table: Table,
   th: (props) => <th {...props} className="border-b border-secondary bg-secondary px-12 py-8 font-medium" />,
   td: (props) => <td {...props} className="border-b border-secondary px-12 py-8 [tr:last-child>&]:border-b-0" />,
   pre: ({ children }) => <>{children}</>,
@@ -119,7 +140,7 @@ export const Markdown = memo(function Markdown({ children, streaming, className 
     <div
       aria-busy={streaming || undefined}
       className={cx(
-        'flex flex-col gap-12 text-p2 text-primary',
+        'flex flex-col gap-12 text-p2 break-words text-primary',
         streaming
           ? "[&>:last-child]:after:ml-2 [&>:last-child]:after:inline-block [&>:last-child]:after:h-16 [&>:last-child]:after:w-2 [&>:last-child]:after:translate-y-2 [&>:last-child]:after:animate-pulse [&>:last-child]:after:bg-icon-primary [&>:last-child]:after:content-[''] motion-reduce:[&>:last-child]:after:animate-none"
           : '',

@@ -22,7 +22,14 @@ export interface InlineCitationProps extends Omit<PreviewTriggerProps, 'children
   placement?: PopoverSurfaceProps['placement'];
 }
 
-const hostname = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+/** A model can give an address without `https://`, or one that is not an address at all: that one is shown as it is. */
+const hostname = (url: string) => {
+  try {
+    return new URL(/^[a-z]+:/i.test(url) ? url : `https://${url}`).hostname.replace(/^www\./, '') || url;
+  } catch {
+    return url;
+  }
+};
 
 /** A source link inside the sentence it supports: a Hover Card on a Button secondary sm, with the source's title, description and link. */
 export function InlineCitation({
@@ -47,14 +54,14 @@ export function InlineCitation({
         offset={4}
         className="rounded-(--shape-inline-citation-content)!"
       >
-        <div className="flex w-256 max-w-full flex-col gap-4 p-16">
+        <div className="flex w-256 max-w-full flex-col gap-4 p-16 break-words">
           <div className="text-p2 font-medium text-primary">{source.title}</div>
           {source.description && <p className="m-0 text-p2 text-secondary">{source.description}</p>}
           <a
             href={source.url}
             target="_blank"
             rel="noreferrer"
-            className="w-fit rounded-4 text-p3 text-secondary underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
+            className="w-fit max-w-full rounded-4 text-p3 text-secondary underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
           >
             {host}
             <span className="sr-only"> {t('link.newTab')}</span>

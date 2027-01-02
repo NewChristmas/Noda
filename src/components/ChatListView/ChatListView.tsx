@@ -61,7 +61,7 @@ function Section({ title, children }: SectionProps) {
   );
   return title ? (
     <section className="flex flex-col gap-4">
-      <h3 id={id} className="m-0 px-12 text-c2 font-medium text-secondary">
+      <h3 id={id} className="m-0 px-12 break-words text-c2 font-medium text-secondary">
         {title}
       </h3>
       {list}
@@ -97,7 +97,7 @@ function Item({ id, children, actions, className = '', onPress, ...props }: Item
           onPress?.(e);
         }}
         className={cx(
-          'group grid cursor-default grid-cols-[auto_1fr_auto] items-center gap-x-12 text-left no-underline outline-none',
+          'group grid cursor-default grid-cols-[auto_minmax(0,1fr)_fit-content(50%)] items-center gap-x-12 text-left no-underline outline-none',
           'data-[variant=default]:rounded-(--shape-chat-list-view-item-container-default) data-[variant=default]:px-12 data-[variant=default]:py-8',
           'data-[variant=compact]:gap-x-8 data-[variant=compact]:rounded-(--shape-chat-list-view-item-container-compact) data-[variant=compact]:px-8 data-[variant=compact]:py-8',
           'transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none',
@@ -150,7 +150,7 @@ function Meta({ children }: { children: ReactNode }) {
   const span = useContext(ListCtx).variant === 'compact' ? '' : 'row-span-2';
   return (
     <span
-      className={`col-start-3 ${span} row-start-1 text-c2 text-secondary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}
+      className={`col-start-3 ${span} row-start-1 truncate text-c2 text-secondary group-has-[[data-actions]]/row:group-hover/row:invisible group-has-[[data-actions]]/row:group-focus-within/row:invisible`}
     >
       {children}
     </span>
