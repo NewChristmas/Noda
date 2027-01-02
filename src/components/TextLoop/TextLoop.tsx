@@ -25,7 +25,7 @@ export function TextLoop({ items, interval = 2000, paused, 'aria-label': label, 
   return (
     <MotionConfig reducedMotion="user">
       <span
-        className={`relative inline-grid align-bottom ${className ?? ''}`}
+        className={`relative inline-grid min-w-0 max-w-full align-bottom ${className ?? ''}`}
         onPointerEnter={() => setHold(true)}
         onPointerLeave={() => setHold(false)}
         onFocus={() => setHold(true)}
@@ -36,7 +36,7 @@ export function TextLoop({ items, interval = 2000, paused, 'aria-label': label, 
           <motion.span
             key={index}
             aria-hidden
-            className="col-start-1 row-start-1 inline-block whitespace-nowrap"
+            className="col-start-1 row-start-1 inline-block min-w-0 wrap-anywhere"
             initial={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, scale: 1.2, filter: 'blur(4px)' }}

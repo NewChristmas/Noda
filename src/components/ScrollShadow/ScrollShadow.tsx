@@ -33,7 +33,7 @@ export function ScrollShadow({
         fade.onScroll();
         onScroll?.(e);
       }}
-      className={`${vertical ? 'overflow-y-auto' : 'overflow-x-auto'} ${className}`}
+      className={`${vertical ? 'overflow-y-auto break-words' : 'overflow-x-auto'} ${className}`}
       style={{ ...fade.style, ...style }}
     />
   );

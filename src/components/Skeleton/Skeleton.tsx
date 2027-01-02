@@ -33,7 +33,7 @@ export function Skeleton({
     <div
       aria-hidden
       {...props}
-      className={`relative shrink-0 overflow-hidden bg-fill-secondary motion-reduce:animate-pulse ${shapes[shape]} ${className}`}
+      className={`relative [:where(&)]:shrink-0 max-w-full overflow-hidden bg-fill-secondary motion-reduce:animate-pulse ${shapes[shape]} ${className}`}
       style={{ width, height, ...style }}
     >
       {animationType === 'shimmer' && (

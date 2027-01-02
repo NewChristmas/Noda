@@ -145,11 +145,11 @@ export function HoldButton({
   const content = (
     <>
       <Upload aria-hidden className="size-18 flex-none" />
-      {label}
+      <span className="truncate">{label}</span>
     </>
   );
   const labelCls =
-    'absolute inset-0 flex items-center justify-center gap-8 whitespace-nowrap transition-[opacity,filter] duration-200 ';
+    'absolute inset-0 flex items-center justify-center gap-8 px-12 transition-[opacity,filter] duration-200 ';
 
   return (
     <>
