@@ -50,15 +50,17 @@ export function ChartTooltip({
         </div>
       ))}
       {payload.map((item, i) => (
-        <div key={i} className="flex items-center gap-8">
-          <span
-            aria-hidden
-            className="size-8 shrink-0 forced-color-adjust-none rounded-2"
-            style={{ background: item.color }}
-          />
-          <span className="min-w-64 flex-1 text-secondary">{item.name}</span>
-          <span className="min-w-0 text-end font-medium text-primary tabular-nums">
-            {formatter ? formatter(item.value as never, item.name) : String(item.value ?? '–')}
+        <div key={i} className="flex gap-8">
+          {/* As tall as a line of text, so the mark stays at the first one. */}
+          <span aria-hidden className="flex h-lh shrink-0 items-center">
+            <span className="size-8 forced-color-adjust-none rounded-2" style={{ background: item.color }} />
+          </span>
+          {/* A value that does not fit next to the name goes under it. */}
+          <span className="flex min-w-0 flex-1 flex-wrap gap-x-8">
+            <span className="flex-auto text-secondary">{item.name}</span>
+            <span className="font-medium text-primary tabular-nums">
+              {formatter ? formatter(item.value as never, item.name) : String(item.value ?? '–')}
+            </span>
           </span>
         </div>
       ))}

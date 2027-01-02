@@ -7,7 +7,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactElement,
   type ReactNode,
@@ -22,6 +21,7 @@ import { Separator } from '../Separator/Separator';
 import type { SidebarProps } from '../Sidebar/Sidebar';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { cx } from '../../utils/cx';
+import { useMediaQuery } from '../../utils/useMediaQuery';
 
 export type AppLayoutSidebarVariant = 'sidebar' | 'inset' | 'floating';
 export type AppLayoutSidebarCollapsible = 'expanded' | 'icon' | 'offcanvas' | 'mobile';
@@ -89,17 +89,6 @@ function useHeight<T extends HTMLElement>(isShown: boolean) {
 
 const LayoutCtx = createContext<Ctx | null>(null);
 
-const useQuery = (q: string) =>
-  useSyncExternalStore(
-    (cb) => {
-      const m = matchMedia(q);
-      m.addEventListener('change', cb);
-      return () => m.removeEventListener('change', cb);
-    },
-    () => matchMedia(q).matches,
-    () => true,
-  );
-
 // Keyboard focus stops above the nav instead of under it.
 const UNDER_NAV_SCROLL = '[&>:first-child]:scroll-pb-[calc(var(--bottom-nav-height)+16px)]';
 // The page ends above the nav. A Bottom Action Bar at its end goes to the bottom of the screen, from edge to edge.
@@ -136,8 +125,8 @@ export function AppLayout({
   const [innerState, setInnerState] = useState(defaultSidebarCollapsible);
   const [innerAside, setInnerAside] = useState(defaultAsideOpen);
   const [drawer, setDrawer] = useState(false);
-  const wide = useQuery('(min-width: 768px)');
-  const roomy = useQuery('(min-width: 1024px)');
+  const wide = useMediaQuery('(min-width: 768px)', true);
+  const roomy = useMediaQuery('(min-width: 1024px)', true);
   const id = useId();
   const state = sidebarCollapsible ?? innerState;
   const isMobile = state === 'mobile' || !wide;

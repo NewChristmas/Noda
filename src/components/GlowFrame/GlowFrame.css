@@ -11,11 +11,11 @@
 @keyframes noda-glow-breathe {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.15;
     transform: scale(1);
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.3;
     transform: scale(1.015);
   }
 }
@@ -47,6 +47,8 @@
   overflow: hidden;
   /* In a low box the light keeps to the edges instead of covering the content. */
   container-type: size;
+  /* The light colours what is behind the text and never fades the text itself. */
+  mix-blend-mode: multiply;
 }
 .noda-glow-inside > * {
   --noda-glow-reach: min(var(--noda-glow-depth, 24px), 25cqmin);
@@ -79,7 +81,7 @@
 
 .noda-glow-light {
   filter: blur(calc(var(--noda-glow-reach) / 3));
-  opacity: 0.85;
+  opacity: 0.3;
 }
 .noda-glow-light > span {
   padding: calc(var(--noda-glow-reach) / 2);
@@ -88,6 +90,7 @@
 
 .noda-glow-wash {
   filter: blur(var(--noda-glow-reach));
+  opacity: 0.3;
   animation: noda-glow-breathe 3.2s var(--ease-standard) infinite;
 }
 .noda-glow-wash > span {
@@ -118,9 +121,7 @@
 /* On dark surfaces the inner light adds up instead of covering, so the colours stay clean rather than muddy. */
 [data-theme="dark"] .noda-glow-inside {
   mix-blend-mode: plus-lighter;
-}
-[data-theme="dark"] .noda-glow-wash {
-  opacity: 0.8;
+  opacity: 0.6;
 }
 [data-theme="dark"] .noda-glow-frame {
   --noda-glow-colors:

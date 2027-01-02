@@ -19,8 +19,14 @@ export const EdgeCases: StoryObj<typeof meta> = {
         Nothing to scroll
       </Scroll>
       <Scroll aria-label="Empty" className="h-24" />
-      <Scroll orientation="horizontal" aria-label="One line" className="text-p2 whitespace-nowrap">
-        {long.text}
+      <Scroll orientation="horizontal" aria-label="Categories">
+        <ul className="flex w-max gap-8">
+          {['Groceries', long.label, 'Taxi', long.word, 'Travel'].map((name) => (
+            <li key={name} className="rounded-8 bg-secondary px-12 py-8 text-p2">
+              {name}
+            </li>
+          ))}
+        </ul>
       </Scroll>
       <Scroll aria-label="Card" inset={16} className="h-120 rounded-16 border border-secondary text-p2">
         <div className="p-16">

@@ -19,7 +19,7 @@ export const EdgeCases: Story = {
   parameters: smallPhone,
   // Pinned to the screen, not to the frame.
   play: async ({ canvasElement }) => {
-    const list = canvasElement.querySelector('nav')!;
+    const list = canvasElement.querySelector('nav > :not([aria-hidden])')!;
     await waitFor(() => {
       const box = list.getBoundingClientRect();
       expect(box.top).toBeGreaterThanOrEqual(0);
