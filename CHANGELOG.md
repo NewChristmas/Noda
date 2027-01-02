@@ -1,5 +1,86 @@
 # noda-ui
 
+## 0.13.0
+
+### Minor Changes
+
+- 8566b1c: Activity Feed: `changes` shows each value before and after, and the new `ActivityFeedUndo` undoes an event. Before it does, it lists what will be undone together with the event and what can't be undone. An undone event stays in the feed, crossed out, and can be brought back.
+- 0b64052: Agent Tree: a new component that shows which agent or person started whom. Cards are joined by lines, every branch closes and adds up its cost, and a closed branch still says how many agents need you. Where the chart has no room, it becomes a list.
+- 5aa78ab: Audio Player: `waveform` draws the sound in place of the seek bar and fills it as it plays. Press it, drag along it or use the arrow keys to seek. `getWaveform` measures a file in the browser, for example a voice message that was just recorded.
+  
+  - Seeking is exact to a tenth of a second in Audio Player and Video Player, so a voice message of a few seconds no longer jumps by whole seconds. The arrow keys still move by a second.
+  - A swipe that starts on the seek bar and goes up or down scrolls the page.
+  - Screen readers now say the position of both players as “0:42 of 2:15”, not as a bare number of seconds.
+  - The corners of Audio Player follow the shape mode, like the other attachments in a chat.
+- 0109651: Line Chart and Area Chart: `events` mark what happened on the x-axis, such as a new version, and `ranges` highlight a stretch of time, such as an outage. Labels keep clear of each other, and the tooltip and screen readers name them too. Chart Tooltip: `notes` adds lines under the title.
+- bfa16ee: Companion: a new character made of one simple shape that shows what is going on with its eyes and brows. It has 46 moods, 12 shapes, any color and four tempers, follows the pointer or the caret of a field, and stays readable at 24 px.
+- c26a064: Confirmation: `ConfirmationDuration` asks how long a permission lasts (once, for 1 hour, always, or your own times). `ConfirmationOptions` with `ConfirmationOption` and `ConfirmationOwnAnswer` asks a question with numbered answers, which the keys 1 to 9 give too. `ConfirmationAccepted` and `ConfirmationRejected` take a `description`, and the answered line keeps the keyboard focus.
+- 79b5808: Context: `parts` shows what fills the context window, as a split bar and a list with sizes. `compactAt` marks where the conversation is compacted by itself, and `onCompact` adds a button to do it now. A tap opens the card on a touch screen.
+- e9bc7f8: Date Strip: a new component that shows the month and a few days in a row, for a booking, a delivery or a history of payments. The mark slides to the day you pick, a swipe or the arrows bring the days before and after, and each day can have a price or a sum under it.
+- 25fc09e: Inline Citation: an answer and its sources are connected. Put a sentence inside the citation, and it is highlighted together with its Chat Source on hover and focus. Pointing at a source highlights every sentence that relies on it. Chat Message connects them by itself, elsewhere use the new `InlineCitationGroup`.
+  
+  `source.quote` is the passage the sentence relies on: the card shows two lines of it, a press shows all of it. A press now also opens the card on a touch screen, with or without a quote.
+  
+  The citation is now as high as a line of text, 20 px instead of 32: it no longer covers the letters of the line above.
+- 8d55cfa: Kanban: your own content in cards, and columns that fold.
+  
+  - `renderCardContent` adds a status, a line of a log or buttons under the title of a card. Cards can hold extra fields for it.
+  - `collapsible` folds a column into a narrow strip with its title and card count. The strip still takes cards, by pointer and by keyboard.
+  - A long column title and a long word in a card wrap and no longer spill out.
+  
+  **What to do in your projects**
+  
+  Nothing, unless you want the new props. The types `KanbanProps` and `KanbanColumnData` can now take the type of your cards, and without it they mean the same as before.
+- a59d19c: Lanes: a new component that shows who did what and when. A row per agent or person with pieces of work on one axis of time, a line of the current time, lines where work changes hands, and a bright mark on what waits for an answer. The axis takes seconds, hours, weeks or months by itself, so the same component draws a plan for a quarter.
+- 48aeb98: Live Status: a new component, a pill that says what happens right now. It grows and shrinks with every step, shows progress around the icon and asks when it needs an answer. Pressed, it opens to the last steps with Pause and Stop.
+- 0326688: Status Strip: a new component that shows how a service or an agent worked over time. Every period is a thin bar, failures are taller and in another color, and the uptime and the response time stand next to the name. A pointer, a finger or the arrow keys tell what happened in each period, and a strip can open to its parts.
+
+### Patch Changes
+
+- fec737e: AI components hold up with long texts, large numbers and a 320 px screen.
+  
+  - **Trace** and everything built on it (Chain of Thought, Task, Plan, Queue, Subagent, Terminal, Test Results): a long description no longer runs off the screen and hides the title, and a running title that does not fit ends with "…".
+  - **Inline Citation:** an address without `https://`, or one that is not an address, no longer crashes the page.
+  - **Subagent:** an empty `tools` list no longer draws a "0".
+  - **Plan:** a failed step has a warning icon instead of a red check mark.
+  - **Prompt Input:** actions that don't fit go to a second row instead of under the send button. The corners of the compact layout no longer grow with the text: 24 px at most.
+  - **Checkpoint, Marker:** a long label wraps, and the Restore button stays on the screen.
+  - **Chat Tool:** the question of an approval no longer runs under its buttons: on a narrow screen they go below it. The card has the 20 px corners of Card, and the blocks inside have 12 px.
+  - **Chat List View:** a long date no longer squeezes the title out.
+  - **File Tree:** the actions next to a file stay on the screen.
+  - **Markdown:** long words wrap, numbers of three digits and more stay inside the list, and a wide table can be scrolled with the keyboard.
+  - **Chat Message:** on a narrow screen the actions go under the time instead of off the screen.
+  - **Chat Conversation, Chat Loader, Chat Message Actions, Chat Source, Code Block, Confirmation:** long words and labels wrap or end with "…".
+- 0493e9f: Scatter Chart Card: the highest bubble is no longer cut off. Radial Chart Card: a tile without a ring, such as the goal, has no colour mark. Accordion: in the bordered variant the text starts under the title.
+- ddd0135: Chat Conversation: the last message stays in view when the composer grows, for example when a prompt waits over the field.
+- 5eff4a5: Currency Exchange: the currency pickers show as pills on their cards in the light theme. They had the same grey as the card.
+- 8020550: Data components and buttons hold up with long texts, large numbers and a 320 px screen.
+  
+  - **Holo Card:** a landscape card shrinks to the screen and keeps its shape.
+  - **Toolbar:** controls that don't fit go to the next row instead of off the screen.
+  - **Tree:** a long note at the end of a row no longer pushes the name out, and the names of very deep levels stay in view.
+  - **Table:** the pages in the footer turn into "2 of 50" on a narrow screen, and long texts in the footer and in group rows wrap.
+  - **Carousel:** the dots of a hero with many slides stay inside the picture, a long title wraps, and the arrows are off when there are no slides.
+  - **Photo Grid:** "+12,340" fits a small tile.
+  - **Map:** the credit line no longer covers the buttons on a phone. Several maps on a page are told apart by a screen reader.
+  - **Link:** a long word wraps, and a long link with `hoverEffect="roll"` takes several lines.
+  - **Emoji Reaction Button:** a large count is written with separators.
+  - **Disclosure, Image, Kbd:** a long word wraps, and the name of a key stays on one line.
+- add5932: Long texts, small sizes and narrow screens in backgrounds, animation, scrolling and layout components.
+  
+  - `Scroll`: a `max-h-…` in `className` limits the height; before, the content ran over what was below. A horizontal one has no bar on a phone or a touch screen, its edges fade instead.
+  - `FloatingToc`: with many sections the bars move closer and the list scrolls inside the screen (or inside its box with `strategy="absolute"`), opening at the active section. Without sections nothing is shown. The list has no card and no shadow any more.
+  - `Skeleton`: never wider than its container, and `shrink` in `className` works.
+  - `VideoPlayer`: in a player up to 240 px wide the play button is smaller and no longer covers the timeline; below 136 px only the play button is left.
+  - `GlowFrame`: in a low box the light reaches at most a quarter of its shorter side. The light inside is much weaker and never fades the text: its contrast stays above 4.5. The bright edge fades inwards, its width is the same.
+  - `PressableFeedback` and `TextLoop` wrap long texts, `HoldButton` shortens a long label.
+  - `AppLayout`: the toolbar wraps on a phone, a long panel title no longer pushes the close button out.
+  - `ChartTooltip`: long texts wrap, a value that does not fit next to its name goes under it, the tooltip fits a 320 px screen, and a missing value is a dash.
+  - `Resizable`: a panel with text that scrolls can be reached from the keyboard in Safari too.
+  - `TextShimmer`, `Surface`, `ScrollShadow`, `PullToRefresh`, `CursorFollow`: long words wrap.
+  - Backgrounds read `#rgba` colours; the alpha channel is dropped.
+- 92929ab: Dialogs and popups hold long texts on a 320 px screen: long words wrap in Menu, Command, Popover, Hover Card, Modal, Drawer, Sheet and Toast instead of running over the edge. The buttons of a Drawer footer take a row each when their labels don't fit side by side, and a long action of a Toast goes under its text. A long caption in Image Viewer scrolls and no longer squeezes the photo, and a photo that did not load shows an icon and its description. A Drawer or a Sheet without a header keeps the space above the text. The text of a dialog can be scrolled with the keyboard in Safari too. The close icon of an inverse Toast is visible in the light theme.
+
 ## 0.12.0
 
 ### Minor Changes
