@@ -45,6 +45,11 @@
   inset: 0;
   border-radius: inherit;
   overflow: hidden;
+  /* In a low box the light keeps to the edges instead of covering the content. */
+  container-type: size;
+}
+.noda-glow-inside > * {
+  --noda-glow-reach: min(var(--noda-glow-depth, 24px), 25cqmin);
 }
 
 .noda-glow-band {
@@ -73,20 +78,20 @@
 }
 
 .noda-glow-light {
-  filter: blur(calc(var(--noda-glow-depth, 24px) / 3));
+  filter: blur(calc(var(--noda-glow-reach) / 3));
   opacity: 0.85;
 }
 .noda-glow-light > span {
-  padding: calc(var(--noda-glow-depth, 24px) / 2);
+  padding: calc(var(--noda-glow-reach) / 2);
   animation-duration: 6s;
 }
 
 .noda-glow-wash {
-  filter: blur(var(--noda-glow-depth, 24px));
+  filter: blur(var(--noda-glow-reach));
   animation: noda-glow-breathe 3.2s var(--ease-standard) infinite;
 }
 .noda-glow-wash > span {
-  padding: var(--noda-glow-depth, 24px);
+  padding: var(--noda-glow-reach);
   animation-duration: 9s;
   animation-direction: reverse;
 }

@@ -41,7 +41,7 @@ export function ChartTooltip({
     // In the dark theme a step lighter than a chart card, so the tooltip stands out on the page and on the card.
     <div
       role="tooltip"
-      className={`flex min-w-200 max-w-320 flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-overlay px-12 py-8 text-p3 shadow-3 dark:bg-tertiary ${className}`}
+      className={`flex min-w-200 max-w-[min(320px,calc(100vw-32px))] flex-col gap-4 rounded-(--shape-chart-tooltip-container) bg-overlay px-12 py-8 text-p3 wrap-anywhere shadow-3 dark:bg-tertiary ${className}`}
     >
       {label != null && <div className="text-primary">{labelFormatter ? labelFormatter(label) : label}</div>}
       {(typeof notes === 'function' ? notes(label) : notes)?.map((note, i) => (
@@ -56,9 +56,9 @@ export function ChartTooltip({
             className="size-8 shrink-0 forced-color-adjust-none rounded-2"
             style={{ background: item.color }}
           />
-          <span className="min-w-0 flex-1 text-secondary">{item.name}</span>
-          <span className="font-medium whitespace-nowrap text-primary tabular-nums">
-            {formatter ? formatter(item.value as never, item.name) : String(item.value)}
+          <span className="min-w-64 flex-1 text-secondary">{item.name}</span>
+          <span className="min-w-0 text-end font-medium text-primary tabular-nums">
+            {formatter ? formatter(item.value as never, item.name) : String(item.value ?? '–')}
           </span>
         </div>
       ))}

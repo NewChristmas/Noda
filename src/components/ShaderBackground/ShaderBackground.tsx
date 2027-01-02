@@ -362,10 +362,10 @@ export function ShaderBackground({
   );
 }
 
-/** Parses `#rgb` / `#rrggbb` into 0–1 channels. */
+/** Parses `#rgb` / `#rrggbb` into 0–1 channels; an alpha channel is dropped. */
 export function hexToRgb(hex: string): [number, number, number] {
   let h = hex.trim().replace('#', '');
-  if (h.length === 3) h = h.replace(/./g, (c) => c + c);
+  if (h.length === 3 || h.length === 4) h = h.replace(/./g, (c) => c + c);
   const v = parseInt(h.slice(0, 6), 16) || 0;
   return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
 }

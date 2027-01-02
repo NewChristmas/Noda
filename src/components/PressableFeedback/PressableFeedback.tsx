@@ -109,7 +109,7 @@ export function PressableFeedback({
       }}
       className={composeRenderProps(className, (cn) =>
         cx(
-          'group relative inline-flex h-40 cursor-default items-center justify-center gap-8 overflow-hidden whitespace-nowrap rounded-(--shape-pressable-feedback-container) bg-fill-secondary px-16 text-p2 font-medium text-primary outline-none',
+          'group relative inline-flex min-h-40 max-w-full cursor-default items-center justify-center gap-8 overflow-hidden rounded-(--shape-pressable-feedback-container) bg-fill-secondary px-16 py-8 text-center text-p2 font-medium text-primary outline-none',
           'data-focus-visible:focus-ring data-disabled:opacity-50',
           cn,
         ),
@@ -135,7 +135,7 @@ export function PressableFeedback({
           }}
         />
       )}
-      <span className="relative inline-flex items-center gap-8 [&_svg]:size-20">
+      <span className="relative inline-flex min-w-0 items-center gap-8 wrap-anywhere [&_svg]:size-20 [&_svg]:shrink-0">
         {typeof children === 'function' ? children(phase) : children}
       </span>
       {hint && (

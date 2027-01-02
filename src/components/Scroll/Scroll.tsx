@@ -36,15 +36,16 @@ export function Scroll({
   return (
     <div
       ref={root}
+      // A column, so the scroller also gives way to a `max-h-…` of this box.
       // Only the scroller's own focus: a focused field inside draws its own ring.
-      className={`relative has-[>:focus-visible]:focus-ring ${inset === undefined ? 'rounded-(--shape-scrollbar-container)' : ''} ${className}`}
+      className={`relative flex flex-col has-[>:focus-visible]:focus-ring ${inset === undefined ? 'rounded-(--shape-scrollbar-container)' : ''} ${className}`}
     >
       <ScrollShadow
         {...props}
         orientation={orientation}
         visibility={visibility}
         size={size}
-        className={`size-full outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${inset !== undefined ? 'rounded-[inherit]' : orientation === 'vertical' ? 'pr-10' : 'pb-10'}`}
+        className={`size-full min-h-0 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${inset !== undefined ? 'rounded-[inherit]' : orientation === 'vertical' ? 'pr-10' : 'pb-10'}`}
       >
         {children}
       </ScrollShadow>

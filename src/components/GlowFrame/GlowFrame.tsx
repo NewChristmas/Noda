@@ -6,7 +6,7 @@ export type GlowFrameIntensity = 'sm' | 'md' | 'lg';
 export interface GlowFrameProps extends HTMLAttributes<HTMLDivElement> {
   /** Shows the glow; it fades in and out. Use it for "AI is working" or "listening". */
   active?: boolean;
-  /** How far the light reaches into the box: 12, 24 or 40 px. Default `md`. */
+  /** How far the light reaches into the box: 12, 24 or 40 px, and at most a quarter of its shorter side. Default `md`. */
   intensity?: GlowFrameIntensity;
   /** Width of the bright edge in px. Default 2. */
   width?: number;
@@ -38,7 +38,7 @@ export function GlowFrame({
   ...props
 }: GlowFrameProps) {
   return (
-    <div {...props} className={`relative ${className ?? ''}`} style={style}>
+    <div {...props} className={`relative break-words ${className ?? ''}`} style={style}>
       {children}
       <div
         aria-hidden

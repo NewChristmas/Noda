@@ -36,7 +36,7 @@ export function CursorFollow({
   return (
     <div
       {...props}
-      className={`relative overflow-hidden ${className ?? ''}`}
+      className={`relative overflow-hidden break-words ${className ?? ''}`}
       onPointerMove={(e) => {
         onPointerMove?.(e);
         if (e.pointerType === 'touch') return;
