@@ -66,3 +66,26 @@ export const BalanceInteraction: Story = {
     await expect(within(canvasElement).queryByRole('heading')).toBeNull();
   },
 };
+
+/** The currency pickers are pills that show on their card, in both themes. */
+export const PickerFillInteraction: Story = {
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const pickers = within(canvasElement).getAllByRole('button', { name: /Currency to (pay|receive)/ });
+    await expect(pickers).toHaveLength(2);
+    for (const picker of pickers) {
+      const card = picker.closest('section')!;
+      await expect(getComputedStyle(picker).backgroundColor).not.toBe(getComputedStyle(card).backgroundColor);
+    }
+  },
+};
+
+/** On a grey screen the cards are white, so the pills are grey. */
+export const PickerFillOnGreyInteraction: Story = {
+  ...PickerFillInteraction,
+  render: (args) => (
+    <div data-surface="secondary" className="bg-secondary p-16">
+      <CurrencyExchange {...args} />
+    </div>
+  ),
+};

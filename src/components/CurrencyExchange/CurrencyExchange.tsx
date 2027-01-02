@@ -227,6 +227,8 @@ export function CurrencyExchange({
             currencies={currencies}
             value={code}
             onChange={(c) => setCurrencies(isFrom ? { from: c, to } : { from, to: c })}
+            // In the light theme bg/tertiary is the same grey as the card, and the pill would not show on it.
+            className="[--fill-tertiary:var(--fill-on-fill,var(--background-color-primary))] dark:[--fill-tertiary:initial]"
           />
         </div>
         <div className="flex min-h-20 items-center justify-between gap-12 text-p3">
