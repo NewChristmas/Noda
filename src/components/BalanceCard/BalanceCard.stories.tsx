@@ -46,7 +46,7 @@ export const WithActions: Story = {
       {...args}
       trend={<TrendChip size="sm">3.6%</TrendChip>}
       caption="this week"
-      headerEnd={<CurrencySelect size="sm" variant="ghost" defaultValue="USD" aria-label="Balance currency" />}
+      headerEnd={<CurrencySelect size="sm" defaultValue="USD" aria-label="Balance currency" />}
     >
       <QuickActions aria-label="Account actions">
         <QuickAction icon={<Plus />}>Top up</QuickAction>
