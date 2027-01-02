@@ -198,6 +198,12 @@ export const Parallel: Story = {
 
 const bar = (canvas: ReturnType<typeof within>, name: RegExp) => canvas.getByRole('button', { name });
 
+/** Waits like a person does. Without it the tooltip gets a new place on every frame, which the motion check takes for an animation. */
+const press = async (key: string) => {
+  await userEvent.keyboard(key);
+  await new Promise((done) => setTimeout(done, 100));
+};
+
 export const KeyboardInteraction: Story = {
   tags: ['!dev', '!autodocs'],
   args: { onAction: fn() },
@@ -212,22 +218,24 @@ export const KeyboardInteraction: Story = {
     const tooltip = await screen.findByRole('tooltip');
     await expect(tooltip).toHaveTextContent('5 min');
 
-    await userEvent.keyboard('{ArrowRight}');
+    await press('{ArrowRight}');
     await expect(bar(canvas, /^Which currency/)).toHaveFocus();
     await expect(bar(canvas, /^Which currency/)).toHaveAccessibleName(
       'Which currency to use, Waiting for an answer, 10:42 AM – now, Two price lists are in euros, the rest in dollars, From Research lead',
     );
     // The closest in time, not the first one.
-    await userEvent.keyboard('{ArrowDown}');
+    await press('{ArrowDown}');
     await expect(bar(canvas, /^Checking the sources/)).toHaveFocus();
-    await userEvent.keyboard('{Home}');
+    await press('{Home}');
     await expect(bar(canvas, /^Splitting/)).toHaveFocus();
-    await userEvent.keyboard('{End}{ArrowUp}{ArrowUp}');
+    await press('{End}');
+    await press('{ArrowUp}');
+    await press('{ArrowUp}');
     await expect(bar(canvas, /^Which currency/)).toHaveFocus();
 
-    await userEvent.keyboard('{Escape}');
+    await press('{Escape}');
     await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
-    await userEvent.keyboard('{Enter}');
+    await press('{Enter}');
     await expect(args.onAction).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'answer' }));
 
     await userEvent.tab();
