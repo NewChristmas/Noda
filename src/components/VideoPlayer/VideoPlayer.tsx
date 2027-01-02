@@ -71,7 +71,7 @@ export function VideoPlayer({
       tabIndex={0}
       onKeyDown={onKeyDown}
       onPointerMove={() => setShown(true)}
-      className={`relative aspect-video w-full overflow-hidden rounded-16 bg-(--noda-neutral-800) text-(--noda-neutral-50) outline-none focus-visible:focus-ring ${wrapperClassName}`}
+      className={`@container relative aspect-video w-full overflow-hidden rounded-16 bg-(--noda-neutral-800) text-(--noda-neutral-50) outline-none focus-visible:focus-ring ${wrapperClassName}`}
     >
       <video
         {...props}
@@ -93,9 +93,9 @@ export function VideoPlayer({
             icon={isPlaying ? <Pause weight="fill" /> : <Play weight="fill" />}
             aria-label={t(isPlaying ? 'mediaPlayer.pause' : 'mediaPlayer.play', { title: label })}
             onPress={toggle}
-            className="absolute top-1/2 left-1/2 -translate-1/2"
+            className="absolute top-1/2 left-1/2 -translate-1/2 @max-[240px]:size-32! @max-[240px]:[&_svg]:size-16!"
           />
-          <div className="absolute inset-x-0 bottom-0 flex h-48 items-center gap-12 pr-12 pl-16">
+          <div className="absolute inset-x-0 bottom-0 flex h-48 items-center gap-12 pr-12 pl-16 @max-[240px]:h-32 @max-[240px]:gap-8 @max-[240px]:px-8 @max-[136px]:hidden">
             <span className="text-p3 font-medium tabular-nums">{formatMediaTime(time)}</span>
             <MediaSeekBar
               tone="inverse"

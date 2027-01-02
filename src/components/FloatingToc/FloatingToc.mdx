@@ -17,12 +17,12 @@ import { Link } from '../Link/Link';
 
 <DocTab id="specs" title="Specs">
 
-<Section title="Tokens & specs" description="Bars show nesting; the panel is an overlay with a shadow.">
+<Section title="Tokens & specs" description="Bars show nesting; the list has no card of its own.">
 
 <TokenTable rows={[
   ['Active bar', 'bg/accent', 'Follows the scroll position'],
   ['Bar', 'border/strong', 'Inactive bars'],
-  ['Panel', ['bg/overlay', 'shape/floating-toc-content/container'], 'radius/16 in the default shape mode; shadow Elevation/Level 3'],
+  ['Behind the list', 'bg/primary', 'The colour of the page with a soft edge, 8 px around; no card and no shadow'],
   ['Trigger', 'shape/floating-toc-trigger/container', 'radius/8 in the default shape mode'],
   ['Item', 'shape/floating-toc-item/container', 'radius/8 in the default shape mode'],
   ['Item text', ['text/primary', 'text/secondary', 'text/accent'], 'Level 1 · deeper levels · active item; Paragraph/P3'],
@@ -136,8 +136,8 @@ Respect the system setting for reduced motion; scrolling jumps to the section in
 <Section title="Contrast" description="Item text passes WCAG 2.2 AA on the panel. The values below are measured from the live tokens.">
 
 <ContrastPairs pairs={[
-  { fg: 'text/primary', bg: 'bg/overlay' },
-  { fg: 'text/secondary', bg: 'bg/overlay' },
+  { fg: 'text/primary', bg: 'bg/primary' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
 ]} />
 
 </Section>

@@ -206,6 +206,7 @@
     --fill-tertiary: initial;
     --fill-track: initial;
     --fill-selected: initial;
+    --fill-on-fill: initial;
     --surface: initial;
   }
   [data-surface="secondary"],
@@ -214,6 +215,8 @@
     --fill-tertiary: var(--background-color-primary);
     /* The selected segment is bg/primary, so the track is a step darker than the surface instead. */
     --fill-track: var(--background-color-accent-muted);
+    /* For a control inside a `bg-fill-secondary` block: the block is bg/primary here, so the control is grey again. */
+    --fill-on-fill: var(--background-color-tertiary);
     --surface: var(--background-color-secondary);
     /* bg/tertiary is its own step in the dark theme. */
     @variant dark {

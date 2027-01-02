@@ -1,5 +1,6 @@
 import { useMessages } from '../LocaleProvider/useMessages';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useScrollFade } from '../../utils/useScrollFade';
 import { Button as AriaButton, Link as AriaLink } from 'react-aria-components';
 
 export type FloatingTocPlacement = 'right' | 'left';
@@ -39,6 +40,8 @@ export interface FloatingTocProps {
 }
 
 const barWidth = { 1: 'w-16', 2: 'w-13', 3: 'w-10' };
+/** Least distance to the top and the bottom edge, px. */
+const EDGE = 24;
 const indent = { 1: 'pl-8', 2: 'pl-20', 3: 'pl-32' };
 
 /** Figma Floating TOC: a column of bars that opens into a list of the page sections. Fixed to the screen edge by default; `strategy="absolute"` keeps it inside its own box, `align` moves it along the edge. */
@@ -68,6 +71,7 @@ export function FloatingToc({
   seenRef.current = seen;
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
+  const { ref: list, ...fade } = useScrollFade<HTMLDivElement>({ size: 32 });
   const timer = useRef<number>(undefined);
   const setOpen = (o: boolean) => {
     setOpenState(o);
@@ -143,6 +147,18 @@ export function FloatingToc({
     };
   }, [ids, activeId]);
 
+  // The list is no taller than the screen, or than the box the TOC is pinned to, and opens at the active section.
+  const [room, setRoom] = useState<number>();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `room` changes the height of the list, so the active section is found again.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const box = root.current?.offsetParent;
+    setRoom(strategy === 'absolute' && box ? box.clientHeight - 2 * EDGE : undefined);
+    const el = list.current;
+    const link = el?.querySelector<HTMLElement>('a[aria-current]');
+    if (el && link) el.scrollTop = link.offsetTop - (el.clientHeight - link.offsetHeight) / 2;
+  }, [open, strategy, room, list]);
+
   const schedule = (o: boolean, ms: number) => {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(o), ms);
@@ -163,12 +179,13 @@ export function FloatingToc({
     el.focus({ preventScroll: true });
   };
 
+  if (!items.length) return null;
   return (
     <div
       ref={root}
       data-placement={placement}
       data-open={open || undefined}
-      className={`${strategy === 'absolute' ? 'absolute' : 'fixed'} z-floating ${{ top: 'top-24', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-24' }[align]} ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
+      className={`${strategy === 'absolute' ? 'absolute' : 'fixed'} z-floating flex max-h-[calc(100%-48px)] flex-col ${{ top: 'top-24', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-24' }[align]} ${left ? 'left-16' : 'right-16'} ${className ?? ''}`}
       onPointerEnter={mouse(() => schedule(true, 200))}
       onPointerLeave={mouse(() => schedule(false, 300))}
       onKeyDown={(e) => {
@@ -196,52 +213,65 @@ export function FloatingToc({
           if (!open && (e.pointerType === 'keyboard' || e.pointerType === 'virtual'))
             setTimeout(() => (root.current?.querySelector<HTMLElement>('a[aria-current]') ?? links()[0])?.focus(), 50);
         }}
-        className={`flex w-32 cursor-pointer flex-col gap-12 rounded-(--shape-floating-toc-trigger-container) px-4 py-8 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
+        className={`flex min-h-0 w-32 cursor-pointer flex-col rounded-(--shape-floating-toc-trigger-container) px-4 py-2 outline-none data-focus-visible:focus-ring ${left ? 'items-start' : 'items-end'}`}
       >
         {items.map((i, idx) => (
           // Passed sections stay lit, the active bar widens and fills with the reading progress, the rest stay quiet.
-          <span
-            key={i.id}
-            aria-hidden
-            className={`relative h-2 overflow-hidden rounded-2 transition-[width,background-color] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${
-              i.id === active
-                ? 'w-24 bg-(--border-color-strong)'
-                : `${barWidth[i.level ?? 1]} ${idx < activeIndex ? 'bg-(--color-icon-secondary)' : 'bg-(--border-color-strong)'}`
-            }`}
-          >
-            {i.id === active && (
-              <span
-                className={`absolute inset-y-0 bg-accent ${left ? 'left-0' : 'right-0'}`}
-                style={{ width: `${Math.max(12, progress * 100)}%` }}
-              />
-            )}
+          // The gaps shrink when there are more bars than fit.
+          <span key={i.id} aria-hidden className="flex h-14 min-h-3 items-center">
+            <span
+              className={`relative h-2 overflow-hidden rounded-2 transition-[width,background-color] duration-(--duration-medium) ease-standard motion-reduce:transition-none ${
+                i.id === active
+                  ? 'w-24 bg-(--border-color-strong)'
+                  : `${barWidth[i.level ?? 1]} ${idx < activeIndex ? 'bg-(--color-icon-secondary)' : 'bg-(--border-color-strong)'}`
+              }`}
+            >
+              {i.id === active && (
+                <span
+                  className={`absolute inset-y-0 bg-accent ${left ? 'left-0' : 'right-0'}`}
+                  style={{ width: `${Math.max(12, progress * 100)}%` }}
+                />
+              )}
+            </span>
           </span>
         ))}
       </AriaButton>
       <nav
         id={panelId}
         aria-label={label}
-        className={`absolute ${{ top: 'top-0', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-0' }[align]} flex w-232 flex-col gap-4 rounded-(--shape-floating-toc-content-container) bg-overlay px-8 pt-12 pb-8 shadow-3 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`absolute ${{ top: 'top-0', center: 'top-1/2 -translate-y-1/2', bottom: 'bottom-0' }[align]} w-232 transition-[opacity,visibility] duration-(--duration-fast) ease-standard motion-reduce:transition-none ${left ? 'left-full ml-8' : 'right-full mr-8'} ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       >
-        {heading && <div className="px-8 text-c3 uppercase text-tertiary">{heading}</div>}
-        <ul className="flex flex-col">
-          {items.map((i) => (
-            <li key={i.id}>
-              <AriaLink
-                href={`#${i.id}`}
-                isDisabled={i.isDisabled}
-                aria-current={i.id === active ? 'location' : undefined}
-                onPress={() => go(i.id)}
-                onClick={(e) => e.preventDefault()}
-                className={`block cursor-pointer rounded-(--shape-floating-toc-item-container) py-4 pr-8 text-p3 outline-none transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-disabled ${indent[i.level ?? 1]} ${
-                  i.id === active ? 'text-accent' : (i.level ?? 1) === 1 ? 'text-primary' : 'text-secondary'
-                } not-data-disabled:data-hovered:state-hover not-data-disabled:data-pressed:state-pressed`}
-              >
-                {i.label}
-              </AriaLink>
-            </li>
-          ))}
-        </ul>
+        {/* No card: the page shows through nothing but the soft edge around the list, so the text on the page does not mix with it. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-8 rounded-(--shape-floating-toc-content-container) bg-primary blur-[8px]"
+        />
+        <div
+          {...fade}
+          ref={list}
+          style={{ ...fade.style, maxHeight: room }}
+          className="relative flex max-h-[calc(100dvh-48px)] flex-col gap-4 overflow-y-auto overscroll-contain break-words px-8 scrollbar-inset-8 py-8"
+        >
+          {heading && <div className="shrink-0 px-8 text-c3 uppercase text-tertiary">{heading}</div>}
+          <ul className="flex shrink-0 flex-col">
+            {items.map((i) => (
+              <li key={i.id}>
+                <AriaLink
+                  href={`#${i.id}`}
+                  isDisabled={i.isDisabled}
+                  aria-current={i.id === active ? 'location' : undefined}
+                  onPress={() => go(i.id)}
+                  onClick={(e) => e.preventDefault()}
+                  className={`block cursor-pointer rounded-(--shape-floating-toc-item-container) py-4 pr-8 text-p3 outline-none transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard motion-reduce:transition-none data-focus-visible:focus-ring data-disabled:cursor-default data-disabled:text-disabled ${indent[i.level ?? 1]} ${
+                    i.id === active ? 'text-accent' : (i.level ?? 1) === 1 ? 'text-primary' : 'text-secondary'
+                  } not-data-disabled:data-hovered:state-hover not-data-disabled:data-pressed:state-pressed`}
+                >
+                  {i.label}
+                </AriaLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </div>
   );

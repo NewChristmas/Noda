@@ -23,7 +23,7 @@ export function TextShimmer({ children, tone = 'default', size = 'md', phase, cl
     <span
       role="status"
       aria-live="polite"
-      className={`inline-block ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
+      className={`inline-block min-w-0 max-w-full wrap-anywhere ${size === 'sm' ? 'text-p3' : 'text-p2'} ${className}`}
     >
       <span
         data-tone={tone}

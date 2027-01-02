@@ -11,18 +11,18 @@
 @keyframes noda-glow-breathe {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.15;
     transform: scale(1);
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.3;
     transform: scale(1.015);
   }
 }
 
 /*
  * Light along the edge, in four layers:
- * halo (faint, outside), wash (wide and slow, inside, against the spin), light (inside), edge (bright, sharp).
+ * halo (faint, outside), wash (wide and slow, inside, against the spin), light (inside), edge (bright, fading inwards).
  * Each band is a ring cut out with a mask; the blur sits on its wrapper so the mask never clips it.
  */
 .noda-glow-frame {
@@ -45,6 +45,13 @@
   inset: 0;
   border-radius: inherit;
   overflow: hidden;
+  /* In a low box the light keeps to the edges instead of covering the content. */
+  container-type: size;
+  /* The light colours what is behind the text and never fades the text itself. */
+  mix-blend-mode: multiply;
+}
+.noda-glow-inside > * {
+  --noda-glow-reach: min(var(--noda-glow-depth, 24px), 25cqmin);
 }
 
 .noda-glow-band {
@@ -68,25 +75,31 @@
   animation: noda-glow-spin 6s linear infinite;
 }
 
+/* Full at the outer side, gone at the inner one: rings 1/4 to 4/4 of the width lie on top of each other, the ring j has 1/j of the colour. */
 .noda-glow-edge {
-  filter: blur(0.5px);
+  filter: blur(max(0.5px, var(--noda-glow-width, 2px) / 8));
+}
+.noda-glow-edge > span {
+  padding: calc(var(--noda-glow-width, 2px) * var(--ring) / 4);
+  opacity: calc(1 / var(--ring));
 }
 
 .noda-glow-light {
-  filter: blur(calc(var(--noda-glow-depth, 24px) / 3));
-  opacity: 0.85;
+  filter: blur(calc(var(--noda-glow-reach) / 3));
+  opacity: 0.3;
 }
 .noda-glow-light > span {
-  padding: calc(var(--noda-glow-depth, 24px) / 2);
+  padding: calc(var(--noda-glow-reach) / 2);
   animation-duration: 6s;
 }
 
 .noda-glow-wash {
-  filter: blur(var(--noda-glow-depth, 24px));
+  filter: blur(var(--noda-glow-reach));
+  opacity: 0.3;
   animation: noda-glow-breathe 3.2s var(--ease-standard) infinite;
 }
 .noda-glow-wash > span {
-  padding: var(--noda-glow-depth, 24px);
+  padding: var(--noda-glow-reach);
   animation-duration: 9s;
   animation-direction: reverse;
 }
@@ -113,9 +126,7 @@
 /* On dark surfaces the inner light adds up instead of covering, so the colours stay clean rather than muddy. */
 [data-theme="dark"] .noda-glow-inside {
   mix-blend-mode: plus-lighter;
-}
-[data-theme="dark"] .noda-glow-wash {
-  opacity: 0.8;
+  opacity: 0.6;
 }
 [data-theme="dark"] .noda-glow-frame {
   --noda-glow-colors:
