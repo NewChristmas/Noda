@@ -89,8 +89,8 @@ export const OpenEdgeCases: StoryObj<typeof meta> = {
   ),
   play: async () => {
     await userEvent.tab();
-    const tooltip = await screen.findByRole('tooltip');
     await waitFor(() => {
+      const tooltip = screen.getByRole('tooltip');
       const box = tooltip.getBoundingClientRect();
       expect(box.left).toBeGreaterThanOrEqual(0);
       expect(box.right).toBeLessThanOrEqual(document.documentElement.clientWidth);

@@ -13,6 +13,7 @@ interface LanesTooltipProps {
   duration?: string;
   /** “From Researcher”, “To Writer”. */
   passed?: string[];
+  /** The page was scrolled. */
   onClose: () => void;
 }
 

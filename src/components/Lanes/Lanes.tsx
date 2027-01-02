@@ -80,6 +80,9 @@ const BADGE = 32;
 /** Of the time on both sides, `px-16`. */
 const PADDING = 16;
 
+/** So long without a scroll event, in milliseconds, and the scroll is over. */
+const SCROLL_END = 100;
+
 /** As high as its text with 8 px above and below, so large text has room. */
 const BAR = 'calc(1lh + 16px)';
 const ROW = 'calc(1lh + 20px)';
@@ -183,6 +186,23 @@ export function Lanes({
   }, [isOpen]);
 
   const bar = (id: string) => body.current?.querySelector<HTMLElement>(`[data-lanes-item="${CSS.escape(id)}"]`);
+
+  // React Aria closes a tooltip when the page scrolls, and the browser scrolls to an item that Tab or an arrow moved to. Once
+  // the scroll is over, the item in focus gets its tooltip back, if it is still in view.
+  const reopen = useRef<number>(undefined);
+  useEffect(() => () => window.clearTimeout(reopen.current), []);
+  const closeByScroll = () => {
+    const id = document.activeElement?.getAttribute('data-lanes-item');
+    close();
+    window.clearTimeout(reopen.current);
+    reopen.current = window.setTimeout(() => {
+      const el = id ? bar(id) : undefined;
+      if (!id || !el || !scroller.current || el !== document.activeElement || !el.hasAttribute('data-focus-visible'))
+        return;
+      const [item, view] = [el.getBoundingClientRect(), scroller.current.getBoundingClientRect()];
+      if (item.right > view.left && item.left < view.right) setPinned(id);
+    }, SCROLL_END);
+  };
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey || !isMoveKey(e.key)) return;
@@ -347,7 +367,7 @@ export function Lanes({
         time={active && time(active)}
         duration={active && format.duration(active.end - active.start)}
         passed={active && passed(active)}
-        onClose={close}
+        onClose={closeByScroll}
       />
     </div>
   );
