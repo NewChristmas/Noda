@@ -122,13 +122,13 @@ export function ChatTool({
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className="flex flex-col gap-12 border-t border-secondary p-12">
+        <div className="flex flex-col gap-12 border-t border-secondary p-12 [--shape-code-block-container:var(--tool-block,var(--shape-chat-tool-code))]">
           {input && section(t('chatTool.parameters'), renderCode(input, t('chatTool.parameters')))}
           {output && section(t('chatTool.result'), renderCode(output, t('chatTool.result')))}
           {state === 'output-error' && errorText && (
             <p
               role="alert"
-              className="m-0 rounded-(--shape-chat-tool-error) bg-status-danger-subtle p-12 text-p3 break-words text-status-danger"
+              className="m-0 rounded-[var(--tool-block,var(--shape-chat-tool-error))] bg-status-danger-subtle p-12 text-p3 break-words text-status-danger"
             >
               {errorText}
             </p>
@@ -194,7 +194,10 @@ export function ChatToolGroup({
         </AriaButton>
       </Heading>
       <DisclosurePanel role="region" className={`h-(--disclosure-panel-height) overflow-hidden ${motion}`}>
-        <div className="flex flex-col gap-8 border-t border-secondary p-12">{children}</div>
+        {/* Corners get smaller with each level: the group, a tool in it, a block in the tool. */}
+        <div className="flex flex-col gap-8 border-t border-secondary p-12 [--shape-chat-tool-container:var(--shape-chat-tool-code)] [--tool-block:max(0px,calc(var(--shape-chat-tool-code)-4px))]">
+          {children}
+        </div>
       </DisclosurePanel>
     </AriaDisclosure>
   );
