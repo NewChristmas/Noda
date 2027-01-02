@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { opened } from '../../.storybook/opened';
 import { toast } from '../components/Toast/Toast';
+import { AgentRun } from './screens/AgentRun';
 import { AgentTasks } from './screens/AgentTasks';
 
 const meta = {
@@ -28,6 +29,14 @@ export const Tasks: Story = {
     'What waits for the person comes first, and every such task says why it stopped and what to do. On a wide screen it is a board: moving a card pauses a task, lets it go on or closes it, and “Undo” brings it back. With less room the same tasks are lists.',
   ),
   render: () => <AgentTasks />,
+};
+
+export const Run: Story = {
+  name: '15.2 · One agent run',
+  parameters: note(
+    'Three agents work on one task and the person can step in at any moment. A note waits over the field until the current step ends. Two agents set the same price, so the screen asks which one stays. Every change can be undone, together with what was built on it. On a wide screen the chat stands next to the plan, the files and the changes; with less room they are tabs.',
+  ),
+  render: () => <AgentRun />,
 };
 
 const interaction = { tags: ['!dev', '!autodocs'], beforeEach: () => () => toast.clear() };
@@ -118,5 +127,107 @@ export const PhoneInteraction: Story = {
     const row = await waitFor(() => grid('Needs you').getByRole('row', { name: /^Compare competitor pricing/ }));
     await expect(within(row).getByText(/^Paused/)).toBeInTheDocument();
     await waitFor(() => expect(grid('Working').getByRole('row')).toHaveFocus());
+  },
+};
+
+/** An event in the log of changes, the newest one that fits. */
+const change = (name: RegExp) =>
+  within(screen.getAllByRole('listitem').filter((item) => within(item).queryByText(name))[0]);
+
+/** The price that loses takes along what was built on it, and the next price can still be chosen in the log. */
+export const ConflictInteraction: Story = {
+  ...interaction,
+  render: () => <AgentRun />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose a price' }));
+    const dialog = within(await opened('dialog', 'Which price stays?'));
+    const keep = dialog.getByRole('button', { name: 'Keep this price' });
+    await expect(keep).toBeDisabled();
+    await userEvent.click(dialog.getByRole('radio', { name: /^\$27\.00/ }));
+    await userEvent.click(keep);
+
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Choose a price' })).toBeNull());
+    // The price of Analyst and the Pricing page that showed it.
+    await waitFor(() => expect(canvas.getAllByText('Undone')).toHaveLength(2));
+    await expect(canvas.getByText(/You kept \$27\.00/)).toBeVisible();
+    await expect(canvas.queryByText('Conflict')).toBeNull();
+    // The button that opened the dialog is gone.
+    await waitFor(() => expect(canvas.getByText('Raise prices from February')).toHaveFocus());
+
+    await userEvent.click(change(/set the price of the/).getByRole('button', { name: 'Redo' }));
+    await expect(canvas.queryByText('Undone')).toBeNull();
+    await expect(canvas.getByRole('button', { name: 'Choose a price' })).toBeVisible();
+  },
+};
+
+/** Undoing one of the two prices settles the conflict too. */
+export const UndoInteraction: Story = {
+  ...interaction,
+  render: () => <AgentRun />,
+  play: async ({ canvas }) => {
+    await userEvent.click(change(/changed the price of the/).getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(canvas.queryByText('Conflict')).toBeNull());
+    await expect(canvas.getAllByText('Undone')).toHaveLength(1);
+
+    await userEvent.click(change(/set the price of the/).getByRole('button', { name: 'Undo' }));
+    const dialog = within(await opened('dialog', 'Undo this action?'));
+    await expect(dialog.getByText('The new price on the Pricing page')).toBeVisible();
+    await userEvent.click(dialog.getByRole('button', { name: 'Undo 2 actions' }));
+    await waitFor(() => expect(canvas.getAllByText('Undone')).toHaveLength(3));
+  },
+};
+
+/** A note waits for the current step, can be taken back into the field, and waits longer while the run is paused. */
+export const NoteInteraction: Story = {
+  ...interaction,
+  render: () => <AgentRun stepTime={300} />,
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Note for the agents' });
+    const waiting = () => canvas.queryByRole('list', { name: /queue/i });
+    await userEvent.click(canvas.getByRole('button', { name: 'Pause' }));
+    await expect(canvas.getAllByText('Paused')).toHaveLength(2);
+    await userEvent.type(field, 'Keep the Starter plan at $9{Enter}');
+    await expect(field).toHaveValue('');
+    await expect(waiting()).toBeVisible();
+    // The note takes room from the chat, and the last message stays in view.
+    const last = canvas.getAllByRole('article').at(-1) as HTMLElement;
+    await waitFor(() =>
+      expect(last.getBoundingClientRect().bottom).toBeLessThan(waiting()?.getBoundingClientRect().top ?? 0),
+    );
+    await new Promise((done) => setTimeout(done, 500));
+    await expect(waiting()).toBeVisible();
+
+    await userEvent.click(canvas.getByRole('button', { name: /edit/i }));
+    await expect(waiting()).toBeNull();
+    await expect(field).toHaveValue('Keep the Starter plan at $9');
+    await expect(field).toHaveFocus();
+    await userEvent.keyboard(' until March{Enter}');
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(waiting()).toBeNull());
+    const log = within(canvas.getByRole('log'));
+    await expect(log.getByText('Keep the Starter plan at $9 until March')).toBeVisible();
+    await expect(canvas.getByText('3 of 6 done')).toBeVisible();
+  },
+};
+
+/** A phone: the same parts are tabs, and the conflict is in sight from each of them. */
+export const RunPhoneInteraction: Story = {
+  ...interaction,
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => <AgentRun />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('log')).toBeVisible();
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Note for the agents' }), 'Not sent yet');
+    await userEvent.click(canvas.getByRole('tab', { name: 'Files' }));
+    await expect(canvas.getByRole('row', { name: /^Price list/ })).toHaveTextContent('Conflict');
+    await userEvent.click(canvas.getByRole('button', { name: 'Choose a price' }));
+    const dialog = within(await opened('dialog', 'Which price stays?'));
+    await userEvent.click(dialog.getByRole('radio', { name: /^\$29\.00/ }));
+    await userEvent.click(dialog.getByRole('button', { name: 'Keep this price' }));
+    await waitFor(() => expect(canvas.getByRole('row', { name: /^Price list/ })).not.toHaveTextContent('Conflict'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(canvas.getByRole('tab', { name: 'Chat' }));
+    await expect(canvas.getByRole('textbox', { name: 'Note for the agents' })).toHaveValue('Not sent yet');
   },
 };
