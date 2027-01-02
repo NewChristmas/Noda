@@ -24,7 +24,7 @@ const AnswerContext = createContext<(value: string) => void>(() => {});
 const NumberContext = createContext(1);
 
 const row =
-  'flex min-h-40 w-full items-start gap-8 rounded-(--shape-list-box-item-container-sm) bg-fill-secondary px-8 text-p2 text-primary';
+  'flex min-h-40 w-full gap-8 rounded-(--shape-list-box-item-container-sm) bg-fill-secondary px-8 text-p2 text-primary';
 
 export interface ConfirmationOptionsProps extends Omit<ComponentPropsWithoutRef<'ol'>, 'children'> {
   /** The `value` of the pressed option. One press is the whole answer. */
@@ -59,9 +59,10 @@ function OptionNumber() {
     <span
       aria-hidden
       data-slot="confirmation-number"
-      className="my-10 flex h-20 min-w-16 shrink-0 items-center justify-center text-p3 text-secondary tabular-nums"
+      // As high as a line of the answer, so it stays next to it when the text is enlarged.
+      className="my-10 flex h-[1lh] min-w-16 shrink-0 items-center justify-center text-p2"
     >
-      {useContext(NumberContext)}
+      <span className="text-p3 text-secondary tabular-nums">{useContext(NumberContext)}</span>
     </span>
   );
 }
@@ -99,7 +100,7 @@ export function ConfirmationOption({
         className={composeRenderProps(className, (cn) =>
           cx(
             row,
-            'cursor-default text-start outline-none transition-[background-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
+            'cursor-default items-start text-start outline-none transition-[background-color,scale] duration-(--duration-fast) ease-standard motion-reduce:transition-none',
             'data-hovered:state-hover data-pressed:state-pressed data-pressed:scale-[0.99] motion-reduce:data-pressed:scale-100',
             'data-focus-visible:focus-ring data-disabled:opacity-50',
             cn,
@@ -143,7 +144,7 @@ export function ConfirmationOwnAnswer({ onSubmit, placeholder, isDisabled, class
     <li
       className={cx(
         row,
-        'has-[input:focus]:focus-ring-inset transition-[background-color] duration-(--duration-fast)',
+        'items-center has-[input:focus]:focus-ring-inset transition-[background-color] duration-(--duration-fast)',
         isDisabled && 'opacity-50',
         className,
       )}
