@@ -329,6 +329,19 @@ export const en = {
   'label.info': 'More info',
   'label.optional': '(optional)',
 
+  'lanes.complete': 'Done',
+  'lanes.empty': 'Nothing here yet',
+  'lanes.error': 'Failed',
+  'lanes.from': 'From {name}',
+  'lanes.now': 'Now',
+  'lanes.paused': 'Paused',
+  'lanes.planned': 'Planned',
+  'lanes.running': 'In progress',
+  'lanes.to': 'To {name}',
+  'lanes.today': 'Today',
+  'lanes.untilNow': '{start} – now',
+  'lanes.waiting': 'Waiting for an answer',
+
   'link.newTab': '(opens in a new tab)',
 
   'listView.move': 'Move {row}',

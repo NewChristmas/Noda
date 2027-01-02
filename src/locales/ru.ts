@@ -396,6 +396,19 @@ export const ru: Messages = {
   'label.info': 'Подробнее',
   'label.optional': '(необязательно)',
 
+  'lanes.complete': 'Готово',
+  'lanes.empty': 'Пока пусто',
+  'lanes.error': 'Ошибка',
+  'lanes.from': 'Получено от: {name}',
+  'lanes.now': 'Сейчас',
+  'lanes.paused': 'Пауза',
+  'lanes.planned': 'В плане',
+  'lanes.running': 'В работе',
+  'lanes.to': 'Передано: {name}',
+  'lanes.today': 'Сегодня',
+  'lanes.untilNow': '{start} – сейчас',
+  'lanes.waiting': 'Ждёт ответа',
+
   'link.newTab': '(откроется в новой вкладке)',
 
   'listView.move': 'Переместить: {row}',

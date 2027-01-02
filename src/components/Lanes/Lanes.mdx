@@ -1,0 +1,151 @@
+import { Controls, Meta } from '@storybook/addon-docs/blocks';
+import { ContrastPairs, DocTab, DocTabs, Frame, Hero, KeyTable, MeasureTable, Section, TokenTable } from '../../../.storybook/blocks';
+import * as Stories from './Lanes.stories';
+
+<Meta of={Stories} />
+
+<Hero
+  title="Lanes"
+  description="Who did what and when: a row per agent or person on one axis of time, with lines where work changes hands."
+  status="beta"
+  updated="January 2027"
+  of={Stories.Playground}
+/>
+
+<DocTabs>
+
+<DocTab id="specs" title="Specs">
+
+<Section title="Tokens & specs">
+
+<TokenTable rows={[
+  ['Done, paused', 'bg/accent-muted', 'Text in text/primary'],
+  ['In progress', 'bg/status/info-muted', 'With a spinning icon'],
+  ['Waiting for an answer', 'bg/status/warning-muted', 'With a hand: the brightest one'],
+  ['Failed', 'bg/status/danger-muted', 'With a warning icon'],
+  ['Planned', 'border/primary', 'Dashed, text in text/secondary'],
+  ['Current time', 'bg/accent', '2 px, badge with text/on-color'],
+  ['Handoff', 'icon/tertiary', '1.5 px; icon/primary for the item in focus or under the pointer'],
+  ['Lines of the axis', 'border/secondary', '1 px'],
+]} />
+
+</Section>
+
+<Section title="Measurements">
+
+<MeasureTable rows={[
+  ['Item', 'spacing/32', 'Grows with the text'],
+  ['Between items at the same time', 'spacing/4', ''],
+  ['Names', '184 px', 'From 640 px of width; above the time when it is narrower'],
+  ['Time', 'from 480 px', 'Scrolls when there is less room, set with minTimeWidth'],
+  ['Corners', 'shape/agenda/event-container', 'Flat where the work goes on outside the axis'],
+]} />
+
+</Section>
+
+<Section title="Narrow" description="Names stand over the time and stay in place while it scrolls. It opens at the current moment.">
+
+<Frame of={Stories.Narrow} />
+
+</Section>
+
+<Section title="At the same time" description="One agent can do several things at once. They stand one under another.">
+
+<Frame of={Stories.Parallel} />
+
+</Section>
+
+<Section title="Props">
+
+<Controls of={Stories.Playground} />
+
+A lane has a `name`, an `avatar` and `items`. An item has an `id`, a `label` and a `start`. Without an `end` it goes on until now. A handoff is a pair of item ids: `from` and `to`.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="guidelines" title="Guidelines">
+
+<Section title="When to use">
+
+| Component | When |
+|---|---|
+| Lanes | Several agents or people work side by side, and it matters who waited for whom |
+| [Agent Tree](?path=/docs/ai-agent-tree--docs) | Who started whom and what it cost, without the time |
+| [Agenda](?path=/docs/date-time-agenda--docs) | Meetings of one calendar by day, which people move and add |
+| [Timeline](?path=/docs/data-display-timeline--docs) | The stages of one thing, with texts |
+| [Status Strip](?path=/docs/data-display-status-strip--docs) | Only whether it worked, over many equal periods |
+
+</Section>
+
+<Section title="Questions to people" description="Give the person a lane too. A question is an item there with the status waiting, and a handoff from the agent that asked.">
+
+Put the question in `label` and the reason in `detail`. When the answer comes, set `end`, change the status to `complete` and add a handoff back.
+
+</Section>
+
+<Section title="Plans" description="The axis takes seconds, hours, weeks or months by itself. For a plan give whole days.">
+
+Work to the end of Friday ends at the midnight after it, and the tooltip says Friday.
+
+<Frame of={Stories.Weeks} />
+
+</Section>
+
+<Section title="Time">
+
+- The line of the current time moves by itself. For a run that is over nothing goes on: the axis ends with the last item.
+- Set `start` and `end` to look at a part. Work that began earlier or ends later gets a flat side.
+- Set `timeZone` when the page is rendered on a server, or the server writes its own time.
+
+</Section>
+
+<Section title="Texts">
+
+- Start a `label` with the action: “Opening 12 pages”. A short item has no room for it, the tooltip always has.
+- Join only real handoffs. A line for every item hides the ones that matter.
+
+</Section>
+
+</DocTab>
+
+<DocTab id="accessibility" title="Accessibility">
+
+<Section title="Keyboard" description="All items are one stop for Tab.">
+
+<KeyTable rows={[
+  ['← / →', 'The item before or after in the lane'],
+  ['↑ / ↓', 'The closest item in time in the lane above or below'],
+  ['Home / End', 'The first or the last item of the lane'],
+  ['Enter / Space', 'Calls onAction'],
+  ['Escape', 'Hides the tooltip'],
+]} />
+
+</Section>
+
+<Section title="Screen readers">
+
+- Give the whole an `aria-label`: “Market report”.
+- Lanes are a list, and the work of each one is a list with its name.
+- An item says everything the tooltip and the lines show: “Checking the sources, Done, 10:31 – 10:42 AM, From Price finder, To Aleksey Kolesnikov”.
+
+</Section>
+
+<Section title="Touch" description="Tap an item for its tooltip. A finger scrolls the time. Short items are narrower than 24 px, because the width is the duration: a screen reader and the arrow keys reach all of them." />
+
+<Section title="Contrast" description="Measured from the live tokens.">
+
+<ContrastPairs pairs={[
+  { fg: 'text/primary', bg: 'bg/accent-muted' },
+  { fg: 'text/primary', bg: 'bg/status/info-muted' },
+  { fg: 'text/primary', bg: 'bg/status/warning-muted' },
+  { fg: 'text/primary', bg: 'bg/status/danger-muted' },
+  { fg: 'text/secondary', bg: 'bg/primary' },
+]} />
+
+</Section>
+
+</DocTab>
+
+</DocTabs>
